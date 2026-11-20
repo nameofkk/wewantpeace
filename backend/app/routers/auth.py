@@ -590,6 +590,11 @@ async def delete_account(
     current_user.agreed_terms_at = None
     current_user.agreed_privacy_at = None
     current_user.status = "deleted"
+    # 계정에 딸린 기기·관심 지역 데이터도 지운다 (Google Play 계정 삭제 요구사항: 계정 관련 데이터 삭제)
+    from sqlalchemy import delete as _delete
+    from backend.app.models.user import UserPushToken, UserArea
+    await db.execute(_delete(UserPushToken).where(UserPushToken.user_id == current_user.id))
+    await db.execute(_delete(UserArea).where(UserArea.user_id == current_user.id))
     await db.flush()
 
     # Firebase에서도 사용자 삭제 시도 (실패해도 무시)
