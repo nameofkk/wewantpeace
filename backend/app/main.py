@@ -15,6 +15,7 @@ from backend.app.core.firebase_init import init_firebase
 from backend.app.routers import issues, trending, tension, me
 from backend.app.routers import auth as auth_router, community, admin as admin_router, subscriptions, terms as terms_router
 from backend.app.routers import store_subscriptions
+from backend.app.routers import changes as changes_router
 from backend.app.routers import dodopayments as dodopayments_router
 from backend.app.routers import links as links_router
 from backend.app.routers import public as public_router
@@ -23,7 +24,6 @@ from backend.app.routers import signals as signals_router
 from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
-from backend.app.routers import changes as changes_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -289,6 +289,7 @@ app.include_router(community.router)
 app.include_router(admin_router.router)
 app.include_router(subscriptions.router)
 app.include_router(store_subscriptions.router)
+app.include_router(changes_router.router)  # 재방문: /changes/since, /corrections
 app.include_router(dodopayments_router.router)
 app.include_router(terms_router.router)
 app.include_router(links_router.router)
@@ -298,7 +299,6 @@ app.include_router(signals_router.router)
 app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
-app.include_router(changes_router.router)
 
 
 @app.get("/livez")
