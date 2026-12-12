@@ -132,10 +132,10 @@
               <p style="margin:0;font-size:11px;color:#484f58;text-align:center;">
                 {% if lang == 'ko' %}
                   이 메일은 WeWantPeace 마케팅 수신에 동의한 분께 발송됩니다.
-                  <br><a href="https://www.wewantpeace.live/settings" style="color:#484f58;">수신 설정 변경</a>
+                  <br><a href="{{ unsubscribe_url }}" style="color:#484f58;">수신거부</a> · <a href="https://www.wewantpeace.live/settings" style="color:#484f58;">수신 설정 변경</a>
                 {% else %}
                   This email was sent because you opted in to WeWantPeace marketing.
-                  <br><a href="https://www.wewantpeace.live/settings" style="color:#484f58;">Manage preferences</a>
+                  <br><a href="{{ unsubscribe_url }}" style="color:#484f58;">Unsubscribe</a> · <a href="https://www.wewantpeace.live/settings" style="color:#484f58;">Manage preferences</a>
                 {% endif %}
               </p>
             </td>

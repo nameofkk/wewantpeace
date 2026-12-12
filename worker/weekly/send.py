@@ -126,17 +126,19 @@ def links_for(r: Recipient) -> dict:
     from worker.weekly.render import API, SITE
     if r.kind == "subscriber":
         unsub = f"{SITE}/brief/unsubscribe?token={r.token}"
+        one_click = f"{API}/briefs/unsubscribe/one-click?token={r.token}"
     else:
         unsub = f"{SITE}/unsubscribe?token={r.token}"
+        one_click = f"{API}/newsletter/unsubscribe/one-click?token={r.token}"
     other = "en" if r.lang == "ko" else "ko"
-    return {"unsubscribe_url": unsub,
+    return {"unsubscribe_url": unsub, "one_click_url": one_click,
             "switch_url": f"{API}/newsletter/lang?t={r.token}&k={r.kind}&lang={other}"}
 
 
 def send_edition(data: dict, recipients: list[Recipient], lang: str, *, dry_run: bool = False,
                  only: str | None = None) -> dict:
     """lang 판을 받을 사람에게 보낸다. only=이메일 하나만 (테스트)."""
-    from backend.app.core.mailer import send_email
+    from backend.app.core.mailer import one_click_headers, send_email
     from worker.weekly.render import render_email
 
     targets = [r for r in recipients if r.lang == lang and (only is None or r.email == only.lower())]
@@ -144,15 +146,15 @@ def send_edition(data: dict, recipients: list[Recipient], lang: str, *, dry_run:
     subject = ""
     for r in targets:
         links = links_for(r)
+        one_click = links.pop("one_click_url")
         mail = render_email(data, lang, follow=r.follow or None, subscriber=r.kind == "subscriber",
                             feedback_token=r.token[:12], **links)
         subject = mail["subject"]
         if dry_run:
             sent += 1
             continue
-        ok = send_email(r.email, mail["subject"], mail["html"], text=mail["text"], headers={
-            "List-Unsubscribe": f"<{links['unsubscribe_url']}>",
-        })
+        ok = send_email(r.email, mail["subject"], mail["html"], text=mail["text"],
+                        headers=one_click_headers(one_click))
         sent += int(ok)
         failed += int(not ok)
         time.sleep(0.6)  # Resend 초당 2건

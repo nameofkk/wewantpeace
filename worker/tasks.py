@@ -2207,23 +2207,17 @@ async def _get_user_lang(user_id, db) -> str:
     return lang if lang in ("ko", "en") else "ko"
 
 
-async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict):
-    """Trial 관련 이메일 발송 (SMTP)."""
-    import smtplib
+async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict,
+                            user_id=None):
+    """Trial 관련 이메일 발송 (Resend, backend/app/core/mailer.py).
+
+    예전엔 SMTP_USER/SMTP_PASS 가 없으면 여기서 그냥 끝났다. 프로덕션 worker 에는 SMTP 변수가 없어서
+    (Railway 가 SMTP 포트를 막아 Resend 만 씀) 체험 메일이 한 통도 안 나가는 구조였다.
+    user_id 가 있으면 원클릭 수신거부 헤더와 본문 수신거부 링크를 붙인다.
+    """
     import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
     import jinja2
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("SMTP 미설정 — trial 이메일 발송 건너뜀")
-        return
+    from backend.app.core.mailer import member_unsubscribe_urls, one_click_headers, send_email
 
     tpl_dir = os.path.join(os.path.dirname(__file__), "..", "backend", "app", "templates")
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(tpl_dir), autoescape=True)
@@ -2231,20 +2225,20 @@ async def _send_trial_email(user_email: str, user_name: str, subject: str, templ
         template = env.get_template(template_name)
     except jinja2.TemplateNotFound:
         logger.warning("이메일 템플릿 없음: %s", template_name)
-        return
+        return False
 
-    html_body = template.render(**template_vars)
+    headers = None
+    unsubscribe_url = "https://www.wewantpeace.live/settings"
+    if user_id is not None:
+        urls = member_unsubscribe_urls(user_id)
+        unsubscribe_url = urls["page"]
+        headers = one_click_headers(urls["one_click"])
 
-    msg = MIMEMultipart("alternative")
-    msg["From"] = sender
-    msg["To"] = user_email
-    msg["Subject"] = subject
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
-
-    try:
-        _send_email(user_email, subject, html_body, sender)
-    except Exception as e:
-        logger.error("trial 이메일 발송 실패: %s → %s", user_email, e)
+    html_body = template.render(**{**template_vars, "unsubscribe_url": unsubscribe_url})
+    ok = send_email(user_email, subject, html_body, headers=headers)
+    if not ok:
+        logger.error("trial 이메일 발송 실패: %s", subject)
+    return ok
 
 
 @app.task(
@@ -2391,6 +2385,7 @@ def send_trial_nudges(self):
                     # 이메일 발송 (마케팅 동의 사용자만)
                     if user and user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2698,6 +2693,7 @@ def send_expired_trial_offers(self):
                     # 이메일
                     if user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2762,6 +2758,7 @@ def send_expired_trial_offers(self):
                         email_subject = f"체험 이후 {missed_count}건의 위기 알림을 놓치셨습니다"
 
                     await _send_trial_email(
+                        user_id=user.id,
                         user_email=user.email,
                         user_name=user.display_name or user.nickname or "",
                         subject=email_subject,
@@ -2794,22 +2791,9 @@ def send_expired_trial_offers(self):
 
 async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     """KPI drop alert 이메일을 admin 유저들에게 발송."""
-    import smtplib
-    import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
+    # 예전엔 SMTP 변수가 없으면 멈췄다 (프로덕션엔 SMTP 가 없어 늘 멈춤). _send_email 은 Resend 를 쓴다.
     from sqlalchemy import select
     from backend.app.models.user import User
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("_send_kpi_alert_email: SMTP 설정 누락, 발송 중단")
-        return
 
     # admin 유저 조회
     async with AsyncSessionLocal() as db:
@@ -2848,7 +2832,7 @@ async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     try:
         for admin in admins:
             try:
-                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html, sender)
+                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html)
             except Exception as e:
                 logger.warning("KPI alert 이메일 발송 실패 [%s]: %s", admin.email, e)
 
