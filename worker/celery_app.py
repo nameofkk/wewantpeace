@@ -27,7 +27,7 @@ app = Celery(
     "wewantpeace",
     broker=REDIS_URL,
     backend=REDIS_URL,
-    include=["worker.tasks"],
+    include=["worker.tasks", "worker.translate_tasks"],
 )
 
 app.conf.update(
@@ -61,6 +61,12 @@ app.conf.update(
 )
 
 app.conf.beat_schedule = {
+    # 이슈 제목 다국어 번역 — Claude 묶음(50% 할인). TRANSLATION_TARGET_LANGS·ANTHROPIC_API_KEY 없으면 바로 끝남
+    "translate-cluster-titles": {
+        "task": "worker.translate_tasks.translate_cluster_titles",
+        "schedule": crontab(minute="7,37"),
+        "options": {"queue": "process"},
+    },
     "collect-telegram": {
         "task": "worker.tasks.collect_telegram",
         "schedule": crontab(minute="*/10"),  # 10분마다 (채널 5개, 8초 소요)

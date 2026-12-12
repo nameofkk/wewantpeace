@@ -43,7 +43,10 @@ USE_GROQ = bool(GROQ_API_KEY)
 USE_GEMINI = bool(GEMINI_API_KEY)
 USE_OPENAI = bool(OPENAI_API_KEY)
 
-_active = [name for name, on in (("Groq", USE_GROQ), ("Gemini", USE_GEMINI), ("OpenAI", USE_OPENAI)) if on]
+# Claude(유료)는 무료 Groq/Gemini 가 막혔을 때만 쓰는 폴백. 키가 없으면 지금과 똑같이 동작한다.
+from worker.claude_client import USE_CLAUDE, CLAUDE_MODEL as _CLAUDE_MODEL, is_claude_blocked, claude_ready  # noqa: E402
+
+_active = [name for name, on in (("Groq", USE_GROQ), ("Gemini", USE_GEMINI), ("Claude", USE_CLAUDE), ("OpenAI", USE_OPENAI)) if on]
 if _active:
     logger.info("AI 클라이언트 우선순위: %s", " → ".join(_active))
 else:
@@ -250,17 +253,19 @@ def is_gemini_unavailable() -> bool:
 # 으로 모았다. get_current_provider()는 예외 처리에서 "방금 어느 제공자를 불렀는지"를
 # 문자열 추측(에러 메시지에 "groq" 포함 여부 등) 없이 정확히 알기 위해 노출한다.
 
-_PROVIDER_PRIORITY = ("groq", "gemini", "openai")
+_PROVIDER_PRIORITY = ("groq", "gemini", "claude", "openai")
 
 _PROVIDER_CONFIGURED = {
     "groq": lambda: USE_GROQ,
     "gemini": lambda: USE_GEMINI,
+    "claude": lambda: USE_CLAUDE,
     "openai": lambda: USE_OPENAI,
 }
 
 _PROVIDER_BLOCKED = {
     "groq": is_groq_rate_limited,
     "gemini": lambda: is_gemini_rate_limited() or is_gemini_unavailable(),
+    "claude": is_claude_blocked,
     "openai": is_openai_unavailable,
 }
 
@@ -273,6 +278,7 @@ _PROVIDER_CLIENT_ARGS = {
 _PROVIDER_MODEL = {
     "groq": _GROQ_MODEL,
     "gemini": _GEMINI_MODEL,
+    "claude": _CLAUDE_MODEL,
     "openai": _OPENAI_MODEL,
 }
 
@@ -298,7 +304,10 @@ def get_client(timeout: float = 30.0):
 
     provider = get_current_provider()
     if provider is None:
-        raise RuntimeError("AI API 키 미설정 — Groq, Gemini, OpenAI 모두 없음")
+        raise RuntimeError("AI API 키 미설정 — Groq, Gemini, Claude, OpenAI 모두 없음")
+    if provider == "claude":
+        from worker.claude_client import ClaudeChatAdapter
+        return ClaudeChatAdapter(timeout=timeout)
     api_key, base_url = _PROVIDER_CLIENT_ARGS[provider]
     if base_url:
         return OpenAI(api_key=api_key, base_url=base_url, timeout=timeout)
@@ -330,6 +339,9 @@ def get_batch_provider():
     (2026-11-09 실측: Gemini 가 1분 막힌 사이 Groq 로 넘긴 묶음은 전부 429)."""
     if USE_GEMINI and not (is_gemini_rate_limited() or is_gemini_unavailable()):
         return "gemini"
+    # 무료 Gemini 가 막혔을 때만 Claude 로 넘긴다 (Claude 는 분당 토큰 한도가 넉넉해 큰 묶음도 된다)
+    if claude_ready():
+        return "claude"
     return None
 
 
@@ -346,6 +358,9 @@ def gemini_rate_block_remaining() -> float:
 
 
 def get_client_for(provider: str, timeout: float = 30.0):
+    if provider == "claude":
+        from worker.claude_client import ClaudeChatAdapter
+        return ClaudeChatAdapter(timeout=timeout)
     from openai import OpenAI
     api_key, base_url = _PROVIDER_CLIENT_ARGS[provider]
     if base_url:
@@ -359,8 +374,8 @@ def get_model_for(provider: str) -> str:
 
 def get_single_provider():
     """기사 1건짜리 분류용 제공자. Gemini 는 하루 500회라 묶음 분류(get_batch_provider) 몫으로 남기고
-    Groq·OpenAI 만 쓴다. 둘 다 막혀 있으면 None — 호출하지 않고 바로 키워드 폴백."""
-    for p in ("groq", "openai"):
+    Groq → Claude → OpenAI 순. 모두 막혀 있으면 None — 호출하지 않고 바로 키워드 폴백."""
+    for p in ("groq", "claude", "openai"):
         if _PROVIDER_CONFIGURED[p]() and not _PROVIDER_BLOCKED[p]():
             return p
     return None
