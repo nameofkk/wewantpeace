@@ -283,7 +283,7 @@ const foldPaper=cb=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');paperOn=false;
 /* where the paper was opened from, so back returns there */
 let lastHash=null,papFrom='window',papBack=false;addEventListener('hashchange',e=>{lastHash=new URL(e.oldURL).hash});
 const PBACK={window:'Back to the globe',board:'Back to the board',console:'Back to the console',shelf:'Back to the shelf',home:'Back'};
-const paperBack=()=>{if(papBack)history.back();else location.hash=papFrom};
+const paperBack=()=>{location.hash=papFrom};
 $('#pBack').addEventListener('click',e=>{e.preventDefault();if(paperOn)paperBack()});
 /* sign up and log in, on the access terminal */
 const STEPS={signup:['Account','Profile','Countries','Alerts'],login:['Account']};
@@ -1125,7 +1125,11 @@ const route=()=>{let h=location.hash.slice(1)||'home';
  if(was==='home'&&scrollY)scrollTo(0,0)};
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
-$$('[data-close]').forEach(b=>b.onclick=()=>history.length>1?history.back():(location.hash=mode==='home'?'home':view==='access'?under:view));
+/* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
+let baseH='',ovS=[];const OVH=['plans','method','signup','login'];
+const noteH=()=>{const h=location.hash.slice(1);if(OVH.includes(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h;ovS=[]}};addEventListener('hashchange',noteH);noteH();
+const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
+$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
@@ -1274,7 +1278,7 @@ const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?
 let tkRm=null,tkOn=0;
 const tkRender=()=>{const el=$('#tkt'),one=TK.map(tkHTML).join('');clearInterval(tkRm);
  if(RM){$('#tkx').classList.add('rm');el.innerHTML=one;const B=$$('#tkt .tki');tkOn=0;B.forEach((b,j)=>b.classList.toggle('on',j===0));tkRm=setInterval(()=>{if($('#tkx').matches(':hover,:focus-within'))return;tkOn=(tkOn+1)%B.length;B.forEach((b,j)=>b.classList.toggle('on',j===tkOn))},6000);return}
- el.innerHTML=one+one.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.setProperty('--d',Math.max(30,el.scrollWidth/2/40).toFixed(1)+'s')};
+ el.innerHTML=one+one.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.setProperty('--d',Math.max(45,el.scrollWidth/2/22).toFixed(1)+'s')};
 const tkAdd=x=>{x.nw=true;TK.unshift(x);tkRender();const k=$('#tkx');k.classList.remove('blink');void k.offsetWidth;k.classList.add('blink');setTimeout(()=>{x.nw=false;$$('#tkt .tki.new').forEach(b=>b.classList.remove('new'))},9000)};
 tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
 $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
@@ -1310,7 +1314,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
  drawLabels();drawWF();placeCard();warUpd(t,dt);placeEv();drawRing();rd.render(sc,cam);if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
-cam.aspect=innerWidth/innerHeight;size();route();onScroll();measure();
+cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
