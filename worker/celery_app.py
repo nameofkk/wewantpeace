@@ -77,11 +77,6 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="3,18,33,48"),  # GKG 15분 파일이 올라온 3분 뒤 (2026-10-02 DOC API → 파일)
         "options": {"queue": "collect"},
     },
-    "collect-acled": {
-        "task": "worker.tasks.collect_acled",
-        "schedule": crontab(minute=30, hour=6),  # 매일 06:30 UTC
-        "options": {"queue": "collect"},
-    },
     "collect-reliefweb": {
         "task": "worker.tasks.collect_reliefweb",
         "schedule": crontab(minute="*/30"),  # 30분마다
@@ -361,6 +356,15 @@ app.conf.beat_schedule = {
         "options": {"queue": "process"},
     },
 }
+
+# ACLED: 2026-12 기준 데이터 요청이 매일 403(토큰은 정상)이라 0건, 유료 라이선스는 쓰지 않기로 결정 → 기본 중지.
+# 접근 권한이 생겨 다시 켤 때만 ACLED_ENABLED=1 (ACLED 약관상 상업 이용 제한도 함께 확인할 것).
+if os.environ.get("ACLED_ENABLED") == "1":
+    app.conf.beat_schedule["collect-acled"] = {
+        "task": "worker.tasks.collect_acled",
+        "schedule": crontab(minute=30, hour=6),  # 매일 06:30 UTC
+        "options": {"queue": "collect"},
+    }
 
 
 @worker_process_init.connect

@@ -29,7 +29,7 @@ type Step = 0 | 1 | 2;
 
 // 수집처 목록 (마퀴 스크롤)
 const DATA_SOURCES = [
-  "Reuters", "AP", "BBC", "ACLED", "GDELT",
+  "Reuters", "AP", "BBC", "GDELT",
   "NASA", "UCDP", "OCHA", "Al Jazeera", "Telegram", "Bellingcat",
 ];
 

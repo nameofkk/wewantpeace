@@ -8,6 +8,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { photoAllowed } from "@/lib/media-policy";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const ACCENT = "#FFD23F";
@@ -116,7 +117,8 @@ export function photoCandidates(events: Ev[], fallback?: string | null, headline
   const seen = new Set<string>();
   const out: { url: string; credit: string }[] = [];
   [...events]
-    .filter((e) => e.image_url && (e.source_tier || "D") !== "D" && !JUNK_IMG.test(e.image_url) && !shared(e.image_url))
+    // 이용 허락이 확인된 사이트의 사진만 (lib/media-policy.ts). 나머지는 사진 없는 기본 배경으로.
+    .filter((e) => e.image_url && photoAllowed(e.image_url) && (e.source_tier || "D") !== "D" && !JUNK_IMG.test(e.image_url) && !shared(e.image_url))
     // 같은 사건(겹치는 단어 2개 이상)인지 먼저, 그 안에서는 출처 등급 먼저.
     // 겹침 수만으로 고르면 제목이 똑같은 B등급 기사의 잘못 붙은 피드 사진(MEE: 정착민 기사에 이란 광고판)이 뽑혔다.
     .sort((a, b) => {
@@ -132,7 +134,7 @@ export function photoCandidates(events: Ev[], fallback?: string | null, headline
         out.push({ url: u, credit: e.source_name || "" });
       }
     });
-  if (fallback && fallback.startsWith("http") && !seen.has(fallback) && !JUNK_IMG.test(fallback)) {
+  if (fallback && photoAllowed(fallback) && !seen.has(fallback) && !JUNK_IMG.test(fallback)) {
     out.push({ url: fallback, credit: "" });
   }
   return out;

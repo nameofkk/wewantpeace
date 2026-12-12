@@ -110,13 +110,17 @@ def test_highlight_must_be_in_headline():
         assert B.build_brief(_cluster(), ctx)["highlight"] == ""
 
 
-def test_alert_slides_structure():
+def test_alert_slides_structure(monkeypatch):
     """표지 / 무슨 일 / 왜 중요 / 지켜볼 점 / 출처·구독 5장, 사진은 장마다 돌려 쓴다."""
     from worker.social import brief_card as C
+    # 사진은 이용 허락이 확인된 사이트 것만 쓴다 (worker/media_policy.py)
+    monkeypatch.setenv("MEDIA_ALLOWED_HOSTS", "photos.example.org")
     with patch.object(C, "fetch_photo", side_effect=["data:image/jpeg;base64,AAA", "data:image/jpeg;base64,BBB", None]):
         slides = C.alert_slides(dict(BRIEF, highlight="eight US Marines", dek="Pentagon says two evacuated"),
                                 country="Iran", cc="IR", n_sources=7, source_names=["Reuters", "AP"],
-                                photos=[("u1", "Reuters"), ("u2", "AP"), ("u3", "")])
+                                photos=[("https://photos.example.org/1.jpg", "Reuters"),
+                                        ("https://photos.example.org/2.jpg", "AP"),
+                                        ("https://photos.example.org/3.jpg", "")])
     assert len(slides) == 5
     assert "<em>eight US Marines</em>" in slides[0] and "7 sources" in slides[0]
     assert "What happened" in slides[1] and "Why it matters" in slides[2] and "What to watch" in slides[3]
