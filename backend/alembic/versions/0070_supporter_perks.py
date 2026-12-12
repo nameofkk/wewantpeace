@@ -2,17 +2,17 @@
 
 새 표 3개만 만든다. 기존 표(users·subscriptions 등)는 바꾸지 않는다.
 
-주의: 0064~0069 는 다른 작업이 쓰는 번호다. 합칠 때 down_revision 을
-그 시점 main 의 마지막 번호로 바꿔야 한다(지금 main 의 마지막은 0063).
+마이그레이션 줄: 0064(#17) → 0065(#22) → 0068(#27) → 0069(#29) → 0070(이 파일).
+그래서 0069 뒤에 붙는다. 0069 가 먼저 main 에 들어가야 한다.
 
 Revision ID: 0070
-Revises: 0063
+Revises: 0069
 """
 import sqlalchemy as sa
 from alembic import op
 
 revision = "0070"
-down_revision = "0063"
+down_revision = "0069"
 
 
 def upgrade() -> None:
