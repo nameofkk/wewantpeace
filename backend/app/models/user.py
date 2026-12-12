@@ -150,3 +150,5 @@ class UserPreference(Base):
     intent: Mapped[str] = mapped_column(String(16), nullable=False, default="general")
     home_country: Mapped[str] = mapped_column(String(4), nullable=False, server_default="")
     notify_engagement: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true", default=True)
+    # 매일판 메일(Pro 이상) 받기를 켠 시각. None = 안 받음. 플랜이 free 로 내려가면 이 값은 두고 발송만 멈춘다 (0069)
+    daily_edition_at: Mapped[datetime | None] = mapped_column(TIMESTAMP(timezone=True), nullable=True)
