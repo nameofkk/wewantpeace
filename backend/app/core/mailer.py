@@ -40,6 +40,40 @@ def subscriber_unsubscribe_urls(token: str) -> dict:
             "one_click": f"{API}/briefs/unsubscribe/one-click?token={token}"}
 
 
+AD_PREFIX = "(광고)"
+
+
+def ad_subject(subject: str, lang: str = "ko") -> str:
+    """광고성 메일 제목. 정보통신망법 시행령 별표 6: 전자우편은 제목이 시작되는 부분에 (광고)를 표시.
+
+    한국어 메일에만 붙인다 (영어판은 해외 수신자용). 이미 붙어 있으면 그대로.
+    """
+    s = subject.strip()
+    if lang != "ko" or s.startswith(AD_PREFIX):
+        return s
+    return f"{AD_PREFIX} {s}"
+
+
+def sender_info() -> dict:
+    """광고성 메일 본문에 밝힐 전송자 정보 (별표 6: 명칭·전자우편주소·전화번호·주소).
+
+    전화번호·주소는 저장소에 없어서 환경변수로 받는다 (MAIL_SENDER_PHONE, MAIL_SENDER_ADDRESS).
+    비어 있으면 메일에 그 줄을 빼고 보낸다.
+    """
+    return {
+        "name": "WeWantPeace",
+        "email": os.getenv("MAIL_SENDER_EMAIL", "noreply@wewantpeace.live"),
+        "phone": os.getenv("MAIL_SENDER_PHONE", "").strip(),
+        "address": os.getenv("MAIL_SENDER_ADDRESS", "").strip(),
+    }
+
+
+def sender_info_line() -> str:
+    """'WeWantPeace · 메일 · 전화 · 주소' 한 줄 (비어 있는 칸은 뺀다)."""
+    i = sender_info()
+    return " · ".join(x for x in (i["name"], i["email"], i["phone"], i["address"]) if x)
+
+
 def one_click_headers(one_click_url: str) -> dict:
     """원클릭 수신거부 두 헤더 (RFC 8058, Google 발신자 가이드라인)."""
     return {"List-Unsubscribe": f"<{one_click_url}>",

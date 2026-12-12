@@ -2159,13 +2159,15 @@ class SendEmailBody(BaseModel):
 
 def _unsubscribe_footer(page_url: str) -> str:
     """관리자 자유 HTML 메일 바닥에 붙는 수신거부 안내 (정보통신망법 제50조 4항: 수신거부 방법 명시)."""
+    from backend.app.core.mailer import sender_info_line
     u = html_lib.escape(page_url, quote=True)
+    sender = html_lib.escape(sender_info_line())
     return (
         '<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #ddd;font-size:12px;color:#888;">'
-        "WeWantPeace 마케팅 수신에 동의하셔서 보내 드린 메일입니다. "
+        "WeWantPeace 마케팅 수신에 동의하셔서 보내 드린 광고성 메일입니다. "
         f'<a href="{u}" style="color:#888;">수신거부</a><br>'
         "You received this because you opted in to WeWantPeace emails. "
-        f'<a href="{u}" style="color:#888;">Unsubscribe</a></p>'
+        f'<a href="{u}" style="color:#888;">Unsubscribe</a><br>{sender}</p>'
     )
 
 
@@ -2204,11 +2206,12 @@ async def send_marketing_email(
     # 발송
     try:
         # 광고성 메일이라 사람마다 수신거부 링크(본문 바닥)와 원클릭 수신거부 헤더를 붙인다.
-        from backend.app.core.mailer import member_unsubscribe_urls, one_click_headers
+        from backend.app.core.mailer import ad_subject, member_unsubscribe_urls, one_click_headers
+        subject = ad_subject(body.subject, "ko")  # 마케팅 메일: 제목 앞 (광고) (시행령 별표 6)
         recipients = []
         for row in rows:
             urls = member_unsubscribe_urls(row.id)
-            recipients.append((row.email, body.subject, body.body + _unsubscribe_footer(urls["page"]),
+            recipients.append((row.email, subject, body.body + _unsubscribe_footer(urls["page"]),
                                one_click_headers(urls["one_click"])))
         result = _send_email_bulk(recipients)
         sent = result["sent"]
