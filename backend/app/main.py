@@ -25,6 +25,7 @@ from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
 from backend.app.routers import translations as translations_router
 from backend.app.routers import live as live_router
+from backend.app.routers import conflict as conflict_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -303,6 +304,7 @@ app.include_router(briefs_router.router)
 app.include_router(status_router.router)
 app.include_router(translations_router.router)
 app.include_router(live_router.router)
+app.include_router(conflict_router.router)
 
 
 @app.get("/livez")
