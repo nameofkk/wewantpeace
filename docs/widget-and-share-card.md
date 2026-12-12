@@ -69,5 +69,19 @@ PRD와 다른 점
 3. 카카오톡 전용 버튼은 붙이지 않기로 결정(휴대폰 기본 공유 창에 카카오톡이 이미 나온다).
 4. `scripts/generate_og_image.py`는 오래된 스크립트로, 다시 돌리면 "195 Countries", "Spike Alert"가 들어간
    예전 이미지로 덮어쓴다. 돌리지 말 것(지우거나 새 디자인으로 바꾸는 것도 원래 세션 판단).
-5. 추천 보상: 서버(`backend/app/routers/auth.py`)는 추천 1명마다 추천인에게 Pro 7일(최대 30일).
-   PRD는 "3명 추천 시 Pro 1개월". 규칙을 바꿀지 따로 정해야 한다.
+5. 추천 보상: PRD대로 바꿨다(아래 4장).
+
+## 4. 친구 추천 보상: "3명 추천 시 Pro 1개월" (이번 PR에서 서버 변경)
+
+- 추천인: 친구 3명이 가입할 때마다 Pro 30일. 1~2명일 때는 보상 없이 진행 중. 남은 추천 Pro는 최대 90일까지만 쌓인다.
+- 가입한 친구: 지금처럼 바로 Pro 7일.
+- 예전 규칙(1명당 7일, `reward_type='pro_7d'`)으로 이미 준 보상은 그대로 두고, 새 규칙은 `pro_30d_per_3` 줄만 센다.
+- 같은 사용자가 `/auth/register`를 다시 불러도 추천을 두 번 세지 않는다.
+- DB 변경 없음(기존 `referral_rewards` 표 그대로).
+- `GET /me/referral` 응답에 `progress` 추가: `{"invites_per_reward":3,"reward_days":30,"toward_next":1,"remaining_for_next":2}`.
+
+원래 세션이 고칠 화면 문구 (`frontend/lib/i18n.ts`, `settings/referral/page.tsx`) — 서버 변경과 같이 배포해야 문구가 맞는다
+- `referral_subtitle` ko "친구를 초대하면 양쪽 모두 Pro 7일이 제공됩니다" → "친구 3명이 가입하면 Pro 1개월, 가입한 친구는 Pro 7일"
+  / en "Both you and your friend get 7 days of Pro" → "Get 1 month of Pro for every 3 friends who join. Your friends get 7 days."
+- `referral_reward_given` "Pro 7일 지급됨"은 `reward_type`이 `pro_7d`인 예전 줄에만. `pro_30d_per_3` 줄은 "1개월 보상에 포함됨" / "Counted toward 1 month of Pro".
+- `referral_reward_pending` "보상 대기 중" → 진행 막대: `progress.toward_next`/3, "2명 더 초대하면 Pro 1개월" / "Invite 2 more friends for 1 month of Pro".
