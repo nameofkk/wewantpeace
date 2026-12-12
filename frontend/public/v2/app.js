@@ -182,8 +182,17 @@ $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r;if(d>maxDays()){lockT(d===30?'30 days of history is part of Pro.':'90 days of history is part of Pro+.');shake(r);return}if(r.getAttribute('aria-pressed')==='true')return;$('#tm').style.setProperty('--i',r.dataset.n);$$('#tm button').forEach(b=>b.setAttribute('aria-pressed',b===r));setRange(d);toast(d?`The globe now shows ${d} days: ${OLD.length} older ${OLD.length===1?'story':'stories'} came back.`:'Back to today: the globe shows the last 24 hours.',{ic:'ok',link:HK.cabin?['See the globe','#window']:null})}});
 const maxDays=()=>AU.plan==='plus'?90:AU.plan==='pro'?30:7;
 /* the guard lifts and closes; like a real guarded switch, closing it pushes the switch back to off */
-const guardT=gd=>{const up=!gd.classList.contains('up'),cv=gd.querySelector('.cover'),g=gd.querySelector('.tg');gd.classList.toggle('up',up);clearTimeout(gd._t);gd._t=setTimeout(()=>cv.classList.toggle('in',up),RM?0:up?105:35);cv.setAttribute('aria-expanded',up);cv.setAttribute('aria-label',up?'Close the cover':'Lift the cover');
+const guardT=gd=>{const up=!gd.classList.contains('up'),cv=gd.querySelector('.cover'),g=gd.querySelector('.tg');gd.classList.toggle('up',up);lidT(gd,up);cv.setAttribute('aria-expanded',up);cv.setAttribute('aria-label',up?'Close the cover':'Lift the cover');
  if(!up&&g.getAttribute('aria-checked')==='true'){g.setAttribute('aria-checked','false');toast('Cover closed, so fast alerts are off. Only verified changes reach you.',{ic:'info'})}};
+/* the lid swings about its top hinge. Opening, its free edge only ever rises (a mild perspective, eye level with the switch) and a spring
+   snaps it onto its stop just past upright with a small overshoot; closing, it drops shut and bounces once off the base.
+   The outside darkens as it turns away from the ceiling lamp, the hollow inside shows past 90 degrees, and its shadow falls above the hinge */
+const lidT=(gd,up)=>{const cv=gd.querySelector('.cover');cancelAnimationFrame(gd._raf);const a0=gd._a||0,a1=up?106:0,t0=performance.now(),D=up?360:250;
+ const eo=t=>{const c=1.5;t-=1;return t*t*((c+1)*t+c)+1},ei=t=>t<.8?Math.pow(t/.8,3):1-.035*Math.sin((t-.8)/.2*Math.PI);
+ const put=a=>{gd._a=a;const r=a*Math.PI/180,inn=a>90;cv.style.transform=`rotateX(${(-a).toFixed(2)}deg)`;cv.classList.toggle('in',inn);
+  cv.style.setProperty('--sh',(inn?.3*(1-(a-90)/90):.55*Math.sin(r)).toFixed(3));gd.style.setProperty('--lift',Math.sin(Math.min(Math.max(r,0),Math.PI/2)).toFixed(3))};
+ if(RM){put(a1);return}
+ const step=now=>{const t=Math.min(1,(now-t0)/D);put(a0+(a1-a0)*(up?eo(t):ei(t)));if(t<1)gd._raf=requestAnimationFrame(step)};gd._raf=requestAnimationFrame(step)};
 const OLD=S.filter(s=>!recent(s));
 {const days=[];for(let k=6;k>=0;k--){const d=new Date(CAP-k*864e5),key=d.toISOString().slice(0,10);days.push({d,L:S.filter(s=>s.t.slice(0,10)===key)})}const mx=Math.max(1,...days.map(x=>x.L.length));
  $('#tmDays').innerHTML=`<div class="dbar" role="img" aria-label="Stories by day of their latest report: ${days.map(x=>x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+x.L.length).join(', ')}">${days.map((x,i)=>`<div title="${esc(x.L.map(s=>s.place).join(', ')||'No stories')}"><span class="num">${x.L.length}</span><i style="height:max(2px,calc(var(--bh,72px) * ${(x.L.length/mx).toFixed(3)}));opacity:${i===6?1:.5}"></i><small>${x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small></div>`).join('')}</div>`}
@@ -245,28 +254,28 @@ const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.mat
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;paperOn=true;document.body.classList.add('paper');markKeys();P.classList.add('on');
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);
  mk('fr');mk('fb');F.className='pfr q0';void F.offsetWidth;
  requestAnimationFrame(()=>{F.classList.add('q1');
-  F._t1=setTimeout(()=>F.classList.add('q2'),500);
-  F._t2=setTimeout(()=>F.classList.add('q3'),500+560);
-  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},500+560+600);
-  F._t4=setTimeout(()=>F.classList.remove('settle'),500+560+600+1300)})};
+  F._t1=setTimeout(()=>F.classList.add('q2'),300);
+  F._t2=setTimeout(()=>F.classList.add('q3'),300+330);
+  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},300+330+360);
+  F._t4=setTimeout(()=>F.classList.remove('settle'),300+330+360+900)})};
 $('#ppr').addEventListener('scroll',()=>{const F=$('#pfr');F.classList.add('rd');clearTimeout(F._rd);F._rd=setTimeout(()=>F.classList.remove('rd'),1800)},{passive:true});
-const closePaper=()=>{if(!paperOn)return;paperOn=false;document.body.classList.remove('paper');$('#paper').classList.remove('on');markKeys()};
+const closePaper=()=>{if(!paperOn)return;paperOn=false;document.body.classList.remove('reading');$('#paper').classList.remove('on');markKeys()};
 /* leaving the paper: it folds back up the way it opened (bottom half, then right half) and slides back down past the bottom edge it came from, then the camera moves on */
 const foldPaper=cb=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');paperOn=false;markKeys();P.classList.add('closing');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());
- const end=()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());P.classList.remove('on','closing');document.body.classList.remove('paper');F.className='pfr q0';markKeys();cb&&cb()};
+ const end=()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());P.classList.remove('on','closing');document.body.classList.remove('reading');F.className='pfr q0';markKeys();cb&&cb()};
  if(RM){end();return}
  F.className='pfr q3 rv';mkFlap(F,pr,'fr');mkFlap(F,pr,'fb');void F.offsetWidth;
  requestAnimationFrame(()=>{F.className='pfr q2 rv';
-  F._t1=setTimeout(()=>F.className='pfr q1 rv',380);
-  F._t2=setTimeout(()=>F.className='pfr q0 rv',380+340);
-  F._t3=setTimeout(end,380+340+470)})};
+  F._t1=setTimeout(()=>F.className='pfr q1 rv',240);
+  F._t2=setTimeout(()=>F.className='pfr q0 rv',240+220);
+  F._t3=setTimeout(end,240+220+300)})};
 /* where the paper was opened from, so back returns there */
 let lastHash=null,papFrom='window',papBack=false;addEventListener('hashchange',e=>{lastHash=new URL(e.oldURL).hash});
 const PBACK={window:'Back to the globe',board:'Back to the board',console:'Back to the console',shelf:'Back to the shelf',home:'Back'};
@@ -735,7 +744,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
  const bolts=new T.InstancedMesh(new T.CylinderGeometry(.03,.03,.035,6),frameM,16),wash=new T.InstancedMesh(new T.CylinderGeometry(.044,.044,.008,24),frameM,16);const M=new T.Matrix4(),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);for(let i=0;i<16;i++){const a=i*Math.PI/8;M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.31),q,new T.Vector3(1,1,1));bolts.setMatrixAt(i,M);M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.295),q,new T.Vector3(1,1,1));wash.setMatrixAt(i,M)}cabin.add(bolts,wash);
  /* the rubber seal between frame and pane */
  {const gk=oct(RW+.03,0,WY);gk.holes.push(octP(RW-.012,0,WY));const gm=new T.Mesh(new T.ExtrudeGeometry(gk,{depth:.04,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:2}),rubberM);gm.position.z=CZ0+.03;cabin.add(gm)}
- /* engraved placard on the lower-left frame face, the way station windows are labelled */
+ /* engraved placard on the lower-left frame face, the way station windows are labelled; set high on the face so the console below never covers it */
  {const pc=cvTex(512,g=>{g.fillStyle='#14171b';g.fillRect(0,96,512,320);g.fillStyle=g.createPattern(MAT.brushed(256,64,500),'repeat');g.fillRect(0,96,512,320);
    g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=3;g.strokeRect(6,102,500,308);g.fillStyle='rgba(236,240,244,.92)';g.font='600 60px Inter,system-ui,sans-serif';g.fillText('WINDOW  W1',36,192);
    g.font='500 30px Inter,system-ui,sans-serif';g.fillStyle='rgba(236,240,244,.8)';g.fillText('SCRATCH PANE INSTALLED',36,264);g.fillText('CLEAN WITH LENS TISSUE ONLY',36,310);
@@ -743,7 +752,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
    for(const[x,y]of[[24,118],[488,118],[24,392],[488,392]]){const r=g.createRadialGradient(x-2,y-2,1,x,y,9);r.addColorStop(0,'#e8ebee');r.addColorStop(1,'#4a5058');g.fillStyle=r;g.beginPath();g.arc(x,y,8,0,7);g.fill()}});
   if(T.sRGBEncoding)pc.encoding=T.sRGBEncoding;
   const pl=new T.Mesh(new T.PlaneGeometry(.33,.33),new T.MeshStandardMaterial({map:pc,transparent:true,roughness:.5,metalness:.3}));const d=(RW+.12)*Math.cos(Math.PI/8),a=5*Math.PI/4;
-  pl.position.set(Math.cos(a)*d-.707*.3,WY+Math.sin(a)*d+.707*.3,CZ0+.318);pl.rotation.z=Math.PI/4;cabin.add(pl)}
+  pl.position.set(Math.cos(a)*d-.707*.47,WY+Math.sin(a)*d+.707*.47,CZ0+.318);pl.rotation.z=Math.PI/4;cabin.add(pl)}
  /* a blue anodized handrail beside the window, worn bare where hands grab it */
  {const hm=new T.MeshStandardMaterial({color:0x3f6fae,roughness:.38,metalness:.55}),bare=new T.MeshStandardMaterial({color:0xb9c2cc,roughness:.3,metalness:.85}),sm=new T.MeshStandardMaterial({color:0x9aa3ad,roughness:.4,metalness:.8});
   for(const sx of[-1,1]){const x=sx*1.74,rail=new T.Group();const top=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm),mid=new T.Mesh(new T.CylinderGeometry(.031,.031,.26,16),bare),bot=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm);
@@ -799,7 +808,14 @@ const layout=()=>{mob=innerWidth<900;const R=fitRect(),rw=R.r-R.l,rh=R.b-R.t;
   else{el.classList.remove('m');if(k==='access'){px=1000;ph=620}else{px=clamp(Math.round(rw),960,1320);ph=k==='board'?clamp(Math.round(rh),600,Math.min(800,Math.round(px*.74))):k==='console'?clamp(Math.round(rh),520,Math.round(px*.575)):0}A.mw=A.w}
   el.style.width=px+'px';el.style.height=ph?ph+'px':'';A.px=px;el.classList.toggle('short',k==='console'&&!mob&&ph<700);
   if(!objs[k]){const o=new T.CSS3DObject(el);o.position.copy(A.pos);o.rotation.set(...A.rot);el.classList.add('wall');sc.add(o);objs[k]=o}
-  objs[k].scale.setScalar(A.mw/px)}};
+  A.ph=0;objs[k].scale.setScalar(A.mw/px)}};
+/* a panel shows in 3D whenever any part of it is on screen. The outline is clipped where it passes behind the eye (as the browser does when it draws it), so a side wall half behind you during a turn still shows */
+const WV=[0,1,2,3].map(()=>new T.Vector3()),WP=new T.Vector3(),WC=[[-1,1],[1,1],[1,-1],[-1,-1]];
+const wallVis=()=>{for(const k in objs){const o=objs[k],el=o.element;if(!o.parent)continue;const A=WALL[k];if(!A.ph)A.ph=el.offsetHeight;const w=A.px/2,h=A.ph/2,N=-.05;
+  for(let i=0;i<4;i++)WV[i].set(WC[i][0]*w,WC[i][1]*h,0).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
+  let x0=9,x1=-9,y0=9,y1=-9,n=0;const add=(x,y,z)=>{WP.set(x,y,z).applyMatrix4(cam.projectionMatrix);x0=Math.min(x0,WP.x);x1=Math.max(x1,WP.x);y0=Math.min(y0,WP.y);y1=Math.max(y1,WP.y);n++};
+  for(let i=0;i<4;i++){const a=WV[i],b=WV[(i+1)%4];if(a.z<=N)add(a.x,a.y,a.z);if((a.z<=N)!==(b.z<=N)){const t=(N-a.z)/(b.z-a.z);add(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,N)}}
+  const ok=n>0&&x1>-1&&x0<1&&y1>-1&&y0<1;if(ok!==!!el._iv){el._iv=ok;el.classList.toggle('idle',ok)}}};
 const keepScroll=el=>[el,...el.querySelectorAll('.pb,.tmain')].map(e=>[e,e.scrollTop]);
 const settle=()=>{if(mode!=='cabin'||view==='window'||tw||flatK)return;const k=view,o=objs[k];if(!o||!o.parent)return;const el=WALL[k].el,w=el.offsetWidth,h=el.offsetHeight;
  applyCam();sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);let x0=1e9,y0=1e9,x1=-1e9;
@@ -1099,7 +1115,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
- drawLabels();drawWF();placeCard();warUpd(t,dt);placeEv();drawRing();rd.render(sc,cam);if(mode==='cabin'){css.render(sc,cam);amb(t)}});
+ drawLabels();drawWF();placeCard();warUpd(t,dt);placeEv();drawRing();rd.render(sc,cam);if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
 cam.aspect=innerWidth/innerHeight;size();route();onScroll();measure();
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */
@@ -1112,7 +1128,7 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  let px=0,py=0,pt=-1e9,cx=null,cy=null,last=0;const els=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;pt=performance.now()}},{passive:true});
  const tick=t=>{requestAnimationFrame(tick);if(t-last<70||document.hidden)return;last=t;
-  for(const w of WL){const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||getComputedStyle(w).visibility==='hidden')continue;
+  for(const w of WL){const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||!w.classList.contains('on'))continue;
    let tx,ty;if(t-pt<2500&&px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom){tx=px;ty=py}
    else{const k=RM.matches?0:t/1000;tx=r.left+r.width*(.32+.2*Math.sin(k*.19));ty=r.top+Math.min(r.height,innerHeight)*(.16+.1*Math.sin(k*.13+1))}
    if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
