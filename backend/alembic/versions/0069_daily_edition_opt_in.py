@@ -6,18 +6,18 @@
 
 주의
 - backend 컨테이너는 시작할 때 alembic upgrade head 를 돌리므로, main 에 들어가 배포되는 순간 운영 DB 에 반영된다.
-- 번호 0069 는 코디네이터가 이 작업에 배정한 번호다. down_revision 은 합치는 시점에 main 의 마지막 번호로
-  맞춰야 한다 (지금은 PR #22 의 0065 를 가리킨다. 0066~0068 이 먼저 들어가면 그 마지막 것으로 바꾼다).
+- 번호 0069 는 코디네이터가 이 작업에 배정한 번호다. 0068(검증 커뮤니티, PR #27) 다음에 합쳐야 한다.
+  합치는 시점에 main 의 마지막 번호가 다르면 down_revision 을 그 번호로 맞춘다.
 
 Revision ID: 0069
-Revises: 0065
+Revises: 0068
 """
 import sqlalchemy as sa
 from alembic import op
 from sqlalchemy import inspect
 
 revision = "0069"
-down_revision = "0065"
+down_revision = "0068"
 
 TABLE = "user_preferences"
 COLUMN = "daily_edition_at"
