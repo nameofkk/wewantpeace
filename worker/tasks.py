@@ -412,6 +412,43 @@ def collect_gdelt(self):
 
 
 @app.task(
+    name="worker.tasks.collect_gdelt_events",
+    queue="collect",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=300,
+)
+def collect_gdelt_events(self):
+    """GDELT 이벤트 15분 파일 → 교전 이벤트 표 (worker/collector/gdelt_events_collector.py).
+
+    여러 매체가 같은 곳을 보도하고, 그 나라에 우리 분쟁 이슈가 있을 때만 '추정' 점으로 넣는다.
+    """
+    _record_heartbeat("collect_gdelt_events")
+
+    async def _run():
+        from worker.collector.gdelt_events_collector import GDELTEventsCollector
+        from backend.app.core.redis import get_redis
+        async with AsyncSessionLocal() as db:
+            try:
+                r = await GDELTEventsCollector().collect(db, get_redis())
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                raise
+        logger.info(
+            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 오류 %s",
+            r.files, r.rows, r.candidates, r.saved, r.updated, r.errors[:3],
+        )
+        return {"files": r.files, "saved": r.saved, "updated": r.updated}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("GDELT 이벤트 수집 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
     name="worker.tasks.collect_acled",
     queue="collect",
     bind=True,
