@@ -347,8 +347,12 @@ def _extract_image_url(entry: dict[str, Any]) -> str | None:
                 continue
             if url.startswith("http"):
                 return url[:1024]
-    # 5. 폴백: 기사 페이지의 og:image 메타 태그
-    return _fetch_og_image(entry.get("link", ""))
+    # 5. 폴백: 기사 페이지의 og:image 메타 태그 — 기본 꺼짐.
+    #    언론사 페이지에서 사진을 긁어 오는 것은 이용 허락이 확인되지 않았다 (worker/media_policy.py)
+    from worker.media_policy import og_image_fallback_enabled
+    if og_image_fallback_enabled():
+        return _fetch_og_image(entry.get("link", ""))
+    return None
 
 
 def _extract_text(entry: dict[str, Any]) -> str:
