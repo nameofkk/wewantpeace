@@ -4613,18 +4613,25 @@ def collect_ucdp(self):
 
     async def _run():
         from worker.collector.ucdp_collector import UCDPCollector
+        from backend.app.core.redis import get_redis
+        redis = get_redis()
         async with AsyncSessionLocal() as db:
             collector = UCDPCollector()
-            results = await collector.collect_all(db)
+            # redis: 쓸 버전 캐시, 버전별 진행 페이지, 이미 넣은 사건 기록
+            results = await collector.collect_all(db, redis=redis)
             total = sum(r.collected for r in results)
             if total > 0:
                 await db.flush()
                 all_ids = []
+                ext_ids = []
                 for r in results:
                     for raw_ev in r.raw_event_ids:
                         if raw_ev.id:
                             all_ids.append(str(raw_ev.id))
+                            ext_ids.append(raw_ev.external_id)
                 await db.commit()
+                await UCDPCollector.remember_external_ids(redis, ext_ids)
+                await UCDPCollector.save_progress(redis, results)
                 for i, raw_id in enumerate(all_ids):
                     process_raw_event.delay(raw_id)
                     # 2026-09-16: 무료 AI 티어(Groq/Gemini) 일일 한도가 실제
@@ -4636,8 +4643,9 @@ def collect_ucdp(self):
                         await asyncio.sleep(1.0)
                 logger.info("UCDP 수집 완료: 총 %d개 → process_raw_event %d개 트리거", total, len(all_ids))
             else:
+                await UCDPCollector.save_progress(redis, results)
                 logger.info("UCDP 수집 완료: 새 이벤트 없음")
-            return {"total_collected": total}
+            return {"total_collected": total, "version": next((r.version for r in results if r.version), "")}
 
     try:
         return run_async(_run())
