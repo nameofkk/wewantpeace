@@ -217,6 +217,7 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .dt small{color:var(--faint);font-size:.85em}
 .dnt{position:absolute;right:.9em;top:2.4em;width:17em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:start;padding:.75em .85em;border-radius:1em;font-size:.82em;background:linear-gradient(rgba(233,238,245,.1),rgba(233,238,245,.1)),#0a0e14;box-shadow:inset 0 0 0 1px rgba(233,238,245,.16),0 .8em 1.6em rgba(0,0,0,.5);color:var(--dim);opacity:0;transform:translateX(30%);transition:opacity .28s ease-out,transform .28s ease-out}
 .dnt b{display:block;color:var(--ink);font-weight:600}
+.dnt .dnb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .dnt.in{opacity:1;transform:none}
 .dock{position:absolute;left:50%;bottom:.55em;transform:translateX(-50%);display:flex;gap:.45em;padding:.4em .5em;border-radius:.9em;background:rgba(233,238,245,.1);box-shadow:inset 0 0 0 1px rgba(233,238,245,.12)}
 .dock i{width:2em;height:2em;border-radius:.55em;background:rgba(233,238,245,.14)}
@@ -237,8 +238,8 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .dix{position:absolute;left:.7em;right:.7em;top:.7em;height:7.4em;border-radius:2.6em;background:#000;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9em;align-items:center;padding:0 1.3em;text-align:left;transform-origin:50% 1.6em;transform:scale(.42,.34);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out}
 .dix.in{transform:none;opacity:1}
 .dix .mglobe{width:3.8em;height:3.8em;box-shadow:none}
-.dix b{display:block;font-size:1.3em;font-weight:600}
-.dix small{display:block;font-size:1.08em;color:rgba(233,238,245,.72)}
+.dix b{display:block;font-size:1.3em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dix small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.08em;color:rgba(233,238,245,.72)}
 .dix .tm2{font-size:1.05em;color:rgba(233,238,245,.6);align-self:start;margin-top:1.7em}
 .lkd{position:relative;margin-top:3.4em;font-size:1.35em;font-weight:500;color:rgba(233,238,245,.86)}
 .lkt{position:relative;font:600 6.2em/1 var(--ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:.05em}
@@ -247,13 +248,13 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .lw3 div{display:flex;justify-content:space-between;gap:.6em;padding:.15em 0}
 .lw3 .h{font-size:.85em;color:rgba(233,238,245,.7)}
 .lwc{width:5.6em;height:5.6em;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle,rgba(4,7,12,.88) 0 57%,transparent 58%),conic-gradient(var(--ink) 0 72deg,rgba(233,238,245,.24) 72deg 360deg)}
-.lwc b{font:600 2em/1 var(--ui)}
-.lwc small{font-size:.9em;color:rgba(233,238,245,.75)}
-.lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(233,238,245,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
+.lwc b{font:600 2em/1.2 var(--ui)}
+.lwc small{font-size:.9em;line-height:1.25;color:rgba(233,238,245,.75)}
+.lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(26,29,34,.66);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
 .lnt .aico{grid-row:span 2;width:3em;height:3em;border-radius:.75em}
 .lnt .t{display:flex;justify-content:space-between;gap:.6em;font-weight:600}
 .lnt .t span{font-weight:400;color:rgba(233,238,245,.65)}
-.lnt p{margin:0;color:rgba(233,238,245,.9)}
+.lnt p{margin:0;color:rgba(233,238,245,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .lkb{position:absolute;bottom:2.3em;width:3.8em;height:3.8em;border-radius:50%;background:rgba(233,238,245,.16)}
 .lkb.l{left:3em}.lkb.r{right:3em}
 .hbar2{position:absolute;left:50%;bottom:.8em;width:9.4em;height:.4em;margin-left:-4.7em;border-radius:.2em;background:rgba(233,238,245,.85)}
@@ -377,13 +378,15 @@ body.reading .hud{display:none!important}
 .tmsl .th::after{content:"";position:absolute;left:50%;top:4px;width:30px;height:22px;margin-left:-15px;border-radius:6px;background:linear-gradient(var(--ink),rgba(233,238,245,.62));box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.25)}
 .tmsl button{height:34px;font-size:13px;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:4px}
 .tmsl button[aria-pressed=true]{color:var(--ink);font-weight:600}
+/* the four stops are fixed quarters of the track; in a narrow panel the labels and their locks shrink so a lock never sits on the next label */
+@container pn (max-width:330px){.tmsl button,.cons.hw .tmsl button{gap:3px;font-size:11.5px;letter-spacing:0}.tmsl .lockic{width:8px;height:10px;margin-left:0}.tmsl .lockic::before{top:-5px;height:5px}}
 .dbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;padding:6px 0 2px}
 .dbar div{display:grid;justify-items:center;gap:4px;font-size:12.5px;color:var(--dim)}
 .dbar i{display:block;width:100%;max-width:26px;background:var(--ink);border-radius:2px}
 .dbar small{color:var(--faint);font-size:12px}
 /* the scope: each story is a dot at the hour of its latest report while the sweep keeps turning */
 .scope .pb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;overflow:hidden}
-.radar{position:relative;width:158px;height:158px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,transparent 0 31%,rgba(233,238,245,.1) 31.4% 32%,transparent 32.4% 63%,rgba(233,238,245,.1) 63.4% 64%,transparent 64.4%),linear-gradient(transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(circle,rgba(233,238,245,.05),rgba(0,0,0,.45));box-shadow:inset 0 0 0 1px rgba(233,238,245,.18),inset 0 0 22px rgba(0,0,0,.8),0 0 0 6px rgba(0,0,0,.35),0 0 0 7px rgba(233,238,245,.08);margin:4px}
+.radar{position:relative;width:var(--rd);height:var(--rd);border-radius:50%;overflow:hidden;background:radial-gradient(circle,transparent 0 31%,rgba(233,238,245,.1) 31.4% 32%,transparent 32.4% 63%,rgba(233,238,245,.1) 63.4% 64%,transparent 64.4%),linear-gradient(transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(circle,rgba(233,238,245,.05),rgba(0,0,0,.45));box-shadow:inset 0 0 0 1px rgba(233,238,245,.18),inset 0 0 22px rgba(0,0,0,.8),0 0 0 6px rgba(0,0,0,.35),0 0 0 7px rgba(233,238,245,.08);margin:4px}
 .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(233,238,245,0) 0deg,rgba(233,238,245,0) 290deg,rgba(233,238,245,.2) 357deg,rgba(233,238,245,.55) 360deg)}
 .blip{position:absolute;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(233,238,245,.7)}
 .blip.w{background:var(--worse);box-shadow:0 0 6px var(--worse)}.blip.e{background:var(--ease);box-shadow:0 0 6px var(--ease)}
@@ -392,6 +395,26 @@ body.reading .hud{display:none!important}
 .rdo b{font:500 28px/1.05 var(--num);color:var(--ink);letter-spacing:-.02em}
 .rdo .lt{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .rdo .lt b{display:block;font:500 14px/1.3 var(--ui);letter-spacing:0;margin-top:2px}
+/* every panel reads its own width: on a small laptop or a phone its header switches to the short label and its rows rearrange, before anything is cut or stacks one word per line */
+.wall .pn{container:pn/inline-size}
+.ph{flex-wrap:wrap;row-gap:2px}
+.ph>b,.ph>span{white-space:nowrap}
+.lbl-s{display:none}
+.pf a{white-space:nowrap}
+@container pn (max-width:330px){.ph .lbl-l{display:none}.ph .lbl-s{display:inline}}
+/* the scope: the dial shrinks before the clock can be cut, and the latest report wraps instead of losing its time */
+.radar{--rd:158px}
+.rdo .lt b>span{display:block}
+.rdo .lt b .lo{font-weight:400;color:var(--dim)}
+.rdo .lt .num{white-space:nowrap}
+@container pn (max-width:400px){.scope .ph .lbl-l{display:none}.scope .ph .lbl-s{display:inline}.scope .pb{gap:14px}.scope .radar{--rd:124px}.cons.hw .scope .rdo>b{font-size:25px;padding:6px 8px 4px}.cons.hw .scope .rdo>b::before{left:8px;top:6px}}
+@container pn (max-width:330px){.scope .radar{--rd:104px}.cons.hw .scope .rdo>b{font-size:22px}}
+/* Following: when the column is narrow the headline gets its own line under the name, instead of one word per line beside the chart */
+.row3{grid-template-areas:"n t s u" "h t s u";row-gap:1px}
+.row3>.fn{grid-area:n}.row3>.ft{grid-area:t}.row3>.spk{grid-area:s}.row3>.uf{grid-area:u}.row3>small{grid-area:h}
+@container pn (max-width:330px){.row3{grid-template-columns:minmax(0,1fr) auto 52px 28px;grid-template-areas:"n t s u" "h h h h";row-gap:3px}.row3>.spk{width:52px}}
+/* ranking: a narrow column keeps the place name on one line by giving the chart and numbers less room */
+@container pn (max-width:330px){.rk{grid-template-columns:14px minmax(0,1fr) 26px 44px 32px;gap:8px;font-size:13.5px}.rk .spk{width:44px}}
 #aUp{position:absolute;left:50%;bottom:18px;z-index:3;transform:translateX(-50%);width:min(560px,80%);margin:0;background:linear-gradient(rgba(233,238,245,.06),rgba(233,238,245,.06)),#0a0e14;box-shadow:0 12px 26px rgba(0,0,0,.65)}
 /* shelf: the devices it lives on, standing on a lit shelf */
 .shelf{width:1200px;display:grid;grid-template-columns:1.5fr .7fr .9fr;align-items:end;gap:0 28px;padding:22px 24px 24px}
@@ -528,7 +551,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ptab thead th.pro{background:linear-gradient(rgba(233,238,245,.06),rgba(233,238,245,.045)),var(--bg);border-radius:12px 12px 0 0;box-shadow:inset 0 1px 0 var(--ink)}
 .pnm{display:flex;align-items:center;gap:8px;font:400 24px/1.1 var(--head)}
 .tag{font:600 11.5px var(--ui);padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
-.pr2{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px;white-space:nowrap}
+.pr2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin:8px 0 2px;white-space:nowrap}
 .roll{position:relative;display:inline-grid;overflow:hidden;font:500 28px/1.15 var(--num);letter-spacing:-.03em}
 .roll span{grid-area:1/1;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s ease-out}
 .roll .out{transform:translateY(-75%);opacity:0}
@@ -646,6 +669,16 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .c-side{grid-column:6/7;grid-row:1}
 .c-b1{grid-column:1/3}.c-b2{grid-column:3/5}.c-b3{grid-column:5/7}
 .c-b1,.c-b2,.c-b3{grid-row:2;margin-top:16px;padding-top:12px;border-top:1px solid var(--ni)}
+/* a small laptop: six columns would leave 150px side columns (eleven letters a line), so the lead and the side story share the top and the brief moves under them */
+@media(min-width:900px) and (max-width:1180px){
+ .ng>.c-lead{grid-column:1/5;grid-row:1;padding-left:0;border-left:0}
+ .ng>.c-side{grid-column:5/7;grid-row:1}
+ .ng>.c-news{grid-column:1/3;grid-row:2;margin-top:16px;padding-top:12px;border-top:1px solid var(--ni)}
+ .ng>.c-b1{grid-column:3/5;grid-row:2;padding-left:13px;border-left:1px solid var(--nh)}
+ .ng>.c-b2{grid-column:5/7;grid-row:2;padding-right:0}
+ .ng>.c-b3{grid-column:1/-1;grid-row:3;padding-left:0;border-left:0}
+ .paper .ng>.pnone{grid-row:4}
+}
 .ng>.pnone{grid-column:1/-1;grid-row:3;border:0;padding:16px 0;font:16px/1.5 var(--nbody)}
 .pst{cursor:pointer}
 .pst:hover h2,.pst:hover h3,.wn:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -664,6 +697,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ncr{display:block;margin-top:1px;text-align:right;font:600 13px/1.2 var(--nsans);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--nm)}
 .ncols{columns:3 170px;column-gap:26px;column-rule:1px solid var(--nh)}
 .ncols p,.nbody{margin:0 0 9px;text-align:left;hyphens:auto;text-wrap:pretty}
+.ndl .nd{white-space:nowrap}
 .ndl{font:700 15px/1 var(--nsans);font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--ni);margin-right:2px}
 .ng .nmeta{display:grid;gap:2px;margin:0 0 8px;font:12.5px/1.4 var(--nsans);color:var(--nm);text-align:left}
 .nmeta b{color:var(--ni)}
@@ -783,8 +817,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m .lamp,.wall.m .lamps{margin-left:0}
 .wall.m .tkr{height:36px}
 .wall.m .scope .pb{grid-template-columns:auto minmax(0,1fr)}
-.wall.m .radar{width:132px;height:132px}
-.wall.m .rdo b{font-size:24px}
+.wall.m .radar{--rd:132px}
+.wall.m .rdo>b{font-size:24px}
 .wall.m #aUp{position:sticky;left:auto;bottom:0;transform:none;width:auto}
 .wall.m .dv{justify-content:center}
 .wall.m .plank{margin:0 -4px 4px}
@@ -1209,6 +1243,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 @media(max-width:1100px){.st{width:min(350px,33vw)}}
 @media(max-width:899.98px){
  .rail{display:none!important}
+ /* plan buttons take their short label below 900px: the long ones cannot wrap and would push the table wider than a tablet */
+ .ptab thead .btn .lbl-l{display:none}.ptab thead .btn .lbl-s{display:inline}
  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;gap:6px;justify-content:center;padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));border-top:1px solid rgba(233,238,245,.12);background:linear-gradient(rgba(233,238,245,.05),rgba(233,238,245,.015)),#070a0f;box-shadow:inset 0 1px 0 rgba(233,238,245,.06)}
  .tabs .key{flex:1 1 0;width:auto;max-width:78px;height:50px;gap:4px;font-size:10.5px;border-radius:10px}
  .tabs .key svg{width:20px;height:20px}
@@ -1265,7 +1301,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .roll{font-size:20px}
  .pr2{flex-wrap:wrap;white-space:normal}
  .per{font-size:11.5px;min-height:4em}
- .ptab thead .btn{height:34px;padding:0 6px;font-size:12px;white-space:normal;text-align:center}
+ .ptab thead .btn{height:34px;padding:0 6px;font-size:12px;white-space:nowrap;text-align:center}
+ .ptab thead .btn .lbl-l,.per .lbl-l{display:none}.ptab thead .btn .lbl-s,.per .lbl-s{display:inline}
  .team{grid-template-columns:1fr}
 }
 @media(max-width:360px){.hnav a{padding:0 8px;font-size:13px}.st .hint,.xs-hide{display:none}#suBtn{padding:0 10px}
@@ -1543,11 +1580,18 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 @media(prefers-reduced-motion:reduce){.fly{display:none}}
 
 .btn.solid[aria-disabled=true]{background:transparent;color:var(--ink);border-color:var(--line2);box-shadow:none}
-.cons.short{--bh:34px}
+.cons.short{--bh:34px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+/* on a short laptop screen both console rows share the height, and the dial sizes itself to the room it has */
+.cons.short .scope .pb{container:scopeb/size;padding-top:6px;padding-bottom:8px}
+.cons.short .scope .radar{width:min(var(--rd),100cqh);height:min(var(--rd),100cqh)}
+.cons.short .rdo>span:nth-of-type(2){display:none}
+.cons.short .rdo .lt{margin-top:4px;padding-top:6px}
 .cons.short .tmsl{margin:0 0 4px}
 .cons.short .upsell{flex-wrap:nowrap;margin-top:6px;padding:6px 8px}
 .cons.short .upsell span{font-size:12.5px;line-height:1.35}
 .cons.short .upsell .btn{flex:none}
+/* a narrow column puts the offer's sentence on its own lines and the button under it, instead of four words a line beside the button */
+@container pn (max-width:330px){.cons.short .upsell,.upsell{flex-wrap:wrap}.upsell>span{flex:1 1 100%}}
 
 /* confirmed-changes strip, set into the top bar like a recessed cockpit readout */
 .tkx{display:none}
@@ -1815,8 +1859,8 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
  <table class="ptab">
   <thead><tr><th scope="col">Compare plans</th>
-   <th scope="col"><div class="pnm">Free</div><div class="pr2"><span class="roll"><span>$0</span></span></div><span class="per">For everyone, no card needed</span><a class="btn" id="freeCta" href="#signup">Create a free account</a></th>
-   <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup">Start 7-day free trial</a></th>
+   <th scope="col"><div class="pnm">Free</div><div class="pr2"><span class="roll"><span>$0</span></span></div><span class="per">For everyone, no card needed</span><a class="btn" id="freeCta" href="#signup"><span class="lbl-l">Create a free account</span><span class="lbl-s">Sign up free</span></a></th>
+   <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup"><span class="lbl-l">Start 7-day free trial</span><span class="lbl-s">Try 7 days free</span></a></th>
    <th scope="col"><div class="pnm">Pro+</div><div class="pr2"><span class="roll" data-pk="9.99|89.99|199.99"><span>$9.99</span></span><span class="pu">a month</span></div><span class="per" data-per="7.50"></span><a class="btn" id="plusCta" href="#signup">Choose Pro+</a></th></tr></thead>
   <tbody>
    <tr class="grp"><th colspan="4" scope="colgroup">Free for everyone</th></tr>
@@ -1885,7 +1929,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <div class="flt" role="group" aria-label="Filter"><input class="q" id="q" type="search" placeholder="Search places or topics" aria-label="Search the brief" autocomplete="off"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="worse" aria-pressed="false">Getting worse</button><button class="chip" data-f="ease" aria-pressed="false">Easing</button><button class="chip" data-f="u" aria-pressed="false">Unconfirmed</button></div>
    <div class="pb" id="brief"><div class="empty">Loading the brief</div></div><div class="pf"><a href="#list">Read the whole brief in today's paper</a></div></div>
   <div class="pn bFol"><div class="ph"><b>Following</b><span class="num" id="fCount"></span></div><div class="pb" id="follow"></div><div class="pf" id="fNote">Lines show 7 days; 30-day lines come with Pro.</div></div>
-  <div class="pn bRk"><div class="ph"><b>Most verified reporting</b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
+  <div class="pn bRk"><div class="ph"><b><span class="lbl-l">Most verified reporting</span><span class="lbl-s">Most verified</span></b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
   <div class="pn bFx"><div class="ph"><b>Corrections</b><span>Public log</span></div><div class="pb" id="fixes"></div></div>
   <div class="pn bCo"><div class="ph"><b>Collection</b><span>Live status</span></div><div class="pb"><dl class="kv" id="coll"></dl></div><div class="pf">Read from api.wewantpeace.live/health at <span class="num" id="hlT">21:20</span> UTC</div></div>
  </div>
@@ -1896,11 +1940,11 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <div class="tmsl" id="tm" role="group" aria-label="History range" style="--i:0"><span class="th" aria-hidden="true"></span><button aria-pressed="true" data-r="0" data-n="0">Today</button><button aria-pressed="false" data-r="7" data-n="1">7 days</button><button aria-pressed="false" data-r="30" data-n="2">30 days <span class="lockic"></span></button><button aria-pressed="false" data-r="90" data-n="3">90 days <span class="lockic"></span></button></div>
    <div id="tmNote" class="empty" style="padding:2px 0 8px"></div>
    <div id="tmDays"></div></div></div>
-  <div class="pn scope"><div class="ph"><b>Scope</b><span>Each dot is a story, at the hour of its latest report</span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
+  <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
   <div class="pn"><div class="ph"><b>Email</b><span>English</span></div><div class="pb">
    <div class="sw"><span>Weekly English brief<small>Sundays: what got worse or eased, and your countries. Free</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Sundays, in English." data-off="Weekly brief off. You can turn it back on here any time."></button></div>
    <div class="sw"><span>Daily edition<small>Every morning at 07:00 UTC. Pro</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 UTC." data-off="Daily edition off."></button></div></div></div>
-  <div class="pn"><div class="ph"><b>Next alert, preview</b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro lets you set your own rules.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
+  <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro lets you set your own rules.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
   <div class="whead"><h2>Shelf</h2><div class="m"><span>Where the globe goes with you</span></div></div>
@@ -2037,6 +2081,8 @@ const recent=s=>CAP-new Date(s.t)<864e5;
 const BRIEF=S.filter(s=>s.ver&&recent(s)).sort((a,b)=>b.n-a.n||new Date(b.t)-new Date(a.t)).slice(0,5),WAIT=S.filter(s=>!s.ver&&recent(s)),EXTRA=S.filter(s=>s.ver&&recent(s)&&!BRIEF.includes(s));
 const hid=new Set();let rng=0;const shown=i=>(rng>0||recent(S[i]))&&!hid.has(S[i].topic);
 const COL={worse:'#ff6b57',ease:'#5fd39a',flat:'#e9eef5'};
+/* a long label and a short one; the short one shows where the column is narrow */
+const L2=(l,s)=>`<span class="lbl-l">${l}</span><span class="lbl-s">${s}</span>`;
 const spk=a=>{if(!a||a.length<2)return'<svg class="spk"></svg>';const W=74,H=22,lo=Math.min(...a),hi=Math.max(...a),sp=hi-lo||1;return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${a.map((v,i)=>(i/(a.length-1)*W).toFixed(1)+' '+(H-(v-lo)/sp*H).toFixed(1)).join('L')}"/></svg>`};
 const lab=s=>s.ver?`<span class="lbl v">Verified</span>`:`<span class="lbl u">Unconfirmed</span>`;
 const dirTxt=d=>d==='worse'?'<span class="worse">Getting worse</span>':d==='ease'?'<span class="ease">Easing</span>':'';
@@ -2063,8 +2109,8 @@ let fol=['UA','IR'];const NM=Object.assign({},D.names||{},Object.fromEntries(S.m
 {const s=S[KY];$('#homeRcp').innerHTML=`<div class="hd">${esc(s.lb)}: ${esc(s.h)}</div><div class="hsv">${sevH(KY)}<span>${esc(sevL(KY))}</span></div>`+s.outlets.slice(0,4).map(o=>`<div class="rw"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></div>`).join('')+`<div class="rw"><span>and ${s.n-4} more outlets</span><span>${lab(s)}</span></div>`;
  $('#hNotif').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${esc(s.place)}: verified by ${s.n} outlets</b><br>${esc(s.h)}`}
 /* devices: one drawing for the home page and the shelf */
-const lapH=home=>{const s=S[KY],o=S[IR];return`<div class="lap"><div class="lid"><div class="lscr${home?'':' wp'}"><div class="mb"><span class="dotm"></span><b>Desktop</b><span>File</span><span>View</span><span class="sp2"><span>${D_SHORT}</span> <span class="num">${D_HM}</span></span></div><div class="wnd"><i></i><i></i><i></i><i></i></div><div class="dwg${home?' hole':''}"><span class="gslot">${home?'':'<span class="mglobe"><i></i></span>'}</span><span class="dt"><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated <span class="num ago" data-t="s${KY}">1 h</span> ago</small></span></div><div class="dnt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b>${esc(o.h)}</span></div><div class="dock"><i></i><i></i><span class="aico">${MARK}</span><i></i><i></i></div></div></div><div class="lbase"></div></div>`};
-const iphH=()=>{const s=S[KY],o=S[IR];return`<div class="iph"><div class="iscr"><span class="earth"></span><div class="isb"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bt"></span></div><span class="di"></span><div class="dix"><span class="mglobe"><i></i></span><span><b>${esc(s.place)}, verified</b><small><span class="num">${s.n}</span> outlets: ${esc(s.short||s.h)}</small></span><span class="tm2">now</span></div><div class="lkd">${D_LONG}</div><div class="lkt">${D_HM}</div><div class="lws"><div class="lw3 lockW"></div><div class="lwc"><b>1</b><small>of 5</small></div></div><div class="lnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="lkb l"></span><span class="lkb r"></span><span class="hbar2"></span></div></div>`};
+const lapH=home=>{const s=S[KY],o=S[IR];return`<div class="lap"><div class="lid"><div class="lscr${home?'':' wp'}"><div class="mb"><span class="dotm"></span><b>Desktop</b><span>File</span><span>View</span><span class="sp2"><span>${D_SHORT}</span> <span class="num">${D_HM}</span></span></div><div class="wnd"><i></i><i></i><i></i><i></i></div><div class="dwg${home?' hole':''}"><span class="gslot">${home?'':'<span class="mglobe"><i></i></span>'}</span><span class="dt"><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated <span class="num ago" data-t="s${KY}">1 h</span> ago</small></span></div><div class="dnt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b><span class="dnb">${esc(o.h)}</span></span></div><div class="dock"><i></i><i></i><span class="aico">${MARK}</span><i></i><i></i></div></div></div><div class="lbase"></div></div>`};
+const iphH=()=>{const s=S[KY],o=S[IR];return`<div class="iph"><div class="iscr"><span class="earth"></span><div class="isb"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bt"></span></div><span class="di"></span><div class="dix"><span class="mglobe"><i></i></span><span><b>${esc(s.place)}</b><small><span class="num">${s.n}</span> outlets verified</small></span><span class="tm2">now</span></div><div class="lkd">${D_LONG}</div><div class="lkt">${D_HM}</div><div class="lws"><div class="lw3 lockW"></div><div class="lwc"><b>1</b><small>of 5</small></div></div><div class="lnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="lkb l"></span><span class="lkb r"></span><span class="hbar2"></span></div></div>`};
 $('#wf').innerHTML=lapH(true)+iphH();$('#dvLap').innerHTML=lapH(false);$('#dvPh').innerHTML=iphH();
 const drawLock=()=>$$('.lockW').forEach(e=>e.innerHTML=`<div class="h"><span>Following</span><span>outlets</span></div>`+(fol.length?fol.slice(0,2).map(c=>{const s=S.find(x=>x.cc===c&&x.ver&&recent(x));return`<div><span>${esc(NM[c])}</span><span class="num">${s?s.n:0}</span></div>`}).join(''):'<div><span>No country yet</span></div>'));
 const devTick=()=>{const q=Math.floor(Date.now()/1000);$$('.dix').forEach(e=>e.classList.toggle('in',RM||q%8<5));$$('.dnt').forEach(e=>e.classList.toggle('in',RM||(q+4)%8<5))};
@@ -2081,7 +2127,7 @@ $('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();draw
 $('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawBrief();tickAll()});
 /* following */
 const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=lim>50?`${fol.length} followed, ${PLN()}`:`${fol.length} of ${lim} on ${PLN()}`;
- $('#follow').innerHTML=(fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver),r=D.rank.find(x=>x.cc===c);return`<div class="row3${c===fNew?' new':''}" data-cc="${c}"><span>${esc(NM[c])}${RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}<small>${s?esc(s.h):'No verified change today'}</small></span><span class="num" style="font-size:12px;color:var(--faint)">${s?agoTxt(s.t)+' ago':''}</span>${spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(NM[c])}" title="Unfollow"></button></div>`}).join(''):`<div class="empty">You're not following any country. Follow up to ${lim>50?'as many as you like':lim} on ${PLN()}.</div>`)
+ $('#follow').innerHTML=(fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver),r=D.rank.find(x=>x.cc===c);return`<div class="row3${c===fNew?' new':''}" data-cc="${c}"><span class="fn">${esc(NM[c])}${RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s?agoTxt(s.t)+' ago':''}</span>${spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(NM[c])}" title="Unfollow"></button><small>${s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any country. Follow up to ${lim>50?'as many as you like':lim} on ${PLN()}.</div>`)
  +`<div class="chips" style="margin-top:8px">${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,3).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
 drawFollow();
 $('#follow').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
@@ -2122,7 +2168,7 @@ const TMN='The globe shows the last 24 hours. 7 days back is free; 30 days is Pr
 const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),span=d?`${from.replace(new RegExp(' '+D_MON+'$'),'')} to ${D_DML}`:'';$('#tmNote').innerHTML=d?`The globe shows ${span}: ${pl(OLD.length,'older story','older stories')} came back (${OLD.map(s=>esc(s.place)).join(', ')}).`:TMN;$('#tmR').textContent=d?`Globe shows ${d} days`:'Globe shows today';$('#dateL').textContent=d?span:CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#hudW').textContent=d?`Last ${d} days`:'Today';window.dispatchEvent(new Event('wwp-range'))};
 {const s=BRIEF[0],o=s.outlets[0];$('#nPrev').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${esc(s.place)}: verified by ${s.n} outlets</b><br>${esc(s.h)}<br><a href="${esc(o.u)}" rel="noopener" style="color:var(--dim);display:inline-block;padding:6px 0">Open the first report, ${esc(o.n)}</a>`}
 {const RS2=S.map((s,i)=>i).filter(i=>recent(S[i]));$('#radar').insertAdjacentHTML('beforeend',RS2.map(i=>{const s=S[i],d=new Date(s.t),a=(d.getUTCHours()+d.getUTCMinutes()/60)*15,r=.86-.66*Math.min(s.n,20)/20,x=50+Math.sin(a*Math.PI/180)*r*50,y=50-Math.cos(a*Math.PI/180)*r*50,z=s.ver?5+Math.min(s.n,20)/4:7;return`<i class="blip ${s.ver?(s.dir==='worse'?'w':s.dir==='ease'?'e':''):'u'}" data-a="${a.toFixed(1)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px"></i>`}).join(''));
- const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`${esc(L.place)}, ${esc(lo.n)}, <span class="num">${utc(lo.t)}</span>`}
+ const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`<span class="lp">${esc(L.place)}</span><span class="lo">${esc(lo.n)} · <span class="num">${utc(lo.t)}</span></span>`}
 const blips=$$('.blip');
 /* shelf */
 let wN=1;$('#addW').onclick=e=>{if(!AU.plan){lockT('Free includes one widget, and it is already on your desktop. Pro adds more and lets you pick their countries.');shake(e.currentTarget);return}wN++;const c=fol[wN%Math.max(1,fol.length)]||'IR';toast(`Widget ${wN} added. It follows ${NM[c]}; change it from the widget itself.`,{ic:'ok'});pulse($('#dvLap'))};
@@ -2131,10 +2177,12 @@ let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="
 /* plans: one table; the period switch slides and the prices roll */
 let bill='m';
 const PER={m:()=>'Billed monthly. Cancel any time.',y:v=>`About $${v} a month, 25% less than monthly`,l:()=>'One payment, no renewals'};
+/* the same note, short enough for a phone's 100px plan column */
+const PERS={m:()=>'Cancel any time',y:v=>`About $${v} a month`,l:()=>'No renewals'};
 const rollTo=(el,txt)=>{const cur=el.querySelector('span:not(.out)');if(cur&&cur.textContent===txt)return;if(RM||!cur){el.innerHTML='';const n=document.createElement('span');n.textContent=txt;el.append(n);return}const n=document.createElement('span');n.textContent=txt;n.className='in0';el.append(n);cur.classList.add('out');void n.offsetWidth;n.className='';setTimeout(()=>cur.remove(),300)};
 const knob=()=>{const k=$('.bill'),b=k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
-const drawPrice=()=>{$$('[data-pk]').forEach(e=>{const [m,y,l]=e.dataset.pk.split('|');rollTo(e,'$'+(bill==='m'?m:bill==='y'?y:l))});$$('.pu').forEach(e=>e.textContent=bill==='m'?'a month':bill==='y'?'a year':'once');$$('[data-per]').forEach(e=>e.textContent=PER[bill](e.dataset.per));
- const life=bill==='l';$('#proCta').textContent=AU.plan==='pro'?'Your plan':AU.plan==='plus'?'Switch to Pro':life?'Buy Pro for life':'Start 7-day free trial';$('#plusCta').textContent=AU.plan==='plus'?'Your plan':AU.plan==='pro'?'Upgrade to Pro+':life?'Buy Pro+ for life':'Choose Pro+';$('#proTag').hidden=life||!!AU.plan;knob()};drawPrice();
+const drawPrice=()=>{$$('[data-pk]').forEach(e=>{const [m,y,l]=e.dataset.pk.split('|');rollTo(e,'$'+(bill==='m'?m:bill==='y'?y:l))});$$('.pu').forEach(e=>e.textContent=bill==='m'?'a month':bill==='y'?'a year':'once');$$('[data-per]').forEach(e=>e.innerHTML=L2(PER[bill](e.dataset.per),PERS[bill](e.dataset.per)));
+ const life=bill==='l';$('#proCta').innerHTML=AU.plan==='pro'?'Your plan':AU.plan==='plus'?L2('Switch to Pro','Switch'):life?L2('Buy Pro for life','Buy for life'):L2('Start 7-day free trial','Try 7 days free');$('#plusCta').innerHTML=AU.plan==='plus'?'Your plan':AU.plan==='pro'?L2('Upgrade to Pro+','Upgrade'):life?L2('Buy Pro+ for life','Buy for life'):'Choose Pro+';$('#proTag').hidden=life||!!AU.plan;knob()};drawPrice();
 $('.bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bill=b.dataset.b;$$('.bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
 /* account: restore and cancel work the same on the web and in the app */
 $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='team')fbOpen('team');else if(k==='restore')restore(b);else manage();return}
@@ -2145,14 +2193,14 @@ const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').f
 /* overlays, shared by every mode */
 const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
-const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);$('#accBtn').hidden=!u;if(u)$('#accI').textContent=(u.email||'Y')[0].toUpperCase();const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.textContent='Create a free account'}$('#proCta').href=$('#plusCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI()};
+const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);$('#accBtn').hidden=!u;if(u)$('#accI').textContent=(u.email||'Y')[0].toUpperCase();const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=$('#plusCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI()};
 /* the paper: today's brief, printed, unfolded in place */
 const paperHTML=()=>{const PB=BRIEF.filter(s=>!hid.has(s.topic)),lead=PB[0],rest=PB.slice(1),side=rest.slice(0,1),low=rest.slice(1,4);
  const ord=s=>[...s.outlets].sort((a,b)=>new Date(a.t)-new Date(b.t));
  const where=s=>(s.region===s.place?s.place:s.region).replace(/ region$/,'');
  const meta=i=>{const s=S[i];return`<p class="nmeta"><span><b>${s.ver?'Verified':'Unconfirmed'}</b> by <span class="num">${s.n}</span> ${s.n===1?'outlet':'outlets'}</span><span class="nsv">${sevH(i)}${esc(SVW[SEV[i].l])}${s.ver?'':', provisional'}: ${esc(SEV[i].r)}</span>${s.dir==='worse'?'<span class="ndir">Getting worse</span>':s.dir==='ease'?'<span class="ndir">Easing</span>':''}</p>`};
  const fig=(s,cls)=>`<figure class="nph ${cls}"><div class="nphf"><img src="tex/ph-${esc(s.id.slice(0,8))}.png" alt="Satellite view around ${esc(where(s))}, with a ring on the place of the first report" loading="lazy" decoding="async"></div><figcaption>${esc(where(s))} from orbit. The ring marks where the first report placed it. <span class="ncr">NASA Blue Marble</span></figcaption></figure>`;
- const dl=s=>`<span class="ndl">${esc(where(s))}, ${D_US}</span>`;
+ const dl=s=>`<span class="ndl">${esc(where(s))}, <span class="nd">${D_US}</span></span>`;
  const L=(s,i)=>{const o=ord(s),f=o[0],l=o[o.length-1],V=SEV[i];
   return`<article class="pst c-lead" data-i="${i}" tabindex="0"><p class="nkick">${esc(s.place)}</p><h2>${esc(s.h)}</h2><p class="ndeck">${esc(s.why)}</p><p class="nby">Compiled from <span class="num">${s.n}</span> independent outlets</p>${fig(s,'big')}
 <div class="ncols"><p>${dl(s)} ${esc(f.n)} was first to report it, at ${utc(f.t)}. Since then <span class="num">${s.n}</span> independent outlets have reported it${l&&l!==f?`; the latest was ${esc(l.n)}, at ${utc(l.t)}`:''}.</p><p>We rate it ${SVW[V.l].toLowerCase()}, level <span class="num">${V.l}</span> of <span class="num">4</span>: ${esc(V.r)}.${s.dir==='worse'?" It is getting worse against the country's 30-day range.":s.dir==='ease'?" It is easing against the country's 30-day range.":" It sits inside the country's usual 30-day range."}</p>${meta(i)}<div class="nwho"><h5>Who reported it, in order</h5><ol>${o.slice(0,6).map(x=>`<li><span>${esc(x.n)}</span><i></i><span class="num">${utc(x.t).replace(' UTC','')}</span></li>`).join('')}</ol><p>Times in UTC, and <span class="num">${s.n-Math.min(6,o.length)}</span> more outlets.</p></div><p class="njump">All ${s.n} sources, each with its link: on the globe, ${esc(where(s))}.</p></div></article>`};
@@ -2763,7 +2811,7 @@ const ecZ=()=>{const asp=innerWidth/innerHeight;if(asp>=.9)return CZ0-5.5;const 
 const midPose=()=>{const w=winPose();return{p:new T.Vector3(0,WY-.05,Math.max(CZ1-.45,w.p.z+1.3)),q:IDQ,ox:0,oy:0,fov:w.fov}};
 /* facing a wall: the panel fills the free area beside the menu, at the size it was designed for */
 const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth,H=innerHeight,asp=W/H,fv=cabFov(),f=Math.tan(fv*Math.PI/360),R=fitRect(),Aw=A.mw,Ah=Aw*(A.el.offsetHeight||600)/A.px;
- let s=mob?A.px/Aw:Math.min((R.r-R.l)/Aw,(R.b-R.t)/Ah,A.px*1.12/Aw),d=W/(2*f*asp*s);if(d>A.dmax){d=A.dmax;s=W/(2*f*asp*d)}
+ let s=mob?A.px/Aw:Math.min((R.r-R.l)/Aw,(R.b-R.t)/Ah,A.px*1.4/Aw),d=W/(2*f*asp*s);if(d>A.dmax){d=A.dmax;s=W/(2*f*asp*d)}
  const t=A.pos.clone().addScaledVector(A.rt,-((R.l+R.r)/2-W/2)/s).addScaledVector(A.up,((R.t+R.b)/2-H/2)/s),p=t.clone().addScaledVector(A.n,d),m=new T.Matrix4().lookAt(p,t,Y);
  return{p,q:new T.Quaternion().setFromRotationMatrix(m),ox:0,oy:0,fov:fv}};
 /* turning to the back wall: step to the terminal's spot while still facing the window, then turn round */

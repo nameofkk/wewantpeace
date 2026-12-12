@@ -212,6 +212,7 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .dt small{color:var(--faint);font-size:.85em}
 .dnt{position:absolute;right:.9em;top:2.4em;width:17em;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:start;padding:.75em .85em;border-radius:1em;font-size:.82em;background:linear-gradient(rgba(233,238,245,.1),rgba(233,238,245,.1)),#0a0e14;box-shadow:inset 0 0 0 1px rgba(233,238,245,.16),0 .8em 1.6em rgba(0,0,0,.5);color:var(--dim);opacity:0;transform:translateX(30%);transition:opacity .28s ease-out,transform .28s ease-out}
 .dnt b{display:block;color:var(--ink);font-weight:600}
+.dnt .dnb{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .dnt.in{opacity:1;transform:none}
 .dock{position:absolute;left:50%;bottom:.55em;transform:translateX(-50%);display:flex;gap:.45em;padding:.4em .5em;border-radius:.9em;background:rgba(233,238,245,.1);box-shadow:inset 0 0 0 1px rgba(233,238,245,.12)}
 .dock i{width:2em;height:2em;border-radius:.55em;background:rgba(233,238,245,.14)}
@@ -232,8 +233,8 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .dix{position:absolute;left:.7em;right:.7em;top:.7em;height:7.4em;border-radius:2.6em;background:#000;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9em;align-items:center;padding:0 1.3em;text-align:left;transform-origin:50% 1.6em;transform:scale(.42,.34);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out}
 .dix.in{transform:none;opacity:1}
 .dix .mglobe{width:3.8em;height:3.8em;box-shadow:none}
-.dix b{display:block;font-size:1.3em;font-weight:600}
-.dix small{display:block;font-size:1.08em;color:rgba(233,238,245,.72)}
+.dix b{display:block;font-size:1.3em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dix small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.08em;color:rgba(233,238,245,.72)}
 .dix .tm2{font-size:1.05em;color:rgba(233,238,245,.6);align-self:start;margin-top:1.7em}
 .lkd{position:relative;margin-top:3.4em;font-size:1.35em;font-weight:500;color:rgba(233,238,245,.86)}
 .lkt{position:relative;font:600 6.2em/1 var(--ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:.05em}
@@ -242,13 +243,13 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .lw3 div{display:flex;justify-content:space-between;gap:.6em;padding:.15em 0}
 .lw3 .h{font-size:.85em;color:rgba(233,238,245,.7)}
 .lwc{width:5.6em;height:5.6em;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle,rgba(4,7,12,.88) 0 57%,transparent 58%),conic-gradient(var(--ink) 0 72deg,rgba(233,238,245,.24) 72deg 360deg)}
-.lwc b{font:600 2em/1 var(--ui)}
-.lwc small{font-size:.9em;color:rgba(233,238,245,.75)}
-.lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(233,238,245,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
+.lwc b{font:600 2em/1.2 var(--ui)}
+.lwc small{font-size:.9em;line-height:1.25;color:rgba(233,238,245,.75)}
+.lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(26,29,34,.66);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
 .lnt .aico{grid-row:span 2;width:3em;height:3em;border-radius:.75em}
 .lnt .t{display:flex;justify-content:space-between;gap:.6em;font-weight:600}
 .lnt .t span{font-weight:400;color:rgba(233,238,245,.65)}
-.lnt p{margin:0;color:rgba(233,238,245,.9)}
+.lnt p{margin:0;color:rgba(233,238,245,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .lkb{position:absolute;bottom:2.3em;width:3.8em;height:3.8em;border-radius:50%;background:rgba(233,238,245,.16)}
 .lkb.l{left:3em}.lkb.r{right:3em}
 .hbar2{position:absolute;left:50%;bottom:.8em;width:9.4em;height:.4em;margin-left:-4.7em;border-radius:.2em;background:rgba(233,238,245,.85)}
@@ -372,13 +373,15 @@ body.reading .hud{display:none!important}
 .tmsl .th::after{content:"";position:absolute;left:50%;top:4px;width:30px;height:22px;margin-left:-15px;border-radius:6px;background:linear-gradient(var(--ink),rgba(233,238,245,.62));box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 -2px 0 rgba(0,0,0,.25)}
 .tmsl button{height:34px;font-size:13px;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:4px}
 .tmsl button[aria-pressed=true]{color:var(--ink);font-weight:600}
+/* the four stops are fixed quarters of the track; in a narrow panel the labels and their locks shrink so a lock never sits on the next label */
+@container pn (max-width:330px){.tmsl button,.cons.hw .tmsl button{gap:3px;font-size:11.5px;letter-spacing:0}.tmsl .lockic{width:8px;height:10px;margin-left:0}.tmsl .lockic::before{top:-5px;height:5px}}
 .dbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;padding:6px 0 2px}
 .dbar div{display:grid;justify-items:center;gap:4px;font-size:12.5px;color:var(--dim)}
 .dbar i{display:block;width:100%;max-width:26px;background:var(--ink);border-radius:2px}
 .dbar small{color:var(--faint);font-size:12px}
 /* the scope: each story is a dot at the hour of its latest report while the sweep keeps turning */
 .scope .pb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;overflow:hidden}
-.radar{position:relative;width:158px;height:158px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,transparent 0 31%,rgba(233,238,245,.1) 31.4% 32%,transparent 32.4% 63%,rgba(233,238,245,.1) 63.4% 64%,transparent 64.4%),linear-gradient(transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(circle,rgba(233,238,245,.05),rgba(0,0,0,.45));box-shadow:inset 0 0 0 1px rgba(233,238,245,.18),inset 0 0 22px rgba(0,0,0,.8),0 0 0 6px rgba(0,0,0,.35),0 0 0 7px rgba(233,238,245,.08);margin:4px}
+.radar{position:relative;width:var(--rd);height:var(--rd);border-radius:50%;overflow:hidden;background:radial-gradient(circle,transparent 0 31%,rgba(233,238,245,.1) 31.4% 32%,transparent 32.4% 63%,rgba(233,238,245,.1) 63.4% 64%,transparent 64.4%),linear-gradient(transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),rgba(233,238,245,.08) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(circle,rgba(233,238,245,.05),rgba(0,0,0,.45));box-shadow:inset 0 0 0 1px rgba(233,238,245,.18),inset 0 0 22px rgba(0,0,0,.8),0 0 0 6px rgba(0,0,0,.35),0 0 0 7px rgba(233,238,245,.08);margin:4px}
 .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(233,238,245,0) 0deg,rgba(233,238,245,0) 290deg,rgba(233,238,245,.2) 357deg,rgba(233,238,245,.55) 360deg)}
 .blip{position:absolute;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 6px rgba(233,238,245,.7)}
 .blip.w{background:var(--worse);box-shadow:0 0 6px var(--worse)}.blip.e{background:var(--ease);box-shadow:0 0 6px var(--ease)}
@@ -387,6 +390,26 @@ body.reading .hud{display:none!important}
 .rdo b{font:500 28px/1.05 var(--num);color:var(--ink);letter-spacing:-.02em}
 .rdo .lt{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .rdo .lt b{display:block;font:500 14px/1.3 var(--ui);letter-spacing:0;margin-top:2px}
+/* every panel reads its own width: on a small laptop or a phone its header switches to the short label and its rows rearrange, before anything is cut or stacks one word per line */
+.wall .pn{container:pn/inline-size}
+.ph{flex-wrap:wrap;row-gap:2px}
+.ph>b,.ph>span{white-space:nowrap}
+.lbl-s{display:none}
+.pf a{white-space:nowrap}
+@container pn (max-width:330px){.ph .lbl-l{display:none}.ph .lbl-s{display:inline}}
+/* the scope: the dial shrinks before the clock can be cut, and the latest report wraps instead of losing its time */
+.radar{--rd:158px}
+.rdo .lt b>span{display:block}
+.rdo .lt b .lo{font-weight:400;color:var(--dim)}
+.rdo .lt .num{white-space:nowrap}
+@container pn (max-width:400px){.scope .ph .lbl-l{display:none}.scope .ph .lbl-s{display:inline}.scope .pb{gap:14px}.scope .radar{--rd:124px}.cons.hw .scope .rdo>b{font-size:25px;padding:6px 8px 4px}.cons.hw .scope .rdo>b::before{left:8px;top:6px}}
+@container pn (max-width:330px){.scope .radar{--rd:104px}.cons.hw .scope .rdo>b{font-size:22px}}
+/* Following: when the column is narrow the headline gets its own line under the name, instead of one word per line beside the chart */
+.row3{grid-template-areas:"n t s u" "h t s u";row-gap:1px}
+.row3>.fn{grid-area:n}.row3>.ft{grid-area:t}.row3>.spk{grid-area:s}.row3>.uf{grid-area:u}.row3>small{grid-area:h}
+@container pn (max-width:330px){.row3{grid-template-columns:minmax(0,1fr) auto 52px 28px;grid-template-areas:"n t s u" "h h h h";row-gap:3px}.row3>.spk{width:52px}}
+/* ranking: a narrow column keeps the place name on one line by giving the chart and numbers less room */
+@container pn (max-width:330px){.rk{grid-template-columns:14px minmax(0,1fr) 26px 44px 32px;gap:8px;font-size:13.5px}.rk .spk{width:44px}}
 #aUp{position:absolute;left:50%;bottom:18px;z-index:3;transform:translateX(-50%);width:min(560px,80%);margin:0;background:linear-gradient(rgba(233,238,245,.06),rgba(233,238,245,.06)),#0a0e14;box-shadow:0 12px 26px rgba(0,0,0,.65)}
 /* shelf: the devices it lives on, standing on a lit shelf */
 .shelf{width:1200px;display:grid;grid-template-columns:1.5fr .7fr .9fr;align-items:end;gap:0 28px;padding:22px 24px 24px}
@@ -523,7 +546,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ptab thead th.pro{background:linear-gradient(rgba(233,238,245,.06),rgba(233,238,245,.045)),var(--bg);border-radius:12px 12px 0 0;box-shadow:inset 0 1px 0 var(--ink)}
 .pnm{display:flex;align-items:center;gap:8px;font:400 24px/1.1 var(--head)}
 .tag{font:600 11.5px var(--ui);padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
-.pr2{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px;white-space:nowrap}
+.pr2{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin:8px 0 2px;white-space:nowrap}
 .roll{position:relative;display:inline-grid;overflow:hidden;font:500 28px/1.15 var(--num);letter-spacing:-.03em}
 .roll span{grid-area:1/1;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s ease-out}
 .roll .out{transform:translateY(-75%);opacity:0}
@@ -641,6 +664,16 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .c-side{grid-column:6/7;grid-row:1}
 .c-b1{grid-column:1/3}.c-b2{grid-column:3/5}.c-b3{grid-column:5/7}
 .c-b1,.c-b2,.c-b3{grid-row:2;margin-top:16px;padding-top:12px;border-top:1px solid var(--ni)}
+/* a small laptop: six columns would leave 150px side columns (eleven letters a line), so the lead and the side story share the top and the brief moves under them */
+@media(min-width:900px) and (max-width:1180px){
+ .ng>.c-lead{grid-column:1/5;grid-row:1;padding-left:0;border-left:0}
+ .ng>.c-side{grid-column:5/7;grid-row:1}
+ .ng>.c-news{grid-column:1/3;grid-row:2;margin-top:16px;padding-top:12px;border-top:1px solid var(--ni)}
+ .ng>.c-b1{grid-column:3/5;grid-row:2;padding-left:13px;border-left:1px solid var(--nh)}
+ .ng>.c-b2{grid-column:5/7;grid-row:2;padding-right:0}
+ .ng>.c-b3{grid-column:1/-1;grid-row:3;padding-left:0;border-left:0}
+ .paper .ng>.pnone{grid-row:4}
+}
 .ng>.pnone{grid-column:1/-1;grid-row:3;border:0;padding:16px 0;font:16px/1.5 var(--nbody)}
 .pst{cursor:pointer}
 .pst:hover h2,.pst:hover h3,.wn:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -659,6 +692,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ncr{display:block;margin-top:1px;text-align:right;font:600 13px/1.2 var(--nsans);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--nm)}
 .ncols{columns:3 170px;column-gap:26px;column-rule:1px solid var(--nh)}
 .ncols p,.nbody{margin:0 0 9px;text-align:left;hyphens:auto;text-wrap:pretty}
+.ndl .nd{white-space:nowrap}
 .ndl{font:700 15px/1 var(--nsans);font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--ni);margin-right:2px}
 .ng .nmeta{display:grid;gap:2px;margin:0 0 8px;font:12.5px/1.4 var(--nsans);color:var(--nm);text-align:left}
 .nmeta b{color:var(--ni)}
@@ -778,8 +812,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m .lamp,.wall.m .lamps{margin-left:0}
 .wall.m .tkr{height:36px}
 .wall.m .scope .pb{grid-template-columns:auto minmax(0,1fr)}
-.wall.m .radar{width:132px;height:132px}
-.wall.m .rdo b{font-size:24px}
+.wall.m .radar{--rd:132px}
+.wall.m .rdo>b{font-size:24px}
 .wall.m #aUp{position:sticky;left:auto;bottom:0;transform:none;width:auto}
 .wall.m .dv{justify-content:center}
 .wall.m .plank{margin:0 -4px 4px}
@@ -1204,6 +1238,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 @media(max-width:1100px){.st{width:min(350px,33vw)}}
 @media(max-width:899.98px){
  .rail{display:none!important}
+ /* plan buttons take their short label below 900px: the long ones cannot wrap and would push the table wider than a tablet */
+ .ptab thead .btn .lbl-l{display:none}.ptab thead .btn .lbl-s{display:inline}
  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;gap:6px;justify-content:center;padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));border-top:1px solid rgba(233,238,245,.12);background:linear-gradient(rgba(233,238,245,.05),rgba(233,238,245,.015)),#070a0f;box-shadow:inset 0 1px 0 rgba(233,238,245,.06)}
  .tabs .key{flex:1 1 0;width:auto;max-width:78px;height:50px;gap:4px;font-size:10.5px;border-radius:10px}
  .tabs .key svg{width:20px;height:20px}
@@ -1260,7 +1296,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .roll{font-size:20px}
  .pr2{flex-wrap:wrap;white-space:normal}
  .per{font-size:11.5px;min-height:4em}
- .ptab thead .btn{height:34px;padding:0 6px;font-size:12px;white-space:normal;text-align:center}
+ .ptab thead .btn{height:34px;padding:0 6px;font-size:12px;white-space:nowrap;text-align:center}
+ .ptab thead .btn .lbl-l,.per .lbl-l{display:none}.ptab thead .btn .lbl-s,.per .lbl-s{display:inline}
  .team{grid-template-columns:1fr}
 }
 @media(max-width:360px){.hnav a{padding:0 8px;font-size:13px}.st .hint,.xs-hide{display:none}#suBtn{padding:0 10px}
@@ -1538,11 +1575,18 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 @media(prefers-reduced-motion:reduce){.fly{display:none}}
 
 .btn.solid[aria-disabled=true]{background:transparent;color:var(--ink);border-color:var(--line2);box-shadow:none}
-.cons.short{--bh:34px}
+.cons.short{--bh:34px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+/* on a short laptop screen both console rows share the height, and the dial sizes itself to the room it has */
+.cons.short .scope .pb{container:scopeb/size;padding-top:6px;padding-bottom:8px}
+.cons.short .scope .radar{width:min(var(--rd),100cqh);height:min(var(--rd),100cqh)}
+.cons.short .rdo>span:nth-of-type(2){display:none}
+.cons.short .rdo .lt{margin-top:4px;padding-top:6px}
 .cons.short .tmsl{margin:0 0 4px}
 .cons.short .upsell{flex-wrap:nowrap;margin-top:6px;padding:6px 8px}
 .cons.short .upsell span{font-size:12.5px;line-height:1.35}
 .cons.short .upsell .btn{flex:none}
+/* a narrow column puts the offer's sentence on its own lines and the button under it, instead of four words a line beside the button */
+@container pn (max-width:330px){.cons.short .upsell,.upsell{flex-wrap:wrap}.upsell>span{flex:1 1 100%}}
 
 /* confirmed-changes strip, set into the top bar like a recessed cockpit readout */
 .tkx{display:none}
