@@ -82,9 +82,9 @@ tier, language, geographic focus, and topic focus.
 | **RSS / Atom feeds** | 37+ | 5 min | XML (feedparser) | None | International wire services (Reuters, AP, AFP), regional news outlets, specialized conflict monitors |
 | **Telegram OSINT** | 18 channels | 5 min | MTProto (Telethon) | API ID + Hash + Session | Public channels providing first-hand reports from conflict zones |
 | **GDELT** | 1 API | 15 min | JSON (DOC API 2.0) | None | Global event database with structured tone, theme, and geo data |
-| **ACLED** | 1 API | Daily (06:30 UTC) | JSON (REST) | OAuth (email + password) | Armed Conflict Location & Event Data Project; fully structured event_type, fatalities, and geo fields |
+| **ACLED** (paused) | 1 API | Paused since 2026-12 | JSON (REST) | OAuth (email + password) | Data requests return 403 for our access level and we do not buy the commercial licence, so collection is off by default (`ACLED_ENABLED=1` turns it back on) |
 | **USGS Earthquake** | 1 API | 5 min | GeoJSON | None | United States Geological Survey; M5.0+ earthquakes from the 4.5_day summary feed |
-| **ReliefWeb** | 1 API | 30 min | JSON (v1 API) | None | UN OCHA humanitarian reports covering disasters, health crises, and conflicts |
+| **ReliefWeb** | 1 API | 30 min | JSON (v2 API) | Pre-approved `appname` (`RELIEFWEB_APPNAME`) | UN OCHA humanitarian reports covering disasters, health crises, and conflicts. v1 was retired (HTTP 410); v2 requires an approved appname since 2025-11-01 |
 | **US Travel Advisory** | 1 API | 6 hours | JSON | None | US State Department travel advisories, Level 2 (Exercise Increased Caution) and above |
 
 ### 2.2 Source Tier System
