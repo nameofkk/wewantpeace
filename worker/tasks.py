@@ -1083,6 +1083,8 @@ def process_raw_event(self, raw_event_id: str):
 
                 just_verified = False
                 should_alert_fast = False
+                _is_verified = False
+                _live_cc = None
                 if not is_dup:
                     cluster, just_verified = await assign_cluster(ne, db)
                     if cluster is not None:
@@ -1101,6 +1103,7 @@ def process_raw_event(self, raw_event_id: str):
 
                         # 트랜잭션 밖에서 사용하기 위해 로컬 변수에 저장
                         _is_verified = cluster.is_verified
+                        _live_cc = cluster.country_code
 
                 # 7. 처리 완료 플래그
                 raw_event.processed = True
@@ -1113,6 +1116,16 @@ def process_raw_event(self, raw_event_id: str):
         elif just_verified and cluster_id:
             # fast 트리거 없이 verified만 전환된 경우에만 별도 발송
             push_alert.delay(cluster_id, "verified")
+
+        # 실시간 반영: 알림 기준을 넘었거나 막 '확인됨'이 된 이슈만 화면에 신호 (backend/app/core/live.py)
+        if cluster_id and (should_alert_fast or just_verified):
+            from backend.app.core.live import publish_live
+            from backend.app.core.redis import get_redis as _live_redis
+            await publish_live(
+                _live_redis(), "cluster",
+                id=cluster_id, country_code=_live_cc,
+                verified=bool(_is_verified), alert=bool(should_alert_fast),
+            )
 
         return {
             "status": "ok",
