@@ -1,0 +1,922 @@
+/* 자동 생성 파일 — 손으로 고치지 마세요.
+ * 원본: design/prototype/index.html (개편 시안), 생성: scripts/sync_v2.py */
+window.__WWP_FONTS=["https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"];
+window.__wwpBoot=function(root){
+root.innerHTML="<canvas id=\"gl\" aria-hidden=\"true\"></canvas>\n<div id=\"skel\"><span id=\"skelT\">Loading satellite imagery</span></div>\n<div id=\"css3d\"></div>\n<div id=\"flat\"></div>\n<div id=\"wLab\" aria-hidden=\"true\"></div><div id=\"labels\"></div>\n<div id=\"wf\" aria-hidden=\"true\"></div>\n\n<header class=\"top\">\n <a class=\"brand\" href=\"#home\" aria-label=\"WeWantPeace home\"><svg class=\"mark\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path d=\"M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z\" fill=\"currentColor\" opacity=\".2\"/><path d=\"M3.92 19.6Q14 11.8 24.08 19.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"18\" cy=\"9.6\" r=\"1.8\" fill=\"currentColor\"/></svg><span>WeWantPeace</span></a>\n <div class=\"status\"><span><span class=\"dot\" aria-hidden=\"true\"></span><span><span class=\"hide-s\">Updated </span><b class=\"num ago\" data-t=\"cap\">3 min</b> ago</span></span><span class=\"hide-s\"><b class=\"num\" id=\"hVer\">5</b> in today's brief</span></div>\n <div class=\"tkx\" id=\"tkx\" role=\"region\" aria-label=\"Confirmed changes\"><span class=\"tkh\"><i class=\"wled\" aria-hidden=\"true\"></i><span>Live</span></span><div class=\"tkv\"><div class=\"tkt\" id=\"tkt\"></div></div></div>\n <nav class=\"hnav\" aria-label=\"Site\"><a href=\"#how\" data-how>How it works</a><a href=\"#plans\">Plans</a><a href=\"#method\">Method</a><a href=\"#login\" class=\"keep\" data-out>Log in</a></nav>\n <div class=\"r\"><span class=\"clock num\" id=\"utc\">--:--:-- UTC</span><a class=\"btn solid sm\" id=\"suBtn\" href=\"#signup\" data-out>Sign up</a><a class=\"acc\" id=\"accBtn\" href=\"#signup\" hidden><span class=\"av\" id=\"accI\">Y</span><span>Account</span><span class=\"pp\" id=\"accP\" hidden></span></a></div>\n</header>\n\n<nav class=\"rail\" id=\"rail\" aria-label=\"Cabin\">\n <a class=\"key\" href=\"#window\" data-v=\"window\"><span class=\"hk\">1</span><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z\"/><path d=\"M5.2 15.6Q12 10.4 18.8 15.6\"/><circle class=\"f\" cx=\"15\" cy=\"8.4\" r=\"1.4\"/></svg>Window</a>\n <a class=\"key\" href=\"#board\" data-v=\"board\"><span class=\"hk\">2</span><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M6.5 9h5v6.5h-5zM13.5 9h4v8h-4z\"/><circle class=\"f\" cx=\"9\" cy=\"9\" r=\"1.2\"/><circle class=\"f\" cx=\"15.5\" cy=\"9\" r=\"1.2\"/></svg>Board</a>\n <a class=\"key\" href=\"#console\" data-v=\"console\"><span class=\"hk\">3</span><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.5 18.5L5 8.5h14l2.5 10z\"/><circle cx=\"8.6\" cy=\"13.6\" r=\"2.3\"/><path d=\"M8.6 13.6l1.3-1.3M14.5 11.5v4.5M17.5 11.5v4.5\"/><circle class=\"f\" cx=\"14.5\" cy=\"12.6\" r=\"1.1\"/><circle class=\"f\" cx=\"17.5\" cy=\"14.8\" r=\"1.1\"/></svg>Console</a>\n <a class=\"key\" href=\"#shelf\" data-v=\"shelf\"><span class=\"hk\">4</span><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"5\" width=\"12\" height=\"8.5\" rx=\"1\"/><path d=\"M6.5 17h4M8.5 13.5V17\"/><rect x=\"16.5\" y=\"6\" width=\"5\" height=\"10\" rx=\"1.4\"/><path d=\"M1.5 20h21\"/></svg>Shelf</a>\n <a class=\"key\" href=\"#list\" data-v=\"list\"><span class=\"hk\">5</span><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h13v13.5a1.5 1.5 0 0 0 1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z\"/><path d=\"M17 9h3v9.5a1.5 1.5 0 0 1-3 0\"/><path d=\"M7 8.5h7M7 12h2.5M7 15h2.5\"/><rect x=\"11.5\" y=\"11.5\" width=\"2.5\" height=\"3.5\"/></svg>List</a>\n <span class=\"sep\" aria-hidden=\"true\"></span>\n <a class=\"key\" href=\"#plans\" data-v=\"plans\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 7.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4z\"/><path d=\"M15 7v1.6M15 11.2v1.6M15 15.4V17\"/></svg>Plans</a>\n <a class=\"key\" href=\"#method\" data-v=\"method\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"6\" r=\"2.2\"/><circle cx=\"19\" cy=\"6\" r=\"2.2\"/><circle cx=\"12\" cy=\"20\" r=\"2.2\"/><path d=\"M6.8 7.5l3.5 3M17.2 7.5l-3.5 3M12 17.8v-3.4\"/><circle class=\"f\" cx=\"12\" cy=\"12\" r=\"2\"/></svg>Method</a>\n</nav>\n<nav class=\"tabs\" id=\"tabs\" aria-label=\"Cabin\">\n <a class=\"key\" href=\"#window\" data-v=\"window\" aria-label=\"Window\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z\"/><path d=\"M5.2 15.6Q12 10.4 18.8 15.6\"/><circle class=\"f\" cx=\"15\" cy=\"8.4\" r=\"1.4\"/></svg>Window</a>\n <a class=\"key\" href=\"#board\" data-v=\"board\" aria-label=\"Board\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M6.5 9h5v6.5h-5zM13.5 9h4v8h-4z\"/><circle class=\"f\" cx=\"9\" cy=\"9\" r=\"1.2\"/><circle class=\"f\" cx=\"15.5\" cy=\"9\" r=\"1.2\"/></svg>Board</a>\n <a class=\"key\" href=\"#console\" data-v=\"console\" aria-label=\"Console\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.5 18.5L5 8.5h14l2.5 10z\"/><circle cx=\"8.6\" cy=\"13.6\" r=\"2.3\"/><path d=\"M8.6 13.6l1.3-1.3M14.5 11.5v4.5M17.5 11.5v4.5\"/><circle class=\"f\" cx=\"14.5\" cy=\"12.6\" r=\"1.1\"/><circle class=\"f\" cx=\"17.5\" cy=\"14.8\" r=\"1.1\"/></svg>Console</a>\n <a class=\"key\" href=\"#shelf\" data-v=\"shelf\" aria-label=\"Shelf\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"5\" width=\"12\" height=\"8.5\" rx=\"1\"/><path d=\"M6.5 17h4M8.5 13.5V17\"/><rect x=\"16.5\" y=\"6\" width=\"5\" height=\"10\" rx=\"1.4\"/><path d=\"M1.5 20h21\"/></svg>Shelf</a>\n <a class=\"key\" href=\"#list\" data-v=\"list\" aria-label=\"List\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h13v13.5a1.5 1.5 0 0 0 1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z\"/><path d=\"M17 9h3v9.5a1.5 1.5 0 0 1-3 0\"/><path d=\"M7 8.5h7M7 12h2.5M7 15h2.5\"/><rect x=\"11.5\" y=\"11.5\" width=\"2.5\" height=\"3.5\"/></svg>List</a>\n <a class=\"key\" href=\"#plans\" data-v=\"plans\" aria-label=\"Plans\"><span class=\"led\"></span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 7.5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4z\"/><path d=\"M15 7v1.6M15 11.2v1.6M15 15.4V17\"/></svg>Plans</a>\n</nav>\n\n<main id=\"home\" aria-label=\"About WeWantPeace\">\n <section class=\"st l\" data-k=\"0\">\n  <div class=\"rp\"><span class=\"dot live\" aria-hidden=\"true\"></span><span id=\"rpT\">Live now</span></div>\n  <div class=\"rpb\" aria-hidden=\"true\"><i id=\"rpB\"></i></div>\n  <h1>What changed in the world today, and who reported it</h1>\n  <p id=\"heroP\"></p>\n  <p class=\"since\" id=\"since\"></p>\n  <div class=\"row\"><a class=\"btn solid\" href=\"#window\">Enter the cabin</a><span class=\"hint\">or scroll to see how it works</span></div>\n </section>\n <section class=\"st r\" data-k=\"1\" id=\"how\">\n  <h2>A pin appears when three outlets agree</h2>\n  <p>Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.</p>\n  <ol class=\"vsteps\" id=\"vsteps\"><li>1 outlet</li><li>2 outlets</li><li>Verified at 3</li></ol>\n  <div class=\"legend\"><span><i style=\"background:var(--worse)\"></i>Getting worse</span><span><i style=\"background:var(--ease)\"></i>Easing</span><span><i style=\"background:var(--ink)\"></i>No clear trend</span><span><i style=\"border:1.5px dashed var(--dim)\"></i>Waiting for a third</span></div>\n </section>\n <section class=\"st l\" data-k=\"2\">\n  <h2>Every pin carries its receipt</h2>\n  <p>Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.</p>\n  <div class=\"rcp\" id=\"homeRcp\"></div>\n  <a class=\"tlink\" href=\"#method\">How we count</a>\n </section>\n <section class=\"st r\" data-k=\"3\">\n  <h2>Five changes, then you're done</h2>\n  <p>No endless feed. Read today's brief, close it, come back tomorrow.</p>\n  <ol class=\"tour\" id=\"tour\"></ol>\n  <div class=\"caught\"><i aria-hidden=\"true\">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class=\"num\" id=\"cdH\">--</span></span></div>\n </section>\n <section class=\"st l\" data-k=\"4\">\n  <h2>It speaks up only when it matters</h2>\n  <p>Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.</p>\n  <div class=\"notif hn\" id=\"hNotif\"></div>\n  <div class=\"cap4\"><span>Today</span><i class=\"u\"></i><i></i><i></i><i></i><i></i><span class=\"num\">1 of 5</span></div>\n </section>\n <section class=\"st r\" data-k=\"5\">\n  <h2>It waits on your desktop and lock screen</h2>\n  <p>The globe becomes a widget on your desktop. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.</p>\n </section>\n <section class=\"st c\" data-k=\"6\">\n  <h2>Trust is free. Depth is paid.</h2>\n  <div class=\"plansum\"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class=\"num\">$6.99</span> a month</b>5 countries, your own alert rules, 30 days of history. 7 days free</div><div><b>Pro+, <span class=\"num\">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>\n  <div class=\"prom\"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>\n  <div class=\"row\"><a class=\"btn solid\" href=\"#signup\" data-out>Create a free account</a><a class=\"btn\" href=\"#window\">Enter the cabin</a><a class=\"tlink\" href=\"#plans\">See all plans</a></div>\n </section>\n</main>\n\n<div class=\"hud\" id=\"hudT\"><span><span class=\"dot\" aria-hidden=\"true\"></span><span><span id=\"hudW\">Today</span><span class=\"dl\">, <span id=\"dateL\"></span></span></span></span><button type=\"button\" class=\"btn sm wbtn\" id=\"warBtn\" aria-pressed=\"false\" aria-controls=\"warP\"><i class=\"wled\" aria-hidden=\"true\"></i><span class=\"wl\">Conflict layer</span><span class=\"ws\">Conflicts</span></button><a class=\"btn sm\" href=\"#console\">Time machine</a><a class=\"btn sm\" href=\"#list\">List view</a></div>\n<div class=\"hud\" id=\"warP\" hidden role=\"region\" aria-label=\"Conflict layer\">\n <div class=\"wrow wleg\">\n  <span class=\"wk\"><i class=\"kf\"></i>Confirmed</span>\n  <span class=\"wk\"><i class=\"ke\"></i>Estimated</span>\n  <span class=\"wk\"><svg viewBox=\"0 0 22 12\" aria-hidden=\"true\"><path d=\"M1 11Q11 -3 21 11\" fill=\"none\" stroke=\"#ff6b57\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><circle cx=\"21\" cy=\"11\" r=\"1.8\" fill=\"#ffd9cf\"/></svg><span class=\"wl\">Strike path (24 h)</span><span class=\"ws\">Path, 24 h</span></span>\n  <span class=\"wk\"><i class=\"ka\"></i><span class=\"wl\">Launch area (est.)</span><span class=\"ws\">Launch area</span></span>\n </div>\n <div class=\"wrow wrep\">\n  <button type=\"button\" class=\"wplay\" id=\"wPlay\" aria-label=\"Replay this range\"></button>\n  <div class=\"wbars\" id=\"wBars\" role=\"img\" aria-label=\"Events over time\"></div>\n  <div class=\"wmeta\"><span class=\"wseg\" role=\"group\" aria-label=\"Range\"><button type=\"button\" data-r=\"0\" aria-pressed=\"true\">24 h</button><button type=\"button\" data-r=\"7\" aria-pressed=\"false\">7 d</button><button type=\"button\" data-r=\"30\" aria-pressed=\"false\">30 d</button><button type=\"button\" data-r=\"90\" aria-pressed=\"false\">90 d</button></span><span id=\"wCnt\"></span></div>\n </div>\n <div class=\"wnote\"><span><span class=\"wl\">Sample events for review. Deaths appear only from UCDP records, weeks later.</span><span class=\"ws\">Sample events for review.</span></span><button type=\"button\" id=\"wDemo\">Simulate a new report</button></div>\n</div>\n\n\n<aside id=\"card\" role=\"dialog\" aria-labelledby=\"cardH\"><button class=\"x\" id=\"cardX\" aria-label=\"Close\">×</button><div id=\"cardC\"></div></aside>\n\n<div id=\"paper\" role=\"dialog\" aria-label=\"Today's paper\"><div class=\"pbar\"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class=\"btn sm\" href=\"#window\">Back to the globe</a></div><div class=\"pfr flat\" id=\"pfr\"><article class=\"paper\" id=\"ppr\" lang=\"en\"></article><i class=\"psheen\" aria-hidden=\"true\"></i></div></div>\n\n<div class=\"ov\" id=\"ovPlans\" role=\"dialog\" aria-labelledby=\"plH\"><div class=\"ovb plansb\"><button class=\"x\" data-close aria-label=\"Close\">×</button>\n <div class=\"plhead\"><div><h2 id=\"plH\">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, your own alert rules and the globe's history.</p></div>\n  <div class=\"bill\" role=\"group\" aria-label=\"Billing period\"><span class=\"kn\" aria-hidden=\"true\"></span><button aria-pressed=\"true\" data-b=\"m\">Monthly</button><button aria-pressed=\"false\" data-b=\"y\">Yearly <span class=\"sv\">Save 25%</span></button><button aria-pressed=\"false\" data-b=\"l\">Lifetime</button></div></div>\n <table class=\"ptab\">\n  <thead><tr><th scope=\"col\">Compare plans</th>\n   <th scope=\"col\"><div class=\"pnm\">Free</div><div class=\"pr2\"><span class=\"roll\"><span>$0</span></span></div><span class=\"per\">For everyone, no card needed</span><a class=\"btn\" id=\"freeCta\" href=\"#signup\">Create a free account</a></th>\n   <th scope=\"col\" class=\"pro\"><div class=\"pnm\">Pro <span class=\"tag\" id=\"proTag\">7 days free</span></div><div class=\"pr2\"><span class=\"roll\" data-pk=\"6.99|62.99|149.99\"><span>$6.99</span></span><span class=\"pu\">a month</span></div><span class=\"per\" data-per=\"5.25\"></span><a class=\"btn solid\" id=\"proCta\" href=\"#signup\">Start 7-day free trial</a></th>\n   <th scope=\"col\"><div class=\"pnm\">Pro+</div><div class=\"pr2\"><span class=\"roll\" data-pk=\"9.99|89.99|199.99\"><span>$9.99</span></span><span class=\"pu\">a month</span></div><span class=\"per\" data-per=\"7.50\"></span><a class=\"btn\" id=\"plusCta\" href=\"#signup\">Choose Pro+</a></th></tr></thead>\n  <tbody>\n   <tr class=\"grp\"><th colspan=\"4\" scope=\"colgroup\">Free for everyone</th></tr>\n   <tr><th scope=\"row\">Today's brief, 3 to 5 verified changes</th><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr><th scope=\"row\">Every source count, label and correction</th><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr><th scope=\"row\">The 3D globe, today</th><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr><th scope=\"row\">Weekly English email</th><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr class=\"grp\"><th colspan=\"4\" scope=\"colgroup\">Following and alerts</th></tr>\n   <tr><th scope=\"row\">Countries you follow</th><td class=\"num\">2</td><td class=\"pro num\">5</td><td>Unlimited</td></tr>\n   <tr><th scope=\"row\">Alerts a day</th><td class=\"num\">5</td><td class=\"pro num\">20</td><td class=\"num\">100</td></tr>\n   <tr><th scope=\"row\">Your own alert rules and quiet hours</th><td><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr class=\"grp\"><th colspan=\"4\" scope=\"colgroup\">History and depth</th></tr>\n   <tr><th scope=\"row\">Time machine</th><td>7 days</td><td class=\"pro\">30 days</td><td>90 days</td></tr>\n   <tr><th scope=\"row\">Trend line per country</th><td>7 days</td><td class=\"pro\">30 days</td><td>30 days</td></tr>\n   <tr><th scope=\"row\">Industry risk per issue</th><td><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td class=\"pro\"><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr><th scope=\"row\">Weekly report</th><td><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td class=\"pro\"><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr class=\"grp\"><th colspan=\"4\" scope=\"colgroup\">Devices and extras</th></tr>\n   <tr><th scope=\"row\">Widgets on desktop and phone</th><td class=\"num\">1</td><td class=\"pro\">More, pick their countries</td><td>More, pick their countries</td></tr>\n   <tr><th scope=\"row\">Daily email and small CSV exports</th><td><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td class=\"pro\"><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n   <tr><th scope=\"row\">Supporter list, monthly notes, new features first</th><td><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td class=\"pro\"><i class=\"no\" role=\"img\" aria-label=\"Not included\"></i></td><td><i class=\"ok\" role=\"img\" aria-label=\"Included\"></i></td></tr>\n  </tbody>\n </table>\n <div class=\"team\"><div><b>Team</b><p>From <span class=\"num\">$49</span> a month. Seats for a newsroom, desk or lab, one shared country list, Slack and email team alerts, commercial use and PDF briefs. API, bulk export and custom region watch are quoted.</p></div><button class=\"btn\" data-acct=\"team\">Talk to us</button></div>\n <div class=\"acct\"><span>Already paying?</span><button class=\"btn sm\" data-acct=\"restore\">Restore a purchase</button><button class=\"btn sm\" data-acct=\"manage\">Manage or cancel</button></div>\n <div class=\"notes\"><span><b>No ads</b>, on any plan.</span><span><b>No betting</b> on wars, ever.</span><span>Trust signals are <b>never</b> behind a paywall.</span><span>Team and API prices are proposals.</span></div>\n</div></div>\n\n<div class=\"ov\" id=\"ovMethod\" role=\"dialog\" aria-labelledby=\"mtH\"><div class=\"ovb\"><button class=\"x\" data-close aria-label=\"Close\">×</button>\n <h2 id=\"mtH\">How we count and rank</h2><p>We stopped showing a 0 to 100 tension score: on 11 December every major country, and even the United Kingdom and Spain, sat at 100, so it told you nothing.</p>\n <div class=\"mth\">\n  <div><b>Verified means three independent outlets</b><p>We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.</p></div>\n  <div><b>Severity</b><p>What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.</p><div class=\"sevk\" id=\"sevKey\"></div></div>\n  <div><b>Ranking</b><p>Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.</p></div>\n  <div><b>Red and green</b><p>Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.</p></div>\n  <div><b>Corrections</b><p>When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.</p></div>\n  <div><b>Locations</b><p>Pins sit at city or region level. Military positions are shown only as a region, and only after a delay.</p></div>\n  <div><b>What the globe draws</b><p>Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.</p></div>\n  <div><b>Summaries</b><p>Every summary sentence comes from the linked reports. No source, no sentence.</p></div>\n  <div><b>Where the data comes from</b><p>About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.</p></div>\n  <div><b>No ads, no betting</b><p>Nothing on the globe is for sale, and we will not turn wars into odds.</p></div>\n </div>\n</div></div>\n\n<div class=\"ov sh\" id=\"share\" role=\"dialog\" aria-labelledby=\"shH\"><div class=\"ovb shb\"><button class=\"x\" data-x aria-label=\"Close\">×</button><div class=\"shp\"><div class=\"sph\" id=\"sph\"><div class=\"sps\" id=\"sps\"></div></div></div><div class=\"shc\" id=\"shc\"></div></div></div>\n<div class=\"ov\" id=\"fbOv\" role=\"dialog\" aria-labelledby=\"fbH\"><div class=\"ovb sm\"><button class=\"x\" data-x aria-label=\"Close\">×</button><div id=\"fbC\"></div></div></div>\n<div class=\"ov\" id=\"buyOv\" role=\"dialog\" aria-labelledby=\"byH\"><div class=\"ovb sm\"><button class=\"x\" data-x aria-label=\"Close\">×</button><div id=\"byC\"></div></div></div>\n<div id=\"toast\" aria-live=\"polite\"></div>\n\n<div class=\"ov\" id=\"authOv\" role=\"dialog\" aria-label=\"Account\"><div class=\"ovb\"><button class=\"x\" data-close aria-label=\"Close\">×</button></div></div>\n\n<section id=\"list\" aria-label=\"Today's brief, list view\">\n <p class=\"why\" id=\"listWhy\">Showing the list view.</p>\n <article class=\"paper static\" id=\"listP\" lang=\"en\"></article>\n <div id=\"listB\"></div>\n</section>\n\n<div id=\"coach\" role=\"dialog\" aria-labelledby=\"coH\"><div class=\"ch\"><span id=\"coN\">1 of 5</span><button class=\"tlink\" id=\"coSkip\">Skip tour</button></div><h3 id=\"coH\"></h3><p id=\"coP\"></p><div class=\"cf\"><span class=\"dots\" id=\"coD\"></span><button class=\"btn sm\" id=\"coB\">Back</button><button class=\"btn sm solid\" id=\"coX\">Next</button></div></div>\n<div id=\"coRing\" aria-hidden=\"true\"></div>\n\n<!-- wall contents, placed on the cabin walls in 3D, then laid flat once the camera arrives -->\n<div class=\"walls-src\">\n <div class=\"wall board hw\" id=\"wBoard\"><i class=\"scan\"></i>\n  <div class=\"whead\"><h2>Board</h2><div class=\"m\"><span>Today, <b id=\"bDate\"></b></span><span>Updated <b class=\"num ago\" data-t=\"cap\">3 min</b> ago</span><span><b class=\"num\" id=\"bChecked\"></b> stories checked</span></div><span class=\"lamp\"><span class=\"dot live\" aria-hidden=\"true\"></span>Live</span></div>\n  <div class=\"tkr\"><b><span class=\"led2 on\" aria-hidden=\"true\"></span>Incoming</b><div class=\"tkw\"><div class=\"tk\" id=\"tk\"></div></div></div>\n  <div class=\"pn brief\"><div class=\"ph\"><b>What changed today</b><span id=\"bCount\"></span></div>\n   <div class=\"flt\" role=\"group\" aria-label=\"Filter\"><input class=\"q\" id=\"q\" type=\"search\" placeholder=\"Search places or topics\" aria-label=\"Search the brief\" autocomplete=\"off\"><button class=\"chip\" data-f=\"all\" aria-pressed=\"true\">All</button><button class=\"chip\" data-f=\"worse\" aria-pressed=\"false\">Getting worse</button><button class=\"chip\" data-f=\"ease\" aria-pressed=\"false\">Easing</button><button class=\"chip\" data-f=\"u\" aria-pressed=\"false\">Unconfirmed</button></div>\n   <div class=\"pb\" id=\"brief\"><div class=\"empty\">Loading the brief</div></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Following</b><span class=\"num\" id=\"fCount\"></span></div><div class=\"pb\" id=\"follow\"></div><div class=\"pf\" id=\"fNote\">Lines show 7 days; 30-day lines come with Pro.</div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Most verified reporting</b><span>Last 7 days</span></div><div class=\"pb\" id=\"rank\"></div><div class=\"pf\"><span class=\"num\" id=\"rkN\"></span> stories checked, updated <span class=\"num\" id=\"updT\">21:20</span> UTC. <a href=\"#method\">How it's ranked</a></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Corrections</b><span>Public log</span></div><div class=\"pb\" id=\"fixes\"></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Collection</b><span>Live status</span></div><div class=\"pb\"><dl class=\"kv\" id=\"coll\"></dl></div><div class=\"pf\">Read from api.wewantpeace.live/health at <span class=\"num\" id=\"hlT\">21:20</span> UTC</div></div>\n </div>\n <div class=\"wall cons hw\" id=\"wCons\"><i class=\"scan\"></i>\n  <div class=\"whead\"><h2>Console</h2><div class=\"m\"><span>Alerts, history and email</span></div><div class=\"lamps\"><span><span class=\"led2 on\" id=\"lpA\" aria-hidden=\"true\"></span><span id=\"lpAt\">Alerts on</span></span><span><span class=\"led2 on\" aria-hidden=\"true\"></span><span class=\"num\" id=\"sentN\">1 of 5</span> sent today</span><span><span class=\"led2\" id=\"lpQ\" aria-hidden=\"true\"></span><span id=\"lpQt\">Quiet hours off</span></span></div></div>\n  <div class=\"pn cAl\"><div class=\"ph\"><b>Alerts</b><span id=\"plnA\">Free plan</span></div><div class=\"pb\" id=\"alerts\"></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Time machine</b><span id=\"tmR\">Globe shows today</span></div><div class=\"pb\">\n   <div class=\"tmsl\" id=\"tm\" role=\"group\" aria-label=\"History range\" style=\"--i:0\"><span class=\"th\" aria-hidden=\"true\"></span><button aria-pressed=\"true\" data-r=\"0\" data-n=\"0\">Today</button><button aria-pressed=\"false\" data-r=\"7\" data-n=\"1\">7 days</button><button aria-pressed=\"false\" data-r=\"30\" data-n=\"2\">30 days <span class=\"lockic\"></span></button><button aria-pressed=\"false\" data-r=\"90\" data-n=\"3\">90 days <span class=\"lockic\"></span></button></div>\n   <div id=\"tmNote\" class=\"empty\" style=\"padding:2px 0 8px\"></div>\n   <div id=\"tmDays\"></div></div></div>\n  <div class=\"pn scope\"><div class=\"ph\"><b>Scope</b><span>Each dot is a story, at the hour of its latest report</span></div><div class=\"pb\"><div class=\"radar\" id=\"radar\" role=\"img\" aria-label=\"Stories placed by the hour of their latest report\"><i class=\"sweep\" id=\"sweep\"></i></div><div class=\"rdo\"><span>Next brief in</span><b id=\"cdS\">--:--:--</b><span>at 07:00 UTC</span><div class=\"lt\"><span>Latest report</span><b id=\"ltR\"></b></div></div></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Email</b><span>English</span></div><div class=\"pb\">\n   <div class=\"sw\"><span>Weekly English brief<small>Sundays: what got worse or eased, and your countries. Free</small></span><button class=\"tg\" role=\"switch\" aria-checked=\"true\" aria-label=\"Weekly brief\" data-on=\"Weekly brief on. It arrives on Sundays, in English.\" data-off=\"Weekly brief off. You can turn it back on here any time.\"></button></div>\n   <div class=\"sw\"><span>Daily edition<small>Every morning at 07:00 UTC. Pro</small></span><button class=\"tg\" role=\"switch\" aria-checked=\"false\" aria-label=\"Daily edition\" data-pro=\"Daily email editions are part of Pro.\" data-on=\"Daily edition on. It arrives at 07:00 UTC.\" data-off=\"Daily edition off.\"></button></div></div></div>\n  <div class=\"pn\"><div class=\"ph\"><b>Next alert, preview</b><span class=\"num\">1 of 5 today</span></div><div class=\"pb\"><div class=\"notif\" id=\"nPrev\"></div><div class=\"upsell\" id=\"backUp\"><span>You opened yesterday's alert. Pro lets you set your own rules.</span><a class=\"btn sm solid\" href=\"#plans\">Try 7 days free</a></div></div></div>\n </div>\n <div class=\"wall shelf hw\" id=\"wShelf\"><i class=\"scan\"></i>\n  <div class=\"whead\"><h2>Shelf</h2><div class=\"m\"><span>Where the globe goes with you</span></div></div>\n  <div class=\"dv\" id=\"dvLap\"></div>\n  <div class=\"dv\" id=\"dvPh\"></div>\n  <div class=\"dv\"><div class=\"scard\" id=\"scard\"></div></div>\n  <div class=\"plank\" aria-hidden=\"true\"></div>\n  <div class=\"plc\"><b>Desktop widget</b><span id=\"wNote\">Free includes one widget; more come with Pro.</span><div class=\"acts\"><button class=\"btn sm\" id=\"addW\">Add a widget</button></div>\n   <div class=\"pn sp\"><b>Weekly briefs read: <span class=\"num\">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class=\"prog\"><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i></i></div></div></div>\n  <div class=\"plc\"><b>Dynamic Island and lock screen</b><span>The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.</span></div>\n  <div class=\"plc\"><b>Share card</b><div class=\"acts\"><button class=\"btn sm\" data-share-app=\"x\">Post on X</button><button class=\"btn sm\" data-share-app=\"rd\">Reddit</button><button class=\"btn sm\" data-share-app=\"tg\">Telegram</button><button class=\"btn sm\" data-share-app=\"sheet\">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>\n   <div class=\"pn sp\"><b>Invite 3 friends, get a month of Pro</b>Paid in Pro time and a badge, never cash.<div class=\"prog\" id=\"invP\"><i class=\"f\"></i><i></i><i></i></div><div class=\"acts\"><span id=\"invN\"><span class=\"num\">1 of 3</span> joined</span><button class=\"btn sm solid\" data-invite>Invite friends</button></div></div>\n   <div class=\"pn sp\"><b>Help verify</b>Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.<div class=\"acts\"><button class=\"btn sm\" data-fb=\"src\">Add a link</button><button class=\"btn sm\" data-fb=\"bad\">Flag a mistake</button></div></div></div>\n </div>\n <div class=\"wall term hw\" id=\"wAuth\"><i class=\"scan\"></i>\n  <div class=\"tbar\"><svg class=\"mark\" viewBox=\"0 0 28 28\" aria-hidden=\"true\" style=\"width:22px;height:22px\"><path d=\"M3.92 19.6Q14 11.8 24.08 19.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"18\" cy=\"9.6\" r=\"2\" fill=\"currentColor\"/></svg><b>Access</b><span id=\"tMode\">Create your account</span><span class=\"num\" id=\"tClk\">--:--:-- UTC</span><button class=\"tback\" data-close aria-label=\"Leave the terminal\">Back</button></div>\n  <div class=\"tscr\"><i class=\"br a\"></i><i class=\"br b\"></i><i class=\"br c\"></i><i class=\"br d\"></i>\n   <aside class=\"tside\"><ol class=\"tsteps\" id=\"tSteps\"></ol><div class=\"tfree\"><b>Free includes</b><ul><li>Today's brief and every source</li><li>Follow 2 countries</li><li>Up to 5 alerts a day</li><li>7 days of history</li></ul></div></aside>\n   <div class=\"tmain\"><div class=\"tstage\" id=\"tStage\"></div></div>\n  </div>\n </div>\n</div>";
+var WWPH=window.WWPH||{og:function(){return''},ph:function(){return''}};
+
+{
+const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* keep a number with its unit and with the short word before it ("17 outlets", "07:00 UTC", "in 8 h 00 min", "Pro 20"), so a line never ends on a bare number */
+const NB=' ',G1=/(\d[\d.,:%]*) (?=[^\s\d])/g,G2=/(^|[\s(])([A-Za-z+$]{1,4}) (?=\$?\d)/g;
+const lastT=t=>{const p=t.parentNode;if(!p)return false;let n=p.lastChild;while(n&&n.nodeType===3&&!n.data.trim())n=n.previousSibling;return n===t};
+/* only visible text: the published page keeps its <style> and <script> inside <body>, and their text must stay untouched */
+const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|TITLE|CODE|PRE|svg|SVG)$/;
+const glueT=t=>{const P=t.parentNode;if(!P||P.nodeType!==1||SKIP.test(P.nodeName)||P.closest('script,style,noscript,textarea,svg'))return;let v=t.data,o=v;v=v.replace(G1,'$1'+NB).replace(G2,'$1$2'+NB).replace(/(\w)-(?=\w)/g,'$1-\u2060');
+ if(lastT(t)&&t.parentNode.textContent.trim().split(/\s+/).length>=4)v=v.replace(/(\S{1,14}) (\S{1,12}\s*)$/,'$1'+NB+'$2');
+ if(v[0]===' '){const p=t.previousSibling;if(p&&/\d$/.test(p.textContent))v=NB+v.slice(1)}
+ if(v.endsWith(' ')){const n=t.nextSibling;if(n&&/^\$?\d/.test(n.textContent)&&/(^|\s)[A-Za-z+]{1,4} $/.test(v))v=v.slice(0,-1)+NB}
+ if(v!==o)t.data=v};
+const glue=r=>{if(r.nodeType===3){glueT(r);return}if(r.nodeType!==1||r.closest('script,style'))return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))glueT(n)};
+glue(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')glueT(m.target);else m.addedNodes.forEach(glue)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+S.forEach(s=>s.outlets.sort((a,b)=>new Date(a.t)-new Date(b.t)));
+/* globe labels name the place; the card names the country */
+S.forEach(s=>{s.lb=s.lb||s.region.replace(/ region$/,'');s.loc=s.loc||'Shown at city level.'});
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAP=new Date(D.captured),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T0=Date.now();
+/* dates in the copy follow the capture time of the data */
+const DFMT=(d,o,l)=>d.toLocaleDateString(l||'en-GB',Object.assign({timeZone:'UTC'},o)),D_SHORT=DFMT(CAP,{weekday:'short',day:'numeric',month:'short'}),D_LONG=DFMT(CAP,{weekday:'long',day:'numeric',month:'long'}),D_DM=DFMT(CAP,{day:'numeric',month:'short'}),D_DML=DFMT(CAP,{day:'numeric',month:'long'}),D_MON=DFMT(CAP,{month:'long'}),D_US=DFMT(CAP,{month:'short',day:'numeric'},'en-US').replace(' ','. '),D_HM=CAP.toISOString().slice(11,16),D_T7=DFMT(new Date(+CAP+7*864e5),{day:'numeric',month:'long'}),D_M1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear(),CAP.getUTCMonth()+1,CAP.getUTCDate())),{day:'numeric',month:'long'}),D_Y1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear()+1,CAP.getUTCMonth(),CAP.getUTCDate())),{day:'numeric',month:'long',year:'numeric'});
+const agoTxt=t=>{const m=Math.max(1,Math.round((CAP-new Date(t))/6e4)+Math.floor((Date.now()-T0)/6e4));return m<60?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
+const utc=t=>new Date(t).toISOString().slice(11,16)+' UTC';
+const pl=(n,a,b)=>`<span class="num">${n}</span> ${n===1?a:b}`;
+/* today = latest report in the last 24 hours; older stories only appear in the time machine */
+const recent=s=>CAP-new Date(s.t)<864e5;
+const BRIEF=S.filter(s=>s.ver&&recent(s)).sort((a,b)=>b.n-a.n||new Date(b.t)-new Date(a.t)).slice(0,5),WAIT=S.filter(s=>!s.ver&&recent(s)),EXTRA=S.filter(s=>s.ver&&recent(s)&&!BRIEF.includes(s));
+const hid=new Set();let rng=0;const shown=i=>(rng>0||recent(S[i]))&&!hid.has(S[i].topic);
+const COL={worse:'#ff6b57',ease:'#5fd39a',flat:'#e9eef5'};
+const spk=a=>{if(!a||a.length<2)return'<svg class="spk"></svg>';const W=74,H=22,lo=Math.min(...a),hi=Math.max(...a),sp=hi-lo||1;return`<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${a.map((v,i)=>(i/(a.length-1)*W).toFixed(1)+' '+(H-(v-lo)/sp*H).toFixed(1)).join('L')}"/></svg>`};
+const lab=s=>s.ver?`<span class="lbl v">Verified</span>`:`<span class="lbl u">Unconfirmed</span>`;
+const dirTxt=d=>d==='worse'?'<span class="worse">Getting worse</span>':d==='ease'?'<span class="ease">Easing</span>':'';
+const KY=Math.max(0,S.findIndex(s=>s.key));
+$('#dateL').textContent=$('#bDate').textContent=CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+$('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
+$('#heroP').textContent=`We read about 230 news feeds around the clock. Today ${BRIEF.length} verified changes made the brief, out of ${D.checked} stories we checked, and each one names the outlets that reported it.`;
+const HK={cabin:false};
+/* account state: who is signed in and on which plan */
+const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
+const LIM=()=>AU.plan==='plus'?99:AU.plan==='pro'?5:2,PLN=()=>AU.plan==='plus'?'Pro+':AU.plan==='pro'?'Pro':'Free';let fNew=null;
+/* severity: what happened, in four steps, kept apart from red and green */
+const SVW=['','Watch','Serious','Severe','Critical'],SVD=['','No one hurt, nothing damaged','Damage, disruption or injuries','Deaths confirmed','10 or more deaths, or a country-wide emergency'];
+const SEV=S.map(s=>s.sev||{l:1,r:'no one hurt'});
+const sevBars=(l,pv)=>`<span class="sev${pv?' pv':''}" data-l="${l}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+const sevH=i=>sevBars(SEV[i].l,!S[i].ver);
+const sevW=i=>`<span class="svw">${sevH(i)}<span>${SVW[SEV[i].l]}${S[i].ver?'':', provisional'}</span></span>`;
+const sevL=i=>`${SVW[SEV[i].l]}: ${SEV[i].r}${S[i].ver?'':', provisional until three outlets confirm'}`;
+$('#sevKey').innerHTML=[1,2,3,4].map(l=>`<span>${sevBars(l)}<span><b>${SVW[l]}</b>: ${SVD[l].charAt(0).toLowerCase()+SVD[l].slice(1)}</span></span>`).join('')+`<span>${sevBars(2,1)}<span><b>Hollow</b>: provisional</span></span>`;
+const MARK='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z" fill="currentColor" opacity=".2"/><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg>';
+const IR=Math.max(0,S.findIndex(s=>s.alt));
+let fol=['UA','IR'];const NM=Object.assign({},D.names||{},Object.fromEntries(S.map(s=>[s.cc,s.place])));const RK=Object.fromEntries(D.rank.map((r,i)=>[r.cc,i+1]));
+/* home demos */
+{const s=S[KY];$('#homeRcp').innerHTML=`<div class="hd">${esc(s.lb)}: ${esc(s.h)}</div><div class="hsv">${sevH(KY)}<span>${esc(sevL(KY))}</span></div>`+s.outlets.slice(0,4).map(o=>`<div class="rw"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></div>`).join('')+`<div class="rw"><span>and ${s.n-4} more outlets</span><span>${lab(s)}</span></div>`;
+ $('#hNotif').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${esc(s.place)}: verified by ${s.n} outlets</b><br>${esc(s.h)}`}
+/* devices: one drawing for the home page and the shelf */
+const lapH=home=>{const s=S[KY],o=S[IR];return`<div class="lap"><div class="lid"><div class="lscr${home?'':' wp'}"><div class="mb"><span class="dotm"></span><b>Desktop</b><span>File</span><span>View</span><span class="sp2"><span>${D_SHORT}</span> <span class="num">${D_HM}</span></span></div><div class="wnd"><i></i><i></i><i></i><i></i></div><div class="dwg${home?' hole':''}"><span class="gslot">${home?'':'<span class="mglobe"><i></i></span>'}</span><span class="dt"><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated <span class="num ago" data-t="s${KY}">1 h</span> ago</small></span></div><div class="dnt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b>${esc(o.h)}</span></div><div class="dock"><i></i><i></i><span class="aico">${MARK}</span><i></i><i></i></div></div></div><div class="lbase"></div></div>`};
+const iphH=()=>{const s=S[KY],o=S[IR];return`<div class="iph"><div class="iscr"><span class="earth"></span><div class="isb"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bt"></span></div><span class="di"></span><div class="dix"><span class="mglobe"><i></i></span><span><b>${esc(s.place)}, verified</b><small><span class="num">${s.n}</span> outlets: ${esc(s.short||s.h)}</small></span><span class="tm2">now</span></div><div class="lkd">${D_LONG}</div><div class="lkt">${D_HM}</div><div class="lws"><div class="lw3 lockW"></div><div class="lwc"><b>1</b><small>of 5</small></div></div><div class="lnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="lkb l"></span><span class="lkb r"></span><span class="hbar2"></span></div></div>`};
+$('#wf').innerHTML=lapH(true)+iphH();$('#dvLap').innerHTML=lapH(false);$('#dvPh').innerHTML=iphH();
+const drawLock=()=>$$('.lockW').forEach(e=>e.innerHTML=`<div class="h"><span>Following</span><span>outlets</span></div>`+(fol.length?fol.slice(0,2).map(c=>{const s=S.find(x=>x.cc===c&&x.ver&&recent(x));return`<div><span>${esc(NM[c])}</span><span class="num">${s?s.n:0}</span></div>`}).join(''):'<div><span>No country yet</span></div>'));
+const devTick=()=>{const q=Math.floor(Date.now()/1000);$$('.dix').forEach(e=>e.classList.toggle('in',RM||q%8<5));$$('.dnt').forEach(e=>e.classList.toggle('in',RM||(q+4)%8<5))};
+$('#tour').innerHTML=BRIEF.map((s,k)=>`<li${k?'':' class="on"'}><button data-k="${k}"><span class="k num">${k+1}</span><span>${esc(s.lb)}</span><span class="o"><span class="num">${s.n}</span> outlets</span><span class="hl">${esc(s.h)}</span></button></li>`).join('');
+/* board: the reports coming in, then the brief */
+{const R=S.flatMap(s=>s.outlets.map(o=>({o,s,t:+new Date(o.t)}))).sort((a,b)=>b.t-a.t).slice(0,16),one=R.map(x=>`<span><span class="num">${utc(x.o.t).slice(0,5)}</span><b>${esc(x.o.n)}</b>${esc(x.s.h)}</span>`).join('');$('#tk').innerHTML=one+one.replace(/<span><span class="num">/g,'<span aria-hidden="true"><span class="num">')}
+let flt='all',qv='';
+const drawBrief=()=>{const B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
+ $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
+ $('#brief').innerHTML=(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><p>${esc(s.why)}</p><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
+ +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
+drawBrief();
+$('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();drawBrief();tickAll()});
+$('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawBrief();tickAll()});
+/* following */
+const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=lim>50?`${fol.length} followed, ${PLN()}`:`${fol.length} of ${lim} on ${PLN()}`;
+ $('#follow').innerHTML=(fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver),r=D.rank.find(x=>x.cc===c);return`<div class="row3${c===fNew?' new':''}" data-cc="${c}"><span>${esc(NM[c])}${RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}<small>${s?esc(s.h):'No verified change today'}</small></span><span class="num" style="font-size:12px;color:var(--faint)">${s?agoTxt(s.t)+' ago':''}</span>${spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(NM[c])}" title="Unfollow"></button></div>`}).join(''):`<div class="empty">You're not following any country. Follow up to ${lim>50?'as many as you like':lim} on ${PLN()}.</div>`)
+ +`<div class="chips" style="margin-top:8px">${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,3).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
+drawFollow();
+$('#follow').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
+/* ranking, fixes, collection */
+const rkRow=(r,i)=>`<div class="rk"><span class="i num">${i+1}</span><span>${esc(r.place)}</span><span class="v num">${r.n}</span>${spk(r.spark)}<span class="d num ${r.chg>2?'worse':r.chg<-2?'ease':''}">${Math.round(r.chg)>0?'+':''}${Math.round(r.chg)||0}</span></div>`;
+$('#rank').innerHTML=D.rank.map(rkRow).join('');
+$('#fixes').innerHTML=D.fixes.map(f=>`<div class="fx"><time class="num">${utc(f.t)}, ${D_DM}</time>${esc(f.what)}</div>`).join('')+D.held.map(h=>`<div class="fx"><time>Held for review</time>${esc(h.h)}. ${esc(h.why)}</div>`).join('');
+const HL=D.health||{feeds:230,pass:'19 min',api:true,beat:false};$('#hlT').textContent=D_HM;
+$('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><dt>Last full pass</dt><dd class="num">${esc(HL.pass)}</dd><dt>Reports in the last 24 h</dt><dd class="num">${D.events24.toLocaleString('en-US')}</dd><dt>Stories grouped</dt><dd class="num">${D.checked}</dd><dt>API and database</dt>${HL.api?'<dd><span class="dot" aria-hidden="true"></span>OK</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Down</dd>'}<dt>Collector heartbeat</dt>${HL.beat?'<dd><span class="dot" aria-hidden="true"></span>Running</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Missing</dd>'}<dt>Last story</dt><dd class="num ago" data-t="cap">3 min</dd>`;
+/* console: switches, a guarded switch, a locked dial, a slider and a scope */
+$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets, and above that country's 30-day range</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 20, Pro+ 100</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 20 a day, Pro+ to 100." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover"></button></span></div><div class="sw"><span>Your own rules<small>Region, topic and outlet count, Pro</small></span><button class="btn sm" data-pro="Setting your own alert rules is part of Pro.">Set rules <span class="lockic"></span></button></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
+const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
+$('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
+ if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
+ if(p&&p.classList.contains('knob')){toast(`Daily limit is ${AU.plan==='plus'?100:20} on ${PLN()}. Turn the dial on the real console to set it lower.`,{ic:'ok'});return}
+ if(p&&!p.classList.contains('tg')){toast('Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.',{ic:'info'});return}
+ const cv=e.target.closest('.cover');if(cv){cv.parentNode.classList.add('up');return}
+ const t=e.target.closest('[data-topic]');if(t){topicT(t);return}
+ const g=e.target.closest('.tg');if(g){const on=g.getAttribute('aria-checked')!=='true';g.setAttribute('aria-checked',on);if(g.hasAttribute('data-lamp')){$('#lpA').classList.toggle('on',on);$('#lpAt').textContent=on?'Alerts on':'Alerts off'}if(g.hasAttribute('data-quiet')){$('#lpQ').classList.toggle('on',on);$('#lpQt').textContent=on?'Quiet hours on':'Quiet hours off'}const gd=g.closest('.guard');if(gd&&!on)setTimeout(()=>gd.classList.remove('up'),600);const m=on?g.dataset.on:g.dataset.off;if(m)toast(m,{ic:on?'ok':'info'});return}
+ const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r;if(d>maxDays()){lockT(d===30?'30 days of history is part of Pro.':'90 days of history is part of Pro+.');shake(r);return}if(r.getAttribute('aria-pressed')==='true')return;$('#tm').style.setProperty('--i',r.dataset.n);$$('#tm button').forEach(b=>b.setAttribute('aria-pressed',b===r));setRange(d);toast(d?`The globe now shows ${d} days: ${OLD.length} older ${OLD.length===1?'story':'stories'} came back.`:'Back to today: the globe shows the last 24 hours.',{ic:'ok',link:HK.cabin?['See the globe','#window']:null})}});
+const maxDays=()=>AU.plan==='plus'?90:AU.plan==='pro'?30:7;
+const OLD=S.filter(s=>!recent(s));
+{const days=[];for(let k=6;k>=0;k--){const d=new Date(CAP-k*864e5),key=d.toISOString().slice(0,10);days.push({d,L:S.filter(s=>s.t.slice(0,10)===key)})}const mx=Math.max(1,...days.map(x=>x.L.length));
+ $('#tmDays').innerHTML=`<div class="dbar" role="img" aria-label="Stories by day of their latest report: ${days.map(x=>x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+x.L.length).join(', ')}">${days.map((x,i)=>`<div title="${esc(x.L.map(s=>s.place).join(', ')||'No stories')}"><span class="num">${x.L.length}</span><i style="height:max(2px,calc(var(--bh,72px) * ${(x.L.length/mx).toFixed(3)}));opacity:${i===6?1:.5}"></i><small>${x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small></div>`).join('')}</div>`}
+const TMN='The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.';$('#tmNote').textContent=TMN;
+const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),span=d?`${from.replace(new RegExp(' '+D_MON+'$'),'')} to ${D_DML}`:'';$('#tmNote').innerHTML=d?`The globe shows ${span}: ${pl(OLD.length,'older story','older stories')} came back (${OLD.map(s=>esc(s.place)).join(', ')}).`:TMN;$('#tmR').textContent=d?`Globe shows ${d} days`:'Globe shows today';$('#dateL').textContent=d?span:CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#hudW').textContent=d?`Last ${d} days`:'Today';window.dispatchEvent(new Event('wwp-range'))};
+{const s=BRIEF[0],o=s.outlets[0];$('#nPrev').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${esc(s.place)}: verified by ${s.n} outlets</b><br>${esc(s.h)}<br><a href="${esc(o.u)}" rel="noopener" style="color:var(--dim);display:inline-block;padding:6px 0">Open the first report, ${esc(o.n)}</a>`}
+{const RS2=S.map((s,i)=>i).filter(i=>recent(S[i]));$('#radar').insertAdjacentHTML('beforeend',RS2.map(i=>{const s=S[i],d=new Date(s.t),a=(d.getUTCHours()+d.getUTCMinutes()/60)*15,r=.86-.66*Math.min(s.n,20)/20,x=50+Math.sin(a*Math.PI/180)*r*50,y=50-Math.cos(a*Math.PI/180)*r*50,z=s.ver?5+Math.min(s.n,20)/4:7;return`<i class="blip ${s.ver?(s.dir==='worse'?'w':s.dir==='ease'?'e':''):'u'}" data-a="${a.toFixed(1)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px"></i>`}).join(''));
+ const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`${esc(L.place)}, ${esc(lo.n)}, <span class="num">${utc(lo.t)}</span>`}
+const blips=$$('.blip');
+/* shelf */
+let wN=1;$('#addW').onclick=e=>{if(!AU.plan){lockT('Free includes one widget, and it is already on your desktop. Pro adds more and lets you pick their countries.');shake(e.currentTarget);return}wN++;const c=fol[wN%Math.max(1,fol.length)]||'IR';toast(`Widget ${wN} added. It follows ${NM[c]}; change it from the widget itself.`,{ic:'ok'});pulse($('#dvLap'))};
+/* the share card is the production link preview (frontend/lib/server/og-card.tsx), rendered for each story */
+let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="${WWPH.og(s)}" width="1200" height="630" alt="Link preview: ${esc(s.h)}, ${s.n} sources" loading="lazy">`};drawShare(BRIEF[0]);
+/* plans: one table; the period switch slides and the prices roll */
+let bill='m';
+const PER={m:()=>'Billed monthly. Cancel any time.',y:v=>`About $${v} a month, 25% less than monthly`,l:()=>'One payment, no renewals'};
+const rollTo=(el,txt)=>{const cur=el.querySelector('span:not(.out)');if(cur&&cur.textContent===txt)return;if(RM||!cur){el.innerHTML='';const n=document.createElement('span');n.textContent=txt;el.append(n);return}const n=document.createElement('span');n.textContent=txt;n.className='in0';el.append(n);cur.classList.add('out');void n.offsetWidth;n.className='';setTimeout(()=>cur.remove(),300)};
+const knob=()=>{const k=$('.bill'),b=k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
+const drawPrice=()=>{$$('[data-pk]').forEach(e=>{const [m,y,l]=e.dataset.pk.split('|');rollTo(e,'$'+(bill==='m'?m:bill==='y'?y:l))});$$('.pu').forEach(e=>e.textContent=bill==='m'?'a month':bill==='y'?'a year':'once');$$('[data-per]').forEach(e=>e.textContent=PER[bill](e.dataset.per));
+ const life=bill==='l';$('#proCta').textContent=AU.plan==='pro'?'Your plan':AU.plan==='plus'?'Switch to Pro':life?'Buy Pro for life':'Start 7-day free trial';$('#plusCta').textContent=AU.plan==='plus'?'Your plan':AU.plan==='pro'?'Upgrade to Pro+':life?'Buy Pro+ for life':'Choose Pro+';$('#proTag').hidden=life||!!AU.plan;knob()};drawPrice();
+$('.bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bill=b.dataset.b;$$('.bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
+/* account: restore and cancel work the same on the web and in the app */
+$('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='team')fbOpen('team');else if(k==='restore')restore(b);else manage();return}
+ const c=e.target.closest('#proCta,#plusCta');if(c&&AU.user){e.preventDefault();buy(c.id==='proCta'?'pro':'plus')}});
+/* which key is lit */
+let view='window',paperOn=false;
+const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':paperOn?v==='list':HK.cabin&&v===view)})};
+/* overlays, shared by every mode */
+const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+/* account state */
+const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);$('#accBtn').hidden=!u;if(u)$('#accI').textContent=(u.email||'Y')[0].toUpperCase();const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.textContent='Create a free account'}$('#proCta').href=$('#plusCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI()};
+/* the paper: today's brief, printed, unfolded in place */
+const paperHTML=()=>{const PB=BRIEF.filter(s=>!hid.has(s.topic)),lead=PB[0],rest=PB.slice(1),side=rest.slice(0,1),low=rest.slice(1,4);
+ const ord=s=>[...s.outlets].sort((a,b)=>new Date(a.t)-new Date(b.t));
+ const where=s=>(s.region===s.place?s.place:s.region).replace(/ region$/,'');
+ const meta=i=>{const s=S[i];return`<p class="nmeta"><span><b>${s.ver?'Verified':'Unconfirmed'}</b> by <span class="num">${s.n}</span> ${s.n===1?'outlet':'outlets'}</span><span class="nsv">${sevH(i)}${esc(SVW[SEV[i].l])}${s.ver?'':', provisional'}: ${esc(SEV[i].r)}</span>${s.dir==='worse'?'<span class="ndir">Getting worse</span>':s.dir==='ease'?'<span class="ndir">Easing</span>':''}</p>`};
+ const fig=(s,cls)=>`<figure class="nph ${cls}"><div class="nphf"><img src="${esc(WWPH.ph(s))}" alt="Satellite view around ${esc(where(s))}, with a ring on the place of the first report" loading="lazy" decoding="async"></div><figcaption>${esc(where(s))} from orbit. The ring marks where the first report placed it. <span class="ncr">NASA Blue Marble</span></figcaption></figure>`;
+ const dl=s=>`<span class="ndl">${esc(where(s))}, ${D_US}</span>`;
+ const L=(s,i)=>{const o=ord(s),f=o[0],l=o[o.length-1],V=SEV[i];
+  return`<article class="pst c-lead" data-i="${i}" tabindex="0"><p class="nkick">${esc(s.place)}</p><h2>${esc(s.h)}</h2><p class="ndeck">${esc(s.why)}</p><p class="nby">Compiled from <span class="num">${s.n}</span> independent outlets</p>${fig(s,'big')}
+<div class="ncols"><p>${dl(s)} ${esc(f.n)} was first to report it, at ${utc(f.t)}. Since then <span class="num">${s.n}</span> independent outlets have reported it${l&&l!==f?`; the latest was ${esc(l.n)}, at ${utc(l.t)}`:''}.</p><p>We rate it ${SVW[V.l].toLowerCase()}, level <span class="num">${V.l}</span> of <span class="num">4</span>: ${esc(V.r)}.${s.dir==='worse'?" It is getting worse against the country's 30-day range.":s.dir==='ease'?" It is easing against the country's 30-day range.":" It sits inside the country's usual 30-day range."}</p>${meta(i)}<div class="nwho"><h5>Who reported it, in order</h5><ol>${o.slice(0,6).map(x=>`<li><span>${esc(x.n)}</span><i></i><span class="num">${utc(x.t).replace(' UTC','')}</span></li>`).join('')}</ol><p>Times in UTC, and <span class="num">${s.n-Math.min(6,o.length)}</span> more outlets.</p></div><p class="njump">All ${s.n} sources, each with its link: on the globe, ${esc(where(s))}.</p></div></article>`};
+ const st=(s,cls,withFig)=>{const i=S.indexOf(s),f=ord(s)[0];return`<article class="pst ${cls}" data-i="${i}" tabindex="0">${withFig?fig(s,''):''}<p class="nkick">${esc(s.place)}</p><h3>${esc(s.h)}</h3><p class="nbody">${dl(s)} ${esc(s.why)}</p><p class="nfirst">First reported by ${esc(f.n)}, ${utc(f.t)}.</p>${meta(i)}</article>`};
+ const US=CAP.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+ const tc={};PB.forEach(s=>tc[s.topic]=(tc[s.topic]||0)+1);
+ const idx=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span>${esc(t[0].toUpperCase()+t.slice(1))} <span class="num">${n}</span></span>`).join('');
+ const chg=r=>{const c=Math.round(r.chg)||0;return c>0?`<span class="up">&#9650; ${c}</span>`:c<0?`&#9660; ${-c}`:'0'};
+ return`<header class="nhead"><div class="near l"><p>"Only what three outlets confirm."</p></div><h1 class="nname">WeWantPeace</h1><div class="near r"><p><b class="num">${PB.length}</b> verified changes</p><p><span class="num">${D.checked}</span> stories checked</p></div></header>
+<div class="nfolio"><span>${US}</span><span>Edition of <span class="num">21:20</span> UTC</span><span>Free, no ads</span></div>
+<div class="nidx"><div class="idx"><b>In this edition</b>${idx}</div><input class="pq" type="search" placeholder="Search this edition" aria-label="Search this edition" autocomplete="off"></div>
+<div class="ng"><section class="c-news"><h4>The brief</h4>${PB.map(s=>`<div class="pst wn" data-i="${S.indexOf(s)}" tabindex="0"><p><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> outlets agree.</p></div>`).join('')}<p class="wnf">${pl(PB.length,'change','changes')}, about ${Math.max(1,Math.round(PB.length*.8))} minutes to read.</p><h4 class="h2nd">Waiting for a third outlet</h4>${WAIT.map(s=>`<div class="nwt"><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> of 3 outlets so far.</div>`).join('')||'<div class="nwt">Nothing is waiting.</div>'}<h4 class="h2nd">Also verified today</h4>${EXTRA.map(s=>`<div class="nwt"><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> outlets.</div>`).join('')||'<div class="nwt">Nothing else today.</div>'}</section>
+${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside',true)).join('')}<section class="nbox"><h4>Your countries</h4>${fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver&&recent(x));return`<div class="nwt"><b>${esc(NM[c])}.</b> ${s?esc(s.h):'No verified change today.'}</div>`}).join(''):'<div class="nwt">You follow no country yet.</div>'}</section></div>
+${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p></div>
+<div class="nband"><section class="ncorr"><h4>Corrections</h4><div class="nfxs">${D.fixes.map(f=>`<div class="nfx"><time class="num">${utc(f.t)}, ${D_US}</time>${esc(f.what)}</div>`).join('')}</div></section>
+<section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
+<footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
+const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`});
+ const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{location.hash='window';setTimeout(()=>HK.openCard&&HK.openCard(i),700)}};
+ root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
+paperEv($('#ppr'),false);
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;paperOn=true;document.body.classList.add('paper');markKeys();P.classList.add('on');
+ clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
+ // the paper arrives folded in four: the right half swings out from behind, then the bottom half, then it settles
+ const mk=c=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);return fl};
+ mk('fr');mk('fb');F.className='pfr q0';void F.offsetWidth;
+ requestAnimationFrame(()=>{F.classList.add('q1');
+  F._t1=setTimeout(()=>F.classList.add('q2'),430);
+  F._t2=setTimeout(()=>F.classList.add('q3'),430+560);
+  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},430+560+600);
+  F._t4=setTimeout(()=>F.classList.remove('settle'),430+560+600+1300)})};
+$('#ppr').addEventListener('scroll',()=>{const F=$('#pfr');F.classList.add('rd');clearTimeout(F._rd);F._rd=setTimeout(()=>F.classList.remove('rd'),1800)},{passive:true});
+const closePaper=()=>{if(!paperOn)return;paperOn=false;document.body.classList.remove('paper');$('#paper').classList.remove('on');markKeys()};
+/* sign up and log in, on the access terminal */
+const STEPS={signup:['Account','Email code','Countries','Alerts'],login:['Account','Email code']};
+const CTY=['UA','IR','RU','SA','JP','MV','CO','BF'];
+const stg=()=>$('#tStage');
+const authStart=m=>{if(AU.mode!==m||AU.step==='done'){AU.mode=m;AU.step=0}drawAuth()};
+const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="true"></span>${t}`};
+const drawAuth=(boot=true)=>{clearInterval(AU.timer);const m=AU.mode,st=AU.step,L=STEPS[m],me=AU.user&&st!=='done';
+ $('#tMode').textContent=me?'Signed in':m==='signup'?'Create your account':'Log in';
+ $('#tSteps').innerHTML=L.map((n,k)=>`<li class="${me||st==='done'||k<st?'dn':k===st?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
+ let h='';
+ if(me)h=`<h3>You're signed in</h3><p>as <b>${esc(AU.user.email)}</b>. Your countries and alerts follow you to every device.</p><div class="tact"><button class="tlink" data-logout>Log out</button><a class="tbtn solid" href="#window">Back to the cabin</a></div>`;
+ else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 countries and 5 alerts a day, free. No card.':'Log in to get your countries and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld" id="tForm" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send a code</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span>'}</div><p class="legal">By continuing you agree to the Terms and the Privacy Policy. We never sell your data.</p>`;
+ else if(st===1)h=`<h3>Check your email</h3><p>We sent a 6-digit code to <b>${esc(AU.email)}</b>. It expires in 10 minutes.</p><div class="code" id="tCode">${[0,1,2,3,4,5].map(k=>`<input inputmode="numeric" maxlength="6" aria-label="Digit ${k+1}"${k?'':' autocomplete="one-time-code"'}>`).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tfoot"><span>Prototype: any 6 digits work.</span><button class="tlink" data-resend disabled>Resend in <span class="num" id="tRs">0:30</span></button><button class="tlink" data-back>Use a different email</button></div>`;
+ else if(st===2)h=`<h3>Pick up to 2 countries to follow</h3><p>You hear about a verified change there, at most 5 times a day. Change them any time.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'Unconfirmed today':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
+ else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes"></button></div><div class="sw"><span>Weekly English brief by email<small>Sundays</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Weekly email"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
+ else h=`<div class="grant"><span class="gk" aria-hidden="true"></span><h3>${m==='signup'?'Welcome aboard':'Welcome back'}</h3><p>${m==='signup'?'Your account is ready. Opening the cabin; a short tour starts at the window.':'Opening the cabin.'}</p><div class="gbar"><i></i></div></div>`;
+ const g=stg();g.innerHTML=h;if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
+ if(st===1&&!me){let n=30;AU.timer=setInterval(()=>{n--;const r=$('#tRs');if(!r){clearInterval(AU.timer);return}if(n<=0){clearInterval(AU.timer);const b=$('[data-resend]');b.disabled=false;b.textContent='Resend code'}else r.textContent='0:'+String(n).padStart(2,'0')},1000)}
+ if(st==='done'){const run=++AU.run;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=g.querySelector('.gbar');b&&b.classList.add('go')}));setTimeout(()=>{if(run===AU.run)finishAuth()},1150)}
+ focusAuth()};
+const focusAuth=()=>{if(!(HK.still?HK.still():$('#authOv').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tCode input');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
+const wA=$('#wAuth');
+wA.addEventListener('submit',e=>{e.preventDefault();const inp=$('#tEmail'),v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('#tErr').textContent='Enter an email address like name@example.com.';inp.focus();return}AU.email=v;busy(e.target.querySelector('button'),'Sending');setTimeout(()=>{AU.step=1;drawAuth()},700)});
+wA.addEventListener('click',e=>{const t=e.target;
+ const so=t.closest('[data-sso]');if(so){if(!AU.email)AU.email=so.dataset.sso==='Apple'?'you@icloud.com':'you@gmail.com';busy(so,'Connecting to '+so.dataset.sso);setTimeout(()=>{AU.step=AU.mode==='signup'?2:'done';drawAuth()},900);return}
+ if(t.closest('[data-back]')){AU.step=AU.step===3?2:0;drawAuth();return}
+ const rs=t.closest('[data-resend]');if(rs){$('#tErr').textContent='A new code is on its way.';rs.disabled=true;return}
+ const c=t.closest('[data-cc]');if(c){const k=c.dataset.cc,i=AU.sel.indexOf(k);if(i>=0)AU.sel.splice(i,1);else if(AU.sel.length>=2){$('#tErr').textContent='Free follows 2 countries. Pro follows 5, Pro+ as many as you like.';return}else AU.sel.push(k);$('#tErr').textContent='';wA.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',AU.sel.includes(b.dataset.cc)));return}
+ if(t.closest('[data-skip]')){AU.sel=[];AU.step=3;drawAuth();return}
+ if(t.closest('[data-next]')){AU.step=3;drawAuth();return}
+ const g=t.closest('.tg');if(g){g.setAttribute('aria-checked',g.getAttribute('aria-checked')!=='true');return}
+ if(t.closest('[data-done]')){AU.step='done';drawAuth();return}
+ if(t.closest('[data-logout]')){AU.user=null;AU.plan=null;planUI();markSigned();AU.mode='login';AU.step=0;drawAuth();toast('Logged out. Your countries stay on this device until you log in again.',{ic:'info'});return}});
+const codeIns=()=>[...wA.querySelectorAll('#tCode input')];
+const codeDone=()=>{const ins=codeIns();if(ins.map(x=>x.value).join('').length<6||AU.checking)return;AU.checking=1;const er=$('#tErr');er.style.color='var(--dim)';er.innerHTML='<span class="spin" aria-hidden="true"></span>Checking';setTimeout(()=>{AU.checking=0;AU.step=AU.mode==='signup'?2:'done';drawAuth()},650)};
+wA.addEventListener('input',e=>{const t=e.target;if(!t.closest('#tCode'))return;const ins=codeIns(),i=ins.indexOf(t),v=t.value.replace(/\D/g,'');
+ if(v.length>1){v.slice(0,6-i).split('').forEach((d,k)=>{if(ins[i+k])ins[i+k].value=d});ins[Math.min(5,i+v.length)].focus()}else{t.value=v;if(v&&i<5)ins[i+1].focus()}codeDone()});
+wA.addEventListener('keydown',e=>{const t=e.target;if(t.closest('#tCode')&&e.key==='Backspace'&&!t.value){const ins=codeIns(),i=ins.indexOf(t);if(i>0){ins[i-1].focus();ins[i-1].value=''}}});
+wA.addEventListener('paste',e=>{const t=e.target;if(!t.closest('#tCode'))return;const v=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);if(!v)return;e.preventDefault();const ins=codeIns();v.split('').forEach((d,k)=>{if(ins[k])ins[k].value=d});ins[Math.min(v.length,5)].focus();codeDone()});
+let pendingTour=false;
+const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user={email:AU.email||'you@example.com'};if(first)fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
+ let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
+ pendingTour=HK.cabin&&(first||!seen);if(!HK.cabin)$('#listP').innerHTML=paperHTML();location.hash=HK.cabin?'window':'list';
+ setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(c=>NM[c]).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
+/* onboarding: five notes that point at the real controls, never a modal */
+const TOUR=[{v:'window',k:'window',h:'This is the window',p:()=>`Pins are today's verified changes. Tap ${esc(S[KY].lb)} to see who reported it: ${S[KY].n} outlets, each with a link.`},
+ {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
+ {v:'console',k:'console',h:'The console',p:()=>fol.length?`Alerts for ${fol.map(c=>NM[c]).join(' and ')} are on: at most 5 a day, never the same event twice. The time machine goes back 7 days.`:'Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.'},
+ {v:'shelf',k:'shelf',h:'The shelf',p:()=>'Put the globe on your desktop and lock screen, or share a card that always carries its source count.'},
+ {v:'window',k:'list',h:'Keys 1 to 5',p:()=>'Press 1 to 5, or use these keys, to move around. List opens today\'s brief as a paper you can read without the globe.'}];
+let co=-1;
+const coPlace=()=>{if(co<0)return;const c=$('#coach');if(innerWidth<900){c.style.left='';c.style.top='';return}const k=$(`.rail .key[data-v="${TOUR[co].k}"]`);if(!k)return;const r=k.getBoundingClientRect(),h=c.offsetHeight;c.style.left=(r.right+18)+'px';c.style.top=Math.max(76,Math.min(innerHeight-h-16,r.top+r.height/2-h/2))+'px'};
+const coShow=()=>{const T=TOUR[co];$('#coN').textContent=`${co+1} of ${TOUR.length}`;$('#coH').textContent=T.h;$('#coP').textContent=T.p();$('#coD').innerHTML=TOUR.map((x,k)=>`<i class="${k===co?'on':''}"></i>`).join('');$('#coB').hidden=co===0;$('#coX').textContent=co===TOUR.length-1?'Done':'Next';
+ $$('.key').forEach(a=>a.classList.toggle('hl',a.dataset.v===T.k));$('#coach').classList.add('on');coPlace()};
+const coGo=k=>{co=k;const T=TOUR[co];if(location.hash.slice(1)!==T.v)location.hash=T.v;coShow()};
+const endTour=()=>{if(co<0)return;co=-1;$('#coach').classList.remove('on');$('#coRing').classList.remove('on');$$('.key.hl').forEach(a=>a.classList.remove('hl'));try{localStorage.setItem('wwp-tour','1')}catch(e){}};
+$('#coX').onclick=()=>{if(co<TOUR.length-1)coGo(co+1);else{endTour();toast('Tour done. Press 1 to 5, or the keys, to move around the cabin.',{ic:'ok'})}};$('#coB').onclick=()=>{if(co>0)coGo(co-1)};$('#coSkip').onclick=endTour;
+/* ambient motion, driven from the frame loop so it survives the walls moving between 3D and flat */
+const tkEl=$('#tk'),WEL={board:$('#wBoard'),console:$('#wCons'),shelf:$('#wShelf'),access:$('#wAuth')};let tkW=0;
+const amb=t=>{if(RM)return;const v=paperOn?'':HK.cabin?view:'console';
+ if(v==='board'){if(!tkW)tkW=tkEl.scrollWidth/2;if(tkW)tkEl.style.transform=`translateX(${(-(t*36)%tkW).toFixed(1)}px)`}
+ if(v==='console'){const a=(t*60)%360;$('#sweep').style.transform=`rotate(${a.toFixed(1)}deg)`;blips.forEach(b=>{const d=(a-b.dataset.a+360)%360;b.style.opacity=(.25+.75*Math.exp(-d/70)).toFixed(3)})}
+ const w=HK.cabin&&WEL[v];if(w){const sn=w.querySelector('.scan'),hh=w.offsetHeight,q=(t%8)/8;sn.style.opacity=q<.85?'1':'0';sn.style.transform=`translateY(${(q*(hh+150)-150).toFixed(1)}px)`}};
+markSigned();
+/* reactions: every action answers on screen, where it happened, and can be undone */
+const TI={ok:'<svg viewBox="0 0 20 20"><path d="M5 10.4l3.3 3.3L15.2 6.8"/></svg>',info:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle class="f" cx="10" cy="6.4" r="1"/></svg>',lock:'<svg viewBox="0 0 20 20"><rect x="4.8" y="8.8" width="10.4" height="8" rx="1.6"/><path d="M7.2 8.8V6.9a2.8 2.8 0 0 1 5.6 0v1.9"/></svg>',send:'<svg viewBox="0 0 20 20"><path d="M3.2 9.6 16.8 3.4 12.4 16.9 9.6 11.3z"/><path d="M9.6 11.3 16.8 3.4"/></svg>',copy:'<svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg>'};
+const TS=$('#toast');
+const toast=(msg,o={})=>{const ic=o.ic||'ok',el=document.createElement('div');el.className='ti ti-'+ic;el.setAttribute('role',ic==='lock'?'alert':'status');
+ el.innerHTML=`<span class="tic" aria-hidden="true">${TI[ic]}</span><span class="tm"></span>${o.act?`<button class="ta">${esc(o.act)}</button>`:''}${o.link?`<a class="ta" href="${esc(o.link[1])}">${esc(o.link[0])}</a>`:''}<button class="tx" aria-label="Dismiss"></button>`;
+ el.querySelector('.tm').textContent=msg;
+ const kill=()=>{if(el._k)return;el._k=1;clearTimeout(el._t);el.classList.add('out');el.classList.remove('in');setTimeout(()=>el.remove(),260)};
+ el.addEventListener('click',e=>{const a=e.target.closest('.ta');if(a){if(a.tagName==='BUTTON'&&o.fn)o.fn();kill();return}if(e.target.closest('.tx'))kill()});
+ el.addEventListener('pointerenter',()=>clearTimeout(el._t));el.addEventListener('pointerleave',()=>{if(!el._k)el._t=setTimeout(kill,2200)});
+ TS.append(el);const all=[...TS.children].filter(x=>!x._k);if(all.length>(innerWidth<900?2:3))all[0]._kill();el._kill=kill;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));el._t=setTimeout(kill,o.ms||(o.act||o.link?6000:4200));return el};
+const vis=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>1&&r.height>1&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth?r:null};
+const pulse=el=>{if(!el)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),900)};
+const shake=el=>{if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),460)};
+/* a chip with the country's name flies from the button into the list, then the list glows */
+const fly=(r0,label,to)=>{const b=vis(to);if(!b)return;if(RM||!r0||!document.body.animate){pulse(to);return}
+ const c=document.createElement('div');c.className='fly';c.setAttribute('aria-hidden','true');c.innerHTML=`<span class="fd"></span>${esc(label)}`;document.body.append(c);
+ const w=c.offsetWidth,h=c.offsetHeight,x0=r0.left+r0.width/2-w/2,y0=r0.top+r0.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+Math.min(b.height/2,28)-h/2,mx=(x0+x1)/2,my=Math.min(y0,y1)-Math.min(140,Math.abs(x1-x0)*.25+60);
+ const a=c.animate([{transform:`translate(${x0}px,${y0}px) scale(.9)`,opacity:0},{transform:`translate(${x0}px,${y0-10}px) scale(1.06)`,opacity:1,offset:.12},{transform:`translate(${mx}px,${my}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${x1}px,${y1}px) scale(.42)`,opacity:.15}],{duration:680,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+ a.onfinish=()=>{c.remove();pulse(to)}};
+const cabinMode=()=>HK.mode?HK.mode():'list';
+const folTarget=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn){const f=vis($('#follow'))&&$('#follow');if(f)return f}return[...$$('.rail .key[data-v=board]'),...$$('.tabs .key[data-v=board]'),$('#accBtn'),$('#suBtn')].find(e=>vis(e))||null};
+const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.key[data-v=board]').forEach(k=>{let b=k.querySelector('.bdg');if(!b){b=document.createElement('span');b.className='bdg';b.setAttribute('aria-label','new in Following');k.append(b)}b.textContent=(+b.textContent||0)+1})};
+/* following */
+const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
+ if(fol.length>=lim){shake(from);toast(AU.plan==='pro'?`Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.`:`Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.`,{ic:'lock',link:['See plans','#plans'],ms:7000});return}
+ fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();
+ const onB=cabinMode()==='cabin'&&view==='board';
+ toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${AU.plan==='plus'?100:AU.plan?20:5} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
+const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;const row=$(`#follow .row3[data-cc="${cc}"]`);
+ const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();HK.refreshCard&&HK.refreshCard()};
+ if(row&&!RM&&vis(row)){row.classList.add('gone');setTimeout(done,220)}else done();
+ if(!quiet)toast(`Unfollowed ${NM[cc]}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(fol.length>=LIM()){toast('Your list is full again. Unfollow another country first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard()}})};
+/* hiding a topic takes it off the brief, the paper and the globe */
+const topicT=t=>{const k=t.dataset.topic,on=!hid.has(k),nm=t.textContent.trim();if(on)hid.add(k);else hid.delete(k);$$(`[data-topic="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',on));drawBrief();if(typeof tickAll==='function')tickAll();window.dispatchEvent(new Event('wwp-range'));
+ const n=S.filter(s=>s.topic===k&&recent(s)).length;
+ toast(on?`${nm} hidden: ${n} ${n===1?'story':'stories'} left your alerts, the brief and the globe.`:`${nm} is back in your alerts, the brief and on the globe.`,{ic:on?'info':'ok',act:on?'Undo':null,fn:()=>topicT(t)})};
+
+/* sheets: share, feedback, checkout; Esc or the backdrop closes the top one */
+let lastF=null;
+const sheetOpen=id=>{const o=$(id);if(!o.classList.contains('on'))lastF=document.activeElement;o.classList.add('on');document.body.classList.add('sheet');setTimeout(()=>{const f=o.querySelector('input:not([readonly]),textarea,select');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})},80)};
+const sheetClose=o=>{o.classList.remove('on');if(o.id==='share')shStop();if(!$('#share.on,#fbOv.on,#buyOv.on'))document.body.classList.remove('sheet');try{lastF&&lastF.focus&&lastF.focus({preventScroll:true})}catch(e){}};
+$$('#share,#fbOv,#buyOv').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))sheetClose(o)}));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...$$('#share.on,#fbOv.on,#buyOv.on')].pop();if(o){e.stopImmediatePropagation();e.preventDefault();sheetClose(o)}},true);
+
+/* share: the phone comes up, its own share sheet opens, the post is written and sent */
+const APPS={msg:{n:'Messages',k:'chat',ic:'<svg viewBox="0 0 24 24"><path d="M4 11.3c0-3.9 3.6-6.8 8-6.8s8 2.9 8 6.8-3.6 6.8-8 6.8c-1 0-2-.1-2.9-.4L5 19.4l1.1-3.3C4.8 14.9 4 13.2 4 11.3z"/></svg>'},
+ tg:{n:'Telegram',k:'chat',ic:'<svg viewBox="0 0 24 24"><path d="M3.6 11.3 19.8 4.6l-3 14.6-5-3.8"/><path d="M19.8 4.6 9.2 13.4l-.4 5.1 2.9-3.1"/></svg>'},
+ wa:{n:'WhatsApp',k:'chat',ic:'<svg viewBox="0 0 24 24"><path d="M9.5 15.5c-3.3 0-6-2.2-6-5s2.7-5 6-5 6 2.2 6 5"/><path d="M20.5 18.5l-1.3-2.2c.8-.8 1.3-1.8 1.3-2.8 0-2.5-2.5-4.5-5.5-4.5s-5.5 2-5.5 4.5S12 18 15 18c.9 0 1.7-.2 2.5-.5z"/></svg>'},
+ x:{n:'X',k:'post',ic:'<b>X</b>'},rd:{n:'Reddit',k:'post',ic:'<b>r/</b>'}};
+const PPL=[{n:'Mina',a:'tg'},{n:'Jae',a:'msg'},{n:'Family',a:'wa',g:1},{n:'Sam',a:'tg'}];
+const OPEN={UA:'Are you seeing the news from Kyiv?',SA:'Anything new on Riyadh?',IR:'What is going on with the oil tankers?',RU:'Did the EU agree anything today?',JP:'Saw something about Japan\'s budget',MV:'Is the cyclone bad?',CO:'Heard anything about Colombia?',BF:'What happened in Burkina Faso?'};
+const SH={i:0,kind:'story',app:'tg',to:'Mina',stage:'sheet',text:'',ed:0,busy:0,tm:[]};
+const slug=s=>s.cc.toLowerCase()+'-'+s.h.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(w=>w.length>2&&!/^(the|and|for|with|from)$/.test(w)).slice(0,3).join('-');
+const shUrl=()=>SH.kind==='invite'?'https://wewantpeace.live/i/k7q2':'https://wewantpeace.live/s/'+slug(S[SH.i]);
+const defTxt=()=>{if(SH.kind==='invite')return SH.app==='rd'?'A news globe that only shows changes three outlets agree on':'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.';const s=S[SH.i];if(SH.app==='rd')return`${s.place}: ${s.h}`;return s.ver?`${s.place}: ${s.h}. Verified by ${s.n} independent outlets.`:`${s.place}: ${s.h}. Unconfirmed so far, ${s.n} outlet${s.n>1?'s':''}.`};
+const lpv=big=>{if(SH.kind==='invite')return`<div class="lpv inv${big?' big':''}"><div class="ipv">${MARK}<b>WeWantPeace</b><span>Verified by three outlets or more. Free.</span></div><div class="lt"><b>Join me on WeWantPeace</b><span>Today's verified changes, each with its sources.</span><small>wewantpeace.live</small></div></div>`;
+ const s=S[SH.i];return`<div class="lpv${big?' big':''}"><img src="${WWPH.og(S[SH.i])}" alt="Link preview: ${esc(s.h)}, ${s.n} ${s.n===1?'source':'sources'}"><div class="lt"><b>${esc(s.h)}</b><span>${s.ver?`Verified by ${s.n} independent outlets`:`Unconfirmed, ${s.n} outlet${s.n>1?'s':''} so far`}. ${esc(s.place)}.</span><small>wewantpeace.live</small></div></div>`};
+const sbar=`<div class="p-sb"><span class="num">21:20</span><span class="p-di"></span><span class="p-si" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span></div>`;
+const scrSheet=()=>{const inv=SH.kind==='invite',s=inv?null:S[SH.i];return sbar+`<div class="p-app p-wwp"><div class="p-wh">${MARK}<b>WeWantPeace</b></div>${inv?`<div class="p-wc"><small>Shelf</small><b>Invite 3 friends, get a month of Pro</b><span>1 of 3 joined</span></div>`:`<div class="p-wc"><img src="${WWPH.og(S[SH.i])}" alt=""><small>${esc(s.place)}, ${esc(s.region)}</small><b>${esc(s.h)}</b><span>${s.n} ${s.ver?'outlets, verified':'outlet'+(s.n>1?'s':'')+', unconfirmed'}</span></div>`}</div>
+<div class="p-dim"></div><div class="p-sheet"><i class="p-grab"></i><div class="p-sh1">${inv?`<span class="p-th ipvs">${MARK}</span>`:`<img class="p-th" src="${WWPH.og(S[SH.i])}" alt="">`}<span><b>${inv?'Join me on WeWantPeace':esc(s.h)}</b><small>wewantpeace.live</small></span><button class="p-x" data-x aria-label="Close"></button></div>
+<div class="p-ppl">${PPL.map(p=>`<button data-app="${p.a}" data-to="${p.n}"><span class="p-av${p.g?' g':''}">${p.g?'<i></i><i></i>':p.n[0]}</span><span>${p.n}</span><i class="p-ab">${APPS[p.a].ic}</i></button>`).join('')}</div>
+<div class="p-apps">${Object.entries(APPS).map(([k,a])=>`<button data-app="${k}"><span class="p-ic">${a.ic}</span><span>${a.n}</span></button>`).join('')}</div>
+<div class="p-acts"><button data-p="copy"><span>Copy link</span>${TI.copy}</button></div></div>`};
+const scrChat=()=>{const a=APPS[SH.app],to=SH.to,s=SH.kind==='invite'?null:S[SH.i],g=to==='Family';return sbar+`<div class="p-app p-chat"><div class="p-top"><button class="p-bk" data-p="back" aria-label="Back to the share sheet"></button><span class="p-av${g?' g':''}">${g?'<i></i><i></i>':to[0]}</span><span class="p-who"><b>${to}</b><small>${a.n}${g?', 4 people':''}</small></span></div>
+<div class="p-body" id="pBody"><div class="p-day">Today</div><div class="bub">${g?'<em>Dad</em>':''}<p>${esc(s?OPEN[s.cc]||'Anything new today?':'What is that globe app you use?')}</p><time class="num">21:02</time></div></div>
+<div class="p-comp" id="pComp">${lpv()}<div class="p-in"><textarea id="pTxt" rows="3" aria-label="Message">${esc(SH.text)}</textarea><button class="send" data-p="send" aria-label="Send">${TI.send}</button></div></div></div>`};
+const scrPost=()=>{const x=SH.app==='x';return sbar+`<div class="p-app p-post"><div class="p-top2"><button data-p="back">Cancel</button><span>${x?'New post':'Create post'}<small>${x?'X':'Reddit'}</small></span><button class="p-pb" data-p="send">Post</button></div>${x?'':`<div class="p-com"><span class="p-av g">r/</span><span><b>r/worldnews</b><small>Link posts from original reporting</small></span></div>`}
+<div class="p-pc"><span class="p-av">Y</span><div class="p-pw">${x?'':'<label class="p-lb" for="pTxt">Title</label>'}<textarea id="pTxt" rows="${x?4:3}" aria-label="${x?'Post text':'Title'}">${esc(SH.text)}</textarea>${x?`<span class="p-url">${esc(shUrl().replace('https://',''))}</span>`:''}${lpv(1)}</div></div>${x?`<div class="p-cnt"><span class="num" id="pCnt"></span></div>`:''}</div>`};
+const scrFeed=()=>{const x=SH.app==='x';return sbar+`<div class="p-app p-post"><div class="p-top2"><span class="p-bk0"></span><span>${x?'Home':'r/worldnews'}<small>${x?'X':'Reddit'}</small></span><span class="p-bk0"></span></div><div class="p-live">${TI.ok}<span>Your post is live</span></div>
+<div class="p-fd"><div class="p-pc sendup"><span class="p-av">Y</span><div class="p-pw"><div class="p-by"><b>You</b><span>now</span></div><p>${esc(SH.text)}</p>${lpv(1)}<div class="p-rx"><span>0 ${x?'replies':'comments'}</span><span id="pLk">0 ${x?'likes':'upvotes'}</span></div></div></div></div></div>`};
+const cnt=()=>{const c=$('#pCnt');if(c){const n=280-SH.text.length-24;c.textContent=n;c.classList.toggle('worse',n<0)}const pb=$('.p-pb');if(pb)pb.disabled=!SH.text.trim()||(c&&280-SH.text.length-24<0)};
+const shStop=()=>{SH.tm.forEach(clearTimeout);SH.tm=[];SH.busy=0};
+const later=(f,ms)=>SH.tm.push(setTimeout(f,RM?Math.min(ms,60):ms));
+const shDraw=()=>{shStop();const p=$('#sps'),a=APPS[SH.app];p.classList.remove('posting');
+ p.innerHTML=SH.stage==='sheet'?scrSheet():a.k==='chat'?scrChat():SH.stage==='sent'?scrFeed():scrPost();$('#share').dataset.st=SH.stage;
+ const t=$('#pTxt');if(t)t.addEventListener('input',()=>{SH.text=t.value;SH.ed=1;const st=$('#shT');if(st)st.value=SH.text;cnt()});cnt();shSide()};
+const dest=()=>{const a=APPS[SH.app];return a.k==='chat'?`${SH.to} on ${a.n}`:a.n};
+const shSide=()=>{const a=APPS[SH.app],inv=SH.kind==='invite',s=inv?null:S[SH.i],c=$('#shc');
+ const note=`<p class="shn"><b>In the real service</b> a phone opens its own share sheet, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.</p>`;
+ if(SH.stage==='sent'){c.innerHTML=`<div class="shd"><span class="gk" aria-hidden="true"></span><h2 id="shH">${a.k==='chat'?(inv?'Invite sent to ':'Sent to ')+esc(dest()):'Posted on '+a.n}</h2><p class="shs">${inv?'When 2 more friends join, you get a month of Pro. Paid in Pro time and a badge, never cash.':`The card shows ${s.n} ${s.n===1?'outlet':'outlets'} and the time wherever it lands. Opening it shows the story on the globe, with every source.`}</p><div class="sha"><button class="tbtn" data-p="again">Share again</button><button class="tbtn solid" data-x>Done</button></div>${note}</div>`;return}
+ c.innerHTML=`<h2 id="shH">${inv?'Invite friends':'Share this story'}</h2><p class="shs">${inv?'Each friend who joins counts toward a free month of Pro.':esc(s.place)+': '+esc(s.h)}</p><div class="shl">Send with</div><div class="apps" role="group" aria-label="App">${Object.entries(APPS).map(([k,x])=>`<button data-app="${k}" aria-pressed="${SH.stage!=='sheet'&&k===SH.app}"><span class="p-ic">${x.ic}</span>${x.n}</button>`).join('')}</div><label class="shl" for="shT">${SH.app==='rd'?'Title':'Message'}</label><textarea id="shT" rows="3">${esc(SH.text)}</textarea><div class="shu"><input id="shUrl" readonly value="${shUrl()}" aria-label="Link"><button class="btn sm" data-p="copy">Copy link</button></div><div class="sha"><button class="tbtn solid" data-p="send">${TI.send}${a.k==='chat'?'Send to '+esc(dest()):'Post on '+a.n}</button></div>${note}`;
+ const st=$('#shT');st.addEventListener('input',()=>{SH.text=st.value;SH.ed=1;const t=$('#pTxt');if(t)t.value=SH.text;cnt()})};
+const pick=(k,to)=>{SH.app=k;SH.to=to||(PPL.find(p=>p.a===k)||{n:'Mina'}).n;if(!SH.ed)SH.text=defTxt();SH.stage='compose';shDraw()};
+const shSend=()=>{if(SH.busy)return;const a=APPS[SH.app];
+ if(SH.stage==='sheet'){SH.stage='compose';shDraw();later(shSend,520);return}
+ if(SH.stage==='sent')return;
+ if(!SH.text.trim()&&a.k==='post'){shake($('#pTxt'));return}
+ SH.busy=1;const inv=SH.kind==='invite',s=inv?null:S[SH.i];
+ if(a.k==='chat'){const b=$('#pBody'),c=$('#pComp'),m=document.createElement('div');m.className='bub me sendup';m.innerHTML=`${lpv()}${SH.text.trim()?`<p>${esc(SH.text.trim())}</p>`:''}<time class="num">${D_HM} <span class="dl">Sending</span></time>`;b.append(m);c.classList.add('sent');c.querySelector('textarea').value='';b.scrollTop=b.scrollHeight;
+  const dl=m.querySelector('.dl');later(()=>dl.textContent='Delivered',500);later(()=>{dl.textContent='Read';dl.classList.add('rd')},1700);
+  later(()=>{const t=document.createElement('div');t.className='bub typ';t.innerHTML='<i></i><i></i><i></i>';b.append(t);b.scrollTop=b.scrollHeight},2200);
+  later(()=>{const t=b.querySelector('.typ');if(t)t.remove();const r=document.createElement('div');r.className='bub sendup';r.innerHTML=`${SH.to==='Family'?'<em>Dad</em>':''}<p>${inv?'Joined. Which countries should I follow first?':s.ver?`Thanks. ${s.n} outlets, so it's real. Opening it now.`:'Thanks. I will wait for a third outlet.'}</p><time class="num">21:21</time>`;b.append(r);b.scrollTop=b.scrollHeight;if(inv)joined()},3500);
+  SH.stage='sent';$('#share').dataset.st='sent';shSide();SH.busy=0;
+  toast(inv?`Invite sent to ${dest()}.`:`Sent to ${dest()}. The card carries its ${s.n}-outlet count.`,{ic:'ok'});return}
+ const pb=$('.p-pb');if(pb)pb.innerHTML='<span class="spin" aria-hidden="true"></span>';$('#sps').classList.add('posting');
+ later(()=>{SH.stage='sent';shDraw();toast(`Posted on ${a.n}. The link preview shows ${inv?'the invite card':`${s.n} ${s.n===1?'outlet':'outlets'}`}.`,{ic:'ok'});later(()=>{const l=$('#pLk');if(l){l.textContent=SH.app==='x'?'1 like':'1 upvote';l.classList.add('tick')}},1600)},800)};
+let invJ=1;const joined=()=>{if(invJ>=3)return;invJ++;const n=$('#invN');if(n)n.innerHTML=`<span class="num">${invJ} of 3</span> joined`;$$('#invP i').forEach((x,k)=>x.classList.toggle('f',k<invJ));pulse($('#invP'));toast(`${SH.to} joined. ${invJ} of 3: ${3-invJ} more for a free month of Pro.`,{ic:'ok'})};
+const copyLink=async()=>{const u=shUrl();let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+ const sp=$('#sps');if(sp){const h=document.createElement('div');h.className='p-hud';h.textContent=ok?'Link copied':'Select the link to copy';sp.append(h);setTimeout(()=>h.remove(),1500)}
+ if(ok)toast('Link copied. Paste it anywhere; the preview card comes with it.',{ic:'ok'});else{const f=$('#shUrl');if(f&&vis(f)){f.focus();f.select()}toast('Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.',{ic:'info',ms:6500})}};
+const shFit=()=>{const o=$('#share');if(!o.classList.contains('on'))return;const nar=innerWidth<900,c=$('#shc'),aw=nar?innerWidth-56:440,ah=nar?innerHeight-c.offsetHeight-92:Math.min(innerHeight-90,740),k=Math.max(.5,Math.min(1.08,aw/312,ah/660));const w=$('.shp');w.style.width=(312*k).toFixed(1)+'px';w.style.height=(660*k).toFixed(1)+'px';$('#sph').style.transform=`scale(${k.toFixed(4)})`};
+addEventListener('resize',shFit);
+const shareOpen=(i,app,kind)=>{SH.kind=kind||'story';SH.i=i==null||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
+$('#share').addEventListener('click',e=>{const ap=e.target.closest('[data-app]');if(ap){pick(ap.dataset.app,ap.dataset.to);requestAnimationFrame(shFit);return}
+ const p=e.target.closest('[data-p]');if(!p)return;const k=p.dataset.p;
+ if(k==='send')shSend();else if(k==='copy')copyLink();else if(k==='back'){SH.stage='sheet';shDraw()}else if(k==='again'){SH.stage='sheet';SH.ed=0;SH.text=defTxt();shDraw();requestAnimationFrame(shFit)}});
+$('#share').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.matches('#pTxt,#shT')){e.preventDefault();shSend()}});
+$('#wShelf').addEventListener('click',e=>{const a=e.target.closest('[data-share-app]');if(a){shareOpen(shI,a.dataset.shareApp==='sheet'?null:a.dataset.shareApp);return}
+ if(e.target.closest('[data-invite]')){shareOpen(null,null,'invite');return}
+ if(e.target.closest('#scard')){shareOpen(shI);return}
+ const f=e.target.closest('[data-fb]');if(f)fbOpen(f.dataset.fb,shI)});
+
+/* add a source, report a mistake, talk to us: a short form, then a clear receipt */
+const FBK={src:{h:'Add a source',p:'Paste a link to another outlet\'s report of this event. We check that it reports the same event; if it holds up, it counts toward verification and earns you a contributor badge.',b:'Send for checking'},
+ bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'},
+ team:{h:'Talk to us about Team',p:'Seats for a newsroom, desk or lab, one shared country list and team alerts. A person replies within a working day.',b:'Send'}};
+const BADS=['Wrong place','Wrong topic','Wrong outlet count','Not the same event','Something else'];
+let fbK='src';
+const fbOpen=(k,i)=>{fbK=k;const K=FBK[k],ids=[...BRIEF,...EXTRA,...WAIT].map(s=>S.indexOf(s)),cur=i>=0?i:shI;if(!ids.includes(cur))ids.unshift(cur);
+ const story=`<div class="fg"><label for="fbS">Story</label><select id="fbS">${ids.map(j=>`<option value="${j}"${j===cur?' selected':''}>${esc(S[j].place)}: ${esc(S[j].h)}</option>`).join('')}</select></div>`;
+ $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='team'?`<div class="fg2"><div class="fg"><label for="fbN">Your name</label><input id="fbN" autocomplete="name"></div><div class="fg"><label for="fbE">Work email</label><input id="fbE" type="email" inputmode="email" autocomplete="email" placeholder="name@newsroom.org"></div></div><div class="fg"><label for="fbZ">Team size</label><select id="fbZ"><option>2 to 5 people</option><option>6 to 20 people</option><option>More than 20</option></select></div><div class="fg"><label for="fbM">What would you use it for? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`
+ :k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
+ :`${story}<div class="fg"><span class="fl">What is wrong</span><div class="chips" id="fbR" role="group" aria-label="What is wrong">${BADS.map(b=>`<button type="button" class="chip" aria-pressed="false">${b}</button>`).join('')}</div></div><div class="fg"><label for="fbM">What should it say? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`}<div class="err" id="fbErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button class="tbtn solid" type="submit">${K.b}</button></div></form>`;sheetOpen('#fbOv')};
+$('#fbOv').addEventListener('click',e=>{const c=e.target.closest('#fbR .chip');if(c){$$('#fbR .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#fbErr').textContent=''}});
+$('#fbOv').addEventListener('input',()=>{const er=$('#fbErr');if(er)er.textContent=''});
+$('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr');let msg='',f=null;
+ if(fbK==='src'){const u=$('#fbU').value.trim();f=$('#fbU');if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(u))msg='Paste a full link that starts with https://';else if(/wewantpeace\.live/i.test(u))msg='That is our own page. Paste the outlet\'s report instead.'}
+ else if(fbK==='bad'){if(!$('#fbR [aria-pressed=true]')){msg='Pick what is wrong.';f=$('#fbR .chip')}}
+ else{if(!$('#fbN').value.trim()){msg='Add your name.';f=$('#fbN')}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#fbE').value.trim())){msg='Enter a work email like name@newsroom.org.';f=$('#fbE')}}
+ if(msg){er.textContent=msg;if(f){f.focus();shake(f)}return}
+ const sel=$('#fbS'),s=sel?S[+sel.value]:null;let host='that outlet';if(fbK==='src')try{host=new URL($('#fbU').value.trim()).hostname.replace(/^www\./,'')}catch(x){}
+ busy(e.target.querySelector('[type=submit]'),'Sending');
+ setTimeout(()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='src'?'Link sent for checking':fbK==='bad'?'Report sent':'Message sent'}</h2><p class="fbp">${fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and you get a contributor badge. You hear back within an hour.`:fbK==='bad'?`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time, and you get a note.`:'A person replies by email within a working day.'}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
+  toast(fbK==='src'?'Link sent. We check it within an hour.':fbK==='bad'?'Report sent. A person reviews it.':'Message sent. We reply within a working day.',{ic:'ok'})},800)});
+
+/* checkout and plan management; no card is ever asked for in the prototype */
+const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},plus:{m:'9.99',y:'89.99',l:'199.99'}};
+const GETS={pro:['Follow 5 countries','20 alerts a day, your own rules and quiet hours','30 days in the time machine','Daily email edition and small CSV exports'],plus:['Follow as many countries as you like','100 alerts a day, rules and quiet hours','90 days in the time machine','Industry risk per issue and a weekly report']};
+let byK='pro',byC='m';
+const trial=()=>byK==='pro'&&byC!=='l'&&!AU.trialUsed;
+const byKnob=()=>{const k=$('#byC .bill'),b=k&&k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
+const drawBuy=()=>{const nm=byK==='pro'?'Pro':'Pro+',p=PRC[byK][byC],per=byC==='m'?'a month':byC==='y'?'a year':'once';
+ $('#byC').innerHTML=`<h2 id="byH">${trial()?'Try Pro free for 7 days':'Choose '+nm}</h2><div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span>${[['m','Monthly'],['y','Yearly'],['l','Lifetime']].map(([c,n])=>`<button data-c="${c}" aria-pressed="${c===byC}">${n}</button>`).join('')}</div>
+<div class="byr"><div class="byp"><b class="num roll"><span>$${p}</span></b><span>${per}</span></div><div class="byt">${trial()?`<b>Today: $0.00</b><span>Then $${p} ${per} from ${D_T7}. Cancel before then and you pay nothing; we remind you on 16 December.</span>`:byC==='l'?`<b>Today: $${p}</b><span>One payment, no renewals.</span>`:`<b>Today: $${p}</b><span>Renews on ${byC==='m'?D_M1:D_Y1}. Cancel any time.</span>`}</div></div>
+<ul class="byg">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col"><button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-pay="play">Pay with Google Play, in the app</button></div><p class="fbp sm">Prototype: no payment is taken and no card is asked for. In the real service the web opens the payment page and the app opens Google Play.</p>`;requestAnimationFrame(byKnob)};
+const buy=k=>{if(!AU.user){location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}byK=k;byC=bill;drawBuy();sheetOpen('#buyOv')};
+const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}drawManage();sheetOpen('#buyOv')};
+const drawManage=conf=>{const nm=PLN(),p=PRC[AU.plan][AU.cycle],per=AU.cycle==='m'?'a month':'a year';
+ $('#byC').innerHTML=conf?`<h2 id="byH">Cancel ${nm}?</h2><p class="fbp">You keep ${nm} until ${D_T7}. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history. Your list stays; countries past the first 2 pause, and come back if you return.</p><div class="fba"><button class="tbtn" data-m="keep">Keep ${nm}</button><button class="tbtn danger" data-m="cancel">Cancel ${nm}</button></div>`
+ :`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${nm}</b><span>${AU.cycle==='l'?'for life':AU.cycle==='y'?'yearly':'monthly'}</span></div><div class="byt">${AU.cycle==='l'?'<b>Paid once</b><span>No renewals.</span>':AU.cancel?`<b>Ends on ${D_T7}</b><span>Cancelled. You keep ${nm} until then.</span>`:AU.trialUsed&&AU.plan==='pro'?`<b>Free until ${D_T7}</b><span>Then $${p} ${per}.</span>`:`<b>Renews on 11 January</b><span>$${p} ${per}.</span>`}</div></div><div class="fba col">${AU.cycle==='l'?'':AU.cancel?`<button class="tbtn solid" data-m="restart">Keep ${nm} after all</button>`:`<button class="tbtn" data-m="ask">Cancel ${nm}</button>`}<button class="tbtn" data-x>Close</button></div><p class="fbp sm">On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.</p>`};
+$('#buyOv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){byC=c.dataset.c;const old=$('#byC .roll span').textContent;drawBuy();const r=$('#byC .roll');r.innerHTML=`<span>${old}</span>`;rollTo(r,'$'+PRC[byK][byC]);return}
+ const p=e.target.closest('[data-pay]');if(p){const play=p.dataset.pay==='play',nm=byK==='pro'?'Pro':'Pro+';
+  $('#byC').innerHTML=`<div class="paying"><span class="spin" aria-hidden="true"></span><h2 id="byH">${play?'Opening Google Play':'Opening the payment page'}</h2><p class="fbp" id="byS">${play?'In the app, Google Play shows its own sheet here.':'A secure page from our payment provider opens here.'}</p><div class="gbar"><i></i></div></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#byC .gbar');if(g)g.classList.add('go')}));setTimeout(()=>{const s=$('#byS');if(s)s.textContent='Confirming with your account'},750);
+  setTimeout(()=>{const tr=trial();AU.plan=byK;AU.cycle=byC;if(tr)AU.trialUsed=1;AU.cancel=0;planUI();
+   $('#byC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="byH">You're on ${nm}</h2><p class="fbp">${tr?'Your 7 free days start today. ':''}Unlocked just now:</p><ul class="byg on">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba"><button class="tbtn" data-x>Done</button><a class="tbtn solid" href="${HK.cabin?'#console':'#list'}" data-x>Open the console</a></div></div>`;
+   toast(`Welcome to ${nm}. ${byK==='pro'?'You can follow 5 countries now.':'Follow as many countries as you like.'}`,{ic:'ok'})},1600);return}
+ const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m,nm=PLN();
+ if(k==='ask')drawManage(1);else if(k==='keep')drawManage();else if(k==='cancel'){AU.cancel=1;drawManage();toast(`${nm} cancelled. It stays on until ${D_T7}, and nothing more is charged.`,{ic:'info'})}else if(k==='restart'){AU.cancel=0;drawManage();toast(`${nm} continues. Nothing changes.`,{ic:'ok'})}});
+const restore=b=>{if(b.disabled)return;const t=b.textContent;busy(b,'Checking');setTimeout(()=>{b.disabled=false;b.textContent=t;
+ if(!AU.user)toast('Log in first, then restore. Purchases belong to your account.',{ic:'info',link:['Log in','#login']});
+ else if(AU.plan)toast(`${PLN()} is active on ${AU.user.email}. Nothing to restore.`,{ic:'ok'});
+ else toast(`No purchases found for ${AU.user.email}. Bought in the app? Restore on that phone, signed in to the same Google account.`,{ic:'info',ms:7500})},900)};
+/* what a plan unlocks shows up everywhere at once */
+const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refreshCard&&HK.refreshCard();
+ const set=(q,v)=>{const e=$(q);if(e)e.textContent=v};
+ set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`1 of ${lim}`);
+ const kn=$('.knob');if(kn){kn.style.setProperty('--kr',p==='plus'?'120deg':p?'-78deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
+ $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
+ $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));
+ set('#fNote',p?'Lines show the last 7 days.':'Lines show 7 days; 30-day lines come with Pro.');
+ set('#wNote',p?`${PLN()} adds more widgets and lets you pick their countries.`:'Free includes one widget; more come with Pro.');
+ const bu=$('#backUp');if(bu)bu.hidden=!!p;
+ const ap=$('#accP');if(ap){ap.textContent=p?PLN():'';ap.hidden=!p}
+ if(AU.user){const fc=$('#freeCta');if(fc)fc.textContent=p?'Included':'Your plan'}
+ drawPrice();[['#proCta','pro'],['#plusCta','plus']].forEach(([q,k])=>{const el=$(q);if(!el)return;if(p===k){el.setAttribute('aria-disabled','true');el.textContent='Your plan'}else el.removeAttribute('aria-disabled')})};
+HK.planUI=planUI;planUI();
+addEventListener('hashchange',()=>{if(/^#(signup|login)$/.test(location.hash))[...TS.children].forEach(x=>x._kill&&x._kill())});
+/* clocks and the live tick */
+const cdSec=()=>{const n=new Date();let t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),7);if(t<=n)t+=864e5;return Math.floor((t-n)/1000)};
+const cdTxt=()=>{const s=cdSec();return`${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} min`};
+const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==v){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt())};
+tickAll();setInterval(tickAll,30000);
+const clk=()=>{const t=new Date().toISOString().slice(11,19)+' UTC',s=cdSec();$('#utc').textContent=t;$('#tClk').textContent=t;$('#cdS').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');devTick()};clk();setInterval(clk,1000);
+
+/* ---------- 3D ---------- */
+const cv=$('#gl');let gl3=false;
+try{gl3=!!window.THREE&&!!(cv.getContext('webgl2')||cv.getContext('webgl'))}catch(e){}
+const forced=location.hash==='#globe',manual=location.hash==='#list';
+if(!gl3||(RM&&!forced)||manual){document.body.className='list';$('#skel').hidden=true;
+ $('#listWhy').textContent=!gl3?'Your browser can\'t draw the 3D globe, so here is the same brief as a paper.':manual?'You chose the list view: the same brief and the same sources, without the globe.':'Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.';
+ if(gl3){const a=document.createElement('a');a.href=manual?'#home':'#globe';a.textContent=manual?'Back to the globe':'Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
+ const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
+ $('#listB').append($('#wCons'));
+ const authList=()=>{const h=location.hash.slice(1),on=h==='signup'||h==='login',o=$('#authOv');if(on){authStart(h);o.querySelector('.ovb').append(wA);wA.classList.toggle('m',innerWidth<900)}o.classList.toggle('on',on);if(on)setTimeout(focusAuth,60)};
+ addEventListener('hashchange',authList);authList();
+ tickAll();ovRoute();$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash='list'});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on'))location.hash='list'});
+ if(!RM){const lp=t=>{amb(t/1000);requestAnimationFrame(lp)};requestAnimationFrame(lp)}}
+else{
+const T=THREE,small=Math.min(screen.width,screen.height)<700||devicePixelRatio>2.5&&innerWidth<900;
+const rd=new T.WebGLRenderer({canvas:cv,antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,small?1.6:2));rd.setClearColor(0x04070c);
+if(T.sRGBEncoding)rd.outputEncoding=T.sRGBEncoding;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.05,200);
+const Y=new T.Vector3(0,1,0),IDQ=new T.Quaternion();
+const lin=h=>new T.Color(h).convertSRGBToLinear();
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,f)=>a+(b-a)*f,smooth=f=>f*f*(3-2*f);
+/* cabin size: CW half width, CY0..CY1 floor to ceiling, CZ0 front wall, CZ1 back wall, RW window radius */
+const CW=2.6,CY0=-1.65,CY1=1.85,CZ0=-2.1,CZ1=2.4,RW=1.45,WY=.15;
+
+/* earth */
+const ER=2.9;
+const earthG=new T.Group();earthG.position.set(0,WY,CZ0-5.5);earthG.rotation.x=.38;sc.add(earthG);
+const spin=new T.Group();earthG.add(spin);
+const v3=(lat,lon,r)=>{const la=lat*Math.PI/180,ph=(lon+180)*Math.PI/180;return new T.Vector3(-Math.cos(ph)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(ph)*Math.cos(la)*r)};
+/* key light from the viewer's upper left: the face you look at is in daylight and the night edge, with its city lights, runs down the right side */
+const SUNW=new T.Vector3(-.62,.36,.7).normalize();
+const L=new T.TextureLoader();let loaded=0,failed=0;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true};
+const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t} <a class="btn sm solid" href="#list">Open the list view</a>`};
+const fail=()=>{failed++;skelList('The satellite imagery did not load.')};
+setTimeout(()=>{if(!$('#skel').hidden&&!failed)skelList('The globe is taking a while.')},12000);
+const tex=f=>{const t=L.load('/v2/tex/'+f,done,undefined,fail);t.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());return t};
+const day=tex(small?'earth_atmos_2048.jpg':'earth-blue-marble.jpg'),night=tex(small?'earth_lights_2048.png':'earth-night.jpg'),bump=tex('earth-topology.png'),water=tex('earth-water.png'),cloud=tex(small?'clouds-2048.jpg':'clouds-4096.jpg');
+const U={day:{value:day},night:{value:night},bump:{value:bump},water:{value:water},sun:{value:new T.Vector3()},dim:{value:1}};
+/* night side shows city lights (red channel, so the dark blue sea of the night map stays dark) over a faint moonlit surface */
+const em=new T.ShaderMaterial({uniforms:U,
+ vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vW;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform sampler2D day,night,bump,water;uniform vec3 sun;uniform float dim;varying vec2 vUv;varying vec3 vN;varying vec3 vW;
+ void main(){vec3 n=normalize(vN);float e=1./2048.;float h=texture2D(bump,vUv).r;float hx=texture2D(bump,vUv+vec2(e,0.)).r-h;float hy=texture2D(bump,vUv+vec2(0.,e)).r-h;
+ vec3 t=normalize(cross(vec3(0.,1.,0.),n)+1e-4);vec3 b=cross(n,t);vec3 bn=normalize(n-(t*hx+b*hy)*2.4);
+ float ds=dot(n,sun);float d=dot(bn,sun);float k=smoothstep(-.12,.16,ds);
+ vec3 dt=texture2D(day,vUv).rgb;vec3 dc=dt*(.08+1.08*max(d,0.));
+ float li=smoothstep(.12,.7,texture2D(night,vUv).r);vec3 nc=vec3(1.,.76,.44)*li*1.3+dt*vec3(.07,.085,.12);
+ vec3 v=normalize(cameraPosition-vW);float w=texture2D(water,vUv).r;vec3 hv=normalize(sun+v);float nh=max(dot(n,hv),0.);float sp=(pow(nh,70.)*.38+pow(nh,10.)*.05)*w;
+ vec3 c=mix(nc,dc,k)+vec3(1.,.94,.86)*sp*k;c+=vec3(1.,.45,.2)*exp(-ds*ds/.006)*.07*(1.-li);
+ float fr=pow(1.-max(dot(n,v),0.),2.6);c+=vec3(.3,.55,1.)*fr*(.04+.6*smoothstep(-.25,.6,ds));gl_FragColor=vec4(c*dim,1.);}`});
+const seg=small?96:160;
+spin.add(new T.Mesh(new T.SphereGeometry(ER,seg,seg*.75|0),em));
+const clouds=new T.Mesh(new T.SphereGeometry(ER*1.012,seg,seg*.75|0),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:cloud},sun:U.sun,dim:U.dim},
+ vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform sampler2D map;uniform vec3 sun;uniform float dim;varying vec2 vUv;varying vec3 vN;varying vec3 vV;void main(){vec3 n=normalize(vN);float a=smoothstep(.2,.95,texture2D(map,vUv).r);float l=smoothstep(-.18,.32,dot(n,sun));float lf=smoothstep(.02,.32,dot(n,normalize(vV)));gl_FragColor=vec4(vec3(.97)*(.05+.95*l)*dim,a*.92*(.10+.90*l)*lf);}`}));
+earthG.add(clouds);
+earthG.add(new T.Mesh(new T.SphereGeometry(ER*1.06,96,64),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sun:U.sun,dim:U.dim},
+ vertexShader:`varying vec3 vNv;varying vec3 vNw;void main(){vNv=normalize(normalMatrix*normal);vNw=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 sun;uniform float dim;varying vec3 vNv;varying vec3 vNw;void main(){float i=pow(clamp(-vNv.z/.36,0.,1.),2.2);float l=smoothstep(-.4,.55,dot(vNw,sun));gl_FragColor=vec4(vec3(.36,.62,1.)*i*(.08+.85*l)*dim,1.);}`})));
+{const g=new T.BufferGeometry(),p=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<3000;i++){const u=r()*2-1,a=r()*6.283,R=60+r()*30;p.push(Math.sqrt(1-u*u)*Math.cos(a)*R,u*R,Math.sqrt(1-u*u)*Math.sin(a)*R-8)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));sc.add(new T.Points(g,new T.PointsMaterial({color:0xd8e2ee,size:.12,transparent:true,opacity:.7})))}
+
+/* drawing helpers */
+const cvTex=(s,draw)=>{const c=document.createElement('canvas');c.width=c.height=s;draw(c.getContext('2d'),s);return new T.CanvasTexture(c)};
+const radial=(stops)=>cvTex(128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);stops.forEach(([o,c])=>r.addColorStop(o,c));g.fillStyle=r;g.fillRect(0,0,128,128)});
+const ringT=d=>cvTex(128,g=>{g.strokeStyle='#fff';g.lineWidth=7;if(d)g.setLineDash([14,12]);g.beginPath();g.arc(64,64,54,0,7);g.stroke()});
+const thinRingT=cvTex(128,g=>{g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(64,64,60,0,7);g.stroke()});
+const flashT=radial([[0,'rgba(255,255,255,1)'],[.16,'rgba(255,238,220,.95)'],[.42,'rgba(255,107,87,.45)'],[1,'rgba(255,107,87,0)']]);
+const glowT=radial([[0,'rgba(233,238,245,0)'],[.6,'rgba(233,238,245,.05)'],[.77,'rgba(233,238,245,.1)'],[.8,'rgba(233,238,245,.8)'],[.83,'rgba(233,238,245,0)'],[1,'rgba(233,238,245,0)']]);
+const dotT=radial([[0,'rgba(255,255,255,1)'],[.3,'rgba(255,255,255,.85)'],[1,'rgba(255,255,255,0)']]);
+const shipT=cvTex(64,g=>{g.fillStyle='#fff';g.beginPath();g.ellipse(32,32,28,8,0,0,7);g.fill()});
+const hatchT=cvTex(256,g=>{g.save();g.beginPath();g.arc(128,128,118,0,7);g.clip();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;for(let x=-256;x<512;x+=18){g.beginPath();g.moveTo(x,0);g.lineTo(x+256,256);g.stroke()}g.restore();g.strokeStyle='#fff';g.lineWidth=4;g.setLineDash([16,12]);g.beginPath();g.arc(128,128,120,0,7);g.stroke()});
+/* a tropical cyclone seen from above: bands trailing clockwise outward, turning counter-clockwise north of the equator, with a clear eye */
+const cycT=cvTex(256,g=>{g.translate(128,128);let r=g.createRadialGradient(0,0,0,0,0,124);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.25,'rgba(255,255,255,.5)');r.addColorStop(.6,'rgba(255,255,255,.12)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.beginPath();g.arc(0,0,124,0,7);g.fill();
+ for(let a=0;a<4;a++)for(let k=0;k<150;k++){const s=k/150,th=a*Math.PI/2-s*5.4,rad=8+s*112,x=Math.cos(th)*rad,y=-Math.sin(th)*rad,w=5+s*15,al=.2*(1-s)+.03;const q=g.createRadialGradient(x,y,0,x,y,w);q.addColorStop(0,`rgba(255,255,255,${al})`);q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.beginPath();g.arc(x,y,w,0,7);g.fill()}
+ g.globalCompositeOperation='destination-out';const e=g.createRadialGradient(0,0,0,0,0,11);e.addColorStop(0,'rgba(0,0,0,1)');e.addColorStop(.6,'rgba(0,0,0,.8)');e.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=e;g.beginPath();g.arc(0,0,11,0,7);g.fill()});
+const flat=(w,mat,y=.003)=>{const m=new T.Mesh(new T.PlaneGeometry(w,w),mat);m.rotation.x=-Math.PI/2;m.position.y=y;return m};
+const onSurf=(lat,lon,r)=>{const g=new T.Group();const p=v3(lat,lon,r);g.position.copy(p);g.quaternion.setFromUnitVectors(Y,p.clone().normalize());return g};
+const frameAt=(lat,lon)=>{const o=v3(lat,lon,1);return{n:o.clone().normalize(),N:v3(lat+.01,lon,1).sub(o).normalize(),E:v3(lat,lon+.01,1).sub(o).normalize()}};
+const offs=(lat,lon,bDeg,d,alt=0)=>{const f=frameAt(lat,lon),b=bDeg*Math.PI/180;return f.n.clone().multiplyScalar(ER).addScaledVector(f.N,Math.cos(b)*d).addScaledVector(f.E,Math.sin(b)*d).normalize().multiplyScalar(ER*(1+alt))};
+const slerpV=(u,w,f)=>{const om=Math.acos(clamp(u.dot(w),-1,1)),so=Math.sin(om)||1;return u.clone().multiplyScalar(Math.sin((1-f)*om)/so).addScaledVector(w,Math.sin(f*om)/so)};
+const dashM=(col,op,k,speed)=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color(col)},op:{value:op},t:{value:0},k:{value:k},sp:{value:speed}},
+ vertexShader:`attribute float d;varying float vd;void main(){vd=d;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform vec3 c;uniform float op,t,k,sp;varying float vd;void main(){if(fract(vd*k-t*sp)>.55)discard;gl_FragColor=vec4(c,op);}`});
+const lineD=(pts,mat)=>{const g=new T.BufferGeometry().setFromPoints(pts),d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+pts[i].distanceTo(pts[i-1]));g.setAttribute('d',new T.Float32BufferAttribute(d,1));return new T.Line(g,mat)};
+const shipQ=(p,head)=>{const n=p.clone().normalize(),x=head.clone().addScaledVector(n,-head.dot(n)).normalize(),z=new T.Vector3().crossVectors(x,n);return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,n,z))};
+
+/* pins: a dashed ring while fewer than three outlets report, then a solid pin whose height follows the outlet count */
+const RS=ringT(0),RD=ringT(1),pins=[],hits=[];
+S.forEach((s,i)=>{const col=lin(s.ver?COL[s.dir]:COL.flat),p=v3(s.lat,s.lon,ER),nrm=p.clone().normalize();
+ const g=new T.Group();g.position.copy(p);g.quaternion.setFromUnitVectors(Y,nrm);
+ const mS=new T.MeshBasicMaterial({color:col,transparent:true});const st=new T.Mesh(new T.CylinderGeometry(.007,.007,1,8),mS),hd=new T.Mesh(new T.SphereGeometry(.028,16,12),mS);
+ const rs=flat(.2,new T.MeshBasicMaterial({map:RS,color:col,transparent:true,depthWrite:false}),.004),rdm=flat(.2,new T.MeshBasicMaterial({map:RD,color:lin(COL.flat),transparent:true,depthWrite:false}),.004);
+ const hb=new T.Mesh(new T.SphereGeometry(.13,8,6),new T.MeshBasicMaterial({visible:false}));hb.userData.i=i;hits.push(hb);
+ g.add(st,hd,rs,rdm,hb);spin.add(g);pins.push({i,g,st,hd,rs,rd:rdm,mS,hb,p,nrm,h:0,c:-1,v:null,em:1,ph:i*.37})});
+const setPin=(P,c,v)=>{if(P.c===c&&P.v===v)return;P.c=c;P.v=v;P.g.visible=c>0;const h=v?.12+Math.min(c,25)/25*.3:0;P.h=h;
+ P.st.visible=P.hd.visible=P.rs.visible=v;P.rd.visible=!v;P.st.scale.y=Math.max(h,.001);P.st.position.y=h/2;P.hd.position.y=h;P.hb.position.y=Math.max(h/2,.03)};
+/* report ripples */
+const rip=[];for(let k=0;k<28;k++){const m=flat(1,new T.MeshBasicMaterial({map:thinRingT,transparent:true,depthWrite:false,opacity:0}),.002),g=new T.Group();g.add(m);g.visible=false;spin.add(g);rip.push({g,m,t0:-9,dur:1.6,max:.5})}
+let ripK=0,tNow=0;
+const ripple=(i,col,max=.45,dur=1.6)=>{const R=rip[ripK++%rip.length],s=S[i];R.g.position.copy(v3(s.lat,s.lon,ER*1.002));R.g.quaternion.setFromUnitVectors(Y,R.g.position.clone().normalize());R.m.material.color.copy(lin(col||COL.flat));R.t0=tNow;R.dur=dur;R.max=max;R.g.visible=true};
+/* each event drawn the way it looks; FX[i].upd(t,alpha,dt) */
+const FX=[];const ix=(cc,re)=>S.findIndex(s=>s.cc===cc&&(!re||re.test(s.h)));
+const boom=(i,sz,ph)=>{if(i<0)return;const s=S[i],g=onSurf(s.lat,s.lon,ER*1.004),fm=new T.SpriteMaterial({map:flashT,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),f=new T.Sprite(fm);f.position.y=.012;g.add(f);
+ const rings=[0,1].map(()=>{const m=flat(1,new T.MeshBasicMaterial({map:thinRingT,color:lin(COL.worse),transparent:true,depthWrite:false}));g.add(m);return m});spin.add(g);
+ FX.push({i,g,upd:(t,a)=>{const q=(t+ph)%3.6,up=clamp(q/.1);f.visible=q<.9;f.scale.setScalar(sz*(.3+.7*up));fm.opacity=a*(q<.1?up:clamp(1-(q-.1)/.8));
+  rings.forEach((m,k)=>{const r=(q-.05-k*.24)/1.4;m.visible=r>0&&r<1;if(m.visible){m.scale.setScalar(.03+r*sz*1.7);m.material.opacity=(1-r)*(1-r)*.85*a}})}})};
+boom(KY,.34,0);boom(ix('UA',/bridge/i),.24,1.7);
+/* Maldives: a turning cyclone, lit by the sun like the clouds */
+{const i=ix('MV');if(i>=0){const s=S[i],g=onSurf(s.lat,s.lon,ER*1.016),mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:cycT},sun:U.sun,op:{value:1},dim:U.dim},
+ vertexShader:`varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*vec3(0.,0.,1.));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D map;uniform vec3 sun;uniform float op,dim;varying vec2 vUv;varying vec3 vN;void main(){vec4 c=texture2D(map,vUv);float l=smoothstep(-.2,.3,dot(normalize(vN),sun));gl_FragColor=vec4(vec3(.96)*(.34+.66*l)*dim,c.a*op*(.62+.38*l));}`}),m=flat(.8,mat,0);
+ g.add(m);spin.add(g);FX.push({i,g,upd:(t,a,dt)=>{m.rotation.z+=dt*.45;mat.uniforms.op.value=a}})}}
+/* Riyadh: a missile from Yemen, an interceptor from Riyadh, a burst where they meet */
+{const i=ix('SA');if(i>=0){const s=S[i],a=v3(15.37,44.19,1).normalize(),b=v3(s.lat,s.lon,1).normalize(),N=60,mp=[];for(let k=0;k<=N;k++){const f=k/N;mp.push(slerpV(a,b,f).multiplyScalar(ER*(1.004+.06*Math.sin(Math.PI*f))))}
+ const mk=Math.round(N*.8),M=mp[mk],md=M.clone().normalize(),mAlt=M.length()/ER-1,ip=[];for(let k=0;k<=30;k++){const f=k/30;ip.push(slerpV(b,md,f).multiplyScalar(ER*(1.004+mAlt*f+.02*Math.sin(Math.PI*f))))}
+ const g=new T.Group(),lm=new T.LineBasicMaterial({color:lin(COL.worse),transparent:true}),lg=new T.BufferGeometry().setFromPoints(mp),im=new T.LineBasicMaterial({color:lin(COL.flat),transparent:true}),ig=new T.BufferGeometry().setFromPoints(ip);
+ const hm=new T.SpriteMaterial({map:dotT,color:lin('#ffd9cf'),blending:T.AdditiveBlending,transparent:true,depthWrite:false}),hh=new T.Sprite(hm),jm=new T.SpriteMaterial({map:dotT,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),jh=new T.Sprite(jm),bm=new T.SpriteMaterial({map:flashT,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),bs=new T.Sprite(bm);
+ hh.scale.setScalar(.06);jh.scale.setScalar(.045);bs.position.copy(M);g.add(new T.Line(lg,lm),new T.Line(ig,im),hh,jh,bs);spin.add(g);
+ FX.push({i,g,upd:(t,al)=>{const q=t%5.6,fm=clamp(q/2.4),fi=clamp((q-1.3)/1.1),fade=q<2.4?1:clamp(1-(q-2.4)/1.4);lg.setDrawRange(0,Math.max(2,Math.round(fm*mk)+1));ig.setDrawRange(0,Math.max(2,Math.round(fi*30)+1));
+  lm.opacity=.9*fade*al;im.opacity=fi>0?.75*fade*al:0;hh.visible=q<2.4;hh.position.copy(mp[Math.round(fm*mk)]);hm.opacity=al;jh.visible=fi>0&&q<2.4;jh.position.copy(ip[Math.round(fi*30)]);jm.opacity=al;
+  const bq=q-2.4;bs.visible=bq>0&&bq<.9;bs.scale.setScalar(.06+.3*clamp(bq/.12));bm.opacity=al*(bq<.12?1:clamp(1-(bq-.12)/.78))}})}}
+/* Strait of Hormuz: a dashed blockade line across the exit, warships on it, tankers held inside the Gulf */
+{const i=ix('IR');if(i>=0){const C=[26.55,56.45],g=new T.Group(),Cp=v3(C[0],C[1],ER),bar=[];for(let k=0;k<=48;k++)bar.push(offs(C[0],C[1],40+k/48*180,.13,.003));
+ const bmat=dashM(COL.flat,.9,90,.6);g.add(lineD(bar,bmat));const sm=[];
+ const ship=(b,d,head,sz,op)=>{const m=new T.MeshBasicMaterial({map:shipT,color:lin(COL.flat),transparent:true,depthWrite:false,opacity:op}),pl=new T.Mesh(new T.PlaneGeometry(sz,sz),m),o=new T.Group();pl.rotation.x=-Math.PI/2;o.add(pl);const p=offs(C[0],C[1],b,d,.002);o.position.copy(p);o.quaternion.copy(shipQ(p,head(p)));g.add(o);sm.push([m,op]);return o};
+ const toC=p=>Cp.clone().sub(p);[[285,.1],[302,.17],[268,.21],[292,.27]].forEach(([b,d])=>ship(b,d,toC,.06,.8));
+ [80,130,180].forEach(b=>ship(b,.13,p=>offs(C[0],C[1],b+10,.13).sub(p),.075,1));
+ const mv=ship(278,.34,toC,.06,.9),mvm=sm[sm.length-1][0];spin.add(g);
+ FX.push({i,g,upd:(t,a)=>{bmat.uniforms.t.value=t;bmat.uniforms.op.value=.9*a;sm.forEach(([m,op])=>m.opacity=op*a);const q=t%7,f=smooth(clamp(q/4));const p=offs(C[0],C[1],278,lerp(.34,.05,f),.002);mv.position.copy(p);mv.quaternion.copy(shipQ(p,toC(p)));mvm.opacity=.9*a*(q>6.5?clamp((7-q)/.5):1)}})}}
+/* Brussels to Moscow: the sanctions package as a dashed arc */
+{const i=ix('RU');if(i>=0){const s=S[i],a=v3(s.lat,s.lon,1).normalize(),b=v3(55.75,37.62,1).normalize(),pts=[];for(let k=0;k<=60;k++){const f=k/60;pts.push(slerpV(a,b,f).multiplyScalar(ER*(1.004+.07*Math.sin(Math.PI*f))))}
+ const mat=dashM(COL.flat,.8,60,1.2),g=new T.Group();g.add(lineD(pts,mat));const end=onSurf(55.75,37.62,ER*1.002),em2=new T.MeshBasicMaterial({map:thinRingT,color:lin(COL.flat),transparent:true,depthWrite:false});end.add(flat(.12,em2));g.add(end);spin.add(g);
+ FX.push({i,g,upd:(t,al)=>{mat.uniforms.t.value=t;mat.uniforms.op.value=.8*al;em2.opacity=.7*al}})}}
+/* Burkina Faso: troops, so only a hatched region */
+{const i=ix('BF');if(i>=0){const s=S[i],g=onSurf(s.lat,s.lon,ER*1.003),m=new T.MeshBasicMaterial({map:hatchT,color:lin(COL.flat),transparent:true,depthWrite:false});g.add(flat(.5,m,0));spin.add(g);FX.push({i,g,upd:(t,a)=>{m.opacity=.55*a}})}}
+/* Colombia: attacks in eight departments, one outlet, so faint scattered dots */
+{const i=ix('CO');if(i>=0){const g=new T.Group(),ds=[];let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;for(let k=0;k<13;k++){const m=new T.SpriteMaterial({map:dotT,color:lin(COL.flat),transparent:true,depthWrite:false}),sp=new T.Sprite(m);sp.position.copy(v3(2+rr()*8.5,-77+rr()*5.5,ER*1.004));sp.scale.setScalar(.035);g.add(sp);ds.push(m)}spin.add(g);
+ FX.push({i,g,upd:(t,a)=>ds.forEach((m,k)=>{const q=(t*.5+k/13)%1;m.opacity=a*(.15+.55*Math.max(0,1-q*3))})})}}
+/* followed countries glow on the alerts step */
+const CEN={UA:[48.5,31.3,1],IR:[32.4,53.7,1.1],RU:[56,40,1.4],SA:[24,45,1],JP:[36.5,138.5,.8],MV:[3.2,73.2,.5],CO:[4,-73,.9],BF:[12.3,-1.7,.7]};
+const glows=Object.entries(CEN).map(([cc,[la,lo,sz]])=>{const g=onSurf(la,lo,ER*1.002),m=new T.MeshBasicMaterial({map:glowT,transparent:true,depthWrite:false,opacity:0});g.add(flat(sz,m,0));spin.add(g);return{cc,m}});
+/* labels */
+const grp=[];S.forEach((s,i)=>{const g=grp.find(g=>Math.hypot(S[g[0]].lat-s.lat,S[g[0]].lon-s.lon)<2.5);g?g.push(i):grp.push([i])});
+$('#labels').innerHTML=grp.map(g=>`<span class="lb off" data-i="${g[0]}"></span>`).join('');
+const lbs=[...$('#labels').children];
+const grpOrd=grp.map((g,k)=>k).sort((p,q)=>Math.max(...grp[q].map(i=>S[i].n))-Math.max(...grp[p].map(i=>S[i].n)));
+addEventListener('wwp-range',()=>{if(cardI>=0&&!shown(cardI))closeCard()});
+
+/* cabin */
+const cabin=new T.Group();sc.add(cabin);cabin.visible=false;
+const panelTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#141a22';g.fillRect(0,0,512,512);let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){g.fillStyle=`rgba(255,255,255,${r()*.03})`;g.fillRect(r()*512,r()*512,1,1)}g.strokeStyle='#0c1118';g.lineWidth=5;g.strokeRect(2,2,508,508);g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1.5;g.strokeRect(7,7,498,498);g.fillStyle='#2a3442';for(const[x,y]of[[20,20],[492,20],[20,492],[492,492],[256,20],[256,492]]){g.beginPath();g.arc(x,y,5,0,7);g.fill()}g.fillStyle='rgba(233,238,245,.22)';g.font='16px monospace';g.fillText('WWP-04',30,52);return c})();
+const mkTex=(rx,ry)=>{const t=new T.CanvasTexture(panelTex);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+const wallM=(rx,ry)=>new T.MeshStandardMaterial({map:mkTex(rx,ry),roughness:.82,metalness:.28});
+const frameM=new T.MeshStandardMaterial({color:0x3a4350,roughness:.38,metalness:.8});
+const darkM=new T.MeshStandardMaterial({color:0x0b0f14,roughness:.75,metalness:.35});
+const oct=(r,cx,cy)=>{const s=new T.Shape();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s};
+const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?p.lineTo(x,y):p.moveTo(x,y)}p.closePath();return p};
+/* front wall with a large octagonal window */
+{const s=new T.Shape();s.moveTo(-CW,CY0);s.lineTo(CW,CY0);s.lineTo(CW,CY1);s.lineTo(-CW,CY1);s.closePath();s.holes.push(octP(RW,0,WY));
+ const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false}),wallM(.25,.25));m.position.z=CZ0;cabin.add(m);
+ const f=oct(RW+.24,0,WY);f.holes.push(octP(RW,0,WY));const fm=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.26,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),frameM);fm.position.z=CZ0+.02;cabin.add(fm);
+ const bolts=new T.InstancedMesh(new T.CylinderGeometry(.03,.03,.04,10),frameM,16);const M=new T.Matrix4(),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);for(let i=0;i<16;i++){const a=i*Math.PI/8;M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.31),q,new T.Vector3(1,1,1));bolts.setMatrixAt(i,M)}cabin.add(bolts);
+ const gT=cvTex(256,g=>{const r=g.createLinearGradient(0,0,256,256);r.addColorStop(0,'rgba(255,255,255,.07)');r.addColorStop(.3,'rgba(255,255,255,0)');r.addColorStop(.64,'rgba(255,255,255,0)');r.addColorStop(.7,'rgba(255,255,255,.035)');r.addColorStop(.77,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,256,256)});
+ const gg=new T.ShapeGeometry(oct(RW,0,WY)),uv=gg.attributes.uv,pp=gg.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pp.getX(k)+RW)/(2*RW),(pp.getY(k)-WY+RW)/(2*RW));
+ const gl=new T.Mesh(gg,new T.MeshBasicMaterial({map:gT,transparent:true,depthWrite:false}));gl.position.z=CZ0+.05;cabin.add(gl)}
+const plane=(w,h,mat,pos,rot)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);cabin.add(m);return m};
+const DZ=CZ1-CZ0,MZ=(CZ0+CZ1)/2,HY=CY1-CY0,MY=(CY0+CY1)/2;
+plane(DZ,HY,wallM(1.1,.9),new T.Vector3(CW,MY,MZ),[0,-Math.PI/2,0]);
+plane(DZ,HY,wallM(1.1,.9),new T.Vector3(-CW,MY,MZ),[0,Math.PI/2,0]);
+plane(2*CW,DZ,wallM(1.3,1.1),new T.Vector3(0,CY1,MZ),[Math.PI/2,0,0]);
+plane(2*CW,DZ,darkM,new T.Vector3(0,CY0,MZ),[-Math.PI/2,0,0]);
+plane(2*CW,HY,darkM,new T.Vector3(0,MY,CZ1),[0,Math.PI,0]);
+for(const x of[-1.1,1.1]){const l=new T.Mesh(new T.BoxGeometry(.12,.02,DZ-.5),new T.MeshBasicMaterial({color:0xbfcad8}));l.position.set(x,CY1-.01,MZ);cabin.add(l)}
+for(const sx of[-1,1])for(const y of[-1.1,1.42]){const r=new T.Mesh(new T.CylinderGeometry(.022,.022,DZ-.3,10),frameM);r.rotation.x=Math.PI/2;r.position.set(sx*(CW-.12),y,MZ);cabin.add(r)}
+for(const sx of[-1,1]){const fr=new T.Mesh(new T.BoxGeometry(.05,2.36,3.7),darkM);fr.position.set(sx*(CW-.03),.1,.15);cabin.add(fr)}
+/* the console desk sits low, so from the window view it frames the bottom of the glass and never covers the Earth */
+const CON_P=new T.Vector3(0,-1.15,-1.2),CON_R=-1.0,CON_N=new T.Vector3(0,Math.sin(-CON_R),Math.cos(CON_R));
+{const slab=new T.Mesh(new T.BoxGeometry(2.52,1.44,.06),darkM);slab.position.copy(CON_P).addScaledVector(CON_N,-.05);slab.rotation.x=CON_R;cabin.add(slab);
+ const ped=new T.Mesh(new T.BoxGeometry(2.3,.42,.7),darkM);ped.position.set(0,CY0+.21,-1.05);cabin.add(ped);
+ const lip=new T.Mesh(new T.BoxGeometry(2.6,.04,.06),frameM);lip.position.copy(CON_P).addScaledVector(new T.Vector3(0,Math.cos(-CON_R),-Math.sin(-CON_R)),.73);lip.rotation.x=CON_R;cabin.add(lip)}
+{const ledge=new T.Mesh(new T.BoxGeometry(.34,.05,DZ-.8),frameM);ledge.position.set(-CW+.17,-1.05,MZ);cabin.add(ledge)}
+cabin.add(new T.AmbientLight(0x9fb2c8,.1));cabin.add(new T.HemisphereLight(0xb8c8dc,0x06090e,.22));
+for(const x of[-1.1,1.1]){const p=new T.PointLight(0xe6eef8,.6,7,2);p.position.set(x,CY1-.25,MZ);cabin.add(p)}
+{const dl=new T.DirectionalLight(0x86b4ff,.45);dl.position.set(0,.4,-3);dl.target.position.set(0,0,0);cabin.add(dl);cabin.add(dl.target)}
+/* access terminal on the back wall: a bezel behind the screen */
+const BZ=CZ1-.06;
+{const bz=new T.Mesh(new T.BoxGeometry(2.08,1.32,.05),darkM);bz.position.set(0,.1,CZ1-.03);cabin.add(bz);for(const y of[.1+.68,.1-.68]){const r=new T.Mesh(new T.BoxGeometry(2.14,.03,.07),frameM);r.position.set(0,y,CZ1-.04);cabin.add(r)}}
+/* walls: placed in the cabin in 3D, then laid flat at the same place once the camera arrives, so text is sharp and panels scroll */
+const css=new T.CSS3DRenderer();$('#css3d').append(css.domElement);const CAM_EL=css.domElement.firstChild;
+const WALL={board:{el:$('#wBoard'),pos:new T.Vector3(CW-.04,.1,.15),rot:[0,-Math.PI/2,0],w:3.4,h:2.6,dmax:4.8},
+ console:{el:$('#wCons'),pos:CON_P,rot:[CON_R,0,0],w:2.4,h:1.38,dmax:3.3},
+ shelf:{el:$('#wShelf'),pos:new T.Vector3(-CW+.04,.1,.15),rot:[0,Math.PI/2,0],w:3.4,h:2.6,dmax:4.8},
+ access:{el:$('#wAuth'),pos:new T.Vector3(0,.1,BZ),rot:[0,Math.PI,0],w:1.9,h:1.24,dmax:4.2}};
+for(const k in WALL){const A=WALL[k],e=new T.Euler(...A.rot);A.n=new T.Vector3(0,0,1).applyEuler(e);A.up=new T.Vector3(0,1,0).applyEuler(e);A.rt=A.up.clone().cross(A.n)}
+const VIEWS=['window','board','console','shelf','access'];
+let objs={},mob=null,flatK=null,railR=98;
+const tabsH=()=>innerWidth<900?($('#tabs').offsetHeight||66):0;
+const fitRect=()=>{const W=innerWidth,H=innerHeight;return mob?{l:12,t:topB+8,r:W-12,b:H-tabsH()-8}:{l:railR+16,t:topB+12,r:W-24,b:H-16}};
+const layout=()=>{mob=innerWidth<900;const R=fitRect(),rw=R.r-R.l,rh=R.b-R.t;
+ for(const k in WALL){const A=WALL[k],el=A.el;let px,ph;
+  if(mob){px=Math.round(Math.min(rw,600));ph=Math.round(Math.max(260,rh));el.classList.add('m');A.mw=Math.min(A.w,A.h*px/ph)}
+  else{el.classList.remove('m');if(k==='access'){px=1000;ph=620}else{px=clamp(Math.round(rw),960,1320);ph=k==='board'?clamp(Math.round(rh),600,Math.min(800,Math.round(px*.74))):k==='console'?clamp(Math.round(rh),520,Math.round(px*.575)):0}A.mw=A.w}
+  el.style.width=px+'px';el.style.height=ph?ph+'px':'';A.px=px;el.classList.toggle('short',k==='console'&&!mob&&ph<700);
+  if(!objs[k]){const o=new T.CSS3DObject(el);o.position.copy(A.pos);o.rotation.set(...A.rot);el.classList.add('wall');sc.add(o);objs[k]=o}
+  objs[k].scale.setScalar(A.mw/px)}};
+const keepScroll=el=>[el,...el.querySelectorAll('.pb,.tmain')].map(e=>[e,e.scrollTop]);
+const settle=()=>{if(mode!=='cabin'||view==='window'||tw||flatK)return;const k=view,o=objs[k];if(!o||!o.parent)return;const el=WALL[k].el,w=el.offsetWidth,h=el.offsetHeight;
+ applyCam();sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);let x0=1e9,y0=1e9,x1=-1e9;
+ for(const[cx,cy]of[[-w/2,h/2],[w/2,h/2],[-w/2,-h/2],[w/2,-h/2]]){tmp.set(cx,cy,0).applyMatrix4(o.matrixWorld).project(cam);const X=(tmp.x+1)/2*innerWidth,Yv=(1-tmp.y)/2*innerHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Yv)}
+ const sx=(x1-x0)/w,ks=keepScroll(el);el._t3=el.style.transform;sc.remove(o);el.style.transformOrigin='0 0';el.style.left='0';el.style.top='0';el.style.transform=`translate(${x0.toFixed(2)}px,${y0.toFixed(2)}px) scale(${sx.toFixed(4)})`;$('#flat').append(el);ks.forEach(([e,s])=>e.scrollTop=s);flatK=k};
+const unsettle=()=>{if(!flatK)return;const k=flatK,o=objs[k],el=WALL[k].el,ks=keepScroll(el);flatK=null;el.style.transform=el._t3||'';el.style.transformOrigin='';el.style.left='';el.style.top='';sc.add(o);CAM_EL.append(el);ks.forEach(([e,s])=>e.scrollTop=s)};
+
+/* camera: poses carry position, rotation, view offset and field of view, so every move can be eased */
+const vo={x:0,y:0};let camFov=40,tw=null,seq=[],seqEnd=null,mode='';
+const EZ={o:f=>1-Math.pow(1-f,3),io:f=>f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2};
+const nx=()=>{const n=seq.shift();if(!n){tw=null;if(seqEnd){const e=seqEnd;seqEnd=null;e()}return}if(n.cb)n.cb();tw={f:{p:cam.position.clone(),q:cam.quaternion.clone(),ox:vo.x,oy:vo.y,fov:camFov},to:n,t:0}};
+const run=(list,end)=>{seq=list.slice();seqEnd=end||null;nx()};
+const snap=P=>{tw=null;seq=[];seqEnd=null;cam.position.copy(P.p);cam.quaternion.copy(P.q);vo.x=P.ox;vo.y=P.oy;camFov=P.fov};
+const applyCam=()=>{cam.fov=camFov;if(Math.abs(vo.x)<.5&&Math.abs(vo.y)<.5)cam.clearViewOffset();else cam.setViewOffset(innerWidth,innerHeight,vo.x,vo.y,innerWidth,innerHeight);cam.updateProjectionMatrix()};
+const ecZ=()=>{const a=innerWidth/innerHeight;return CZ0-(a<.6?7.6:a<.9?6.5:5.5)};
+const cabFov=()=>innerWidth/innerHeight<.8?70:52;
+/* eyes on the window: the glass fills most of the screen */
+const winPose=()=>{const fv=cabFov(),f=Math.tan(fv*Math.PI/360),a=RW*Math.cos(Math.PI/8),fit=.95,d=Math.max(a/(f*fit),a/(f*(innerWidth/innerHeight)*fit));return{p:new T.Vector3(0,WY,CZ0+d),q:IDQ,ox:0,oy:0,fov:fv}};
+/* one step back from the window: the cabin comes into view */
+const midPose=()=>{const w=winPose();return{p:new T.Vector3(0,WY-.05,Math.max(CZ1-.45,w.p.z+1.3)),q:IDQ,ox:0,oy:0,fov:w.fov}};
+/* facing a wall: the panel fills the free area beside the menu, at the size it was designed for */
+const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth,H=innerHeight,asp=W/H,fv=cabFov(),f=Math.tan(fv*Math.PI/360),R=fitRect(),Aw=A.mw,Ah=Aw*(A.el.offsetHeight||600)/A.px;
+ let s=mob?A.px/Aw:Math.min((R.r-R.l)/Aw,(R.b-R.t)/Ah,A.px*1.12/Aw),d=W/(2*f*asp*s);if(d>A.dmax){d=A.dmax;s=W/(2*f*asp*d)}
+ const t=A.pos.clone().addScaledVector(A.rt,-((R.l+R.r)/2-W/2)/s).addScaledVector(A.up,((R.t+R.b)/2-H/2)/s),p=t.clone().addScaledVector(A.n,d),m=new T.Matrix4().lookAt(p,t,Y);
+ return{p,q:new T.Quaternion().setFromRotationMatrix(m),ox:0,oy:0,fov:fv}};
+/* turning to the back wall: step to the terminal's spot while still facing the window, then turn round */
+const accFace=()=>({...viewPose('access'),q:IDQ});
+
+/* home: the globe's place, size and subject for each step */
+const steps=$$('.st'),NS=steps.length;let hp=0,act=-1,stepR=[],hudR=[],topB=64,SLOT=null;
+const homeStates=(W,H)=>{const land=H<560&&W>H&&W>=500,s5=f0=>SLOT?{cx:SLOT.cx,cy:SLOT.cy,r:SLOT.r*.97,f:KY,k:.8}:f0;
+ if(land){const r0=.36*H;return[{cx:.75,cy:.52,r:r0,f:null},{cx:.75,cy:.52,r:r0*1.12,f:KY,k:.9},{cx:.75,cy:.55,r:.95*H,f:KY,k:1},{cx:.75,cy:.52,r:r0,f:'tour',k:.85},{cx:.75,cy:.52,r:r0,f:[42,44],k:.9},s5({cx:.66,cy:.5,r:40,f:KY,k:.8}),{cx:.75,cy:.52,r:r0,f:null,dim:.6}]}
+ if(W<900){const sh=H<700,tab=W>=600,r0=Math.min(.4*W,(sh?.17:tab?.24:.2)*H),cy=sh?.23:tab?.3:.27;return[{cx:.5,cy,r:r0,f:null},{cx:.5,cy,r:r0*1.12,f:KY,k:.9},{cx:.5,cy:sh?.24:.3,r:Math.min(1.2*W,(sh?.38:.48)*H),f:KY,k:1},{cx:.5,cy,r:r0,f:'tour',k:.85},{cx:.5,cy,r:r0*1.05,f:[42,44],k:.9},s5({cx:.5,cy:.22,r:Math.min(46,.12*W),f:KY,k:.8}),{cx:.5,cy:.28,r:r0,f:null,dim:.5}]}
+ const r0=Math.min(.4*H,.27*W),r1=Math.min(.44*H,.29*W),r2=Math.min(.62*H,.42*W),tr=Math.max(40,.07*W)+Math.min(390,.29*W);return[{cx:.63,cy:.53,r:r0,f:null},{cx:.36,cy:.52,r:r1,f:KY,k:.9},{cx:(tr+28+r2)/W,cy:.52,r:r2,f:KY,k:1},{cx:.37,cy:.52,r:r0,f:'tour',k:.85},{cx:.63,cy:.52,r:r1,f:[42,44],k:.9},s5({cx:.27,cy:.5,r:76,f:KY,k:.8}),{cx:.5,cy:.52,r:Math.min(.46*H,.3*W),f:null,dim:.3}]};
+const homeTarget=(W,H)=>{const A=homeStates(W,H),sp=hp*(NS-1),k0=Math.min(NS-2,Math.floor(sp)),f=smooth(clamp((sp-k0-.2)/.6)),a=A[k0],b=A[k0+1];return{cx:lerp(a.cx,b.cx,f),cy:lerp(a.cy,b.cy,f),r:Math.exp(lerp(Math.log(a.r),Math.log(b.r),f)),dim:lerp(a.dim||1,b.dim||1,f)}};
+const homePose=st=>{const W=innerWidth,H=innerHeight,tf=Math.tan(20*Math.PI/180),d=ER/Math.sin(Math.atan(st.r/(H/2)*tf)),E=earthG.position;return{p:new T.Vector3(E.x,E.y,E.z+d),q:IDQ,ox:W/2-st.cx*W,oy:H/2-st.cy*H,fov:40}};
+/* step 5: a laptop and a phone; the real globe lands in the laptop's widget */
+const placeDevs=()=>{const el=$('#wf');if(mode!=='home'||getComputedStyle(el).display==='none')return;const W=innerWidth,H=innerHeight,land=H<560&&W>H&&W>=500,nar=W<900&&!land,st=steps[5];
+ let L,Tp,R,B;if(land){L=16+st.offsetWidth+20;R=W-16;Tp=topB+6;B=H-10}else if(nar){L=16;R=W-16;Tp=topB+10;B=H-24-st.offsetHeight-14}else{L=Math.max(40,.07*W);R=W-Math.max(40,.07*W)-st.offsetWidth-40;Tp=topB+20;B=H-30}
+ el.className=nar?'n':'w';const bw=nar?29:50,bh=nar?38.3:38,fs=clamp(Math.min((R-L)/bw,(B-Tp)/bh),4,16);
+ el.style.fontSize=fs.toFixed(2)+'px';el.style.left=(L+(R-L-bw*fs)/2).toFixed(1)+'px';el.style.top=(Tp+(B-Tp-bh*fs)/2).toFixed(1)+'px';
+ const g=el.querySelector('.gslot').getBoundingClientRect();SLOT=g.width?{cx:(g.left+g.width/2)/W,cy:(g.top+g.height/2)/H,r:g.width/2}:null};
+
+/* earth rotation and focus */
+let ry=-1.2,ty=ry,rx=0,tx=0,drag=null,moved=0,idle=0;
+const focusLL=(lat,lon,k=.8)=>{const p=v3(lat,lon,1);let t=-Math.atan2(p.x,p.z);while(t-ty>Math.PI)t-=2*Math.PI;while(t-ty<-Math.PI)t+=2*Math.PI;ty=t;tx=lat*Math.PI/180*k-.38;idle=-9};
+const focus=(i,k)=>focusLL(S[i].lat,S[i].lon,k);
+focusLL(36,38,.6);ry=ty;rx=tx;idle=0;
+const canDrag=()=>mode==='cabin'?view==='window'&&!tw&&!paperOn:(act===0||act===6);
+cv.addEventListener('pointerdown',e=>{moved=0;if(!canDrag())return;drag={x:e.clientX,y:e.clientY,ry:ty,rx:tx,id:e.pointerId};moved=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(e.pointerType==='touch'&&mode==='home'&&Math.abs(dy)>Math.abs(dx))return;ty=drag.ry+dx*.006;tx=Math.max(-1,Math.min(.9,drag.rx+dy*.004));idle=0});
+const ray=new T.Raycaster(),mv=new T.Vector2();
+addEventListener('pointerup',e=>{drag=null;if(moved>6||e.target!==cv)return;if(mode==='cabin'&&view!=='window')return;mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);const hw=warOn&&WG.visible?ray.intersectObjects(WHIT.filter(o=>o.parent.visible))[0]:null;if(hw){openEv(hw.object.userData.w);return}const h=ray.intersectObjects(hits.filter(o=>pins[o.userData.i].g.visible))[0];if(h)openCard(h.object.userData.i)});
+$('#labels').addEventListener('click',e=>{const b=e.target.closest('.lb');if(b)openCard(+b.dataset.i)});
+
+let evI=-1,warOn=false;
+/* issue card */
+let cardI=-1,cardR=null;
+const GR={A:1,B:.62,C:.36,D:.18};
+const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest. Political lean comes once we have lean ratings.</span></div></div>`};
+const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
+const openCard=i=>{evI=-1;closePaper();cardI=i;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
+ $('#cardC').innerHTML=`<div class="pl">${esc(s.place)}, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
+ $('#card').classList.add('on');placeCard()};
+const closeCard=()=>{cardI=-1;evI=-1;$('#card').classList.remove('on')};
+HK.openCard=openCard;HK.closeCard=closeCard;HK.refreshCard=()=>{if(cardI>=0)$('#cActs').firstElementChild.outerHTML=folBtn(S[cardI].cc)};
+$('#cardX').onclick=closeCard;
+$('#card').addEventListener('click',e=>{const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
+ const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
+ const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
+ const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,cardI)});
+const tmp=new T.Vector3(),cdir=new T.Vector3();
+const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$('#card'),P=pins[cardI];tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld).project(cam);let x=(tmp.x+1)/2*innerWidth+28,y=(1-tmp.y)/2*innerHeight-60;if(x+390>innerWidth)x=(tmp.x+1)/2*innerWidth-398;x=Math.max(mode==='cabin'?railR+12:20,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-(warOn?wPB():96),y));c.style.left=x+'px';c.style.top=y+'px';cardR={left:x,top:y,right:x+c.offsetWidth,bottom:y+c.offsetHeight}};
+
+/* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
+const setView=k=>{view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===k&&n!=='access');if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
+const showAccess=()=>{if(view==='access'&&objs.access)objs.access.element.classList.add('on')};
+const arrive=()=>{if(view==='access')focusAuth();if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
+const toHome=was=>{unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
+const route=()=>{let h=location.hash.slice(1)||'home';
+ if(h==='plans'||h==='method'){if(mode)return;h='home'}
+ if(h==='globe')h='window';
+ let pap=false;if(h==='list'){pap=true;h=mode==='cabin'&&view!=='access'?view:'window'}
+ if(h==='signup'||h==='login'){authStart(h);h='access'}
+ if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
+ if(!pap)closePaper();
+ const was=mode,pv=view;unsettle();mode='cabin';document.body.className='cabin noscroll';cabin.visible=true;setView(h);if(h!=='window'||pap)closeCard();
+ const fin=()=>{showAccess();settle();if(pap)openPaper();arrive()};
+ const stp=(P,dur,e)=>({...P,dur,e});
+ const turn=was==='cabin'&&pv==='access'&&h!=='access'?[stp({p:cam.position.clone(),q:IDQ,ox:0,oy:0,fov:camFov},.3,EZ.io)]:[];
+ if(!was){snap(viewPose(h));fin()}
+ else if(was==='home')run([stp(winPose(),.32,EZ.io)].concat(h==='window'?[]:h==='access'?[stp(accFace(),.22,EZ.io),stp(viewPose(h),.34,EZ.o)]:[stp(midPose(),.26,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ else if(pv===h&&!tw)fin();
+ else if(h==='access')run([stp(midPose(),.26,EZ.io),stp(accFace(),.2,EZ.io),stp(viewPose(h),.34,EZ.o)],fin);
+ else if(h==='window')run(turn.concat(pv==='access'?[stp(winPose(),.3,EZ.o)]:[stp(midPose(),.28,EZ.io),stp(winPose(),.3,EZ.o)]),fin);
+ else if(pv==='window'||pv==='access')run(turn.concat([stp(midPose(),.28,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ else run([stp(viewPose(h),.32,EZ.o)],fin);
+ if(was==='home'&&scrollY)scrollTo(0,0)};
+const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
+$$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
+$$('[data-close]').forEach(b=>b.onclick=()=>history.length>1?history.back():(location.hash=mode==='home'?'home':view));
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){location.hash='window';return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
+ if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
+$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>openCard(+b.dataset.i),640)});
+
+/* home scroll: the text changes, and so does the globe */
+let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1;
+const drawTour=()=>$$('#tour li').forEach((li,j)=>li.classList.toggle('on',j===tour));
+const nextTour=k=>{tour=k===undefined?(tour+1)%BRIEF.length:k;tourT=tNow;const i=S.indexOf(BRIEF[tour]);focus(i,.85);drawTour();ripple(i,COL[S[i].dir],.6,1.6)};
+$('#tour').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nextTour(+b.dataset.k)});
+const onStep=k=>{act=k;const A=homeStates(innerWidth,innerHeight)[k];closeCard();
+ if(A.f==='tour')nextTour(0);else if(typeof A.f==='number')focus(A.f,A.k);else if(A.f)focusLL(A.f[0],A.f[1],A.k);
+ if(k===0)rpStart=tNow;if(k===1){demoT0=tNow;vStage=-1}if(k===2){rcpT0=tNow;$$('#homeRcp .rw').forEach(r=>r.classList.remove('in'))}
+ $('#hNotif').classList.remove('in');if(k===4)setTimeout(()=>{if(act===4&&mode==='home'){$('#hNotif').classList.add('in');ripple(KY,COL[S[KY].dir],.9,2)}},450);if(k===5)placeDevs()};
+function onScroll(){if(mode!=='home')return;const H=$('#home').offsetHeight-innerHeight;hp=clamp(scrollY/(H||1));
+ steps.forEach((s,k)=>{const c=k/(NS-1),dist=(hp-c)*(NS-1);let o=1-clamp((Math.abs(dist)-.18)/.3);if(k===0&&hp<c)o=1;if(k===NS-1&&hp>c)o=1;s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--y',(dist*-36).toFixed(1)+'px');s.classList.toggle('act',o>.6);s._o=o});
+ stepR=steps.filter(s=>s._o>.15).map(s=>s.getBoundingClientRect());
+ const a=Math.round(hp*(NS-1));if(a!==act)onStep(a)}
+addEventListener('scroll',onScroll,{passive:true});
+const measure=()=>{topB=$('.top').getBoundingClientRect().bottom;const rl=$('#rail');railR=rl.offsetWidth?rl.getBoundingClientRect().right:98;hudR=$$('.hud').map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);placeDevs()};
+addEventListener('hashchange',()=>requestAnimationFrame(measure));
+
+/* the last 24 hours, replayed: each outlet's report lands where it happened */
+const OT=S.map(s=>s.outlets.map(o=>+new Date(o.t))),W0=+CAP-864e5,RPL=22,RPH=5;
+const cntAt=(i,tt)=>{const L=OT[i].length;let c=0;for(const x of OT[i])if(x<=tt)c++;return c===L?S[i].n:c+Math.floor(c/L*(S[i].n-L))};
+let rpLast='';
+const updStates=t=>{let rt=null,q=0;if(mode==='home'&&act===0){q=(t-rpStart)%(RPL+RPH);rt=q<RPL?W0+q/RPL*864e5:+CAP}
+ if(mode==='home'&&act===1){const dq=(t-demoT0)%8.4;demoC=dq<1.2?1:dq<2.4?2:dq<3.6?3:Math.min(S[KY].n,3+Math.floor((dq-3.6)/.14));const vs=demoC>=3?2:demoC-1;if(vs!==vStage){vStage=vs;$$('#vsteps li').forEach((li,j)=>{li.classList.toggle('on',j===vs);if(j===vs){li.classList.remove('tick');void li.offsetWidth;li.classList.add('tick')}})}}
+ S.forEach((s,i)=>{let c,v;if(!shown(i)){c=0;v=false}else if(rt!==null){c=cntAt(i,rt);v=s.ver&&c>=3}else if(mode==='home'&&act===1&&s.cc==='UA'){c=i===KY?demoC:0;v=c>=3}else{c=s.n;v=s.ver}
+  const P=pins[i],pc=P.c,pvv=P.v;setPin(P,c,v);if(c>pc&&pc>=0&&(rt!==null||act===1&&mode==='home'&&i===KY))ripple(i);if(v&&pvv===false&&mode==='home')ripple(i,COL[s.dir],.8,1.8)});
+ if(rt!==null){$('#rpB').style.setProperty('--pg',(q<RPL?q/RPL:1).toFixed(3));const vN=pins.filter(P=>P.v).length,txt=q<RPL?`Replaying<span class="xs-hide"> the last</span> 24 hours: <b class="num">${new Date(rt).toISOString().slice(11,16)}</b> UTC, <b class="num">${vN}</b> verified`:`Live now. Updated <b>${agoTxt(new Date(CAP-3*6e4))}</b> ago`;if(txt!==rpLast){$('#rpT').innerHTML=txt;rpLast=txt}}};
+const emT=i=>{if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return .1;default:return 1}};
+const lblOK=i=>{if(tw)return false;if(mode!=='home')return view==='window'&&!paperOn;switch(act){case 0:return true;case 1:case 2:return i===KY;case 3:return BRIEF[tour]===S[i];case 4:return fol.includes(S[i].cc);default:return false}};
+const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:hudR).concat(cardR&&W>=900?[cardR]:[]),placed=[];
+ const dist=cam.position.distanceTo(earthG.position);cdir.copy(cam.position).sub(earthG.position).normalize();const lim=Math.max(W<600?.4:0,Math.min(.92,ER/dist+.08));
+ grpOrd.forEach(k=>{const g=grp[k],lb=lbs[k],vis=g.filter(i=>pins[i].c>0&&lblOK(i));if(!vis.length){lb.classList.add('off');return}
+  const i0=vis.reduce((a,b)=>S[b].n>S[a].n?b:a),P=pins[i0],txt=vis.length>1?`${sevH(i0)}${esc(S[i0].lb)}<span class="n">${vis.length} stories</span>`:`${sevH(i0)}${esc(S[i0].lb)}<span class="n num">${P.c}</span>`;
+  if(lb._t!==txt){const grew=lb._t&&P.c>(lb._c||0)&&!lb.classList.contains('off');lb.innerHTML=txt;lb._t=txt;if(grew){lb.classList.remove('tick');void lb.offsetWidth;lb.classList.add('tick')}}lb._c=P.c;
+  lb.dataset.i=i0;lb.classList.toggle('u',vis.length===1&&!P.v);lb.classList.toggle('sel',vis.includes(cardI));
+  tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld);const f=tmp.clone().sub(earthG.position).normalize().dot(cdir);tmp.project(cam);
+  const w=lb.offsetWidth||80,h=lb.offsetHeight||22,x=Math.max(w/2+6,Math.min(W-w/2-6,(tmp.x+1)/2*W)),minY=topB+6+1.2*h;let y=Math.max(minY,(1-tmp.y)/2*H);
+  /* a label never sits on the top bar, on the text beside the globe, on the HUD, or on another label */
+  const bad=yy=>{const Lx=x-w/2-4,R=x+w/2+4,Tp=yy-1.2*h-4,B=yy-.2*h+4;return placed.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-yy)<h+3)||AV.some(a=>Lx<a.right&&R>a.left&&Tp<a.bottom&&B>a.top)||yy>H-8};
+  let ok=f>=lim&&tmp.z<1;if(ok&&bad(y)){if(y-h-4>=minY&&!bad(y-h-4))y-=h+4;else if(!bad(y+h+4))y+=h+4;else ok=false}
+  if(ok)placed.push({x,y,w});lb.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-120%)`;lb.classList.toggle('off',!ok)})};
+/* the step-5 devices fade with their step; the globe itself moves into the widget */
+const drawWF=()=>{const el=$('#wf'),o=mode==='home'&&!tw?(steps[5]._o||0):0,v=o<.02?'0':o.toFixed(3);if(el.style.opacity!==v)el.style.opacity=v};
+/* the tour's first note rings the Kyiv label */
+const drawRing=()=>{const r=$('#coRing');if(co!==0||mode!=='cabin'||view!=='window'||tw){if(r.classList.contains('on'))r.classList.remove('on');return}const lb=$(`.lb[data-i="${KY}"]:not(.off)`);if(!lb){r.classList.remove('on');return}const b=lb.getBoundingClientRect();r.style.cssText=`left:${(b.left-6).toFixed(1)}px;top:${(b.top-6).toFixed(1)}px;width:${(b.width+12).toFixed(1)}px;height:${(b.height+12).toFixed(1)}px`;r.classList.add('on')};
+
+
+/* conflict layer: engagement marks (solid = confirmed, dashed = estimated), strike paths from an estimated launch area, replay. Sample events only. */
+const DAY=864e5,HR=36e5,CAPms=+CAP,kmU=d=>d/6371*ER;
+const areaT=radial([[0,'rgba(255,255,255,.08)'],[.8,'rgba(255,255,255,.2)'],[.97,'rgba(255,255,255,.32)'],[1,'rgba(255,255,255,0)']]);
+const discT=cvTex(64,g=>{const r=g.createRadialGradient(32,32,0,32,32,30);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.7,'rgba(255,255,255,1)');r.addColorStop(.86,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+const WTY={shell:'Shelling',drone:'Drone strike',missile:'Missile strike',air:'Air strike',clash:'Armed clash'};
+const WPREC={city:'City-level location',town:'Town-level location',region:'Region only'};
+const WOFF={UA:'Ukrainian regional administration',RU:'Russian regional governor',PS:'Gaza Civil Defence',LB:'Lebanese Health Ministry',YE:'Local authorities',SD:'Sudanese army'};
+const WE=[];
+{let sd=91127;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ const PL=[['Pokrovsk','UA',48.28,37.18,9,'Donetsk oblast','town'],['Kostiantynivka','UA',48.53,37.71,7,'Donetsk oblast','town'],['Kharkiv','UA',49.99,36.23,6,'Kharkiv oblast','city'],['Zaporizhzhia','UA',47.84,35.14,5,'Zaporizhzhia oblast','city'],['Kherson','UA',46.64,32.62,5,'Kherson oblast','city'],['Sumy','UA',50.91,34.8,4,'Sumy oblast','city'],['Odesa','UA',46.48,30.72,3,'Odesa oblast','city'],['Belgorod','RU',50.6,36.59,3,'Belgorod oblast','city'],['Kursk','RU',51.73,36.19,2,'Kursk oblast','region'],
+  ['Gaza City','PS',31.52,34.45,7,'Gaza Strip','city'],['Khan Yunis','PS',31.35,34.31,5,'Gaza Strip','city'],['Jenin','PS',32.46,35.3,2,'West Bank','town'],['Nabatieh','LB',33.38,35.48,3,'South Lebanon','town'],['Hodeidah','YE',14.8,42.95,2,'Al Hudaydah','city'],['El Fasher','SD',13.63,25.35,6,'North Darfur','city'],['Omdurman','SD',15.65,32.48,3,'Khartoum state','city']];
+ const TY={UA:['shell','shell','drone','drone','missile','clash'],RU:['drone','drone','shell'],PS:['air','air','clash'],LB:['air'],YE:['air'],SD:['clash','clash','shell','drone']};
+ const tot=PL.reduce((a,p)=>a+p[4],0),pick=()=>{let x=r()*tot;for(const p of PL)if((x-=p[4])<0)return p;return PL[0]};
+ for(let k=0;k<170;k++){const p=pick(),u=r(),age=u<.13?r()*DAY:u<.38?DAY+r()*6*DAY:7*DAY+r()*83*DAY,ty=TY[p[1]][Math.floor(r()*TY[p[1]].length)];let c,basis='outlets',n=0,deaths=null;
+  if(age>21*DAY){if(r()<.72){c=true;basis='ucdp';deaths=Math.max(1,Math.round(Math.pow(r(),2.2)*(p[1]==='SD'||p[1]==='PS'?40:14)))}else{c=false;n=1+Math.floor(r()*2)}}
+  else if(r()<.42){c=true;if(r()<.4)basis='official';else n=3+Math.floor(r()*6)}else{c=false;n=1+Math.floor(r()*2)}
+  WE.push({place:p[0],cc:p[1],area:p[5],prec:p[6],lat:p[2]+(r()-.5)*.36,lon:p[3]+(r()-.5)*.5,t:CAPms-age,ty,c,basis,n,deaths,src:basis==='official'?WOFF[p[1]]+' statement':''})}}
+/* strikes in the last 24 hours that come with a stated launch area */
+WE.push({place:'Kyiv',cc:'UA',area:'Kyiv',prec:'city',lat:50.42,lon:30.56,t:CAPms-12.3*HR,ty:'missile',c:true,basis:'official',n:3,src:'Ukrainian Air Force statement and 3 outlets',title:'Missile strike on Kyiv\'s Southern Bridge',tk:'missile strike, Ukrainian Air Force and 3 outlets',why:'The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today\'s stories.',from:{lat:51.48,lon:46.21,r:120,name:'Saratov region, Russia',src:'the Ukrainian Air Force statement'}},
+ {place:'Odesa',cc:'UA',area:'Odesa oblast',prec:'city',lat:46.49,lon:30.74,t:CAPms-7*HR,ty:'drone',c:true,basis:'outlets',n:4,title:'Drone strike on Odesa port',tk:'drone strike on the port, 4 outlets',why:'Four outlets reported damage to port buildings. The Air Force named the area the drones came from.',from:{lat:46.05,lon:38.17,r:55,name:'Primorsko-Akhtarsk area, Russia',src:'the Ukrainian Air Force statement'}},
+ {place:'Eilat',cc:'IL',area:'Southern District',prec:'city',lat:29.56,lon:34.95,t:CAPms-10.5*HR,ty:'missile',c:true,basis:'official',n:6,src:'Israeli military statement and 6 outlets',title:'Missile fired at Eilat, intercepted',tk:'missile from Yemen intercepted, Israeli military',why:'The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.',from:{lat:15.6,lon:44.0,r:160,name:'northern Yemen',src:'the Houthi claim and the Israeli military'}});
+const DEMO={place:'Kharkiv',cc:'UA',area:'Kharkiv oblast',prec:'city',lat:49.97,lon:36.27,t:CAPms-6e4,ty:'drone',c:false,basis:'outlets',n:1,live:false,demo:true};WE.push(DEMO);
+
+const WG=new T.Group();WG.visible=false;spin.add(WG);const WHIT=[],WARC=[];
+const wMark=e=>{e.core.material.map=e.c?discT:RD;e.core.material.color.copy(lin(e.c?COL.worse:COL.flat));e.core.material.needsUpdate=true;e.pr.material.color.copy(lin(e.c?COL.worse:COL.flat));const s=(e.c?.07+Math.min(.05,(e.deaths||e.n||2)*.004):.085)*(Math.min(innerWidth,innerHeight)<600?1.45:1);e.core.scale.setScalar(s/.05);e.sz=s;if(e.glow)e.glow.scale.setScalar(s*2.6)};
+WE.forEach((e,k)=>{const g=onSurf(e.lat,e.lon,ER*1.0015),core=flat(.05,new T.MeshBasicMaterial({map:discT,transparent:true,depthWrite:false}),.002),gm=new T.SpriteMaterial({map:dotT,color:lin(COL.worse),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}),glow=new T.Sprite(gm);glow.position.y=.004;
+ const pr=flat(1,new T.MeshBasicMaterial({map:thinRingT,transparent:true,depthWrite:false,opacity:0}),.003),hb=new T.Mesh(new T.SphereGeometry(.05,8,6),new T.MeshBasicMaterial({visible:false}));pr.visible=false;hb.userData.w=k;WHIT.push(hb);
+ g.add(core,glow,pr,hb);WG.add(g);Object.assign(e,{g,core,glow,gm,pr,pop:-9,sz:.05,wi:k});wMark(e)});
+WE.forEach(e=>{if(!e.from)return;const F=e.from,a=v3(F.lat,F.lon,1).normalize(),b=v3(e.lat,e.lon,1).normalize(),ang=Math.acos(clamp(a.dot(b),-1,1)),N=72,h=.01+ang*.24,pts=[];
+ for(let k=0;k<=N;k++){const f=k/N;pts.push(slerpV(a,b,f).multiplyScalar(ER*(1.003+h*Math.sin(Math.PI*f))))}
+ const g=new T.Group(),fullM=dashM(COL.worse,.5,70,.5),trM=new T.MeshBasicMaterial({color:lin(COL.worse),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),trG=new T.TubeGeometry(new T.CatmullRomCurve3(pts),N,.0065,6,false);
+ const hm=new T.SpriteMaterial({map:dotT,color:lin('#ffd9cf'),blending:T.AdditiveBlending,transparent:true,depthWrite:false}),hd=new T.Sprite(hm),fm=new T.SpriteMaterial({map:flashT,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),fl=new T.Sprite(fm);fl.position.copy(pts[N]);
+ const AR=Math.max(kmU(F.r),.09),cp=[];for(let k=0;k<=72;k++)cp.push(offs(F.lat,F.lon,k*5,AR,.0015));const cm=dashM(COL.flat,.85,90,.25),ag=onSurf(F.lat,F.lon,ER*1.001);ag.add(flat(AR*2,new T.MeshBasicMaterial({map:areaT,color:lin(COL.flat),transparent:true,depthWrite:false,opacity:.9}),.001));
+ g.add(lineD(pts,fullM),new T.Mesh(trG,trM),hd,fl,lineD(cp,cm),ag);WG.add(g);
+ const lab=document.createElement('div');lab.className='wlab';lab.innerHTML=`<b>Launch area, est.</b> ${esc(F.name)}`;$('#wLab').appendChild(lab);
+ e.arc={lw:0,g,pts,N,fullM,trG,trM,hd,hm,fl,fm,cm,lab,c:v3(F.lat,F.lon,ER*1.003),cr:kmU(F.r),fire:-99,pq:0,k:WARC.length};WARC.push(e)});
+
+/* effect level fixed at B (standard): one pass per strike, a short flash and one ring */
+let warLv=1,wSpan=DAY,wFrom=CAPms-DAY,prevCur=CAPms,wBin=-1,demoDone=false;const rp={on:false,q:1,dur:9};
+const wv=new T.Vector3(),wn=new T.Vector3(),wc=new T.Vector3();
+const facing=p=>{wv.copy(p).applyMatrix4(spin.matrixWorld);wn.copy(wv).sub(earthG.position).normalize();wc.copy(cam.position).sub(wv).normalize();return wn.dot(wc)};
+const scr=p=>{wv.copy(p).applyMatrix4(spin.matrixWorld).project(cam);return[(wv.x+1)/2*innerWidth,(1-wv.y)/2*innerHeight]};
+const fmtT=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})+', '+utc(t);
+const agoT=t=>{const m=(CAPms-t)/6e4;return m<60?`${Math.max(1,Math.round(m))} min ago`:m<2880?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+const playIc=()=>{$('#wPlay').innerHTML=rp.on?'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1L11 6L2 11Z" fill="currentColor"/></svg>';$('#wPlay').setAttribute('aria-label',rp.on?'Pause the replay':'Replay this range')};
+const wBins=()=>wSpan<=DAY?24:wSpan<=7*DAY?28:Math.round(wSpan/DAY);
+const wCount=()=>{const L=WE.filter(e=>e.live!==false&&e.t>=wFrom&&e.t<=CAPms),c=L.filter(e=>e.c).length;$('#wCnt').textContent=rp.q<1?(rp.on?'Replaying, ':'Paused at ')+fmtT(wFrom+wSpan*rp.q):`${L.length} events · ${c} confirmed`};
+const drawBars=()=>{const nb=wBins(),bw=wSpan/nb,B=Array.from({length:nb},()=>({c:0,e:0}));WE.forEach(e=>{if(e.live===false||e.t<wFrom||e.t>CAPms)return;B[Math.min(nb-1,Math.floor((e.t-wFrom)/bw))][e.c?'c':'e']++});const mx=Math.max(1,...B.map(b=>b.c+b.e));
+ $('#wBars').innerHTML=B.map(b=>`<span><i class="c" style="height:${(b.c/mx*100).toFixed(1)}%"></i><i class="e" style="height:${(b.e/mx*100).toFixed(1)}%"></i></span>`).join('')+'<i class="wcur" id="wCur" style="left:100%"></i>';
+ $('#wBars').setAttribute('aria-label',`Events per ${nb===24?'hour':nb===28?'6 hours':'day'}, ${B.reduce((a,b)=>a+b.c+b.e,0)} in all`);wBin=-1;wCount()};
+const wRange=()=>{wSpan=(rng||1)*DAY;wFrom=CAPms-wSpan;rp.on=false;rp.q=1;prevCur=CAPms;playIc();$$('#warP .wseg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rng));drawBars()};
+addEventListener('wwp-range',wRange);
+const warUpd=(t,dt)=>{const on=warOn&&mode==='cabin';WG.visible=on;if(!on){WARC.forEach(e=>e.arc.lab.style.opacity=0);return}
+ const lv=RM?0:warLv;if(rp.on){rp.q=Math.min(1,rp.q+dt/rp.dur);if(rp.q>=1){rp.on=false;playIc();wCount()}}
+ const cur=wFrom+wSpan*rp.q;
+ WE.forEach(e=>{const vis=e.live!==false&&e.t>=wFrom&&e.t<=cur;e.g.visible=vis;if(!vis)return;if(rp.on&&e.t>prevCur)e.pop=t;
+  const age=clamp((cur-e.t)/wSpan);e.core.material.opacity=e.c?.4+.6*(1-age):.35+.5*(1-age);
+  e.gm.opacity=e.c&&cur-e.t<DAY&&lv>0?(lv===2?.32+.22*Math.sin(t*2.4+e.lat*3):.26):0;
+  const q=(t-e.pop)/(lv===2?1.5:1.1);e.pr.visible=lv>0&&q>=0&&q<1;if(e.pr.visible){e.pr.scale.setScalar(e.sz*(1.2+q*(lv===2?8:5)));e.pr.material.opacity=Math.pow(1-q,1.5)*.9}});
+ let lb=null,lbq=1e9;WARC.forEach(e=>{const A=e.arc;if(!(e.g.visible&&cur-e.t<DAY)||facing(A.c)<=.12)return;const lq=lv&&(rp.on||t-A.fire<6)?t-A.fire:(t+A.k*2.9)%9,w=evI===e.wi?-1e3:lv>0&&lq>-.3&&lq<5.4?lq:1e9;if(w<lbq){lbq=w;lb=A}});
+ WARC.forEach(e=>{const A=e.arc,vis=e.g.visible&&cur-e.t<DAY;A.g.visible=vis;
+  if(A===lb){facing(A.c);const[x,y]=scr(A.c);if(!A.lw)A.lw=A.lab.offsetWidth;A.lab.style.opacity=1;A.lab.style.transform=`translate(${clamp(x+10,8,innerWidth-A.lw-8).toFixed(1)}px,${clamp(y-34,64,innerHeight-40).toFixed(1)}px)`}else A.lab.style.opacity=0;
+  if(!vis)return;A.fullM.uniforms.t.value=lv?t:0;A.cm.uniforms.t.value=lv?t:0;
+  if(lv===0){A.fullM.uniforms.op.value=.75;A.trM.opacity=0;A.hd.visible=A.fl.visible=false;return}
+  A.fullM.uniforms.op.value=.55;if(rp.on&&e.t>prevCur)A.fire=t;
+  const tr=lv===2?2.1:1.7,q=rp.on||t-A.fire<6?t-A.fire:(t+A.k*2.9)%9,fe=smooth(clamp(q/tr)),hi=Math.round(fe*A.N);
+  A.trG.setDrawRange(0,hi*36);A.trM.opacity=q<tr?.95:Math.max(0,.95-(q-tr)*(lv===2?.35:.7));
+  A.hd.visible=q>=0&&q<tr;A.hd.position.copy(A.pts[hi]);A.hd.scale.setScalar(lv===2?.13:.095);
+  const bq=q-tr;A.fl.visible=bq>0&&bq<.8;if(A.fl.visible){A.fl.scale.setScalar((lv===2?.46:.3)*(.3+.7*clamp(bq/.1)));A.fm.opacity=bq<.1?1:clamp(1-(bq-.1)/.7)}
+  if(A.pq<tr&&q>=tr)e.pop=t;A.pq=q});
+ if(rp.q<1||wBin!==-2){const el=$('#wCur');if(el){el.style.left=(rp.q*100).toFixed(2)+'%';const nb=wBins(),bi=Math.floor(rp.q*nb);if(bi!==wBin){$$('#wBars>span').forEach((s,j)=>s.classList.toggle('fut',rp.q<1&&j>bi));wBin=rp.q<1?bi:-2;if(rp.on)wCount()}}}
+ prevCur=cur};
+const setWar=on=>{warOn=on;$('#warBtn').setAttribute('aria-pressed',on);$('#warP').hidden=!on;if(on){focusLL(41,36,.7);if(!demoDone){demoDone=true;setTimeout(()=>{if(warOn&&DEMO.live===false)runDemo()},4000)}}else{rp.on=false;rp.q=1;prevCur=CAPms;playIc();wCount()}};
+$('#warBtn').addEventListener('click',()=>setWar(!warOn));
+$('#wPlay').addEventListener('click',()=>{if(rp.on)rp.on=false;else{if(rp.q>=1)rp.q=0;prevCur=wFrom+wSpan*rp.q;rp.on=true;WARC.forEach(e=>e.arc.fire=-99)}playIc();wCount()});
+$('#wBars').addEventListener('click',ev=>{const b=$('#wBars').getBoundingClientRect();rp.on=false;rp.q=clamp((ev.clientX-b.left)/b.width);prevCur=wFrom+wSpan*rp.q;playIc();wCount()});
+$$('#warP .wseg button').forEach(b=>b.addEventListener('click',()=>{const t=$(`#tm button[data-r="${b.dataset.r}"]`);if(t)t.click()}));
+const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;focusLL(e.lat,e.lon,.8);const F=e.from;
+ const basis=e.basis==='ucdp'?'UCDP confirmed record':e.basis==='official'?(e.src||'Official statement'):`${e.n} independent outlet${e.n>1?'s':''}`;
+ const why=e.why||(e.basis==='ucdp'?`UCDP confirmed this event weeks later, with a best estimate of ${e.deaths} ${e.deaths===1?'death':'deaths'}.`:e.c?(e.basis==='official'?'Confirmed by an official statement. Outlet reports are still coming in.':`Confirmed by ${e.n} independent outlets.`):`${e.n===1?'One outlet':e.n+' outlets'} so far. It stays estimated until 3 independent outlets or an official statement agree.`);
+ $('#cardC').innerHTML=`<div class="pl">${esc(e.place)}, ${esc(e.area)}</div><h3 id="cardH">${esc(e.title||(WTY[e.ty]+(e.c?' in ':' reported in ')+e.place))}</h3><p>${esc(why)}</p><div class="cmeta">${e.c?'<span class="lbl wc">Confirmed</span>':'<span class="lbl u">Estimated</span>'}<span>${agoT(e.t)}, ${fmtT(e.t)}</span></div>
+ <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?`${esc(F.name)}, estimated from ${esc(F.src)}`:'Not stated'}</dd><dt>Location</dt><dd>${WPREC[e.prec]}</dd></dl><div class="wfoot">Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.</div>`;
+ $('#card').classList.add('on');placeEv()};
+const wPB=()=>warOn&&!$('#warP').hidden?innerHeight-$('#warP').getBoundingClientRect().top+12:96;
+const placeEv=()=>{if(evI<0)return;const c=$('#card');if(!c.classList.contains('on')){evI=-1;return}if(innerWidth<900||tw)return;const[px,py]=scr(WE[evI].g.position);let x=px+24,y=py-60;if(x+390>innerWidth)x=px-394;x=Math.max(railR+12,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-wPB(),y));c.style.left=x+'px';c.style.top=y+'px'};
+
+/* top strip: confirmed changes and notices, newest first */
+const TK=[];
+S.forEach((s,i)=>{if(s.ver&&recent(s))TK.push({t:+new Date(s.t),tg:'Verified',cls:'',pl:s.place,tx:`verified by ${s.n} outlets · ${s.h}`,dir:s.dir==='worse'?'w':s.dir==='ease'?'e':'',i})});
+S.forEach((s,i)=>{if(s.fixTk)TK.push({t:s.fixT?+new Date(s.fixT):CAPms,tg:'Correction',cls:'n',pl:s.place,tx:s.fixTk,i})});
+WE.forEach((e,k)=>{if(e.from)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
+TK.sort((a,b)=>b.t-a.t);(D.notices||[{tx:'Death tolls come only from UCDP records, weeks after an event',h:'method'}]).forEach((x,k)=>TK.splice(Math.min(TK.length,3+k*4),0,Object.assign({tg:'Notice',cls:'n'},x)));
+const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?`data-i="${x.i}"`:x.w!=null?`data-w="${x.w}"`:x.u?`data-u="${esc(x.u)}"`:`data-h="${x.h}"`}>${x.t?`<span class="num">${utc(x.t).slice(0,5)}</span>`:''}<em class="${x.cls}">${x.tg}</em>${x.pl?`<b>${esc(x.pl)}</b>`:''}<span>${esc(x.tx)}</span>${x.dir?`<em class="${x.dir}">${x.dir==='w'?'Getting worse':'Easing'}</em>`:''}</button>`;
+let tkRm=null,tkOn=0;
+const tkRender=()=>{const el=$('#tkt'),one=TK.map(tkHTML).join('');clearInterval(tkRm);
+ if(RM){$('#tkx').classList.add('rm');el.innerHTML=one;const B=$$('#tkt .tki');tkOn=0;B.forEach((b,j)=>b.classList.toggle('on',j===0));tkRm=setInterval(()=>{if($('#tkx').matches(':hover,:focus-within'))return;tkOn=(tkOn+1)%B.length;B.forEach((b,j)=>b.classList.toggle('on',j===tkOn))},6000);return}
+ el.innerHTML=one+one.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.setProperty('--d',Math.max(30,el.scrollWidth/2/40).toFixed(1)+'s')};
+const tkAdd=x=>{x.nw=true;TK.unshift(x);tkRender();const k=$('#tkx');k.classList.remove('blink');void k.offsetWidth;k.classList.add('blink');setTimeout(()=>{x.nw=false;$$('#tkt .tki.new').forEach(b=>b.classList.remove('new'))},9000)};
+tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
+$('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
+ const go=()=>{if(b.dataset.i)openCard(+b.dataset.i);else{if(!warOn)setWar(true);openEv(+b.dataset.w)}};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}});
+const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
+ e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
+$('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
+HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};
+drawBars();playIc();
+
+/* size and loop */
+const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;earthG.position.z=ecZ();measure();unsettle();layout();tkW=0;
+ if(mode==='cabin'){setView(view);showAccess();snap(viewPose(view));settle()}onScroll();coPlace()};
+addEventListener('resize',size);
+const clk3=new T.Clock();
+rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
+ if(mode==='home'&&act===3&&t-tourT>2.8)nextTour();
+ const free=mode==='cabin'||act===0||act===6;if(!drag&&idle>3&&free)ty+=dt*.035;
+ const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
+ spin.rotation.y=ry;earthG.rotation.x=.38+rx;clouds.rotation.y=ry+t*.004;
+ if(tw){tw.t=Math.min(1,tw.t+dt/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
+ else if(mode==='home'){const st=homeTarget(innerWidth,innerHeight),P=homePose(st),a=1-Math.exp(-dt*9);cam.position.lerp(P.p,a);cam.quaternion.slerp(P.q,a);vo.x=lerp(vo.x,P.ox,a);vo.y=lerp(vo.y,P.oy,a);camFov=lerp(camFov,40,a)}
+ U.dim.value=lerp(U.dim.value,mode==='home'?homeTarget(innerWidth,innerHeight).dim:1,1-Math.exp(-dt*6));
+ applyCam();earthG.updateMatrixWorld(true);
+ U.sun.value.copy(SUNW);
+ updStates(t);
+ if(mode==='home'&&act===2)$$('#homeRcp .rw').forEach((r,j)=>{if(!r.classList.contains('in')&&t-rcpT0>.35+j*.32){r.classList.add('in');if(j<4)ripple(KY)}});
+ const ef=1-Math.exp(-dt*6);
+ pins.forEach(P=>{P.em+=(emT(P.i)-P.em)*ef;tmp.copy(P.p).applyMatrix4(spin.matrixWorld);const nw=tmp.clone().sub(earthG.position).normalize();P.fa=smooth(clamp((nw.dot(tmp.negate().add(cam.position).normalize())-.04)/.3));if(!P.g.visible)return;const a=P.em*P.fa;P.mS.opacity=a;P.g.children.forEach(c=>{if(c!==P.hb)c.visible=a>.02&&(c===P.rd?!P.v:c===P.st||c===P.hd||c===P.rs?P.v:true)});const q=(t*.55+P.ph)%1,m=P.v?P.rs:P.rd;m.scale.setScalar(1+q*(P.v?.7+.5*SEV[P.i].l:.6));m.material.opacity=(P.v?.85:.6)*(1-q*.85)*a});
+ FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
+ const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
+ rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
+ drawLabels();drawWF();placeCard();warUpd(t,dt);placeEv();drawRing();rd.render(sc,cam);if(mode==='cabin'){css.render(sc,cam);amb(t)}});
+HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
+cam.aspect=innerWidth/innerHeight;size();route();onScroll();measure();
+/* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */
+const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
+if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
+}
+}
+
+};
