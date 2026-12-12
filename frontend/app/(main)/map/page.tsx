@@ -6,7 +6,7 @@ const SITE_URL = "https://www.wewantpeace.live";
 export const metadata: Metadata = {
   title: "Interactive Global Conflict Map",
   description:
-    "Visualize active crises, wars, and security threats across 195 countries in real time. Heatmap, markers & satellite signals.",
+    "Visualize active crises, wars, and security threats around the world in real time. Heatmap, markers & satellite signals.",
   alternates: {
     canonical: `${SITE_URL}/map`,
     languages: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Interactive Global Conflict Map | WeWantPeace",
     description:
-      "Visualize active crises, wars, and security threats across 195 countries in real time.",
+      "Visualize active crises, wars, and security threats around the world in real time.",
     type: "website",
     url: `${SITE_URL}/map`,
     siteName: "WeWantPeace",

@@ -24,14 +24,14 @@ export default function RootPage() {
       <h1>WeWantPeace — Real-time War &amp; Conflict Tracker</h1>
       <p>
         Track how war and conflict impact your daily life in real time.
-        Tension Index across 195 countries, personalized alerts, and global conflict map.
+        country tension ranking, personalized alerts, and global conflict map.
       </p>
       <ul>
-        <li>Tension Index: Real-time country-level scores (0–100), updated every 15 minutes</li>
+        <li>Tension ranking: countries ranked by tension, updated every 15 minutes</li>
         <li>KScore: AI-powered impact analysis personalized to your country</li>
         <li>Risk Radar: Military, Energy, Trade, Food, Finance — 5-axis risk assessment</li>
         <li>Market Snapshot: Oil, gold, gas prices &amp; exchange rates linked to conflicts</li>
-        <li>Global Conflict Map: Heatmap + real-time markers across 195 countries</li>
+        <li>Global Conflict Map: Heatmap + real-time markers</li>
         <li>Smart Alerts: KScore-based push notifications for your countries of interest</li>
       </ul>
     </div>

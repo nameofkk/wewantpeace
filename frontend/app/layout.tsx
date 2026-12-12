@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "Live War Map & Conflict Tracker | WeWantPeace",
     template: "%s | WeWantPeace",
   },
-  description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
+  description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
   keywords: [
     "분쟁 모니터링", "국제 안보", "긴장도 지수", "실시간 뉴스", "위기 분석",
     "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협", "KScore",
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "WeWantPeace",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
+    description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
     images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
+    description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
     images: [{ url: `${SITE_URL}/og-image.png?v=5` }],
   },
   appleWebApp: {
@@ -131,7 +131,7 @@ export default function RootLayout({
                     "height": 80,
                   },
                   "description":
-                    "Real-time global conflict and security monitoring platform covering 195 countries with AI-powered analysis.",
+                    "Real-time global conflict and security monitoring platform with AI-powered analysis.",
                   "sameAs": [
                     "https://x.com/wewantpeace_",
                     "https://www.threads.net/@wewantpeace.live",
@@ -173,7 +173,7 @@ export default function RootLayout({
                   "operatingSystem": "Web, Android (TWA)",
                   "browserRequirements": "Requires JavaScript. Requires HTML5.",
                   "description":
-                    "Monitor how global conflicts affect you in real time. Personalized impact dashboard with AI-powered KScore scoring across 195 countries, Tension Index, real-time alerts, and interactive crisis maps.",
+                    "Monitor how global conflicts affect you in real time. Personalized impact dashboard with AI-powered KScore scoring, country tension ranking, real-time alerts, and interactive crisis maps.",
                   "offers": [
                     {
                       "@type": "Offer",
@@ -193,9 +193,9 @@ export default function RootLayout({
                     },
                   ],
                   "featureList": [
-                    "Real-time conflict monitoring across 195 countries",
+                    "Real-time conflict monitoring worldwide",
                     "KScore (Key Impact Score) personalized to your country",
-                    "Country-level Tension Index (0-100)",
+                    "Country tension ranking",
                     "AI-powered KScore alerts with push notifications",
                     "Interactive global crisis map",
                     "Multi-source news aggregation (RSS, Telegram)",
@@ -215,7 +215,7 @@ export default function RootLayout({
                       "name": "What is WeWantPeace?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform that covers 195 countries. It aggregates news from hundreds of RSS feeds and Telegram channels, uses AI to classify and score events, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
+                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform. It aggregates news from international RSS feeds and Telegram channels, uses AI to classify and score events, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
                       },
                     },
                     {
@@ -231,7 +231,7 @@ export default function RootLayout({
                       "name": "How does the Tension Index work?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "The Tension Index is a 0-100 score assigned to each country, updated every 5 minutes. It is calculated from three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries). Levels range from Stable (0-20) to Extreme (80-100).",
+                        "text": "Countries are ranked by tension, recalculated every 15 minutes. The ranking blends three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries).",
                       },
                     },
                     {
@@ -239,7 +239,7 @@ export default function RootLayout({
                       "name": "What data sources does WeWantPeace use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace aggregates data from hundreds of international RSS news feeds and Telegram channels. Events are collected every 3-5 minutes, then processed through an AI pipeline using GPT-4o-mini for topic classification, severity scoring, country/coordinate extraction, and deduplication. Sources include major wire services, regional news outlets, and defense/security-focused channels.",
+                        "text": "WeWantPeace aggregates data from international RSS news feeds and Telegram channels. Feeds are checked every 10 minutes, then processed through an AI pipeline using GPT-4o-mini for topic classification, severity scoring, country/coordinate extraction, and deduplication. Sources include major wire services, regional news outlets, and defense/security-focused channels.",
                       },
                     },
                     {
@@ -263,7 +263,7 @@ export default function RootLayout({
                       "name": "How often is the data updated?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Data is collected continuously: RSS feeds are polled every 5 minutes and Telegram channels every 3 minutes. The KScore trending rankings are recalculated every 15 minutes, and the Tension Index is updated every 5 minutes. KScore-based alerts are processed in real-time as new events arrive.",
+                        "text": "Data is collected continuously: RSS feeds and Telegram channels are checked every 10 minutes. The KScore trending list and the country tension ranking are recalculated every 15 minutes. KScore-based alerts are processed in real-time as new events arrive.",
                       },
                     },
                   ],

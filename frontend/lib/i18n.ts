@@ -1623,7 +1623,6 @@ export const translations = {
     ob_hero_stat_countries: "실시간 감시",
     ob_hero_stat_sources: "수집 소스",
     ob_hero_stat_hours: "24시간 감시",
-    ob_hero_footer_rank: "Play Store 뉴스 앱 1위",
     ob_hero_footer_free: "무료",
     ob_hero_footer_nologin: "가입 없이 이용",
 
@@ -3330,7 +3329,6 @@ export const translations = {
     ob_hero_stat_countries: "Real-time",
     ob_hero_stat_sources: "Sources",
     ob_hero_stat_hours: "24h monitoring",
-    ob_hero_footer_rank: "Play Store News #1",
     ob_hero_footer_free: "Free",
     ob_hero_footer_nologin: "No sign-up needed",
 
