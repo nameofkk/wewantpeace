@@ -3,20 +3,23 @@ RSS/Atom 피드 수집기.
 feedparser 기반으로 source_channels.feed_url에서 항목 수집.
 
 개선사항:
-- feedparser.parse()를 asyncio.to_thread()로 블로킹 해소
-- asyncio.Semaphore로 동시 HTTP 요청 수 제한 (최대 5개)
+- collect_all: 피드를 RSS_FETCH_CONCURRENCY개씩 동시에 받아온다 (예전엔 한 개씩 차례로 → 230여 개에 3~4분)
+- 바뀐 피드만 받기: ETag / Last-Modified 를 Redis에 기억해 두고 304면 건너뛴다
+- DB 저장은 피드별 독립 세션, 동시에 RSS_DB_CONCURRENCY개까지
 - 스팸/노이즈 패턴 필터링 강화
 """
 import asyncio
 import hashlib
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 import feedparser
+import httpx
 from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 
@@ -30,6 +33,25 @@ from backend.app.models.source_channel import SourceChannel
 from backend.app.models.raw_event import RawEvent
 
 logger = logging.getLogger(__name__)
+
+# ── 동시 수집 설정 ───────────────────────────────────────────────────────────
+# 네트워크 대기는 동시에, DB 쓰기는 조금만 동시에 (워커는 NullPool 이라 세션마다 연결을 새로 연다)
+RSS_FETCH_CONCURRENCY = max(1, int(os.environ.get("RSS_FETCH_CONCURRENCY", "12")))
+RSS_DB_CONCURRENCY = max(1, int(os.environ.get("RSS_DB_CONCURRENCY", "3")))
+RSS_FETCH_TIMEOUT = 30.0
+# 바뀐 피드만 받기 위한 검증값(ETag/Last-Modified) 보관 기간
+RSS_VALIDATOR_TTL = 7 * 86400
+
+
+@dataclass
+class FeedFetch:
+    """피드 한 개를 받아온 결과. collect_feed 가 이걸 받아 저장 단계만 수행한다."""
+    parsed: Any = None
+    error: str = ""            # 사람이 읽을 오류 문구
+    error_kind: str = ""       # "timeout" | "error" | ""
+    not_modified: bool = False # 304: 지난번 이후 바뀐 글 없음
+    etag: str = ""
+    modified: str = ""
 
 # ── 스팸/노이즈 필터 ─────────────────────────────────────────────────────────
 
@@ -242,6 +264,7 @@ class RSSCollectResult:
     skipped: int = 0
     errors: list[str] = field(default_factory=list)
     raw_event_ids: list = field(default_factory=list)  # 저장된 raw_event ID 목록
+    not_modified: bool = False  # 304 — 지난번 이후 바뀐 글 없음
 
 
 def _compute_guid(entry: dict[str, Any]) -> str:
@@ -324,8 +347,12 @@ def _extract_image_url(entry: dict[str, Any]) -> str | None:
                 continue
             if url.startswith("http"):
                 return url[:1024]
-    # 5. 폴백: 기사 페이지의 og:image 메타 태그
-    return _fetch_og_image(entry.get("link", ""))
+    # 5. 폴백: 기사 페이지의 og:image 메타 태그 — 기본 꺼짐.
+    #    언론사 페이지에서 사진을 긁어 오는 것은 이용 허락이 확인되지 않았다 (worker/media_policy.py)
+    from worker.media_policy import og_image_fallback_enabled
+    if og_image_fallback_enabled():
+        return _fetch_og_image(entry.get("link", ""))
+    return None
 
 
 def _extract_text(entry: dict[str, Any]) -> str:
@@ -401,15 +428,93 @@ class RSSCollector:
         except Exception:
             pass
 
+    @staticmethod
+    async def _fetch_with_feedparser(feed_url: str) -> FeedFetch:
+        """예전 방식: feedparser 가 직접 받아온다 (단건 수집·httpx 실패 시 대체 경로)."""
+        try:
+            # feedparser.parse()는 동기 블로킹 → 스레드풀에서 실행 (30초 타임아웃)
+            parsed = await asyncio.wait_for(
+                asyncio.to_thread(feedparser.parse, feed_url),
+                timeout=RSS_FETCH_TIMEOUT,
+            )
+        except asyncio.TimeoutError:
+            return FeedFetch(error=f"피드 타임아웃 (30s): {feed_url}", error_kind="timeout")
+        except Exception as e:
+            return FeedFetch(error=f"피드 파싱 오류: {e}", error_kind="error")
+        return FeedFetch(parsed=parsed)
+
+    @staticmethod
+    async def _load_validators(redis, channel_id) -> tuple[str, str]:
+        if redis is None:
+            return "", ""
+        try:
+            etag = await redis.get(f"rss:etag:{channel_id}") or ""
+            modified = await redis.get(f"rss:modified:{channel_id}") or ""
+            return etag, modified
+        except Exception:
+            return "", ""
+
+    @staticmethod
+    async def _save_validators(redis, channel_id, fetched: FeedFetch) -> None:
+        """저장까지 끝난 피드만 검증값을 기억한다 (저장 실패 후 304로 글을 놓치지 않도록)."""
+        if redis is None or (not fetched.etag and not fetched.modified):
+            return
+        try:
+            if fetched.etag:
+                await redis.set(f"rss:etag:{channel_id}", fetched.etag, ex=RSS_VALIDATOR_TTL)
+            if fetched.modified:
+                await redis.set(f"rss:modified:{channel_id}", fetched.modified, ex=RSS_VALIDATOR_TTL)
+        except Exception as e:
+            logger.debug("RSS 검증값 저장 실패 (channel=%s): %s", channel_id, e)
+
+    async def fetch_feed(self, client: httpx.AsyncClient, channel_id, feed_url: str, redis=None) -> FeedFetch:
+        """httpx 로 피드를 받아와 feedparser 로 해석. 바뀐 게 없으면(304) not_modified.
+
+        httpx 자체가 실패하면(SSL·프로토콜 문제 등) 예전 feedparser 경로로 한 번 더 시도한다.
+        """
+        etag, modified = await self._load_validators(redis, channel_id)
+        headers = {"User-Agent": feedparser.USER_AGENT, "Accept": feedparser.http.ACCEPT_HEADER}
+        if etag:
+            headers["If-None-Match"] = etag
+        if modified:
+            headers["If-Modified-Since"] = modified
+        try:
+            resp = await client.get(feed_url, headers=headers)
+        except httpx.TimeoutException:
+            return FeedFetch(error=f"피드 타임아웃 (30s): {feed_url}", error_kind="timeout")
+        except Exception as e:
+            logger.debug("RSS httpx 실패, feedparser 로 재시도 (%s): %s", feed_url, e)
+            return await self._fetch_with_feedparser(feed_url)
+
+        if resp.status_code == 304:
+            return FeedFetch(not_modified=True, etag=etag, modified=modified)
+
+        try:
+            parsed = await asyncio.to_thread(
+                feedparser.parse, resp.content, response_headers=dict(resp.headers),
+            )
+        except Exception as e:
+            return FeedFetch(error=f"피드 파싱 오류: {e}", error_kind="error")
+        # feedparser 가 직접 받아왔을 때와 같은 모양으로 맞춘다 (status·최종 URL)
+        parsed["status"] = resp.status_code
+        parsed["href"] = str(resp.url)
+        ok = resp.status_code < 400
+        return FeedFetch(
+            parsed=parsed,
+            etag=(resp.headers.get("etag") or "") if ok else "",
+            modified=(resp.headers.get("last-modified") or "") if ok else "",
+        )
+
     async def collect_feed(
         self,
         source: SourceChannel,
         db: AsyncSession,
         redis=None,
+        fetched: Optional[FeedFetch] = None,
     ) -> RSSCollectResult:
         """
         source.feed_url에서 RSS를 파싱하여 raw_events에 저장.
-        - feedparser는 asyncio.to_thread()로 블로킹 해소
+        - fetched 가 있으면 받아오기는 건너뛰고 저장만 (collect_all 이 미리 동시에 받아 둔 것)
         - 스팸·품질 필터 적용
         - URL 리다이렉트 감지 시 feed_url 자동 갱신
         - 404/410 시 자동 비활성화
@@ -424,20 +529,22 @@ class RSSCollector:
             result.errors.append("feed_url 없음")
             return result
 
-        try:
-            # feedparser.parse()는 동기 블로킹 → 스레드풀에서 실행 (30초 타임아웃)
-            parsed = await asyncio.wait_for(
-                asyncio.to_thread(feedparser.parse, source.feed_url),
-                timeout=30.0,
+        if fetched is None:
+            fetched = await self._fetch_with_feedparser(source.feed_url)
+
+        if fetched.not_modified:
+            # 지난번 이후 바뀐 글 없음 — 정상 응답이므로 연속 에러 카운트만 초기화
+            await self._reset_error_count(redis, source)
+            return result
+
+        if fetched.error_kind:
+            result.errors.append(fetched.error)
+            await self._track_error(
+                redis, source, db, "timeout" if fetched.error_kind == "timeout" else fetched.error,
             )
-        except asyncio.TimeoutError:
-            result.errors.append(f"피드 타임아웃 (30s): {source.feed_url}")
-            await self._track_error(redis, source, db, "timeout")
             return result
-        except Exception as e:
-            result.errors.append(f"피드 파싱 오류: {e}")
-            await self._track_error(redis, source, db, str(e))
-            return result
+
+        parsed = fetched.parsed
 
         # HTTP 상태 확인: 404/410 → 연속 3회 이상 시 자동 비활성화
         http_status = getattr(parsed, "status", 200)
@@ -548,7 +655,8 @@ class RSSCollector:
 
             collected_at = datetime.now(timezone.utc)
             event_time = published_at or collected_at
-            image_url = _extract_image_url(entry)
+            # og:image 폴백은 기사 페이지를 동기로 받아온다(최대 3초) — 동시 수집 중 이벤트 루프를 막지 않도록 스레드로
+            image_url = await asyncio.to_thread(_extract_image_url, entry)
             raw_metadata = {
                 "title": entry.get("title", "")[:512],
                 "link": entry.get("link", ""),
@@ -597,8 +705,8 @@ class RSSCollector:
             return []
 
         # 채널 목록을 읽은 시점에 바깥 트랜잭션을 끊는다.
-        # 이 함수는 이후로 db를 전혀 쓰지 않고(피드별 독립 세션 사용) 58개 피드를
-        # 최대 30초씩 네트워크 대기하며 도는데, 그동안 이 세션이 열어둔 트랜잭션이
+        # 이 함수는 이후로 db를 전혀 쓰지 않고(피드별 독립 세션 사용) 피드 수백 개를
+        # 네트워크 대기하며 도는데, 그동안 이 세션이 열어둔 트랜잭션이
         # Supavisor 커넥션을 그대로 붙잡고 있었다 (실측 idle in transaction 30분+).
         # expire_on_commit=False라 아래에서 channels 속성 접근은 그대로 안전하다.
         await db.commit()
@@ -613,15 +721,41 @@ class RSSCollector:
                 "obj": ch,
             })
 
-        results = []
-        for snap in channel_snapshots:
-            ch = snap["obj"]
-            ch_name = snap["display_name"]
-            try:
+        fetch_sem = asyncio.Semaphore(RSS_FETCH_CONCURRENCY)
+        db_sem = asyncio.Semaphore(RSS_DB_CONCURRENCY)
+        limits = httpx.Limits(max_connections=RSS_FETCH_CONCURRENCY * 2, max_keepalive_connections=RSS_FETCH_CONCURRENCY)
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(RSS_FETCH_TIMEOUT, connect=10.0),
+            follow_redirects=True,
+            limits=limits,
+        ) as client:
+            # 받아오기(네트워크)는 동시에, 저장(DB)은 소수만 동시에. 순서는 채널 목록 순서대로 돌려준다.
+            results = await asyncio.gather(*[
+                self._collect_one(snap, client, fetch_sem, db_sem, AsyncSessionLocal, redis)
+                for snap in channel_snapshots
+            ])
+        not_modified = sum(1 for r in results if r.not_modified)
+        if not_modified:
+            logger.info("RSS: 바뀐 글 없는 피드(304) %d/%d개", not_modified, len(results))
+        return list(results)
+
+    async def _collect_one(self, snap, client, fetch_sem, db_sem, session_factory, redis) -> RSSCollectResult:
+        """피드 하나: 받아오기 → 독립 세션으로 저장 → 상태 기록. 어떤 예외도 다른 피드로 번지지 않는다."""
+        ch = snap["obj"]
+        ch_name = snap["display_name"]
+        try:
+            if snap["feed_url"]:
+                async with fetch_sem:
+                    fetched = await self.fetch_feed(client, snap["id"], snap["feed_url"], redis=redis)
+            else:
+                fetched = None
+            async with db_sem:
                 # 피드별 독립 세션 — MissingGreenlet 방지
-                async with AsyncSessionLocal() as feed_db:
+                async with session_factory() as feed_db:
                     feed_db.autoflush = False
-                    result = await self.collect_feed(ch, feed_db, redis=redis)
+                    result = await self.collect_feed(ch, feed_db, redis=redis, fetched=fetched)
+                    result.not_modified = bool(fetched and fetched.not_modified)
+                    saved_ok = True
                     try:
                         await feed_db.flush()
                         await feed_db.commit()
@@ -633,6 +767,7 @@ class RSSCollector:
                         result.collected = len(saved)
                         result.raw_event_ids[:] = saved
                     except Exception as db_err:
+                        saved_ok = False
                         await feed_db.rollback()
                         logger.error(
                             "RSS 피드 %s DB 저장 실패: %s",
@@ -641,32 +776,31 @@ class RSSCollector:
                         result.errors.append(f"DB 저장 실패: {str(db_err)[:300]}")
                         result.collected = 0
                         result.raw_event_ids.clear()
-                logger.info(
-                    "RSS 수집 완료: %s (collected=%d, skipped=%d, errors=%s)",
-                    ch_name,
-                    result.collected,
-                    result.skipped,
-                    result.errors,
-                )
-                results.append(result)
-                status = "error" if result.errors else "ok"
-                await self._save_collect_status(
-                    redis, snap["id"], status, result.collected, result.skipped,
-                    "; ".join(result.errors),
-                )
-            except Exception as e:
-                logger.error("RSS 채널 %s 수집 오류: %s", ch_name, e)
-                results.append(
-                    RSSCollectResult(
-                        feed_url=snap["feed_url"] or "",
-                        display_name=ch_name,
-                        errors=[str(e)],
-                    )
-                )
-                await self._save_collect_status(
-                    redis, snap["id"], "error", 0, 0, str(e),
-                )
-        return results
+            if saved_ok and fetched is not None and not fetched.error_kind and not result.errors:
+                await self._save_validators(redis, snap["id"], fetched)
+            logger.info(
+                "RSS 수집 완료: %s (collected=%d, skipped=%d, errors=%s)",
+                ch_name,
+                result.collected,
+                result.skipped,
+                result.errors,
+            )
+            status = "error" if result.errors else "ok"
+            await self._save_collect_status(
+                redis, snap["id"], status, result.collected, result.skipped,
+                "; ".join(result.errors),
+            )
+            return result
+        except Exception as e:
+            logger.error("RSS 채널 %s 수집 오류: %s", ch_name, e)
+            await self._save_collect_status(
+                redis, snap["id"], "error", 0, 0, str(e),
+            )
+            return RSSCollectResult(
+                feed_url=snap["feed_url"] or "",
+                display_name=ch_name,
+                errors=[str(e)],
+            )
 
     @staticmethod
     async def _save_one_by_one(db: AsyncSession, events: list) -> list:

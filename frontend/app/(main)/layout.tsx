@@ -14,6 +14,13 @@ import { useAppStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { updateLastActive, checkAndResetSession } from "@/lib/session";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
+import { useLiveEvents } from "@/lib/hooks/useLiveEvents";
+
+/** 실시간 반영: 서버 신호(SSE)를 받으면 목록을 바로 새로 고침 (lib/hooks/useLiveEvents.ts) */
+function LiveSync() {
+  useLiveEvents();
+  return null;
+}
 
 /** DB에 저장된 관심국가를 localStorage(Zustand)에 동기화 — DB가 항상 진실의 원천 */
 function CountrySync() {
@@ -156,6 +163,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <LiveSync />
       <CountrySync />
       <PlanSync />
       <PrefsSync />

@@ -24,6 +24,7 @@ from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
 from backend.app.routers import translations as translations_router
+from backend.app.routers import live as live_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -204,6 +205,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(_bg_tension())
 
     yield
+    from backend.app.core.live import close_broker
+    await close_broker()
     await close_redis()
     logger.info("WeWantPeace API shut down")
 
@@ -299,6 +302,7 @@ app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
 app.include_router(translations_router.router)
+app.include_router(live_router.router)
 
 
 @app.get("/livez")

@@ -4,10 +4,19 @@ ReliefWeb API 수집기.
 
 ReliefWeb은 자연재해, 보건 위기, 인도적 위기 보고서를 제공.
 GPT-4o-mini로 정규화 (제목+본문이 비구조화 텍스트이므로).
+
+API 규칙 (https://apidoc.reliefweb.int/, 2025-11-01 시행):
+- v1 은 폐지(410). v2 만 쓴다.
+- 모든 요청에 "미리 승인받은" appname 이 필요하다. 승인 안 된 이름은 403.
+- 우리 이름은 "wewantpeace" 로 정했다 (2026-12-12). RELIEFWEB_APPNAME 환경변수가 있으면 그 값이 우선,
+  "off" 면 수집하지 않는다.
+- 403 을 받으면 6시간 동안 다시 부르지 않는다. 승인이 나면 배포 없이 그다음 회차부터 저절로 받아진다.
 """
 import asyncio
 import hashlib
 import logging
+import os
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -20,6 +29,20 @@ from backend.app.models.raw_event import RawEvent
 
 logger = logging.getLogger(__name__)
 
+RELIEFWEB_APPNAME_ENV = "RELIEFWEB_APPNAME"
+DEFAULT_APPNAME = "wewantpeace"
+DENIED_BACKOFF_S = 6 * 3600
+_denied_until = 0.0  # 403 을 받은 뒤 다시 부르지 않을 때까지 (time.monotonic 기준)
+
+
+def _appname() -> str:
+    return os.environ.get(RELIEFWEB_APPNAME_ENV, "").strip() or DEFAULT_APPNAME
+
+
+def _v2_endpoint(api_endpoint: str) -> str:
+    """DB 에 v1 주소가 남아 있어도 v2 로 부른다."""
+    return api_endpoint.replace("/v1/", "/v2/")
+
 
 @dataclass
 class ReliefWebCollectResult:
@@ -31,9 +54,17 @@ class ReliefWebCollectResult:
 
 
 class ReliefWebCollector:
-    """ReliefWeb API v1 수집기."""
+    """ReliefWeb API v2 수집기."""
 
     TIMEOUT = 30
+
+    async def _get_json(self, ep: str, params: dict):
+        """(status, json 또는 None). 테스트에서 이 메서드만 바꿔 끼운다."""
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=self.TIMEOUT)) as session:
+            async with session.get(ep, params=params) as resp:
+                if resp.status != 200:
+                    return resp.status, None
+                return 200, await resp.json(content_type=None)
 
     async def collect(
         self,
@@ -49,42 +80,34 @@ class ReliefWebCollector:
             result.errors.append("api_endpoint 없음")
             return result
 
+        global _denied_until
+        appname = _appname()
+        if appname.lower() == "off":
+            result.errors.append(f"{RELIEFWEB_APPNAME_ENV}=off — ReliefWeb 수집 꺼 둠")
+            return result
+        if time.monotonic() < _denied_until:
+            # 승인 안 된 이름으로 30분마다 두드리지 않는다
+            result.errors.append("appname 미승인(403) — 6시간 뒤 다시 시도")
+            return result
+
         api_params = source.api_params or {}
         params = {**api_params}
+        params["appname"] = appname  # DB 에 남은 값보다 환경변수·기본 이름이 우선
+        ep = _v2_endpoint(api_endpoint)
 
-        # v2 API 필수: appname 파라미터 (2025-11 이후 필수)
-        if "appname" not in params:
-            params["appname"] = "wewantpeace"
-
-        # v1 API가 410 반환 시 v2로 자동 전환
-        endpoints_to_try = [api_endpoint]
-        if "/v1/" in api_endpoint:
-            endpoints_to_try.append(api_endpoint.replace("/v1/", "/v2/"))
-
-        data = None
-        for ep in endpoints_to_try:
-            try:
-                async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=self.TIMEOUT)) as session:
-                    async with session.get(ep, params=params) as resp:
-                        if resp.status in (410, 403) and ep != endpoints_to_try[-1]:
-                            logger.warning("ReliefWeb API %s 반환 %d, v2로 전환 시도", ep, resp.status)
-                            continue
-                        if resp.status != 200:
-                            result.errors.append(f"HTTP {resp.status}")
-                            return result
-                        data = await resp.json(content_type=None)
-                        if ep != api_endpoint:
-                            logger.info("ReliefWeb API v2 전환 성공: %s", ep)
-                break
-            except asyncio.TimeoutError:
-                result.errors.append("API 타임아웃")
-                return result
-            except Exception as e:
-                result.errors.append(f"API 오류: {e}")
-                return result
-
-        if data is None:
-            result.errors.append("API 응답 없음 (v1/v2 모두 실패)")
+        try:
+            status, data = await self._get_json(ep, params)
+        except asyncio.TimeoutError:
+            result.errors.append("API 타임아웃")
+            return result
+        except Exception as e:
+            result.errors.append(f"API 오류: {e}")
+            return result
+        if status != 200:
+            if status == 403:
+                _denied_until = time.monotonic() + DENIED_BACKOFF_S
+            hint = " (appname 승인 여부 확인)" if status == 403 else ""
+            result.errors.append(f"HTTP {status}{hint}")
             return result
 
         reports = data.get("data", [])
