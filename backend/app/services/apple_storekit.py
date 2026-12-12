@@ -8,8 +8,8 @@ from typing import Any
 
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 from cryptography.x509 import load_der_x509_certificate
-from cryptography.x509.oid import NameOID
 
 from backend.app.core.config import settings
 
@@ -18,6 +18,14 @@ logger = logging.getLogger(__name__)
 # Apple 환경 URL
 APPLE_PRODUCTION_URL = "https://api.storekit.itunes.apple.com"
 APPLE_SANDBOX_URL = "https://api.storekit-sandbox.itunes.apple.com"
+
+# Apple Root CA - G3 의 SHA-256 지문 (https://www.apple.com/certificateauthority/AppleRootCA-G3.cer 에서 받아 계산).
+# 예전엔 루트 인증서 '이름'(CN 에 "Apple Root CA")만 봤는데, 이름은 누구나 자기서명 인증서에 적을 수 있어서
+# 가짜 알림(예: 내 구독 갱신됨)을 만들어 보낼 수 있었다. 지문은 진짜 Apple 루트만 맞는다.
+APPLE_ROOT_CA_G3_SHA256 = bytes.fromhex(
+    "63343ABFB89A6A03EBB57E9B3F5FA7BE7C4F5C756F3017B3A8C488C3653E9179"
+)
+TRUSTED_APPLE_ROOT_SHA256 = {APPLE_ROOT_CA_G3_SHA256}
 
 
 def _get_base_url() -> str:
@@ -166,17 +174,11 @@ def _verify_apple_jws(jws_string: str) -> dict | None:
         for i in range(len(certs) - 1):
             certs[i].verify_directly_issued_by(certs[i + 1])
 
-        # 4) 루트 인증서 검증: 자기서명 + Apple 발급
+        # 4) 루트 인증서 검증: 진짜 Apple 루트(지문 고정)만 믿는다
         root = certs[-1]
         root.verify_directly_issued_by(root)  # 자기서명 확인
-        root_cn_attrs = root.subject.get_attributes_for_oid(NameOID.COMMON_NAME)
-        if not root_cn_attrs or "Apple Root CA" not in root_cn_attrs[0].value:
-            logger.error("Apple JWS: 루트 인증서가 Apple이 아님: %s", root.subject)
-            return None
-
-        root_org_attrs = root.subject.get_attributes_for_oid(NameOID.ORGANIZATION_NAME)
-        if not root_org_attrs or "Apple" not in root_org_attrs[0].value:
-            logger.error("Apple JWS: 루트 인증서 조직이 Apple이 아님: %s", root.subject)
+        if root.fingerprint(hashes.SHA256()) not in TRUSTED_APPLE_ROOT_SHA256:
+            logger.error("Apple JWS: 루트 인증서 지문이 Apple 루트와 다름: %s", root.subject)
             return None
 
         # 5) JWS 서명 검증 (leaf 인증서의 공개키 사용)
@@ -187,8 +189,17 @@ def _verify_apple_jws(jws_string: str) -> dict | None:
 
         signing_input = f"{parts[0]}.{parts[1]}".encode("ascii")
         signature_bytes = _b64url_decode(parts[2])
+        # JWS(ES256) 서명은 r||s 를 붙인 64바이트 날값이다. cryptography 는 DER 형식을 받으므로 바꿔 준다.
+        # 예전엔 날값을 그대로 넘겨서 진짜 Apple 알림도 늘 검증 실패(→ 400)했다.
+        if len(signature_bytes) != 64:
+            logger.error("Apple JWS: ES256 서명 길이가 64바이트가 아님 (%d)", len(signature_bytes))
+            return None
+        der_signature = encode_dss_signature(
+            int.from_bytes(signature_bytes[:32], "big"),
+            int.from_bytes(signature_bytes[32:], "big"),
+        )
         leaf_public_key = certs[0].public_key()
-        leaf_public_key.verify(signature_bytes, signing_input, ec.ECDSA(hashes.SHA256()))
+        leaf_public_key.verify(der_signature, signing_input, ec.ECDSA(hashes.SHA256()))
 
         # 6) Payload 디코딩
         return json.loads(_b64url_decode(parts[1]))
