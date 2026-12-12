@@ -4,6 +4,9 @@
 - ucdp : 사람이 검토한 사건 (is_estimated=false)
 - gdelt: 기사 자동 분류, 여러 매체가 같은 곳을 보도한 경우만 (is_estimated=true → 화면에 '추정')
 기본은 최근 7일, 시간 순서. 로그인 없이 읽을 수 있다 (좌표·유형·출처 수만, 기사 본문 없음).
+
+좌표는 내보내기 직전에 흐린다 (services/geo_safety): 약 55km 격자 칸 가운데, 일어난 지 6시간이 안 된
+사건은 약 110km. 부대·진지·타격 지점을 짚는 데 쓰이지 않게 하려는 것이다. DB 의 원본 좌표는 그대로 둔다.
 """
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.core.database import get_db
 from backend.app.core.limiter import limiter
 from backend.app.models.conflict_event import ConflictEvent
+from backend.app.services.geo_safety import blur_point
 
 router = APIRouter(prefix="/conflict", tags=["conflict"])
 
@@ -32,6 +36,7 @@ class ConflictEventOut(BaseModel):
     lat: float
     lon: float
     geo_precision: int
+    precision_km: Optional[float]   # 흐린 범위(km). 화면은 "약 55km 범위"처럼 쓴다
     origin_lat: Optional[float]
     origin_lon: Optional[float]
     origin_estimated: bool
@@ -42,12 +47,14 @@ class ConflictEventOut(BaseModel):
     url: Optional[str]
 
 
-def _out(e: ConflictEvent) -> ConflictEventOut:
+def _out(e: ConflictEvent, now: Optional[datetime] = None) -> ConflictEventOut:
+    p = blur_point(e.lat, e.lon, "conflict", e.occurred_at, now)
+    o = blur_point(e.origin_lat, e.origin_lon, "conflict", e.occurred_at, now)
     return ConflictEventOut(
         id=str(e.id), source=e.source, event_type=e.event_type,
         occurred_at=e.occurred_at.isoformat() if e.occurred_at else "",
-        country_code=e.country_code, place_name=e.place_name, lat=e.lat, lon=e.lon,
-        geo_precision=e.geo_precision, origin_lat=e.origin_lat, origin_lon=e.origin_lon,
+        country_code=e.country_code, place_name=e.place_name, lat=p.lat, lon=p.lon,
+        geo_precision=e.geo_precision, precision_km=p.precision_km, origin_lat=o.lat, origin_lon=o.lon,
         origin_estimated=bool(e.origin_estimated), fatalities=e.fatalities,
         source_count=e.source_count, confidence=e.confidence, is_estimated=bool(e.is_estimated),
         url=e.url,

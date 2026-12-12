@@ -144,3 +144,21 @@ async def test_api_lists_in_time_order_and_filters(db):
     assert [e.source for e in out] == ["ucdp"]
     out = await call(days=30, country_code="SY", include_estimated=True)
     assert len(out) == 3
+
+
+def test_api_blurs_coordinates_coarser_when_fresh():
+    """정밀 좌표는 밖으로 나가지 않는다: 6시간 지난 사건은 약 55km 칸 가운데, 6시간 안이면 약 110km 칸 가운데."""
+    from backend.app.routers.conflict import _out
+    now = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
+    old = ConflictEvent(source="gdelt", external_id="b-1", event_type="air_strike", occurred_at=now - timedelta(hours=30),
+                        country_code="UA", lat=50.4512, lon=30.5234, origin_lat=55.7512, origin_lon=37.6184,
+                        origin_estimated=True, is_estimated=True, source_count=3, confidence=0.6, geo_precision=4)
+    o = _out(old, now)
+    assert (o.lat, o.lon, o.precision_km) == (50.25, 30.75, 56)
+    assert (o.origin_lat, o.origin_lon) == (55.75, 37.75)
+    fresh = ConflictEvent(source="gdelt", external_id="b-2", event_type="air_strike", occurred_at=now - timedelta(hours=2),
+                          country_code="UA", lat=50.4512, lon=30.5234, is_estimated=True, source_count=3, confidence=0.6,
+                          geo_precision=4)
+    f = _out(fresh, now)
+    assert (f.lat, f.lon, f.precision_km) == (50.5, 30.5, 111)
+    assert f.origin_lat is None and f.origin_lon is None
