@@ -142,4 +142,4 @@ RSS/Telegram 수집 → 정규화(topic/severity/geo) → 중복제거 → 클�
 
 ## 라이선스
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — 저장소의 `LICENSE` 파일과 같습니다.
+Private — All rights reserved.
