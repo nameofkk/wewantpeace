@@ -52,6 +52,98 @@ async def _dispatch_with_ai_prefetch(raw_events) -> int:
             process_raw_event.delay(str(e.id))
     return len(evs)
 
+
+# ── AI 묶음 분류 대기열 ───────────────────────────────────────────────────────
+# 수집 태스크가 AI 페이싱(Gemini 분당 한도 대기, 묶음마다 최대 240초)을 직접 기다리면
+# collect_rss 한 회차가 2~13분씩 늘어나 다음 회차가 건너뛰어졌다(2026-12-12 운영 로그 실측).
+# 수집 태스크는 ID만 대기열에 넣고 끝내고, drain_ai_prefetch 하나가 대기열을 비운다.
+AI_PENDING_KEY = "ai_prefetch:pending"
+AI_DRAIN_LOCK_KEY = "lock:ai_prefetch_drain"
+AI_PENDING_MAX = 3000        # 이만큼 쌓이면 AI 없이 바로 처리로 넘긴다 (process_raw_event 단건/키워드 폴백)
+AI_DRAIN_BUDGET_SEC = 1500   # drain 한 번에 최대 25분, 남은 건 새 drain 태스크가 이어받는다
+AI_DRAIN_LOCK_TTL = 600
+
+
+async def _release_lock(redis, key: str, token: str) -> None:
+    """내가 잡은 잠금일 때만 푼다 (잠금이 만료돼 다른 회차가 잡았으면 건드리지 않는다)."""
+    try:
+        if await redis.get(key) == token:
+            await redis.delete(key)
+    except Exception as e:
+        logger.warning("잠금 해제 실패 (%s): %s", key, e)
+
+
+async def _keep_lock_alive(redis, key: str, token: str, ttl: int, every: float) -> None:
+    """작업이 도는 동안 잠금을 연장한다. 워커가 죽으면 연장이 멈춰 ttl 뒤 저절로 풀린다."""
+    while True:
+        await asyncio.sleep(every)
+        try:
+            if await redis.get(key) != token:
+                return
+            await redis.expire(key, ttl)
+        except Exception as e:
+            logger.debug("잠금 연장 실패 (%s): %s", key, e)
+
+
+async def _enqueue_for_ai_prefetch(raw_events) -> int:
+    """새 RawEvent ID를 AI 묶음 분류 대기열에 넣고 drain 을 깨운다. 실패하면 바로 처리로 넘긴다."""
+    ids = [str(e.id) for e in raw_events if getattr(e, "id", None)]
+    if not ids:
+        return 0
+    from backend.app.core.redis import get_redis
+    try:
+        redis = get_redis()
+        if await redis.llen(AI_PENDING_KEY) >= AI_PENDING_MAX:
+            raise RuntimeError(f"대기열 {AI_PENDING_MAX}건 초과")
+        await redis.rpush(AI_PENDING_KEY, *ids)
+        await redis.expire(AI_PENDING_KEY, 6 * 3600)
+    except Exception as e:
+        logger.warning("AI 대기열 등록 실패 — AI 묶음 없이 바로 처리 (%d건): %s", len(ids), e)
+        for rid in ids:
+            process_raw_event.delay(rid)
+        return len(ids)
+    drain_ai_prefetch.delay()
+    return len(ids)
+
+
+async def _drain_ai_prefetch_once(redis, budget_sec: float = AI_DRAIN_BUDGET_SEC) -> dict:
+    """대기열을 AI_PREFETCH_CHUNK 건씩 꺼내 묶음 분류 후 process_raw_event 로 넘긴다 (잠금 1개만)."""
+    import time
+    import uuid
+    from sqlalchemy import select
+    from backend.app.models.raw_event import RawEvent
+    from worker.processor.normalizer import AI_PREFETCH_CHUNK
+
+    token = uuid.uuid4().hex
+    if not await redis.set(AI_DRAIN_LOCK_KEY, token, nx=True, ex=AI_DRAIN_LOCK_TTL):
+        return {"status": "skipped", "reason": "already_running"}
+    dispatched = 0
+    deadline = time.monotonic() + budget_sec
+    try:
+        while time.monotonic() < deadline:
+            ids = await redis.lpop(AI_PENDING_KEY, AI_PREFETCH_CHUNK)
+            if not ids:
+                break
+            uuids = []
+            for rid in dict.fromkeys(ids):  # 같은 ID가 두 번 들어왔어도 한 번만
+                try:
+                    uuids.append(uuid.UUID(rid))
+                except (ValueError, TypeError):
+                    logger.warning("AI 대기열: 잘못된 ID 건너뜀 %r", rid)
+            if uuids:
+                async with AsyncSessionLocal() as db:
+                    rows = await db.execute(
+                        select(RawEvent).where(RawEvent.id.in_(uuids), RawEvent.processed == False)  # noqa: E712
+                    )
+                    evs = list(rows.scalars().all())
+                if evs:
+                    dispatched += await _dispatch_with_ai_prefetch(evs)
+            await redis.expire(AI_DRAIN_LOCK_KEY, AI_DRAIN_LOCK_TTL)  # 아직 일하는 중
+    finally:
+        await _release_lock(redis, AI_DRAIN_LOCK_KEY, token)
+    remaining = await redis.llen(AI_PENDING_KEY)
+    return {"dispatched": dispatched, "remaining": remaining}
+
 # ── Sync Redis (heartbeat 기록용) ─────────────────────────────────────────────
 _sync_redis_client: _sync_redis.Redis | None = None
 
@@ -160,9 +252,9 @@ def collect_telegram(self):
                 except Exception:
                     await db.rollback()
                     raise
-                # 10건씩 AI 묶음 분류 후 디스패치 (묶음 호출 자체가 페이싱 역할)
-                n = await _dispatch_with_ai_prefetch(all_evs)
-                logger.info("Telegram 수집 완료: 총 %d개 새 이벤트 → process_raw_event %d개 트리거", total, n)
+                # AI 묶음 분류 대기열에 넣고 바로 끝낸다 (페이싱 대기는 drain_ai_prefetch 가 맡는다)
+                n = await _enqueue_for_ai_prefetch(all_evs)
+                logger.info("Telegram 수집 완료: 총 %d개 새 이벤트 → AI 대기열 %d개", total, n)
             else:
                 logger.info("Telegram 수집 완료: 총 %d개 새 이벤트", total)
             return {"total_collected": total, "channels": len(results)}
@@ -174,6 +266,31 @@ def collect_telegram(self):
         raise self.retry(exc=exc)
 
 
+RSS_LOCK_TTL = 300  # 5분, 도는 동안 1분마다 연장
+
+
+@app.task(
+    name="worker.tasks.drain_ai_prefetch",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def drain_ai_prefetch(self):
+    """AI 묶음 분류 대기열을 비운다. 동시에 하나만 돌고, 시간 예산이 끝나 남은 건 이어서 새 태스크로."""
+    async def _run():
+        from backend.app.core.redis import get_redis
+        redis = get_redis()
+        res = await _drain_ai_prefetch_once(redis)
+        if res.get("remaining"):
+            drain_ai_prefetch.apply_async(countdown=5)
+        if res.get("dispatched"):
+            logger.info("AI 대기열 처리: %d건 → process_raw_event, 남음 %d건",
+                        res["dispatched"], res.get("remaining", 0))
+        return res
+
+    return run_async(_run())
+
+
 @app.task(
     name="worker.tasks.collect_rss",
     queue="collect",
@@ -182,29 +299,33 @@ def collect_telegram(self):
     default_retry_delay=60,
 )
 def collect_rss(self):
-    """RSS 피드 수집 (5분마다). 이전 사이클이 실행 중이면 skip."""
+    """RSS 피드 수집 (10분마다). 이전 사이클이 실행 중이면 skip."""
     _record_heartbeat("collect_rss")
 
     async def _run():
+        import uuid
         from worker.collector.rss_collector import RSSCollector
         from backend.app.core.redis import get_redis
         redis = get_redis()
 
-        # 중복 실행 방지 (이전 사이클이 아직 실행 중이면 skip)
+        # 중복 실행 방지 (이전 사이클이 아직 실행 중이면 skip).
+        # 예전엔 잠금을 20분 고정으로 잡았는데 회차가 그보다 길어지면 잠금이 먼저 풀려 두 회차가 겹쳐 돌았다.
+        # 지금은 짧게(5분) 잡고 도는 동안 1분마다 연장한다 — 워커가 죽으면 5분 안에 저절로 풀린다.
         lock_key = "lock:collect_rss"
-        # lock TTL 20분 (64피드 순회에 ~10분 소요)
-        acquired = await redis.set(lock_key, "1", ex=1200, nx=True)
+        token = uuid.uuid4().hex
+        acquired = await redis.set(lock_key, token, ex=RSS_LOCK_TTL, nx=True)
         if not acquired:
-            # stale lock 감지: TTL이 원래 설정보다 많이 남아있으면 이전 배포 잔여 lock
+            # 예전 배포가 남긴 긴 잠금(20분짜리)이면 지금 도는 회차가 없다는 뜻 → 지우고 다시 잡는다
             ttl = await redis.ttl(lock_key)
-            if ttl and ttl > 1200:
+            if ttl and ttl > RSS_LOCK_TTL:
                 await redis.delete(lock_key)
                 logger.warning("RSS stale lock 삭제 (TTL=%ds), 재시도", ttl)
-                acquired = await redis.set(lock_key, "1", ex=1200, nx=True)
+                acquired = await redis.set(lock_key, token, ex=RSS_LOCK_TTL, nx=True)
             if not acquired:
                 logger.info("RSS 수집 skip: 이전 사이클 실행 중")
                 return {"status": "skipped", "reason": "already_running"}
 
+        keeper = asyncio.create_task(_keep_lock_alive(redis, lock_key, token, RSS_LOCK_TTL, 60))
         try:
             async with AsyncSessionLocal() as db:
                 collector = RSSCollector()
@@ -214,14 +335,15 @@ def collect_rss(self):
                 # 처리 파이프라인 체이닝 (이미 commit 완료된 이벤트만)
                 all_evs = [raw_ev for r in results for raw_ev in r.raw_event_ids if raw_ev.id]
                 if all_evs:
-                    # 10건씩 AI 묶음 분류 후 디스패치 (묶음 호출 자체가 페이싱 역할)
-                    n = await _dispatch_with_ai_prefetch(all_evs)
-                    logger.info("RSS 수집 완료: 총 %d개 새 이벤트 → process_raw_event %d개 트리거", total, n)
+                    # AI 묶음 분류 대기열에 넣고 바로 끝낸다 (페이싱 대기는 drain_ai_prefetch 가 맡는다)
+                    n = await _enqueue_for_ai_prefetch(all_evs)
+                    logger.info("RSS 수집 완료: 총 %d개 새 이벤트 → AI 대기열 %d개", total, n)
                 else:
                     logger.info("RSS 수집 완료: 총 %d개 새 이벤트", total)
                 return {"total_collected": total, "feeds": len(results)}
         finally:
-            await redis.delete(lock_key)
+            keeper.cancel()
+            await _release_lock(redis, lock_key, token)
 
     try:
         return run_async(_run())
