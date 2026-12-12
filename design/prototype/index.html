@@ -2,10 +2,10 @@
 <meta charset="utf-8">
 <title>WeWantPeace cabin prototype</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:search" content="Interactive prototype of the WeWantPeace redesign. A home page introduces the service around a real 3D Earth that replays the last 24 hours of verified reports. The cabin puts a window on the Earth, with a board, a console, a shelf and an access terminal on the walls, reached by hardware-style keys. A strip in the top bar scrolls confirmed changes and notices, and a conflict layer on the window globe draws sample engagements, strike paths from estimated launch areas and a replay timeline. Following a country, sharing a story from a phone, reporting a mistake and choosing a plan each answer with a visible reaction. The list unfolds as a newsprint front page. Dark instrument-panel look, like a spacecraft cockpit.">
+<meta name="claude:search" content="Interactive prototype of the WeWantPeace redesign. A home page introduces the service around a real 3D Earth that replays the last 24 hours of verified reports. The cabin puts a window on the Earth, with a board, a console, a shelf and an access terminal on the walls, reached by hardware-style keys. A strip in the top bar scrolls confirmed changes and notices, and a conflict layer on the window globe draws sample engagements, strike paths from estimated launch areas and a replay timeline. Following a country, sharing a story from a phone, reporting a mistake and choosing a plan each answer with a visible reaction. The list unfolds as a newsprint front page and folds back where it came from. Every surface is modelled on real station hardware: a Nomex board with laminated cards under bungee cords, a painted Shuttle-style console with toggles and chipped edges, a rack shelf with cargo bags, a ring-bound procedure page, with scratches, dust and glare that follows the pointer.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Share+Tech+Mono&family=Doto:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a calm briefing product about wars; precise, never theatrical
    IDEA a small spacecraft cabin: one window on the real Earth, instruments on the walls around it
@@ -275,6 +275,13 @@ body.paper .hud{display:none!important}
 #hudT{left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);gap:8px;align-items:center;height:48px;padding:0 8px 0 16px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;color:var(--dim);white-space:nowrap}
 #hudT>span:first-child{display:inline-flex;align-items:center;gap:8px;margin-right:6px}
 #hudT .btn{border-radius:999px}
+#zoomC{right:calc(20px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;width:46px;padding:3px 0;border:1px solid var(--line2);border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#zoomC button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:background .15s,transform .1s}
+#zoomC button:hover:not(:disabled){background:rgba(233,238,245,.1)}
+#zoomC button:active:not(:disabled){transform:scale(.9)}
+#zoomC button:disabled{opacity:.3;cursor:default}
+#zoomC svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#zoomC output{font-size:11px;color:var(--dim);padding:3px 0 4px;letter-spacing:0}
 
 /* walls: each one a piece of cabin hardware */
 .wall{position:relative;color:var(--ink);font-size:15px;text-align:left}
@@ -574,8 +581,8 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 @keyframes settle{0%{transform:rotateX(8deg)}26%{transform:rotateX(-3.4deg) skewX(.3deg)}50%{transform:rotateX(1.5deg)}72%{transform:rotateX(-.55deg)}100%{transform:none}}
 .pfr.rd>.paper{animation:none!important}
 /* folded in four: the top-left quarter shows, then the right half and the bottom half swing out from behind */
-.pfr.q0{transform:translate(25%,25%) translateY(80px) rotate(-8deg) scale(.9);opacity:0}
-.pfr.q1{transform:translate(25%,25%) rotate(-3deg);opacity:1;transition:transform .43s cubic-bezier(.2,.8,.2,1),opacity .22s ease-out}
+.pfr.q0{transform:translate(25%,25%) translateY(100vh) rotate(-8deg) scale(.9)}
+.pfr.q1{transform:translate(25%,25%) rotate(-3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .pfr.q2{transform:translate(0,25%) rotate(-1.3deg);transition:transform .56s cubic-bezier(.3,.7,.25,1)}
 .pfr.q3{transform:none;transition:transform .6s cubic-bezier(.3,.7,.25,1)}
 .pfr.q0>.paper,.pfr.q1>.paper,.pfr.q2>.paper{clip-path:inset(0 50% 50% 0)}
@@ -592,6 +599,17 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .pfr.q2 .flap.fr,.pfr.q3 .flap.fr{transform:none;transition:transform .56s cubic-bezier(.3,.7,.25,1)}
 .pfr.q3 .flap.fb{transform:none;transition:transform .6s cubic-bezier(.3,.7,.25,1)}
 .pfr.q2 .flap.fr .fc::after,.pfr.q3 .flap.fr .fc::after,.pfr.q3 .flap.fb .fc::after{opacity:0}
+/* going back: the same folds in reverse, a little quicker, and the folded quarter drops away */
+.pfr.rv .flap.fb{transition:transform .38s cubic-bezier(.55,0,.7,.45)}
+.pfr.rv .flap.fr{transition:transform .34s cubic-bezier(.55,0,.7,.45)}
+.pfr.rv .flap .fc::after{transition:opacity .3s ease-in}
+.pfr.rv.q2{transition:transform .38s cubic-bezier(.45,0,.55,1)}
+.pfr.rv.q1{transition:transform .34s cubic-bezier(.45,0,.55,1)}
+.pfr.rv.q0{transition:transform .46s cubic-bezier(.55,0,.8,.35)}
+#paper.closing{pointer-events:none}
+#paper.closing .pbar{opacity:0;transition:opacity .18s}
+.pback{gap:6px;padding-left:10px}
+.pback svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* nameplate, ears, folio, index */
 .nhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px;padding:0 0 10px}
 .nname{margin:0;font:400 clamp(46px,7.2vw,96px)/1.02 var(--nmast);white-space:nowrap;text-align:center;color:var(--ni);text-shadow:0 0 .8px rgba(26,26,24,.55)}
@@ -762,6 +780,388 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .shelf.m .iph{font-size:min(8px,calc((100vw - 64px) / 24))}
 .shelf.m .plc{width:100%}
 .shelf.m .dv{width:100%}
+/* ===== three walls, three real objects (references: ISS Destiny soft stowage walls and blue handrails,
+   Shuttle flight deck gray panels with white legends, bat-handle toggles and red guards, ISS Nomex cargo transfer bags in a rack bay) ===== */
+
+/* BOARD: an off-white Nomex wall, laminated cards tucked under braided bungee cords, a blue anodized handrail */
+.board.hw{--ink:#1c2127;--dim:rgba(28,33,39,.78);--faint:rgba(28,33,39,.6);--line:rgba(28,33,39,.13);--line2:rgba(28,33,39,.28);--bg:#f7f5ef;--worse:#c23b27;--ease:#17804f;
+ color:var(--ink);border-radius:12px;border:1px solid #a9a395;
+ background:
+  linear-gradient(90deg,transparent calc(33.333% - 1px),rgba(110,100,82,.28) calc(33.333% - 1px) 33.333%,rgba(255,255,255,.45) 33.333% calc(33.333% + 1px),transparent calc(33.333% + 1px) calc(66.666% - 1px),rgba(110,100,82,.28) calc(66.666% - 1px) 66.666%,rgba(255,255,255,.45) 66.666% calc(66.666% + 1px),transparent calc(66.666% + 1px)),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 2px,rgba(0,0,0,.03) 2px 3px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),
+  radial-gradient(120% 80% at 50% -5%,#efece5,#dcd7cc 62%,#cdc7b9);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -40px 70px rgba(70,60,40,.16),0 30px 60px rgba(0,0,0,.55)}
+.board.hw::before{inset:7px;border-radius:8px;background:
+  radial-gradient(circle at 7px 7px,#f3f4f5 0 1.6px,#9da1a7 2.4px,#d8dadd 3.4px,#7e838a 4.6px,rgba(0,0,0,.25) 5.2px,transparent 5.8px),
+  radial-gradient(circle at calc(100% - 7px) 7px,#f3f4f5 0 1.6px,#9da1a7 2.4px,#d8dadd 3.4px,#7e838a 4.6px,rgba(0,0,0,.25) 5.2px,transparent 5.8px),
+  radial-gradient(circle at 7px calc(100% - 7px),#f3f4f5 0 1.6px,#9da1a7 2.4px,#d8dadd 3.4px,#7e838a 4.6px,rgba(0,0,0,.25) 5.2px,transparent 5.8px),
+  radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f3f4f5 0 1.6px,#9da1a7 2.4px,#d8dadd 3.4px,#7e838a 4.6px,rgba(0,0,0,.25) 5.2px,transparent 5.8px)}
+.board.hw .scan{display:none}
+.board.hw .whead h2{position:relative;padding:7px 18px 8px;border-radius:3px;font-size:25px;color:#262b31;background:linear-gradient(180deg,#f1f3f5,#c3c8ce 48%,#aeb4bb 52%,#c9ced3);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.board.hw .whead h2::before,.board.hw .whead h2::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8b9097 70%);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.board.hw .whead h2::before{left:6px}.board.hw .whead h2::after{right:6px}
+.board.hw .whead .m b{color:var(--ink);font-weight:500}
+/* the incoming strip: a small dot-matrix display in a black bezel, IPL white */
+.board.hw .tkr{height:40px;margin:2px 2px 4px;border-radius:5px;background:radial-gradient(circle,rgba(120,140,180,.13) 0 .9px,transparent 1.2px) 0 0/4px 4px,#07090b;color:#dfe8ff;font:700 16px/1 Doto,var(--num);box-shadow:inset 0 2px 7px #000,0 0 0 3px #3c4148,0 0 0 4px #1d2025,0 4px 8px rgba(40,30,15,.35)}
+.board.hw .tkr>b{font:900 16px/1 Doto,var(--num);letter-spacing:.06em;text-transform:uppercase;color:#f4f7ff;text-shadow:0 0 6px rgba(190,210,255,.8)}
+.board.hw .tk>span{color:#d6e1ff;text-shadow:0 0 5px rgba(160,190,255,.6)}
+.board.hw .tk .num{color:#8fa3c8;font:inherit}
+.board.hw .tk b{color:#fff;font-weight:900;margin-right:8px}
+.board.hw .tkr .led2.on{background:#f2f6ff;box-shadow:0 0 8px 2px rgba(190,210,255,.7)}
+/* laminated cards */
+.board.hw .pn{overflow:visible;border-radius:6px;border:1px solid rgba(70,62,48,.24);background:linear-gradient(112deg,rgba(255,255,255,.7),rgba(255,255,255,0) 24%,rgba(255,255,255,0) 63%,rgba(255,255,255,.35) 71%,rgba(255,255,255,0) 79%),#f7f5ef;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 1px rgba(40,32,20,.14),0 12px 22px -8px rgba(40,32,20,.5)}
+.board.hw .ph{padding:19px 16px 10px;border-bottom-color:var(--line)}
+.board.hw .ph::before{display:none}
+.board.hw .ph b{font-weight:600}
+/* braided bungee across each card's top edge; cards in a row share one cord, hooked to webbing tabs at the ends */
+.board.hw .pn::after{content:"";position:absolute;left:-8px;right:-8px;top:4px;height:6px;border-radius:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(118deg,#465363 0 2px,#2c3541 2px 3.5px,#5c6b7e 3.5px 4.5px),#38424f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.35),0 3px 3px -1px rgba(30,24,14,.45)}
+.board.hw .pn.brief::before,.board.hw .pn.bFx::before,.board.hw .pn.bRk::before,.board.hw .pn.bCo::before{content:"";position:absolute;top:-2px;width:7px;height:18px;z-index:4;border-radius:2px;pointer-events:none;background:radial-gradient(circle at 50% 7px,transparent 0 1.6px,#b9bec4 2px,#eceef0 2.6px,#7f858c 3.4px,transparent 3.8px),repeating-linear-gradient(0deg,#eae7df 0 1px,#d6d1c5 1px 2px);box-shadow:0 0 0 1px rgba(90,80,60,.25),0 2px 3px rgba(40,30,15,.3)}
+.board.hw .pn.brief::before,.board.hw .pn.bFx::before{left:-14px}
+.board.hw .pn.bRk::before,.board.hw .pn.bCo::before{right:-14px}
+.board.hw .pb{scrollbar-color:rgba(28,33,39,.3) transparent}
+.board.hw .q{background:#fff;border-color:rgba(28,33,39,.25);color:var(--ink)}
+.board.hw .sev i{background:rgba(28,33,39,.16)}
+.board.hw .sev.pv i{background:rgba(28,33,39,.07)!important}
+.board.hw .it h4{font-size:18.5px}
+.board.hw .it .c{margin-top:6px}
+.board.hw .pf{background:rgba(28,33,39,.03)}
+.board.hw .pf a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+.board.hw .uf:hover{border-color:rgba(194,59,39,.5)}
+/* the handrail: blue anodized aluminium on two stand-offs, as on every ISS module wall */
+.hrail{display:none}
+.board.hw>.hrail{display:block;z-index:1;position:absolute;left:31%;right:31%;bottom:5px;height:12px;border-radius:6px;pointer-events:none;background:linear-gradient(180deg,#7fa6d6,#3f6fae 45%,#2a5390 70%,#3c64a0);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 4px rgba(30,24,14,.45)}
+.board.hw>.hrail::before,.board.hw>.hrail::after{content:"";position:absolute;top:-5px;width:18px;height:22px;border-radius:3px;background:linear-gradient(180deg,#c9cdd2,#8d939a);box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.35);z-index:-1}
+.board.hw>.hrail::before{left:22px}.board.hw>.hrail::after{right:22px}
+
+/* CONSOLE: a Shuttle-style gray instrument panel; modules held by quarter-turn fasteners, white engraved legends */
+.cons.hw{--dim:rgba(242,245,248,.84);--faint:rgba(242,245,248,.64);--line:rgba(0,0,0,.42);--line2:rgba(242,245,248,.3);
+ border-radius:8px;border:1px solid #2b2f34;
+ background:radial-gradient(140% 90% at 30% 0%,rgba(255,255,255,.08),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px),linear-gradient(180deg,#666c74,#575d65 55%,#4e535a);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 5px rgba(0,0,0,.12),inset 0 0 0 6px rgba(255,255,255,.06),0 30px 60px rgba(0,0,0,.55)}
+.cons.hw::before{inset:6px;border-radius:5px;background:
+  radial-gradient(circle at 8px 8px,transparent 0 1px,#2a2e33 1.1px 1.5px,transparent 1.6px),linear-gradient(transparent,transparent),
+  radial-gradient(circle at 8px 8px,#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at calc(100% - 8px) 8px,#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at 8px calc(100% - 8px),#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px)}
+.cons.hw .scan{display:none}
+.cons.hw .whead h2{font:600 14px/1 var(--ui);letter-spacing:.26em;text-transform:uppercase;color:#f4f6f8;padding:9px 14px 8px 16px;border-radius:2px;background:#2c3035;box-shadow:inset 0 1px 3px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14);text-shadow:0 0 1px rgba(255,255,255,.5)}
+.cons.hw .whead .m{color:rgba(242,245,248,.78);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cons.hw .lamps{color:#f2f5f8;text-shadow:0 1px 0 rgba(0,0,0,.4);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.cons.hw .led2{width:12px;height:12px;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.35) 0 14%,transparent 34%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.12) 0 30deg,rgba(0,0,0,.18) 30deg 60deg),radial-gradient(circle,#38443c,#1a201c 75%);box-shadow:0 0 0 1.5px #15181b,0 0 0 3px #b9bec4,0 0 0 4px #5a6067,0 1px 0 4.5px rgba(0,0,0,.35)}
+.cons.hw .led2.on{background:radial-gradient(circle at 36% 30%,#f4fff7 0 14%,transparent 34%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.3) 0 30deg,rgba(0,60,20,.18) 30deg 60deg),radial-gradient(circle,#b6ffcb,#3fd176 60%,#178a42);box-shadow:0 0 0 1.5px #15181b,0 0 0 3px #b9bec4,0 0 0 4px #5a6067,0 1px 0 4.5px rgba(0,0,0,.35),0 0 12px 3px rgba(90,240,140,.45)}
+/* modules: darker sub-panels on the faceplate, a fastener in each corner */
+.cons.hw .pn{border-radius:3px;border:1px solid #1d2024;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 2px),linear-gradient(180deg,#3d4248,#33373d);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.12),0 6px 12px rgba(0,0,0,.35)}
+.cons.hw .pn::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:
+  linear-gradient(45deg,transparent 47%,#25292d 47% 53%,transparent 53%) 5px 5px/8px 8px no-repeat,
+  linear-gradient(45deg,transparent 47%,#25292d 47% 53%,transparent 53%) calc(100% - 5px) 5px/8px 8px no-repeat,
+  linear-gradient(45deg,transparent 47%,#25292d 47% 53%,transparent 53%) 5px calc(100% - 5px)/8px 8px no-repeat,
+  linear-gradient(45deg,transparent 47%,#25292d 47% 53%,transparent 53%) calc(100% - 5px) calc(100% - 5px)/8px 8px no-repeat,
+  radial-gradient(circle at 9px 9px,#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at calc(100% - 9px) 9px,#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at 9px calc(100% - 9px),#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px)}
+.cons.hw .ph{background:none;padding:13px 22px 9px;border-bottom:1px solid rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.cons.hw .ph b{font:600 11.5px/1.2 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#f4f6f8;text-shadow:0 0 1px rgba(255,255,255,.35)}
+.cons.hw .ph span{font-size:11.5px;color:rgba(242,245,248,.6)}
+.cons.hw .pb{padding:10px 22px 16px}
+.cons.hw .sw{border-top-color:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+/* bat-handle toggles: chrome lever through a hex nut on a keyed washer; up is on */
+.cons.hw .tg{width:44px;height:48px;border:0;border-radius:0;background:radial-gradient(circle at 50% 50%,#1b1e21 0 13px,#5d636a 13.5px,#9aa0a7 14.5px,#4a4f55 16px,rgba(0,0,0,.35) 17px,transparent 18px);box-shadow:none;transition:none}
+.cons.hw .tg::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:radial-gradient(circle,#2a2e33 0 4px,transparent 4.5px),linear-gradient(160deg,#eef0f2,#9ba1a8 45%,#626870 80%)}
+.cons.hw .tg::after{left:50%;top:auto;bottom:50%;width:9px;height:21px;margin-left:-4.5px;border-radius:4.5px 4.5px 2px 2px;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);background:linear-gradient(90deg,#5e646c,#f6f7f8 38%,#c3c8cd 55%,#646a72);box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 -1px 2px rgba(0,0,0,.3);transform-origin:50% 100%;transform:scaleY(-1);transition:transform .14s cubic-bezier(.4,0,.4,1.5)}
+.cons.hw .tg[aria-checked=true]{background:radial-gradient(circle at 50% 50%,#1b1e21 0 13px,#5d636a 13.5px,#9aa0a7 14.5px,#4a4f55 16px,rgba(0,0,0,.35) 17px,transparent 18px)}
+.cons.hw .tg:focus-visible{outline:2px solid #f4f6f8;outline-offset:2px;border-radius:50%}
+.cons.hw .tg[aria-checked=true]::after{transform:none}
+.cons.hw .tg:active::after{transform:scaleY(.35)}
+/* the fast-alert switch sits under a red guard you lift first */
+.cons.hw .guard .cover::before{content:"";position:absolute;left:5px;right:5px;top:-3px;height:6px;border-radius:3px;background:linear-gradient(90deg,#3a0c09 0 30%,#8f241b 30% 36%,#3a0c09 36% 64%,#8f241b 64% 70%,#3a0c09 70%);box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.cons.hw .guard .cover::after{content:"";position:absolute;left:9px;right:9px;bottom:6px;height:9px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,rgba(255,255,255,.14) 1px 2px,transparent 2px 3px)}
+.cons.hw .guard .cover{inset:-6px -7px;border-radius:3px 3px 6px 6px;border:1px solid #5d130f;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),linear-gradient(180deg,#d1402f,#a32a1f);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 4px 8px rgba(0,0,0,.55)}
+/* rotary knob: black skirt with an engraved scale, white index line */
+.cons.hw .knob{width:46px;height:46px;background:radial-gradient(circle at 42% 34%,#4a4f56,#191b1e 58%,transparent 59%),repeating-conic-gradient(from -135deg,rgba(242,245,248,.75) 0 2deg,transparent 2deg 27deg) ,radial-gradient(circle,#202327 0 70%,#2c3035 71%);box-shadow:0 0 0 1px #111,0 3px 6px rgba(0,0,0,.6)}
+.cons.hw .knob::after{background:#f4f6f8;top:9px;height:11px;transform-origin:50% 14px;box-shadow:0 0 2px rgba(0,0,0,.6)}
+/* fader for the time machine, on a black slot */
+.cons.hw .tmsl::before{height:6px;background:#0c0e10;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.12)}
+.cons.hw .tmsl .th::after{width:24px;height:24px;margin-left:-12px;top:3px;border-radius:3px;border:1px solid #15171a;background:linear-gradient(90deg,transparent calc(50% - 1px),#f4f6f8 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),repeating-linear-gradient(0deg,#2a2e33 0 2px,#41464d 2px 3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 6px rgba(0,0,0,.6)}
+.cons.hw .tmsl button{color:rgba(242,245,248,.7);font-size:12px;letter-spacing:.04em}
+.cons.hw .tmsl button[aria-pressed=true]{color:#fff}
+/* displays: a recessed black window with green electroluminescent digits, like a DSKY */
+.cons.hw .rdo>b{justify-self:start;font:400 28px/1 "Share Tech Mono",var(--num);letter-spacing:.06em;color:#9dffbe;padding:7px 10px 5px;border-radius:3px;background:#06100a;box-shadow:inset 0 2px 6px #000,0 0 0 2px #1e2125,0 1px 0 3px rgba(255,255,255,.06);text-shadow:0 0 8px rgba(110,255,160,.55)}
+.cons.hw .dbar i{border-radius:0;background:repeating-linear-gradient(0deg,#e8f0ff 0 3px,transparent 3px 5px);filter:drop-shadow(0 0 3px rgba(190,212,255,.45))}
+.cons.hw .radar{box-shadow:0 0 0 5px #1b1e22,0 0 0 7px #7d838a,0 0 0 8px #2a2e33,0 4px 10px 8px rgba(0,0,0,.35),inset 0 0 30px rgba(0,0,0,.85)}
+.cons.hw .chip{border-radius:3px;border:1px solid #16181b;background:linear-gradient(180deg,#4c5259,#3a3f45);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 0 #17191c;color:#f2f5f8;font-size:12px;letter-spacing:.03em}
+.cons.hw .chip[aria-pressed=true]{background:linear-gradient(180deg,#2b2f34,#33383e);box-shadow:inset 0 2px 4px rgba(0,0,0,.7);color:#fff;transform:translateY(1px)}
+.cons.hw .btn{border-radius:3px}
+.cons.hw .notif{background:rgba(0,0,0,.25);border-color:rgba(242,245,248,.18)}
+/* light-blue velcro patches, as on the Shuttle's panels */
+.vel{display:none}
+.cons.hw>.vel{display:block;position:absolute;width:30px;height:15px;border-radius:2px;pointer-events:none;background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.18) 0 .6px,transparent .8px 1.6px),linear-gradient(#a9c6e6,#8fb0d6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.3)}
+.cons.hw>.vel.a{left:44%;top:26px}
+.cons.hw>.vel.b{left:28%;bottom:5px;width:40px}
+.cons.hw>.vel.c{right:9%;bottom:5px;width:22px}
+
+/* SHELF: an aluminium rack bay with seat-track rails; devices restrained by a bungee, cargo transfer bags below */
+.shelf.hw{border-radius:8px;border:1px solid #23272c;
+ background:
+  linear-gradient(90deg,transparent 22px,rgba(0,0,0,.35) 22px 23px,transparent 23px calc(100% - 23px),rgba(0,0,0,.35) calc(100% - 23px) calc(100% - 22px),transparent calc(100% - 22px)),
+  radial-gradient(90% 55% at 50% 0%,rgba(255,244,226,.2),transparent 70%),
+  linear-gradient(180deg,#2c3137,#24282d 50%,#1f2227);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 30px 60px rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.55)}
+.shelf.hw::before{inset:0;border-radius:8px;background:
+  radial-gradient(circle at 11px 10px,#0d0f11 0 2.6px,#7f858c 3.1px,transparent 3.6px) 0 0/22px 20px repeat-y,
+  radial-gradient(circle at 11px 10px,#0d0f11 0 2.6px,#7f858c 3.1px,transparent 3.6px) 100% 0/22px 20px repeat-y,
+  linear-gradient(90deg,#b5bac0,#e4e7ea 30%,#9ea4ab 70%,#7c828a) 0 0/22px 100% no-repeat,
+  linear-gradient(90deg,#7c828a,#9ea4ab 30%,#e4e7ea 70%,#b5bac0) 100% 0/22px 100% no-repeat}
+.shelf.hw{padding-left:44px;padding-right:44px}
+.shelf.hw .scan{display:none}
+.shelf.hw>.lightbar{display:block;position:absolute;left:60px;right:60px;top:0;height:7px;border-radius:0 0 4px 4px;pointer-events:none;background:linear-gradient(#d6d9dd,#fbf8f1 60%,#fff);box-shadow:0 0 18px 4px rgba(255,240,215,.35),0 1px 0 #6f757c}
+.lightbar{display:none}
+.shelf.hw .whead{margin-top:6px}
+.shelf.hw .whead h2{font:600 13px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#14171a;padding:7px 12px 6px;border-radius:2px;background:linear-gradient(180deg,#fbfbf9,#e4e3dd);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.5)}
+.shelf.hw .whead .m{color:rgba(242,245,248,.72)}
+.shelf.hw .dv{position:relative;z-index:1}
+.shelf.hw .dv::after{content:"";position:absolute;left:6%;right:6%;bottom:-7px;height:14px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,transparent)}
+.shelf.hw .scard{border:7px solid #15181b;border-radius:4px;background:#000;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #3a3f45,0 12px 22px rgba(0,0,0,.55);transform:perspective(700px) rotateX(5deg);transform-origin:50% 100%}
+/* the plank: brushed aluminium top edge, a label rail on its lip, brackets below and a bungee in front */
+.shelf.hw .plank{position:relative;display:grid;grid-template-columns:1.5fr .7fr .9fr;gap:0 28px;height:32px;margin:0 -12px 30px;padding:0 12px;border-radius:2px;background:
+  linear-gradient(180deg,#fdfdfd 0,#d3d7db 2px,#b9bec4 6px,#9aa0a7 10px,#5d636a 11px,#3a3f45 12px,#30353a 31px,#202327 32px);
+ box-shadow:0 16px 26px -6px rgba(0,0,0,.7),0 -10px 24px -12px rgba(255,240,215,.22)}
+.shelf.hw .plank span{align-self:end;justify-self:center;margin-bottom:4px;height:15px;padding:0 7px;font:600 9.5px/15px var(--num);letter-spacing:.08em;text-transform:uppercase;color:#15181b;background:linear-gradient(#fbfaf6,#e7e5de);border-left:3px solid #3a68a8;border-radius:1px;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+.shelf.hw .plank i.br{position:absolute;top:32px;width:22px;height:24px;background:linear-gradient(160deg,#c7ccd1,#7d838a);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.shelf.hw .plank i.br.l{left:7%;clip-path:polygon(0 0,100% 0,0 100%)}
+.shelf.hw .plank i.br.r{right:7%;clip-path:polygon(0 0,100% 0,100% 100%)}
+.shelf.hw .plank i.cord{position:absolute;left:-22px;right:-22px;top:-40px;height:5px;border-radius:3px;background:repeating-linear-gradient(118deg,#465363 0 2px,#2c3541 2px 3.5px,#5c6b7e 3.5px 4.5px),#38424f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 4px -1px rgba(0,0,0,.6);z-index:2}
+.shelf.hw .plank i.cord::before,.shelf.hw .plank i.cord::after{content:"";position:absolute;top:-4px;width:11px;height:13px;border:2.5px solid #c9ced3;border-radius:50% 50% 0 0;border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.shelf.hw .plank i.cord::before{left:-4px}.shelf.hw .plank i.cord::after{right:-4px}
+/* cargo transfer bags: off-white Nomex, stitched seams, a zipper along the lid, a label in a sleeve with a blue band */
+.shelf.hw .plc{--ink:#1c2127;--dim:rgba(28,33,39,.78);--faint:rgba(28,33,39,.58);--line:rgba(28,33,39,.14);--line2:rgba(28,33,39,.3);--bg:#f2efe7;
+ position:relative;align-self:start;padding:24px 16px 16px;border-radius:9px;color:var(--dim);
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 50% 0%,#f4f2ec,#e2ddd2 70%,#d6d0c3);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -14px 22px rgba(90,78,55,.18),0 14px 24px -6px rgba(0,0,0,.65);
+ outline:1.4px dashed rgba(96,86,66,.5);outline-offset:-7px}
+.shelf.hw .plc::before{content:"";position:absolute;left:14px;right:14px;top:9px;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,#9a958a 0 1.5px,#cfcac0 1.5px 3px);box-shadow:inset 0 0 0 1px rgba(80,70,50,.2)}
+.shelf.hw .plc::after{content:"";position:absolute;right:20px;top:5px;width:8px;height:16px;border-radius:2px;background:linear-gradient(90deg,#8e949b,#e9ecef 45%,#9ba1a8);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+.shelf.hw .plc>i.straps{position:absolute;left:16%;right:16%;top:-32px;height:34px;pointer-events:none;background:linear-gradient(90deg,#d9d4c8,#f1eee7 50%,#cfc9bc) 0 0/14px 100% no-repeat,linear-gradient(90deg,#d9d4c8,#f1eee7 50%,#cfc9bc) 100% 0/14px 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.straps{display:none}
+.shelf.hw .plc>i.straps{display:block}
+.shelf.hw .plc>b{display:inline-block;padding:4px 10px 4px 9px;font-size:13.5px;color:#15181b;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,247,248,.9));border-left:4px solid #3a68a8;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+.shelf.hw .plc .pn{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3));border:1px solid rgba(60,52,38,.26);border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(60,50,30,.15)}
+.shelf.hw .plc .pn b{color:var(--ink)}
+.shelf.hw .plc .btn:not(.solid){background:rgba(255,255,255,.55)}
+
+/* MATERIALS AND LIGHT (design rule: research the real thing, then give every surface its material, its light and its age).
+   One key light: the cabin's ceiling lamp, up and to the left. Raised parts are lit on their upper left and shade to the lower right;
+   corners and recesses fall into shade. Glossy things (laminate, glass, chrome) carry a highlight that follows the pointer and drifts at rest.
+   Textures come from the painters in the script (MAT), as --tx-*; until they arrive every layer falls back to none. */
+:root{--tx-dustg:none;--tx-dusts:none;--tx-grain:none;--tx-grain2:none;--tx-brushed:none;--tx-brushedv:none;--tx-scratch:none;--tx-scratch2:none;--tx-dustl:none;--tx-dustd:none;--tx-seam:none;--tx-print:none;--tx-printd:none;--tx-weave:none;--tx-weave2:none;--tx-loops:none;--tx-cht:none;--tx-chb:none;--tx-chl:none;--tx-chr:none;--tx-scuff:none;--tx-tool:none;--tx-bar:none;
+ --tx-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .24 0 0 0 .22 -.09'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E")}
+@property --lx{syntax:'<number>';inherits:false;initial-value:.3}
+@property --ly{syntax:'<number>';inherits:false;initial-value:.12}
+
+/* BOARD. Nomex: a plain weave you can see up close, three sewn panels with lock-stitched seams, the lamp's pool of light up top,
+   hand grime where people grab the rail, a little grey lint caught in the pile */
+.board.hw{background:
+  radial-gradient(110% 85% at 24% -10%,rgba(255,253,246,.5),rgba(255,253,246,0) 58%),
+  radial-gradient(150% 130% at 45% 35%,rgba(70,60,40,0) 52%,rgba(70,60,40,.24) 100%),
+  radial-gradient(24% 10% at 50% 100%,rgba(96,84,60,.2),rgba(96,84,60,0) 100%),
+  repeating-linear-gradient(180deg,rgba(104,94,74,.55) 0 4px,transparent 4px 8px) calc(33.333% + 7px) 0/1px 100% no-repeat,
+  repeating-linear-gradient(180deg,rgba(104,94,74,.55) 0 4px,transparent 4px 8px) calc(66.666% - 7px) 0/1px 100% no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.55),rgba(110,100,82,.34) 45%,rgba(110,100,82,.05)) 33.333% 0/5px 100% no-repeat,
+  linear-gradient(90deg,rgba(110,100,82,.05),rgba(110,100,82,.34) 55%,rgba(255,255,255,.55)) 66.666% 0/5px 100% no-repeat,
+  var(--tx-dustd) 0 0/512px,
+  var(--tx-weave) 0 0/96px,
+  linear-gradient(180deg,#ebe7de,#dfdace 60%,#d4cec1)}
+/* the name plaque: brushed aluminium, a few scratches, the lamp's highlight across its top */
+.board.hw .whead h2{background:radial-gradient(90% 140% at 18% -20%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),var(--tx-scratch2) 0 0/320px,var(--tx-brushed) 0 0/256px 64px,linear-gradient(180deg,#e9ecef,#c3c8ce 48%,#b2b8bf 52%,#ccd1d6)}
+/* laminated cards: printed paper sealed in clear plastic, so a clear margin shows the wall through it; gloss catches the lamp; fingerprints at the bottom edge where cards get pulled out */
+.board.hw .pn{border:4px solid rgba(255,255,255,.32);border-radius:9px;
+ background:
+  radial-gradient(30% 24% at calc(var(--lx,.3)*100%) calc(var(--ly,.12)*100%),rgba(255,255,255,.9),rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 100%) padding-box,
+  radial-gradient(95% 75% at calc(var(--lx,.3)*100%) calc(var(--ly,.12)*100%),rgba(255,255,255,.42),rgba(255,255,255,0) 72%) padding-box,
+  var(--tx-printd) 94% 104%/250px 156px no-repeat padding-box,
+  linear-gradient(112deg,rgba(255,255,255,.5),rgba(255,255,255,0) 22%,rgba(255,255,255,0) 64%,rgba(255,255,255,.26) 71%,rgba(255,255,255,0) 78%) padding-box,
+  var(--tx-paper) 0 0/200px padding-box,
+  #efece3 padding-box;
+ box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 0 2px rgba(96,86,64,.16),inset 0 0 0 1px rgba(90,80,60,.14),1px 2px 2px rgba(40,32,20,.18),6px 12px 18px -9px rgba(40,32,20,.5)}
+.board.hw .pn.bFol,.board.hw .pn.bFx{background-position:0 0,0 0,4% 104%,0 0,0 0,0 0}
+.board.hw .pn::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.35),2px 4px 3px -1px rgba(30,24,14,.42)}
+/* the incoming strip sits behind glass: a glint, a smudge, dust in the light */
+.board.hw .tkr{background:
+  linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 34%,rgba(255,255,255,0) 44%),
+  radial-gradient(30% 180% at calc(var(--lx,.3)*100%) -40%,rgba(210,225,255,.13),rgba(210,225,255,0) 70%),
+  var(--tx-print) 7% 45%/210px 130px no-repeat,
+  var(--tx-dustg) 0 0/512px,
+  radial-gradient(circle,rgba(120,140,180,.13) 0 .9px,transparent 1.2px) 0 0/4px 4px,#07090b}
+/* the rail: blue anodizing rubbed back to bare aluminium in the middle, where every hand lands */
+.board.hw>.hrail{background:
+  linear-gradient(90deg,transparent 38%,rgba(214,222,232,.42) 45%,rgba(214,222,232,.42) 57%,transparent 64%),
+  linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 42%,rgba(0,0,0,0) 70%,rgba(0,0,0,.18)),
+  var(--tx-brushed) 0 0/220px 55px,
+  linear-gradient(180deg,#7fa6d6,#3f6fae 45%,#2a5390 70%,#3c64a0)}
+
+/* CONSOLE. Painted aluminium: orange peel in the paint, chips on the convex edges back to bare metal, hairlines along the way things
+   slide, a polished patch where wrists rest, lint packed along the bottom sill, tool marks on the fasteners that get opened */
+.cons.hw{background:
+  radial-gradient(90% 70% at 22% -6%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%),
+  radial-gradient(150% 130% at 45% 35%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%),
+  var(--tx-scuff) 22% calc(100% + 50px)/360px 170px no-repeat,
+  var(--tx-scuff) 74% calc(100% + 60px)/300px 150px no-repeat,
+  var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-chl) 0 0/10px 600px repeat-y,var(--tx-chr) 100% 0/10px 600px repeat-y,
+  var(--tx-seam) 0 100%/600px 16px repeat-x,
+  var(--tx-scratch) 0 0/640px,
+  var(--tx-grain) 0 0/256px,
+  linear-gradient(180deg,#666c74,#575d65 55%,#4e535a)}
+.cons.hw::before{background:
+  var(--tx-tool) -5px -5px/26px no-repeat,var(--tx-tool) calc(100% + 5px) calc(100% + 5px)/26px no-repeat,
+  radial-gradient(circle at 8px 8px,#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at calc(100% - 8px) 8px,#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at 8px calc(100% - 8px),#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px),
+  radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#d9dde1 0 2.2px,#8e949b 3.6px,#545a61 5px,rgba(0,0,0,.45) 5.6px,transparent 6.2px)}
+/* modules: the same paint, a fingerprint haze beside the switches, lint in the lower seam; one module is a later replacement, a shade off */
+.cons.hw .pn{background:
+  radial-gradient(100% 80% at 15% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),
+  var(--tx-print) 100% 16%/270px 168px no-repeat,
+  var(--tx-seam) 0 100%/600px 16px repeat-x,
+  var(--tx-cht) 0 0/600px 10px repeat-x,
+  var(--tx-scratch2) 0 0/640px,
+  var(--tx-grain) 0 0/256px,
+  linear-gradient(180deg,#3d4248,#33373d)}
+.cons.hw .pn:nth-of-type(3){background:radial-gradient(100% 80% at 15% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 60%),var(--tx-seam) 0 100%/600px 16px repeat-x,var(--tx-scratch2) 200px 90px/640px,var(--tx-grain2) 0 0/256px,linear-gradient(180deg,#3f4447,#35393b)}
+.cons.hw .pn:nth-of-type(5){background-position:0 0,96% 22%,0 100%,0 0,300px 0,0 0,0 0}
+.cons.hw .pn::before{background:
+  var(--tx-tool) -4px -4px/26px no-repeat,var(--tx-tool) calc(100% + 4px) calc(100% + 4px)/26px no-repeat,
+  linear-gradient(45deg,transparent 47%,#25292d 47% 53%,transparent 53%) 5px 5px/8px 8px no-repeat,
+  linear-gradient(-45deg,transparent 47%,#25292d 47% 53%,transparent 53%) calc(100% - 5px) 5px/8px 8px no-repeat,
+  linear-gradient(10deg,transparent 47%,#25292d 47% 53%,transparent 53%) 5px calc(100% - 5px)/8px 8px no-repeat,
+  linear-gradient(70deg,transparent 47%,#25292d 47% 53%,transparent 53%) calc(100% - 5px) calc(100% - 5px)/8px 8px no-repeat,
+  radial-gradient(circle at 9px 9px,#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at calc(100% - 9px) 9px,#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at 9px calc(100% - 9px),#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px),
+  radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#c9ced3 0 2px,#7d838a 3.4px,#3e4349 4.4px,rgba(0,0,0,.4) 5px,transparent 5.5px)}
+/* display windows: glass with a glint and dust, and the unlit segments faintly there behind the lit ones */
+.cons.hw .rdo>b{position:relative;background:linear-gradient(104deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.07) 25%,rgba(255,255,255,0) 38%),radial-gradient(60% 120% at calc(var(--lx,.3)*100%) -30%,rgba(200,255,220,.08),rgba(200,255,220,0) 70%),var(--tx-dustg) 0 0/512px,#06100a}
+.cons.hw .rdo>b::before{content:"88:88:88";position:absolute;left:10px;top:7px;color:rgba(157,255,190,.07);text-shadow:none;pointer-events:none}
+.cons.hw .radar::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(60% 45% at 30% 22%,rgba(255,255,255,.13),rgba(255,255,255,0) 70%),radial-gradient(circle,rgba(0,0,0,0) 62%,rgba(0,0,0,.45) 100%),var(--tx-dustg) 30px 10px/360px}
+/* toggles: the washers carry ring scratches from years of nut tightening; the lever tips are polished by thumbs */
+.cons.hw .tg{background:radial-gradient(circle at 50% 50%,#1b1e21 0 13px,#5d636a 13.5px,#9aa0a7 14.5px,#4a4f55 16px,rgba(0,0,0,.35) 17px,transparent 18px),repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 0 13.6px,rgba(255,255,255,.12) 13.8px,rgba(255,255,255,0) 14.3px)}
+.cons.hw .tg[aria-checked=true]{background:radial-gradient(circle at 50% 50%,#1b1e21 0 13px,#5d636a 13.5px,#9aa0a7 14.5px,#4a4f55 16px,rgba(0,0,0,.35) 17px,transparent 18px)}
+/* velcro: loop pile, a little grey with lint, edges not quite square */
+.cons.hw>.vel{border-radius:2px 3px 2px 4px;background:var(--tx-dustl) 0 0/180px,var(--tx-loops) 0 0/22px,linear-gradient(#a0bad8,#87a3c6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 0 3px rgba(255,255,255,.35),1px 1px 1px rgba(0,0,0,.35)}
+
+/* SHELF. The bay: painted, lit from the light bar above so it falls off toward the floor; rails of anodized aluminium scuffed where trays slide */
+.shelf.hw{background:
+  linear-gradient(90deg,transparent 22px,rgba(0,0,0,.35) 22px 23px,transparent 23px calc(100% - 23px),rgba(0,0,0,.35) calc(100% - 23px) calc(100% - 22px),transparent calc(100% - 22px)),
+  radial-gradient(80% 46% at 50% 0%,rgba(255,240,215,.22),rgba(255,240,215,0) 70%),
+  linear-gradient(180deg,rgba(255,240,215,.05),rgba(0,0,0,0) 40%,rgba(0,0,0,.28)),
+  var(--tx-seam) 0 100%/600px 16px repeat-x,
+  var(--tx-dusts) 0 0/512px,
+  var(--tx-scratch2) 0 0/640px,
+  var(--tx-grain) 0 0/256px,
+  linear-gradient(180deg,#2c3137,#24282d 50%,#1f2227)}
+.shelf.hw::before{background:
+  radial-gradient(circle at 11px 10px,#050607 0 1.6px,#16191c 2.5px,#e3e6e9 3px,#6e747b 3.6px,transparent 4px) 0 0/22px 20px repeat-y,
+  radial-gradient(circle at 11px 10px,#050607 0 1.6px,#16191c 2.5px,#e3e6e9 3px,#6e747b 3.6px,transparent 4px) 100% 0/22px 20px repeat-y,
+  var(--tx-scuff) -40px 38%/100px 160px no-repeat,var(--tx-scuff) calc(100% + 40px) 62%/100px 160px no-repeat,
+  var(--tx-brushedv) 0 0/22px 256px repeat-y,var(--tx-brushedv) 100% 0/22px 256px repeat-y,
+  linear-gradient(90deg,#b5bac0,#e4e7ea 30%,#9ea4ab 70%,#7c828a) 0 0/22px 100% no-repeat,
+  linear-gradient(90deg,#7c828a,#9ea4ab 30%,#e4e7ea 70%,#b5bac0) 100% 0/22px 100% no-repeat}
+/* the light bar: LEDs show as soft hot spots through the diffuser */
+.shelf.hw>.lightbar{background:repeating-linear-gradient(90deg,rgba(255,250,236,0) 0 9px,rgba(255,250,236,.75) 14px,rgba(255,250,236,0) 19px 28px),linear-gradient(#cfd3d8,#f6f2ea 55%,#fffdf8)}
+/* the bungee holds the devices low, across their feet, not across their screens */
+.shelf.hw .plank i.cord{top:-15px}
+/* the plank's lip: brushed, scratched by everything slid along it */
+.shelf.hw .plank{background:
+  var(--tx-brushed) 0 0/300px 10px repeat-x,
+  linear-gradient(180deg,#fdfdfd 0,#d3d7db 2px,#b9bec4 6px,#9aa0a7 10px,#5d636a 11px,#3a3f45 12px,#30353a 31px,#202327 32px)}
+/* cargo transfer bags: Nomex weave, the bag bulges toward the light, folds run down from the straps, grime where the zipper pull is held,
+   an inventory barcode on the lower corner */
+.shelf.hw .plc{padding-bottom:26px;background:
+  radial-gradient(70% 60% at 46% 40%,rgba(255,255,255,.24),rgba(255,255,255,0) 70%),
+  radial-gradient(130% 110% at 50% 45%,rgba(80,68,48,0) 55%,rgba(80,68,48,.24) 100%),
+  linear-gradient(118deg,rgba(0,0,0,0) 8%,rgba(90,78,56,.12) 11%,rgba(255,255,255,.2) 13.5%,rgba(0,0,0,0) 17%) 0 0/50% 70px no-repeat,
+  linear-gradient(62deg,rgba(0,0,0,0) 83%,rgba(255,255,255,.2) 86.5%,rgba(90,78,56,.12) 89%,rgba(0,0,0,0) 92%) 100% 0/50% 70px no-repeat,
+  radial-gradient(22px 14px at calc(100% - 24px) 13px,rgba(80,68,48,.26),rgba(80,68,48,0)),
+  var(--tx-bar) calc(100% - 16px) calc(100% - 9px)/62px 17px no-repeat,
+  var(--tx-dustd) 0 0/512px,
+  var(--tx-weave2) 0 0/80px,
+  radial-gradient(130% 100% at 50% 0%,#f4f2ec,#e2ddd2 70%,#d6d0c3)}
+/* clear vinyl windows on the bags: a reflection that follows the light, a faint yellowing */
+.shelf.hw .plc .pn{background:radial-gradient(70% 60% at calc(var(--lx,.3)*100%) calc(var(--ly,.12)*100%),rgba(255,255,255,.5),rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2) 40%,rgba(255,250,228,.24))}
+
+/* webbing straps: ribbed nylon tape, sewn to the bag with a box-and-cross stitch */
+.shelf.hw .plc>i.straps{background:
+  linear-gradient(45deg,transparent 46%,rgba(80,70,52,.55) 48% 52%,transparent 54%) 0 100%/14px 12px no-repeat,linear-gradient(-45deg,transparent 46%,rgba(80,70,52,.55) 48% 52%,transparent 54%) 0 100%/14px 12px no-repeat,
+  linear-gradient(45deg,transparent 46%,rgba(80,70,52,.55) 48% 52%,transparent 54%) 100% 100%/14px 12px no-repeat,linear-gradient(-45deg,transparent 46%,rgba(80,70,52,.55) 48% 52%,transparent 54%) 100% 100%/14px 12px no-repeat,
+  repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,rgba(255,255,255,.18) 1px 2px) 0 0/14px 100% no-repeat,repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,rgba(255,255,255,.18) 1px 2px) 100% 0/14px 100% no-repeat,
+  linear-gradient(90deg,#cfc9bb,#efebe2 45%,#c8c1b2) 0 0/14px 100% no-repeat,linear-gradient(90deg,#cfc9bb,#efebe2 45%,#c8c1b2) 100% 0/14px 100% no-repeat}
+.shelf.hw .plc>i.straps::before,.shelf.hw .plc>i.straps::after{content:"";position:absolute;bottom:0;width:14px;height:12px;outline:1px dashed rgba(80,70,52,.5);outline-offset:-2px}
+.shelf.hw .plc>i.straps::before{left:0}.shelf.hw .plc>i.straps::after{right:0}
+/* plank brackets: pressed steel gussets with a bolt, lit on the upper left */
+.shelf.hw .plank i.br{background:radial-gradient(circle at 30% 26%,#f2f4f6 0 1.2px,#8a9097 2.2px,#2b2f34 3px,transparent 3.4px),var(--tx-brushed) 0 0/80px 20px,linear-gradient(160deg,#d3d7dc,#8b9198 60%,#6c727a)}
+.shelf.hw .plank i.br.r{background:radial-gradient(circle at 70% 26%,#f2f4f6 0 1.2px,#8a9097 2.2px,#2b2f34 3px,transparent 3.4px),var(--tx-brushed) 0 0/80px 20px,linear-gradient(200deg,#c4c9ce,#868c93 60%,#6c727a)}
+
+/* NAV KEYS: backlit keycaps in a painted bezel. The keys pressed most (Window, Board) are polished in the middle; lint sits in the gaps */
+.rail{background:var(--tx-dusts) 0 0/300px,var(--tx-chl) 0 0/10px 600px repeat-y,var(--tx-chr) 100% 0/10px 600px repeat-y,var(--tx-scratch2) 0 0/400px,var(--tx-grain) 0 0/256px,linear-gradient(90deg,rgba(233,238,245,.07),rgba(233,238,245,.02) 40%,rgba(233,238,245,.05)),#0b1017}
+.key{background:radial-gradient(46% 34% at 50% 42%,rgba(233,238,245,.06),rgba(233,238,245,0) 100%),var(--tx-grain2) 0 0/128px,linear-gradient(180deg,rgba(233,238,245,.12),rgba(233,238,245,.04) 50%,rgba(233,238,245,.02)),#0c1118}
+.key[data-v=window],.key[data-v=board]{background:var(--tx-scuff) 50% 46%/84px 64px no-repeat,radial-gradient(40% 30% at 50% 44%,rgba(233,238,245,.1),rgba(233,238,245,0) 100%),var(--tx-grain2) 0 0/128px,linear-gradient(180deg,rgba(233,238,245,.12),rgba(233,238,245,.04) 50%,rgba(233,238,245,.02)),#0c1118}
+.key[aria-current]{background:var(--tx-scuff) 50% 46%/84px 64px no-repeat,var(--tx-grain2) 0 0/128px,linear-gradient(180deg,rgba(233,238,245,.05),rgba(233,238,245,.1)),#0a0f15}
+.key[aria-current] svg{filter:drop-shadow(0 0 3px rgba(233,238,245,.45))}
+.tabs{background-image:var(--tx-grain),var(--tx-scratch2)}
+/* HUD glass: a lit rim on the upper left, a dark one lower right, a little dust on the pane */
+#hudT,#zoomC{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),var(--tx-dustg) 0 0/360px,var(--glass);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.45)}
+
+/* METHOD: a Flight Data File page. Printed procedure, laminated, punched for the binder rings, with a coloured section tab;
+   fingerprints along the lower edge where the page gets turned */
+#ovMethod .ovb{--ink:#15181c;--dim:rgba(21,24,28,.82);--faint:rgba(21,24,28,.62);--line:rgba(21,24,28,.14);--line2:rgba(21,24,28,.3);--bg:#efece3;
+ color:var(--ink);border:4px solid rgba(255,255,255,.34);border-radius:12px;padding-top:58px;
+ background:
+  radial-gradient(28% 22% at calc(var(--lx,.3)*100%) calc(var(--ly,.1)*100%),rgba(255,255,255,.75),rgba(255,255,255,0) 100%) padding-box,
+  radial-gradient(circle at 13px 26px,#06080b 0 6.5px,rgba(0,0,0,.3) 7px,#e6e2d8 7.5px 11.5px,rgba(90,80,60,.25) 12px,transparent 12.6px) 12% 0/26px 52px no-repeat padding-box,radial-gradient(circle at 13px 26px,#06080b 0 6.5px,rgba(0,0,0,.3) 7px,#e6e2d8 7.5px 11.5px,rgba(90,80,60,.25) 12px,transparent 12.6px) 40% 0/26px 52px no-repeat padding-box,radial-gradient(circle at 13px 26px,#06080b 0 6.5px,rgba(0,0,0,.3) 7px,#e6e2d8 7.5px 11.5px,rgba(90,80,60,.25) 12px,transparent 12.6px) 68% 0/26px 52px no-repeat padding-box,
+  linear-gradient(rgba(21,24,28,.5),rgba(21,24,28,.5)) 0 52px/100% 1px no-repeat padding-box,
+  var(--tx-printd) 6% 100%/300px 188px no-repeat padding-box,
+  var(--tx-printd) 96% 100%/240px 150px no-repeat padding-box,
+  var(--tx-paper) 0 0/200px padding-box,
+  #efece3 padding-box;
+ box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 2px rgba(0,0,0,.25),2px 4px 4px rgba(0,0,0,.3),0 34px 70px rgba(0,0,0,.65)}
+#ovMethod .ovb::before{content:"WWP FDF   METHOD   REV C   11 DEC";position:absolute;left:clamp(16px,3vw,32px);top:38px;font:600 10.5px/1 var(--num);letter-spacing:.12em;color:rgba(21,24,28,.55);white-space:pre}
+#ovMethod .ovb .x{background:rgba(255,255,255,.6);color:var(--ink);border-color:rgba(21,24,28,.3)}
+
+/* PLANS and the ACCESS terminal: a display behind glass in a painted bezel, screws in the corners, dust and a smudge on the pane */
+#ovPlans .ovb{border:11px solid transparent;border-radius:18px;
+ background:
+  linear-gradient(118deg,rgba(255,255,255,.05),rgba(255,255,255,0) 32%) padding-box,
+  var(--tx-print) 4% 100%/280px 175px no-repeat padding-box,
+  var(--tx-dustg) 0 0/512px padding-box,
+  linear-gradient(var(--bg),var(--bg)) padding-box,
+  radial-gradient(circle,#dde1e5 0 1.6px,#7a8087 2.6px,#2a2e33 3.2px,transparent 3.8px) 0 0/11px 11px no-repeat border-box,
+  radial-gradient(circle,#dde1e5 0 1.6px,#7a8087 2.6px,#2a2e33 3.2px,transparent 3.8px) 100% 0/11px 11px no-repeat border-box,
+  radial-gradient(circle,#dde1e5 0 1.6px,#7a8087 2.6px,#2a2e33 3.2px,transparent 3.8px) 0 100%/11px 11px no-repeat border-box,
+  radial-gradient(circle,#dde1e5 0 1.6px,#7a8087 2.6px,#2a2e33 3.2px,transparent 3.8px) 100% 100%/11px 11px no-repeat border-box,
+  var(--tx-chb) 0 100%/600px 10px repeat-x border-box,
+  var(--tx-scratch2) 0 0/400px border-box,
+  var(--tx-grain) 0 0/256px border-box,
+  linear-gradient(180deg,#2a2f36,#1d2126) border-box;
+ box-shadow:0 0 0 1px #3d434b,0 0 0 2px #090b0e,inset 0 0 0 1px rgba(255,255,255,.07),inset 0 0 40px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.6)}
+.term.hw{background:var(--tx-tool) -5px -5px/26px no-repeat,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-scratch2) 0 0/400px,var(--tx-grain) 0 0/256px,linear-gradient(180deg,#22272d,#181c21)}
+.term.hw::before{inset:0;border-radius:20px;background:
+  radial-gradient(circle at 9px 9px,#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),radial-gradient(circle at calc(100% - 9px) 9px,#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),
+  radial-gradient(circle at 9px calc(100% - 9px),#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px)}
+.term.hw .tscr{background:linear-gradient(118deg,rgba(255,255,255,.045),rgba(255,255,255,0) 30%),var(--tx-print) 3% 100%/260px 162px no-repeat,var(--tx-dustg) 0 0/512px,radial-gradient(120% 90% at 55% 35%,rgba(233,238,245,.07),rgba(233,238,245,.012) 70%),#05080d}
+
+/* phones: the same objects, stacked */
+.board.m>.hrail{display:none}
+.board.m.hw .pn::before{content:"";position:absolute;top:-2px;left:-14px;width:7px;height:18px;z-index:4;border-radius:2px;pointer-events:none;background:radial-gradient(circle at 50% 7px,transparent 0 1.6px,#b9bec4 2px,#eceef0 2.6px,#7f858c 3.4px,transparent 3.8px),repeating-linear-gradient(0deg,#eae7df 0 1px,#d6d1c5 1px 2px);box-shadow:0 0 0 1px rgba(90,80,60,.25)}
+.board.m.hw .pn{margin:0 6px}
+.cons.m>.vel{display:none}
+.shelf.m.hw{padding:14px 30px}
+.shelf.m.hw .plank{display:none}
+.shelf.m.hw .dv{padding-bottom:16px;margin-bottom:6px;background:linear-gradient(180deg,transparent calc(100% - 16px),#fdfdfd calc(100% - 16px),#c4c9ce calc(100% - 13px),#8f959c calc(100% - 9px),#3a3f45 calc(100% - 8px),#2a2e33 100%)}
+.shelf.m.hw .dv::after{bottom:9px}
+.shelf.m.hw .plc{margin-top:10px}
+.shelf.m.hw .plc>i.straps{display:none}
+
 .term.m{display:flex!important;padding:12px}
 .term.m .tbar{padding-bottom:6px}
 .term.m .tscr{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -803,6 +1203,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .rcp .rw:nth-of-type(n+5){display:none}
  #hudT{bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:12px;max-width:calc(100vw - 24px)}
  #hudT .dl{display:none}
+ #zoomC{right:12px;top:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:none}
+ body.cabin.v-window:has(#card.on) #zoomC{display:none}
  .st .btn{height:38px;padding:0 14px;font-size:13.5px}
  #card{left:8px!important;right:8px;top:auto!important;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:auto;max-height:62svh}
  .mth{grid-template-columns:1fr}
@@ -1295,6 +1697,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 </main>
 
 <div class="hud" id="hudT"><span><span class="dot" aria-hidden="true"></span><span><span id="hudW">Today</span><span class="dl">, <span id="dateL"></span></span></span></span><button type="button" class="btn sm wbtn" id="warBtn" aria-pressed="false" aria-controls="warP"><i class="wled" aria-hidden="true"></i><span class="wl">Conflict layer</span><span class="ws">Conflicts</span></button><a class="btn sm" href="#console">Time machine</a><a class="btn sm" href="#list">List view</a></div>
+<div class="hud" id="zoomC" role="group" aria-label="Zoom the globe"><button type="button" data-z="1" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><output id="zoomV" class="num" aria-live="polite">1.0×</output><button type="button" data-z="-1" aria-label="Zoom out" title="Zoom out (−)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button></div>
 <div class="hud" id="warP" hidden role="region" aria-label="Conflict layer">
  <div class="wrow wleg">
   <span class="wk"><i class="kf"></i>Confirmed</span>
@@ -1313,7 +1716,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 
 <aside id="card" role="dialog" aria-labelledby="cardH"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardC"></div></aside>
 
-<div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm" href="#window">Back to the globe</a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div></div>
+<div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back to the globe</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div></div>
 
 <div class="ov" id="ovPlans" role="dialog" aria-labelledby="plH"><div class="ovb plansb"><button class="x" data-close aria-label="Close">×</button>
  <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, your own alert rules and the globe's history.</p></div>
@@ -1383,18 +1786,18 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 
 <!-- wall contents, placed on the cabin walls in 3D, then laid flat once the camera arrives -->
 <div class="walls-src">
- <div class="wall board hw" id="wBoard"><i class="scan"></i>
+ <div class="wall board hw" id="wBoard"><i class="scan"></i><i class="hrail" aria-hidden="true"></i>
   <div class="whead"><h2>Board</h2><div class="m"><span>Today, <b id="bDate"></b></span><span>Updated <b class="num ago" data-t="cap">3 min</b> ago</span><span><b class="num" id="bChecked"></b> stories checked</span></div><span class="lamp"><span class="dot live" aria-hidden="true"></span>Live</span></div>
   <div class="tkr"><b><span class="led2 on" aria-hidden="true"></span>Incoming</b><div class="tkw"><div class="tk" id="tk"></div></div></div>
   <div class="pn brief"><div class="ph"><b>What changed today</b><span id="bCount"></span></div>
    <div class="flt" role="group" aria-label="Filter"><input class="q" id="q" type="search" placeholder="Search places or topics" aria-label="Search the brief" autocomplete="off"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="worse" aria-pressed="false">Getting worse</button><button class="chip" data-f="ease" aria-pressed="false">Easing</button><button class="chip" data-f="u" aria-pressed="false">Unconfirmed</button></div>
-   <div class="pb" id="brief"><div class="empty">Loading the brief</div></div></div>
-  <div class="pn"><div class="ph"><b>Following</b><span class="num" id="fCount"></span></div><div class="pb" id="follow"></div><div class="pf" id="fNote">Lines show 7 days; 30-day lines come with Pro.</div></div>
-  <div class="pn"><div class="ph"><b>Most verified reporting</b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
-  <div class="pn"><div class="ph"><b>Corrections</b><span>Public log</span></div><div class="pb" id="fixes"></div></div>
-  <div class="pn"><div class="ph"><b>Collection</b><span>Live status</span></div><div class="pb"><dl class="kv" id="coll"></dl></div><div class="pf">Read from api.wewantpeace.live/health at <span class="num" id="hlT">21:20</span> UTC</div></div>
+   <div class="pb" id="brief"><div class="empty">Loading the brief</div></div><div class="pf"><a href="#list">Read the whole brief in today's paper</a></div></div>
+  <div class="pn bFol"><div class="ph"><b>Following</b><span class="num" id="fCount"></span></div><div class="pb" id="follow"></div><div class="pf" id="fNote">Lines show 7 days; 30-day lines come with Pro.</div></div>
+  <div class="pn bRk"><div class="ph"><b>Most verified reporting</b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
+  <div class="pn bFx"><div class="ph"><b>Corrections</b><span>Public log</span></div><div class="pb" id="fixes"></div></div>
+  <div class="pn bCo"><div class="ph"><b>Collection</b><span>Live status</span></div><div class="pb"><dl class="kv" id="coll"></dl></div><div class="pf">Read from api.wewantpeace.live/health at <span class="num" id="hlT">21:20</span> UTC</div></div>
  </div>
- <div class="wall cons hw" id="wCons"><i class="scan"></i>
+ <div class="wall cons hw" id="wCons"><i class="scan"></i><i class="vel a" aria-hidden="true"></i><i class="vel b" aria-hidden="true"></i><i class="vel c" aria-hidden="true"></i>
   <div class="whead"><h2>Console</h2><div class="m"><span>Alerts, history and email</span></div><div class="lamps"><span><span class="led2 on" id="lpA" aria-hidden="true"></span><span id="lpAt">Alerts on</span></span><span><span class="led2 on" aria-hidden="true"></span><span class="num" id="sentN">1 of 5</span> sent today</span><span><span class="led2" id="lpQ" aria-hidden="true"></span><span id="lpQt">Quiet hours off</span></span></div></div>
   <div class="pn cAl"><div class="ph"><b>Alerts</b><span id="plnA">Free plan</span></div><div class="pb" id="alerts"></div></div>
   <div class="pn"><div class="ph"><b>Time machine</b><span id="tmR">Globe shows today</span></div><div class="pb">
@@ -1407,16 +1810,16 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <div class="sw"><span>Daily edition<small>Every morning at 07:00 UTC. Pro</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 UTC." data-off="Daily edition off."></button></div></div></div>
   <div class="pn"><div class="ph"><b>Next alert, preview</b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro lets you set your own rules.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
- <div class="wall shelf hw" id="wShelf"><i class="scan"></i>
+ <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
   <div class="whead"><h2>Shelf</h2><div class="m"><span>Where the globe goes with you</span></div></div>
   <div class="dv" id="dvLap"></div>
   <div class="dv" id="dvPh"></div>
   <div class="dv"><div class="scard" id="scard"></div></div>
-  <div class="plank" aria-hidden="true"></div>
-  <div class="plc"><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button></div>
+  <div class="plank" aria-hidden="true"><span>Laptop</span><span>Phone</span><span>Link preview</span><i class="br l"></i><i class="br r"></i><i class="cord"></i></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button></div>
    <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
-  <div class="plc"><b>Dynamic Island and lock screen</b><span>The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.</span></div>
-  <div class="plc"><b>Share card</b><div class="acts"><button class="btn sm" data-share-app="x">Post on X</button><button class="btn sm" data-share-app="rd">Reddit</button><button class="btn sm" data-share-app="tg">Telegram</button><button class="btn sm" data-share-app="sheet">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Dynamic Island and lock screen</b><span>The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.</span></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Share card</b><div class="acts"><button class="btn sm" data-share-app="x">Post on X</button><button class="btn sm" data-share-app="rd">Reddit</button><button class="btn sm" data-share-app="tg">Telegram</button><button class="btn sm" data-share-app="sheet">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>
    <div class="pn sp"><b>Invite 3 friends, get a month of Pro</b>Paid in Pro time and a badge, never cash.<div class="prog" id="invP"><i class="f"></i><i></i><i></i></div><div class="acts"><span id="invN"><span class="num">1 of 3</span> joined</span><button class="btn sm solid" data-invite>Invite friends</button></div></div>
    <div class="pn sp"><b>Help verify</b>Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.<div class="acts"><button class="btn sm" data-fb="src">Add a link</button><button class="btn sm" data-fb="bad">Flag a mistake</button></div></div></div>
  </div>
@@ -1434,6 +1837,86 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 <script>
 {
 const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* MATERIALS. Every surface gets a material, a light and an age (README, design rule).
+   Small textures are painted once and handed to CSS as --tx-*; the cabin's 3D panels use the same painters.
+   Wear always has a cause: hands at switch tips and card edges, tools around fasteners, lint along seams and vents,
+   chipped paint on convex edges, hairline scratches along the direction things slide. Kept at "cleaned weekly" level. */
+const MAT=(()=>{let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;
+ const can=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h||w;return c};
+ const vnoise=n=>{const v=Array.from({length:n*n},R),sm=t=>t*t*(3-2*t);return(x,y)=>{x=(x%1+1)%1*n;y=(y%1+1)%1*n;const i=x|0,j=y|0,fx=sm(x-i),fy=sm(y-j),i1=(i+1)%n,j1=(j+1)%n,a=v[j*n+i],b=v[j*n+i1],c=v[j1*n+i],d=v[j1*n+i1];return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy}};
+ /* draw f at every tile offset whose box touches the canvas, so tiles join without seams */
+ const wrap=(w,h,x0,y0,x1,y1,f)=>{for(const dx of[-w,0,w])for(const dy of[-h,0,h])if(x0+dx<w&&x1+dx>0&&y0+dy<h&&y1+dy>0)f(dx,dy)};
+ const rot=(c,q)=>{const o=can(q%2?c.height:c.width,q%2?c.width:c.height),g=o.getContext('2d');g.translate(o.width/2,o.height/2);g.rotate(q*Math.PI/2);g.drawImage(c,-c.width/2,-c.height/2);return o};
+ const P={rot};
+ /* paint film: orange-peel speckle over slow blotches of thickness */
+ P.grain=(w=256,amp=24)=>{const c=can(w),g=c.getContext('2d'),d=g.createImageData(w,w),p=d.data,n1=vnoise(5),n2=vnoise(23);
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++){const k=(y*w+x)*4,b=(n1(x/w,y/w)-.5)*.22+(n2(x/w,y/w)-.5)*.3+(R()-.5)*.9;p[k]=p[k+1]=p[k+2]=b>0?255:0;p[k+3]=Math.min(255,Math.abs(b)*amp)}
+  g.putImageData(d,0,0);return c};
+ /* brushed aluminium: long grit hairlines along x */
+ P.brushed=(w=512,h=128,n=1500)=>{const c=can(w,h),g=c.getContext('2d');
+  for(let k=0;k<n;k++){const y=(R()*h|0)+.5,x=R()*w,l=30+R()*w*.7,a=.014+R()*.06;g.strokeStyle=R()<.5?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;g.lineWidth=R()<.88?1:2;
+   wrap(w,h,x,y-1,x+l,y+1,(dx,dy)=>{g.beginPath();g.moveTo(x+dx,y+dy);g.lineTo(x+l+dx,y+dy);g.stroke()})}return c};
+ /* scratches: hairlines mostly along one direction, a few deep ones with a dark lip below the bright edge (light is up left), short scuff clusters */
+ P.scratch=(w=640,dir=0,n=40,str=1)=>{const c=can(w),g=c.getContext('2d');g.lineCap='round';
+  const one=(x,y,a,l,wd,al)=>{al*=str;const bx=x+Math.cos(a)*l,by=y+Math.sin(a)*l,cx=(x+bx)/2+(R()-.5)*l*.14,cy=(y+by)/2+(R()-.5)*l*.14,q=(t,p0,p1,pc)=>(1-t)*(1-t)*p0+2*(1-t)*t*pc+t*t*p1;
+   wrap(w,w,Math.min(x,bx)-4,Math.min(y,by)-4,Math.max(x,bx)+4,Math.max(y,by)+4,(dx,dy)=>{for(let i=0;i<6;i++){const t0=i/6,t1=(i+1)/6,m=Math.sin(Math.PI*(t0+t1)/2),x0=q(t0,x,bx,cx)+dx,y0=q(t0,y,by,cy)+dy,x1=q(t1,x,bx,cx)+dx,y1=q(t1,y,by,cy)+dy;
+    g.strokeStyle=`rgba(0,0,0,${al*.6*m})`;g.lineWidth=wd;g.beginPath();g.moveTo(x0+.5,y0+.9);g.lineTo(x1+.5,y1+.9);g.stroke();
+    g.strokeStyle=`rgba(255,255,255,${al*m})`;g.lineWidth=wd*.75;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()}})};
+  for(let k=0;k<n;k++)one(R()*w,R()*w,dir+(R()-.5)*.45,18+R()*150,.5+R()*.5,.09+R()*.16);
+  for(let k=0;k<4;k++)one(R()*w,R()*w,dir+(R()-.5)*.8,70+R()*200,1+R()*.7,.22+R()*.18);
+  for(let k=0;k<3;k++){const x=R()*w,y=R()*w,a=R()*Math.PI;for(let j=0;j<16;j++)one(x+(R()-.5)*34,y+(R()-.5)*14,a+(R()-.5)*.16,4+R()*15,.5,.1+R()*.12)}
+  return c};
+ /* dust and lint: specks and a few curled fibres; pale on dark surfaces, grey on pale ones */
+ P.dust=(w=512,light=true,n=300,fib=16)=>{const c=can(w),g=c.getContext('2d'),col=light?'232,228,218':'92,84,70';
+  for(let k=0;k<n;k++){const x=R()*w,y=R()*w,r=.35+R()*R()*1.25;g.fillStyle=`rgba(${col},${.1+R()*.38})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  for(let k=0;k<fib;k++){const x=20+R()*(w-40),y=20+R()*(w-40),l=5+R()*15,a=R()*7;g.strokeStyle=`rgba(${col},${.2+R()*.25})`;g.lineWidth=.45+R()*.4;g.beginPath();g.moveTo(x,y);
+   g.bezierCurveTo(x+Math.cos(a)*l*.5+(R()-.5)*9,y+Math.sin(a)*l*.5+(R()-.5)*9,x+Math.cos(a+1)*l*.7,y+Math.sin(a+1)*l*.7,x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+  return c};
+ /* lint packed along a seam or a sill: dense at the bottom edge of the strip, thinning upward */
+ P.seam=(w=600,h=16)=>{const c=can(w,h),g=c.getContext('2d');
+  for(let k=0;k<260;k++){const x=R()*w,y=h-Math.pow(R(),2.2)*h,r=.3+R()*R()*1.1;g.fillStyle=`rgba(226,222,212,${(.08+R()*.3)*(y/h)})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  for(let k=0;k<12;k++){const x=R()*w,y=h-1-R()*4,l=4+R()*10;g.strokeStyle=`rgba(226,222,212,${.18+R()*.2})`;g.lineWidth=.5;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l/2,y-2-R()*4,x+l,y-R()*2);g.stroke()}
+  return c};
+ /* fingerprints: oval ridge whorls with broken ridges, one side pressed harder, a faint grease halo */
+ P.prints=(w=320,h=200,k=3,col='255,255,255',amp=1)=>{const c=can(w,h),g=c.getContext('2d');
+  for(let i=0;i<k;i++){const cx=w*(.2+.6*R()),cy=h*(.3+.4*R()),rot=(R()-.5)*1.3,sc=.75+R()*.4,pa=R()*7;g.save();g.translate(cx,cy);g.rotate(rot);g.scale(sc,sc);
+   const halo=g.createRadialGradient(0,0,2,0,0,28);halo.addColorStop(0,`rgba(${col},${.06*amp})`);halo.addColorStop(1,`rgba(${col},0)`);g.fillStyle=halo;g.beginPath();g.ellipse(0,0,21,28,0,0,7);g.fill();
+   g.lineWidth=.8;for(let r=2;r<25;r+=1.6){g.setLineDash([3+R()*7,1+R()*2.2]);g.beginPath();for(let t=0;t<=72;t++){const a=t/72*Math.PI*2,wob=1+.05*Math.sin(a*3+r*.7)+.025*Math.sin(a*7+i),x=Math.cos(a)*r*.72*wob,y=Math.sin(a)*r*wob*(a>3.6&&a<5.8?.92:1);t?g.lineTo(x,y):g.moveTo(x,y)}
+    const pr=.55+.45*Math.cos(pa);g.strokeStyle=`rgba(${col},${.11*amp*(1-r/27)*pr})`;g.stroke()}
+   g.restore()}
+  g.setLineDash([]);return c};
+ /* Nomex plain weave: each thread shaded round, some threads a touch thicker and paler (slubs) */
+ P.weave=(cell=3,n=32,amp=1)=>{const w=cell*n,c=can(w),g=c.getContext('2d'),tr=Array.from({length:n},()=>(R()-.5)*.6),tc=Array.from({length:n},()=>(R()-.5)*.6);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i*cell,y=j*cell,v=(i+j)%2,gr=v?g.createLinearGradient(x,0,x+cell,0):g.createLinearGradient(0,y,0,y+cell),t=v?tc[i]:tr[j];
+   gr.addColorStop(0,`rgba(0,0,0,${.13*amp})`);gr.addColorStop(.38,`rgba(255,255,255,${(.2+t*.18)*amp})`);gr.addColorStop(1,`rgba(0,0,0,${.17*amp})`);g.fillStyle=gr;g.fillRect(x,y,cell,cell)}
+  return c};
+ /* velcro loop pile */
+ P.loops=(w=48)=>{const c=can(w),g=c.getContext('2d');g.lineWidth=.55;
+  for(let k=0;k<190;k++){const x=R()*w,y=R()*w,r=.7+R()*1.5,a=R()*7,b=a+2+R()*2.4,lt=R()<.55;g.strokeStyle=lt?'rgba(255,255,255,.34)':'rgba(0,0,0,.2)';wrap(w,w,x-r,y-r,x+r,y+r,(dx,dy)=>{g.beginPath();g.arc(x+dx,y+dy,r,a,b);g.stroke()})}return c};
+ /* chipped paint along one edge (y=0): bare aluminium flecks with a dark paint lip, mostly tiny */
+ P.chips=(w=600,h=10,n=24)=>{const c=can(w,h),g=c.getContext('2d');
+  for(let k=0;k<n;k++){const x=R()*w,cw=1+R()*R()*13,ch=.6+R()*R()*(cw>7?5:2.4),pts=[];const m=4+(R()*4|0);for(let i=0;i<=m;i++){const t=i/m;pts.push([x+t*cw,Math.sin(t*Math.PI)*ch*(.55+R()*.7)])}
+   for(const [col,oy] of[['rgba(0,0,0,.4)',.8],[`rgba(198,204,210,${.5+R()*.4})`,0]]){g.fillStyle=col;g.beginPath();g.moveTo(x,0);pts.forEach(p=>g.lineTo(p[0],p[1]+oy));g.closePath();g.fill()}}
+  return c};
+ /* polish and scuffs where hands keep landing: a soft sheen crossed by tiny random marks */
+ P.scuff=(w=160)=>{const c=can(w),g=c.getContext('2d'),h=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);h.addColorStop(0,'rgba(255,255,255,.07)');h.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=h;g.fillRect(0,0,w,w);
+  for(let k=0;k<90;k++){const r=Math.sqrt(R())*w*.42,a=R()*7,x=w/2+Math.cos(a)*r,y=w/2+Math.sin(a)*r,l=2+R()*9,b=R()*7;g.strokeStyle=`rgba(255,255,255,${.05+R()*.12})`;g.lineWidth=.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(b)*l,y+Math.sin(b)*l);g.stroke()}return c};
+ /* tool marks around a fastener: short arcs where a driver slipped */
+ P.tool=(w=26)=>{const c=can(w),g=c.getContext('2d');g.lineCap='round';
+  for(let k=0;k<7;k++){const r=6.5+R()*5,a=R()*7,l=.2+R()*.5;g.strokeStyle=`rgba(0,0,0,${.25+R()*.2})`;g.lineWidth=.8;g.beginPath();g.arc(w/2+.4,w/2+.7,r,a,a+l);g.stroke();g.strokeStyle=`rgba(255,255,255,${.2+R()*.25})`;g.lineWidth=.6;g.beginPath();g.arc(w/2,w/2,r,a,a+l);g.stroke()}return c};
+ /* inventory barcode sticker, as on every ISS bag and panel */
+ P.bar=(code='WWP 0412 7')=>{const c=can(124,34),g=c.getContext('2d');g.fillStyle='#f4f3ee';g.fillRect(0,0,124,34);let x=8;while(x<114){const b=1+(R()*3|0);g.fillStyle='#16181a';g.fillRect(x,5,b,18);x+=b+1+(R()*2.6|0)}
+  g.font='7px monospace';g.fillText(code,10,31);const e=g.createLinearGradient(0,0,124,34);e.addColorStop(0,'rgba(120,104,72,.0)');e.addColorStop(.85,'rgba(120,104,72,.0)');e.addColorStop(1,'rgba(120,104,72,.25)');g.fillStyle=e;g.fillRect(0,0,124,34);return c};
+ /* hand them to CSS as blob URLs (short strings, decoded once); data URLs only if blobs fail */
+ const set=(k,c)=>{const put=u=>document.documentElement.style.setProperty('--tx-'+k,`url(${u})`);try{c.toBlob(b=>b?put(URL.createObjectURL(b)):put(c.toDataURL()))}catch(e){try{put(c.toDataURL())}catch(e2){}}};
+ P.css=()=>{const ch=P.chips();
+  set('grain',P.grain());set('grain2',P.grain(256,12));set('brushed',P.brushed());set('brushedv',rot(P.brushed(512,128,1200),1));
+  set('scratch',P.scratch());set('scratch2',P.scratch(640,.6,26,.7));set('dustl',P.dust());set('dustg',P.dust(512,true,46,0));set('dusts',P.dust(512,true,120,3));set('dustd',P.dust(512,false,220,10));
+  set('seam',P.seam());set('print',P.prints());set('printd',P.prints(320,200,2,'96,86,66',1.3));set('weave',P.weave());set('weave2',P.weave(2,40,.8));set('loops',P.loops());
+  set('cht',ch);set('chb',rot(ch,2));set('chl',rot(P.chips(600,10,18),3));set('chr',rot(P.chips(600,10,18),1));
+  set('scuff',P.scuff());set('tool',P.tool());set('bar',P.bar())};
+ return P})();
+(window.requestIdleCallback||setTimeout)(()=>MAT.css(),{timeout:600});
 /* keep a number with its unit and with the short word before it ("17 outlets", "07:00 UTC", "in 8 h 00 min", "Pro 20"), so a line never ends on a bare number */
 const NB=' ',G1=/(\d[\d.,:%]*) (?=[^\s\d])/g,G2=/(^|[\s(])([A-Za-z+$]{1,4}) (?=\$?\d)/g;
 const lastT=t=>{const p=t.parentNode;if(!p)return false;let n=p.lastChild;while(n&&n.nodeType===3&&!n.data.trim())n=n.previousSibling;return n===t};
@@ -1499,7 +1982,7 @@ $('#tour').innerHTML=BRIEF.map((s,k)=>`<li${k?'':' class="on"'}><button data-k="
 let flt='all',qv='';
 const drawBrief=()=>{const B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
  $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
- $('#brief').innerHTML=(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><p>${esc(s.why)}</p><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
+ $('#brief').innerHTML=(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
  +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
 drawBrief();
 $('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();drawBrief();tickAll()});
@@ -1584,22 +2067,38 @@ ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p><
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
 <footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
 const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`});
- const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{location.hash='window';setTimeout(()=>HK.openCard&&HK.openCard(i),700)}};
+ const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>HK.openCard&&HK.openCard(i),700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
  root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
+const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
 const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;paperOn=true;document.body.classList.add('paper');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
- // the paper arrives folded in four: the right half swings out from behind, then the bottom half, then it settles
- const mk=c=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);return fl};
+ // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
+ const mk=c=>mkFlap(F,pr,c);
  mk('fr');mk('fb');F.className='pfr q0';void F.offsetWidth;
  requestAnimationFrame(()=>{F.classList.add('q1');
-  F._t1=setTimeout(()=>F.classList.add('q2'),430);
-  F._t2=setTimeout(()=>F.classList.add('q3'),430+560);
-  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},430+560+600);
-  F._t4=setTimeout(()=>F.classList.remove('settle'),430+560+600+1300)})};
+  F._t1=setTimeout(()=>F.classList.add('q2'),500);
+  F._t2=setTimeout(()=>F.classList.add('q3'),500+560);
+  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},500+560+600);
+  F._t4=setTimeout(()=>F.classList.remove('settle'),500+560+600+1300)})};
 $('#ppr').addEventListener('scroll',()=>{const F=$('#pfr');F.classList.add('rd');clearTimeout(F._rd);F._rd=setTimeout(()=>F.classList.remove('rd'),1800)},{passive:true});
 const closePaper=()=>{if(!paperOn)return;paperOn=false;document.body.classList.remove('paper');$('#paper').classList.remove('on');markKeys()};
+/* leaving the paper: it folds back up the way it opened (bottom half, then right half) and slides back down past the bottom edge it came from, then the camera moves on */
+const foldPaper=cb=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');paperOn=false;markKeys();P.classList.add('closing');
+ clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());
+ const end=()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());P.classList.remove('on','closing');document.body.classList.remove('paper');F.className='pfr q0';markKeys();cb&&cb()};
+ if(RM){end();return}
+ F.className='pfr q3 rv';mkFlap(F,pr,'fr');mkFlap(F,pr,'fb');void F.offsetWidth;
+ requestAnimationFrame(()=>{F.className='pfr q2 rv';
+  F._t1=setTimeout(()=>F.className='pfr q1 rv',380);
+  F._t2=setTimeout(()=>F.className='pfr q0 rv',380+340);
+  F._t3=setTimeout(end,380+340+470)})};
+/* where the paper was opened from, so back returns there */
+let lastHash=null,papFrom='window',papBack=false;addEventListener('hashchange',e=>{lastHash=new URL(e.oldURL).hash});
+const PBACK={window:'Back to the globe',board:'Back to the board',console:'Back to the console',shelf:'Back to the shelf',home:'Back'};
+const paperBack=()=>{if(papBack)history.back();else location.hash=papFrom};
+$('#pBack').addEventListener('click',e=>{e.preventDefault();if(paperOn)paperBack()});
 /* sign up and log in, on the access terminal */
 const STEPS={signup:['Account','Email code','Countries','Alerts'],login:['Account','Email code']};
 const CTY=['UA','IR','RU','SA','JP','MV','CO','BF'];
@@ -2001,19 +2500,91 @@ addEventListener('wwp-range',()=>{if(cardI>=0&&!shown(cardI))closeCard()});
 
 /* cabin */
 const cabin=new T.Group();sc.add(cabin);cabin.visible=false;
-const panelTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#141a22';g.fillRect(0,0,512,512);let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){g.fillStyle=`rgba(255,255,255,${r()*.03})`;g.fillRect(r()*512,r()*512,1,1)}g.strokeStyle='#0c1118';g.lineWidth=5;g.strokeRect(2,2,508,508);g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1.5;g.strokeRect(7,7,498,498);g.fillStyle='#2a3442';for(const[x,y]of[[20,20],[492,20],[20,492],[492,492],[256,20],[256,492]]){g.beginPath();g.arc(x,y,5,0,7);g.fill()}g.fillStyle='rgba(233,238,245,.22)';g.font='16px monospace';g.fillText('WWP-04',30,52);return c})();
-const mkTex=(rx,ry)=>{const t=new T.CanvasTexture(panelTex);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
-const wallM=(rx,ry)=>new T.MeshStandardMaterial({map:mkTex(rx,ry),roughness:.82,metalness:.28});
-const frameM=new T.MeshStandardMaterial({color:0x3a4350,roughness:.38,metalness:.8});
+/* cabin panels, from the same painters as the walls: enamel over aluminium, a recessed seam all round, screws with tool marks,
+   chips where the seam edge gets knocked, hairlines from things floating past, lint packed in the lower seam, light-blue velcro squares,
+   a stencilled location code and an inventory barcode. A bump map gives the lamps real edges to catch; a roughness map polishes the
+   patch where hands push off */
+const PN=small?512:1024,PK=PN/1024;
+const panelMaps=(()=>{const mk=()=>{const c=document.createElement('canvas');c.width=c.height=PN;return[c,c.getContext('2d')]};
+ const [c,g]=mk(),[b,h]=mk(),[r,q]=mk();g.scale(PK,PK);h.scale(PK,PK);q.scale(PK,PK);const N=1024;
+ let s=5;const R=()=>(s=s*16807%2147483647)/2147483647;
+ /* colour: enamel with orange peel and faint film variation */
+ g.fillStyle='#19212b';g.fillRect(0,0,N,N);g.fillStyle=g.createPattern(MAT.grain(256,18),'repeat');g.fillRect(0,0,N,N);
+ const lg=g.createLinearGradient(0,0,N,N);lg.addColorStop(0,'rgba(255,255,255,.025)');lg.addColorStop(1,'rgba(0,0,0,.05)');g.fillStyle=lg;g.fillRect(0,0,N,N);
+ /* bump: mid grey, seams sunk, heads raised */
+ h.fillStyle='#808080';h.fillRect(0,0,N,N);h.globalAlpha=.5;h.fillStyle=h.createPattern(MAT.grain(256,30),'repeat');h.fillRect(0,0,N,N);h.globalAlpha=1;
+ /* roughness: satin paint everywhere, a polished push-off patch low in the middle */
+ q.fillStyle='#d2d2d2';q.fillRect(0,0,N,N);const pg=q.createRadialGradient(560,700,10,560,700,190);pg.addColorStop(0,'#8c8c8c');pg.addColorStop(1,'rgba(210,210,210,0)');q.fillStyle=pg;q.fillRect(0,0,N,N);
+ g.globalAlpha=.9;g.drawImage(MAT.scuff(160),400,560,320,280);g.globalAlpha=1;
+ /* hairline scratches */
+ g.drawImage(MAT.scratch(1024,.25,46,.85),0,0);h.globalAlpha=.35;h.drawImage(MAT.scratch(1024,.25,30,1),0,0);h.globalAlpha=1;
+ /* the seam: an 8px gap, lit bevel on the top and left, shadow on the bottom and right */
+ const E=10;g.fillStyle='#07090c';g.fillRect(0,0,N,E);g.fillRect(0,N-E,N,E);g.fillRect(0,0,E,N);g.fillRect(N-E,0,E,N);
+ g.fillStyle='rgba(255,255,255,.12)';g.fillRect(E,E,N-2*E,2);g.fillRect(E,E,2,N-2*E);g.fillStyle='rgba(0,0,0,.4)';g.fillRect(E,N-E-3,N-2*E,3);g.fillRect(N-E-3,E,3,N-2*E);
+ h.fillStyle='#000';h.fillRect(0,0,N,E);h.fillRect(0,N-E,N,E);h.fillRect(0,0,E,N);h.fillRect(N-E,0,E,N);
+ /* chipped paint along the seam edges, lint in the bottom seam */
+ const ch=MAT.chips(1024,12,30);g.drawImage(ch,0,E);g.drawImage(MAT.rot(ch,2),0,N-E-12);g.drawImage(MAT.rot(MAT.chips(1024,12,18),3),E,0);g.drawImage(MAT.rot(MAT.chips(1024,12,18),1),N-E-12,0);
+ g.drawImage(MAT.seam(1024,22),0,N-E-22);
+ /* screws: pan heads with a cross recess; the corner ones get opened, so they carry tool marks */
+ const screw=(x,y,tm)=>{if(tm)g.drawImage(MAT.tool(26),x-26,y-26,52,52);
+  const sg=g.createRadialGradient(x-3,y-3,1,x,y,9);sg.addColorStop(0,'#e3e7ea');sg.addColorStop(.6,'#8d939a');sg.addColorStop(1,'#3a3f45');g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.arc(x+1.5,y+2,10,0,7);g.fill();g.fillStyle=sg;g.beginPath();g.arc(x,y,9,0,7);g.fill();
+  g.strokeStyle='#1b1e22';g.lineWidth=2.4;const a=R()*Math.PI;for(const d of[0,Math.PI/2]){g.beginPath();g.moveTo(x+Math.cos(a+d)*5.5,y+Math.sin(a+d)*5.5);g.lineTo(x-Math.cos(a+d)*5.5,y-Math.sin(a+d)*5.5);g.stroke()}
+  const hb=h.createRadialGradient(x,y,1,x,y,10);hb.addColorStop(0,'#e0e0e0');hb.addColorStop(.85,'#b0b0b0');hb.addColorStop(1,'rgba(128,128,128,0)');h.fillStyle=hb;h.beginPath();h.arc(x,y,10,0,7);h.fill();
+  q.fillStyle='#707070';q.beginPath();q.arc(x,y,9,0,7);q.fill()};
+ for(const[x,y,t]of[[34,34,1],[990,34,0],[34,990,0],[990,990,1],[512,34,0],[512,990,1],[34,512,0],[990,512,0]])screw(x,y,t);
+ /* velcro squares, light blue as on the Shuttle and the station, greyed with lint at the edges */
+ const lp=g.createPattern(MAT.loops(48),'repeat');for(const[x,y,w,hh]of[[150,170,70,46],[760,620,92,46]]){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x+2,y+3,w,hh);g.fillStyle='#86a2c4';g.fillRect(x,y,w,hh);g.fillStyle=lp;g.fillRect(x,y,w,hh);g.strokeStyle='rgba(200,206,214,.35)';g.lineWidth=1.5;g.strokeRect(x+1,y+1,w-2,hh-2);
+  h.fillStyle='#a8a8a8';h.fillRect(x,y,w,hh);q.fillStyle='#fff';q.fillRect(x,y,w,hh)}
+ /* stencilled location code, worn through in places */
+ g.save();g.font='600 30px "JetBrains Mono",monospace';g.fillStyle='rgba(226,231,238,.5)';g.fillText('WWP1 S2',64,96);g.font='500 17px "JetBrains Mono",monospace';g.fillStyle='rgba(226,231,238,.32)';g.fillText('AFT  ▸  NADIR',66,122);
+ g.globalCompositeOperation='destination-out';for(let k=0;k<70;k++){g.fillStyle=`rgba(0,0,0,${.3+R()*.6})`;g.fillRect(60+R()*170,70+R()*58,1+R()*3,1+R()*2)}g.restore();
+ /* inventory barcode, its corner lifting a little */
+ g.drawImage(MAT.bar('WWP1 S2 0417'),820,880,124,34);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.moveTo(944,880);g.lineTo(944,892);g.lineTo(932,880);g.fill();q.fillStyle='#606060';q.fillRect(820,880,124,34);
+ /* dust specks everywhere, sparse */
+ g.globalAlpha=.55;g.drawImage(MAT.dust(1024,true,260,12),0,0);g.globalAlpha=1;
+ return{c,b,r}})();
+const mkTex=(rx,ry)=>{const w=(cvs,srgb)=>{const t=new T.CanvasTexture(cvs);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb&&T.sRGBEncoding)t.encoding=T.sRGBEncoding;return t};return{map:w(panelMaps.c,1),bumpMap:w(panelMaps.b),roughnessMap:w(panelMaps.r)}};
+const wallM=(rx,ry)=>new T.MeshStandardMaterial({...mkTex(rx,ry),bumpScale:.012,roughness:.95,metalness:.25});
+/* the window frame: anodized aluminium, brushed, its inner lip polished by hands steadying a camera */
+const frameMaps=(()=>{const N=512,c=document.createElement('canvas'),r=document.createElement('canvas');c.width=c.height=r.width=r.height=N;const g=c.getContext('2d'),q=r.getContext('2d');
+ g.fillStyle='#4b5563';g.fillRect(0,0,N,N);g.fillStyle=g.createPattern(MAT.grain(256,14),'repeat');g.fillRect(0,0,N,N);g.globalAlpha=.7;g.drawImage(MAT.scratch(512,.1,22,.8),0,0);g.globalAlpha=.5;g.drawImage(MAT.dust(512,true,80,4),0,0);g.globalAlpha=1;
+ q.fillStyle='#7a7a7a';q.fillRect(0,0,N,N);q.globalAlpha=.35;q.fillStyle=q.createPattern(MAT.grain(256,40),'repeat');q.fillRect(0,0,N,N);q.globalAlpha=1;
+ const t=new T.CanvasTexture(c),tr=new T.CanvasTexture(r);for(const x of[t,tr]){x.wrapS=x.wrapT=T.RepeatWrapping;x.repeat.set(.7,.7);x.anisotropy=8}if(T.sRGBEncoding)t.encoding=T.sRGBEncoding;return{map:t,roughnessMap:tr}})();
+const frameM=new T.MeshStandardMaterial({...frameMaps,color:0xffffff,roughness:.62,metalness:.62});
 const darkM=new T.MeshStandardMaterial({color:0x0b0f14,roughness:.75,metalness:.35});
+const rubberM=new T.MeshStandardMaterial({color:0x07080a,roughness:.6,metalness:0});
 const oct=(r,cx,cy)=>{const s=new T.Shape();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return s};
 const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?p.lineTo(x,y):p.moveTo(x,y)}p.closePath();return p};
 /* front wall with a large octagonal window */
 {const s=new T.Shape();s.moveTo(-CW,CY0);s.lineTo(CW,CY0);s.lineTo(CW,CY1);s.lineTo(-CW,CY1);s.closePath();s.holes.push(octP(RW,0,WY));
  const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false}),wallM(.25,.25));m.position.z=CZ0;cabin.add(m);
  const f=oct(RW+.24,0,WY);f.holes.push(octP(RW,0,WY));const fm=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.26,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),frameM);fm.position.z=CZ0+.02;cabin.add(fm);
- const bolts=new T.InstancedMesh(new T.CylinderGeometry(.03,.03,.04,10),frameM,16);const M=new T.Matrix4(),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);for(let i=0;i<16;i++){const a=i*Math.PI/8;M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.31),q,new T.Vector3(1,1,1));bolts.setMatrixAt(i,M)}cabin.add(bolts);
- const gT=cvTex(256,g=>{const r=g.createLinearGradient(0,0,256,256);r.addColorStop(0,'rgba(255,255,255,.07)');r.addColorStop(.3,'rgba(255,255,255,0)');r.addColorStop(.64,'rgba(255,255,255,0)');r.addColorStop(.7,'rgba(255,255,255,.035)');r.addColorStop(.77,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,256,256)});
+ const bolts=new T.InstancedMesh(new T.CylinderGeometry(.03,.03,.035,6),frameM,16),wash=new T.InstancedMesh(new T.CylinderGeometry(.044,.044,.008,24),frameM,16);const M=new T.Matrix4(),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),Math.PI/2);for(let i=0;i<16;i++){const a=i*Math.PI/8;M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.31),q,new T.Vector3(1,1,1));bolts.setMatrixAt(i,M);M.compose(new T.Vector3(Math.cos(a)*(RW+.12),WY+Math.sin(a)*(RW+.12),CZ0+.295),q,new T.Vector3(1,1,1));wash.setMatrixAt(i,M)}cabin.add(bolts,wash);
+ /* the rubber seal between frame and pane */
+ {const gk=oct(RW+.03,0,WY);gk.holes.push(octP(RW-.012,0,WY));const gm=new T.Mesh(new T.ExtrudeGeometry(gk,{depth:.04,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:2}),rubberM);gm.position.z=CZ0+.03;cabin.add(gm)}
+ /* engraved placard on the lower-left frame face, the way station windows are labelled */
+ {const pc=cvTex(512,g=>{g.fillStyle='#14171b';g.fillRect(0,96,512,320);g.fillStyle=g.createPattern(MAT.brushed(256,64,500),'repeat');g.fillRect(0,96,512,320);
+   g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=3;g.strokeRect(6,102,500,308);g.fillStyle='rgba(236,240,244,.92)';g.font='600 60px Inter,system-ui,sans-serif';g.fillText('WINDOW  W1',36,192);
+   g.font='500 30px Inter,system-ui,sans-serif';g.fillStyle='rgba(236,240,244,.8)';g.fillText('SCRATCH PANE INSTALLED',36,264);g.fillText('CLEAN WITH LENS TISSUE ONLY',36,310);
+   g.fillStyle='rgba(236,240,244,.55)';g.font='500 26px "JetBrains Mono",monospace';g.fillText('WWP1-W1  P/N 683-17049-3',36,380);
+   for(const[x,y]of[[24,118],[488,118],[24,392],[488,392]]){const r=g.createRadialGradient(x-2,y-2,1,x,y,9);r.addColorStop(0,'#e8ebee');r.addColorStop(1,'#4a5058');g.fillStyle=r;g.beginPath();g.arc(x,y,8,0,7);g.fill()}});
+  if(T.sRGBEncoding)pc.encoding=T.sRGBEncoding;
+  const pl=new T.Mesh(new T.PlaneGeometry(.33,.33),new T.MeshStandardMaterial({map:pc,transparent:true,roughness:.5,metalness:.3}));const d=(RW+.12)*Math.cos(Math.PI/8),a=5*Math.PI/4;
+  pl.position.set(Math.cos(a)*d-.707*.3,WY+Math.sin(a)*d+.707*.3,CZ0+.318);pl.rotation.z=Math.PI/4;cabin.add(pl)}
+ /* a blue anodized handrail beside the window, worn bare where hands grab it */
+ {const hm=new T.MeshStandardMaterial({color:0x3f6fae,roughness:.38,metalness:.55}),bare=new T.MeshStandardMaterial({color:0xb9c2cc,roughness:.3,metalness:.85}),sm=new T.MeshStandardMaterial({color:0x9aa3ad,roughness:.4,metalness:.8});
+  for(const sx of[-1,1]){const x=sx*1.74,rail=new T.Group();const top=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm),mid=new T.Mesh(new T.CylinderGeometry(.031,.031,.26,16),bare),bot=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm);
+   top.position.y=.44;bot.position.y=-.44;rail.add(top,mid,bot);for(const y of[-.7,.7]){const so=new T.Mesh(new T.BoxGeometry(.07,.07,.12),sm);so.position.set(0,y,-.06);rail.add(so)}
+   rail.position.set(x,WY,CZ0+.2);cabin.add(rail)}}
+ const gT=cvTex(1024,g=>{const r=g.createLinearGradient(0,0,1024,1024);r.addColorStop(0,'rgba(255,255,255,.06)');r.addColorStop(.3,'rgba(255,255,255,0)');r.addColorStop(.64,'rgba(255,255,255,0)');r.addColorStop(.7,'rgba(255,255,255,.03)');r.addColorStop(.77,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,1024,1024);
+  /* the two cabin lamps, reflected softly near the top */
+  for(const[x,y,rad,al]of[[300,130,150,.1],[724,130,150,.1]]){const l=g.createRadialGradient(x,y,3,x,y,rad);l.addColorStop(0,`rgba(235,242,250,${al})`);l.addColorStop(.25,`rgba(235,242,250,${al*.45})`);l.addColorStop(1,'rgba(235,242,250,0)');g.fillStyle=l;g.beginPath();g.ellipse(x,y,rad*1.4,rad*.7,0,0,7);g.fill()}
+  /* smears where hands and foreheads steady the body: oily haze, with prints inside */
+  for(const[x,y,rx,ry,a,al]of[[190,880,70,100,.6,.04],[90,560,40,60,.3,.03],[880,890,60,84,-.5,.035]]){const m=g.createRadialGradient(x,y,4,x,y,Math.max(rx,ry));m.addColorStop(0,`rgba(255,255,255,${al})`);m.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=m;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()}
+  g.drawImage(MAT.prints(320,200,3,'255,255,255',1.5),70,770,330,206);g.drawImage(MAT.prints(320,200,2,'255,255,255',1.3),760,800,240,150);g.drawImage(MAT.prints(320,200,2,'255,255,255',1.2),20,470,190,118);
+  /* micro scratches on the scratch pane, mostly from wiping in arcs */
+  g.globalAlpha=.55;g.drawImage(MAT.scratch(1024,2.3,40,.4),0,0);g.globalAlpha=.6;g.drawImage(MAT.dust(1024,true,240,10),0,0);g.globalAlpha=1;
+  const v=g.createRadialGradient(512,512,360,512,512,600);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(150,165,185,.06)');g.fillStyle=v;g.fillRect(0,0,1024,1024)});
  const gg=new T.ShapeGeometry(oct(RW,0,WY)),uv=gg.attributes.uv,pp=gg.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pp.getX(k)+RW)/(2*RW),(pp.getY(k)-WY+RW)/(2*RW));
  const gl=new T.Mesh(gg,new T.MeshBasicMaterial({map:gT,transparent:true,depthWrite:false}));gl.position.z=CZ0+.05;cabin.add(gl)}
 const plane=(w,h,mat,pos,rot)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);cabin.add(m);return m};
@@ -2070,10 +2641,13 @@ const nx=()=>{const n=seq.shift();if(!n){tw=null;if(seqEnd){const e=seqEnd;seqEn
 const run=(list,end)=>{seq=list.slice();seqEnd=end||null;nx()};
 const snap=P=>{tw=null;seq=[];seqEnd=null;cam.position.copy(P.p);cam.quaternion.copy(P.q);vo.x=P.ox;vo.y=P.oy;camFov=P.fov};
 const applyCam=()=>{cam.fov=camFov;if(Math.abs(vo.x)<.5&&Math.abs(vo.y)<.5)cam.clearViewOffset();else cam.setViewOffset(innerWidth,innerHeight,vo.x,vo.y,innerWidth,innerHeight);cam.updateProjectionMatrix()};
-const ecZ=()=>{const a=innerWidth/innerHeight;return CZ0-(a<.6?7.6:a<.9?6.5:5.5)};
 const cabFov=()=>innerWidth/innerHeight<.8?70:52;
-/* eyes on the window: the glass fills most of the screen */
-const winPose=()=>{const fv=cabFov(),f=Math.tan(fv*Math.PI/360),a=RW*Math.cos(Math.PI/8),fit=.95,d=Math.max(a/(f*fit),a/(f*(innerWidth/innerHeight)*fit));return{p:new T.Vector3(0,WY,CZ0+d),q:IDQ,ox:0,oy:0,fov:fv}};
+/* eyes on the window: the glass fills most of the screen. On a tall phone the glass would only span the width and leave
+   two bands of wall above and below, so the eye moves up to the glass instead: it fills 70% of the height and the side pillars slip off screen */
+const winD=()=>{const asp=innerWidth/innerHeight,f=Math.tan(cabFov()*Math.PI/360),a=RW*Math.cos(Math.PI/8),fit=.95;return Math.min(Math.max(a/(f*fit),a/(f*asp*fit)),a/(f*.7))};
+const winPose=()=>({p:new T.Vector3(0,WY,CZ0+winD()),q:IDQ,ox:0,oy:0,fov:cabFov()});
+/* the earth's distance sets its size in the glass: on wide screens a fixed gap, on tall ones as wide as the screen but inside the glass */
+const ecZ=()=>{const asp=innerWidth/innerHeight;if(asp>=.9)return CZ0-5.5;const f=Math.tan(cabFov()*Math.PI/360),d=winD(),a=RW*Math.cos(Math.PI/8),t=Math.min(asp*.98,.86*a/(d*f));return CZ0+d-ER/Math.sin(Math.atan(t*f))};
 /* one step back from the window: the cabin comes into view */
 const midPose=()=>{const w=winPose();return{p:new T.Vector3(0,WY-.05,Math.max(CZ1-.45,w.p.z+1.3)),q:IDQ,ox:0,oy:0,fov:w.fov}};
 /* facing a wall: the panel fills the free area beside the menu, at the size it was designed for */
@@ -2105,10 +2679,22 @@ const focusLL=(lat,lon,k=.8)=>{const p=v3(lat,lon,1);let t=-Math.atan2(p.x,p.z);
 const focus=(i,k)=>focusLL(S[i].lat,S[i].lon,k);
 focusLL(36,38,.6);ry=ty;rx=tx;idle=0;
 const canDrag=()=>mode==='cabin'?view==='window'&&!tw&&!paperOn:(act===0||act===6);
-cv.addEventListener('pointerdown',e=>{moved=0;if(!canDrag())return;drag={x:e.clientX,y:e.clientY,ry:ty,rx:tx,id:e.pointerId};moved=0});
-addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(e.pointerType==='touch'&&mode==='home'&&Math.abs(dy)>Math.abs(dx))return;ty=drag.ry+dx*.006;tx=Math.max(-1,Math.min(.9,drag.rx+dy*.004));idle=0});
+/* zoom at the window: binoculars, 1x to 3x, by wheel, trackpad or two-finger pinch, double tap, the +/- pill or the + - 0 keys */
+let wz=1,wzT=1,pinch=null,tap0={t:0,x:0,y:0};const pts=new Map();
+const canZoom=()=>mode==='cabin'&&view==='window'&&!paperOn;
+const drawZ=()=>{$('#zoomV').textContent=wzT.toFixed(1)+'×';$('#zoomC [data-z="1"]').disabled=wzT>2.99;$('#zoomC [data-z="-1"]').disabled=wzT<1.01};
+const setZ=z=>{wzT=clamp(z,1,3);drawZ()};
+$('#zoomC').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b&&canZoom())setZ(Math.round((wzT+(+b.dataset.z)*.5)*2)/2)});
+addEventListener('wheel',e=>{if(!canZoom()||!(e.target===cv||e.target.closest('#labels')))return;e.preventDefault();setZ(wzT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
+cv.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType!=='mouse')pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2&&canZoom()){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:wzT};drag=null;moved=99;return}
+ if(!canDrag())return;drag={x:e.clientX,y:e.clientY,ry:ty,rx:tx,id:e.pointerId};moved=0});
+addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&pts.size>1){const[a,b]=[...pts.values()];setZ(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d);moved=99;return}}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,zk=mode==='cabin'?wz:1;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(e.pointerType==='touch'&&mode==='home'&&Math.abs(dy)>Math.abs(dx))return;ty=drag.ry+dx*.006/zk;tx=Math.max(-1,Math.min(.9,drag.rx+dy*.004/zk));idle=0});
+const ptEnd=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};addEventListener('pointercancel',e=>{ptEnd(e);drag=null});
 const ray=new T.Raycaster(),mv=new T.Vector2();
-addEventListener('pointerup',e=>{drag=null;if(moved>6||e.target!==cv)return;if(mode==='cabin'&&view!=='window')return;mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);const hw=warOn&&WG.visible?ray.intersectObjects(WHIT.filter(o=>o.parent.visible))[0]:null;if(hw){openEv(hw.object.userData.w);return}const h=ray.intersectObjects(hits.filter(o=>pins[o.userData.i].g.visible))[0];if(h)openCard(h.object.userData.i)});
+addEventListener('pointerup',e=>{ptEnd(e);drag=null;if(moved>6||e.target!==cv)return;if(mode==='cabin'&&view!=='window')return;mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,cam);const hw=warOn&&WG.visible?ray.intersectObjects(WHIT.filter(o=>o.parent.visible))[0]:null;if(hw){openEv(hw.object.userData.w);return}const h=ray.intersectObjects(hits.filter(o=>pins[o.userData.i].g.visible))[0];if(h){openCard(h.object.userData.i);return}
+ if(canZoom()){const now=performance.now();if(now-tap0.t<330&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<30){setZ(wzT>1.4?1:2);tap0.t=0}else tap0={t:now,x:e.clientX,y:e.clientY}}});
 $('#labels').addEventListener('click',e=>{const b=e.target.closest('.lb');if(b)openCard(+b.dataset.i)});
 
 let evI=-1,warOn=false;
@@ -2131,14 +2717,15 @@ const tmp=new T.Vector3(),cdir=new T.Vector3();
 const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$('#card'),P=pins[cardI];tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld).project(cam);let x=(tmp.x+1)/2*innerWidth+28,y=(1-tmp.y)/2*innerHeight-60;if(x+390>innerWidth)x=(tmp.x+1)/2*innerWidth-398;x=Math.max(mode==='cabin'?railR+12:20,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-(warOn?wPB():96),y));c.style.left=x+'px';c.style.top=y+'px';cardR={left:x,top:y,right:x+c.offsetWidth,bottom:y+c.offsetHeight}};
 
 /* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
-const setView=k=>{view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===k&&n!=='access');if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
+const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===k&&n!=='access');if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
 const showAccess=()=>{if(view==='access'&&objs.access)objs.access.element.classList.add('on')};
 const arrive=()=>{if(view==='access')focusAuth();if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
 const toHome=was=>{unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
+ if(paperOn&&!['list','plans','method'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
  if(h==='plans'||h==='method'){if(mode)return;h='home'}
  if(h==='globe')h='window';
- let pap=false;if(h==='list'){pap=true;h=mode==='cabin'&&view!=='access'?view:'window'}
+ let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
  if(h==='signup'||h==='login'){authStart(h);h='access'}
  if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
  if(!pap)closePaper();
@@ -2158,7 +2745,8 @@ const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeig
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 $$('[data-close]').forEach(b=>b.onclick=()=>history.length>1?history.back():(location.hash=mode==='home'?'home':view));
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){location.hash='window';return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
+addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
+ if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
  if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
 $('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>openCard(+b.dataset.i),640)});
 
@@ -2327,6 +2915,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  spin.rotation.y=ry;earthG.rotation.x=.38+rx;clouds.rotation.y=ry+t*.004;
  if(tw){tw.t=Math.min(1,tw.t+dt/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
  else if(mode==='home'){const st=homeTarget(innerWidth,innerHeight),P=homePose(st),a=1-Math.exp(-dt*9);cam.position.lerp(P.p,a);cam.quaternion.slerp(P.q,a);vo.x=lerp(vo.x,P.ox,a);vo.y=lerp(vo.y,P.oy,a);camFov=lerp(camFov,40,a)}
+ if(mode==='cabin'&&view==='window'&&!tw){wz+=(wzT-wz)*Math.min(1,dt*10);camFov=Math.atan(Math.tan(cabFov()*Math.PI/360)/wz)*360/Math.PI}
  U.dim.value=lerp(U.dim.value,mode==='home'?homeTarget(innerWidth,innerHeight).dim:1,1-Math.exp(-dt*6));
  applyCam();earthG.updateMatrixWorld(true);
  U.sun.value.copy(SUNW);
@@ -2344,6 +2933,18 @@ cam.aspect=innerWidth/innerHeight;size();route();onScroll();measure();
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
 }
+/* the cabin lamp stays put and you move: laminate, glass and vinyl catch it where you point; at rest the glint drifts slowly across the wall.
+   --lx/--ly are registered as non-inherited, so only the glossy element itself restyles */
+{const WL=['wBoard','wCons','wShelf'].map(id=>document.getElementById(id)).filter(Boolean),GL='.pn,.tkr,.rdo>b',RM=matchMedia('(prefers-reduced-motion: reduce)');
+ let px=0,py=0,pt=-1e9,cx=null,cy=null,last=0;const els=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;pt=performance.now()}},{passive:true});
+ const tick=t=>{requestAnimationFrame(tick);if(t-last<70||document.hidden)return;last=t;
+  for(const w of WL){const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||getComputedStyle(w).visibility==='hidden')continue;
+   let tx,ty;if(t-pt<2500&&px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom){tx=px;ty=py}
+   else{const k=RM.matches?0:t/1000;tx=r.left+r.width*(.32+.2*Math.sin(k*.19));ty=r.top+Math.min(r.height,innerHeight)*(.16+.1*Math.sin(k*.13+1))}
+   if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
+   for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
+ requestAnimationFrame(tick)}
 }
 </script>
 
