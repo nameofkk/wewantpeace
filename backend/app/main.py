@@ -23,6 +23,7 @@ from backend.app.routers import signals as signals_router
 from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
+from backend.app.routers import verification as verification_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -297,6 +298,7 @@ app.include_router(signals_router.router)
 app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
+app.include_router(verification_router.router)  # 검증 커뮤니티: 출처 추가·오류 신고·검토
 
 
 @app.get("/livez")
