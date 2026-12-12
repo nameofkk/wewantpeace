@@ -1,17 +1,20 @@
 # WeWantPeace
 
-세계정세 실시간 모니터링 플랫폼 — 알림 · 지도 · 긴장도 지수
-웹(PWA) + Android(TWA/Expo) + 토스 앱인토스
+세계 분쟁·위기 실시간 모니터링 — 오늘 무엇이 바뀌었는지, 어느 나라가 뜨거워지는지, 각 소식을 독립 출처 몇 곳이 확인했는지 보여 줍니다.
+웹(PWA) + Android(Expo, 옛 TWA) + 토스 앱인토스
+
+> 0~100 같은 내부 점수(긴장도 점수, KScore)는 순위를 매기고 거르는 데만 쓰고, 화면 앞에 내세우지 않습니다. 순위·변화·출처 수가 중심입니다.
 
 ## 주요 기능
 
-- **실시간 이슈 지도** — MapLibre GL 기반, 클러스터 마커 + 펄스 애니메이션 + KScore 기반 실시간 알림
-- **긴장도 지수** — 국가별 위기 수준 계산·시계열 추적
-- **트렌딩 키워드** — 글로벌/개인화 트렌딩, KScore(Key Impact Score) 기반 급상승 감지
+- **실시간 이슈 지도** — MapLibre GL 기반, 클러스터 마커 + 펄스 애니메이션
+- **출처 수·확인 표시** — 이슈마다 독립 출처 수와 확인 여부
+- **긴장도 지수** — 나라별 긴장 순위와 30일 변화, 급상승 감지
+- **트렌딩 키워드** — 글로벌/개인화 트렌딩, 급상승 감지
 - **커뮤니티** — 토론·분석·질문 게시판 (게시글·댓글·리액션)
-- **푸시 알림** — FCM 기반, 관심국가·토픽·심각도 필터링
-- **구독 결제** — Google Play Billing + Apple StoreKit + 토스 앱인토스
-- **다국어** — 한국어/영어 완전 지원 (1,600+ 번역 키)
+- **푸시 알림** — FCM 기반, 관심국가·토픽·심각도 필터링, 하루 상한·묶음 알림
+- **구독 결제** — Google Play Billing + Apple StoreKit + DodoPayments(웹) + 토스 앱인토스
+- **다국어** — 한국어/영어
 - **어드민 대시보드** — 이벤트·클러스터·긴장도·사용자·소스 관리
 
 ## 기술 스택
@@ -20,10 +23,11 @@
 |--------|------|
 | **Frontend** | Next.js 14 · React 18 · Tailwind CSS · MapLibre GL · Zustand · TanStack Query · Firebase Auth |
 | **Backend** | FastAPI · SQLAlchemy 2.0 (async) · Celery · Redis |
-| **Database** | PostgreSQL 15 · Supabase (프로덕션) |
+| **Database** | PostgreSQL · Railway (프로덕션) · 로컬은 TimescaleDB 이미지 |
 | **Worker** | Celery Beat + Worker (collect/process 큐 분리) |
 | **Mobile** | Expo 55 · React Native 0.83 · react-native-iap · FCM + Notifee |
-| **수집** | RSS/feedparser · Telegram (Telethon) · OpenAI API (분류/번역) |
+| **수집** | RSS/feedparser · Telegram (Telethon) · 공개 데이터 API (USGS, GDELT, UCDP, ReliefWeb 등) |
+| **AI** | Groq → Gemini → OpenAI 순서로 대체 (분류·제목·번역) |
 | **배포** | Railway.app · GitHub Actions CI/CD · Docker multi-stage |
 
 ## 프로젝트 구조
@@ -33,13 +37,13 @@ wewantpeace/
 ├── backend/
 │   ├── app/
 │   │   ├── routers/      # API (issues, trending, tension, community, auth, admin, me, subscriptions)
-│   │   ├── models/       # SQLAlchemy 모델 (22개)
-│   │   ├── services/     # Google Play / Apple StoreKit 결제 처리
+│   │   ├── models/       # SQLAlchemy 모델
+│   │   ├── services/     # Google Play / Apple StoreKit / DodoPayments 결제 처리 등
 │   │   └── core/         # config, database, auth, redis, firebase
-│   ├── alembic/          # DB 마이그레이션 (37개)
-│   └── tests/            # pytest 테스트 (173+ 통과)
+│   ├── alembic/          # DB 마이그레이션
+│   └── tests/            # pytest 테스트
 ├── worker/
-│   ├── collector/        # RSS·Telegram 수집기
+│   ├── collector/        # RSS·Telegram·공개 데이터 수집기
 │   ├── processor/        # normalizer, clusterer, deduplicator, alert engine, tension calculator, trending engine
 │   └── push/             # FCM 푸시 서비스
 ├── frontend/
@@ -79,27 +83,27 @@ celery -A worker.celery_app worker --beat --loglevel=info -Q collect,process -c 
 ## API
 
 - Swagger UI: http://localhost:8000/docs (DEBUG=true 시)
-- Health check: `GET /health`
+- Health check: `GET /health` (DB까지 확인) · `GET /livez` (프로세스 생존만)
 - OpenAPI spec: `GET /openapi.json`
 
 ## 테스트
 
 ```bash
-bash scripts/run_tests.sh           # 전체 (173+ 통과)
+bash scripts/run_tests.sh           # 전체
 bash scripts/run_tests.sh -u        # 단위 테스트만
 bash scripts/run_tests.sh -c        # 커버리지 포함
 ```
 
 ## 배포
 
-- **Railway.app**: backend · worker · frontend (3 서비스)
-- **CI/CD**: `main` 브랜치 push → GitHub Actions → Railway GraphQL API 호출
-- **DB**: Supabase PostgreSQL (ap-northeast-2)
-- **도메인**: `www.wewantpeace.live` (프론트) · `api.wewantpeace.live` (백엔드)
+- **Railway.app**: backend · worker · frontend + 같은 프로젝트 안의 Postgres · Redis
+- **CI/CD**: `main` 브랜치 push → GitHub Actions(`deploy.yml`) → Railway API 호출
+- **DB**: Railway PostgreSQL (내부망 전용, 외부 주소 없음)
+- **도메인**: `www.wewantpeace.live` (프론트) · 백엔드 `backend-production-3af7.up.railway.app`
 
 ## 모바일 앱
 
-- **버전**: 2.1.0 (Android versionCode 7)
+- **버전**: 3.1.0 (Android versionCode 16, `mobile/app.json` 기준)
 - **패키지**: `com.wewantpeace.app`
 - **빌드**: `cd mobile && npx expo prebuild && cd android && ./gradlew assembleRelease`
 - **기능**: 푸시 알림, 인앱 결제, WebView 네이티브 브릿지 (mailto/tel 처리)
@@ -108,7 +112,7 @@ bash scripts/run_tests.sh -c        # 커버리지 포함
 
 ```
 RSS/Telegram 수집 → 정규화(topic/severity/geo) → 중복제거 → 클러스터링
-    → KScore 기반 알림 → 트렌딩 계산 → 긴장도 지수 → 푸시 알림
+    → 급상승 알림 → 트렌딩 계산 → 긴장도 지수 → 푸시 알림
 ```
 
 ## 환경변수
@@ -132,11 +136,10 @@ RSS/Telegram 수집 → 정규화(topic/severity/geo) → 중복제거 → 클�
 
 | 항목 | 현재 |
 |------|------|
-| 데이터 소스 | 58개 (RSS 37+ / Telegram 12 / API 3) |
-| 모니터링 국가 | 69개국 (120+ 확대 예정) |
-| 갱신 주기 | 5분 (긴장도/트렌딩/RSS/Telegram) |
-| KScore | Key Impact Score (0-10, 사용자 기준 국가 영향도) |
+| 데이터 소스 | `sources` 표에서 관리 (실제 개수는 관리자 화면에서 확인) |
+| 수집 주기 | 5분 |
+| KScore | 속도·심각도·확산을 합친 내부 지표. 순위·필터용이며 화면에 숫자로 내세우지 않음 |
 
 ## 라이선스
 
-Private — All rights reserved.
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — 저장소의 `LICENSE` 파일과 같습니다.
