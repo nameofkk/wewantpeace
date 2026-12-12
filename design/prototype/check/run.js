@@ -3,6 +3,7 @@
 //   예) node design/prototype/check/run.js before
 //       node design/prototype/check/run.js after t1024,l1280 console,board
 // 결과: design/prototype/check/out/<이름>.json (문제 목록) + 크기·화면별 캡처 png
+// 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
 // 문제 종류:
 //   cut / ellipsis  글자가 자기 칸에서 잘림        clipped   부모 칸 밖으로 나가 가려짐
@@ -37,6 +38,8 @@ fs.mkdirSync(OUT, { recursive: true });
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
     await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
+    await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}' });
     for (const v of views) {
       await p.evaluate(v => { location.hash = v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
@@ -51,6 +54,29 @@ fs.mkdirSync(OUT, { recursive: true });
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-plans${bb}.png`) });
         }
         await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
+      }
+      // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      if (v === 'signup') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.signup)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        const act = (fn, arg) => p.evaluate(fn, arg);
+        await act(() => { const q = s => document.querySelector('#wAuth ' + s); q('#tEmail').value = 'mina.park@example.com'; q('#tPw').value = 'correct horse'; q('#tForm [type=submit]').click() });
+        await p.waitForTimeout(1500);
+        await act(() => { const n = document.querySelector('#tNick'); n.value = 'mina_park'; n.dispatchEvent(new Event('input', { bubbles: true })) });
+        await snap('signup-profile', 1200);
+        await act(() => { document.querySelector('#tYear').value = '1994'; const all = document.querySelector('#wAuth [data-all]'); all.click(); document.querySelector('#tProf [type=submit]').click() });
+        await snap('signup-countries', 1500);
+        await act(() => document.querySelector('#wAuth [data-next]').click());
+        await snap('signup-alerts', 1200);
+        await act(() => { location.hash = 'login' });
+        await snap('login', 3000);
+        await act(() => document.querySelector('#wAuth [data-forgot]').click());
+        await snap('login-reset', 1000);
+        await act(() => { document.querySelector('#tEmail').value = 'mina.park@example.com'; document.querySelector('#tReset [type=submit]').click() });
+        await snap('login-sent', 1500);
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;

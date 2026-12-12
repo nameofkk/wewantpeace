@@ -487,6 +487,42 @@ body.reading .hud{display:none!important}
 .cty button[aria-pressed=true] small{color:rgba(4,7,12,.65)}
 .tact{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
 .tmain .sw{font-size:15px}
+/* account: email and password side by side, labels above (GOV.UK password input: a Show button, paste allowed, 8+ characters per NIST 800-63B) */
+.fld2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.fi{display:block;min-width:0}
+.fi>label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:0 0 6px}
+.fi>label small{font-size:12px;color:var(--faint)}
+.fi input{display:block;width:100%;height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.fi input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.fi input::placeholder{color:var(--faint)}
+.fi input[aria-invalid=true]{border-color:var(--worse)}
+.pw{position:relative;display:block}
+.pw input{padding-right:70px}
+.pwv{position:absolute;right:6px;top:6px;height:36px;min-width:54px;padding:0 10px;border-radius:7px;font-size:13px;color:var(--dim);border:1px solid transparent;background:linear-gradient(rgba(233,238,245,.07),rgba(233,238,245,.02));box-shadow:inset 0 1px 0 rgba(233,238,245,.08)}
+.pwv:hover{color:var(--ink);border-color:var(--line2)}
+/* profile: nickname, birth year, then the agreements panel (required and optional kept apart, as Korean PIPA asks) */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 14px;align-content:start}
+.prof>.agr,.prof>.err,.prof>.tact{grid-column:1/-1}
+.nks{display:block;min-height:19px;margin-top:5px;font-size:12.5px;color:var(--faint)}
+.nks.av{color:var(--ease)}
+.nks.tk{color:var(--worse)}
+.agr{position:relative;margin:8px 0 0;padding:4px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(233,238,245,.035),rgba(233,238,245,0) 40%),rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06)}
+.agr legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ck{display:flex;align-items:center;gap:12px;min-height:40px;padding:2px 0;font-size:14.5px;color:var(--dim);cursor:pointer}
+.ck+.ck{border-top:1px solid rgba(233,238,245,.06)}
+.ck.all{color:var(--ink);font-size:15px;border-bottom:1px solid var(--line)}
+.ck.all+.ck{border-top:0}
+.ck.all b{font-weight:500}
+.ck a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.ck em{font-style:normal;font-size:12px;color:var(--faint);margin-left:6px;white-space:nowrap}
+.ck em.rq{color:var(--dim)}
+/* the box: a recessed key, lit from the top left; ticked it fills like the lit switches */
+.ck input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;border-radius:5px;border:1px solid rgba(233,238,245,.2);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.3));box-shadow:inset 0 2px 4px rgba(0,0,0,.75),0 1px 0 rgba(233,238,245,.07);cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out}
+.ck input::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:0}
+.ck input:checked{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0) 60%),var(--ink);border-color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.ck input:checked::after{opacity:1}
+.ck input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tsent{display:grid;gap:4px;margin:4px 0 0}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--ink);animation:rot .8s linear infinite;vertical-align:-3px;margin-right:10px}
 @keyframes rot{to{transform:rotate(360deg)}}
 .grant{display:grid;justify-items:start;gap:4px}
@@ -563,9 +599,6 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ptab td{color:var(--ink)}
 .ok{display:inline-block;width:14px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translate(0,-2px) rotate(-45deg)}
 .no{display:inline-block;width:12px;height:1.5px;background:var(--faint);vertical-align:middle}
-.team{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin-top:18px;padding:16px 18px;border:1px solid var(--line2);border-radius:14px}
-.team b{font:400 22px var(--head)}
-.team p{margin:4px 0 0;color:var(--dim);font-size:14px}
 .acct{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
 .notes{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13.5px;margin-top:16px}
 .notes b{color:var(--ink);font-weight:500}
@@ -1230,6 +1263,9 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .term.m .tmain h3{font-size:27px}
 .term.m .sso{grid-template-columns:1fr}
 .term.m .fld{flex-direction:column}
+.term.m .fld2{grid-template-columns:1fr}
+.term.m .prof{grid-template-columns:minmax(0,1fr) 108px;column-gap:10px}
+.term.m .ck{font-size:14px}
 .term.m .code{gap:6px}
 .term.m .code input{width:calc((100% - 30px) / 6);height:56px;font-size:22px}
 .term.m .cty{grid-template-columns:1fr 1fr}
@@ -1239,6 +1275,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .term.m #tClk{display:none}
 .term.m .tback{margin-left:auto;flex:none}
 .term.m .cty button{padding:10px 11px}
+.term.m .cty .lbl-l{display:none}.term.m .cty .lbl-s{display:inline}
 
 @media(max-width:1100px){.st{width:min(350px,33vw)}}
 @media(max-width:899.98px){
@@ -1303,7 +1340,6 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .per{font-size:11.5px;min-height:4em}
  .ptab thead .btn{height:34px;padding:0 6px;font-size:12px;white-space:nowrap;text-align:center}
  .ptab thead .btn .lbl-l,.per .lbl-l{display:none}.ptab thead .btn .lbl-s,.per .lbl-s{display:inline}
- .team{grid-template-columns:1fr}
 }
 @media(max-width:360px){.hnav a{padding:0 8px;font-size:13px}.st .hint,.xs-hide{display:none}#suBtn{padding:0 10px}
  #hudT>span:first-child{display:none}#hudT{padding:0 6px}
@@ -1883,9 +1919,8 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <tr><th scope="row">Supporter list, monthly notes, new features first</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
   </tbody>
  </table>
- <div class="team"><div><b>Team</b><p>From <span class="num">$49</span> a month. Seats for a newsroom, desk or lab, one shared country list, Slack and email team alerts, commercial use and PDF briefs. API, bulk export and custom region watch are quoted.</p></div><button class="btn" data-acct="team">Talk to us</button></div>
  <div class="acct"><span>Already paying?</span><button class="btn sm" data-acct="restore">Restore a purchase</button><button class="btn sm" data-acct="manage">Manage or cancel</button></div>
- <div class="notes"><span><b>No ads</b>, on any plan.</span><span><b>No betting</b> on wars, ever.</span><span>Trust signals are <b>never</b> behind a paywall.</span><span>Team and API prices are proposals.</span></div>
+ <div class="notes"><span><b>No ads</b>, on any plan.</span><span><b>No betting</b> on wars, ever.</span><span>Trust signals are <b>never</b> behind a paywall.</span></div>
 </div></div>
 
 <div class="ov" id="ovMethod" role="dialog" aria-labelledby="mtH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
@@ -2185,7 +2220,7 @@ const drawPrice=()=>{$$('[data-pk]').forEach(e=>{const [m,y,l]=e.dataset.pk.spli
  const life=bill==='l';$('#proCta').innerHTML=AU.plan==='pro'?'Your plan':AU.plan==='plus'?L2('Switch to Pro','Switch'):life?L2('Buy Pro for life','Buy for life'):L2('Start 7-day free trial','Try 7 days free');$('#plusCta').innerHTML=AU.plan==='plus'?'Your plan':AU.plan==='pro'?L2('Upgrade to Pro+','Upgrade'):life?L2('Buy Pro+ for life','Buy for life'):'Choose Pro+';$('#proTag').hidden=life||!!AU.plan;knob()};drawPrice();
 $('.bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bill=b.dataset.b;$$('.bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
 /* account: restore and cancel work the same on the web and in the app */
-$('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='team')fbOpen('team');else if(k==='restore')restore(b);else manage();return}
+$('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='restore')restore(b);else manage();return}
  const c=e.target.closest('#proCta,#plusCta');if(c&&AU.user){e.preventDefault();buy(c.id==='proCta'?'pro':'plus')}});
 /* which key is lit */
 let view='window',paperOn=false;
@@ -2252,49 +2287,85 @@ const PBACK={window:'Back to the globe',board:'Back to the board',console:'Back 
 const paperBack=()=>{if(papBack)history.back();else location.hash=papFrom};
 $('#pBack').addEventListener('click',e=>{e.preventDefault();if(paperOn)paperBack()});
 /* sign up and log in, on the access terminal */
-const STEPS={signup:['Account','Email code','Countries','Alerts'],login:['Account','Email code']};
+const STEPS={signup:['Account','Profile','Countries','Alerts'],login:['Account']};
 const CTY=['UA','IR','RU','SA','JP','MV','CO','BF'];
+/* the real service, when this page runs inside the app (/v2); without it the console plays the demo */
+const API=()=>window.WWP_API||null;
+const NICK=/^[\uAC00-\uD7A3a-zA-Z0-9_]{2,20}$/,MINAGE=14,YR=new Date().getFullYear();
+const AERR={auth:'Log in first.',profile:'Finish your account first.',taken:'That one is taken or not allowed. Try another.',password:'That email and password do not match. Check both, or reset your password.',weak:'Use 8 or more characters.',browser:'Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.',network:'No connection. Check it and try again.',server:'Something went wrong on our side. Try again in a minute.',invalid:'Check the details and try again.',age:`You need to be ${MINAGE} or older to create an account.`,consent:'Agree to the Terms and the Privacy Policy to continue.',limit:'That is the limit on your plan.',notfound:'We could not find that.',cancelled:''};
+const aErr=r=>r&&AERR[r.code]!=null?AERR[r.code]:AERR.server;
+const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.cycle=d.cycle||'m';AU.cancel=d.ends?1:0;AU.mkt=!!d.marketing;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
+const afterSign=d=>{applySess(d);if(d.needsProfile){AU.mode='signup';AU.step=1}else{AU.mode='login';AU.step='done'}drawAuth()};
 const stg=()=>$('#tStage');
 const authStart=m=>{if(AU.mode!==m||AU.step==='done'){AU.mode=m;AU.step=0}drawAuth()};
 const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="true"></span>${t}`};
-const drawAuth=(boot=true)=>{clearInterval(AU.timer);const m=AU.mode,st=AU.step,L=STEPS[m],me=AU.user&&st!=='done';
- $('#tMode').textContent=me?'Signed in':m==='signup'?'Create your account':'Log in';
- $('#tSteps').innerHTML=L.map((n,k)=>`<li class="${me||st==='done'||k<st?'dn':k===st?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
+const drawAuth=(boot=true)=>{clearInterval(AU.timer);const m=AU.mode,st=AU.step,L=STEPS[m],me=AU.user&&st===0,si=st==='reset'||st==='sent'?0:st;
+ $('#tMode').textContent=me?'Signed in':st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
+ $('#tSteps').innerHTML=L.map((n,k)=>`<li class="${me||st==='done'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
  let h='';
  if(me)h=`<h3>You're signed in</h3><p>as <b>${esc(AU.user.email)}</b>. Your countries and alerts follow you to every device.</p><div class="tact"><button class="tlink" data-logout>Log out</button><a class="tbtn solid" href="#window">Back to the cabin</a></div>`;
- else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 countries and 5 alerts a day, free. No card.':'Log in to get your countries and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld" id="tForm" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send a code</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span>'}</div><p class="legal">By continuing you agree to the Terms and the Privacy Policy. We never sell your data.</p>`;
- else if(st===1)h=`<h3>Check your email</h3><p>We sent a 6-digit code to <b>${esc(AU.email)}</b>. It expires in 10 minutes.</p><div class="code" id="tCode">${[0,1,2,3,4,5].map(k=>`<input inputmode="numeric" maxlength="6" aria-label="Digit ${k+1}"${k?'':' autocomplete="one-time-code"'}>`).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tfoot"><span>Prototype: any 6 digits work.</span><button class="tlink" data-resend disabled>Resend in <span class="num" id="tRs">0:30</span></button><button class="tlink" data-back>Use a different email</button></div>`;
- else if(st===2)h=`<h3>Pick&nbsp;up&nbsp;to&nbsp;2 countries to follow</h3><p>You hear about a verified change there, at most 5 times a day. Change them any time.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'Unconfirmed today':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
- else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes"></button></div><div class="sw"><span>Weekly English brief by email<small>Sundays</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Weekly email"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
+ else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 countries and 5 alerts a day, free. No card.':'Log in to get your countries and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld2" id="tForm" novalidate><div class="fi"><label for="tEmail">Email</label><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" value="${esc(AU.email)}"></div><div class="fi"><label for="tPw">Password${m==='signup'?'<small>8 or more characters</small>':''}</label><span class="pw"><input id="tPw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div><button class="tbtn solid" type="submit">${m==='signup'?'Create account':'Log in'}</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span><button type="button" class="tlink" data-forgot>Forgot your password?</button>'}</div>${m==='signup'?'<p class="legal">Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.</p>':''}`;
+ else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="/terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>The weekly brief and news by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
+ else if(st===2)h=`<h3>Pick&nbsp;up&nbsp;to&nbsp;2 countries to follow</h3><p>You hear about a verified change there, at most 5 times a day. Change them any time.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'<span class="lbl-l">Unconfirmed today</span><span class="lbl-s">Unconfirmed</span>':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
+ else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Weekly brief by email<small>Sundays. Stop it from any email</small></span><button class="tg" role="switch" aria-checked="${!!AU.mkt}" aria-label="Weekly email" data-k="wk"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
+ else if(st==='reset')h=`<h3>Reset your password</h3><p>Enter the email you log in with. We send a link to set a new password; it works for one hour.</p><form class="fld" id="tReset" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" spellcheck="false" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send the link</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot"><button type="button" class="tlink" data-back>Back to log in</button></div>`;
+ else if(st==='sent')h=`<h3>Check your email</h3><p>If an account uses <b>${esc(AU.email)}</b>, a link to set a new password is on its way. It can take a minute; look in spam too.</p><div class="tact"><button type="button" class="tlink" data-forgot>Send it again</button><button type="button" class="tbtn solid" data-back>Back to log in</button></div>`;
  else h=`<div class="grant"><span class="gk" aria-hidden="true"></span><h3>${m==='signup'?'Welcome aboard':'Welcome back'}</h3><p>${m==='signup'?'Your account is ready. Opening the cabin; a short tour starts at the window.':'Opening the cabin.'}</p><div class="gbar"><i></i></div></div>`;
  const g=stg();g.innerHTML=h;if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
- if(st===1&&!me){let n=30;AU.timer=setInterval(()=>{n--;const r=$('#tRs');if(!r){clearInterval(AU.timer);return}if(n<=0){clearInterval(AU.timer);const b=$('[data-resend]');b.disabled=false;b.textContent='Resend code'}else r.textContent='0:'+String(n).padStart(2,'0')},1000)}
  if(st==='done'){const run=++AU.run;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=g.querySelector('.gbar');b&&b.classList.add('go')}));setTimeout(()=>{if(run===AU.run)finishAuth()},1150)}
  focusAuth()};
-const focusAuth=()=>{if(!(HK.still?HK.still():$('#authOv').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tCode input');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
+const focusAuth=()=>{if(!(HK.still?HK.still():$('#authOv').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
 const wA=$('#wAuth');
-wA.addEventListener('submit',e=>{e.preventDefault();const inp=$('#tEmail'),v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('#tErr').textContent='Enter an email address like name@example.com.';inp.focus();return}AU.email=v;busy(e.target.querySelector('button'),'Sending');setTimeout(()=>{AU.step=1;drawAuth()},700)});
+wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr'),sb=f.querySelector('[type=submit]'),t0=sb.textContent;
+ const say=(t,el)=>{er.style.color='';er.textContent=t;wA.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){if(el.matches('input:not([type=checkbox])'))el.setAttribute('aria-invalid','true');el.focus();shake(el)}};
+ const undo=r=>{sb.disabled=false;sb.textContent=t0;return r};
+ if(f.id==='tForm'||f.id==='tReset'){const inp=$('#tEmail'),v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say('Enter an email address like name@example.com.',inp);return}AU.email=v;
+  if(f.id==='tReset'){busy(sb,'Sending');const a=API();(a?a.resetPassword(v):new Promise(r=>setTimeout(()=>r({ok:true}),700))).then(r=>{if(!r.ok){undo();say(aErr(r));return}AU.step='sent';drawAuth()});return}
+  const pw=$('#tPw'),p=pw.value;if(AU.mode==='signup'&&p.length<8){say('Use 8 or more characters for your password.',pw);return}if(!p){say('Enter your password.',pw);return}
+  busy(sb,AU.mode==='signup'?'Creating your account':'Logging in');const a=API();
+  if(!a){setTimeout(()=>{AU.step=AU.mode==='signup'?1:'done';drawAuth()},700);return}
+  (AU.mode==='signup'?a.emailSignUp(v,p):a.emailSignIn(v,p)).then(r=>{if(!r.ok){undo();say(aErr(r),r.code==='weak'||r.code==='password'?pw:r.code==='taken'?inp:null);if(r.code==='taken')er.textContent='That email already has an account. Log in instead.';return}afterSign(r.data)});return}
+ if(f.id==='tProf'){const nk=$('#tNick'),yr=$('#tYear'),n=nk.value.trim(),yv=yr.value.trim(),y=+yv,ag=k=>f.querySelector(`[data-agr=${k}]`).checked;
+  if(!NICK.test(n)){say('Use 2 to 20 letters, numbers or _ for your nickname.',nk);return}
+  if(AU.nickOk===n+':no'){say('That nickname is taken. Try another.',nk);return}
+  if(!/^\d{4}$/.test(yv)||y<YR-100||y>YR){say('Enter the year you were born, like 1990.',yr);return}
+  if(y>YR-MINAGE){say(`You need to be ${MINAGE} or older to create an account.`,yr);return}
+  if(!ag('terms')||!ag('privacy')){say('Agree to the Terms and the Privacy Policy to continue.',f.querySelector(ag('terms')?'[data-agr=privacy]':'[data-agr=terms]'));return}
+  AU.nick=n;AU.year=y;AU.mkt=ag('mkt');busy(sb,'Saving');const a=API();
+  if(!a){setTimeout(()=>{AU.step=2;drawAuth()},600);return}
+  a.register({nickname:n,birthYear:y,terms:true,privacy:true,marketing:AU.mkt}).then(r=>{if(!r.ok){undo();say(r.code==='taken'?'That nickname is taken or not allowed. Try another.':aErr(r),r.code==='taken'?nk:r.code==='age'?yr:null);return}applySess(r.data);AU.mode='signup';AU.step=2;drawAuth()})}});
+/* nickname: checked as you type, like the real form */
+wA.addEventListener('input',e=>{const t=e.target;if(t.id==='tYear'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}if(t.id!=='tNick')return;const st=$('#tNickS'),n=t.value.trim();clearTimeout(AU.nkT);st.className='nks';t.removeAttribute('aria-invalid');
+ if(!n){st.textContent='2 to 20 letters, numbers or _';return}if(!NICK.test(n)){st.textContent=n.length<2?'At least 2 characters.':'Only letters, numbers and _ work.';return}
+ st.textContent='Checking';AU.nkT=setTimeout(()=>{const a=API();(a?a.checkNickname(n):Promise.resolve({ok:true,data:{available:!/^(admin|peace|wewantpeace)$/i.test(n)}})).then(r=>{if(t.value.trim()!==n)return;if(!r.ok){st.textContent='';return}const okN=r.data.available;AU.nickOk=n+(okN?':ok':':no');st.className='nks '+(okN?'av':'tk');st.textContent=okN?'Available':'Taken. Try another.'})},400)});
+/* agree to all ticks the three boxes; ticking all three ticks it */
+wA.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-all]')){wA.querySelectorAll('[data-agr]').forEach(x=>x.checked=t.checked)}else if(t.matches('[data-agr]')){const all=wA.querySelector('[data-all]');all.checked=[...wA.querySelectorAll('[data-agr]')].every(x=>x.checked)}const er=$('#tErr');if(er&&t.matches('[type=checkbox]'))er.textContent=''});
 wA.addEventListener('click',e=>{const t=e.target;
- const so=t.closest('[data-sso]');if(so){if(!AU.email)AU.email=so.dataset.sso==='Apple'?'you@icloud.com':'you@gmail.com';busy(so,'Connecting to '+so.dataset.sso);setTimeout(()=>{AU.step=AU.mode==='signup'?2:'done';drawAuth()},900);return}
- if(t.closest('[data-back]')){AU.step=AU.step===3?2:0;drawAuth();return}
+ const so=t.closest('[data-sso]');if(so){const P=so.dataset.sso,a=API(),tx=so.textContent;busy(so,'Connecting to '+P);
+  if(!a){if(!AU.email)AU.email=P==='Apple'?'you@icloud.com':'you@gmail.com';setTimeout(()=>{AU.step=AU.mode==='signup'?1:'done';drawAuth()},900);return}
+  a.signIn(P.toLowerCase()).then(r=>{if(!r.ok){so.disabled=false;so.textContent=tx;const er=$('#tErr');if(er)er.textContent=aErr(r);return}afterSign(r.data)});return}
+ const pv=t.closest('[data-pwv]');if(pv){const i=$('#tPw'),on=i.type==='password';i.type=on?'text':'password';pv.textContent=on?'Hide':'Show';pv.setAttribute('aria-pressed',on);pv.setAttribute('aria-label',on?'Hide password':'Show password');i.focus();return}
+ if(t.closest('[data-forgot]')){const em=$('#tEmail');if(em&&em.value.trim())AU.email=em.value.trim();AU.mode='login';AU.step='reset';drawAuth();return}
+ if(t.closest('[data-back]')){const s0=AU.step;if(s0===1&&AU.need){const a=API();if(a)a.signOut();AU.need=false}if(s0==='reset'||s0==='sent')AU.mode='login';AU.step=s0===3?2:0;drawAuth();return}
  const rs=t.closest('[data-resend]');if(rs){$('#tErr').textContent='A new code is on its way.';rs.disabled=true;return}
  const c=t.closest('[data-cc]');if(c){const k=c.dataset.cc,i=AU.sel.indexOf(k);if(i>=0)AU.sel.splice(i,1);else if(AU.sel.length>=2){$('#tErr').textContent='Free follows 2 countries. Pro follows 5, Pro+ as many as you like.';return}else AU.sel.push(k);$('#tErr').textContent='';wA.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',AU.sel.includes(b.dataset.cc)));return}
  if(t.closest('[data-skip]')){AU.sel=[];AU.step=3;drawAuth();return}
  if(t.closest('[data-next]')){AU.step=3;drawAuth();return}
  const g=t.closest('.tg');if(g){g.setAttribute('aria-checked',g.getAttribute('aria-checked')!=='true');return}
- if(t.closest('[data-done]')){AU.step='done';drawAuth();return}
- if(t.closest('[data-logout]')){AU.user=null;AU.plan=null;planUI();markSigned();AU.mode='login';AU.step=0;drawAuth();toast('Logged out. Your countries stay on this device until you log in again.',{ic:'info'});return}});
-const codeIns=()=>[...wA.querySelectorAll('#tCode input')];
-const codeDone=()=>{const ins=codeIns();if(ins.map(x=>x.value).join('').length<6||AU.checking)return;AU.checking=1;const er=$('#tErr');er.style.color='var(--dim)';er.innerHTML='<span class="spin" aria-hidden="true"></span>Checking';setTimeout(()=>{AU.checking=0;AU.step=AU.mode==='signup'?2:'done';drawAuth()},650)};
-wA.addEventListener('input',e=>{const t=e.target;if(!t.closest('#tCode'))return;const ins=codeIns(),i=ins.indexOf(t),v=t.value.replace(/\D/g,'');
- if(v.length>1){v.slice(0,6-i).split('').forEach((d,k)=>{if(ins[i+k])ins[i+k].value=d});ins[Math.min(5,i+v.length)].focus()}else{t.value=v;if(v&&i<5)ins[i+1].focus()}codeDone()});
-wA.addEventListener('keydown',e=>{const t=e.target;if(t.closest('#tCode')&&e.key==='Backspace'&&!t.value){const ins=codeIns(),i=ins.indexOf(t);if(i>0){ins[i-1].focus();ins[i-1].value=''}}});
-wA.addEventListener('paste',e=>{const t=e.target;if(!t.closest('#tCode'))return;const v=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);if(!v)return;e.preventDefault();const ins=codeIns();v.split('').forEach((d,k)=>{if(ins[k])ins[k].value=d});ins[Math.min(v.length,5)].focus();codeDone()});
+ const dn=t.closest('[data-done]');if(dn){const a=API();if(!a){AU.step='done';drawAuth();return}
+  const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'},wk=on('wk');busy(dn,'Saving');
+  Promise.all([...AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')})),wk!==!!AU.mkt?a.setMarketing(wk):null]).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
+ if(t.closest('[data-logout]')){const a=API();if(a)a.signOut();AU.user=null;AU.need=false;AU.plan=null;planUI();markSigned();AU.mode='login';AU.step=0;drawAuth();toast('Logged out. Your countries stay on this device until you log in again.',{ic:'info'});return}});
 let pendingTour=false;
-const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user={email:AU.email||'you@example.com'};if(first)fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
+/* metric events: someone reached the end of today's brief; someone arrived from a shared link */
+const caughtObs='IntersectionObserver' in window?new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;const a=API();if(a&&!AU.cu){AU.cu=1;a.track('caught_up',{cards:BRIEF.length,edition_date:CAP.toISOString().slice(0,10)})}}):null;
+const watchCaught=()=>{if(caughtObs)document.querySelectorAll('.caught,.nfoot').forEach(x=>caughtObs.observe(x))};if(API()&&caughtObs){const cuT=setInterval(()=>{if(AU.cu)clearInterval(cuT);else watchCaught()},3000)}
+{const q=new URLSearchParams(location.search),rf=q.get('ref')||'',a=API();if(a&&/^share/.test(rf))a.track('share_landing',{channel:q.get('ch')||rf.replace(/^share[_-]?/,'')||'link'})}
+{const a=API();if(a)a.session().then(r=>{if(!r.ok)return;applySess(r.data);if(AU.need&&/^#(signup|login)$/.test(location.hash)){AU.mode='signup';AU.step=1;drawAuth()}})}
+const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user=AU.user||{email:AU.email||'you@example.com'};if(first&&!API())fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
  let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
  pendingTour=HK.cabin&&(first||!seen);if(!HK.cabin)$('#listP').innerHTML=paperHTML();location.hash=HK.cabin?'window':'list';
- setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(c=>NM[c]).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
+ setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(c=>NM[c]).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.nick||AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
 /* onboarding: five notes that point at the real controls, never a modal */
 const TOUR=[{v:'window',k:'window',h:'This is the window',p:()=>`Pins are today's verified changes. Tap ${esc(S[KY].lb)} to see who reported it: ${S[KY].n} outlets, each with a link.`},
  {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
@@ -2339,15 +2410,18 @@ const cabinMode=()=>HK.mode?HK.mode():'list';
 const folTarget=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn){const f=vis($('#follow'))&&$('#follow');if(f)return f}return[...$$('.rail .key[data-v=board]'),...$$('.tabs .key[data-v=board]'),$('#accBtn'),$('#suBtn')].find(e=>vis(e))||null};
 const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.key[data-v=board]').forEach(k=>{let b=k.querySelector('.bdg');if(!b){b=document.createElement('span');b.className='bdg';b.setAttribute('aria-label','new in Following');k.append(b)}b.textContent=(+b.textContent||0)+1})};
 /* following */
+/* the real follow list: changes on screen at once, then on the server; put back if the server says no */
+const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();HK.refreshCard&&HK.refreshCard();
+ toast(r.code==='limit'?`That is the most your plan follows${r.limit?`, ${r.limit} countries`:''}. Unfollow one first, or see plans.`:`Could not ${add?'follow':'unfollow'} ${NM[cc]}. ${aErr(r)}`,{ic:r.code==='limit'?'lock':'info',link:r.code==='limit'?['See plans','#plans']:null})})};
 const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
  if(fol.length>=lim){shake(from);toast(AU.plan==='pro'?`Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.`:`Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.`,{ic:'lock',link:['See plans','#plans'],ms:7000});return}
- fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();
+ fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
  const onB=cabinMode()==='cabin'&&view==='board';
  toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${AU.plan==='plus'?100:AU.plan?20:5} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
-const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;const row=$(`#follow .row3[data-cc="${cc}"]`);
+const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;syncFol(cc,false);const row=$(`#follow .row3[data-cc="${cc}"]`);
  const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();HK.refreshCard&&HK.refreshCard()};
  if(row&&!RM&&vis(row)){row.classList.add('gone');setTimeout(done,220)}else done();
- if(!quiet)toast(`Unfollowed ${NM[cc]}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(fol.length>=LIM()){toast('Your list is full again. Unfollow another country first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard()}})};
+ if(!quiet)toast(`Unfollowed ${NM[cc]}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(fol.length>=LIM()){toast('Your list is full again. Unfollow another country first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();syncFol(cc,true)}})};
 /* hiding a topic takes it off the brief, the paper and the globe */
 const topicT=t=>{const k=t.dataset.topic,on=!hid.has(k),nm=t.textContent.trim();if(on)hid.add(k);else hid.delete(k);$$(`[data-topic="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',on));drawBrief();if(typeof tickAll==='function')tickAll();window.dispatchEvent(new Event('wwp-range'));
  const n=S.filter(s=>s.topic===k&&recent(s)).length;
@@ -2429,27 +2503,28 @@ $('#wShelf').addEventListener('click',e=>{const a=e.target.closest('[data-share-
  const f=e.target.closest('[data-fb]');if(f)fbOpen(f.dataset.fb,shI)});
 
 /* add a source, report a mistake, talk to us: a short form, then a clear receipt */
-const FBK={src:{h:'Add a source',p:'Paste a link to another outlet\'s report of this event. We check that it reports the same event; if it holds up, it counts toward verification and earns you a contributor badge.',b:'Send for checking'},
- bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'},
- team:{h:'Talk to us about Team',p:'Seats for a newsroom, desk or lab, one shared country list and team alerts. A person replies within a working day.',b:'Send'}};
-const BADS=['Wrong place','Wrong topic','Wrong outlet count','Not the same event','Something else'];
+const FBK={src:{h:'Add a source',p:'Paste a link to another outlet\'s report of this event. We check that it reports the same event; if it holds up, it counts toward verification and toward your contributor badge.',b:'Send for checking'},
+ bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'}};
+const BADS=['Wrong country','Wrong place','Wrong topic','Facts are wrong','Same story twice','Something else'],BADK=['wrong_country','wrong_place','wrong_topic','wrong_facts','duplicate','other'];
 let fbK='src';
 const fbOpen=(k,i)=>{fbK=k;const K=FBK[k],ids=[...BRIEF,...EXTRA,...WAIT].map(s=>S.indexOf(s)),cur=i>=0?i:shI;if(!ids.includes(cur))ids.unshift(cur);
  const story=`<div class="fg"><label for="fbS">Story</label><select id="fbS">${ids.map(j=>`<option value="${j}"${j===cur?' selected':''}>${esc(S[j].place)}: ${esc(S[j].h)}</option>`).join('')}</select></div>`;
- $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='team'?`<div class="fg2"><div class="fg"><label for="fbN">Your name</label><input id="fbN" autocomplete="name"></div><div class="fg"><label for="fbE">Work email</label><input id="fbE" type="email" inputmode="email" autocomplete="email" placeholder="name@newsroom.org"></div></div><div class="fg"><label for="fbZ">Team size</label><select id="fbZ"><option>2 to 5 people</option><option>6 to 20 people</option><option>More than 20</option></select></div><div class="fg"><label for="fbM">What would you use it for? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`
- :k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
+ $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
  :`${story}<div class="fg"><span class="fl">What is wrong</span><div class="chips" id="fbR" role="group" aria-label="What is wrong">${BADS.map(b=>`<button type="button" class="chip" aria-pressed="false">${b}</button>`).join('')}</div></div><div class="fg"><label for="fbM">What should it say? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`}<div class="err" id="fbErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button class="tbtn solid" type="submit">${K.b}</button></div></form>`;sheetOpen('#fbOv')};
 $('#fbOv').addEventListener('click',e=>{const c=e.target.closest('#fbR .chip');if(c){$$('#fbR .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#fbErr').textContent=''}});
 $('#fbOv').addEventListener('input',()=>{const er=$('#fbErr');if(er)er.textContent=''});
 $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr');let msg='',f=null;
  if(fbK==='src'){const u=$('#fbU').value.trim();f=$('#fbU');if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(u))msg='Paste a full link that starts with https://';else if(/wewantpeace\.live/i.test(u))msg='That is our own page. Paste the outlet\'s report instead.'}
  else if(fbK==='bad'){if(!$('#fbR [aria-pressed=true]')){msg='Pick what is wrong.';f=$('#fbR .chip')}}
- else{if(!$('#fbN').value.trim()){msg='Add your name.';f=$('#fbN')}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#fbE').value.trim())){msg='Enter a work email like name@newsroom.org.';f=$('#fbE')}}
  if(msg){er.textContent=msg;if(f){f.focus();shake(f)}return}
  const sel=$('#fbS'),s=sel?S[+sel.value]:null;let host='that outlet';if(fbK==='src')try{host=new URL($('#fbU').value.trim()).hostname.replace(/^www\./,'')}catch(x){}
- busy(e.target.querySelector('[type=submit]'),'Sending');
- setTimeout(()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='src'?'Link sent for checking':fbK==='bad'?'Report sent':'Message sent'}</h2><p class="fbp">${fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and you get a contributor badge. You hear back within an hour.`:fbK==='bad'?`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time, and you get a note.`:'A person replies by email within a working day.'}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
-  toast(fbK==='src'?'Link sent. We check it within an hour.':fbK==='bad'?'Report sent. A person reviews it.':'Message sent. We reply within a working day.',{ic:'ok'})},800)});
+ const sb=e.target.querySelector('[type=submit]'),t0=sb.textContent,undo=()=>{sb.disabled=false;sb.textContent=t0};busy(sb,'Sending');
+ const fin=()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='src'?'Link sent for checking':'Report sent'}</h2><p class="fbp">${fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and counts toward your contributor badge.`:`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time.`}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
+  toast(fbK==='src'?'Link sent for checking.':'Report sent. A person reviews it.',{ic:'ok'})};
+ const a=API();if(!a){setTimeout(fin,800);return}
+ if(!AU.user){undo();er.innerHTML='Log in to send this; it keeps spam out. <a href="#login">Log in</a>';return}
+ const note=$('#fbM').value.trim(),ki=[...document.querySelectorAll('#fbR .chip')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
+ (fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
 
 /* checkout and plan management; no card is ever asked for in the prototype */
 const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},plus:{m:'9.99',y:'89.99',l:'199.99'}};
@@ -2461,8 +2536,10 @@ const drawBuy=()=>{const nm=byK==='pro'?'Pro':'Pro+',p=PRC[byK][byC],per=byC==='
  $('#byC').innerHTML=`<h2 id="byH">${trial()?'Try Pro free for 7 days':'Choose '+nm}</h2><div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span>${[['m','Monthly'],['y','Yearly'],['l','Lifetime']].map(([c,n])=>`<button data-c="${c}" aria-pressed="${c===byC}">${n}</button>`).join('')}</div>
 <div class="byr"><div class="byp"><b class="num roll"><span>$${p}</span></b><span>${per}</span></div><div class="byt">${trial()?`<b>Today: $0.00</b><span>Then $${p} ${per} from ${D_T7}. Cancel before then and you pay nothing; we remind you on 16 December.</span>`:byC==='l'?`<b>Today: $${p}</b><span>One payment, no renewals.</span>`:`<b>Today: $${p}</b><span>Renews on ${byC==='m'?D_M1:D_Y1}. Cancel any time.</span>`}</div></div>
 <ul class="byg">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col"><button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-pay="play">Pay with Google Play, in the app</button></div><p class="fbp sm">Prototype: no payment is taken and no card is asked for. In the real service the web opens the payment page and the app opens Google Play.</p>`;requestAnimationFrame(byKnob)};
-const buy=k=>{if(!AU.user){location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}byK=k;byC=bill;drawBuy();sheetOpen('#buyOv')};
-const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}drawManage();sheetOpen('#buyOv')};
+const buy=k=>{if(!AU.user){location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}
+ const a=API();if(a){a.checkout(k,bill).then(r=>{if(r.ok)return;if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
+ byK=k;byC=bill;drawBuy();sheetOpen('#buyOv')};
+const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}const a=API();if(a){a.manage();return}drawManage();sheetOpen('#buyOv')};
 const drawManage=conf=>{const nm=PLN(),p=PRC[AU.plan][AU.cycle],per=AU.cycle==='m'?'a month':'a year';
  $('#byC').innerHTML=conf?`<h2 id="byH">Cancel ${nm}?</h2><p class="fbp">You keep ${nm} until ${D_T7}. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history. Your list stays; countries past the first 2 pause, and come back if you return.</p><div class="fba"><button class="tbtn" data-m="keep">Keep ${nm}</button><button class="tbtn danger" data-m="cancel">Cancel ${nm}</button></div>`
  :`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${nm}</b><span>${AU.cycle==='l'?'for life':AU.cycle==='y'?'yearly':'monthly'}</span></div><div class="byt">${AU.cycle==='l'?'<b>Paid once</b><span>No renewals.</span>':AU.cancel?`<b>Ends on ${D_T7}</b><span>Cancelled. You keep ${nm} until then.</span>`:AU.trialUsed&&AU.plan==='pro'?`<b>Free until ${D_T7}</b><span>Then $${p} ${per}.</span>`:`<b>Renews on 11 January</b><span>$${p} ${per}.</span>`}</div></div><div class="fba col">${AU.cycle==='l'?'':AU.cancel?`<button class="tbtn solid" data-m="restart">Keep ${nm} after all</button>`:`<button class="tbtn" data-m="ask">Cancel ${nm}</button>`}<button class="tbtn" data-x>Close</button></div><p class="fbp sm">On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.</p>`};
@@ -2475,10 +2552,13 @@ $('#buyOv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if
    toast(`Welcome to ${nm}. ${byK==='pro'?'You can follow 5 countries now.':'Follow as many countries as you like.'}`,{ic:'ok'})},1600);return}
  const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m,nm=PLN();
  if(k==='ask')drawManage(1);else if(k==='keep')drawManage();else if(k==='cancel'){AU.cancel=1;drawManage();toast(`${nm} cancelled. It stays on until ${D_T7}, and nothing more is charged.`,{ic:'info'})}else if(k==='restart'){AU.cancel=0;drawManage();toast(`${nm} continues. Nothing changes.`,{ic:'ok'})}});
-const restore=b=>{if(b.disabled)return;const t=b.textContent;busy(b,'Checking');setTimeout(()=>{b.disabled=false;b.textContent=t;
+const restore=b=>{if(b.disabled)return;const t=b.textContent,a=API();busy(b,'Checking');
+ if(a&&AU.user){a.restore().then(r=>{if(!r.ok){b.disabled=false;b.textContent=t;toast(aErr(r),{ic:'info'});return}applySess(r.data);restoreSay(b,t)});return}
+ setTimeout(()=>restoreSay(b,t),900)};
+const restoreSay=(b,t)=>{{b.disabled=false;b.textContent=t;
  if(!AU.user)toast('Log in first, then restore. Purchases belong to your account.',{ic:'info',link:['Log in','#login']});
  else if(AU.plan)toast(`${PLN()} is active on ${AU.user.email}. Nothing to restore.`,{ic:'ok'});
- else toast(`No purchases found for ${AU.user.email}. Bought in the app? Restore on that phone, signed in to the same Google account.`,{ic:'info',ms:7500})},900)};
+ else toast(`No purchases found for ${AU.user.email}. Bought in the app? Open the app on that phone and log in to this same account.`,{ic:'info',ms:7500})}};
 /* what a plan unlocks shows up everywhere at once */
 const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refreshCard&&HK.refreshCard();
  const set=(q,v)=>{const e=$(q);if(e)e.textContent=v};
