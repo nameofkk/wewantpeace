@@ -193,6 +193,40 @@
   animation: ticker-scroll 30s linear infinite;
 }
 
+/* ── 실시간 띠 (개편 시안 상단 "Live" 띠, components/ui/live-strip.tsx) ── */
+.live-strip {
+  --ls-ink: #e9eef5; --ls-dim: rgba(233,238,245,.66); --ls-faint: rgba(233,238,245,.42);
+  --ls-line: rgba(233,238,245,.12); --ls-line2: rgba(233,238,245,.22); --ls-ease: #5fd39a;
+  display: flex; align-items: center; height: 32px; margin: 6px 12px; padding: 0 2px 0 10px;
+  border-radius: 9px; overflow: hidden; color: var(--ls-dim);
+  background: linear-gradient(#020408, #070b12);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.9), inset 0 0 0 1px rgba(233,238,245,.07), 0 1px 0 rgba(233,238,245,.05);
+}
+html.light .live-strip {
+  --ls-ink: #0f172a; --ls-dim: #475569; --ls-faint: #64748b; --ls-line: rgba(15,23,42,.12); --ls-line2: rgba(15,23,42,.22); --ls-ease: #15803d;
+  background: linear-gradient(#e6eaf0, #f3f5f8);
+  box-shadow: inset 0 1px 3px rgba(15,23,42,.2), inset 0 0 0 1px rgba(15,23,42,.08);
+}
+.live-strip__head { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 18px; padding-right: 10px; border-right: 1px solid var(--ls-line); font-size: 12px; font-weight: 600; color: var(--ls-ink); }
+.live-strip__led { width: 6px; height: 6px; border-radius: 50%; background: var(--ls-ease); box-shadow: 0 0 6px var(--ls-ease); }
+.live-strip__view { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent); }
+.live-strip__track { display: flex; width: max-content; height: 100%; animation: ticker-scroll 80s linear infinite; }
+.live-strip:hover .live-strip__track, .live-strip:focus-within .live-strip__track { animation-play-state: paused; }
+.live-strip__item { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 0 12px; font-size: 12.5px; white-space: nowrap; color: var(--ls-dim); }
+.live-strip__item::after { content: ""; position: absolute; right: 0; top: 9px; bottom: 9px; width: 1px; background: var(--ls-line); }
+.live-strip__item:hover, .live-strip__item:focus-visible { color: var(--ls-ink); }
+.live-strip__item b { font-weight: 600; color: var(--ls-ink); }
+.live-strip__time { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ls-faint); }
+.live-strip__tag { font-style: normal; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--ls-line2); color: var(--ls-ink); }
+.live-strip__tag.is-quiet { border-style: dashed; color: var(--ls-dim); }
+.live-strip.is-still .live-strip__track { animation: none; width: 100%; }
+.live-strip.is-still .live-strip__item { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+.live-strip.is-still .live-strip__item.is-on { opacity: 1; }
+.live-strip.is-still .live-strip__item::after { display: none; }
+@media (min-width: 768px) { .live-strip { height: 34px; margin: 8px 16px; } .live-strip__item { font-size: 13px; padding: 0 14px; } }
+
 /* ── 카드 stagger slide-up ─────────────────────────── */
 @keyframes slide-up {
   from { opacity: 0; transform: translateY(14px); }
