@@ -1,4 +1,4 @@
-"""유저 메일 수신거부 — 원클릭 헤더(RFC 8058)·원클릭 주소·체험 메일 발송 경로."""
+"""유저 메일 수신거부: 원클릭 헤더(RFC 8058)·원클릭 주소·체험 메일 발송 경로."""
 import uuid
 from datetime import datetime, timezone
 from unittest.mock import patch
