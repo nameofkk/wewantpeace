@@ -454,10 +454,10 @@ body.reading .hud{display:none!important}
 .tsteps li.dn i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tfree{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
 .tfree b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
-.tfree ul{margin:0;padding-left:1.05em;display:grid;gap:4px}
+.tfree ul{margin:0;padding-left:1.05em;display:grid;gap:4px;list-style:disc}
 .tmain{position:relative;padding:34px 44px 30px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
-.tstage.boot{animation:boot .3s ease-out both}
-@keyframes boot{0%{opacity:0;transform:scaleY(.03)}35%{opacity:1;transform:scaleY(.03)}100%{opacity:1;transform:none}}
+.tstage.boot{animation:boot .16s ease-out both}
+@keyframes boot{from{opacity:0}to{opacity:1}}
 .tmain h3{font:400 34px/1.08 var(--head);letter-spacing:-.015em;margin:0 0 8px}
 .tmain p{color:var(--dim);margin:0 0 20px;font-size:15px}
 .tmain p b{color:var(--ink);font-weight:500}
@@ -617,8 +617,40 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .mth .sev.pv i{background:rgba(21,24,28,.05)!important}
 .mth .sevk .skr>span:last-child{display:block;line-height:1.35}
 .mth .sevk .skr>b{color:var(--ink);font-weight:600}
-#authOv .ovb{width:min(1040px,100%);padding:0;border:0;background:none}
-#authOv .wall{width:auto;height:auto}
+/* HANDHELD TABLET: sign up and log in happen on a rugged tablet you lift into your hands. Refs: ISS crew reading procedures on tablets
+   held in both hands (NASA iss071e318564, iss075e0105380, iss071e547737), barcode inventory labels on every item; field rugged tablets:
+   rubber corner bumpers screwed to the housing, molded front keys, a tether eyelet. The camera stays where it is: the tablet rises from
+   below in one move, tilting up to face you, and the cabin behind falls out of focus. Lamp up and to the left, as everywhere. */
+#tab{position:fixed;inset:0;z-index:7;overflow:hidden;visibility:hidden;pointer-events:none;perspective:1700px;perspective-origin:50% 120%;transition:visibility 0s .36s}
+#tab.on{visibility:visible;pointer-events:auto;transition:none}
+.tdim{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 58%,rgba(2,4,8,.4),rgba(2,4,8,.8));opacity:0;transition:opacity .3s}
+#tab.on .tdim{opacity:1;transition:opacity .45s}
+@media (pointer:fine){.tdim{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}}
+#tHold{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translateY(var(--drop,100vh)) rotateX(24deg);transition:transform .34s cubic-bezier(.55,0,.8,.25);will-change:transform}
+#tab.on #tHold{transform:none;transition:transform .5s cubic-bezier(.16,.84,.26,1)}
+.tsc{position:absolute;left:0;top:0;transform-origin:0 0}
+.tdev{position:relative;z-index:1;border-radius:var(--r,34px);padding:var(--bt) var(--bl) var(--bb);background:
+  var(--tx-scratch2) 0 0/400px,var(--tx-grain) 0 0/256px,
+  radial-gradient(110% 80% at 0 0,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),
+  radial-gradient(30% 22% at 50% 100%,rgba(255,255,255,.035),rgba(255,255,255,0)),
+  linear-gradient(158deg,#30353c,#23272c 45%,#191c20);
+ box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.14),inset -1px -1.5px 0 rgba(0,0,0,.55),0 2px 0 #0a0c0e,0 36px 70px -12px rgba(0,0,0,.72),0 12px 26px rgba(0,0,0,.45)}
+.tdev::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--r,34px) - 6px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.42),0 1px 0 1px rgba(255,255,255,.04)}
+#tGlass{position:relative;border-radius:10px;overflow:hidden;background:#030507;box-shadow:0 0 0 2px #08090b,0 -2px 0 2px rgba(0,0,0,.6),0 2px 0 2px rgba(255,255,255,.075)}
+#tGlass::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:var(--tx-print) 1% 104%/240px 150px no-repeat,var(--tx-print) 99% 102%/220px 140px no-repeat,var(--tx-dustg) 0 0/512px;opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 18px -12px rgba(0,0,0,.9)}
+.trefl{position:absolute;inset:-25% -10%;z-index:3;pointer-events:none;background:linear-gradient(114deg,rgba(255,255,255,.07),rgba(255,255,255,.022) 20%,rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.026) 73%,rgba(255,255,255,0) 81%);transform:translate(-14%,12%);transition:transform .34s}
+#tab.on .trefl{transform:none;transition:transform .9s cubic-bezier(.16,.84,.26,1)}
+.tdeco,.hand{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.tdeco{z-index:2}.hand{z-index:3;will-change:transform}
+/* idle hands: the grip shifts a hair now and then, and every few seconds a thumb lifts and resettles, as a held tablet never sits dead still */
+#tab.on #hL{animation:fidL 9s ease-in-out infinite}#tab.on #hR{animation:fidR 10.4s ease-in-out -4.1s infinite}
+@keyframes fidL{0%,58%,100%{transform:none}18%{transform:translate(.8px,-1.4px) rotate(-.3deg)}40%{transform:translate(-.4px,.6px) rotate(.15deg)}63%{transform:translate(1.6px,-2.6px) rotate(-.7deg)}68%{transform:translate(.3px,-.4px) rotate(-.1deg)}85%{transform:translate(-.5px,.8px) rotate(.2deg)}}
+@keyframes fidR{0%,52%,100%{transform:none}20%{transform:translate(-.7px,-1.2px) rotate(.28deg)}38%{transform:translate(.4px,.7px) rotate(-.14deg)}57%{transform:translate(-1.7px,-2.4px) rotate(.65deg)}62%{transform:translate(-.2px,-.5px) rotate(.1deg)}82%{transform:translate(.5px,.6px) rotate(-.18deg)}}
+#tab .term.n .fld2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tab .term.n .fld2>.tbtn{grid-column:1/-1}#tab .term.n .cty{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab .term.hw{border:0;border-radius:0;background:radial-gradient(130% 100% at 50% 0,#0b1017,#05080d 70%);box-shadow:none}
+#tab .term.hw::before,#tab .term .scan,#tab .tscr::after{display:none}
+#tab .term.m{border-radius:0;padding:10px}
+@media (prefers-reduced-motion:reduce){#tab,#tab .tdim,#tHold,#tab.on #tHold,.trefl,#tab.on .trefl{transition:none;transform:none}#tab.on #hL,#tab.on #hR{animation:none}}
 
 /* the paper: the same brief, printed. Built from newspaper conventions: newsprint stock, a blackletter
    nameplate between two ears, a folio line, a six-column grid with column rules, kicker, headline, deck,
@@ -1944,7 +1976,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 <div class="ov" id="buyOv" role="dialog" aria-labelledby="byH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="byC"></div></div></div>
 <div id="toast" aria-live="polite"></div>
 
-<div class="ov" id="authOv" role="dialog" aria-label="Account"><div class="ovb"><button class="x" data-close aria-label="Close">×</button></div></div>
+<div id="tab" role="dialog" aria-modal="true" aria-label="Account"><div class="tdim"></div><div id="tHold"><div class="tsc" id="tSc"><div class="tdev" id="tDev"><div id="tGlass"><i class="trefl"></i></div></div><svg class="tdeco" id="tDeco" aria-hidden="true"></svg><svg class="hand" id="hL" aria-hidden="true"></svg><svg class="hand" id="hR" aria-hidden="true"></svg></div></div></div>
 
 <section id="list" aria-label="Today's brief, list view">
  <p class="why" id="listWhy">Showing the list view.</p>
@@ -2314,8 +2346,155 @@ const drawAuth=(boot=true)=>{clearInterval(AU.timer);const m=AU.mode,st=AU.step,
  const g=stg();g.innerHTML=h;if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
  if(st==='done'){const run=++AU.run;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=g.querySelector('.gbar');b&&b.classList.add('go')}));setTimeout(()=>{if(run===AU.run)finishAuth()},1150)}
  focusAuth()};
-const focusAuth=()=>{if(!(HK.still?HK.still():$('#authOv').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
+const focusAuth=()=>{if(!(HK.still?HK.still():$('#tab').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
 const wA=$('#wAuth');
+/* THE TABLET YOU HOLD. Laid out for the screen each time it comes up. Its parts are drawn in screen space, so the lamp stays up and to the
+   left on every bumper, key and screw, and the two gloved hands are mirror images in shape only. Hands show when there is room for them. */
+const TB={el:$('#tab'),hold:$('#tHold'),sc:$('#tSc'),dev:$('#tDev'),gl:$('#tGlass'),deco:$('#tDeco'),hl:$('#hL'),hr:$('#hR'),key:''};TB.gl.append(wA);
+const tRnd=k=>{let q=k;return()=>(q=q*16807%2147483647)/2147483647},f1=v=>Math.round(v*10)/10,pt=p=>f1(p[0])+','+f1(p[1]);
+/* smooth curves through points (Catmull-Rom), closed or open */
+const crv=P=>{const n=P.length;let d='M'+pt(P[0]);for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];d+=`C${pt([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${pt([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])} ${pt(c)}`}return d+'Z'};
+const opn=P=>{const n=P.length;let d='M'+pt(P[0]);for(let i=0;i<n-1;i++){const a=P[Math.max(i-1,0)],b=P[i],c=P[i+1],e=P[Math.min(i+2,n-1)];d+=`C${pt([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${pt([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])} ${pt(c)}`}return d};
+/* a rubber corner bumper: wraps the corner, one arm along each edge, stops short of the glass */
+const tBump=(W,H,g,sx,sy)=>{const X=v=>f1(sx>0?v:W-v),Y=v=>f1(sy>0?v:H-v),ty=sy>0?g.it:g.ib,R=g.r+g.o,sw=sx*sy>0?1:0,{o,L,ia,r}=g;
+ return`M${X(-o)},${Y(L)}L${X(-o)},${Y(r)}A${R},${R} 0 0 ${sw} ${X(r)},${Y(-o)}L${X(L)},${Y(-o)}Q${X(L+4)},${Y(-o)} ${X(L+3)},${Y(4)}L${X(L-1)},${Y(ty-3)}Q${X(L-2)},${Y(ty)} ${X(L-6)},${Y(ty)}L${X(ia+10)},${Y(ty)}Q${X(ia)},${Y(ty)} ${X(ia)},${Y(ty+10)}L${X(ia)},${Y(L-6)}Q${X(ia)},${Y(L-2)} ${X(ia-3)},${Y(L-1)}L${X(4)},${Y(L+3)}Q${X(-o)},${Y(L+4)} ${X(-o)},${Y(L)}Z`};
+const tLabel=()=>{const R=tRnd(23);let b='',x=7;while(x<86){const w=R()<.5?1:R()<.7?2:3;b+=`<rect x="${x}" y="4.5" width="${w}" height="13"/>`;x+=w+(R()<.5?1:2)}
+ return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="152" height="24"><defs><radialGradient id="g" r=".8"><stop offset=".55" stop-color="#e8e5db"/><stop offset="1" stop-color="#cbc6b6"/></radialGradient></defs><rect width="152" height="24" rx="1.5" fill="url(#g)"/><g fill="#1c1e21">${b}</g><text x="7" y="22" font-family="monospace" font-size="3.6" fill="#3a3c3f">4 0 5 1 1 7 7 0 2</text><text x="93" y="10" font-family="Arial,sans-serif" font-weight="700" font-size="6.3" fill="#202225">CABIN TAB 02</text><text x="93" y="17.6" font-family="monospace" font-size="5.2" fill="#3a3c3f">S/N 0451-1770</text></svg>`)};
+const tDeco=(W,H,g,m,big)=>{const R=tRnd(7),sr=m?3.4:5.6;let s=`<defs><radialGradient id="tdB" cx=".3" cy=".26" r=".95"><stop offset="0" stop-color="#2e3236"/><stop offset=".55" stop-color="#17191c"/><stop offset="1" stop-color="#0e1012"/></radialGradient>
+<radialGradient id="tdS" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#c3c8ce"/><stop offset=".45" stop-color="#7c838b"/><stop offset="1" stop-color="#30353a"/></radialGradient>
+<radialGradient id="tdL" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#3d3466"/><stop offset=".6" stop-color="#121022"/><stop offset="1" stop-color="#050508"/></radialGradient>
+<linearGradient id="tdK" x2="0" y2="1"><stop offset="0" stop-color="#2c2f34"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+<linearGradient id="tdM" x2="1" y2="1"><stop offset="0" stop-color="#e3e6ea"/><stop offset=".5" stop-color="#8b9198"/><stop offset="1" stop-color="#3b4046"/></linearGradient>
+<pattern id="tdR" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="2" fill="rgba(0,0,0,.34)"/><rect y="2" width="5" height=".7" fill="rgba(255,255,255,.05)"/></pattern>
+<filter id="tdF" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${m?1.4:2.4}"/></filter></defs>`;
+ const base={'1,1':180,'-1,1':270,'-1,-1':0,'1,-1':90};
+ for(const[sx,sy]of[[1,1],[-1,1],[1,-1],[-1,-1]]){const d=tBump(W,H,g,sx,sy);
+  /* contact shadow on the housing, a lit rim on the upper left, a dark rim on the lower right, the molded rubber, its grip ribs */
+  s+=`<path d="${d}" fill="#000" opacity=".6" filter="url(#tdF)" transform="translate(1.5,2.5)"/><path d="${d}" fill="rgba(255,255,255,.17)" transform="translate(-.8,-.8)"/><path d="${d}" fill="#050607" transform="translate(.6,1)"/><path d="${d}" fill="url(#tdB)"/><path d="${d}" fill="url(#tdR)" opacity=".7"/>`;
+  const cx=f1(sx>0?g.sc:W-g.sc),cy=f1(sy>0?g.sc:H-g.sc),a=Math.round(R()*90);
+  s+=`<circle cx="${cx}" cy="${cy}" r="${sr+1.6}" fill="#07080a"/><circle cx="${cx}" cy="${cy}" r="${sr}" fill="url(#tdS)"/><path d="M${-sr*.62},0H${sr*.62}M0,${-sr*.62}V${sr*.62}" transform="translate(${cx},${cy}) rotate(${a})" stroke="#16191c" stroke-width="${m?1:1.5}" stroke-linecap="round"/><path d="M${f1(-sr*.85)},${f1(-sr*.3)}A${sr*.9},${sr*.9} 0 0 1 ${f1(-sr*.25)},${f1(-sr*.85)}" transform="translate(${cx},${cy}) rotate(${a+40})" stroke="rgba(255,255,255,.4)" stroke-width=".7" fill="none"/>`;
+  /* scuffs where the rubber has been knocked: lighter, along the outer corner; the bottom corners take more */
+  const ox=sx>0?g.r:W-g.r,oy=sy>0?g.r:H-g.r,n=sy<0?7:3;for(let i=0;i<n;i++){const t=(base[sx+','+sy]+8+R()*74)*Math.PI/180,t2=t+(3+R()*8)*Math.PI/180,rr=g.r+g.o-1.6-R()*3.2;
+   s+=`<path d="M${f1(ox+rr*Math.cos(t))},${f1(oy+rr*Math.sin(t))}A${f1(rr)},${f1(rr)} 0 0 1 ${f1(ox+rr*Math.cos(t2))},${f1(oy+rr*Math.sin(t2))}" stroke="rgba(196,202,208,${(.1+R()*.12).toFixed(2)})" stroke-width="${(m?.8:1)+R()*1.4}" stroke-linecap="round" fill="none"/>`}}
+ /* top bezel: front camera, light sensor, charge light */
+ const cy0=f1(g.bt/2),cl=m?4.2:6.4;
+ s+=`<circle cx="${W/2}" cy="${cy0}" r="${cl}" fill="#08090b" stroke="rgba(255,255,255,.08)" stroke-width=".8"/><circle cx="${W/2}" cy="${cy0}" r="${f1(cl*.56)}" fill="url(#tdL)"/><circle cx="${f1(W/2-cl*.2)}" cy="${f1(g.bt/2-cl*.22)}" r="${m?.6:.9}" fill="rgba(255,255,255,.8)"/><circle cx="${W/2-(m?14:26)}" cy="${cy0}" r="${m?1.5:2.3}" fill="#191b21"/>`;
+ const lx=W-g.bl-(m?26:74);s+=`<circle cx="${lx}" cy="${cy0}" r="${m?5:7}" fill="rgba(110,235,165,.16)"/><circle cx="${lx}" cy="${cy0}" r="${m?1.6:2.1}" fill="#a6f5c6"/>`;
+ if(!m){s+=`<path d="M${lx+12},${g.bt/2-3}h11v6h-11z M${lx+23},${g.bt/2-1.4}h1.4v2.8h-1.4" fill="none" stroke="rgba(220,226,232,.45)" stroke-width=".9"/><rect x="${lx+13.2}" y="${g.bt/2-1.8}" width="6.5" height="3.6" fill="rgba(220,226,232,.45)"/>`;
+  /* inventory label, a little grubby at the edges, top corner lifting */
+  const bx=g.L+34,by=f1((g.bt-24)/2);s+=`<image href="${tLabel()}" x="${bx}" y="${by}" width="152" height="24" opacity=".93"/><rect x="${bx}" y="${by}" width="152" height="24" rx="1.5" fill="none" stroke="rgba(70,62,48,.32)" stroke-width="1.4"/><path d="M${bx+143},${by}L${bx+152},${by}L${bx+152},${by+9}Z" fill="#15181b"/><path d="M${bx+143},${by}L${bx+152},${by+9}L${bx+146.5},${by+7}Z" fill="#f4f2ec"/><path d="M${bx+143},${by}L${bx+152},${by+9}" stroke="rgba(0,0,0,.25)" stroke-width=".6"/>`;
+  /* molded front keys, the middle polished by thumbs */
+  const ky=H-g.bb/2,IC=[(x,y)=>`M${x+2.6},${y-4}L${x-2},${y}L${x+2.6},${y+4}`,(x,y)=>`M${x+3.6},${y}A3.6,3.6 0 1 1 ${x+3.59},${y-.1}`,(x,y)=>`M${x-2.9},${y-2.6}A4,4 0 1 0 ${x+2.9},${y-2.6}M${x},${y-5}V${y-.6}`];
+  [-64,0,64].forEach((dx,i)=>{const x=W/2+dx-23,y=ky-9;s+=`<rect x="${x-.8}" y="${y-.8}" width="46" height="18" rx="9" fill="rgba(255,255,255,.13)"/><rect x="${x+.6}" y="${y+1}" width="46" height="18" rx="9" fill="#060708"/><rect x="${x}" y="${y}" width="46" height="18" rx="9" fill="url(#tdK)"/><ellipse cx="${x+23}" cy="${y+7.5}" rx="13" ry="5" fill="rgba(255,255,255,.06)"/><path d="${IC[i](x+23,y+9)}" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="1.4" stroke-linecap="round" transform="translate(.5,.6)"/><path d="${IC[i](x+23,y+9)}" fill="none" stroke="rgba(214,220,227,.5)" stroke-width="1.3" stroke-linecap="round"/>`})}
+ /* moulded rubber grips on the side bezels, where the thumbs rest: ribbed, the ribs rubbed smooth under the thumb */
+ if(big&&g.yg){const h=g.hs||1,pw=g.bl-24,py=f1(g.yg-190*h),ph=f1(320*h);s+=`<defs><pattern id="tdG" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="2.4" fill="rgba(0,0,0,.5)"/><rect y="2.4" width="8" height=".7" fill="rgba(255,255,255,.055)"/></pattern><radialGradient id="tdW"><stop offset="0" stop-color="#1a1e23"/><stop offset=".6" stop-color="#1a1e23" stop-opacity=".6"/><stop offset="1" stop-color="#1a1e23" stop-opacity="0"/></radialGradient></defs>`;
+  for(const sx of[1,-1]){const px=sx>0?12:W-12-pw,tx=f1(sx>0?68*h:W-68*h),ty=f1(g.yg-92*h);
+   s+=`<rect x="${px-.8}" y="${py-.8}" width="${pw}" height="${ph}" rx="9" fill="rgba(255,255,255,.1)"/><rect x="${px+1}" y="${py+1.6}" width="${pw}" height="${ph}" rx="9" fill="#040506"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="9" fill="#15181c"/><rect x="${px+5}" y="${py+6}" width="${pw-10}" height="${ph-12}" rx="5" fill="url(#tdG)"/><ellipse cx="${tx}" cy="${ty}" rx="${f1(30*h)}" ry="${f1(52*h)}" fill="url(#tdW)"/><ellipse cx="${f1(+tx-6*sx)}" cy="${f1(ty-14*h)}" rx="${f1(12*h)}" ry="${f1(26*h)}" fill="rgba(255,255,255,.03)"/>`}}
+ /* the tether: a coiled lanyard clipped to the top right bumper, floating loose in microgravity */
+ if(big){const ex=W+g.o+3,ey=g.L*.42;s+=`<ellipse cx="${ex}" cy="${ey}" rx="4.6" ry="7.5" fill="none" stroke="url(#tdM)" stroke-width="2.2"/>`;
+  const P0=[ex+3,ey+4],P1=[W+90,ey+44],P2=[W+150,-110],P3=[W+270,-260],bz=(t,i)=>(1-t)**3*P0[i]+3*(1-t)**2*t*P1[i]+3*(1-t)*t*t*P2[i]+t**3*P3[i],q=[];
+  for(let k=0;k<=440;k++){const t=k/440,dx=bz(Math.min(1,t+.002),0)-bz(Math.max(0,t-.002),0),dy=bz(Math.min(1,t+.002),1)-bz(Math.max(0,t-.002),1),l=Math.hypot(dx,dy)||1,tx=dx/l,ty=dy/l,ph=t*16*2*Math.PI,rr=6.5*Math.min(1,t*14);q.push([bz(t,0)-ty*rr*Math.sin(ph)+tx*rr*.75*Math.cos(ph),bz(t,1)+tx*rr*Math.sin(ph)+ty*rr*.75*Math.cos(ph)])}
+  const pd='M'+q.map(pt).join('L');s+=`<path d="${pd}" fill="none" stroke="#0c0e11" stroke-width="2.8" stroke-linejoin="round"/><path d="${pd}" fill="none" stroke="rgba(170,182,198,.34)" stroke-width=".9" transform="translate(-.6,-.8)"/>`}
+ return s};
+/* bare hands gripping the two side edges partway up, as crews hold tablets on the station (NASA iss050e011454, iss073e0865402,
+   iss071e318564, art002e026048) and as people hold large tablets standing (Hoober): the thumb pad rests on the rubber grip of the side
+   bezel with the nail toward the eye, the ball of the thumb rolls onto the bezel, the fingers wrap behind, so past the edge only the
+   knuckles and the side of the hand show. The forearms come toward the eye, so the sleeves sit in front of the device's lower corners.
+   Sleeves: navy Nomex twill with a hook-and-loop cuff tab (CWU-27/P), a strip of loop tape on the right forearm for stowing small items.
+   A lighting filter in screen space lights both hands from the upper left; shadow edges go warm, as skin does */
+const tHand=(W,H,g,side,hs,id)=>{const M=([x,y])=>[side>0?x*hs:W-x*hs,g.yg+y*hs],B=[-6,38],dd=[.5,-.866],nn=[.866,.5],
+  U=(u,v)=>M([B[0]+u*dd[0]+v*nn[0],B[1]+u*dd[1]+v*nn[1]]),Uv=P=>P.map(([u,v])=>U(u,v)),R=tRnd(side>0?31:57);
+ const TIP=[[20,-28],[52,-26],[84,-24.5],[100,-23.5],[114,-23],[134,-23.5],[152,-22],[166,-16],[174,-8],[176,0],[174,9],[166,17],[152,23],[134,24.5],[114,24],[100,25],[84,26],[52,29]];
+ const FR=[...Uv(TIP),...[[40,40],[30,72],[18,100],[4,124],[-10,136],[-40,118],[-44,8]].map(M)];
+ const BODY=[[30,-106],[6,-100],[-14,-95],[-34,-88],[-52,-80],[-66,-71],[-77,-58],[-83,-41],[-86,-21],[-88,-1],[-91,20],[-95,46],[-102,76],[-110,112],[-114,138],[-118,150],[-115,164],[-118,196],[-122,250],[-14,254],[-10,200],[-6,160],[-2,140],[8,120]].map(M);
+ const c0=[-140,178],c1=[14,196],cl=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),e=[(c1[0]-c0[0])/cl,(c1[1]-c0[1])/cl],fd=[-.12,.993];
+ const at=(t,k=0,j=0)=>[c0[0]+(c1[0]-c0[0])*t+fd[0]*k+e[0]*j,c0[1]+(c1[1]-c0[1])*t+fd[1]*k+e[1]*j];
+ const SLV=[c0,at(.34,-1.2),at(.68,1),c1,[26,250],[36,318],[49,392],[66,470],[100,660],[-260,660],[-208,470],[-188,396],[-171,320],[-157,246]].map(M);
+ const dF=crv(FR),dB=crv(BODY),dS=crv(SLV),bL=tBump(W,H,g,1,-1),bR=tBump(W,H,g,-1,-1),dev=`<rect width="${W}" height="${H}" rx="${g.r}"/>`;
+ const x0=side>0?-370*hs:W-140*hs,fr=`filterUnits="userSpaceOnUse" x="${f1(x0)}" y="${f1(g.yg-170*hs)}" width="${f1(510*hs)}" height="${f1(860*hs)}" color-interpolation-filters="sRGB"`,lt=`<feDistantLight azimuth="225" elevation="48"/>`;
+ const ln=(P,st)=>`<path d="${opn(P.map(M))}" fill="none" ${st}/>`,lU=(P,st)=>`<path d="${opn(Uv(P))}" fill="none" ${st}/>`;
+ const CR='stroke="rgba(104,50,36,.36)" stroke-width="1.1" stroke-linecap="round"',HL='stroke="rgba(255,236,224,.16)" stroke-width=".9" stroke-linecap="round" transform="translate(-.7,-.7)"';
+ /* skin: pillow from the blurred outline under cool cabin light, red-brown warmth creeping into the shadow side, faint pores, a soft sheen */
+ const skin=(fid,bl,ss)=>`<filter id="${fid}${id}" ${fr}><feGaussianBlur in="SourceAlpha" stdDeviation="${f1(bl*hs)}" result="b"/><feDiffuseLighting in="b" surfaceScale="${ss}" diffuseConstant="1.1" lighting-color="#f3f5fa" result="d">${lt}</feDiffuseLighting><feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/><feColorMatrix in="d" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 0 1" result="inv"/><feFlood flood-color="#8c2f1d" flood-opacity=".5"/><feComposite in2="inv" operator="in" result="w"/><feComposite in="w" in2="SourceAlpha" operator="in" result="w2"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="${side>0?3:8}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .2 0 0 0 0 .08 0 0 0 0 .05 .3 0 0 0 -.13" result="nd"/><feComposite in="nd" in2="SourceAlpha" operator="in" result="nd2"/><feMerge result="mn"><feMergeNode in="m"/><feMergeNode in="w2"/><feMergeNode in="nd2"/></feMerge><feSpecularLighting in="b" surfaceScale="${ss}" specularConstant=".42" specularExponent="15" lighting-color="#fff2e8" result="sp">${lt}</feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="mn" in2="sp2" operator="arithmetic" k2="1" k3=".36" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>`;
+ const big=`maskUnits="userSpaceOnUse" x="-900" y="-900" width="${W+1800}" height="${H+2400}"`,rot=side>0?32:-32;
+ const spot=(p,r,c)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r*hs)}" fill="url(#${c}${id})"/>`;
+ let s=`<defs>${skin('gF',9,8)}${skin('gT',6.5,6)}
+<filter id="sF${id}" ${fr}><feGaussianBlur in="SourceAlpha" stdDeviation="${f1(16*hs)}" result="b"/><feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1.18" lighting-color="#fff" result="d">${lt}</feDiffuseLighting><feBlend in="SourceGraphic" in2="d" mode="multiply" result="m"/><feTurbulence type="fractalNoise" baseFrequency="1.6 .5" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 -.2" result="nd"/><feComposite in="nd" in2="SourceAlpha" operator="in" result="nd2"/><feMerge result="o"><feMergeNode in="m"/><feMergeNode in="nd2"/></feMerge><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
+<filter id="bS${id}" ${fr}><feGaussianBlur stdDeviation="${f1(5*hs)}"/></filter><filter id="bD${id}" ${fr}><feGaussianBlur stdDeviation="${f1(10*hs)}"/></filter><filter id="b2${id}" ${fr}><feGaussianBlur stdDeviation="${f1(1.6*hs)}"/></filter><filter id="b4${id}" ${fr}><feGaussianBlur stdDeviation="${f1(4.5*hs)}"/></filter>
+<filter id="fz${id}" ${fr}><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .52 0 0 0 0 .57 0 0 0 0 .66 0 0 0 1.4 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<radialGradient id="rK${id}"><stop offset="0" stop-color="#b24b39" stop-opacity=".3"/><stop offset="1" stop-color="#b24b39" stop-opacity="0"/></radialGradient>
+<radialGradient id="rP${id}"><stop offset="0" stop-color="#e2b291" stop-opacity=".5"/><stop offset="1" stop-color="#e2b291" stop-opacity="0"/></radialGradient>
+<pattern id="tw${id}" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot}) scale(${f1(hs)})"><rect width="3.4" height="1.3" fill="rgba(0,0,0,.24)"/><rect y="1.7" width="3.4" height=".6" fill="rgba(170,186,214,.05)"/></pattern>
+<mask id="mO${id}" ${big}><rect x="-900" y="-900" width="${W+1800}" height="${H+2400}" fill="#fff"/><g fill="#000">${dev}<path d="${bL}"/><path d="${bR}"/></g><path d="${dF}" fill="#fff"/></mask>
+<mask id="mD${id}" ${big}><g fill="#fff">${dev}<path d="${bL}"/><path d="${bR}"/></g></mask>
+<mask id="mB${id}" ${big}><path d="${dB}" fill="#fff"/><path d="${dF}" fill="#000"/></mask>
+<linearGradient id="sG${id}" gradientUnits="userSpaceOnUse" x1="${f1(Math.min(M([-170,0])[0],M([50,0])[0]))}" y1="0" x2="${f1(Math.max(M([-170,0])[0],M([50,0])[0]))}" y2="0"><stop offset="0" stop-color="#a8bcdc" stop-opacity=".08"/><stop offset=".45" stop-color="#a8bcdc" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><clipPath id="cS${id}"><path d="${dS}"/></clipPath><clipPath id="cB${id}"><path d="${dB}"/></clipPath></defs>`;
+ /* what falls on the device: the hand beside the edge darkens the bezel next to it, the thumb throws a shadow down and right, tight where it
+    presses; the sleeve, nearer the eye, throws a broad soft one over the lower corner */
+ s+=`<g mask="url(#mD${id})"><g transform="translate(9,13)" opacity=".5" filter="url(#bS${id})"><path d="${dB}"/><path d="${dF}"/></g><path d="${dF}" transform="translate(2.2,3.2)" fill="#000" opacity=".42"/><path d="${dS}" transform="translate(12,18)" opacity=".55" filter="url(#bD${id})"/></g>`;
+ /* the far lip of the cuff and the dark inside of the sleeve, behind the wrist */
+ const lip=[c1,...[.8,.5,.2].map(t=>at(t,-15*Math.sin(Math.PI*t))),c0].map(M),dL='M'+pt(M(c0))+'L'+pt(M(c1))+opn(lip).replace(/^M[^C]*/,'')+'Z';
+ s+=`<path d="${dL}" fill="#05070a"/><path d="${opn(lip)}" fill="none" stroke="#1b2433" stroke-width="${f1(5*hs)}"/><path d="${opn(lip)}" fill="none" stroke="rgba(150,166,194,.16)" stroke-width="1" transform="translate(0,-2)"/>`;
+ /* the hand: one lit surface for the whole hand, warmer over the knuckles and the thumb tip, paler on the ball of the thumb */
+ const K=[[-70,-66,13],[-84,-28,9]];
+ s+=`<g mask="url(#mO${id})"><g filter="url(#gF${id})"><path d="${dB}" fill="#c18966"/><path d="${dF}" fill="#c18966"/>${K.map(([x,y,r])=>spot(M([x,y]),r,'rK')).join('')}${spot(U(156,4),22,'rK')}${spot(M([24,84]),34,'rP')}</g>`;
+ /* the nail: pink over the bed, a pale half moon at the root, a whitish free edge past the tip, a glossy streak, the folds round it */
+ s+=`<path d="${crv(Uv([[128,-12.5],[142,-15],[158,-14],[166,-8],[169,0],[166,8],[158,14],[142,15],[128,12.5],[125,0]]))}" fill="#d49b88" stroke="rgba(110,52,38,.42)" stroke-width=".9"/>`;
+ s+=`<path d="${crv(Uv([[128,-9],[132.5,-10],[135.5,-5.5],[136.5,0],[135.5,5.5],[132.5,10],[128,9],[126.5,0]]))}" fill="rgba(246,224,212,.42)"/>`;
+ s+=`<path d="${crv(Uv([[161,-11],[166,-8],[169,0],[166,8],[161,11],[164.5,5.5],[165.5,0],[164.5,-5.5]]))}" fill="rgba(244,234,222,.62)"/>`;
+ s+=lU([[134,-9.5],[148,-11.5],[160,-9]],'stroke="rgba(255,250,246,.5)" stroke-width="1.8" stroke-linecap="round"')+lU([[140,6.5],[152,8]],'stroke="rgba(255,250,246,.16)" stroke-width="1.2" stroke-linecap="round"');
+ s+=lU([[128,-12.5],[124.5,0],[128,12.5]],'stroke="rgba(110,52,38,.5)" stroke-width="1.2" stroke-linecap="round"')+lU([[128,-16],[142,-18],[156,-17]],CR)+lU([[128,16],[142,18],[156,17]],CR);
+ /* wrinkles across the back of the thumb joint, in a loose cluster */
+ [[94,8],[97.5,11],[101,13],[104.5,12],[108,9]].forEach(([u,w],i)=>{const P=[[u-2.5,-w],[u+.8,-w*.4],[u+.8,w*.4],[u-2.5,w]];s+=lU(P,CR)+(i%2?'':lU(P,HL))});
+ s+=`<g clip-path="url(#cB${id})">`;
+ /* faint veins over the back of the hand and wrist */
+ s+=ln([[-96,58],[-94,92],[-100,128],[-104,168],[-108,210]],`stroke="rgba(84,96,142,.13)" stroke-width="${f1(3.4*hs)}" stroke-linecap="round" filter="url(#b2${id})"`)+ln([[-94,92],[-84,118],[-82,150]],`stroke="rgba(84,96,142,.1)" stroke-width="${f1(2.6*hs)}" stroke-linecap="round" filter="url(#b2${id})"`);
+ /* the hand pressed against the side of the device: dark in the crease */
+ s+=ln([[-3,-126],[-3,0],[-3,136]],`stroke="#000" stroke-width="${f1(14*hs)}" opacity=".16" filter="url(#bD${id})"`)+`</g>`;
+ /* the tablet's own shadow falls on the right hand beside it */
+ s+=`<g mask="url(#mB${id})"><rect x="14" y="18" width="${W}" height="${H}" rx="${g.r}" fill="#000" opacity=".5" filter="url(#bD${id})"/></g></g>`;
+ /* the sleeve, nearer the eye than the device */
+ s+=`<g filter="url(#sF${id})"><path d="${dS}" fill="#1e2939"/></g><g clip-path="url(#cS${id})"><rect x="${f1(x0)}" y="${f1(g.yg-170*hs)}" width="${f1(510*hs)}" height="${f1(860*hs)}" fill="url(#tw${id})"/><rect x="${f1(x0)}" y="${f1(g.yg-170*hs)}" width="${f1(510*hs)}" height="${f1(860*hs)}" fill="url(#sG${id})"/>`;
+ /* hem: folded band with two rows of stitching, its edge rubbed paler by years of desks and handrails, a few fibres loose */
+ const st='stroke="rgba(150,168,198,.34)" stroke-width=".9" stroke-dasharray="2.6 1.9"';
+ s+=ln([at(0,46),at(1,46)],'stroke="rgba(0,0,0,.55)" stroke-width="2"')+ln([at(0,48.5),at(1,48.5)],'stroke="rgba(150,168,198,.1)" stroke-width="1"')+ln([at(0,6),at(1,6)],st)+ln([at(0,40),at(1,40)],st)+ln([at(0,1.4),at(1,1.4)],'stroke="rgba(168,184,212,.26)" stroke-width="2.2"');
+ for(let i=0;i<7;i++){const t=.08+R()*.84,p=at(t);s+=ln([p,[p[0]+(R()-.3)*5,p[1]-2-R()*4]],'stroke="rgba(170,186,212,.3)" stroke-width=".6"')}
+ /* fabric gathered under the hem and bunched where the forearm bends toward the eye: lit ridges, dark valleys */
+ for(const P of[[[-152,228],[-114,240],[-76,268],[-46,306]],[[-166,300],[-126,312],[-86,336],[-56,378]],[[-58,212],[-28,226],[-4,256],[12,298]],[[-186,392],[-140,404],[-102,432]]]){s+=ln(P,`stroke="#000" stroke-opacity=".42" stroke-width="${f1(15*hs)}" stroke-linecap="round" filter="url(#b4${id})"`)+ln(P.map(([x,y])=>[x-6,y-7]),`stroke="rgb(150,168,198)" stroke-opacity=".13" stroke-width="${f1(7*hs)}" stroke-linecap="round" filter="url(#b4${id})"`)}
+ /* felled seam down the inside of the forearm: a ridge and two rows of stitches */
+ const SM=[[4,232],[14,330],[38,470],[72,660]];s+=ln(SM,'stroke="rgba(0,0,0,.42)" stroke-width="2.4"')+ln(SM.map(([x,y])=>[x-3,y]),'stroke="rgba(150,168,198,.12)" stroke-width="1.2"')+ln(SM.map(([x,y])=>[x-7,y]),st)+ln(SM.map(([x,y])=>[x+4,y]),st);
+ /* cuff tab: a stitched strap pulled across the hem, its hook side pressed onto a strip of loop tape that shows past the end */
+ const TC=at(.2,22),tp=(j,k)=>[TC[0]+e[0]*j+fd[0]*k,TC[1]+e[1]*j+fd[1]*k],TAB=[tp(-38,-14),tp(30,-14),tp(42,-11),tp(49,0),tp(42,11),tp(30,14),tp(-38,14)],TI=[tp(-38,-9.5),tp(28,-9.5),tp(37,-7.5),tp(42.5,0),tp(37,7.5),tp(28,9.5),tp(-38,9.5)];
+ const LP=[tp(40,-12),tp(70,-12),tp(70,12),tp(40,12)].map(M);s+=`<path d="M${LP.map(pt).join('L')}Z" fill="#2a3446"/><path d="M${LP.map(pt).join('L')}Z" fill="#fff" filter="url(#fz${id})" opacity=".55"/><path d="M${LP.map(pt).join('L')}Z" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1"/>`;
+ for(const P of[[tp(-40,-12),tp(-50,-4),tp(-60,-9)],[tp(-40,10),tp(-52,4),tp(-64,11)]])s+=ln(P,'stroke="rgba(0,0,0,.38)" stroke-width="1.8" stroke-linecap="round"');
+ const dT=crv(TAB.map(M).concat([tp(-44,8),tp(-44,-8)].map(M)));s+=`<path d="${dT}" transform="translate(2.4,3.6)" fill="#000" opacity=".5" filter="url(#b2${id})"/><path d="${dT}" fill="#253145"/><path d="${dT}" fill="url(#tw${id})"/><path d="${dT}" fill="none" stroke="rgba(160,178,206,.2)" stroke-width="1" transform="translate(-.6,-.8)"/><path d="${opn(TI.map(M))}" fill="none" ${st}/>`;
+ /* a strip of loop tape on the right forearm, the station habit of keeping a pen or a checklist stuck to the sleeve; stitched round, its pile a little matted */
+ if(side<0){const VC=[-70,372],vp=(j,k)=>M([VC[0]+e[0]*j+fd[0]*k,VC[1]+e[1]*j+fd[1]*k]),V=[vp(-30,-19),vp(30,-19),vp(30,19),vp(-30,19)],VI=[vp(-26,-15),vp(26,-15),vp(26,15),vp(-26,15),vp(-26,-15)];
+  s+=`<path d="M${V.map(pt).join('L')}Z" transform="translate(1.5,2.2)" fill="#000" opacity=".45" filter="url(#b2${id})"/><path d="M${V.map(pt).join('L')}Z" fill="#283244"/><path d="M${V.map(pt).join('L')}Z" fill="#fff" filter="url(#fz${id})" opacity=".6"/><path d="M${VI.map(pt).join('L')}" fill="none" ${st}/><path d="M${V.map(pt).join('L')}Z" fill="none" stroke="rgba(160,178,206,.16)" stroke-width="1" transform="translate(-.6,-.8)"/>`}
+ /* lint caught in the twill */
+ for(let i=0;i<9;i++){const p=M([-150+R()*170,250+R()*260]);s+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(.5+R()*.7)}" fill="rgba(196,206,224,${(.12+R()*.14).toFixed(2)})"/>`}
+ return s+'</g>'};
+const tSab=()=>{const p=document.createElement('i');p.style.cssText='position:fixed;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.append(p);const v=parseFloat(getComputedStyle(p).paddingBottom)||0;p.remove();return v};
+const tabLay=()=>{const W=innerWidth,H=innerHeight,m=W<900,hands=W>=700,top=Math.round($('.top').getBoundingClientRect().bottom)||64,sab=tSab();
+ let s=1,bl,bt,bb,cw,ch,x,y,hs=1,g;
+ if(!m){bl=88;bt=46;bb=54;hs=.86;const mx=hands?Math.min(280,W*.15):0,my=hands?70:0,aw=W-48,ah=H-top-34;cw=1000;s=Math.min(1.35,(aw-mx)/(cw+2*bl));
+  if(s<.92){s=.92;cw=Math.max(800,Math.floor((aw-mx)/s-2*bl));s=Math.min(s,(aw-mx)/(cw+2*bl))}
+  ch=Math.max(500,Math.min(620,Math.round(ah/s-bt-bb-my)));s=Math.min(s,ah/(ch+bt+bb+my));
+  const dw=(cw+2*bl)*s,dh=(ch+bt+bb)*s;x=(W-dw)/2;y=top+10+Math.max(0,ah-dh-my*s)*.6;g={r:34,o:7,L:106,ia:44,it:bt-14,ib:bb-16,sc:21,bl,bt,bb}}
+ else if(!hands){bl=10;bt=24;bb=20;const dw=Math.min(W-8,640);cw=dw-2*bl;ch=Math.max(300,H-top-2-8-sab-bt-bb);x=(W-dw)/2;y=top+2;g={r:24,o:4,L:58,ia:bl-4,it:bt-9,ib:bb-7,sc:9,bl,bt,bb}}
+ else{bl=64;bt=40;bb=50;hs=.7;const dw=Math.min(W-100,780);cw=dw-2*bl;ch=Math.max(300,H-top-8-46-sab-bt-bb);x=(W-dw)/2;y=top+8;g={r:30,o:6,L:88,ia:22,it:bt-12,ib:bb-14,sc:15,bl,bt,bb}}
+ const DW=cw+2*bl,DH=ch+bt+bb;g.yg=Math.round(DH*(DH>DW?.7:.6));g.hs=hs;
+ wA.classList.toggle('m',m);wA.classList.toggle('n',!m&&cw<900);wA.style.width=cw+'px';wA.style.height=ch+'px';TB.gl.style.width=cw+'px';TB.gl.style.height=ch+'px';
+ TB.dev.style.cssText=`--bl:${bl}px;--bt:${bt}px;--bb:${bb}px;--r:${g.r}px;width:${DW}px;height:${DH}px`;
+ TB.sc.style.transform=s===1?'':`scale(${s.toFixed(4)})`;
+ Object.assign(TB.hold.style,{left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:(DW*s).toFixed(1)+'px',height:(DH*s).toFixed(1)+'px'});
+ TB.el.style.setProperty('--drop',Math.round(H-y+40)+'px');
+ TB.hl.style.transformOrigin=`${f1(-100*hs)}px ${f1(g.yg+230*hs)}px`;TB.hr.style.transformOrigin=`${f1(DW+100*hs)}px ${f1(g.yg+230*hs)}px`;
+ const key=[DW,DH,bl,bt,bb,hands,hs].join();if(TB.key===key)return;TB.key=key;
+ for(const e of[TB.deco,TB.hl,TB.hr]){e.setAttribute('width',DW);e.setAttribute('height',DH);e.setAttribute('viewBox',`0 0 ${DW} ${DH}`)}
+ TB.deco.innerHTML=tDeco(DW,DH,g,m&&!hands,hands);[TB.hl,TB.hr].forEach((e,i)=>{e.style.display=hands?'':'none';e.innerHTML=hands?tHand(DW,DH,g,i?-1:1,hs,i?'r':'l'):''})};
+const tabShow=on=>{if(on)tabLay();TB.el.classList.toggle('on',on)};
+addEventListener('resize',()=>{if(TB.el.classList.contains('on'))tabLay()});
 wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr'),sb=f.querySelector('[type=submit]'),t0=sb.textContent;
  const say=(t,el)=>{er.style.color='';er.textContent=t;wA.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){if(el.matches('input:not([type=checkbox])'))el.setAttribute('aria-invalid','true');el.focus();shake(el)}};
  const undo=r=>{sb.disabled=false;sb.textContent=t0;return r};
@@ -2590,10 +2769,10 @@ if(!gl3||(RM&&!forced)||manual){document.body.className='list';$('#skel').hidden
  if(gl3){const a=document.createElement('a');a.href=manual?'#home':'#globe';a.textContent=manual?'Back to the globe':'Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
  const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
  $('#listB').append($('#wCons'));
- const authList=()=>{const h=location.hash.slice(1),on=h==='signup'||h==='login',o=$('#authOv');if(on){authStart(h);o.querySelector('.ovb').append(wA);wA.classList.toggle('m',innerWidth<900)}o.classList.toggle('on',on);if(on)setTimeout(focusAuth,60)};
+ const authList=()=>{const h=location.hash.slice(1),on=h==='signup'||h==='login';if(on)authStart(h);tabShow(on);if(on)setTimeout(focusAuth,60)};
  addEventListener('hashchange',authList);authList();
  tickAll();ovRoute();$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash='list'});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on'))location.hash='list'});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on,#tab.on'))location.hash='list'});
  if(!RM){const lp=t=>{amb(t/1000);requestAnimationFrame(lp)};requestAnimationFrame(lp)}}
 else{
 const T=THREE,small=Math.min(screen.width,screen.height)<700||devicePixelRatio>2.5&&innerWidth<900;
@@ -2845,17 +3024,16 @@ const BZ=CZ1-.06;
 const css=new T.CSS3DRenderer();$('#css3d').append(css.domElement);const CAM_EL=css.domElement.firstChild;
 const WALL={board:{el:$('#wBoard'),pos:new T.Vector3(CW-.04,.1,.15),rot:[0,-Math.PI/2,0],w:3.4,h:2.6,dmax:4.8},
  console:{el:$('#wCons'),pos:CON_P,rot:[CON_R,0,0],w:2.4,h:1.38,dmax:3.3},
- shelf:{el:$('#wShelf'),pos:new T.Vector3(-CW+.04,.1,.15),rot:[0,Math.PI/2,0],w:3.4,h:2.6,dmax:4.8},
- access:{el:$('#wAuth'),pos:new T.Vector3(0,.1,BZ),rot:[0,Math.PI,0],w:1.9,h:1.24,dmax:4.2}};
+ shelf:{el:$('#wShelf'),pos:new T.Vector3(-CW+.04,.1,.15),rot:[0,Math.PI/2,0],w:3.4,h:2.6,dmax:4.8},};
 for(const k in WALL){const A=WALL[k],e=new T.Euler(...A.rot);A.n=new T.Vector3(0,0,1).applyEuler(e);A.up=new T.Vector3(0,1,0).applyEuler(e);A.rt=A.up.clone().cross(A.n)}
-const VIEWS=['window','board','console','shelf','access'];
+const VIEWS=['window','board','console','shelf','access'];let under='window';
 let objs={},mob=null,flatK=null,railR=98;
 const tabsH=()=>innerWidth<900?($('#tabs').offsetHeight||66):0;
 const fitRect=()=>{const W=innerWidth,H=innerHeight;return mob?{l:12,t:topB+8,r:W-12,b:H-tabsH()-8}:{l:railR+16,t:topB+12,r:W-24,b:H-16}};
 const layout=()=>{mob=innerWidth<900;const R=fitRect(),rw=R.r-R.l,rh=R.b-R.t;
  for(const k in WALL){const A=WALL[k],el=A.el;let px,ph;
   if(mob){px=Math.round(Math.min(rw,600));ph=Math.round(Math.max(260,rh));el.classList.add('m');A.mw=Math.min(A.w,A.h*px/ph)}
-  else{el.classList.remove('m');if(k==='access'){px=1000;ph=620}else{px=clamp(Math.round(rw),960,1320);ph=k==='board'?clamp(Math.round(rh),600,Math.min(800,Math.round(px*.74))):k==='console'?clamp(Math.round(rh),520,Math.round(px*.575)):0}A.mw=A.w}
+  else{el.classList.remove('m');{px=clamp(Math.round(rw),960,1320);ph=k==='board'?clamp(Math.round(rh),600,Math.min(800,Math.round(px*.74))):k==='console'?clamp(Math.round(rh),520,Math.round(px*.575)):0}A.mw=A.w}
   el.style.width=px+'px';el.style.height=ph?ph+'px':'';A.px=px;el.classList.toggle('short',k==='console'&&!mob&&ph<700);
   if(!objs[k]){const o=new T.CSS3DObject(el);o.position.copy(A.pos);o.rotation.set(...A.rot);el.classList.add('wall');sc.add(o);objs[k]=o}
   A.ph=0;objs[k].scale.setScalar(A.mw/px)}};
@@ -2894,8 +3072,6 @@ const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth
  let s=mob?A.px/Aw:Math.min((R.r-R.l)/Aw,(R.b-R.t)/Ah,A.px*1.4/Aw),d=W/(2*f*asp*s);if(d>A.dmax){d=A.dmax;s=W/(2*f*asp*d)}
  const t=A.pos.clone().addScaledVector(A.rt,-((R.l+R.r)/2-W/2)/s).addScaledVector(A.up,((R.t+R.b)/2-H/2)/s),p=t.clone().addScaledVector(A.n,d),m=new T.Matrix4().lookAt(p,t,Y);
  return{p,q:new T.Quaternion().setFromRotationMatrix(m),ox:0,oy:0,fov:fv}};
-/* turning to the back wall: step to the terminal's spot while still facing the window, then turn round */
-const accFace=()=>({...viewPose('access'),q:IDQ});
 
 /* home: the globe's place, size and subject for each step */
 const steps=$$('.st'),NS=steps.length;let hp=0,act=-1,stepR=[],hudR=[],topB=64,SLOT=null;
@@ -2956,8 +3132,8 @@ const tmp=new T.Vector3(),cdir=new T.Vector3();
 const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$('#card'),P=pins[cardI];tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld).project(cam);let x=(tmp.x+1)/2*innerWidth+28,y=(1-tmp.y)/2*innerHeight-60;if(x+390>innerWidth)x=(tmp.x+1)/2*innerWidth-398;x=Math.max(mode==='cabin'?railR+12:20,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-(warOn?wPB():96),y));c.style.left=x+'px';c.style.top=y+'px';cardR={left:x,top:y,right:x+c.offsetWidth,bottom:y+c.offsetHeight}};
 
 /* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
-const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===k&&n!=='access');if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
-const showAccess=()=>{if(view==='access'&&objs.access)objs.access.element.classList.add('on')};
+const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===(k==='access'?under:k));if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
+const showAccess=()=>{if(view==='access')tabShow(true)};
 const arrive=()=>{if(view==='access')focusAuth();if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
 const toHome=was=>{unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
@@ -2968,21 +3144,21 @@ const route=()=>{let h=location.hash.slice(1)||'home';
  if(h==='signup'||h==='login'){authStart(h);h='access'}
  if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
  if(!pap)closePaper();
- const was=mode,pv=view;unsettle();mode='cabin';document.body.className='cabin noscroll';cabin.visible=true;setView(h);if(h!=='window'||pap)closeCard();
+ const was=mode;let pv=view;if(h==='access'&&!(was==='cabin'&&pv==='access'))under=was==='cabin'&&VIEWS.includes(pv)?pv:'window';if(pv==='access'&&h!=='access'){tabShow(false);pv=under}unsettle();mode='cabin';document.body.className='cabin noscroll';cabin.visible=true;setView(h);if(h!=='window'||pap)closeCard();
  const fin=()=>{showAccess();settle();if(pap)openPaper();arrive()};
  const stp=(P,dur,e)=>({...P,dur,e});
- const turn=was==='cabin'&&pv==='access'&&h!=='access'?[stp({p:cam.position.clone(),q:IDQ,ox:0,oy:0,fov:camFov},.3,EZ.io)]:[];
- if(!was){snap(viewPose(h));fin()}
- else if(was==='home')run([stp(winPose(),.32,EZ.io)].concat(h==='window'?[]:h==='access'?[stp(accFace(),.22,EZ.io),stp(viewPose(h),.34,EZ.o)]:[stp(midPose(),.26,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ /* sign up and log in: the camera stays where it is and the tablet comes up into your hands */
+ if(!was){snap(viewPose(h==='access'?under:h));fin()}
+ else if(was==='home')run([stp(winPose(),.32,EZ.io)].concat(h==='window'||h==='access'?[]:[stp(midPose(),.26,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ else if(h==='access')fin();
  else if(pv===h&&!tw)fin();
- else if(h==='access')run([stp(midPose(),.26,EZ.io),stp(accFace(),.2,EZ.io),stp(viewPose(h),.34,EZ.o)],fin);
- else if(h==='window')run(turn.concat(pv==='access'?[stp(winPose(),.3,EZ.o)]:[stp(midPose(),.28,EZ.io),stp(winPose(),.3,EZ.o)]),fin);
- else if(pv==='window'||pv==='access')run(turn.concat([stp(midPose(),.28,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ else if(h==='window')run([stp(midPose(),.28,EZ.io),stp(winPose(),.3,EZ.o)],fin);
+ else if(pv==='window')run([stp(midPose(),.28,EZ.io),stp(viewPose(h),.3,EZ.o)],fin);
  else run([stp(viewPose(h),.32,EZ.o)],fin);
  if(was==='home'&&scrollY)scrollTo(0,0)};
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
-$$('[data-close]').forEach(b=>b.onclick=()=>history.length>1?history.back():(location.hash=mode==='home'?'home':view));
+$$('[data-close]').forEach(b=>b.onclick=()=>history.length>1?history.back():(location.hash=mode==='home'?'home':view==='access'?under:view));
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
@@ -3144,7 +3320,7 @@ drawBars();playIc();
 
 /* size and loop */
 const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;earthG.position.z=ecZ();measure();unsettle();layout();tkW=0;
- if(mode==='cabin'){setView(view);showAccess();snap(viewPose(view));settle()}onScroll();coPlace()};
+ if(mode==='cabin'){setView(view);showAccess();snap(viewPose(view==='access'?under:view));settle()}onScroll();coPlace()};
 addEventListener('resize',size);
 const clk3=new T.Clock();
 rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTime;tNow=t;idle+=dt;

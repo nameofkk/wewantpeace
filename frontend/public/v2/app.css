@@ -449,10 +449,10 @@ body.reading .hud{display:none!important}
 .tsteps li.dn i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tfree{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
 .tfree b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
-.tfree ul{margin:0;padding-left:1.05em;display:grid;gap:4px}
+.tfree ul{margin:0;padding-left:1.05em;display:grid;gap:4px;list-style:disc}
 .tmain{position:relative;padding:34px 44px 30px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
-.tstage.boot{animation:boot .3s ease-out both}
-@keyframes boot{0%{opacity:0;transform:scaleY(.03)}35%{opacity:1;transform:scaleY(.03)}100%{opacity:1;transform:none}}
+.tstage.boot{animation:boot .16s ease-out both}
+@keyframes boot{from{opacity:0}to{opacity:1}}
 .tmain h3{font:400 34px/1.08 var(--head);letter-spacing:-.015em;margin:0 0 8px}
 .tmain p{color:var(--dim);margin:0 0 20px;font-size:15px}
 .tmain p b{color:var(--ink);font-weight:500}
@@ -612,8 +612,40 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .mth .sev.pv i{background:rgba(21,24,28,.05)!important}
 .mth .sevk .skr>span:last-child{display:block;line-height:1.35}
 .mth .sevk .skr>b{color:var(--ink);font-weight:600}
-#authOv .ovb{width:min(1040px,100%);padding:0;border:0;background:none}
-#authOv .wall{width:auto;height:auto}
+/* HANDHELD TABLET: sign up and log in happen on a rugged tablet you lift into your hands. Refs: ISS crew reading procedures on tablets
+   held in both hands (NASA iss071e318564, iss075e0105380, iss071e547737), barcode inventory labels on every item; field rugged tablets:
+   rubber corner bumpers screwed to the housing, molded front keys, a tether eyelet. The camera stays where it is: the tablet rises from
+   below in one move, tilting up to face you, and the cabin behind falls out of focus. Lamp up and to the left, as everywhere. */
+#tab{position:fixed;inset:0;z-index:7;overflow:hidden;visibility:hidden;pointer-events:none;perspective:1700px;perspective-origin:50% 120%;transition:visibility 0s .36s}
+#tab.on{visibility:visible;pointer-events:auto;transition:none}
+.tdim{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 58%,rgba(2,4,8,.4),rgba(2,4,8,.8));opacity:0;transition:opacity .3s}
+#tab.on .tdim{opacity:1;transition:opacity .45s}
+@media (pointer:fine){.tdim{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}}
+#tHold{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:translateY(var(--drop,100vh)) rotateX(24deg);transition:transform .34s cubic-bezier(.55,0,.8,.25);will-change:transform}
+#tab.on #tHold{transform:none;transition:transform .5s cubic-bezier(.16,.84,.26,1)}
+.tsc{position:absolute;left:0;top:0;transform-origin:0 0}
+.tdev{position:relative;z-index:1;border-radius:var(--r,34px);padding:var(--bt) var(--bl) var(--bb);background:
+  var(--tx-scratch2) 0 0/400px,var(--tx-grain) 0 0/256px,
+  radial-gradient(110% 80% at 0 0,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),
+  radial-gradient(30% 22% at 50% 100%,rgba(255,255,255,.035),rgba(255,255,255,0)),
+  linear-gradient(158deg,#30353c,#23272c 45%,#191c20);
+ box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.14),inset -1px -1.5px 0 rgba(0,0,0,.55),0 2px 0 #0a0c0e,0 36px 70px -12px rgba(0,0,0,.72),0 12px 26px rgba(0,0,0,.45)}
+.tdev::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--r,34px) - 6px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.42),0 1px 0 1px rgba(255,255,255,.04)}
+#tGlass{position:relative;border-radius:10px;overflow:hidden;background:#030507;box-shadow:0 0 0 2px #08090b,0 -2px 0 2px rgba(0,0,0,.6),0 2px 0 2px rgba(255,255,255,.075)}
+#tGlass::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:var(--tx-print) 1% 104%/240px 150px no-repeat,var(--tx-print) 99% 102%/220px 140px no-repeat,var(--tx-dustg) 0 0/512px;opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 18px -12px rgba(0,0,0,.9)}
+.trefl{position:absolute;inset:-25% -10%;z-index:3;pointer-events:none;background:linear-gradient(114deg,rgba(255,255,255,.07),rgba(255,255,255,.022) 20%,rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.026) 73%,rgba(255,255,255,0) 81%);transform:translate(-14%,12%);transition:transform .34s}
+#tab.on .trefl{transform:none;transition:transform .9s cubic-bezier(.16,.84,.26,1)}
+.tdeco,.hand{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.tdeco{z-index:2}.hand{z-index:3;will-change:transform}
+/* idle hands: the grip shifts a hair now and then, and every few seconds a thumb lifts and resettles, as a held tablet never sits dead still */
+#tab.on #hL{animation:fidL 9s ease-in-out infinite}#tab.on #hR{animation:fidR 10.4s ease-in-out -4.1s infinite}
+@keyframes fidL{0%,58%,100%{transform:none}18%{transform:translate(.8px,-1.4px) rotate(-.3deg)}40%{transform:translate(-.4px,.6px) rotate(.15deg)}63%{transform:translate(1.6px,-2.6px) rotate(-.7deg)}68%{transform:translate(.3px,-.4px) rotate(-.1deg)}85%{transform:translate(-.5px,.8px) rotate(.2deg)}}
+@keyframes fidR{0%,52%,100%{transform:none}20%{transform:translate(-.7px,-1.2px) rotate(.28deg)}38%{transform:translate(.4px,.7px) rotate(-.14deg)}57%{transform:translate(-1.7px,-2.4px) rotate(.65deg)}62%{transform:translate(-.2px,-.5px) rotate(.1deg)}82%{transform:translate(.5px,.6px) rotate(-.18deg)}}
+#tab .term.n .fld2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tab .term.n .fld2>.tbtn{grid-column:1/-1}#tab .term.n .cty{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab .term.hw{border:0;border-radius:0;background:radial-gradient(130% 100% at 50% 0,#0b1017,#05080d 70%);box-shadow:none}
+#tab .term.hw::before,#tab .term .scan,#tab .tscr::after{display:none}
+#tab .term.m{border-radius:0;padding:10px}
+@media (prefers-reduced-motion:reduce){#tab,#tab .tdim,#tHold,#tab.on #tHold,.trefl,#tab.on .trefl{transition:none;transform:none}#tab.on #hL,#tab.on #hR{animation:none}}
 
 /* the paper: the same brief, printed. Built from newspaper conventions: newsprint stock, a blackletter
    nameplate between two ears, a folio line, a six-column grid with column rules, kicker, headline, deck,
