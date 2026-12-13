@@ -10,9 +10,11 @@ POST /briefs/unsubscribe   수신거부
 import html
 import re
 import secrets
+from urllib.parse import quote
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -85,7 +87,9 @@ async def subscribe(request: Request, response: Response, body: SubscribeBody, d
     if not countries:
         raise HTTPException(422, detail="countries_required")
     countries = countries[:MAX_COUNTRIES]
-    lang = "ko" if body.lang == "ko" else "en"
+    # 주간 편지 10개 언어. 화면이 기기 언어 코드('pt-BR' 등)를 보내도 앞부분만 본다. 그 밖은 영어
+    _code = (body.lang or "").strip().lower().replace("_", "-").split("-")[0]
+    lang = _code if _code in ("en", "ko", "zh", "es", "ar", "pt", "fr", "ja", "ru", "id") else "en"
     now = datetime.now(timezone.utc)
 
     sub = (await db.execute(select(BriefSubscriber).where(BriefSubscriber.email == email))).scalar_one_or_none()
@@ -146,6 +150,25 @@ async def unsubscribe_info(request: Request, response: Response, token: str = Qu
 @limiter.limit("20/minute")
 async def unsubscribe(request: Request, response: Response, body: TokenBody, db: AsyncSession = Depends(get_db)):
     sub = await _by_token(db, body.token)
+    if sub.status != "unsubscribed":
+        sub.status = "unsubscribed"
+        sub.unsubscribed_at = datetime.now(timezone.utc)
+        await db.flush()
+    return {"status": "unsubscribed"}
+
+
+# 원클릭 수신거부 (List-Unsubscribe 헤더 주소, RFC 8058). GET 은 확인 화면으로 보낸다.
+@router.get("/unsubscribe/one-click")
+@limiter.limit("60/minute")
+async def unsubscribe_one_click_page(request: Request, response: Response, token: str = Query(..., min_length=10, max_length=64)):
+    return RedirectResponse(f"{SITE}/brief/unsubscribe?token={quote(token)}", status_code=303)
+
+
+@router.post("/unsubscribe/one-click")
+@limiter.limit("120/minute")
+async def unsubscribe_one_click(request: Request, response: Response, token: str = Query(..., min_length=10, max_length=64),
+                                db: AsyncSession = Depends(get_db)):
+    sub = await _by_token(db, token)
     if sub.status != "unsubscribed":
         sub.status = "unsubscribed"
         sub.unsubscribed_at = datetime.now(timezone.utc)
