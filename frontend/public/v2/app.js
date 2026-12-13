@@ -2157,6 +2157,103 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
    if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
+/* the paper rule: nothing scrolls inside a panel or a wall. A list longer than its panel shows a page at a time,
+   with "Page 1 of 2" and two keys; on a phone the whole wall turns into pages, and a panel taller than a page carries on, marked "continued" */
+{const WL=['wBoard','wCons','wShelf'].map(id=>document.getElementById(id)).filter(Boolean),RMq=matchMedia('(prefers-reduced-motion: reduce)');
+ const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>',IN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>';
+ const flow=e=>{const p=getComputedStyle(e).position;return p!=='absolute'&&p!=='fixed'};
+ const kids=k=>[...k.children].filter(e=>!e.matches('.pgr,.pgw,script,template')&&flow(e));
+ const box=pb=>{let k=pb;while(k.children.length===1&&k.firstElementChild.children.length>1&&k.firstElementChild.tagName!=='TABLE')k=k.firstElementChild;return k};
+ const units=bx=>{const k=kids(bx);if(bx.tagName!=='DL')return k.map(e=>[e]);const U=[];k.forEach(e=>{if(e.tagName==='DT'||!U.length)U.push([e]);else U[U.length-1].push(e)});return U};
+ const hide=(it,a,b)=>it.forEach((u,k)=>u.forEach(e=>e.classList.toggle('pgx',k<a||k>b)));
+ const ab=e=>{let y=0;for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return y};
+ const span=(it,i,j)=>{let t=1e9,b=-1e9;for(let k=i;k<=j;k++)for(const e of it[k]){const y=ab(e);if(y<t)t=y;if(y+e.offsetHeight>b)b=y+e.offsetHeight}return b-t};
+ const greedy=(it,av,a1=av)=>{const P=[];let i=0;while(i<it.length){const m=P.length?av:a1;let j=i;while(j+1<it.length&&span(it,i,j+1)<=m)j++;P.push([i,j]);i=j+1}return P};
+ const even=(it,av,a1=av)=>{const k=greedy(it,av,a1).length;if(k<2)return greedy(it,av,a1);let lo=0,hi=av;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(greedy(it,m,a1-(av-m)).length<=k)hi=m;else lo=m}return greedy(it,hi,a1-(av-hi))};
+ /* paging is worth it only when every page is well filled: at least two entries a page on average and no page under about half full; otherwise the panel scrolls as before */
+ const worth=(it,P,av)=>P.length>1&&it.length/P.length>=2&&P.every(([a,b])=>span(it,a,b)>=av*.5);
+ const label=(el,p,n)=>{const l=el.querySelector('.pgl');l.textContent=`Page ${p+1} of ${n}`;el.querySelector('[data-pg="-1"]').disabled=p<=0;el.querySelector('[data-pg="1"]').disabled=p>=n-1};
+ const slide=(els,d)=>{if(RMq.matches||!d)return;els.forEach(e=>{e.classList.remove('pgin');e.style.setProperty('--pgd',(d>0?14:-14)+'px');void e.offsetWidth;e.classList.add('pgin')})};
+ /* one panel on a large screen: its list is paged inside the box it already has */
+ const PS=new Map();
+ const pbFit=pb=>{const pn=pb.closest('.pn');if(!pn)return;let st=PS.get(pb);if(!st){st={p:0};PS.set(pb,st)}
+  const bx=box(pb);bx.dataset.pgbox='';bx.querySelectorAll(':scope>.pgx').forEach(e=>e.classList.remove('pgx'));pb.classList.remove('pgd');pn.classList.remove('pgfx');
+  const old=pn.querySelector('.pgr');if(old){const f=old.parentElement;old.remove();if(f.classList.contains('pgf'))f.remove();else{const t=f.querySelector(':scope>.pft');if(t)t.replaceWith(...t.childNodes)}}
+  st.P=null;if(pb.closest('.wall.m,#list')||!pb.clientHeight||pb.scrollHeight<=pb.clientHeight+1)return;const it=units(bx);if(it.length<2)return;
+  let f=pn.querySelector(':scope>.pf');if(!f){f=document.createElement('div');f.className='pf pgf';pn.append(f)}else if(f.childNodes.length){const t=document.createElement('span');t.className='pft';t.append(...f.childNodes);f.append(t)}pn.classList.add('pgfx');
+  const r=document.createElement('span');r.className='pgr';r.setAttribute('role','group');r.setAttribute('aria-label','Pages');
+  r.innerHTML=`<span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-pg="-1" aria-label="Previous page">${IP}</button><button type="button" class="pk" data-pg="1" aria-label="Next page">${IN}</button>`;f.prepend(r);
+  pb.classList.add('pgd');const cs=getComputedStyle(pb),want=st.p;
+  let av=pb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  for(let n=0;n<4;n++){hide(it,0,1e9);st.P=even(it,av);let over=0;for(let p=0;p<st.P.length;p++){pbShow(pb,st,p,0);over=Math.max(over,pb.scrollHeight-pb.clientHeight)}if(over<=1)break;av-=over}
+  hide(it,0,1e9);if(!worth(it,st.P,av)){st.P=null;pb.classList.remove('pgd');pn.classList.remove('pgfx');const r2=pn.querySelector('.pgr'),f2=r2.parentElement;r2.remove();if(f2.classList.contains('pgf'))f2.remove();else{const t=f2.querySelector(':scope>.pft');if(t)t.replaceWith(...t.childNodes)}return}
+  pbShow(pb,st,Math.min(want,st.P.length-1),0)};
+ const pbShow=(pb,st,p,d)=>{st.p=p;const bx=box(pb),it=units(bx),[a,b]=st.P[p];hide(it,a,b);pb.scrollTop=0;
+  const r=pb.closest('.pn').querySelector('.pgr');if(r)label(r,p,st.P.length);if(d)slide([bx],d)};
+ /* a whole wall on a phone */
+ const WS=new Map();
+ const unhide=w=>w.querySelectorAll('.pgx,.pgc,.pgnf').forEach(e=>e.classList.remove('pgx','pgc','pgnf'));
+ const wReset=w=>{unhide(w);w.classList.remove('pgd');w.querySelectorAll('.pgr').forEach(r=>{const f=r.parentElement;r.remove();if(f.classList.contains('pgf'))f.remove()});w.querySelectorAll('.pb.pgd').forEach(pb=>pb.classList.remove('pgd'));w.querySelectorAll('.pgfx').forEach(pn=>pn.classList.remove('pgfx'));w.querySelectorAll('.pft').forEach(t=>t.replaceWith(...t.childNodes))};
+ const wFit=w=>{let st=WS.get(w);if(!st){st={p:0};WS.set(w,st)}wReset(w);st.P=null;let pg=w.querySelector(':scope>.pgw');
+  if(!w.classList.contains('m')||w.closest('#list')||!w.clientHeight){if(pg)pg.hidden=true;return}
+  if(!pg){pg=document.createElement('div');pg.className='pgw';pg.setAttribute('role','group');pg.setAttribute('aria-label','Pages');
+   pg.innerHTML=`<button type="button" class="pk" data-pg="-1">${IP}<span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-pg="1"><span>Next</span>${IN}</button>`;w.append(pg)}
+  pg.hidden=true;if(w.scrollHeight<=w.clientHeight+1)return;pg.hidden=false;w.classList.add('pgd');
+  const cs=getComputedStyle(w),gap=parseFloat(cs.rowGap)||12,want=st.p,HD=kids(w).filter(e=>e.matches('.whead')),U=kids(w).filter(e=>!HD.includes(e));st.U=U;
+  const inner=w.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const SP=new Map();const split=c=>{if(SP.has(c))return SP.get(c);let s=null;const pb=c.matches('.pn')&&c.querySelector('.pb');
+   if(pb){const bx=box(pb),it=units(bx);if(it.length>1){bx.dataset.pgbox='';const fl=c.querySelector('.flt'),pf=c.querySelector(':scope>.pf');
+    s={it,ch:c.offsetHeight-span(it,0,it.length-1),fl:fl?fl.offsetHeight+parseFloat(getComputedStyle(fl).marginTop)+parseFloat(getComputedStyle(fl).marginBottom):0,pf:pf?pf.offsetHeight:0}}}
+   SP.set(c,s);return s};
+  const plan=av=>{const P=[];let cur=[],h=0;const push=()=>{if(cur.length){P.push(cur);cur=[];h=0}};
+   for(const c of U){const hc=c.offsetHeight,g=cur.length?gap:0;
+    if(h+g+hc<=av){cur.push({e:c});h+=g+hc;continue}
+    const s=hc>av?split(c):null;if(!s){push();cur.push({e:c});h=hc;continue}
+    const n=s.it.length;let i=0;
+    while(i<n){const g2=cur.length?gap:0,ch=s.ch-(i>0?s.fl:0),need=k=>ch-(k<n-1?s.pf:0)+span(s.it,i,k);let j=i-1;
+     for(let k=i;k<n;k++){if(h+g2+need(k)<=av)j=k;else break}
+     if(j<i){if(cur.length){push();continue}j=i}
+     cur.push({e:c,a:i,b:j,it:s.it,cont:i>0,last:j===n-1});h+=g2+need(j);i=j+1;if(i<n)push()}}
+   push();return P};
+  let av=inner-HD.reduce((a,e)=>a+e.offsetHeight+gap,0)-pg.offsetHeight-gap;
+  for(let n=0;n<4;n++){unhide(w);SP.clear();st.P=plan(av);let over=0;for(let p=0;p<st.P.length;p++){wShow(w,st,p,0);over=Math.max(over,w.scrollHeight-w.clientHeight)}if(over<=1)break;av-=over}
+  wShow(w,st,Math.min(want,st.P.length-1),0)};
+ const wShow=(w,st,p,d)=>{st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
+  for(const q of pg){q.e.classList.remove('pgx');if(q.a!=null){hide(q.it,q.a,q.b);q.e.classList.toggle('pgc',q.cont);q.e.classList.toggle('pgnf',!q.last)}}
+  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d)slide(pg.map(q=>q.e),d)};
+/* sheets (Plans, Method) can be paged the same way, but none is listed: a comparison table is read across its rows and the method notes are short, so both scroll */
+ const OS=new Map(),OVB=[];
+ const ovUnits=o=>{if(o.querySelector('.ptab')){const U=[];let g=null;o.querySelectorAll('.ptab tbody>tr').forEach(r=>{if(r.classList.contains('grp')){g=r;return}U.push(g?[g,r]:[r]);g=null});
+   o.querySelectorAll(':scope>.acct,:scope>.notes').forEach(e=>U.push([e]));return U}
+  return [...o.querySelectorAll('.mth>div')].map(e=>[e])};
+ /* the opening paragraph says what the sheet is; it stays on the first page only, so later pages give its room to rows */
+ const ovLead=o=>[...o.querySelectorAll(':scope>h2+p,.plhead p')];
+ const ovFit=o=>{let st=OS.get(o);if(!st){st={p:0};OS.set(o,st)}const it=ovUnits(o),L=ovLead(o);hide(it,0,1e9);L.forEach(e=>e.classList.remove('pgx'));o.classList.remove('pgd');o.style.height='';st.P=null;
+  let pg=o.querySelector(':scope>.pgw');if(pg)pg.hidden=true;if(!o.clientHeight||o.scrollHeight<=o.clientHeight+1||it.length<2)return;
+  if(!pg){pg=document.createElement('div');pg.className='pgw pgo';pg.setAttribute('role','group');pg.setAttribute('aria-label','Pages');
+   pg.innerHTML=`<button type="button" class="pk" data-pg="-1">${IP}<span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-pg="1"><span>Next</span>${IN}</button>`;o.append(pg)}
+  pg.hidden=false;o.style.height=getComputedStyle(o).maxHeight;o.classList.add('pgd');const want=st.p;let a1=o.clientHeight-(o.scrollHeight-span(it,0,it.length-1));
+  const sh=o.scrollHeight;L.forEach(e=>e.classList.add('pgx'));let av=a1+(sh-o.scrollHeight);L.forEach(e=>e.classList.remove('pgx'));
+  for(let n=0;n<5;n++){hide(it,0,1e9);st.P=greedy(it,av,a1);let o1=0,oR=0;for(let p=0;p<st.P.length;p++){ovShow(o,st,p,0);const ov=o.scrollHeight-o.clientHeight;if(p)oR=Math.max(oR,ov);else o1=ov}if(o1<=1&&oR<=1)break;if(o1>1)a1-=o1;if(oR>1)av-=oR}
+  ovShow(o,st,Math.min(want,st.P.length-1),0)};
+ const ovShow=(o,st,p,d)=>{st.p=p;const it=ovUnits(o),[a,b]=st.P[p];hide(it,a,b);ovLead(o).forEach(e=>e.classList.toggle('pgx',p>0));o.scrollTop=0;label(o.querySelector(':scope>.pgw'),p,st.P.length);
+  if(d)slide([...new Set(it.slice(a,b+1).map(u=>u[u.length-1].closest('table,.mth')||u[0]))],d)};
+ /* keep it right when a wall is resized or a list is redrawn */
+ const PB=()=>WL.flatMap(w=>[...w.querySelectorAll('.pn>.pb')]);
+ let due=0;const all=()=>{due=0;WL.forEach(w=>{if(w.classList.contains('m'))wFit(w);else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true;PB().filter(pb=>w.contains(pb)).forEach(pbFit)}});OVB.forEach(ovFit)};
+ const soon=()=>{if(!due)due=requestAnimationFrame(all)};
+ const ro=new ResizeObserver(soon);WL.forEach(w=>ro.observe(w));OVB.forEach(o=>ro.observe(o));PB().forEach(pb=>ro.observe(pb));
+ const mo=new MutationObserver(ms=>{if(ms.some(m=>m.target.matches&&m.target.matches('.pb,.wall,[data-pgbox]')))soon()});WL.forEach(w=>mo.observe(w,{childList:true,subtree:true}));
+ const step=(el,d)=>{if(el.matches('.ovb')){const st=OS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){ovShow(el,st,p,d);return true}}return false}
+  if(el.matches('.wall')){const st=WS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){wShow(el,st,p,d);return true}}return false}
+  const st=PS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){pbShow(el,st,p,d);return true}}return false};
+ const host=t=>{const o=t.closest('.ovb.pgd');if(o)return o;const w=t.closest('.wall');if(!w)return null;if(w.classList.contains('pgd'))return w;const pn=t.closest('.pn');const pb=pn&&pn.querySelector(':scope>.pb.pgd');return pb||null};
+ document.addEventListener('click',e=>{const k=e.target.closest('.pk[data-pg]');if(!k)return;const h=host(k);if(h)step(h,+k.dataset.pg)});
+ document.addEventListener('keydown',e=>{if(e.key!=='PageDown'&&e.key!=='PageUp')return;const h=e.target.closest&&host(e.target);if(h&&step(h,e.key==='PageDown'?1:-1))e.preventDefault()});
+ let wy=0,wt=0;document.addEventListener('wheel',e=>{const h=e.target.closest&&host(e.target);if(!h)return;e.preventDefault();const now=performance.now();if(now-wt<420)return;wy+=e.deltaY;if(Math.abs(wy)>40){step(h,wy>0?1:-1);wy=0;wt=now}},{passive:false});
+ let ts=null;document.addEventListener('touchstart',e=>{const h=host(e.target);ts=h&&h.matches('.wall,.ovb')&&!e.target.closest('input,textarea,.tmsl,.knob,[role=slider]')?{h,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ts)return;const t=e.changedTouches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.3)step(ts.h,dy<0?1:-1);ts=null},{passive:true});
+ window.__pgw={all,WS,PS,OS,plan:w=>{const st=WS.get(w);return st&&st.P?st.P.map(pg=>pg.map(q=>(q.e.className.split(' ').slice(0,2).join('.'))+(q.a!=null?`[${q.a}-${q.b}]`:''))):null}};soon()}
 /* cookie consent: visitors in the EU, UK and Switzerland only (the real site uses the request country; the time zone is the fallback; ?region=eea previews it). Google Analytics loads only after a yes. */
 {const c=document.getElementById('ckb');let eea=/[?&]region=eea\b/.test(location.search),seen=null;try{eea=eea||/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
  try{seen=localStorage.getItem('wwp_ck')}catch(e){}if(c&&eea&&!seen)c.hidden=false;
