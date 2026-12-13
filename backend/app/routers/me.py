@@ -410,7 +410,12 @@ async def update_preferences(
             )
 
     if body.language is not None:
-        pref.language = body.language
+        # 아무 값이나 저장되던 것을 막는다 — 서버가 아는 언어만 받는다 (backend/app/core/languages.py)
+        from backend.app.core.languages import normalize_lang
+        lang = normalize_lang(body.language)
+        if lang is None:
+            raise HTTPException(status_code=422, detail="지원하지 않는 언어입니다.")
+        pref.language = lang
     if body.min_severity is not None:
         pref.min_severity = body.min_severity
     if body.min_kscore is not None:

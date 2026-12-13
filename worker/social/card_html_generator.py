@@ -595,6 +595,9 @@ def generate_html_card(
         if content_type in ("kscore_alert", "spike_alert"):
             # issues[0].image_url 도 폴백으로 사용
             img = image_url or (issues[0].get("image_url") if issues else None)
+            from worker.media_policy import photo_allowed
+            if not photo_allowed(img):
+                img = None
             html_src = _alert_html(issues, date, image_url=img)
         elif content_type == "daily_movers":
             html_src = _daily_html(issues, date)

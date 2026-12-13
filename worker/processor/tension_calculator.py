@@ -531,6 +531,9 @@ async def calculate_country_tension(
                 "긴장도 레벨 상승 알림: %s %d→%d (%.1f점)",
                 country_code, prev_level, level, raw_score,
             )
+            # 실시간 반영: 열려 있는 화면에 바로 알린다 (실패해도 계산은 계속)
+            from backend.app.core.live import publish_live
+            await publish_live(redis, "tension", country_code=country_code, prev_level=prev_level, level=level)
         except Exception as e:
             logger.warning("긴장도 알림 Redis 저장 실패: %s", e)
 

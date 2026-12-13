@@ -579,7 +579,7 @@ _API_SOURCE_INTERVALS: dict[str, int] = {
     "usgs": 5,
     "telegram": 5,
     "reliefweb": 30,
-    "acled": 1440,  # 일 1회
+    # acled: 2026-12 수집 중지 (celery_app.py ACLED_ENABLED 참고)
     "travel_advisory": 360,  # 6시간
 }
 
