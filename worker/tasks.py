@@ -4393,7 +4393,13 @@ def collect_firms(self):
     default_retry_delay=60,
 )
 def collect_outage(self):
-    """IODA 인터넷 단절 수집 (15분마다)."""
+    """IODA 인터넷 단절 수집 (30분마다). Georgia Tech 서면 허락 전에는 아무것도 안 함."""
+    from backend.app.core.data_licenses import ioda_commercial_permitted
+    if not ioda_commercial_permitted():
+        # IODA 응답은 "All Rights Reserved"이고 공개 약관이 없어 유료 서비스엔 서면 허락이 필요하다.
+        # 허락을 받으면 IODA_COMMERCIAL_PERMISSION=true 를 넣는다(예약은 그대로 두고 여기서 건너뜀).
+        logger.info("collect_outage: IODA 상업 이용 허락 전이라 건너뜀 (IODA_COMMERCIAL_PERMISSION 없음)")
+        return {"disabled": True, "reason": "IODA 상업 이용 서면 허락 대기"}
     _record_heartbeat("collect_outage")
 
     async def _run():

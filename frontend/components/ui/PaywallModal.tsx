@@ -51,8 +51,8 @@ const TRIGGER_DESCRIPTIONS: Record<string, { ko: string; en: string }> = {
     en: "Track up to 5 countries with Pro, unlimited with Pro+",
   },
   intel_locked: {
-    ko: "위성 열점, 인터넷 단절 등 실시간 인텔리전스를 확인하세요",
-    en: "Access real-time satellite hotspots and internet outage data",
+    ko: "위성 열점, 교역 흐름 등 실시간 인텔리전스를 확인하세요",
+    en: "Access real-time satellite hotspots, trade flows and more",
   },
 };
 

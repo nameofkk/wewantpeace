@@ -4,6 +4,7 @@
 - OpenSky(GPS 교란), Cloudflare Radar(트래픽 이상): 수집 예약에서 빠지고, 태스크는 아무것도 안 함
 - 남은 gps_jam·cf_anomaly 행: API(요약·매칭)와 교차검증에서 안 씀, /signals/gps-jam 없음
 - Radio Free Asia RSS: 활성 상태여도 RSS 수집에서 건너뜀
+- IODA(인터넷 단절): 서면 허락 전(IODA_COMMERCIAL_PERMISSION 없음)에는 수집·제공 안 함, 변수를 켜면 다시 나옴
 """
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -15,12 +16,23 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from backend.app.core.auth import get_current_user, get_db, get_optional_user
 from backend.app.core.database import Base
 from backend.app.main import app
-from backend.app.models.signal_point import ACTIVE_SIGNAL_TYPES, SignalPoint
+from backend.app.core.data_licenses import active_signal_types, ioda_commercial_permitted
+from backend.app.models.signal_point import SignalPoint
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.user import User, UserPreference
 from worker.collector.feed_license import is_non_commercial_feed
 
 DISABLED_TYPES = ("gps_jam", "cf_anomaly")
+
+
+@pytest.fixture(autouse=True)
+def _no_ioda_permission(monkeypatch):
+    """기본은 운영과 같게 IODA 허락 없음. 켜는 테스트만 setenv 한다."""
+    monkeypatch.delenv("IODA_COMMERCIAL_PERMISSION", raising=False)
+
+
+def _grant_ioda(monkeypatch):
+    monkeypatch.setenv("IODA_COMMERCIAL_PERMISSION", "true")
 
 
 @pytest.fixture(scope="module")
@@ -120,12 +132,57 @@ def test_collector_modules_removed():
     assert importlib.util.find_spec("worker.collector.cloudflare_radar_collector") is None
 
 
-def test_correlator_weights_match_active_types():
+def test_correlator_weights_match_active_types(monkeypatch):
     from worker.processor.signal_correlator import SIGNAL_WEIGHTS
 
-    assert set(SIGNAL_WEIGHTS) == set(ACTIVE_SIGNAL_TYPES)
+    _grant_ioda(monkeypatch)
+    assert set(SIGNAL_WEIGHTS) == set(active_signal_types())
     for t in DISABLED_TYPES:
-        assert t not in ACTIVE_SIGNAL_TYPES
+        assert t not in SIGNAL_WEIGHTS
+
+
+# ── IODA 허락 스위치 ─────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("value, expected", [
+    (None, False), ("", False), ("false", False), ("0", False), ("no", False),
+    ("true", True), ("TRUE", True), (" 1 ", True), ("yes", True),
+])
+def test_ioda_permission_switch(monkeypatch, value, expected):
+    if value is not None:
+        monkeypatch.setenv("IODA_COMMERCIAL_PERMISSION", value)
+    assert ioda_commercial_permitted() is expected
+    assert ("ioda_outage" in active_signal_types()) is expected
+    assert active_signal_types()[0] == "firms_hotspot"
+
+
+def test_ioda_collect_task_skips_without_permission(monkeypatch):
+    from worker import tasks
+
+    def boom(*a, **kw):
+        raise AssertionError("허락 전에는 수집기를 부르면 안 됨")
+
+    monkeypatch.setattr(tasks, "run_async", boom)
+    result = tasks.collect_outage.run()
+    assert result["disabled"] is True
+
+
+async def test_outage_endpoint_closed_without_permission(test_db):
+    user = await _pro_user(test_db)
+    async with _client(test_db, user) as c:
+        resp = await c.get("/signals/outage")
+    assert resp.status_code == 503
+    assert resp.json()["detail"]["code"] == "SOURCE_PERMISSION_PENDING"
+
+
+async def test_outage_endpoint_open_with_permission(test_db, monkeypatch):
+    _grant_ioda(monkeypatch)
+    test_db.add(_signal("ioda_outage"))
+    await test_db.flush()
+    user = await _pro_user(test_db)
+    async with _client(test_db, user) as c:
+        resp = await c.get("/signals/outage?hours=96")
+    assert resp.status_code == 200
+    assert resp.json()["type"] == "FeatureCollection"
 
 
 # ── API ──────────────────────────────────────────────────────────────────────
@@ -153,17 +210,31 @@ async def test_summary_ignores_disabled_types(test_db):
     assert resp.status_code == 200
     data = resp.json()
     assert data["firms_hotspot"] == 2
-    assert data["ioda_outage"] == 1
-    assert data["total"] == 3
+    assert data["ioda_outage"] == 0          # IODA 허락 전
+    assert data["total"] == 2
+    assert data["available"] == ["firms_hotspot"]
     assert "gps_jam" not in data
     assert "cf_anomaly" not in data
 
 
-async def test_matched_signals_ignore_disabled_types(test_db):
+async def test_summary_includes_ioda_with_permission(test_db, monkeypatch):
+    _grant_ioda(monkeypatch)
+    test_db.add_all([_signal("firms_hotspot"), _signal("ioda_outage"), _signal("gps_jam")])
+    await test_db.flush()
+
+    async with _client(test_db, None) as c:
+        data = (await c.get("/signals/summary")).json()
+    assert data["ioda_outage"] == 1
+    assert data["total"] == 2
+    assert data["available"] == ["firms_hotspot", "ioda_outage"]
+
+
+async def test_matched_signals_ignore_disabled_types(test_db, monkeypatch):
     user = await _pro_user(test_db)
     cluster_id = uuid.uuid4()
     test_db.add_all([
-        _signal("ioda_outage", cluster_id=cluster_id),
+        _signal("firms_hotspot", cluster_id=cluster_id, hours_ago=1),
+        _signal("ioda_outage", cluster_id=cluster_id, hours_ago=2),
         _signal("gps_jam", cluster_id=cluster_id),
         _signal("cf_anomaly", cluster_id=cluster_id),
     ])
@@ -172,8 +243,12 @@ async def test_matched_signals_ignore_disabled_types(test_db):
     async with _client(test_db, user) as c:
         resp = await c.get(f"/signals/matched/{cluster_id}")
     assert resp.status_code == 200
-    types = [f["properties"]["signal_type"] for f in resp.json()["features"]]
-    assert types == ["ioda_outage"]
+    assert [f["properties"]["signal_type"] for f in resp.json()["features"]] == ["firms_hotspot"]
+
+    _grant_ioda(monkeypatch)
+    async with _client(test_db, user) as c:
+        resp = await c.get(f"/signals/matched/{cluster_id}")
+    assert [f["properties"]["signal_type"] for f in resp.json()["features"]] == ["firms_hotspot", "ioda_outage"]
 
 
 async def test_issue_signals_ignore_disabled_types(test_db):
@@ -182,6 +257,7 @@ async def test_issue_signals_ignore_disabled_types(test_db):
     cluster_id = uuid.uuid4()
     test_db.add_all([
         _signal("firms_hotspot", cluster_id=cluster_id),
+        _signal("ioda_outage", cluster_id=cluster_id),
         _signal("gps_jam", cluster_id=cluster_id),
         _signal("cf_anomaly", cluster_id=cluster_id),
     ])
@@ -199,12 +275,21 @@ async def test_correlator_skips_disabled_types(test_db):
     from worker.processor.signal_correlator import correlate_signals
 
     # 활성 클러스터가 없으면 매칭 없이 "미매칭 n건"만 센다
-    test_db.add_all([_signal("gps_jam"), _signal("cf_anomaly")])
+    test_db.add_all([_signal("gps_jam"), _signal("cf_anomaly"), _signal("ioda_outage")])
     await test_db.flush()
     assert await correlate_signals(test_db) == {"matched": 0, "unmatched": 0}
 
     # 대조군: 지금 쓰는 유형은 그대로 후보에 들어간다
     test_db.add(_signal("firms_hotspot"))
+    await test_db.flush()
+    assert await correlate_signals(test_db) == {"matched": 0, "unmatched": 1}
+
+
+async def test_correlator_uses_ioda_with_permission(test_db, monkeypatch):
+    from worker.processor.signal_correlator import correlate_signals
+
+    _grant_ioda(monkeypatch)
+    test_db.add_all([_signal("gps_jam"), _signal("ioda_outage")])
     await test_db.flush()
     assert await correlate_signals(test_db) == {"matched": 0, "unmatched": 1}
 

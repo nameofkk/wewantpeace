@@ -177,7 +177,6 @@ function KScoreHistoryChart({ data, lang }: { data: KScoreHistoryPoint[]; lang: 
 // ── 교차검증 데모 데이터 (Free 유저용) ──
 const DEMO_CROSS_MATCHES = [
   { signal_type: "firms_hotspot", count: 3, avg_distance_km: 12, avg_time_gap: "2h" },
-  { signal_type: "ioda_outage", count: 1, avg_distance_km: 0, avg_time_gap: "4h" },
 ];
 
 // ── 교차검증 증거 섹션 ──
