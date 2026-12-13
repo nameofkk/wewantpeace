@@ -44,7 +44,7 @@ WeWantPeace는 세계 분쟁이 당신의 삶에 어떤 영향을 미치는지 �
 
 평화를 위한 첫걸음은 관심입니다.
 
-문의: krshin7@gmail.com
+문의: hello@wewantpeace.live
 개인정보처리방침: https://www.wewantpeace.live/privacy
 이용약관: https://www.wewantpeace.live/terms
 

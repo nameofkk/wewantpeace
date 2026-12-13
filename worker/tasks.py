@@ -74,7 +74,8 @@ def _send_email(to: str, subject: str, html: str, from_addr: str | None = None):
         import json
         import urllib.request
         sender = from_addr or "WeWantPeace <noreply@wewantpeace.live>"
-        data = json.dumps({"from": sender, "to": [to], "subject": subject, "html": html}).encode()
+        reply_to = os.environ.get("MAIL_REPLY_TO", "WeWantPeace <hello@wewantpeace.live>")
+        data = json.dumps({"from": sender, "to": [to], "subject": subject, "html": html, "reply_to": reply_to}).encode()
         req = urllib.request.Request(
             "https://api.resend.com/emails",
             data=data,

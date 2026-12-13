@@ -204,6 +204,7 @@ def _send_email(to: str, subject: str, html: str, from_addr: str | None = None):
 def _send_via_resend(api_key: str, to: str, subject: str, html: str, from_addr: str | None = None):
     """Resend HTTP API로 발송 (Railway SMTP 차단 우회)."""
     import json
+    import os
     import urllib.request
 
     sender = from_addr or "WeWantPeace <noreply@wewantpeace.live>"
@@ -212,6 +213,7 @@ def _send_via_resend(api_key: str, to: str, subject: str, html: str, from_addr: 
         "to": [to],
         "subject": subject,
         "html": html,
+        "reply_to": os.environ.get("MAIL_REPLY_TO", "WeWantPeace <hello@wewantpeace.live>"),
     }).encode()
 
     req = urllib.request.Request(
