@@ -106,6 +106,21 @@ body.v-access #suBtn,body.v-access #accBtn{display:none}
 .rail::before,.rail::after{content:"";position:absolute;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(233,238,245,.55),rgba(233,238,245,.1) 70%)}
 .rail::before{top:6px}.rail::after{bottom:5px}
 .rail .sep{height:1px;margin:3px 6px;background:rgba(233,238,245,.14)}
+/* cabin sound: a latching key on the rail; the sound waves light with the lamp when it is on */
+button.key{font:inherit;font-size:11px;color:var(--dim);cursor:pointer;padding:0}
+.key.snd svg .w1,.key.snd svg .w2,.sndb svg .w1,.sndb svg .w2{opacity:.28;transition:opacity .2s}
+.key.snd[aria-pressed=true],.sndb[aria-pressed=true]{color:var(--ink)}
+.key.snd[aria-pressed=true] svg .w1,.key.snd[aria-pressed=true] svg .w2,.sndb[aria-pressed=true] svg .w1,.sndb[aria-pressed=true] svg .w2{opacity:1}
+.key.snd[aria-pressed=true]{transform:translateY(2px);background:linear-gradient(180deg,rgba(233,238,245,.05),rgba(233,238,245,.1)),#0a0f15;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(233,238,245,.06)}
+.key.snd[aria-pressed=true] .led,.sndb[aria-pressed=true] .led{background:#9fe0a8;box-shadow:0 0 6px 1px rgba(159,224,168,.6)}
+/* the round button: a knurled bezel round a domed cap, lit from the top left like the rest of the cabin */
+.sndb{display:none;position:relative;flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(233,238,245,.22);color:var(--dim);cursor:pointer;background:radial-gradient(60% 60% at 36% 30%,rgba(233,238,245,.16),rgba(233,238,245,0) 70%),repeating-conic-gradient(rgba(233,238,245,.07) 0 4deg,rgba(0,0,0,.18) 4deg 8deg),#0b1017;box-shadow:inset 0 1px 0 rgba(233,238,245,.14),inset 0 -2px 3px rgba(0,0,0,.5),0 2px 0 #020407,0 3px 6px rgba(0,0,0,.45)}
+.sndb::before{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(70% 70% at 38% 32%,rgba(233,238,245,.12),rgba(233,238,245,0) 60%),#0e141c;box-shadow:inset 0 1px 1px rgba(233,238,245,.12),inset 0 -1px 2px rgba(0,0,0,.6)}
+.sndb svg{position:relative;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:7px}
+.sndb .led{position:absolute;right:1px;top:1px;width:5px;height:5px;border-radius:50%;background:rgba(233,238,245,.14);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.sndb:active,.sndb[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(233,238,245,.08),inset 0 -1px 2px rgba(0,0,0,.5),0 1px 0 #020407,0 1px 3px rgba(0,0,0,.45)}
+.sndb:active svg,.sndb[aria-pressed=true] svg{transform:translateY(1px)}
+@media(max-width:899px){body.cabin .sndb{display:inline-block}}
 .key{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;width:66px;height:60px;border-radius:11px;border:1px solid rgba(233,238,245,.1);background:linear-gradient(180deg,rgba(233,238,245,.12),rgba(233,238,245,.04) 50%,rgba(233,238,245,.02)),#0c1118;box-shadow:inset 0 1px 0 rgba(233,238,245,.18),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 #020407,0 6px 12px rgba(0,0,0,.5);font-size:11px;font-weight:500;line-height:1;color:var(--dim);text-decoration:none;transition:transform .12s ease-out,box-shadow .12s ease-out,color .2s ease-out}
 .key svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .key svg .f{fill:currentColor;stroke:none}
@@ -353,6 +368,7 @@ body.reading .hud{display:none!important}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .sw:first-child{border-top:0}
 .sw small{display:block;color:var(--faint);font-size:12.5px}
+.mth p a{white-space:nowrap}
 .sw.col{flex-direction:column;align-items:stretch;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .tg{position:relative;flex:none;width:50px;height:28px;border-radius:999px;border:1px solid rgba(233,238,245,.16);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.3));box-shadow:inset 0 2px 4px rgba(0,0,0,.75),0 1px 0 rgba(233,238,245,.07);transition:background var(--t)}
