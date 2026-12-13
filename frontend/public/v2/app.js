@@ -1449,7 +1449,12 @@ const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?
 let tkRm=null,tkOn=0;
 const tkRender=()=>{const el=$('#tkt'),one=TK.map(tkHTML).join('');clearInterval(tkRm);
  if(RM){$('#tkx').classList.add('rm');el.innerHTML=one;const B=$$('#tkt .tki');tkOn=0;B.forEach((b,j)=>b.classList.toggle('on',j===0));tkRm=setInterval(()=>{if($('#tkx').matches(':hover,:focus-within'))return;tkOn=(tkOn+1)%B.length;B.forEach((b,j)=>b.classList.toggle('on',j===tkOn))},6000);return}
- el.innerHTML=`<span class="tkc">${one}</span><span class="tkc" aria-hidden="true">${one.replace(/<button type="button"/g,'<button type="button" tabindex="-1"')}</span>`;const n=Math.ceil(el.firstElementChild.scrollWidth/3);el.querySelectorAll('.tkc').forEach(c=>c.style.width=n*3+'px');el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.setProperty('--n',n);el.style.setProperty('--d',Math.max(45,n*3/22).toFixed(1)+'s')};
+ el.innerHTML=`<span class="tkc">${one}</span><span class="tkc" aria-hidden="true">${one.replace(/<button type="button"/g,'<button type="button" tabindex="-1"')}</span>`;el.style.removeProperty('--n');tkFit()};
+/* 숨겨진(display:none) 상태에선 너비가 0으로 재지므로, 보일 때 다시 잰다. 길이가 그대로면 흐름을 끊지 않는다 */
+const tkFit=()=>{const el=$('#tkt'),C=el.querySelectorAll('.tkc');if(RM||C.length<2)return;C.forEach(c=>c.style.width='');const w=C[0].scrollWidth;if(w<2)return;tkBase(el);const n=Math.ceil(w/2);C.forEach(c=>c.style.width=n*2+'px');if(+el.style.getPropertyValue('--n')===n)return;el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.setProperty('--n',n);el.style.setProperty('--d',Math.max(45,n*2/22).toFixed(1)+'s')};
+/* 글자 밑선(baseline)을 2px 격자에 맞춰, 꺼진 점 무늬와 켜진 점이 같은 자리에 오게 한다 */
+const tkBase=el=>{const s=el.querySelector('.tki span');if(!s)return;const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';s.appendChild(i);const y=i.getBoundingClientRect().top-el.parentNode.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue('--sy'))||0);i.remove();el.style.setProperty('--sy',(Math.round(y/2)*2-y).toFixed(2)+'px')};
+const tkRO=new ResizeObserver(()=>tkFit());tkRO.observe($('#tkx'));
 const tkAdd=x=>{x.nw=true;TK.unshift(x);tkRender();const k=$('#tkx');k.classList.remove('blink');void k.offsetWidth;k.classList.add('blink');setTimeout(()=>{x.nw=false;$$('#tkt .tki.new').forEach(b=>b.classList.remove('new'))},9000)};
 tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
 $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
