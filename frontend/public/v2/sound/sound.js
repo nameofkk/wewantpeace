@@ -1,0 +1,607 @@
+/* WeWantPeace cabin sound
+ *
+ * - Off until the person turns it on. Nothing plays before a tap or key press (browser autoplay rules).
+ * - Two layers of background, both made live in the browser, so there is no music file to download
+ *   and the background never repeats:
+ *     1. cabin air: ventilation noise shaped to NASA's NC-50 module limit (ISS requirement),
+ *        about 8 dB quieter at the window (Cupola 49.2 dBA vs Node 2 57.5 dBA, NASA ICES-2024-354)
+ *     2. sparse tones: one soft note per loop, loops of unrelated lengths (Eno's method for
+ *        Music for Airports "2/1"), so the pattern does not come back in any listening session
+ * - Control sounds are real recordings of the same kind of object as each control in the cabin
+ *   design (metal toggle, red safety cover, mechanical key, rotary switch, console fader, plastic
+ *   card, newspaper, velcro strap). Sources: Freesound, CC0 or CC BY only, listed per file in
+ *   sfx/credits.json (CC BY ones need the credit line shown on the about page). Each control has
+ *   several real takes and a different one plays each time. Screen sounds are synthesized here.
+ * - Pauses when the tab is hidden. Every sound has a visible counterpart on screen.
+ */
+(function (W) {
+  'use strict';
+  var LS = 'wwp.sound.v1';
+  var D = W.document;
+  var scriptSrc = (D && D.currentScript && D.currentScript.src) || '';
+  var BASE = scriptSrc ? scriptSrc.replace(/[^/]*$/, '') : '/v2/sound/';
+
+  /* ---------- small helpers ---------- */
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function db(x) { return Math.pow(10, x / 20); }
+
+  // in-place iterative radix-2 FFT (re, im: Float64Array, length power of 2); inverse if inv
+  function fft(re, im, inv) {
+    var n = re.length, i, j, k, l;
+    for (i = 1, j = 0; i < n; i++) { var bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (l = 2; l <= n; l <<= 1) {
+      var ang = (inv ? 2 : -2) * Math.PI / l, wr = Math.cos(ang), wi = Math.sin(ang);
+      for (i = 0; i < n; i += l) {
+        var cr = 1, ci = 0;
+        for (k = 0; k < l / 2; k++) {
+          var a = i + k, b = a + l / 2;
+          var tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+          var nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+        }
+      }
+    }
+    if (inv) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+
+  // NC-50 octave band levels (ANSI S12.2), the ISS continuous noise limit for a module
+  var NC50 = [[31.5, 77], [63, 71], [125, 64], [250, 58], [500, 54], [1000, 51], [2000, 49], [4000, 48], [8000, 47], [16000, 40]];
+  function ncLevel(f) {
+    if (f <= NC50[0][0]) return NC50[0][1];
+    for (var i = 1; i < NC50.length; i++) if (f <= NC50[i][0]) {
+      var a = NC50[i - 1], b = NC50[i], t = Math.log(f / a[0]) / Math.log(b[0] / a[0]);
+      return a[1] + (b[1] - a[1]) * t;
+    }
+    return NC50[NC50.length - 1][1] - 12 * Math.log2(f / 16000);
+  }
+  // one channel of seamless noise whose octave-band spectrum follows NC-50 (built in the frequency domain, so it loops without a seam)
+  function cabinNoise(n, sr, rand) {
+    var re = new Float64Array(n), im = new Float64Array(n);
+    for (var k = 1; k < n / 2; k++) {
+      var f = k * sr / n;
+      var lvl = ncLevel(f) - 10 * Math.log10(f);           // octave band level -> level per Hz
+      var hp = f < 45 ? Math.pow(f / 45, 4) : 1;            // phones cannot play below ~45 Hz
+      var amp = db(lvl) * hp, ph = rand() * 2 * Math.PI;
+      re[k] = amp * Math.cos(ph); im[k] = amp * Math.sin(ph);
+      re[n - k] = re[k]; im[n - k] = -im[k];
+    }
+    fft(re, im, true);
+    var out = new Float32Array(n), s = 0, i;
+    for (i = 0; i < n; i++) s += re[i] * re[i];
+    var g = 0.25 / Math.sqrt(s / n);                         // RMS 0.25 (-12 dBFS) before the bus gain
+    for (i = 0; i < n; i++) out[i] = re[i] * g;
+    return out;
+  }
+  // a generated room tail for the tones (noise with a falling decay, darker as it fades); ours, no file
+  function roomIR(ctx, secs, rand) {
+    var sr = ctx.sampleRate, n = Math.floor(secs * sr), b = ctx.createBuffer(2, n, sr);
+    for (var c = 0; c < 2; c++) {
+      var d = b.getChannelData(c), lp = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / sr, k = 0.08 + 0.85 * Math.exp(-t / (secs * 0.18));   // low-pass coefficient closes as the tail dies
+        lp += k * ((rand() * 2 - 1) - lp);
+        d[i] = lp * Math.exp(-6.9 * t / secs) * (t < 0.03 ? t / 0.03 : 1);
+      }
+    }
+    return b;
+  }
+
+  /* ---------- the engine: works on a live AudioContext or an OfflineAudioContext ---------- */
+  // name: [gain dB, pitch spread]. Takes come from BANK; which recording each control uses is PICK.
+  var SFX = {
+    toggle_on: [-3, 0.02], toggle_off: [-5, 0.02], guard_lift: [-10, 0.02], guard_close: [-4, 0.02],
+    key: [-8, 0.03], pushbtn: [-12, 0.03], detent: [-19, 0.03], thunk: [-6, 0.02], fader_slide: [-18, 0.02],
+    paper_slide: [-13, 0.02], paper_flap1: [-14, 0.03], paper_flap2: [-16, 0.03],
+    card: [-14, 0.03], strap: [-12, 0.02], setdown: [-6, 0.02]
+  };
+  var MBANK = {"creak":[["m_creak_a1.mp3",0.0],["m_creak_a2.mp3",0.0],["m_creak_a3.mp3",0.0],["m_creak_b1.mp3",0.0],["m_creak_b2.mp3",0.0],["m_creak_b3.mp3",0.0],["m_creak_c1.mp3",0.0]],"valve":[["m_valve_a1.mp3",2.0],["m_valve_b1.mp3",2.0]],"pump":[["m_pump_a1.mp3",0.0]],"relay":[["m_relay_a1.mp3",0.0],["m_relay_a2.mp3",0.0],["m_relay_a3.mp3",0.0],["m_relay_a4.mp3",0.0]],"motor":[["m_motor_a1.mp3",2.0],["m_motor_a2.mp3",2.0],["m_motor_a3.mp3",2.0],["m_motor_b1.mp3",2.0],["m_motor_b2.mp3",2.0]],"fan":[["m_fan_a1.mp3",0.0],["m_fan_b1.mp3",0.0]]};   // station machinery takes: [file, level trim dB]
+  var GROUPS = {
+    toggle: ['toggle_on', 'toggle_off'], guard: ['guard_lift', 'guard_close'], key: ['key'], pushbtn: ['pushbtn'],
+    detent: ['detent'], thunk: ['thunk'], fader: ['fader_slide'], card: ['card'],
+    paper: ['paper_slide', 'paper_flap1', 'paper_flap2'], strap: ['strap'], setdown: ['setdown']
+  };
+  var GROUP_OF = {}; Object.keys(GROUPS).forEach(function (g) { GROUPS[g].forEach(function (n) { GROUP_OF[n] = g; }); });
+  // the recording each control uses (chosen on the review page, 2026-12-13)
+  var PICK_DEFAULT = { toggle: 'a', guard: 'a', key: 'a', pushbtn: 'a', detent: 'b', thunk: 'a', fader: 'a', card: 'a', paper: 'a', strap: 'a', setdown: 'a' };
+  var PICK = {}; for (var pk in PICK_DEFAULT) PICK[pk] = PICK_DEFAULT[pk];
+  // sound: { candidate: [[file, level trim dB], ...] } -- generated by the cutting script
+  var BANK = {"toggle_on":{"a":[["toggle_on_a1",3.9],["toggle_on_a2",3.9],["toggle_on_a3",3.9]]},"toggle_off":{"a":[["toggle_off_a1",1.9],["toggle_off_a2",1.9],["toggle_off_a3",1.9]]},"guard_lift":{"a":[["guard_lift_a1",0.0]]},"guard_close":{"a":[["guard_close_a1",0.0]]},"key":{"a":[["key_a1",0.0],["key_a21",0.0]]},"pushbtn":{"a":[["pushbtn_a1",0.1],["pushbtn_a2",0.1],["pushbtn_a3",0.1]]},"detent":{"b":[["detent_b1",0.2],["detent_b2",0.2],["detent_b3",0.2]]},"thunk":{"a":[["thunk_a1",0.0],["thunk_a2",0.0],["thunk_a3",0.0]]},"fader_slide":{"a":[["fader_slide_a1",0.5],["fader_slide_a2",0.5],["fader_slide_a3",0.5]]},"card":{"a":[["card_a1",4.8],["card_a2",4.8],["card_a3",4.8]]},"paper_slide":{"a":[["paper_slide_a1",0.8]]},"paper_flap1":{"a":[["paper_flap1_a1",2.2]]},"paper_flap2":{"a":[["paper_flap2_a1",1.8]]},"strap":{"a":[["strap_a1",0.0]]},"setdown":{"a":[["setdown_a1",0.0]]}};
+  var SYN = ['glass', 'glass_close', 'confirm', 'zoom_in', 'zoom_out', 'hud_on', 'hud_off', 'fader', 'chime', 'incoming'];
+
+  function createEngine(ctx, opt) {
+    opt = opt || {};
+    var base = opt.base || BASE, rand = rng(opt.seed || 20261213), E = {};
+    var out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+    // a gentle limiter so stacked sounds never clip
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.15;
+    comp.connect(out);
+    var sfxBus = ctx.createGain(), bedBus = ctx.createGain(), toneBus = ctx.createGain(), room = ctx.createGain(), machBus = ctx.createGain();
+    sfxBus.connect(comp); bedBus.connect(room); room.connect(comp); toneBus.connect(comp); machBus.connect(room);
+    machBus.gain.value = 0;
+    bedBus.gain.value = db(-18); toneBus.gain.value = db(-6);
+    E.ctx = ctx; E.out = out; E.buses = { sfx: sfxBus, bed: bedBus, tone: toneBus, room: room, mach: machBus };
+    var buf = {}, last = {};
+    function load(f) {
+      if (buf[f] !== undefined) return buf[f] && buf[f].then ? buf[f] : Promise.resolve();
+      return (buf[f] = fetch(base + 'sfx/' + f + (/\.\w+$/.test(f) ? '' : '.wav')).then(function (r) { return r.arrayBuffer(); })
+        .then(function (a) { return new Promise(function (ok, no) { ctx.decodeAudioData(a, ok, no); }); })
+        .then(function (b) { buf[f] = b; }).catch(function () { buf[f] = null; }));
+    }
+    function loadPick(group, cand) {
+      return Promise.all(GROUPS[group].map(function (n) { return Promise.all((BANK[n][cand] || []).map(function (t) { return load(t[0]); })); }));
+    }
+    E.loadPick = loadPick;
+    E.ready = Promise.all(Object.keys(GROUPS).map(function (g) { return loadPick(g, PICK[g]); }).concat(
+      [].concat.apply([], Object.keys(MBANK).map(function (k) { return MBANK[k].map(function (t) { return load(t[0]); }); }))));
+    E.readyAll = !opt.allCandidates ? E.ready : E.ready.then(function () {
+      return Promise.all([].concat.apply([], Object.keys(GROUPS).map(function (g) { return Object.keys(BANK[GROUPS[g][0]]).map(function (c) { return loadPick(g, c); }); })));
+    });
+
+    function play(name, when, o) {
+      o = o || {};
+      var t = Math.max(when || 0, ctx.currentTime);
+      if (SFX[name]) {
+        var s = SFX[name], takes = BANK[name][o.cand || PICK[GROUP_OF[name]]] || [];
+        if (!takes.length) return;
+        // a different real take each time (never the same one twice in a row)
+        var i = Math.floor(rand() * takes.length);
+        if (takes.length > 1 && i === last[name]) i = (i + 1) % takes.length;
+        last[name] = i;
+        var tk = takes[i], b = buf[tk[0]];
+        if (!b || b.then) { load(tk[0]); return; }
+        var src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = b;
+        src.playbackRate.value = (o.rate || 1) * (1 + (rand() - 0.5) * 2 * s[1]);
+        var lv = db(s[0] + tk[1] + (o.db || 0) + (rand() - 0.5) * 1.5);   // small level spread, as hands vary
+        src.connect(g); g.connect(sfxBus);
+        if (o.dur && o.dur < b.duration / src.playbackRate.value) {   // play only part of a long take (fader travel)
+          var off = rand() * Math.max(0, b.duration - o.dur * src.playbackRate.value - 0.02);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lv, t + 0.015);
+          g.gain.setValueAtTime(lv, t + Math.max(0.016, o.dur - 0.05)); g.gain.linearRampToValueAtTime(0.0001, t + o.dur);
+          src.start(t, off, o.dur + 0.02);
+        } else { g.gain.value = lv; src.start(t); }
+        return;
+      }
+      synth(name, t, o);
+    }
+    E.play = play;
+
+    function tone(t, f, dur, peak, type, attack, dest) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + (attack || 0.002));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(dest || sfxBus); o.start(t); o.stop(t + dur + 0.05);
+      return o;
+    }
+    var nbuf = null;
+    function noise() {
+      if (nbuf) return nbuf;
+      var n = ctx.sampleRate, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = rand() * 2 - 1;
+      return (nbuf = b);
+    }
+    function burst(t, dur, peak, type, freq, q, dest) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noise(); s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q || 0.7;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(dest || sfxBus); s.start(t, rand() * 0.9); s.stop(t + dur + 0.05);
+      return { src: s, filter: f, gain: g };
+    }
+    function synth(name, t, o) {
+      var v = db(o.db || 0);
+      switch (name) {
+        case 'glass':       // a fingertip on the display glass, and the display's own small pip
+          burst(t, 0.03, 0.25 * v, 'bandpass', 650 + rand() * 120, 1.1);
+          tone(t + 0.004, 2093, 0.035, 0.09 * v);
+          break;
+        case 'glass_close':
+          burst(t, 0.03, 0.22 * v, 'bandpass', 600, 1.1);
+          tone(t + 0.004, 1568, 0.04, 0.08 * v);
+          break;
+        case 'confirm':     // two short pips, a fourth apart
+          burst(t, 0.03, 0.22 * v, 'bandpass', 650, 1.1);
+          tone(t + 0.01, 1175, 0.07, 0.1 * v); tone(t + 0.085, 1568, 0.11, 0.1 * v);
+          break;
+        case 'zoom_in': case 'zoom_out':
+          burst(t, 0.025, 0.2 * v, 'bandpass', 700, 1.1);
+          tone(t + 0.004, name === 'zoom_in' ? 2349 : 1760, 0.03, 0.08 * v);
+          break;
+        case 'hud_on': case 'hud_off': {   // the window HUD layer: a soft sweep, like a display waking or dimming
+          var up = name === 'hud_on', os = ctx.createOscillator(), g = ctx.createGain();
+          os.type = 'sine'; os.frequency.setValueAtTime(up ? 900 : 1500, t); os.frequency.exponentialRampToValueAtTime(up ? 1500 : 900, t + 0.09);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08 * v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+          os.connect(g); g.connect(sfxBus); os.start(t); os.stop(t + 0.2);
+          burst(t, 0.03, 0.2 * v, 'bandpass', 650, 1.1);
+          break;
+        }
+        case 'fader': {    // the fader cap sliding in its slot (a real console fader take), then the stop's detent
+          var d = Math.max(0.12, o.dur || 0.28);
+          play('fader_slide', t, { dur: d + 0.03, db: o.db || 0, cand: o.cand });
+          play('detent', t + d, { db: 3 + (o.db || 0), rate: 0.9 });
+          break;
+        }
+        case 'chime': {    // a new verified change: two soft bar tones falling a fourth (never a siren-like rise and fall)
+          [[880, 0], [659.3, 0.17]].forEach(function (p) {
+            tone(t + p[1], p[0], 1.4, 0.07 * v, 'sine', 0.006);
+            tone(t + p[1], p[0] * 4.0, 0.25, 0.009 * v, 'sine', 0.003);
+          });
+          break;
+        }
+        case 'incoming': { // a report arriving on the strip: Quindar intro 2525 Hz and outro 2475 Hz (250 ms each),
+          //               kept very quiet, with a moment of band-limited line hiss between them
+          var q = function (tt, f) { var os = ctx.createOscillator(), g = ctx.createGain(); os.frequency.value = f; g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(0.04 * v, tt + 0.005); g.gain.setValueAtTime(0.04 * v, tt + 0.245); g.gain.linearRampToValueAtTime(0, tt + 0.25); os.connect(g); g.connect(sfxBus); os.start(tt); os.stop(tt + 0.3); };
+          q(t, 2525);
+          var h = burst(t + 0.25, 0.5, 0.0001, 'bandpass', 1200, 0.35); h.gain.gain.cancelScheduledValues(t); h.gain.gain.setValueAtTime(0, t + 0.25); h.gain.gain.linearRampToValueAtTime(0.02 * v, t + 0.3); h.gain.gain.setValueAtTime(0.02 * v, t + 0.68); h.gain.gain.linearRampToValueAtTime(0, t + 0.75);
+          q(t + 0.75, 2475);
+          break;
+        }
+      }
+    }
+
+    /* ---- cabin air ---- */
+    var bedOn = false, bedNodes = [];
+    E.startBed = function (when, durHint) {
+      if (bedOn) return; bedOn = true;
+      var t = Math.max(when || 0, ctx.currentTime), sr = ctx.sampleRate, n = 1 << 18;
+      var b = ctx.createBuffer(2, n, sr);
+      b.copyToChannel ? (b.copyToChannel(cabinNoise(n, sr, rand), 0), b.copyToChannel(cabinNoise(n, sr, rand), 1))
+        : (b.getChannelData(0).set(cabinNoise(n, sr, rand)), b.getChannelData(1).set(cabinNoise(n, sr, rand)));
+      // two copies at slightly different speeds drift against each other, so the ~6 s loop never lines up again
+      [[1, 0, 0.75], [0.99731, n / sr * 0.47, 0.6]].forEach(function (L) {
+        var s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = b; s.loop = true; s.playbackRate.value = L[0]; g.gain.value = L[2];
+        s.connect(g); g.connect(bedBus); s.start(t, L[1]); bedNodes.push(s, g);
+      });
+      // fans also hum: blade tones near 200 and 400 Hz and a small avionics whine, each drifting a little
+      var hum = [[199, 0.031], [398.5, 0.015], [1187, 0.008]];   // amplitudes: each a small peak a few dB under its octave band
+      var end = t + (durHint || 3600);
+      hum.forEach(function (h) {
+        var os = ctx.createOscillator(), g = ctx.createGain();
+        os.frequency.setValueAtTime(h[0], t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h[1], t + 3);
+        // a slow random walk in fan speed (well under 1%), scheduled ahead
+        var horizon = Math.min(end, t + (durHint ? durHint : 600));
+        for (var tt = t + 4 + rand() * 4; tt < horizon; tt += 5 + rand() * 9) os.frequency.setTargetAtTime(h[0] * (1 + (rand() - 0.5) * 0.008), tt, 2.5);
+        os.connect(g); g.connect(bedBus); os.start(t); bedNodes.push(os, g);
+      });
+      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(db(-18), t + 2.5);
+    };
+    E.stopBed = function (when) {
+      if (!bedOn) return; bedOn = false;
+      var t = Math.max(when || 0, ctx.currentTime);
+      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(bedBus.gain.value, t); bedBus.gain.linearRampToValueAtTime(0, t + 0.8);
+      var ns = bedNodes; bedNodes = [];
+      ns.forEach(function (x) { if (x.stop) try { x.stop(t + 0.9); } catch (e) { } });
+    };
+    // NASA ICES-2024-354: Cupola 49.2 dBA, Node 2 57.5 dBA. The window is the Cupola.
+    E.setRoom = function (where, when) {
+      var t = Math.max(when || 0, ctx.currentTime), g = where === 'window' ? db(-8.3) : where === 'console' ? db(1) : 1;
+      room.gain.cancelScheduledValues(t); room.gain.setValueAtTime(room.gain.value, t); room.gain.linearRampToValueAtTime(g, t + 1.4);
+    };
+
+
+    /* ---- station machinery: now and then, somewhere in the cabin ----
+       Real recordings of the same kinds of mechanism the ISS crew describe: the hull creaking as it
+       heats and cools (16 sunrises a day, ESA), life support valves and pumps cycling, relays, small
+       motors, a fan changing speed. One event about every minute, never the same kind twice in a row,
+       placed left or right, filtered and given a little room so it sounds behind a panel. */
+    var machOn = false, machTimer = null, machUntil = 0, machRand = null, machIn = null, machLast = '', machLive = [];
+    var MKINDS = [['creak', 30], ['valve', 20], ['pump', 14], ['relay', 14], ['motor', 12], ['fan', 10]];
+    function machNode() {
+      if (machIn) return machIn;
+      var mrev = ctx.createConvolver(); mrev.buffer = roomIR(ctx, 1.6, rng(777));
+      var dry = ctx.createGain(), wet = ctx.createGain(); dry.gain.value = 0.8; wet.gain.value = 0.35;
+      machIn = ctx.createGain(); machIn.connect(dry); machIn.connect(mrev); mrev.connect(wet); dry.connect(machBus); wet.connect(machBus);
+      return machIn;
+    }
+    function machHit(t, kind, lvl) {
+      var takes = MBANK[kind]; if (!takes || !takes.length) return 0;
+      var tk = takes[Math.floor(machRand() * takes.length)], b = buf[tk[0]];
+      if (!b || b.then) { load(tk[0]); return 0; }
+      var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      src.buffer = b; src.playbackRate.value = 1 + (machRand() - 0.5) * 0.06;
+      f.type = 'lowpass'; f.frequency.value = 3200 + machRand() * 4000; f.Q.value = 0.5;   // behind a panel
+      g.gain.value = db(tk[1] + lvl);
+      src.connect(f); f.connect(g);
+      if (pan) { pan.pan.value = (machRand() - 0.5) * 1.2; g.connect(pan); pan.connect(machNode()); } else g.connect(machNode());
+      src.start(t); machLive.push(src);
+      return b.duration / src.playbackRate.value;
+    }
+    function machEvent(t) {
+      var tot = 0, k, r;
+      do { r = machRand() * 100; tot = 0; for (var i = 0; i < MKINDS.length; i++) { tot += MKINDS[i][1]; if (r < tot) { k = MKINDS[i][0]; break; } } } while (k === machLast);
+      machLast = k;
+      var lvl = (machRand() - 0.5) * 6;
+      var d = machHit(t, k, lvl);
+      if (k === 'creak') {   // the hull often answers itself: a second or third creak a moment later
+        var n = machRand() < 0.6 ? 1 + Math.floor(machRand() * 2) : 0, tt = t + d;
+        for (var j = 0; j < n; j++) { tt += 0.6 + machRand() * 2.4; machHit(tt, 'creak', lvl - 3 - machRand() * 5); }
+      }
+    }
+    function scheduleMach(from, to) {
+      var t = machNext;
+      while (t < to) { if (t >= from) machEvent(t); t += 25 + -Math.log(1 - machRand()) * 35; }   // about one a minute, never closer than 25 s
+      machNext = t;
+    }
+    var machNext = 0;
+    E.startMach = function (when, durHint) {
+      if (machOn) return; machOn = true;
+      var t = Math.max(when || 0, ctx.currentTime);
+      machRand = rng((opt.seed || 20261213) + 313);
+      machNext = t + (opt.machFirst != null ? opt.machFirst : 12 + machRand() * 14);
+      machBus.gain.cancelScheduledValues(t); machBus.gain.setValueAtTime(db(-1), t);
+      if (durHint) { scheduleMach(t, t + durHint); return; }
+      machUntil = t;
+      var tick = function () { var now = ctx.currentTime; if (machUntil < now + 8) { scheduleMach(machUntil, now + 15); machUntil = now + 15; } };
+      tick(); machTimer = setInterval(tick, 3000);
+    };
+    E.stopMach = function (when) {
+      if (!machOn) return; machOn = false;
+      var t = Math.max(when || 0, ctx.currentTime);
+      clearInterval(machTimer); machTimer = null;
+      machBus.gain.cancelScheduledValues(t); machBus.gain.setValueAtTime(machBus.gain.value, t); machBus.gain.linearRampToValueAtTime(0, t + 0.8);
+      var ls = machLive; machLive = []; ls.forEach(function (x) { try { x.stop(t + 0.9); } catch (e) { } });
+    };
+    // for the review page: one machine sound right now
+    E.machDemo = function (kind, when) {
+      machNode(); if (!machRand) machRand = rng(5);
+      var t = when != null ? when : ctx.currentTime + 0.05;
+      if (!machOn) { machBus.gain.cancelScheduledValues(t); machBus.gain.setValueAtTime(db(-1), t); }
+      if (kind) { machLast = kind; machHit(t, kind, 0); } else machEvent(t);
+    };
+
+    /* ---- sparse tones: one note per loop, loop lengths with no simple ratio ---- */
+    var VOICES = [
+      // [loop seconds, first entry, frequency Hz, level dB, timbre]; all above 300 Hz so a phone speaker plays them
+      [19.7, 3.1, 587.33, -5, 'v'],   // D5
+      [23.9, 9.7, 369.99, -2, 'v'],   // F#4
+      [27.1, 15.3, 440.00, -2, 'v'],  // A4
+      [31.3, 6.9, 493.88, -4, 'v'],   // B4
+      [37.1, 21.7, 659.26, -6, 'v'],  // E5
+      [43.3, 29.9, 880.00, -15, 'e']  // A5, a soft electric-piano ping
+    ];
+    var toneOn = false, rev = null, toneIn = null, toneTimer = null, schedUntil = 0, toneT0 = 0, toneRand = null, live = [];
+    function voiceNote(t, f, lvl, kind) {
+      var g = ctx.createGain(), det = 1 + (toneRand() - 0.5) * 0.004;   // a few cents off, like tape
+      var peak = db(lvl) * 0.11;
+      if (kind === 'v') {
+        // a sung "oo" without vibrato: harmonics under two vowel formants, plus a little breath
+        var H = [1, 0.6, 0.3, 0.16, 0.08, 0.04], F1 = 450, F2 = 1000;
+        H.forEach(function (a, i) {
+          var hf = f * (i + 1) * det, form = Math.exp(-Math.pow(Math.log(hf / F1), 2) / 0.5) + 0.5 * Math.exp(-Math.pow(Math.log(hf / F2), 2) / 0.4);
+          var o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = hf; og.gain.value = a * (0.35 + form);
+          o.connect(og); og.connect(g); o.start(t); o.stop(t + 9); live.push(o);
+        });
+        var nb = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+        nb.buffer = noise(); nb.loop = true; nf.type = 'bandpass'; nf.frequency.value = f * 2; nf.Q.value = 6; ng.gain.value = 0.25;
+        nb.connect(nf); nf.connect(ng); ng.connect(g); nb.start(t, toneRand() * 0.9); nb.stop(t + 9); live.push(nb);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 2.2); g.gain.setValueAtTime(peak, t + 3.4);
+        g.gain.exponentialRampToValueAtTime(peak * 0.25, t + 6.0); g.gain.exponentialRampToValueAtTime(0.00001, t + 8.6);
+      } else {
+        // electric piano: a 1:1 FM pair whose brightness fades, no hammer click
+        var c = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain();
+        c.frequency.value = f * det; m.frequency.value = f * det; mg.gain.setValueAtTime(f * 1.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + 2.5);
+        m.connect(mg); mg.connect(c.frequency); c.connect(g); c.start(t); m.start(t); c.stop(t + 7); m.stop(t + 7); live.push(c, m);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 0.012); g.gain.exponentialRampToValueAtTime(0.00001, t + 6.5);
+      }
+      g.connect(toneIn);
+    }
+    function scheduleTones(from, to) {
+      VOICES.forEach(function (V, vi) {
+        var p = V[0], k = Math.ceil((from - toneT0 - V[1]) / p); if (k < 0) k = 0;
+        for (var tt = toneT0 + V[1] + k * p; tt < to; tt += p) {
+          // the deterministic coin per (voice, cycle) keeps silence at least twice as long as sound on each loop
+          var r = rng(((vi + 1) * 7919 + Math.round((tt - toneT0) * 10)) >>> 0)();
+          if (tt >= from && r < 0.78) voiceNote(tt, V[2], V[3], V[4]);
+        }
+      });
+    }
+    E.startTones = function (when, durHint) {
+      if (toneOn) return; toneOn = true;
+      var t = Math.max(when || 0, ctx.currentTime);
+      toneRand = rng((opt.seed || 20261213) + 99);
+      if (!rev) {
+        rev = ctx.createConvolver(); rev.buffer = roomIR(ctx, 6, rng(4242));
+        var dry = ctx.createGain(), wet = ctx.createGain(), hp = ctx.createBiquadFilter();
+        hp.type = 'highpass'; hp.frequency.value = 150;          // nothing a phone speaker cannot play
+        toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
+        dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
+      }
+      toneT0 = t; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(db(-6), t);
+      if (durHint) { scheduleTones(t, t + durHint); return; }   // offline render: schedule it all at once
+      schedUntil = t;
+      var tick = function () { var now = ctx.currentTime; if (schedUntil < now + 8) { scheduleTones(schedUntil, now + 12); schedUntil = now + 12; } };
+      tick(); toneTimer = setInterval(tick, 2000);
+    };
+    E.stopTones = function (when) {
+      if (!toneOn) return; toneOn = false;
+      var t = Math.max(when || 0, ctx.currentTime);
+      clearInterval(toneTimer); toneTimer = null;
+      toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(toneBus.gain.value, t); toneBus.gain.linearRampToValueAtTime(0, t + 1.5);
+      var ls = live; live = []; ls.forEach(function (x) { try { x.stop(t + 1.6); } catch (e) { } });
+    };
+    return E;
+  }
+
+  /* ---------- the live player ---------- */
+  var S = { on: false, vol: 0.6, bed: true, tones: true, mach: true };
+  try { var saved = JSON.parse(W.localStorage.getItem(LS) || 'null'); if (saved) for (var k in S) if (k in saved) S[k] = saved[k]; } catch (e) { }
+  function save() { try { W.localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
+  var eng = null, room = 'window', listeners = [];
+  function emit() { listeners.forEach(function (f) { try { f(S); } catch (e) { } }); }
+  function audioSession(type) { try { if (W.navigator.audioSession) W.navigator.audioSession.type = type; } catch (e) { } }
+  function ensure() {
+    if (eng) return eng;
+    var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
+    // "ambient" mixes with the person's own music and follows the iPhone silent switch (Audio Session API, Safari 17+)
+    audioSession(Player.sessionType || 'ambient');
+    var ctx = new AC({ latencyHint: 'interactive' });
+    eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates });
+    applyVol(0);
+    return eng;
+  }
+  function applyVol(ramp) {
+    if (!eng) return; var t = eng.ctx.currentTime, g = S.on ? S.vol * S.vol : 0;
+    eng.out.gain.cancelScheduledValues(t); eng.out.gain.setValueAtTime(eng.out.gain.value, t); eng.out.gain.linearRampToValueAtTime(g, t + (ramp == null ? 0.25 : ramp));
+  }
+  function syncLayers() {
+    if (!eng) return;
+    if (S.on && S.bed && !D.hidden) { eng.startBed(); eng.setRoom(room); } else eng.stopBed();
+    if (S.on && S.bed && S.mach && !D.hidden) eng.startMach(); else eng.stopMach();
+    if (S.on && S.tones && !D.hidden) eng.startTones(); else eng.stopTones();
+  }
+  var Player = {
+    createEngine: createEngine,
+    state: S,
+    sessionType: 'ambient',
+    onChange: function (f) { listeners.push(f); },
+    // call only from a click or key handler
+    setOn: function (on) {
+      S.on = !!on; save();
+      if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); }
+      applyVol(); syncLayers(); emit();
+    },
+    toggle: function () { Player.setOn(!S.on); return S.on; },
+    setVolume: function (v) { S.vol = Math.max(0, Math.min(1, v)); save(); applyVol(0.1); emit(); },
+    setLayer: function (name, on) { S[name] = !!on; save(); syncLayers(); emit(); },
+    setRoom: function (r) { room = r; if (eng && S.on) eng.setRoom(r); },
+    play: function (name, o) { if (!S.on || !eng || D.hidden) return; if (eng.ctx.state !== 'running') eng.ctx.resume(); eng.play(name, 0, o); },
+    // for the review page: one station machinery sound now, even if the cabin sound is off
+    machPreview: function (kind) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); if (!S.on) { e.out.gain.cancelScheduledValues(e.ctx.currentTime); e.out.gain.setValueAtTime(S.vol * S.vol, e.ctx.currentTime); } e.machDemo(kind); },
+    // for the review page: play one sound even if the cabin sound is off
+    preview: function (name, o) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); var was = S.on; if (!was) { e.out.gain.cancelScheduledValues(e.ctx.currentTime); e.out.gain.setValueAtTime(S.vol * S.vol, e.ctx.currentTime); } e.play(name, 0, o); },
+    engine: function () { return ensure(); },
+    // which real recording each control uses (the review page lets the person compare them)
+    groups: GROUPS, bank: BANK, picks: PICK, defaults: PICK_DEFAULT,
+    setPick: function (group, cand) {
+      if (!GROUPS[group] || !BANK[GROUPS[group][0]][cand]) return;
+      PICK[group] = cand; savePicks(); if (eng) eng.loadPick(group, cand); emit();
+    }
+  };
+  var LSP = 'wwp.sound.pick.v1';
+  function savePicks() { try { W.localStorage.setItem(LSP, JSON.stringify(PICK)); } catch (e) { } }
+  try { var sp = JSON.parse(W.localStorage.getItem(LSP) || 'null'); if (sp) for (var g in sp) if (GROUPS[g] && BANK[GROUPS[g][0]][sp[g]]) PICK[g] = sp[g]; } catch (e) { }
+  // on the person's first tap, wake the context if they had sound on last time (browsers block it before a gesture)
+  function unlock() {
+    if (S.on) { var e = ensure(); if (e && e.ctx.state !== 'running') e.ctx.resume().then(function () { applyVol(1.5); syncLayers(); }); }
+  }
+  if (D) {
+    D.addEventListener('pointerdown', unlock, true);
+    D.addEventListener('keydown', unlock, true);
+    D.addEventListener('visibilitychange', function () {
+      if (!eng) return;
+      if (D.hidden) { eng.stopBed(); eng.stopTones(); eng.stopMach(); setTimeout(function () { if (D.hidden && eng) eng.ctx.suspend(); }, 900); }
+      else if (S.on) eng.ctx.resume().then(syncLayers);
+    });
+  }
+
+  /* ---------- the /v2 cabin: map each control to its material, without touching app.js ---------- */
+  Player.bindCabin = function (root) {
+    root = root || D;
+    var lastGesture = -1e9, booted = performance.now();
+    var mark = function () { lastGesture = performance.now(); };
+    var byHand = function () { return performance.now() - lastGesture < 900; };
+    root.addEventListener('pointerdown', mark, true);
+    root.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') mark(); }, true);
+    var P = function (n, o) { Player.play(n, o); };
+    var isFree = function () { return !/pro/i.test((D.body.dataset && D.body.dataset.plan) || ''); };
+
+    root.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('button, a, [role=switch]'); if (!el) return;
+      if (el.matches('[data-sound-toggle]')) return;
+      if (el.matches('.key')) return P('key');
+      if (el.matches('.knob')) { if (el.dataset.pro) P('thunk'); else { P('detent'); setTimeout(function () { P('detent'); }, 70); } return; }
+      if (el.closest('.tmsl')) {
+        var bs = [].slice.call(el.closest('.tmsl').querySelectorAll('button')), from = bs.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }), to = bs.indexOf(el);
+        setTimeout(function () {
+          var now = bs.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+          if (now === from && to !== from) P('thunk'); else if (now !== from) P('fader', { dur: 0.28 * Math.max(1, Math.abs(now - from)) / 1.6 });
+        }, 30);
+        return;
+      }
+      if (el.matches('.cover, [role=switch]')) return;           // handled by the state change below
+      if (el.matches('#warBtn')) return;
+      if (el.closest('#zoomC')) return P(el.dataset.z === '-1' ? 'zoom_out' : 'zoom_in');
+      if (el.matches('.x, [data-close], [data-x], .tback, .p-x')) return P('glass_close');
+      if (el.closest('.cons.hw') && el.matches('.chip')) return P('pushbtn');
+      if (el.closest('.board') && el.closest('.it, .pn.brief .pb > *')) return P('card');
+      if (el.closest('.board') && el.matches('.chip, .uf')) return P('detent', { db: 6 });
+      if (el.matches('.tki')) return P('glass');
+      if (el.matches('#wDemo')) { P('glass'); return; }
+      if (el.closest('#wShelf') && el.matches('.btn')) return P('pushbtn', { db: -2 });
+      if (el.matches('[type=submit], .tbtn.solid')) return P('confirm');
+      return P('glass');                                          // screens behind glass: the terminal, plans, share sheet, HUD
+    }, true);
+
+    // switches, the guard and HUD buttons sound when their state really changes, so a guard closing
+    // and pushing its switch off sounds right, and nothing sounds while the page draws itself
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        var el = m.target, v = el.getAttribute(m.attributeName); if (v === m.oldValue || !byHand()) return;
+        if (m.attributeName === 'aria-checked' && el.matches('.tg, [role=switch]')) {
+          if (el.closest('.cons.hw, .cons')) P(v === 'true' ? 'toggle_on' : 'toggle_off');
+          else P(v === 'true' ? 'zoom_in' : 'zoom_out');            // on-screen switches (terminal) are glass, not metal
+        } else if (m.attributeName === 'aria-expanded' && el.matches('.cover')) {
+          P(v === 'true' ? 'guard_lift' : 'guard_close');
+        } else if (m.attributeName === 'aria-pressed' && el.matches('#warBtn')) {
+          P(v === 'true' ? 'hud_on' : 'hud_off');
+        }
+      });
+    }).observe(root.body || root, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-checked', 'aria-expanded', 'aria-pressed'] });
+
+    // the paper: each fold has its own sound, timed by the paper's own class changes
+    var pf = D.getElementById('pfr');
+    if (pf) new MutationObserver(function () {
+      var c = pf.className, rv = /\brv\b/.test(c), qs = (c.match(/\bq\d\b/g) || []).map(function (x) { return +x.slice(1); }), q = qs.length ? String(Math.max.apply(null, qs)) : undefined;
+      if (c === pf._lastC) return; pf._lastC = c;
+      if (/\bflat\b/.test(c) && !/settle/.test(c) && byHand()) return P('paper_flap1', { db: -3 });   // reduced motion: it simply appears
+      if (!rv && q === '1') P('paper_slide');
+      else if (!rv && q === '2') P('paper_flap1');
+      else if (!rv && q === '3') P('paper_flap2');
+      else if (rv && q === '2') P('paper_flap2', { rate: 1.08 });
+      else if (rv && q === '1') P('paper_flap1', { rate: 1.08 });
+      else if (rv && q === '0') P('paper_slide', { rate: 1.15, db: -3 });
+    }).observe(pf, { attributes: true, attributeFilter: ['class'] });
+
+    // the account tablet: unstrapped from the shelf, set back down
+    var tab = D.getElementById('tab');
+    if (tab) { var tOn = tab.classList.contains('on'); new MutationObserver(function () { var on = tab.classList.contains('on'); if (on === tOn) return; tOn = on; P(on ? 'strap' : 'setdown'); }).observe(tab, { attributes: true, attributeFilter: ['class'] }); }
+
+    // a new report on the incoming strip, at most once every 20 seconds, never in the first seconds
+    var tk = D.getElementById('tk'), lastIn = 0;
+    if (tk) new MutationObserver(function (ms) {
+      var fresh = ms.some(function (m) { return [].some.call(m.addedNodes, function (n) { return n.nodeType === 1 && (n.matches('.tki.new') || (n.querySelector && n.querySelector('.tki.new'))); }); });
+      var now = performance.now();
+      if (fresh && now - booted > 6000 && now - lastIn > 20000) { lastIn = now; P('incoming'); }
+    }).observe(tk, { childList: true, subtree: true });
+
+    // the camera turning between walls: no whoosh, only the room's own air changes
+    var onHash = function () { var h = (location.hash || '#window').slice(1); if (/^(window|board|console|shelf)$/.test(h)) Player.setRoom(h); };
+    W.addEventListener('hashchange', onHash); onHash();
+
+    // until the cabin has its own audio control: one key at the foot of the cabin menu (laptops),
+    // a small round button in the top bar on phones, where the menu is hidden
+    if (!D.querySelector('[data-sound-toggle]')) {
+      var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
+      var st = D.createElement('style');
+      st.textContent = '.key.snd{cursor:pointer;font:inherit;font-size:11px;font-weight:500}.key.snd[aria-pressed=true]{color:var(--ink)}.key.snd[aria-pressed=true] .led{background:var(--ink);box-shadow:0 0 6px 1px rgba(233,238,245,.65)}[data-sound-toggle][aria-pressed=false] .w1,[data-sound-toggle][aria-pressed=false] .w2{opacity:.25}' +
+        '.snd-float{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:999px;border:1px solid rgba(233,238,245,.26);background:rgba(4,7,12,.5);color:#e9eef5;cursor:pointer;position:relative}' +
+        '.snd-float svg,.key.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.snd-float[aria-pressed=true]{border-color:rgba(233,238,245,.6)}' +
+        '@media(min-width:900px){body.has-rail .snd-float{display:none}}body:not(.cabin) .snd-float,body.v-access .snd-float{display:none}';
+      D.head.appendChild(st);
+      var rail = D.querySelector('.rail'), made = [];
+      var mk = function (cls, html, parent) {
+        var k = D.createElement('button'); k.type = 'button'; k.className = cls; k.setAttribute('data-sound-toggle', ''); k.innerHTML = html;
+        k.addEventListener('click', function (e) { e.preventDefault(); var on = Player.toggle(); if (on) setTimeout(function () { Player.play('key'); }, 30); });
+        parent.appendChild(k); made.push(k); return k;
+      };
+      if (rail) { mk('key snd', ICON + 'Sound<i class="led" aria-hidden="true"></i>', rail); D.body.classList.add('has-rail'); }
+      var bar = D.querySelector('header.top .r');
+      if (bar) { var f = mk('snd-float', ICON, bar); bar.insertBefore(f, bar.querySelector('.btn, .acc')); }
+      var sync = function () { made.forEach(function (k) { k.setAttribute('aria-pressed', S.on ? 'true' : 'false'); k.setAttribute('aria-label', S.on ? 'Cabin sound on' : 'Cabin sound off'); k.title = S.on ? 'Turn cabin sound off' : 'Turn cabin sound on'; }); };
+      sync(); Player.onChange(sync);
+    }
+  };
+
+  W.WWPSound = Player;
+})(window);

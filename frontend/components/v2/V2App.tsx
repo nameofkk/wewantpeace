@@ -22,6 +22,8 @@ import { startLive } from "@/lib/v2/live";
 declare global {
   interface Window {
     WWP?: V2Data;
+    /** 캐빈 소리 (public/v2/sound/sound.js) */
+    WWPSound?: { bindCabin: (root?: Document | HTMLElement) => void };
     WWPH?: { og: (s: V2Story) => string; ph: (s: V2Story) => string };
     __wwpBoot?: (root: HTMLElement) => void;
     __WWP_FONTS?: string[];
@@ -130,6 +132,15 @@ export function V2App() {
       stopLive?.();
     };
   }, [lang, attempt]);
+
+  // 캐빈 소리(효과음·배경음·기계음): 화면이 다 뜬 뒤 따로 불러 한 번만 연결한다.
+  // 기본은 꺼짐이라 사용자가 켜야 소리가 나고, 못 불러와도 화면에는 영향 없음
+  useEffect(() => {
+    if (phase !== "ready" || window.WWPSound) return;
+    loadScript(`/v2/sound/sound.js?v=${V}`)
+      .then(() => window.WWPSound?.bindCabin())
+      .catch(() => {});
+  }, [phase]);
 
   return (
     <>
