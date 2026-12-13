@@ -136,8 +136,8 @@ button.key{font:inherit;font-size:11px;color:var(--dim);cursor:pointer;padding:0
 body:not(.cabin) .rail,body:not(.cabin) .tabs,body.v-access .rail,body.v-access .tabs{display:none!important}
 
 /* home: a service introduction, one step at a time */
-#home{position:relative;z-index:3;height:800svh;pointer-events:none}
-body:not(.home) #home,body:not(.home) #wf{display:none}
+#home{position:relative;z-index:3;height:1030svh;pointer-events:none}
+body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
@@ -149,6 +149,115 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .st .row{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
 .st.c .row{justify-content:center}
 .hint{font-size:13px;color:var(--faint)}
+/* step 6: the Monday letter, as the newsletter really looks ("a letter from space"): written in Cabin W1 on cream paper, folded in three,
+   slid into an airmail envelope, flap closed, turned over, stamped, postmarked, then sent down to Earth. Nothing holds it: it floats, as things do in orbit.
+   One light, upper left: light faces and edge highlights up and left, shadows down and right. Parts and colours follow mail-revamp/시안 */
+#lf{position:fixed;left:0;top:0;z-index:3;pointer-events:none;opacity:0;width:40em;height:31em;font-size:16px;color:#1c2127;--pen:#22337a;--air-r:#b8322a;--air-b:#1f3b73}
+#lf.n{width:24em;height:34.6em}
+#lf .lfa{position:absolute;left:1em;top:.5em;width:24em;height:30em}
+#lf.n .lfa{left:1.087em;top:7.61em;font-size:.92em}
+/* the envelope holds everything that moves together; the sheet lives inside it so it can slide between the front panel and the pocket */
+#lf .lenv{position:absolute;left:-1em;top:14.5em;width:26em;height:12.2em;will-change:transform}
+#lf .lenv>*{position:absolute}
+/* inside of the front panel: darker paper with the blue security tint real envelopes print inside, shadowed at the opening */
+#lf .ein{inset:0;z-index:1;opacity:0;border-radius:.1em;
+ background:linear-gradient(rgba(40,28,12,.42),rgba(40,28,12,0) 3.4em),repeating-linear-gradient(45deg,rgba(31,59,115,.13) 0 .09em,transparent .09em .36em),repeating-linear-gradient(-45deg,rgba(31,59,115,.13) 0 .09em,transparent .09em .36em),url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1;
+ box-shadow:.2em .4em .8em rgba(0,0,0,.42),.05em .1em .15em rgba(0,0,0,.3)}
+/* top flap: open it stands above the envelope showing its gummed inside; closing, it swings toward us and lands on the pocket, airmail stripes outside */
+#lf .efl{left:0;bottom:100%;width:26em;height:6.4em;z-index:1;transform-origin:50% 100%;transform-style:preserve-3d}
+#lf .efl i{position:absolute;inset:0;opacity:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#lf .efl .fi{clip-path:polygon(0 100%,4% 74%,45.5% 5%,50% 0,54.5% 5%,96% 74%,100% 100%);background:linear-gradient(0deg,rgba(40,28,12,.18),rgba(40,28,12,0) 40%),linear-gradient(rgba(214,196,150,.55),rgba(214,196,150,.55)),url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1}
+#lf .efl .fi::after{content:"";position:absolute;inset:0;clip-path:polygon(3.4% 100%,7% 78%,46.4% 15%,50% 10%,53.6% 15%,93% 78%,96.6% 100%);background:repeating-linear-gradient(45deg,rgba(31,59,115,.12) 0 .09em,transparent .09em .36em),repeating-linear-gradient(-45deg,rgba(31,59,115,.12) 0 .09em,transparent .09em .36em),linear-gradient(0deg,rgba(40,28,12,.16),rgba(40,28,12,0) 50%),url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1}
+#lf .efl .fo{transform:rotateX(180deg);clip-path:polygon(0 0,4% 26%,45.5% 95%,50% 100%,54.5% 95%,96% 26%,100% 0);background:repeating-linear-gradient(-45deg,var(--air-r) 0 .5em,#efe9da .5em .77em,var(--air-b) .77em 1.27em,#efe9da 1.27em 1.54em)}
+#lf .efl .fo::after{content:"";position:absolute;inset:0;clip-path:polygon(2.2% 0,6.2% 21%,46.3% 83%,50% 88%,53.7% 83%,93.8% 21%,97.8% 0);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%,rgba(60,40,15,.1)),url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #efe9da}
+#lf .efl u{position:absolute;inset:0;z-index:1;background:#1d150a;opacity:0}
+/* the pocket: side flaps glued under the bottom flap; the letter shows through the opening between them */
+#lf .epk{inset:0;z-index:3;opacity:0}
+#lf .epk b{position:absolute;inset:0;background:url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #ebe4d4}
+#lf .epk .pl{clip-path:polygon(0 0,51.9% 54.1%,0 100%);background-image:linear-gradient(115deg,rgba(255,255,255,.26),rgba(255,255,255,.04)),url(/v2/tex/letter/envpaper.webp)}
+#lf .epk .pr{clip-path:polygon(100% 0,48.1% 54.1%,100% 100%);background-image:linear-gradient(245deg,rgba(70,50,20,.1),rgba(70,50,20,.02)),url(/v2/tex/letter/envpaper.webp)}
+#lf .epk .pb{clip-path:polygon(0 100%,3.1% 91.8%,46.2% 40.2%,50% 36.9%,53.8% 40.2%,96.9% 91.8%,100% 100%);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(70,50,20,.06)),url(/v2/tex/letter/envpaper.webp)}
+#lf .epk svg{position:absolute;inset:0;width:100%;height:100%}
+#lf .epk .cr{position:absolute;inset:0;width:100%;height:100%;opacity:.55;transform:scale(-1,-1)}
+/* the front, drawn mirrored so it reads right once the envelope has turned over */
+#lf .efr{inset:0;z-index:5;visibility:hidden;border-radius:.1em;overflow:hidden;transform:scaleX(-1);
+ background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(0,0,0,.05)),url(/v2/tex/letter/envpaper.webp) 0 0/22em auto #efe9da;
+ box-shadow:.2em .4em .8em rgba(0,0,0,.42),.05em .1em .15em rgba(0,0,0,.3)}
+#lf .efr .bord{position:absolute;inset:0;padding:.45em;background:repeating-linear-gradient(-45deg,var(--air-r) 0 .49em,transparent .49em .76em,var(--air-b) .76em 1.25em,transparent 1.25em 1.51em);opacity:.9;mix-blend-mode:multiply;
+ -webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000)}
+#lf .efr .crs{position:absolute;left:.45em;right:.45em;top:6em;height:.09em;background:linear-gradient(rgba(255,255,255,.55),rgba(90,70,40,.12))}
+#lf .efr .smu{position:absolute;left:1em;bottom:.55em;width:3.2em;height:2em;border-radius:46% 54% 50% 50%;background:radial-gradient(ellipse at 40% 45%,rgba(90,75,55,.07),rgba(90,75,55,.03) 55%,transparent 72%);transform:rotate(-24deg)}
+#lf .efr .ret{position:absolute;left:2.39em;top:2.14em;font:400 .56em/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.02em;color:#2a2620}
+#lf .efr .ret b{font-weight:700}
+#lf .efr .lab{position:absolute;left:2.31em;top:7.41em;padding:.27em 0 .22em;background:var(--air-b);color:#f3efe4;text-align:center;font:700 .58em/1.15 Oswald,'Arial Narrow',sans-serif;letter-spacing:.14em;transform:rotate(-1.2deg);box-shadow:.03em .05em .05em rgba(30,20,10,.3);border-radius:.05em;width:8.9em}
+#lf .efr .lab small{display:block;font:500 .77em/1.3 Oswald,'Arial Narrow',sans-serif;letter-spacing:.2em;opacity:.9}
+#lf .efr .to{position:absolute;left:7.5em;top:4.16em;font:500 1.72em/1 Caveat,cursive;color:var(--pen);transform:rotate(-2.5deg);transform-origin:left top;filter:url(#lfPen);white-space:nowrap}
+#lf .efr .to span{display:block;margin:.08em 0 0 .85em;font-size:.82em}
+#lf .efr .to svg{position:absolute;left:-.15em;top:1.95em;width:5.6em;height:.3em;overflow:visible}
+/* stamp: perforated edge from a mask of round holes, picture is our own window view */
+#lf .stp{position:absolute;right:1.34em;top:1.07em;width:4.1em;height:5em;opacity:0;will-change:transform,opacity}
+#lf .stp::before{content:"";position:absolute;inset:.05em;box-shadow:.04em .07em .08em rgba(40,30,20,.35)}
+#lf .stp .pf{position:absolute;inset:0;background:#f8f6ef;-webkit-mask:radial-gradient(circle at .18em .18em,transparent .1em,#000 .118em) -.18em -.18em/.36em .36em;mask:radial-gradient(circle at .18em .18em,transparent .1em,#000 .118em) -.18em -.18em/.36em .36em}
+#lf .stp .pc{position:absolute;inset:.31em;background:#0a0f18 url(/v2/tex/letter/stamp.webp) 50% 40%/cover;overflow:hidden}
+#lf .stp .pc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 .03em,transparent .03em .07em),linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)}
+#lf .stp .t1{position:absolute;left:0;right:0;top:.16em;text-align:center;font:600 .3em/1.2 Oswald,sans-serif;letter-spacing:.16em;color:#e8e2d2}
+#lf .stp .vl{position:absolute;left:.22em;bottom:.12em;font:700 .86em/1 Newsreader,Georgia,serif;color:#f1ead8}
+#lf .stp .t2{position:absolute;right:.22em;bottom:.24em;font:500 .27em/1.2 Oswald,sans-serif;letter-spacing:.14em;color:#d8d0bd;text-align:right}
+#lf .stp .ss{position:absolute;inset:0;box-shadow:.25em .45em .55em rgba(40,30,20,.32);opacity:0}
+#lf .pm{position:absolute;right:2.58em;top:.62em;width:8.9em;height:5.34em;opacity:0;will-change:transform,opacity;overflow:visible}
+#lf .sl{position:absolute;right:7.9em;top:5.25em;width:2.94em;height:2.94em;opacity:0;will-change:transform,opacity;transform:rotate(9deg)}
+#lf .efr .cr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the sheet: three panels that fold like a letter, the bottom third up, then the top third down */
+#lf .lsh{left:1em;top:-14.5em;width:24em;height:30em;z-index:2;will-change:transform,opacity;transform:rotate(-1.2deg)}
+#lf .lpn{position:absolute;left:0;width:24em;height:10em;transform-style:preserve-3d;will-change:transform}
+#lf .lpn.p0{top:0;z-index:3;transform-origin:50% 100%}
+#lf .lpn.p1{top:10em;z-index:1}
+#lf .lpn.p2{top:20em;z-index:2;transform-origin:50% 0}
+#lf .lfc,#lf .lbk{position:absolute;inset:-.03em 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#lf .lsw{position:absolute;left:0;top:0;width:24em;height:30em;z-index:0;box-shadow:.35em .7em 1.4em rgba(0,0,0,.5),.06em .12em .2em rgba(0,0,0,.35);border-radius:.05em}
+#lf .lbk{transform:rotateX(180deg);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(60,40,15,.08)),url(/v2/tex/letter/paper.webp) 3em 2em/21em auto #ece6d6}
+#lf .lsd{position:absolute;inset:0;background:#24190b;opacity:0;pointer-events:none}
+#lf .lpg{position:absolute;left:0;top:.03em;width:24em;height:30em;padding:1.3em 1.4em 0;box-sizing:border-box;background:url(/v2/tex/letter/paper.webp) 0 0/21em auto #f3eee1}
+#lf .p1 .lpg{top:-9.97em}#lf .p2 .lpg{top:-19.97em}
+#lf .lth{position:absolute;inset:0;transform:scaleY(-1);opacity:.05}
+#lf .lth .lpg{background:none}
+#lf .lth *{filter:none!important}
+#lf .lpg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 36%,rgba(255,255,255,0) 70%,rgba(70,50,20,.07));pointer-events:none}
+#lf .lst{position:absolute;left:0;right:0;top:0;height:.42em;background:repeating-linear-gradient(-45deg,var(--air-r) 0 .4em,transparent .4em .62em,var(--air-b) .62em 1.02em,transparent 1.02em 1.24em);opacity:.92;mix-blend-mode:multiply}
+#lf .lcr{position:absolute;right:0;top:0;width:100%;height:auto;pointer-events:none}
+#lf .lcb{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:.85;pointer-events:none}
+#lf .lsm{position:absolute;left:.7em;bottom:4.2em;width:3em;height:2.2em;border-radius:50% 46% 54% 50%;background:radial-gradient(ellipse at 45% 50%,rgba(95,78,55,.08),rgba(95,78,55,.035) 55%,transparent 72%);transform:rotate(18deg)}
+#lf .lhd{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;margin-top:.45em;padding-bottom:.55em;border-bottom:.2em double #1c2127}
+#lf .lhd img{display:block;height:1.28em;width:auto}
+#lf .lno{text-align:right;font:700 .6em/1.45 'Courier Prime','Courier New',monospace;letter-spacing:.08em;white-space:nowrap}
+#lf .lno span{display:block;font-weight:400;color:#4a4f55}
+#lf .lmt{margin-top:.5em;font:400 .64em/1.4 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .ldr{margin:.3em 0 0 -.05em;font:600 2em/1.15 Caveat,cursive;color:var(--pen);transform:rotate(-1.2deg);transform-origin:left;filter:url(#lfPen)}
+#lf .lld{margin:.3em 0 0;font:.86em/1.5 Georgia,'Times New Roman',serif}
+#lf .l3h{margin-top:.75em;font:700 .64em/1.4 'Courier Prime','Courier New',monospace;letter-spacing:.06em}
+#lf .l3{list-style:none;margin:.15em 0 0;padding:0}
+#lf .l3 li{display:grid;grid-template-columns:1.35em minmax(0,1fr);margin-top:.42em}
+#lf .l3 li>b{font:700 .8em/1.75 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .l3 li>span{font:500 .82em/1.42 Inter,system-ui,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#lf .l3 li>small{grid-column:2;font:400 .6em/1.5 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .lsg{position:relative;width:11em;margin:1em 0 0 .1em;filter:url(#lfPen)}
+#lf .lsg i{display:block;font:500 1.3em/1.1 Caveat,cursive;color:var(--pen);font-style:normal;transform:rotate(-1.5deg)}
+#lf .lsg b{display:block;white-space:nowrap;margin:.02em 0 0 .7em;font:600 1.85em/1 Caveat,cursive;color:var(--pen);transform:rotate(-4deg)}
+#lf .lsg svg{display:block;width:8.6em;height:.8em;margin:-.1em 0 0 .5em;overflow:visible}
+#lf .lsg i,#lf .lsg b,#lf .lsg svg{clip-path:inset(-30% 100% -30% -5%)}
+/* the desk's VERIFIED rubber stamp, struck once the crew has signed */
+#lf .lvf{position:absolute;right:1.1em;bottom:1.5em;width:8.6em;height:4.6em;opacity:0;filter:url(#lfInk)}
+/* step 6: the ten languages the letter is written in, each named in its own script */
+.st .hlng{font-size:13px;line-height:1.6;color:var(--faint);margin:-8px 0 0}
+.st .hlng span{white-space:nowrap}
+/* step 7: one chip per public layer; the globe shows them one at a time, with the agency credited underneath */
+.hlay{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.hlay button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line2);background:var(--glass);color:var(--dim);font-size:13px;font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s,background-color .2s}
+.hlay button i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);opacity:.5;transition:opacity .2s,box-shadow .2s}
+.hlay button[aria-pressed=true]{color:var(--ink);border-color:rgba(233,238,245,.62);background:rgba(20,26,34,.86)}
+.hlay button[aria-pressed=true] i{opacity:1;box-shadow:0 0 0 3px rgba(4,7,12,.9),0 0 9px 2px var(--c)}
+.hlay .hpro{font-size:11px;color:var(--faint);font-weight:400}
+.st .hlcr{font-size:12.5px;color:var(--faint);min-height:2.7em;margin:0}
 .rp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);margin:0 0 10px;min-height:20px}
 .rp b{color:var(--ink);font-weight:500}
 .rpb{height:2px;max-width:260px;background:var(--line);border-radius:1px;overflow:hidden;margin:0 0 24px}
@@ -994,7 +1103,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 /* list view (no WebGL or reduced motion): the paper, then the console's controls */
 #list{display:none;position:relative;z-index:4;padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,5vw,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,5vw,env(safe-area-inset-left,0px));max-width:1240px;margin:0 auto}
 body.list #list{display:block}
-body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,body.list .hud,body.list #paper{display:none!important}
+body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,body.list #lf,body.list .hud,body.list #paper{display:none!important}
 #list .why{color:var(--dim);margin:0 0 16px;max-width:62ch;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #listB{margin-top:20px}
 #list .wall{width:auto;height:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
@@ -1566,7 +1675,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .tabs{gap:4px;padding-left:6px;padding-right:6px}.tabs .key{font-size:0;gap:0;height:46px}}
 /* short phones (iPhone SE and similar): less text per step so it never runs into the globe */
 @media(max-width:899.98px) and (max-height:700px) and (orientation:portrait){
- .since,.st .hint,.st[data-k="2"]>p,.st[data-k="3"]>p,.st[data-k="4"]>p,.tour .hl,.rcp .hsv{display:none!important}
+ .since,.st .hint,.st[data-k="2"]>p,.st[data-k="3"]>p,.st[data-k="4"]>p,.st[data-k="6"]>p,.st[data-k="7"]>p:not(.hlcr),.tour .hl,.rcp .hsv{display:none!important}
  .st h1{font-size:28px;margin-bottom:10px}.st h2{font-size:23px;margin-bottom:8px}.st p{font-size:14px;margin-bottom:10px}
  .rp{margin-bottom:4px}.rpb{margin-bottom:10px}
 }
@@ -1574,7 +1683,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .st,.st.l,.st.r,.st.c{bottom:14px;width:min(430px,54vw);left:16px;right:auto;text-align:left}
  .st.c .row{justify-content:flex-start}
  .st h1{font-size:28px}.st h2{font-size:24px;margin-bottom:6px}.st p{font-size:13.5px;margin-bottom:8px}
- .since,.legend,.plansum,.prom,.rcp .rw:nth-of-type(n+4),.tour .hl,.cap4,.st .hint,.rcp .hsv{display:none}
+ .since,.legend,.plansum,.prom,.rcp .rw:nth-of-type(n+4),.tour .hl,.cap4,.st .hint,.rcp .hsv,.st .hlng{display:none}
  .rpb{margin-bottom:10px}
  body.home::after{height:100svh;right:auto;width:62vw;background:linear-gradient(90deg,rgba(4,7,12,.94),rgba(4,7,12,.7) 70%,rgba(4,7,12,0))}
 }

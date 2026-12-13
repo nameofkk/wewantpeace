@@ -7,8 +7,11 @@ window.__fit = (rootSel) => {
   // the part of the screen an element can show through clip-path insets on it and its ancestors (pages.html hides other leaves this way)
   const cpBox = e => { let c = { left: -1e9, top: -1e9, right: 1e9, bottom: 1e9 };
     for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cp = getComputedStyle(n).clipPath; const m = /^inset\(([^)]*)\)/.exec(cp || ''); if (!m) continue;
-      const v = m[1].trim().split(/\s+/).map(parseFloat); const [t, r, bo, l] = v.length === 1 ? [v[0], v[0], v[0], v[0]] : v.length === 2 ? [v[0], v[1], v[0], v[1]] : v.length === 3 ? [v[0], v[1], v[2], v[1]] : v;
-      const nb = n.getBoundingClientRect(); c = { left: Math.max(c.left, nb.left + l), top: Math.max(c.top, nb.top + t), right: Math.min(c.right, nb.right - r), bottom: Math.min(c.bottom, nb.bottom - bo) } }
+      // insets can be px or % (top/bottom of the box height, left/right of its width): inset(0 -96px 100%) hides the whole box
+      const nb = n.getBoundingClientRect(), raw = m[1].replace(/\s+round\s.*$/, '').trim().split(/\s+/);
+      const q4 = raw.length === 1 ? [raw[0], raw[0], raw[0], raw[0]] : raw.length === 2 ? [raw[0], raw[1], raw[0], raw[1]] : raw.length === 3 ? [raw[0], raw[1], raw[2], raw[1]] : raw;
+      const [t, r, bo, l] = q4.map((x, i) => /%$/.test(x) ? parseFloat(x) / 100 * (i % 2 ? nb.width : nb.height) : parseFloat(x));
+      c = { left: Math.max(c.left, nb.left + l), top: Math.max(c.top, nb.top + t), right: Math.min(c.right, nb.right - r), bottom: Math.min(c.bottom, nb.bottom - bo) } }
     return c };
   const shown = (b, c) => Math.min(b.right, c.right) - Math.max(b.left, c.left) > 1 && Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top) > 1;
   const add = (e, kind, info) => { const k = kind + name(e); if (seen.has(k)) return; seen.add(k); out.push({ kind, el: name(e), text: (e.innerText || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), ...info }) };

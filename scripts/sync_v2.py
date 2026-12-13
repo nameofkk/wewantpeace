@@ -52,7 +52,8 @@ def main() -> None:
     # ── 스타일: <head> 의 바탕 스타일 + 본문의 <style> 블록 ──────────────────
     styles = re.findall(r"<style>(.*?)</style>", head, flags=re.S) + re.findall(r"<style>(.*?)</style>", body, flags=re.S)
     css = "\n".join(styles)
-    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 2, "CSS 텍스처 경로")
+    # 지구 텍스처 2곳 + 홈 6단계 편지(종이·봉투·우표 그림, frontend/public/v2/tex/letter/) 12곳
+    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 14, "CSS 텍스처 경로")
 
     # ── 스크립트: 본문 안의 인라인 <script> 하나 ─────────────────────────────
     scripts = re.findall(r"<script>(.*?)</script>", body, flags=re.S)
@@ -67,6 +68,8 @@ def main() -> None:
     js = must_sub(r'src="tex/ph-\$\{esc\(s\.id\.slice\(0,8\)\)\}\.png"', 'src="${esc(WWPH.ph(s))}"', js, 1, "신문 사진")
     # 신문 장 넘기는 손 그림 45장: pages.html 과 같은 파일(frontend/public/v2/tex/hand/)을 함께 쓴다
     js = must_sub(r'src="tex/hand/', 'src="/v2/tex/hand/', js, 1, "신문 넘기는 손 그림")
+    # 홈 6단계 편지의 로고·구김·봉투 구김 그림 (frontend/public/v2/tex/letter/)
+    js = must_sub(r'src="tex/letter/', 'src="/v2/tex/letter/', js, 5, "편지 그림")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
 

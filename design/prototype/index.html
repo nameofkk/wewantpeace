@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Interactive prototype of the WeWantPeace redesign. A home page shows a real 3D Earth replaying the last 24 hours of verified reports. Inside a space-station cabin, a window looks on the Earth, with a board, a console and a shelf on the walls; an LED dot-matrix strip scrolls confirmed changes, and below the console your own socked feet fidget in blue foot loops. Sign-up rises on a rugged tablet and the list unfolds as a newsprint front page. Surfaces are modelled on real station hardware with wear, dust and glare.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Doto:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Doto:wght@700;900&family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a calm briefing product about wars; precise, never theatrical
    IDEA a small spacecraft cabin: one window on the real Earth, instruments on the walls around it
@@ -141,8 +141,8 @@ button.key{font:inherit;font-size:11px;color:var(--dim);cursor:pointer;padding:0
 body:not(.cabin) .rail,body:not(.cabin) .tabs,body.v-access .rail,body.v-access .tabs{display:none!important}
 
 /* home: a service introduction, one step at a time */
-#home{position:relative;z-index:3;height:800svh;pointer-events:none}
-body:not(.home) #home,body:not(.home) #wf{display:none}
+#home{position:relative;z-index:3;height:1030svh;pointer-events:none}
+body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
@@ -154,6 +154,115 @@ body:not(.home) #home,body:not(.home) #wf{display:none}
 .st .row{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
 .st.c .row{justify-content:center}
 .hint{font-size:13px;color:var(--faint)}
+/* step 6: the Monday letter, as the newsletter really looks ("a letter from space"): written in Cabin W1 on cream paper, folded in three,
+   slid into an airmail envelope, flap closed, turned over, stamped, postmarked, then sent down to Earth. Nothing holds it: it floats, as things do in orbit.
+   One light, upper left: light faces and edge highlights up and left, shadows down and right. Parts and colours follow mail-revamp/시안 */
+#lf{position:fixed;left:0;top:0;z-index:3;pointer-events:none;opacity:0;width:40em;height:31em;font-size:16px;color:#1c2127;--pen:#22337a;--air-r:#b8322a;--air-b:#1f3b73}
+#lf.n{width:24em;height:34.6em}
+#lf .lfa{position:absolute;left:1em;top:.5em;width:24em;height:30em}
+#lf.n .lfa{left:1.087em;top:7.61em;font-size:.92em}
+/* the envelope holds everything that moves together; the sheet lives inside it so it can slide between the front panel and the pocket */
+#lf .lenv{position:absolute;left:-1em;top:14.5em;width:26em;height:12.2em;will-change:transform}
+#lf .lenv>*{position:absolute}
+/* inside of the front panel: darker paper with the blue security tint real envelopes print inside, shadowed at the opening */
+#lf .ein{inset:0;z-index:1;opacity:0;border-radius:.1em;
+ background:linear-gradient(rgba(40,28,12,.42),rgba(40,28,12,0) 3.4em),repeating-linear-gradient(45deg,rgba(31,59,115,.13) 0 .09em,transparent .09em .36em),repeating-linear-gradient(-45deg,rgba(31,59,115,.13) 0 .09em,transparent .09em .36em),url(tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1;
+ box-shadow:.2em .4em .8em rgba(0,0,0,.42),.05em .1em .15em rgba(0,0,0,.3)}
+/* top flap: open it stands above the envelope showing its gummed inside; closing, it swings toward us and lands on the pocket, airmail stripes outside */
+#lf .efl{left:0;bottom:100%;width:26em;height:6.4em;z-index:1;transform-origin:50% 100%;transform-style:preserve-3d}
+#lf .efl i{position:absolute;inset:0;opacity:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#lf .efl .fi{clip-path:polygon(0 100%,4% 74%,45.5% 5%,50% 0,54.5% 5%,96% 74%,100% 100%);background:linear-gradient(0deg,rgba(40,28,12,.18),rgba(40,28,12,0) 40%),linear-gradient(rgba(214,196,150,.55),rgba(214,196,150,.55)),url(tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1}
+#lf .efl .fi::after{content:"";position:absolute;inset:0;clip-path:polygon(3.4% 100%,7% 78%,46.4% 15%,50% 10%,53.6% 15%,93% 78%,96.6% 100%);background:repeating-linear-gradient(45deg,rgba(31,59,115,.12) 0 .09em,transparent .09em .36em),repeating-linear-gradient(-45deg,rgba(31,59,115,.12) 0 .09em,transparent .09em .36em),linear-gradient(0deg,rgba(40,28,12,.16),rgba(40,28,12,0) 50%),url(tex/letter/envpaper.webp) 0 0/22em auto #ddd4c1}
+#lf .efl .fo{transform:rotateX(180deg);clip-path:polygon(0 0,4% 26%,45.5% 95%,50% 100%,54.5% 95%,96% 26%,100% 0);background:repeating-linear-gradient(-45deg,var(--air-r) 0 .5em,#efe9da .5em .77em,var(--air-b) .77em 1.27em,#efe9da 1.27em 1.54em)}
+#lf .efl .fo::after{content:"";position:absolute;inset:0;clip-path:polygon(2.2% 0,6.2% 21%,46.3% 83%,50% 88%,53.7% 83%,93.8% 21%,97.8% 0);background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,0) 45%,rgba(60,40,15,.1)),url(tex/letter/envpaper.webp) 0 0/22em auto #efe9da}
+#lf .efl u{position:absolute;inset:0;z-index:1;background:#1d150a;opacity:0}
+/* the pocket: side flaps glued under the bottom flap; the letter shows through the opening between them */
+#lf .epk{inset:0;z-index:3;opacity:0}
+#lf .epk b{position:absolute;inset:0;background:url(tex/letter/envpaper.webp) 0 0/22em auto #ebe4d4}
+#lf .epk .pl{clip-path:polygon(0 0,51.9% 54.1%,0 100%);background-image:linear-gradient(115deg,rgba(255,255,255,.26),rgba(255,255,255,.04)),url(tex/letter/envpaper.webp)}
+#lf .epk .pr{clip-path:polygon(100% 0,48.1% 54.1%,100% 100%);background-image:linear-gradient(245deg,rgba(70,50,20,.1),rgba(70,50,20,.02)),url(tex/letter/envpaper.webp)}
+#lf .epk .pb{clip-path:polygon(0 100%,3.1% 91.8%,46.2% 40.2%,50% 36.9%,53.8% 40.2%,96.9% 91.8%,100% 100%);background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(70,50,20,.06)),url(tex/letter/envpaper.webp)}
+#lf .epk svg{position:absolute;inset:0;width:100%;height:100%}
+#lf .epk .cr{position:absolute;inset:0;width:100%;height:100%;opacity:.55;transform:scale(-1,-1)}
+/* the front, drawn mirrored so it reads right once the envelope has turned over */
+#lf .efr{inset:0;z-index:5;visibility:hidden;border-radius:.1em;overflow:hidden;transform:scaleX(-1);
+ background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(0,0,0,.05)),url(tex/letter/envpaper.webp) 0 0/22em auto #efe9da;
+ box-shadow:.2em .4em .8em rgba(0,0,0,.42),.05em .1em .15em rgba(0,0,0,.3)}
+#lf .efr .bord{position:absolute;inset:0;padding:.45em;background:repeating-linear-gradient(-45deg,var(--air-r) 0 .49em,transparent .49em .76em,var(--air-b) .76em 1.25em,transparent 1.25em 1.51em);opacity:.9;mix-blend-mode:multiply;
+ -webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000)}
+#lf .efr .crs{position:absolute;left:.45em;right:.45em;top:6em;height:.09em;background:linear-gradient(rgba(255,255,255,.55),rgba(90,70,40,.12))}
+#lf .efr .smu{position:absolute;left:1em;bottom:.55em;width:3.2em;height:2em;border-radius:46% 54% 50% 50%;background:radial-gradient(ellipse at 40% 45%,rgba(90,75,55,.07),rgba(90,75,55,.03) 55%,transparent 72%);transform:rotate(-24deg)}
+#lf .efr .ret{position:absolute;left:2.39em;top:2.14em;font:400 .56em/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.02em;color:#2a2620}
+#lf .efr .ret b{font-weight:700}
+#lf .efr .lab{position:absolute;left:2.31em;top:7.41em;padding:.27em 0 .22em;background:var(--air-b);color:#f3efe4;text-align:center;font:700 .58em/1.15 Oswald,'Arial Narrow',sans-serif;letter-spacing:.14em;transform:rotate(-1.2deg);box-shadow:.03em .05em .05em rgba(30,20,10,.3);border-radius:.05em;width:8.9em}
+#lf .efr .lab small{display:block;font:500 .77em/1.3 Oswald,'Arial Narrow',sans-serif;letter-spacing:.2em;opacity:.9}
+#lf .efr .to{position:absolute;left:7.5em;top:4.16em;font:500 1.72em/1 Caveat,cursive;color:var(--pen);transform:rotate(-2.5deg);transform-origin:left top;filter:url(#lfPen);white-space:nowrap}
+#lf .efr .to span{display:block;margin:.08em 0 0 .85em;font-size:.82em}
+#lf .efr .to svg{position:absolute;left:-.15em;top:1.95em;width:5.6em;height:.3em;overflow:visible}
+/* stamp: perforated edge from a mask of round holes, picture is our own window view */
+#lf .stp{position:absolute;right:1.34em;top:1.07em;width:4.1em;height:5em;opacity:0;will-change:transform,opacity}
+#lf .stp::before{content:"";position:absolute;inset:.05em;box-shadow:.04em .07em .08em rgba(40,30,20,.35)}
+#lf .stp .pf{position:absolute;inset:0;background:#f8f6ef;-webkit-mask:radial-gradient(circle at .18em .18em,transparent .1em,#000 .118em) -.18em -.18em/.36em .36em;mask:radial-gradient(circle at .18em .18em,transparent .1em,#000 .118em) -.18em -.18em/.36em .36em}
+#lf .stp .pc{position:absolute;inset:.31em;background:#0a0f18 url(tex/letter/stamp.webp) 50% 40%/cover;overflow:hidden}
+#lf .stp .pc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 .03em,transparent .03em .07em),linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)}
+#lf .stp .t1{position:absolute;left:0;right:0;top:.16em;text-align:center;font:600 .3em/1.2 Oswald,sans-serif;letter-spacing:.16em;color:#e8e2d2}
+#lf .stp .vl{position:absolute;left:.22em;bottom:.12em;font:700 .86em/1 Newsreader,Georgia,serif;color:#f1ead8}
+#lf .stp .t2{position:absolute;right:.22em;bottom:.24em;font:500 .27em/1.2 Oswald,sans-serif;letter-spacing:.14em;color:#d8d0bd;text-align:right}
+#lf .stp .ss{position:absolute;inset:0;box-shadow:.25em .45em .55em rgba(40,30,20,.32);opacity:0}
+#lf .pm{position:absolute;right:2.58em;top:.62em;width:8.9em;height:5.34em;opacity:0;will-change:transform,opacity;overflow:visible}
+#lf .sl{position:absolute;right:7.9em;top:5.25em;width:2.94em;height:2.94em;opacity:0;will-change:transform,opacity;transform:rotate(9deg)}
+#lf .efr .cr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the sheet: three panels that fold like a letter, the bottom third up, then the top third down */
+#lf .lsh{left:1em;top:-14.5em;width:24em;height:30em;z-index:2;will-change:transform,opacity;transform:rotate(-1.2deg)}
+#lf .lpn{position:absolute;left:0;width:24em;height:10em;transform-style:preserve-3d;will-change:transform}
+#lf .lpn.p0{top:0;z-index:3;transform-origin:50% 100%}
+#lf .lpn.p1{top:10em;z-index:1}
+#lf .lpn.p2{top:20em;z-index:2;transform-origin:50% 0}
+#lf .lfc,#lf .lbk{position:absolute;inset:-.03em 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#lf .lsw{position:absolute;left:0;top:0;width:24em;height:30em;z-index:0;box-shadow:.35em .7em 1.4em rgba(0,0,0,.5),.06em .12em .2em rgba(0,0,0,.35);border-radius:.05em}
+#lf .lbk{transform:rotateX(180deg);background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(60,40,15,.08)),url(tex/letter/paper.webp) 3em 2em/21em auto #ece6d6}
+#lf .lsd{position:absolute;inset:0;background:#24190b;opacity:0;pointer-events:none}
+#lf .lpg{position:absolute;left:0;top:.03em;width:24em;height:30em;padding:1.3em 1.4em 0;box-sizing:border-box;background:url(tex/letter/paper.webp) 0 0/21em auto #f3eee1}
+#lf .p1 .lpg{top:-9.97em}#lf .p2 .lpg{top:-19.97em}
+#lf .lth{position:absolute;inset:0;transform:scaleY(-1);opacity:.05}
+#lf .lth .lpg{background:none}
+#lf .lth *{filter:none!important}
+#lf .lpg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0) 36%,rgba(255,255,255,0) 70%,rgba(70,50,20,.07));pointer-events:none}
+#lf .lst{position:absolute;left:0;right:0;top:0;height:.42em;background:repeating-linear-gradient(-45deg,var(--air-r) 0 .4em,transparent .4em .62em,var(--air-b) .62em 1.02em,transparent 1.02em 1.24em);opacity:.92;mix-blend-mode:multiply}
+#lf .lcr{position:absolute;right:0;top:0;width:100%;height:auto;pointer-events:none}
+#lf .lcb{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:.85;pointer-events:none}
+#lf .lsm{position:absolute;left:.7em;bottom:4.2em;width:3em;height:2.2em;border-radius:50% 46% 54% 50%;background:radial-gradient(ellipse at 45% 50%,rgba(95,78,55,.08),rgba(95,78,55,.035) 55%,transparent 72%);transform:rotate(18deg)}
+#lf .lhd{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;margin-top:.45em;padding-bottom:.55em;border-bottom:.2em double #1c2127}
+#lf .lhd img{display:block;height:1.28em;width:auto}
+#lf .lno{text-align:right;font:700 .6em/1.45 'Courier Prime','Courier New',monospace;letter-spacing:.08em;white-space:nowrap}
+#lf .lno span{display:block;font-weight:400;color:#4a4f55}
+#lf .lmt{margin-top:.5em;font:400 .64em/1.4 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .ldr{margin:.3em 0 0 -.05em;font:600 2em/1.15 Caveat,cursive;color:var(--pen);transform:rotate(-1.2deg);transform-origin:left;filter:url(#lfPen)}
+#lf .lld{margin:.3em 0 0;font:.86em/1.5 Georgia,'Times New Roman',serif}
+#lf .l3h{margin-top:.75em;font:700 .64em/1.4 'Courier Prime','Courier New',monospace;letter-spacing:.06em}
+#lf .l3{list-style:none;margin:.15em 0 0;padding:0}
+#lf .l3 li{display:grid;grid-template-columns:1.35em minmax(0,1fr);margin-top:.42em}
+#lf .l3 li>b{font:700 .8em/1.75 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .l3 li>span{font:500 .82em/1.42 Inter,system-ui,sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#lf .l3 li>small{grid-column:2;font:400 .6em/1.5 'Courier Prime','Courier New',monospace;color:#4a4f55}
+#lf .lsg{position:relative;width:11em;margin:1em 0 0 .1em;filter:url(#lfPen)}
+#lf .lsg i{display:block;font:500 1.3em/1.1 Caveat,cursive;color:var(--pen);font-style:normal;transform:rotate(-1.5deg)}
+#lf .lsg b{display:block;white-space:nowrap;margin:.02em 0 0 .7em;font:600 1.85em/1 Caveat,cursive;color:var(--pen);transform:rotate(-4deg)}
+#lf .lsg svg{display:block;width:8.6em;height:.8em;margin:-.1em 0 0 .5em;overflow:visible}
+#lf .lsg i,#lf .lsg b,#lf .lsg svg{clip-path:inset(-30% 100% -30% -5%)}
+/* the desk's VERIFIED rubber stamp, struck once the crew has signed */
+#lf .lvf{position:absolute;right:1.1em;bottom:1.5em;width:8.6em;height:4.6em;opacity:0;filter:url(#lfInk)}
+/* step 6: the ten languages the letter is written in, each named in its own script */
+.st .hlng{font-size:13px;line-height:1.6;color:var(--faint);margin:-8px 0 0}
+.st .hlng span{white-space:nowrap}
+/* step 7: one chip per public layer; the globe shows them one at a time, with the agency credited underneath */
+.hlay{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.hlay button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line2);background:var(--glass);color:var(--dim);font-size:13px;font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s,background-color .2s}
+.hlay button i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);opacity:.5;transition:opacity .2s,box-shadow .2s}
+.hlay button[aria-pressed=true]{color:var(--ink);border-color:rgba(233,238,245,.62);background:rgba(20,26,34,.86)}
+.hlay button[aria-pressed=true] i{opacity:1;box-shadow:0 0 0 3px rgba(4,7,12,.9),0 0 9px 2px var(--c)}
+.hlay .hpro{font-size:11px;color:var(--faint);font-weight:400}
+.st .hlcr{font-size:12.5px;color:var(--faint);min-height:2.7em;margin:0}
 .rp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);margin:0 0 10px;min-height:20px}
 .rp b{color:var(--ink);font-weight:500}
 .rpb{height:2px;max-width:260px;background:var(--line);border-radius:1px;overflow:hidden;margin:0 0 24px}
@@ -999,7 +1108,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 /* list view (no WebGL or reduced motion): the paper, then the console's controls */
 #list{display:none;position:relative;z-index:4;padding:calc(76px + env(safe-area-inset-top,0px)) max(16px,5vw,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,5vw,env(safe-area-inset-left,0px));max-width:1240px;margin:0 auto}
 body.list #list{display:block}
-body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,body.list .hud,body.list #paper{display:none!important}
+body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,body.list #lf,body.list .hud,body.list #paper{display:none!important}
 #list .why{color:var(--dim);margin:0 0 16px;max-width:62ch;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #listB{margin-top:20px}
 #list .wall{width:auto;height:auto;display:flex;flex-direction:column;gap:12px;padding:16px}
@@ -1571,7 +1680,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .tabs{gap:4px;padding-left:6px;padding-right:6px}.tabs .key{font-size:0;gap:0;height:46px}}
 /* short phones (iPhone SE and similar): less text per step so it never runs into the globe */
 @media(max-width:899.98px) and (max-height:700px) and (orientation:portrait){
- .since,.st .hint,.st[data-k="2"]>p,.st[data-k="3"]>p,.st[data-k="4"]>p,.tour .hl,.rcp .hsv{display:none!important}
+ .since,.st .hint,.st[data-k="2"]>p,.st[data-k="3"]>p,.st[data-k="4"]>p,.st[data-k="6"]>p,.st[data-k="7"]>p:not(.hlcr),.tour .hl,.rcp .hsv{display:none!important}
  .st h1{font-size:28px;margin-bottom:10px}.st h2{font-size:23px;margin-bottom:8px}.st p{font-size:14px;margin-bottom:10px}
  .rp{margin-bottom:4px}.rpb{margin-bottom:10px}
 }
@@ -1579,7 +1688,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .st,.st.l,.st.r,.st.c{bottom:14px;width:min(430px,54vw);left:16px;right:auto;text-align:left}
  .st.c .row{justify-content:flex-start}
  .st h1{font-size:28px}.st h2{font-size:24px;margin-bottom:6px}.st p{font-size:13.5px;margin-bottom:8px}
- .since,.legend,.plansum,.prom,.rcp .rw:nth-of-type(n+4),.tour .hl,.cap4,.st .hint,.rcp .hsv{display:none}
+ .since,.legend,.plansum,.prom,.rcp .rw:nth-of-type(n+4),.tour .hl,.cap4,.st .hint,.rcp .hsv,.st .hlng{display:none}
  .rpb{margin-bottom:10px}
  body.home::after{height:100svh;right:auto;width:62vw;background:linear-gradient(90deg,rgba(4,7,12,.94),rgba(4,7,12,.7) 70%,rgba(4,7,12,0))}
 }
@@ -2215,6 +2324,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div id="flat"></div>
 <div id="wLab" aria-hidden="true"></div><div id="labels"></div>
 <div id="wf" aria-hidden="true"></div>
+<div id="lf" aria-hidden="true"></div>
 
 <header class="top">
  <a class="brand" href="#home" aria-label="WeWantPeace home"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z" fill="currentColor" opacity=".2"/><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="9.6" r="1.8" fill="currentColor"/></svg><span>WeWantPeace</span></a>
@@ -2267,8 +2377,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <a class="tlink" href="#method">How we count</a>
  </section>
  <section class="st r" data-k="3">
-  <h2>Five changes, then you're done</h2>
-  <p>No endless feed. Read today's brief, close it, come back tomorrow.</p>
+  <h2>Three to five changes, then you're done</h2>
+  <p>No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.</p>
   <ol class="tour" id="tour"></ol>
   <div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num" id="cdH">--</span></span></div>
  </section>
@@ -2282,7 +2392,18 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <h2>It waits on your desktop and lock screen</h2>
   <p>The globe becomes a widget on your desktop. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.</p>
  </section>
- <section class="st c" data-k="6">
+ <section class="st l" data-k="6" id="letter">
+  <h2>A letter every Monday morning</h2>
+  <p>The week's verified changes, how your countries moved and what to watch next. Written in 10 languages, free for everyone. On Pro, a daily edition also arrives at 07:00 your time.</p>
+  <p class="hlng" lang="mul"><span lang="en">English</span> · <span lang="ko">한국어</span> · <span lang="zh">中文</span> · <span lang="es">Español</span> · <span lang="ar" dir="rtl">العربية</span> · <span lang="pt">Português</span> · <span lang="fr">Français</span> · <span lang="ja">日本語</span> · <span lang="ru">Русский</span> · <span lang="id">Bahasa Indonesia</span></p>
+ </section>
+ <section class="st r" data-k="7" id="layers">
+  <h2>Public data under the news</h2>
+  <p>Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.</p>
+  <div class="hlay" id="hLay" role="group" aria-label="Map layers, shown one at a time"></div>
+  <p class="hlcr" id="hLayCr" aria-live="polite"></p>
+ </section>
+ <section class="st c" data-k="8">
   <h2>Trust is free. Depth is paid.</h2>
   <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, 20 alerts a day, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
@@ -4263,11 +4384,12 @@ const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth
  return{p,q:new T.Quaternion().setFromRotationMatrix(m),ox:0,oy:0,fov:fv}};
 
 /* home: the globe's place, size and subject for each step */
-const steps=$$('.st'),NS=steps.length;let hp=0,act=-1,stepR=[],hudR=[],topB=64,SLOT=null;
-const homeStates=(W,H)=>{const land=H<560&&W>H&&W>=500,s5=f0=>SLOT?{cx:SLOT.cx,cy:SLOT.cy,r:SLOT.r*.97,f:KY,k:.8}:f0;
- if(land){const r0=.36*H;return[{cx:.75,cy:.52,r:r0,f:null},{cx:.75,cy:.52,r:r0*1.12,f:KY,k:.9},{cx:.75,cy:.55,r:.95*H,f:KY,k:1},{cx:.75,cy:.52,r:r0,f:'tour',k:.85},{cx:.75,cy:.52,r:r0,f:[42,44],k:.9},s5({cx:.66,cy:.5,r:40,f:KY,k:.8}),{cx:.75,cy:.52,r:r0,f:null,dim:.6}]}
- if(W<900){const sh=H<700,tab=W>=600,r0=Math.min(.4*W,(sh?.17:tab?.24:.2)*H),cy=sh?.23:tab?.3:.27;return[{cx:.5,cy,r:r0,f:null},{cx:.5,cy,r:r0*1.12,f:KY,k:.9},{cx:.5,cy:sh?.24:.3,r:Math.min(1.2*W,(sh?.38:.48)*H),f:KY,k:1},{cx:.5,cy,r:r0,f:'tour',k:.85},{cx:.5,cy,r:r0*1.05,f:[42,44],k:.9},s5({cx:.5,cy:.22,r:Math.min(46,.12*W),f:KY,k:.8}),{cx:.5,cy:.28,r:r0,f:null,dim:.5}]}
- const r0=Math.min(.4*H,.27*W),r1=Math.min(.44*H,.29*W),r2=Math.min(.62*H,.42*W),tr=Math.max(40,.07*W)+Math.min(390,.29*W);return[{cx:.63,cy:.53,r:r0,f:null},{cx:.36,cy:.52,r:r1,f:KY,k:.9},{cx:(tr+28+r2)/W,cy:.52,r:r2,f:KY,k:1},{cx:.37,cy:.52,r:r0,f:'tour',k:.85},{cx:.63,cy:.52,r:r1,f:[42,44],k:.9},s5({cx:.27,cy:.5,r:76,f:KY,k:.8}),{cx:.5,cy:.52,r:Math.min(.46*H,.3*W),f:null,dim:.3}]};
+const steps=$$('.st'),NS=steps.length;let hp=0,act=-1,stepR=[],hudR=[],topB=64,SLOT=null,LSLOT=null;
+const NLF=BRIEF.length?S.indexOf(BRIEF[0]):null;
+const homeStates=(W,H)=>{const land=H<560&&W>H&&W>=500,s5=f0=>SLOT?{cx:SLOT.cx,cy:SLOT.cy,r:SLOT.r*.97,f:KY,k:.8}:f0,s6=f0=>LSLOT?{cx:LSLOT.cx,cy:LSLOT.cy,r:LSLOT.r,f:NLF,k:.85}:f0;
+ if(land){const r0=.36*H;return[{cx:.75,cy:.52,r:r0,f:null},{cx:.75,cy:.52,r:r0*1.12,f:KY,k:.9},{cx:.75,cy:.55,r:.95*H,f:KY,k:1},{cx:.75,cy:.52,r:r0,f:'tour',k:.85},{cx:.75,cy:.52,r:r0,f:[42,44],k:.9},s5({cx:.66,cy:.5,r:40,f:KY,k:.8}),s6({cx:.75,cy:.52,r:r0,f:NLF,k:.85}),{cx:.75,cy:.52,r:r0*1.05,f:null},{cx:.75,cy:.52,r:r0,f:null,dim:.6}]}
+ if(W<900){const sh=H<700,tab=W>=600,r0=Math.min(.4*W,(sh?.17:tab?.24:.2)*H),cy=sh?.23:tab?.3:.27;return[{cx:.5,cy,r:r0,f:null},{cx:.5,cy,r:r0*1.12,f:KY,k:.9},{cx:.5,cy:sh?.24:.3,r:Math.min(1.2*W,(sh?.38:.48)*H),f:KY,k:1},{cx:.5,cy,r:r0,f:'tour',k:.85},{cx:.5,cy,r:r0*1.05,f:[42,44],k:.9},s5({cx:.5,cy:.22,r:Math.min(46,.12*W),f:KY,k:.8}),s6({cx:.5,cy,r:r0,f:NLF,k:.85}),{cx:.5,cy,r:r0*1.08,f:null},{cx:.5,cy:.28,r:r0,f:null,dim:.5}]}
+ const r0=Math.min(.4*H,.27*W),r1=Math.min(.44*H,.29*W),r2=Math.min(.62*H,.42*W),tr=Math.max(40,.07*W)+Math.min(390,.29*W);return[{cx:.63,cy:.53,r:r0,f:null},{cx:.36,cy:.52,r:r1,f:KY,k:.9},{cx:(tr+28+r2)/W,cy:.52,r:r2,f:KY,k:1},{cx:.37,cy:.52,r:r0,f:'tour',k:.85},{cx:.63,cy:.52,r:r1,f:[42,44],k:.9},s5({cx:.27,cy:.5,r:76,f:KY,k:.8}),s6({cx:.63,cy:.52,r:r0,f:NLF,k:.85}),{cx:.37,cy:.52,r:r1,f:null},{cx:.5,cy:.52,r:Math.min(.46*H,.3*W),f:null,dim:.3}]};
 const homeTarget=(W,H)=>{const A=homeStates(W,H),sp=hp*(NS-1),k0=Math.min(NS-2,Math.floor(sp)),f=smooth(clamp((sp-k0-.2)/.6)),a=A[k0],b=A[k0+1];return{cx:lerp(a.cx,b.cx,f),cy:lerp(a.cy,b.cy,f),r:Math.exp(lerp(Math.log(a.r),Math.log(b.r),f)),dim:lerp(a.dim||1,b.dim||1,f)}};
 const homePose=st=>{const W=innerWidth,H=innerHeight,tf=Math.tan(20*Math.PI/180),d=ER/Math.sin(Math.atan(st.r/(H/2)*tf)),E=earthG.position;return{p:new T.Vector3(E.x,E.y,E.z+d),q:IDQ,ox:W/2-st.cx*W,oy:H/2-st.cy*H,fov:40}};
 /* step 5: a laptop and a phone; the real globe lands in the laptop's widget */
@@ -4276,13 +4398,94 @@ const placeDevs=()=>{const el=$('#wf');if(mode!=='home'||getComputedStyle(el).di
  el.className=nar?'n':'w';const bw=nar?29:50,bh=nar?38.3:38,fs=clamp(Math.min((R-L)/bw,(B-Tp)/bh),4,16);
  el.style.fontSize=fs.toFixed(2)+'px';el.style.left=(L+(R-L-bw*fs)/2).toFixed(1)+'px';el.style.top=(Tp+(B-Tp-bh*fs)/2).toFixed(1)+'px';
  const g=el.querySelector('.gslot').getBoundingClientRect();SLOT=g.width?{cx:(g.left+g.width/2)/W,cy:(g.top+g.height/2)/H,r:g.width/2}:null};
+/* step 6: the weekly letter (see #lf in the CSS). Built once from today's brief. lfAt(t) poses every part for t seconds into the send,
+   so one function drives the animation, the resting states and frame-by-frame checks (window.__lf(t)) */
+const LF={on:false,t0:0,rip:0,last:-1,geo:null},LFE=$('#lf');
+{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(8-d.getDay())%7),MO=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],RO=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+ const no=Math.max(1,14+Math.round((m-new Date(2026,11,14))/6048e5)),dd=m.getDate(),yy=m.getFullYear(),B3=BRIEF.slice(0,3);
+ const page=`<div class="lpg"><i class="lst"></i><div class="lhd"><img src="tex/letter/logo-dark.webp" alt=""><div class="lno">WEEKLY LETTER No. ${no}<span>CABIN W1 · MON ${dd} ${MO[m.getMonth()]} ${yy}</span></div></div>`
+  +`<div class="lmt">3 min read · sources and times inside</div><div class="ldr">Dear reader,</div>`
+  +`<p class="lld">${B3.length?`${['','One change','Two changes','Three changes'][B3.length]} mattered most this week, each confirmed by three or more independent outlets.`:'A quiet week: nothing new passed our three-outlet check.'}</p>`
+  +(B3.length?`<div class="l3h">This week in ${['','one line','two lines','three lines'][B3.length]}</div><ol class="l3">${B3.map((s,j)=>`<li><b>${j+1}.</b><span>${esc(s.h)}</span><small>${s.n} outlets · ${esc(s.place||s.cc||'')}</small></li>`).join('')}</ol>`:'')
+  +`<div class="lsg"><i>See you next Monday,</i><b>the WWP crew</b><svg viewBox="0 0 86 8" aria-hidden="true"><path d="M2 5 C20 1 38 7 58 3 S80 2 84 4" fill="none" stroke="#22337a" stroke-width="1.2" stroke-linecap="round"/></svg></div>`
+  +`<svg class="lvf" viewBox="0 0 210 112" aria-hidden="true"><g transform="rotate(-5 105 56)" fill="#b0302a"><rect x="16" y="16" width="178" height="80" rx="7" fill="none" stroke="#b0302a" stroke-width="3.4"/><rect x="22" y="22" width="166" height="68" rx="4" fill="none" stroke="#b0302a" stroke-width="1.2"/>`
+  +`<text x="105" y="58" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="31" letter-spacing="4">VERIFIED</text><text x="105" y="75" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="500" font-size="11.5" letter-spacing="1.2">BY 3+ INDEPENDENT OUTLETS</text>`
+  +`<text x="105" y="87" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="8.6" letter-spacing="1">WWP DESK · ${dd} ${MO[m.getMonth()]} ${yy}</text></g></svg>`
+  +`<img class="lcr" src="tex/letter/crumple-tr.webp" alt=""><img class="lcb" src="tex/letter/crumple-bl.webp" alt=""><i class="lsm"></i></div>`;
+ const pn=k=>`<div class="lpn p${k}"><div class="lfc">${page}<i class="lsd"></i></div><div class="lbk"><div class="lth">${page}</div><i class="lsd"></i></div></div>`;
+ const oct=r=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return (r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)}).join(' ');
+ /* ink: ragged edges and an uneven strike for the postmark and seal; a lighter version for the pen */
+ const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="lfInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="11" result="t2"/><feColorMatrix in="t2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 0 0 0 1.95" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="t3"/><feColorMatrix in="t3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 3.55" result="sp"/><feComposite in="m" in2="sp" operator="arithmetic" k1="1" result="mm"/><feComposite in="d" in2="mm" operator="in"/></filter>
+<filter id="lfPen" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale=".9" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t2"/><feColorMatrix in="t2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 0 0 0 1.35" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs></svg>`;
+ const pm=`<svg class="pm" viewBox="0 0 200 120" style="filter:url(#lfInk)" aria-hidden="true"><g fill="none" stroke="#2b3f78" stroke-width="1.5" opacity=".86">${[0,1,2,3,4,5].map(i=>`<path d="M74 ${30+i*12} c12 -6 20 6 32 0 s20 -6 32 0 s20 6 32 0 s14 -4 26 0"/>`).join('')}</g>
+<g transform="translate(46 60)" opacity=".9"><circle r="40" fill="none" stroke="#2b3f78" stroke-width="2"/><circle r="27" fill="none" stroke="#2b3f78" stroke-width="1.2"/><path id="lfArcT" d="M-33 0 A33 33 0 0 1 33 0" fill="none"/><path id="lfArcB" d="M-33 0 A33 33 0 0 0 33 0" fill="none"/>
+<text font-family="Oswald,sans-serif" font-size="8.2" font-weight="500" letter-spacing="1.6" fill="#2b3f78"><textPath href="#lfArcT" startOffset="50%" text-anchor="middle">WEWANTPEACE</textPath></text><text font-family="Oswald,sans-serif" font-size="8.2" font-weight="500" letter-spacing="1.6" fill="#2b3f78" dy="7"><textPath href="#lfArcB" startOffset="50%" text-anchor="middle">CABIN W1 · LEO</textPath></text>
+<text y="-2" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="10" fill="#2b3f78">${dd} ${RO[m.getMonth()]} ${yy}</text><text y="11" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="9" fill="#2b3f78">11:00 UTC</text></g></svg>`;
+ const seal=`<svg class="sl" viewBox="-33 -33 66 66" style="filter:url(#lfInk)" aria-hidden="true"><g fill="none" stroke="#2b3f78" opacity=".8"><polygon points="${oct(31)}" stroke-width="1.8"/><polygon points="${oct(25)}" stroke-width=".9"/><path d="M-14 6 Q0 -2 14 6" stroke-width="1.4"/><circle cx="7" cy="-8" r="2" fill="#2b3f78" stroke="none"/></g>
+<text y="-12" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="8.4" letter-spacing="1" fill="#2b3f78" opacity=".8">WWP</text><text y="17" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="500" font-size="6.6" letter-spacing=".8" fill="#2b3f78" opacity=".8">WEEKLY</text><text y="24" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="500" font-size="6.6" letter-spacing=".8" fill="#2b3f78" opacity=".8">No. ${no}</text></svg>`;
+ /* where the pocket's flaps meet: edges catch the light from the upper left, with a thin dark line where paper overlaps paper */
+ const seams=`<svg viewBox="0 0 260 122" preserveAspectRatio="none" aria-hidden="true"><g fill="none" vector-effect="non-scaling-stroke">
+<path d="M0 .6 L110.8 54.8 M260 .6 L149.2 54.8" stroke="rgba(70,50,20,.22)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 -.4 L110.8 53.8 M260 -.4 L149.2 53.8" stroke="rgba(255,255,255,.55)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<path d="M0 122 L8 112.6 L120 49.6 L130 45.6 L140 49.6 L252 112.6 L260 122" stroke="rgba(70,50,20,.24)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 121 L8 111.6 L120 48.6 L130 44.6 L140 48.6 L252 111.6 L260 121" stroke="rgba(255,255,255,.6)" stroke-width="1" vector-effect="non-scaling-stroke"/></g></svg>`;
+ const front=`<div class="efr"><i class="bord"></i><i class="crs"></i><i class="smu"></i><div class="ret"><b>WeWantPeace</b><br>Cabin W1<br>Low Earth Orbit</div><div class="lab">PAR AVION<small>BY ORBIT</small></div>`
+  +`<div class="to">To you,<span>Planet Earth</span><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4 C26 1 52 5 99 2" fill="none" stroke="#22337a" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>`
+  +`<div class="stp"><i class="ss"></i><i class="pf"></i><i class="pc"></i><span class="t1">WEWANTPEACE</span><span class="vl">${no}</span><span class="t2">CABIN W1 · LEO</span></div>${pm}${seal}<img class="cr" src="tex/letter/env-crumple.webp" alt=""></div>`;
+ LFE.innerHTML=defs+`<div class="lfa"><div class="lenv"><div class="ein"></div><div class="efl"><i class="fi"><u></u></i><i class="fo"><u></u></i></div>`
+  +`<div class="lsh"><i class="lsw"></i>${pn(1)}${pn(2)}${pn(0)}</div><div class="epk"><b class="pl"></b><b class="pr"></b><b class="pb"></b>${seams}<img class="cr" src="tex/letter/env-crumple.webp" alt=""></div>${front}</div></div>`;
+ const q=s=>LFE.querySelector(s),qa=s=>[...LFE.querySelectorAll(s)];
+ Object.assign(LF,{env:q('.lenv'),sh:q('.lsh'),sw:q('.lsw'),p0:q('.p0'),p2:q('.p2'),sd0:q('.p0 .lfc>.lsd'),sb0:q('.p0 .lbk>.lsd'),sd2:q('.p2 .lfc>.lsd'),sb2:q('.p2 .lbk>.lsd'),
+  ein:q('.ein'),efl:q('.efl'),fi:q('.efl .fi'),fo:q('.efl .fo'),fiu:q('.fi u'),fou:q('.fo u'),epk:q('.epk'),efr:q('.efr'),stp:q('.stp'),ss:q('.stp .ss'),pm:q('.pm'),sl:q('.sl'),
+  sgi:qa('.lsg i'),sgb:qa('.lsg b'),sgs:qa('.lsg svg'),vf:qa('.lvf')})}
+/* the stage sits beside the text (under it on phones); Earth, the destination, waits small in its upper right corner */
+const placeLetter=()=>{if(mode!=='home'||getComputedStyle(LFE).display==='none')return;const W=innerWidth,H=innerHeight,land=H<560&&W>H&&W>=500,nar=W<900&&!land,st=steps[6];
+ let L,Tp,R,B;if(land){L=16+st.offsetWidth+20;R=W-16;Tp=topB+6;B=H-10}else if(nar){L=16;R=W-16;Tp=topB+10;B=H-24-st.offsetHeight-14}else{L=Math.max(40,.07*W)+st.offsetWidth+48;R=W-Math.max(40,.07*W);Tp=topB+20;B=H-30}
+ LFE.className=nar?'n':'w';const bw=nar?24:40,bh=nar?34.6:31,fs=clamp(Math.min((R-L)/bw,(B-Tp)/bh,nar?16:land?24:.02*H),5,24),x0=L+(R-L-bw*fs)/2,y0=Tp+(B-Tp-bh*fs)/2;
+ LFE.style.fontSize=fs.toFixed(2)+'px';LFE.style.left=x0.toFixed(1)+'px';LFE.style.top=y0.toFixed(1)+'px';
+ const C=nar?[19.6,3.4,3.1]:[35,7,4.6],k=nar?.92:1,ay=nar?7:.5,P0={x:1+k*12,y:ay+k*20.6},P2={x:C[0],y:C[1]},P1={x:P0.x*.35+P2.x*.65,y:Math.min(P0.y,P2.y)-5};
+ LSLOT={cx:(x0+C[0]*fs)/W,cy:(y0+C[1]*fs)/H,r:C[2]*fs};LF.geo={P0,P1,P2,k}};
+const lfIO=f=>f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2,lfOut=f=>1-Math.pow(1-f,3),lfSg=(t,a,b)=>clamp((t-a)/(b-a));
+/* the send, in seconds: the crew signs (0.4–2.2), bottom third folds up (3.4), top third down (4.0), the packet lifts over the open envelope (4.7) and slides in (5.2),
+   flap closes (5.95), the envelope turns over (6.6), stamp goes on (7.45), postmark strikes (8.0) and the seal (8.3), then it falls toward Earth (8.9–10.4).
+   At 11.2 next week's sheet is already on the desk */
+const lfAt=t=>{const L=LF,J=t>=11.2,R=Math.PI/180;if(!L.geo)placeLetter();
+ const cl=w=>w>=1?'none':`inset(-30% ${(100-w*105).toFixed(1)}% -30% -5%)`,w1=J?1:lfSg(t,.4,1.25),w2=J?1:lfSg(t,1.25,1.95),w3=J?1:lfSg(t,1.9,2.2);
+ const vo=J||t>=2.35?(J?1:lfSg(t,2.35,2.41)):0,vs=1.08-.08*lfOut(lfSg(t,2.35,2.52));L.vf.forEach(e=>{e.style.opacity=(vo*.9).toFixed(3);e.style.transform=`scale(${vs.toFixed(3)})`});
+ L.sgi.forEach(e=>e.style.clipPath=cl(w1));L.sgb.forEach(e=>e.style.clipPath=cl(w2));L.sgs.forEach(e=>e.style.clipPath=cl(w3));
+ const f2=J?0:lfIO(lfSg(t,3.4,4.05)),f0=J?0:lfIO(lfSg(t,4.0,4.65)),a2=f2*180,a0=f0*180,s2=Math.sin(a2*R),s0=Math.sin(a0*R);
+ L.p2.style.transform=`perspective(55em) rotateX(${a2.toFixed(2)}deg)`;L.p0.style.transform=`perspective(55em) rotateX(${(-a0).toFixed(2)}deg)`;
+ L.sd2.style.opacity=(s2*.24).toFixed(3);L.sb2.style.opacity=(.05+s2*.3).toFixed(3);L.sd0.style.opacity=(s0*.08).toFixed(3);L.sb0.style.opacity=(.03+s0*.34).toFixed(3);
+ L.sw.style.top=(10*f0).toFixed(2)+'em';L.sw.style.height=(30-10*f0-10*f2).toFixed(2)+'em';
+ /* nothing holds it: before folding it drifts a little, as loose paper does in orbit */
+ const drift=t<3.4&&!J?1-lfSg(t,3,3.4):0,fl=Math.sin(t*1.3)*.12*drift,ti=J?-1.2:-1.2*(1-lfIO(lfSg(t,3.4,4.6)))+Math.sin(t*.9)*.25*drift;
+ const lift=J?0:lfOut(lfSg(t,4.7,5.15)),ins=J?0:lfIO(lfSg(t,5.2,5.85)),jo=J?lfOut(lfSg(t,11.2,11.9)):1,dy=-4.3*lift+9.9*ins+fl+(1-jo)*.6;
+ L.sh.style.transform=`translateY(${dy.toFixed(3)}em) rotate(${ti.toFixed(3)}deg)`;L.sh.style.opacity=J?jo.toFixed(3):t<6.5?'1':'0';
+ const eo=J||t<4.5?0:lfOut(lfSg(t,4.5,5)),es=eo.toFixed(3);L.ein.style.opacity=es;L.epk.style.opacity=es;L.fi.style.opacity=es;L.fo.style.opacity=es;
+ const af=J?0:lfIO(lfSg(t,5.95,6.45))*180,sf=Math.sin(af*R);L.efl.style.transform=`perspective(50em) rotateX(${(-af).toFixed(2)}deg)`;L.efl.style.zIndex=af>90?4:1;L.fiu.style.opacity=(sf*.18).toFixed(3);L.fou.style.opacity=(sf*.32).toFixed(3);
+ const fp=J?0:lfIO(lfSg(t,6.6,7.3)),ph=fp*180,fr=!J&&ph>=90;[L.ein,L.efl,L.epk].forEach(e=>e.style.visibility=fr?'hidden':'visible');L.sh.style.visibility=fr?'hidden':'visible';L.efr.style.visibility=fr?'visible':'hidden';
+ const se=lfOut(lfSg(t,7.45,7.8));L.stp.style.opacity=J||t<7.45?'0':lfSg(t,7.45,7.52).toFixed(3);L.ss.style.opacity=(1-se).toFixed(3);
+ L.stp.style.transform=`translate(${(-.5*(1-se)).toFixed(3)}em,${(-.7*(1-se)).toFixed(3)}em) rotate(${(-3+4.6*se).toFixed(2)}deg) scale(${(1.18-.18*se).toFixed(3)})`;
+ L.pm.style.opacity=J||t<8?'0':(lfSg(t,8,8.07)*.92).toFixed(3);L.pm.style.transform=`scale(${(1.06-.06*lfOut(lfSg(t,8,8.18))).toFixed(3)})`;
+ L.sl.style.opacity=J||t<8.3?'0':(lfSg(t,8.3,8.36)*.85).toFixed(3);L.sl.style.transform=`rotate(9deg) scale(${(1.08-.08*lfOut(lfSg(t,8.3,8.46))).toFixed(3)})`;
+ const G=L.geo||{P0:{x:0,y:0},P1:{x:0,y:0},P2:{x:0,y:0},k:1},u=J?0:lfSg(t,8.9,10.4),e=.25*u+.75*u*u,bump=Math.sin(Math.PI*lfSg(t,8,8.2))*.16+Math.sin(Math.PI*lfSg(t,8.3,8.48))*.1;
+ if(J)L.env.style.transform='none';
+ else if(u>0){const a=(1-e)*(1-e),b=2*(1-e)*e,c=e*e,x=a*G.P0.x+b*G.P1.x+c*G.P2.x,y=a*G.P0.y+b*G.P1.y+c*G.P2.y;
+  L.env.style.transform=`translate(${((x-G.P0.x)/G.k).toFixed(3)}em,${((y-G.P0.y)/G.k).toFixed(3)}em) perspective(70em) rotateX(${(28*e).toFixed(2)}deg) rotate(${(-3+16*e).toFixed(2)}deg) scale(${Math.exp(Math.log(.05)*e).toFixed(4)}) rotateY(180deg)`}
+ else L.env.style.transform=`translateY(${bump.toFixed(3)}em) perspective(70em) rotateY(${ph.toFixed(2)}deg) scale(${(1+.05*Math.sin(Math.PI*fp)).toFixed(4)})`;
+ L.env.style.opacity=J?'1':(1-lfSg(u,.8,1)).toFixed(3);
+ if(t>=10.3&&!J&&L.on&&!L.rip){L.rip=1;BRIEF.slice(0,3).forEach((s,j)=>setTimeout(()=>{if(act===6&&mode==='home')ripple(S.indexOf(s),COL[s.dir],.75,1.8)},j*420))}
+ L.last=t};
+const drawLF=()=>{const o=mode==='home'&&!tw?(steps[6]._o||0):0,v=o<.02?'0':o.toFixed(3);if(LFE.style.opacity!==v)LFE.style.opacity=v;if(LF.on){const t=tNow-LF.t0;lfAt(Math.min(t,12));if(t>=12)LF.on=false}};
+const lfGo=()=>{placeLetter();LF.rip=0;if(RM){LF.on=false;lfAt(12);return}LF.t0=tNow;LF.on=true;lfAt(0)};
+const lfStop=()=>{if(LF.on||LF.last!==0){LF.on=false;lfAt(0)}};
+window.__lf=t=>{LF.on=false;lfAt(t)};
 
 /* earth rotation and focus */
 let ry=-1.2,ty=ry,rx=0,tx=0,drag=null,moved=0,idle=0;
 const focusLL=(lat,lon,k=.8)=>{const p=v3(lat,lon,1);let t=-Math.atan2(p.x,p.z);while(t-ty>Math.PI)t-=2*Math.PI;while(t-ty<-Math.PI)t+=2*Math.PI;ty=t;tx=lat*Math.PI/180*k-.38;idle=-9};
 const focus=(i,k)=>focusLL(S[i].lat,S[i].lon,k);
 focusLL(36,38,.6);ry=ty;rx=tx;idle=0;
-const canDrag=()=>mode==='cabin'?view==='window'&&!tw&&!paperOn:(act===0||act===6);
+const canDrag=()=>mode==='cabin'?view==='window'&&!tw&&!paperOn:(act===0||act===8);
 /* zoom at the window: binoculars, 1x to 3x, by wheel, trackpad or two-finger pinch, double tap, the +/- pill or the + - 0 keys */
 let wz=1,wzT=1,pinch=null,tap0={t:0,x:0,y:0};const pts=new Map();
 const canZoom=()=>mode==='cabin'&&view==='window'&&!paperOn;
@@ -4359,21 +4562,23 @@ addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')
 $('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>openCard(+b.dataset.i),640)});
 
 /* home scroll: the text changes, and so does the globe */
-let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1;
+let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1,hlNew=false;
 const drawTour=()=>$$('#tour li').forEach((li,j)=>li.classList.toggle('on',j===tour));
 const nextTour=k=>{tour=k===undefined?(tour+1)%BRIEF.length:k;tourT=tNow;const i=S.indexOf(BRIEF[tour]);focus(i,.85);drawTour();ripple(i,COL[S[i].dir],.6,1.6)};
 $('#tour').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nextTour(+b.dataset.k)});
 const onStep=k=>{act=k;const A=homeStates(innerWidth,innerHeight)[k];closeCard();
  if(A.f==='tour')nextTour(0);else if(typeof A.f==='number')focus(A.f,A.k);else if(A.f)focusLL(A.f[0],A.f[1],A.k);
  if(k===0)rpStart=tNow;if(k===1){demoT0=tNow;vStage=-1}if(k===2){rcpT0=tNow;$$('#homeRcp .rw').forEach(r=>r.classList.remove('in'))}
- $('#hNotif').classList.remove('in');if(k===4)setTimeout(()=>{if(act===4&&mode==='home'){$('#hNotif').classList.add('in');ripple(KY,COL[S[KY].dir],.9,2)}},450);if(k===5)placeDevs()};
+ $('#hNotif').classList.remove('in');if(k===4)setTimeout(()=>{if(act===4&&mode==='home'){$('#hNotif').classList.add('in');ripple(KY,COL[S[KY].dir],.9,2)}},450);if(k===5)placeDevs();
+ if(k===6)lfGo();else lfStop();
+ if(k===7)hlNew=true};
 function onScroll(){if(mode!=='home')return;const H=$('#home').offsetHeight-innerHeight;hp=clamp(scrollY/(H||1));
  steps.forEach((s,k)=>{const c=k/(NS-1),dist=(hp-c)*(NS-1);let o=1-clamp((Math.abs(dist)-.18)/.3);if(k===0&&hp<c)o=1;if(k===NS-1&&hp>c)o=1;s.style.setProperty('--o',o.toFixed(3));s.style.setProperty('--y',(dist*-36).toFixed(1)+'px');s.classList.toggle('act',o>.6);s._o=o});
  stepR=steps.filter(s=>s._o>.15).map(s=>s.getBoundingClientRect());
  const a=Math.round(hp*(NS-1));if(a!==act)onStep(a)}
 addEventListener('scroll',onScroll,{passive:true});
 const placeCred=()=>{const cr=$('#layCred');if(!cr||cr.hidden)return;const r=$('#hudT').getBoundingClientRect();if(!r.width)return;let rt=Math.max(12,innerWidth-r.right);const z=$('#zoomC'),zr=z&&z.offsetWidth?z.getBoundingClientRect():null;if(zr&&zr.bottom>r.top-40&&innerWidth-zr.left+8>rt)rt=innerWidth-zr.left+8;cr.style.bottom=(innerHeight-r.top+8)+'px';cr.style.right=rt+'px'};
-const measure=()=>{placeCred();topB=$('.top').getBoundingClientRect().bottom;const rl=$('#rail');railR=rl.offsetWidth?rl.getBoundingClientRect().right:98;hudR=$$('.hud,#layCred').map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);placeDevs()};
+const measure=()=>{placeCred();topB=$('.top').getBoundingClientRect().bottom;const rl=$('#rail');railR=rl.offsetWidth?rl.getBoundingClientRect().right:98;hudR=$$('.hud,#layCred').map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);placeDevs();placeLetter()};
 addEventListener('hashchange',()=>requestAnimationFrame(measure));
 
 /* the last 24 hours, replayed: each outlet's report lands where it happened */
@@ -4385,7 +4590,7 @@ const updStates=t=>{let rt=null,q=0;if(mode==='home'&&act===0){q=(t-rpStart)%(RP
  S.forEach((s,i)=>{let c,v;if(!shown(i)){c=0;v=false}else if(rt!==null){c=cntAt(i,rt);v=s.ver&&c>=3}else if(mode==='home'&&act===1&&s.cc==='UA'){c=i===KY?demoC:0;v=c>=3}else{c=s.n;v=s.ver}
   const P=pins[i],pc=P.c,pvv=P.v;setPin(P,c,v);if(c>pc&&pc>=0&&(rt!==null||act===1&&mode==='home'&&i===KY))ripple(i);if(v&&pvv===false&&mode==='home')ripple(i,COL[s.dir],.8,1.8)});
  if(rt!==null){$('#rpB').style.setProperty('--pg',(q<RPL?q/RPL:1).toFixed(3));const vN=pins.filter(P=>P.v).length,txt=q<RPL?`Replaying<span class="xs-hide"> the last</span> 24 hours: <b class="num">${new Date(rt).toISOString().slice(11,16)}</b> UTC, <b class="num">${vN}</b> verified`:`Live now. Updated <b>${agoTxt(new Date(CAP-3*6e4))}</b> ago`;if(txt!==rpLast){$('#rpT').innerHTML=txt;rpLast=txt}}};
-const emT=i=>{if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return .1;default:return 1}};
+const emT=i=>{if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return BRIEF.slice(0,3).includes(s)?1:.25;case 7:return .14;case 8:return .1;default:return 1}};
 const lblOK=i=>{if(tw)return false;if(mode!=='home')return view==='window'&&!paperOn;switch(act){case 0:return true;case 1:case 2:return i===KY;case 3:return BRIEF[tour]===S[i];case 4:return fol.includes(S[i].cc);default:return false}};
 const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:hudR).concat(cardR&&W>=900?[cardR]:[]),placed=[];
  const dist=cam.position.distanceTo(earthG.position);cdir.copy(cam.position).sub(earthG.position).normalize();const lim=Math.max(W<600?.4:0,Math.min(.92,ER/dist+.08));
@@ -4630,10 +4835,18 @@ LAYD.outage.forEach((o,k)=>{const lat=o[2],lon=o[3],s=(.04+.012*clamp(o[5]-6,0,4
  g.add(flat(s*4.5,dm,.001),pr);const sm=new T.SpriteMaterial({map:sigT,color:lin(LY.outage.c),transparent:true,depthWrite:false}),sp=new T.Sprite(sm);sp.position.y=s*1.15+.015;sp.scale.setScalar(s*1.7);g.add(sp);
  hitL(g,s*1.2,{k:'outage',o,lat,lon,p:v3(lat,lon,ER)});LGR.outage.add(g);
  OUTS.push(t=>{const q=((t+k*.37)%2.4)/2.4,cut=hsh(Math.floor(t*7+k*13))>.33?1:0;pr.visible=q<.85;pr.scale.setScalar(s*(1.4+q*2.4));rm.opacity=Math.pow(1-q,1.4)*.85*cut;sm.opacity=hsh(Math.floor(t*3+k*7))>.12?1:.35})});
-const layUpd=(t,dt)=>{const on=mode==='cabin'&&layOn.size>0;LG.visible=on;const tn=on&&layOn.has('night')?1:0;nlv=RM?tn:nlv+(tn-nlv)*Math.min(1,dt*2.5);U.nl.value=nlv;if(!on)return;
- for(const k in LGR)LGR[k].visible=layOn.has(k);disG.origin.visible=disV==='origin';disG.asylum.visible=disV==='asylum';const tt=RM?0:t;
- if(layOn.has('damage'))DMG.forEach(f=>f(tt));if(layOn.has('displaced'))disUpd(tt);if(layOn.has('airspace'))czMat.uniforms.t.value=tt;
- if(layOn.has('fires')){fireM.uniforms.t.value=tt;fireM.uniforms.sc.value=ptS();smokeM.uniforms.t.value=tt}if(layOn.has('outage'))OUTS.forEach(f=>f(tt))};
+const layUpd=(t,dt)=>{if(hlNew&&act===7){hlNew=false;hlGo(0)}const hs=mode==='home'&&act===7?HLK[hlI]:null;if(hs&&!hlHold&&!RM&&tNow-hlT>HLD)hlGo(hlI+1);
+ const has=k=>hs?k===hs:layOn.has(k),on=hs?true:mode==='cabin'&&layOn.size>0;LG.visible=on;const tn=on&&has('night')?1:0;nlv=RM?tn:nlv+(tn-nlv)*Math.min(1,dt*2.5);U.nl.value=nlv;if(!on)return;
+ for(const k in LGR)LGR[k].visible=has(k);disG.origin.visible=disV==='origin';disG.asylum.visible=disV==='asylum';const tt=RM?0:t;
+ if(has('damage'))DMG.forEach(f=>f(tt));if(has('displaced'))disUpd(tt);if(has('airspace'))czMat.uniforms.t.value=tt;
+ if(has('fires')){fireM.uniforms.t.value=tt;fireM.uniforms.sc.value=ptS();smokeM.uniforms.t.value=tt}if(has('outage'))OUTS.forEach(f=>f(tt))};
+/* home step 7: the five public layers take turns on the globe, each turned to where it has something to show. A tap picks one and holds it */
+const HLK=['night','damage','displaced','airspace','fires'],HLD=3.6;let hlI=0,hlT=0,hlHold=false;
+$('#hLay').innerHTML=HLK.map(k=>`<button type="button" data-l="${k}" aria-pressed="false"><i style="--c:${LY[k].c}" aria-hidden="true"></i>${LY[k].t}${LY[k].pro?' <span class="hpro">Pro</span>':''}</button>`).join('');
+const hlGo=(i,hold)=>{hlI=(i+HLK.length)%HLK.length;hlT=tNow;if(hold!==undefined)hlHold=hold;else if(i===0)hlHold=false;const k=HLK[hlI],L=LY[k];
+ $$('#hLay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));$('#hLayCr').textContent=L.cr;
+ if(L.f)focusLL(L.f[0],L.f[1],.7);else focusLL(40,22,.7)};
+$('#hLay').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hlGo(HLK.indexOf(b.dataset.l),true)});
 /* selector, legend and credits */
 const fD=(s,y=true)=>new Date(s.length===10?s+'T00:00Z':s+'Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{}),timeZone:'UTC'});
 const fDT=s=>fD(s)+', '+s.slice(11,16)+' UTC';
@@ -4732,7 +4945,7 @@ addEventListener('resize',size);
 const clk3=new T.Clock();
 rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
  if(mode==='home'&&act===3&&t-tourT>2.8)nextTour();
- const free=mode==='cabin'||act===0||act===6;if(!drag&&idle>3&&free)ty+=dt*.035;
+ const free=mode==='cabin'||act===0||act===8;if(!drag&&idle>3&&free)ty+=dt*.035;
  const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
  spin.rotation.y=ry;earthG.rotation.x=.38+rx;clouds.rotation.y=ry+t*.004;
  if(tw){tw.t=Math.min(1,tw.t+dt/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
@@ -4748,7 +4961,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
- drawLabels();drawWF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);rd.render(sc,cam);if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}});
+ drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);rd.render(sc,cam);if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */

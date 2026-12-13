@@ -7,6 +7,7 @@
 // 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
 // 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 보고, 웹 결제 구독자의 삭제 1단계도 봅니다.
+// 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -17,6 +18,7 @@
 //   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
 //   leafcut         (pages) 장 경계에 걸려 글이 반쯤 잘리거나 어느 장에도 안 나옴
 //   linecut         장 경계(clip-path)가 글줄 한가운데를 지나감. 장 밖으로 넘어간 나머지 글은 다음 장에 있으니 문제가 아님
+//   stage           (home) 무대 물건(기기 목업·편지)이 그 단계 글과 겹침
 //   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
 // 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
@@ -26,7 +28,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
+const views = (process.argv[4] || 'home,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
@@ -57,6 +59,34 @@ fs.mkdirSync(OUT, { recursive: true });
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of iv) {
+      if (v === 'home') {
+        await p.evaluate(() => { location.hash = 'home' }); await p.waitForTimeout(2500);
+        const NS = await p.evaluate(() => document.querySelectorAll('#home .st').length);
+        // 무대 물건(보이는 것만)과 그 단계 글 상자가 겹치면 stage
+        const stageHit = k => p.evaluate(k => {
+          const st = document.querySelector('#home .st[data-k="' + k + '"]'), out = [];
+          const vis = e => { let o = 1; for (let n = e; n && n !== document.body; n = n.parentElement) o *= +getComputedStyle(n).opacity; return o > .05 && e.getBoundingClientRect().width > 0 };
+          const props = k === 5 ? [...document.querySelectorAll('#wf > *')] : k === 6 ? [...document.querySelectorAll('#lf .lsh,#lf .lenv')] : [];
+          const txt = [...st.children].filter(e => e.offsetWidth && getComputedStyle(e).visibility !== 'hidden');
+          for (const a of props.filter(vis)) { const ra = a.getBoundingClientRect();
+            for (const t of txt) { const rt = t.getBoundingClientRect(), w = Math.min(ra.right, rt.right) - Math.max(ra.left, rt.left), h = Math.min(ra.bottom, rt.bottom) - Math.max(ra.top, rt.top);
+              if (w > 2 && h > 2) out.push({ kind: 'stage', el: (a.id || a.className) + ' × ' + t.tagName.toLowerCase() + (t.className ? '.' + t.className : ''), text: Math.round(w) + '×' + Math.round(h) + 'px' }) } }
+          return out }, k);
+        for (let k = 0; k < NS; k++) {
+          await p.evaluate(([k, NS]) => { const H = document.querySelector('#home').offsetHeight - innerHeight; scrollTo(0, Math.round(k / (NS - 1) * H)) }, [k, NS]);
+          await p.waitForTimeout(k === 5 ? 2200 : 1400);
+          const frames = k === 6 ? [8.2, 12] : [null];
+          for (const t of frames) {
+            if (t !== null) { await p.evaluate(t => window.__lf && window.__lf(t), t); await p.waitForTimeout(150) }
+            const key = sz + ' home:' + k + (t !== null ? ' t' + t : '');
+            const r = (await p.evaluate(() => window.__fit('#home .st.act,.top'))).filter(x => x.kind !== 'ellipsis');
+            rep[key] = r.concat(await stageHit(k));
+            await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-home${k}${t !== null ? '-' + t : ''}.png`) });
+          }
+        }
+        await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
+        continue;
+      }
       await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
