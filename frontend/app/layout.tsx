@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import { OnboardingGuard } from "@/components/ui/onboarding-guard";
+import { LANG_COOKIE, UI_LANGS, htmlLangOf } from "@/lib/languages";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wewantpeace.live";
 
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: SITE_URL,
+    // 첫 화면 10개 언어 주소: 영어는 /, 나머지는 /?lang=xx (이슈 페이지의 ?lang=ko 와 같은 방식)
     languages: {
-      "ko": SITE_URL,
-      "en": SITE_URL,
+      ...Object.fromEntries(UI_LANGS.map((l) => [htmlLangOf(l), l === "en" ? SITE_URL : `${SITE_URL}/?lang=${l}`])),
       "x-default": SITE_URL,
     },
   },
@@ -100,12 +101,25 @@ export default function RootLayout({
               var s = JSON.parse(localStorage.getItem('wwp-store') || '{}');
               var t = (s.state && s.state.theme) || 'dark';
               document.documentElement.className = t;
+              // 언어 (lib/languages.ts 와 같은 규칙): 직접 고른 언어(쿠키) > 저장된 언어 > 기기 언어 중 10개에 있는 첫 언어.
+              // 옛 화면 사전은 한국어·영어뿐이라 그 밖의 언어는 영어로 둔다. 새 화면(/v2)은 자기 사전으로 다시 맞춘다.
+              var ok = ${JSON.stringify(UI_LANGS)};
+              var m = document.cookie.match(/(?:^|; )${LANG_COOKIE}=([^;]*)/);
               var l = s.state && s.state.lang;
+              if (m && ok.indexOf(m[1]) >= 0) l = m[1] === 'ko' ? 'ko' : 'en';
               if (!l) {
-                l = (navigator.language || '').startsWith('ko') ? 'ko' : 'en';
-                if (!s.state) s.state = {};
+                var nl = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+                l = 'en';
+                for (var i = 0; i < nl.length; i++) {
+                  var p = String(nl[i] || '').toLowerCase().split(/[-_]/)[0];
+                  if (p === 'in') p = 'id';
+                  if (ok.indexOf(p) >= 0) { l = p === 'ko' ? 'ko' : 'en'; break; }
+                }
+              }
+              if (!s.state) s.state = {};
+              if (s.state.lang !== l) {
                 s.state.lang = l;
-                s.version = 9;
+                if (!s.version) s.version = 9;
                 localStorage.setItem('wwp-store', JSON.stringify(s));
               }
               document.documentElement.lang = l;
@@ -151,7 +165,7 @@ export default function RootLayout({
                   "name": "WeWantPeace",
                   "alternateName": ["위원트피스", "WeWantPeace | 실시간 글로벌 분쟁 모니터링"],
                   "url": "https://www.wewantpeace.live",
-                  "inLanguage": ["ko", "en"],
+                  "inLanguage": UI_LANGS.map(htmlLangOf),
                   "potentialAction": {
                     "@type": "SearchAction",
                     "target": {

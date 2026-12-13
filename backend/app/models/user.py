@@ -136,7 +136,11 @@ class UserPreference(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
-    language: Mapped[str] = mapped_column(String(8), nullable=False, default="ko")
+    # 10개 언어(backend/app/core/languages.py) 중 하나. 모르면 영어 (첫 로그인 때 화면이 기기 언어로 바꿔 저장).
+    language: Mapped[str] = mapped_column(String(8), nullable=False, default="en")
+    # language 를 누가 정했나: "chosen" = 사용자가 직접 고름, "device" = 첫 로그인 때 기기 언어로 채움, None = 예전 값.
+    # "device" 저장은 "chosen" 을 덮지 않는다 (/me/preferences PATCH).
+    language_source: Mapped[str | None] = mapped_column(String(8), nullable=True)
     min_severity: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=35)
     topics: Mapped[list[str]] = mapped_column(
         StringArray,

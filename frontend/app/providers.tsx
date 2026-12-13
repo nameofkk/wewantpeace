@@ -9,6 +9,8 @@ import { setupForegroundListener, refreshTokenIfNeeded } from "@/lib/fcm";
 import { isTossMiniApp } from "@/lib/platform";
 import { useAuth } from "@/lib/auth";
 import { trackEvent } from "@/lib/analytics";
+import { usePatchPreferences } from "@/lib/api";
+import { accountLang } from "@/lib/languages";
 import { captureReferral } from "@/lib/referral-capture";
 
 function ThemeSync() {
@@ -62,6 +64,40 @@ function DailyActiveBootstrap() {
     // fire-and-forget(keepalive)이라 실패해도 앱 동작에는 영향 없다.
     trackEvent("app_open", { source: "bootstrap" });
   }, [user, loading]);
+
+  return null;
+}
+
+/**
+ * 계정 언어 저장: 메일·푸시가 이 사람 언어로 나가게 한다 (10개 언어, 그 밖은 영어).
+ *
+ * 로그인한 사람의 언어를 user_preferences 에 보낸다. 직접 고른 언어가 있으면 chosen,
+ * 없으면 기기 언어(device). 보낸 값이 바뀔 때만 다시 보낸다 (기기·계정마다 localStorage 에 기록).
+ * 서버는 device 가 이미 chosen 인 계정을 덮어쓰지 않는다 (다른 기기에서 고른 언어 유지).
+ * 새 화면(/v2)도 이 Providers 아래라 같이 돈다.
+ */
+function AccountLangSync() {
+  const { user, loading } = useAuth();
+  const lang = useAppStore((s) => s.lang);
+  const patchPrefs = usePatchPreferences();
+
+  useEffect(() => {
+    if (loading || !user?.uid) return;
+    const { language, language_source } = accountLang(lang);
+    const sig = `${language}:${language_source}`;
+    const key = `lang_synced_v2:${user.uid}`;
+    try {
+      if (localStorage.getItem(key) === sig) return;
+    } catch {
+      return;
+    }
+    patchPrefs.mutate(
+      { language, language_source },
+      { onSuccess: () => { try { localStorage.setItem(key, sig); } catch {} } },
+    );
+    // patchPrefs 는 렌더마다 새 객체라 의존성에 넣지 않는다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.uid, loading, lang]);
 
   return null;
 }
@@ -156,6 +192,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeSync />
       <FCMForegroundInit />
       <DailyActiveBootstrap />
+      <AccountLangSync />
       <VisitBeacon />
       <NativePushClickHandler />
       {children}

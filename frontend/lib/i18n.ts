@@ -3426,7 +3426,9 @@ export const translations = {
 export type TranslationKey = keyof typeof translations.ko;
 
 export function t(lang: Lang, key: TranslationKey, vars?: Record<string, string | number>): string {
-  let str: string = (translations[lang] as Record<string, string>)[key] ?? (translations.ko as Record<string, string>)[key] ?? key;
+  // 빠진 번역은 영어로 (10개 언어 규칙: 대체 언어는 en, lib/languages.ts). 영어에도 없으면 한국어, 그다음 키.
+  const dict = (translations[lang] ?? translations.en) as Record<string, string>;
+  let str: string = dict[key] ?? (translations.en as Record<string, string>)[key] ?? (translations.ko as Record<string, string>)[key] ?? key;
   if (vars) {
     Object.entries(vars).forEach(([k, v]) => {
       str = str.replace(`{${k}}`, String(v));

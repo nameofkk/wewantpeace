@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { UI_LANGS } from "@/lib/languages";
 
 // 2026-11-09: ISR(revalidate=120)로 두었더니 빌드 때 API 를 못 불러 만든 빈 결과(정적 18개)가 계속 나갔다
 // (서치 콘솔: 이슈 페이지 전부 "Google에 알려지지 않은 URL"). 요청마다 만들고, API 응답은 10분 메모리 캐시.
@@ -60,12 +61,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: freq,
       priority: pri,
     },
-    {
-      url: `${BASE_URL}${path}${path === "/" ? "?lang=en" : "?lang=en"}`,
+    // 첫 화면은 10개 언어 주소(영어 /, 나머지 /?lang=xx, middleware.ts 의 hreflang 과 같음). 다른 화면은 예전처럼 ?lang=en
+    ...(path === "/"
+      ? UI_LANGS.filter((l) => l !== "en").map((l) => `${BASE_URL}/?lang=${l}`)
+      : [`${BASE_URL}${path}?lang=en`]
+    ).map((url) => ({
+      url,
       lastModified: now,
       changeFrequency: freq,
       priority: pri * 0.9,
-    },
+    })),
   ]);
 
   const issues = await fetchIssues();

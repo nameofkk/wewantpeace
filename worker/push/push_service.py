@@ -357,8 +357,9 @@ async def _send_daily_limit_notification(
     # 중복 방지 마킹
     await redis.setex(notified_key, 86400, "1")
 
-    lang = token_info.language or "ko"
-    lang_key = lang if lang in _DAILY_LIMIT_MESSAGES else "ko"
+    # 한국어 문구가 없는 언어(중국어·스페인어 등 8개)는 영어로 (예전에는 한국어로 갔다)
+    lang = token_info.language or "en"
+    lang_key = lang if lang in _DAILY_LIMIT_MESSAGES else "en"
     plan_key = plan if plan in _DAILY_LIMIT_MESSAGES[lang_key] else "free"
     limit = DAILY_PUSH_LIMITS.get(plan, DAILY_PUSH_LIMITS["free"])
 

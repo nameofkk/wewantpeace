@@ -249,9 +249,10 @@ const REGION_EN: Record<string, string> = {
 
 /** 언어에 맞는 국가명 반환. 영어는 Intl.DisplayNames API 사용 */
 export function getCountryName(code: string, lang: string): string {
-  if (lang === "en") {
+  // 한국어는 직접 만든 표(COUNTRY_MAP), 그 밖의 언어(영어와 새 화면의 8개 언어)는 브라우저 내장 나라 이름
+  if (lang && lang !== "ko") {
     try {
-      return new Intl.DisplayNames(["en"], { type: "region" }).of(code) || COUNTRY_MAP[code]?.name || code;
+      return new Intl.DisplayNames([lang], { type: "region" }).of(code) || COUNTRY_MAP[code]?.name || code;
     } catch {
       return COUNTRY_MAP[code]?.name || code;
     }

@@ -12,8 +12,29 @@
 import { API_BASE } from "@/lib/api";
 import { ALL_COUNTRIES, getCountryName } from "@/lib/countries";
 import { communityPostPath } from "@/lib/toss-nav";
+import type { AppLang } from "@/lib/languages";
+import { clusterTitles } from "./translations";
 
-type Lang = "ko" | "en";
+/** 화면 언어 10개 (lib/languages.ts). 이슈 제목은 한국어·영어는 서버 글, 그 밖의 언어는 서버의 기계 번역(lib/v2/translations.ts)이 있으면 그것, 없으면 영어. */
+type Lang = AppLang;
+
+/** 서버 데이터에 붙는 짧은 문구. 없는 언어는 영어. 화면의 나머지 글자는 /v2/i18n/<언어>.js 사전이 바꾼다. */
+type L10n = Partial<Record<Lang, string>> & { en: string };
+const pick = (m: L10n, lang: Lang) => m[lang] ?? m.en;
+const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const TXT = {
+  reason: { en: "a change reported", ko: "변화 보도", zh: "有变化报道", ja: "変化の報道", es: "se informa un cambio", pt: "mudança relatada", fr: "changement signalé", ru: "сообщение об изменении", ar: "أنباء عن تغيير", id: "perubahan dilaporkan" },
+  loc: { en: "Shown for the country.", ko: "나라 단위로 표시합니다.", zh: "按国家显示。", ja: "国単位で表示しています。", es: "Se muestra a nivel de país.", pt: "Exibido em nível de país.", fr: "Affiché à l’échelle du pays.", ru: "Показано на уровне страны.", ar: "معروض على مستوى الدولة.", id: "Ditampilkan di tingkat negara." },
+  waiting: { en: "Waiting for a second outlet.", ko: "다른 매체의 보도를 기다리는 중입니다.", zh: "正在等待第二家媒体报道。", ja: "2社目の報道を待っています。", es: "Esperando a un segundo medio.", pt: "Aguardando um segundo veículo.", fr: "En attente d’un deuxième média.", ru: "Ждём второе СМИ.", ar: "في انتظار وسيلة إعلام ثانية.", id: "Menunggu media kedua." },
+  others1: { en: "1 other outlet has reported it.", ko: "다른 매체 1곳이 보도했습니다.", zh: "另有 1 家媒体报道了此事。", ja: "ほかに1社が報じています。", es: "Otro medio lo ha informado.", pt: "Outro veículo relatou.", fr: "Un autre média l’a signalé.", ru: "Об этом сообщило ещё одно СМИ.", ar: "نقلته وسيلة إعلام أخرى.", id: "1 media lain telah melaporkannya." },
+  othersN: { en: "{n} other outlets have reported it.", ko: "다른 매체 {n}곳이 보도했습니다.", zh: "另有 {n} 家媒体报道了此事。", ja: "ほかに{n}社が報じています。", es: "Otros {n} medios lo han informado.", pt: "Outros {n} veículos relataram.", fr: "{n} autres médias l’ont signalé.", ru: "Об этом сообщили ещё {n} СМИ.", ar: "نقلته {n} وسائل إعلام أخرى.", id: "{n} media lain telah melaporkannya." },
+  fix: { en: "Corrected {hm} UTC: the {what} was fixed after review.", ko: "{hm} UTC 정정: 검토 후 {what}을(를) 고쳤습니다.", zh: "{hm} UTC 更正：经核查后修改了{what}。", ja: "{hm} UTC 訂正：確認のうえ{what}を修正しました。", es: "Corregido a las {hm} UTC tras revisión: {what}.", pt: "Corrigido às {hm} UTC após revisão: {what}.", fr: "Corrigé à {hm} UTC après vérification\u00a0: {what}.", ru: "Исправлено в {hm} UTC после проверки: {what}.", ar: "تصحيح {hm} UTC: صُحّح {what} بعد المراجعة.", id: "Dikoreksi {hm} UTC: {what} diperbaiki setelah ditinjau." },
+  fixTk: { en: "{what} corrected", ko: "{what} 정정", zh: "{what}已更正", ja: "{what}を訂正", es: "{What}: corregido", pt: "{What}: corrigido", fr: "{What}\u00a0: corrigé", ru: "{What}: исправлено", ar: "تصحيح {what}", id: "{What} dikoreksi" },
+  fixLine: { en: "{place}: {title}. The {what} was corrected after review.", ko: "{place}: {title}. {what} 정정.", zh: "{place}：{title}。经核查后更正了{what}。", ja: "{place}：{title}。確認のうえ{what}を訂正しました。", es: "{place}: {title}. Corregido tras revisión: {what}.", pt: "{place}: {title}. Corrigido após revisão: {what}.", fr: "{place}\u00a0: {title}. Corrigé après vérification\u00a0: {what}.", ru: "{place}: {title}. Исправлено после проверки: {what}.", ar: "{place}: {title}. صُحّح {what} بعد المراجعة.", id: "{place}: {title}. {What} dikoreksi setelah ditinjau." },
+  pass: { en: "about 20 min", ko: "약 20분", zh: "约 20 分钟", ja: "約20分", es: "unos 20 min", pt: "cerca de 20 min", fr: "environ 20 min", ru: "около 20 мин", ar: "نحو 20 دقيقة", id: "sekitar 20 mnt" },
+} satisfies Record<string, L10n>;
 
 interface ClusterOut {
   id: string;
@@ -85,6 +106,8 @@ export interface V2Story {
   fix?: string; fixTk?: string; fixT?: string;
   /** 위치 흐림 범위(km), lib/v2/team/enrich.ts 가 위치 설명(loc)을 바꿀 때 쓴다 */
   prec?: number | null;
+  /** 제목(h)이 AI 기계 번역일 때만: 영어 원문. 시안 카드가 "AI 기계 번역" 표시와 원문을 보여 준다(EU AI법 50조) */
+  h0?: string;
 }
 
 export interface V2Data {
@@ -138,23 +161,23 @@ async function tryJSON<T>(path: string, fallback: T): Promise<T> {
 }
 
 /** 심각도 4단계: 운영 심각도(0~100)를 시안의 Watch/Serious/Severe/Critical 로. 제재·외교는 사람이 다치지 않으니 1단계. */
-const TOPIC_REASON: Record<string, Record<Lang, string>> = {
-  conflict: { en: "armed clashes reported", ko: "무력 충돌 보도" },
-  terror: { en: "an attack reported", ko: "공격 보도" },
-  coup: { en: "a challenge to the government", ko: "정부를 겨냥한 움직임" },
-  protest: { en: "protests reported", ko: "시위 보도" },
-  disaster: { en: "a natural hazard", ko: "자연재해" },
-  maritime: { en: "an incident at sea", ko: "해상 사건" },
-  cyber: { en: "a cyber incident", ko: "사이버 사건" },
-  health: { en: "a health emergency", ko: "보건 위기" },
-  sanctions: { en: "a sanctions step, no one hurt", ko: "제재 조치, 인명 피해 없음" },
-  diplomacy: { en: "a diplomatic step, no one hurt", ko: "외교 조치, 인명 피해 없음" },
+const TOPIC_REASON: Record<string, L10n> = {
+  conflict: { en: "armed clashes reported", ko: "무력 충돌 보도", zh: "有武装冲突报道", ja: "武力衝突の報道", es: "se informan enfrentamientos armados", pt: "confrontos armados relatados", fr: "affrontements armés signalés", ru: "сообщения о вооружённых столкновениях", ar: "أنباء عن اشتباكات مسلحة", id: "bentrokan bersenjata dilaporkan" },
+  terror: { en: "an attack reported", ko: "공격 보도", zh: "有袭击报道", ja: "攻撃の報道", es: "se informa de un ataque", pt: "ataque relatado", fr: "attaque signalée", ru: "сообщение о нападении", ar: "أنباء عن هجوم", id: "serangan dilaporkan" },
+  coup: { en: "a challenge to the government", ko: "정부를 겨냥한 움직임", zh: "针对政府的行动", ja: "政府に対する動き", es: "un desafío al gobierno", pt: "um desafio ao governo", fr: "une contestation du gouvernement", ru: "выступление против правительства", ar: "تحدٍّ للحكومة", id: "tantangan terhadap pemerintah" },
+  protest: { en: "protests reported", ko: "시위 보도", zh: "有抗议报道", ja: "抗議の報道", es: "se informan protestas", pt: "protestos relatados", fr: "manifestations signalées", ru: "сообщения о протестах", ar: "أنباء عن احتجاجات", id: "protes dilaporkan" },
+  disaster: { en: "a natural hazard", ko: "자연재해", zh: "自然灾害", ja: "自然災害", es: "un desastre natural", pt: "um desastre natural", fr: "un aléa naturel", ru: "стихийное бедствие", ar: "خطر طبيعي", id: "bencana alam" },
+  maritime: { en: "an incident at sea", ko: "해상 사건", zh: "海上事件", ja: "海上での事案", es: "un incidente en el mar", pt: "um incidente no mar", fr: "un incident en mer", ru: "инцидент на море", ar: "حادث في البحر", id: "insiden di laut" },
+  cyber: { en: "a cyber incident", ko: "사이버 사건", zh: "网络安全事件", ja: "サイバー事案", es: "un incidente cibernético", pt: "um incidente cibernético", fr: "un incident cyber", ru: "киберинцидент", ar: "حادث سيبراني", id: "insiden siber" },
+  health: { en: "a health emergency", ko: "보건 위기", zh: "卫生紧急事件", ja: "保健上の緊急事態", es: "una emergencia sanitaria", pt: "uma emergência de saúde", fr: "une urgence sanitaire", ru: "чрезвычайная ситуация в здравоохранении", ar: "طارئ صحي", id: "darurat kesehatan" },
+  sanctions: { en: "a sanctions step, no one hurt", ko: "제재 조치, 인명 피해 없음", zh: "制裁措施，无人员伤亡", ja: "制裁措置、人的被害なし", es: "una medida de sanciones, sin heridos", pt: "uma medida de sanções, ninguém ferido", fr: "une mesure de sanctions, aucun blessé", ru: "санкционная мера, без пострадавших", ar: "إجراء عقوبات، دون إصابات", id: "langkah sanksi, tidak ada korban" },
+  diplomacy: { en: "a diplomatic step, no one hurt", ko: "외교 조치, 인명 피해 없음", zh: "外交举措，无人员伤亡", ja: "外交上の動き、人的被害なし", es: "un paso diplomático, sin heridos", pt: "um passo diplomático, ninguém ferido", fr: "une démarche diplomatique, aucun blessé", ru: "дипломатический шаг, без пострадавших", ar: "خطوة دبلوماسية، دون إصابات", id: "langkah diplomatik, tidak ada korban" },
 };
 
 function sevOf(c: ClusterOut, lang: Lang): { l: number; r: string } {
   const calm = c.topic === "sanctions" || c.topic === "diplomacy";
   const l = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
-  const r = TOPIC_REASON[c.topic]?.[lang] ?? (lang === "ko" ? "변화 보도" : "a change reported");
+  const r = pick(TOPIC_REASON[c.topic] ?? TXT.reason, lang);
   return { l, r };
 }
 
@@ -189,17 +212,18 @@ function whyOf(h: string, outlets: V2Outlet[], lang: Lang): string {
   const named = outlets.filter((o) => o.h && o.h !== h);
   // 영어 화면에는 한국어 매체의 한국어 제목을 쓰지 않는다
   const other = lang === "ko" ? named : named.filter((o) => !HANGUL.test(o.h));
-  const pick = other.find((o) => o.tier === "A") || other[other.length - 1];
-  if (!pick && named.length) return `${named.length} other ${named.length === 1 ? "outlet has" : "outlets have"} reported it.`;
-  if (!pick) return lang === "ko" ? "다른 매체의 보도를 기다리는 중입니다." : "Waiting for a second outlet.";
-  return `${pick.n}: “${shorten(pick.h, 140)}”`;
+  const best = other.find((o) => o.tier === "A") || other[other.length - 1];
+  if (!best && named.length) return named.length === 1 ? pick(TXT.others1, lang) : fill(pick(TXT.othersN, lang), { n: named.length });
+  if (!best) return pick(TXT.waiting, lang);
+  return `${best.n}: “${shorten(best.h, 140)}”`;
 }
 
-const FIELD_LABEL: Record<string, Record<Lang, string>> = {
-  title: { en: "headline", ko: "제목" },
-  title_ko: { en: "headline", ko: "제목" },
-  topic: { en: "topic", ko: "주제" },
-  severity: { en: "severity", ko: "심각도" },
+const HEADLINE: L10n = { en: "headline", ko: "제목", zh: "标题", ja: "見出し", es: "titular", pt: "manchete", fr: "titre", ru: "заголовок", ar: "العنوان", id: "judul" };
+const FIELD_LABEL: Record<string, L10n> = {
+  title: HEADLINE,
+  title_ko: HEADLINE,
+  topic: { en: "topic", ko: "주제", zh: "主题", ja: "トピック", es: "tema", pt: "tema", fr: "sujet", ru: "тема", ar: "الموضوع", id: "topik" },
+  severity: { en: "severity", ko: "심각도", zh: "严重程度", ja: "深刻度", es: "gravedad", pt: "gravidade", fr: "gravité", ru: "серьёзность", ar: "درجة الخطورة", id: "tingkat keparahan" },
 };
 
 /** 확인됨으로 보여도 되는지: 서버가 확인했고, #20 판정이 "미확인"이 아님. 미확인이면 화면에는 "확인 중"으로 나간다 */
@@ -242,7 +266,10 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
 
   const picked = choose(clusters, now);
   if (!picked.length) throw new Error("no stories");
-  const details = await Promise.all(picked.map((c) => tryJSON<ClusterDetailOut | null>(`/issues/${c.id}`, null)));
+  const [details, machine] = await Promise.all([
+    Promise.all(picked.map((c) => tryJSON<ClusterDetailOut | null>(`/issues/${c.id}`, null))),
+    clusterTitles(picked.map((c) => c.id), lang), // 8개 언어: 서버 기계 번역 제목(없으면 빈 결과 → 영어)
+  ]);
   const zOf = new Map(tension.map((t) => [t.country_code, t.anomaly_z ?? 0]));
   const name = (cc: string) => getCountryName(cc, lang) || cc;
 
@@ -250,15 +277,17 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const stories: V2Story[] = picked.map((c, i) => {
     const d = details[i];
     const cc = c.country_code as string;
-    const h = titleOf(c, lang);
+    const h0 = titleOf(c, lang);
+    const mt = machine.get(c.id);
+    const h = mt || h0;
     const all = d ? outletsOf(d.events, lang) : [];
     const outlets = all.slice(0, MAX_OUTLETS);
     const n = Math.max(c.independent_sources || 0, outlets.length);
     const z = zOf.get(cc) ?? 0;
     const s: V2Story = {
       id: c.id, cc, place: name(cc), region: name(cc), lb: name(cc),
-      loc: lang === "ko" ? "나라 단위로 표시합니다." : "Shown for the country.",
-      h, why: whyOf(h, outlets, lang), short: shorten(h, 44),
+      loc: pick(TXT.loc, lang),
+      h, why: whyOf(h0, outlets, lang), short: shorten(h, 44),
       lat: c.lat as number, lon: c.lon as number, topic: c.topic,
       n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
       outlets, more: Math.max(0, n - outlets.length),
@@ -266,15 +295,17 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
       k: c.kscore, sev: sevOf(c, lang),
       prec: c.location_precision_km ?? null,
+      ...(mt ? { h0 } : {}),
     };
     // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
     const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
     if (log) {
-      const what = FIELD_LABEL[log.field][lang];
+      const what = pick(FIELD_LABEL[log.field], lang);
+      const v = { hm: hm(log.created_at), what, What: cap(what), place: s.place, title: shorten(h, 60) };
       s.fixT = log.created_at;
-      s.fix = lang === "ko" ? `${hm(log.created_at)} UTC 정정: 검토 후 ${what}을(를) 고쳤습니다.` : `Corrected ${hm(log.created_at)} UTC: the ${what} was fixed after review.`;
-      s.fixTk = lang === "ko" ? `${what} 정정` : `${what} corrected`;
-      fixes.push({ t: log.created_at, what: lang === "ko" ? `${s.place}: ${shorten(h, 60)}. ${what} 정정.` : `${s.place}: ${shorten(h, 60)}. The ${what} was corrected after review.` });
+      s.fix = fill(pick(TXT.fix, lang), v);
+      s.fixTk = fill(pick(TXT.fixTk, lang), v);
+      fixes.push({ t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
     }
     return s;
   });
@@ -320,7 +351,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
     briefUTC: lang === "ko" ? [22, 0] : [11, 0],
     health: {
       feeds: 230, // 운영 DB source_channels 의 활성 RSS 수 (2026-12 기준 약 230). 공개 API 가 없어 고정값 — 크게 바뀌면 함께 고친다.
-      pass: lang === "ko" ? "약 20분" : "about 20 min",
+      pass: pick(TXT.pass, lang),
       api: health.api === "ok" && health.db === "ok",
       beat: health.worker_heartbeat === "alive" || health.worker_heartbeat === "ok",
     },

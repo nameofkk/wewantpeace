@@ -10,13 +10,17 @@
  * - SSE 가 안 되거나 서버가 꽉 차도 5분마다 /live/ticker 를 받아 띠를 채운다(예비).
  * - NEXT_PUBLIC_LIVE_EVENTS=0 이면 SSE 를 끄고 예비 폴링만 한다(옛 화면과 같은 스위치).
  * - 화면 쪽 손잡이는 시안이 만든 window.__live (design/prototype/index.html, "live updates" 블록).
+ * - 언어: 띠 문구는 10개 언어로 들고 있다. 이슈 제목은 한국어·영어는 서버 글, 그 밖의 언어는
+ *   서버의 기계 번역(lib/v2/translations.ts)이 있으면 그것, 없으면 영어. /live/ticker 는 ko·en 만 받아 legacyLang 으로 묻는다.
  */
 import { API_BASE } from "@/lib/api";
 import { verifiedOf } from "./brief";
 import { getCountryName } from "@/lib/countries";
 import { communityPostPath } from "@/lib/toss-nav";
+import { legacyLang, type AppLang } from "@/lib/languages";
+import { clusterTitles, fill, pick, type L10n } from "./translations";
 
-type Lang = "ko" | "en";
+type Lang = AppLang;
 
 interface TickerItem {
   t: number;
@@ -61,11 +65,29 @@ const HIDDEN_CLOSE_MS = 60_000;
 const BUSY_RETRY_MS = 60_000;
 const POLL_MS = 5 * 60_000;
 
-const FIELD: Record<string, Record<Lang, string>> = {
-  title: { ko: "제목", en: "headline" },
-  topic: { ko: "주제", en: "topic" },
-  severity: { ko: "심각도", en: "severity" },
+// 띠 문구. 화면 사전(/v2/i18n)의 같은 말과 맞춘다 ("Verified", "verified by N outlets · …")
+const TAG = {
+  verified: { en: "Verified", ko: "확인됨", zh: "已确认", ja: "確認済み", es: "Verificado", pt: "Verificado", fr: "Vérifié", ru: "Проверено", ar: "مؤكد", id: "Terverifikasi" },
+  correction: { en: "Correction", ko: "정정", zh: "更正", ja: "訂正", es: "Corrección", pt: "Correção", fr: "Correction", ru: "Исправление", ar: "تصحيح", id: "Koreksi" },
+  notice: { en: "Notice", ko: "공지", zh: "通知", ja: "お知らせ", es: "Aviso", pt: "Aviso", fr: "Avis", ru: "Уведомление", ar: "إشعار", id: "Pemberitahuan" },
+} satisfies Record<string, L10n>;
+const VER: L10n = {
+  en: "verified by {n} outlets · {title}", ko: "매체 {n}곳이 확인 · {title}", zh: "{n} 家媒体已确认 · {title}", ja: "{n}社が確認 · {title}",
+  es: "verificado por {n} medios · {title}", pt: "verificado por {n} veículos · {title}", fr: "vérifié par {n}\u00a0médias · {title}",
+  ru: "подтвердили {n} СМИ · {title}", ar: "أكدته {n} وسائل إعلام · {title}", id: "diverifikasi oleh {n} media · {title}",
 };
+// lib/v2/brief.ts 의 fixTk 와 같은 말
+const CORR: L10n = {
+  en: "{what} corrected · {title}", ko: "{what} 정정 · {title}", zh: "{what}已更正 · {title}", ja: "{what}を訂正 · {title}",
+  es: "{What}: corregido · {title}", pt: "{What}: corrigido · {title}", fr: "{What}\u00a0: corrigé · {title}",
+  ru: "{What}: исправлено · {title}", ar: "تصحيح {what} · {title}", id: "{What} dikoreksi · {title}",
+};
+const FIELD: Record<string, L10n> = {
+  title: { en: "headline", ko: "제목", zh: "标题", ja: "見出し", es: "titular", pt: "manchete", fr: "titre", ru: "заголовок", ar: "العنوان", id: "judul" },
+  topic: { en: "topic", ko: "주제", zh: "主题", ja: "トピック", es: "tema", pt: "tema", fr: "sujet", ru: "тема", ar: "الموضوع", id: "topik" },
+  severity: { en: "severity", ko: "심각도", zh: "严重程度", ja: "深刻度", es: "gravedad", pt: "gravidade", fr: "gravité", ru: "серьёзность", ar: "درجة الخطورة", id: "tingkat keparahan" },
+};
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 async function getJSON<T>(path: string): Promise<T | null> {
   try {
@@ -82,8 +104,12 @@ export function startLive(lang: Lang): () => void {
   stopCurrent?.();
   const ko = lang === "ko";
   const name = (cc?: string | null) => (cc ? getCountryName(cc, lang) || cc : "");
-  const tag = { verified: ko ? "확인됨" : "Verified", correction: ko ? "정정" : "Correction", notice: ko ? "공지" : "Notice" };
-  const verTx = (n: number, title: string) => (ko ? `매체 ${n}곳이 확인 · ${title}` : `verified by ${n} outlets · ${title}`);
+  const tag = { verified: pick(TAG.verified, lang), correction: pick(TAG.correction, lang), notice: pick(TAG.notice, lang) };
+  const verTx = (n: number, title: string) => fill(pick(VER, lang), { n, title });
+  const corrTx = (field: string | undefined, title: string) => {
+    const what = pick(FIELD[field || "title"] || FIELD.title, lang);
+    return fill(pick(CORR, lang), { what, What: cap(what), title });
+  };
 
   let es: EventSource | null = null;
   let batch: ReturnType<typeof setTimeout> | null = null;
@@ -105,7 +131,9 @@ export function startLive(lang: Lang): () => void {
     const ver = verifiedOf(d);
     const r = h.story(d.id, { n, ver, need: ver ? 0 : Math.max(0, 3 - n), t: d.last_event_at });
     if (!ver || (r && r.was.ver)) return;
-    const title = (ko && d.title_ko ? d.title_ko : d.title).trim();
+    const mt = (await clusterTitles([d.id], lang)).get(d.id);
+    if (stopped) return;
+    const title = mt || (ko && d.title_ko ? d.title_ko : d.title).trim();
     h.tk({
       t: Date.parse(d.last_event_at) || Date.now(),
       tg: tag.verified, cls: "", pl: name(d.country_code), tx: verTx(n, title),
@@ -116,9 +144,12 @@ export function startLive(lang: Lang): () => void {
   // 띠 항목 다시 받기. quiet = 처음 한 번(반짝이지 않게)
   let firstTicker = true;
   const refreshTicker = async () => {
-    const out = await getJSON<TickerOut>(`/live/ticker?lang=${lang}`);
+    const out = await getJSON<TickerOut>(`/live/ticker?lang=${legacyLang(lang)}`);
+    if (!out || !Array.isArray(out.items) || stopped) return;
+    // 공지는 커뮤니티 글이라 번역 대상이 아니다. 이슈(확인됨·정정)만 기계 번역 제목을 찾는다
+    const mts = await clusterTitles(out.items.filter((x) => x.kind !== "notice").map((x) => x.id), lang);
     const h = hook();
-    if (!out || !Array.isArray(out.items) || !h || stopped) return;
+    if (!h || stopped) return;
     const quiet = firstTicker;
     firstTicker = false;
     for (const x of out.items) {
@@ -127,13 +158,13 @@ export function startLive(lang: Lang): () => void {
         h.tk({ t, tg: tag.notice, cls: "n", tx: x.title, u: communityPostPath(x.id) }, quiet);
         continue;
       }
+      const title = mts.get(x.id) || x.title;
       const r = h.story(x.id, {});
       const at = r ? { i: r.i } : { u: `/issues/${encodeURIComponent(x.id)}` };
       if (x.kind === "verified") {
-        h.tk({ t, tg: tag.verified, cls: "", pl: name(x.country_code), tx: verTx(Math.max(1, x.sources || 1), x.title), ...at }, quiet);
+        h.tk({ t, tg: tag.verified, cls: "", pl: name(x.country_code), tx: verTx(Math.max(1, x.sources || 1), title), ...at }, quiet);
       } else if (x.kind === "correction") {
-        const f = FIELD[x.field || "title"]?.[lang] || FIELD.title[lang];
-        h.tk({ t, tg: tag.correction, cls: "n", pl: name(x.country_code), tx: ko ? `${f} 정정 · ${x.title}` : `${f} corrected · ${x.title}`, ...at }, quiet);
+        h.tk({ t, tg: tag.correction, cls: "n", pl: name(x.country_code), tx: corrTx(x.field, title), ...at }, quiet);
       }
     }
   };

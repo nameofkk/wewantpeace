@@ -13,8 +13,10 @@
  */
 import { call, type V2Result } from "@/lib/v2/bridge";
 import { getCountryName } from "@/lib/countries";
+import type { AppLang } from "@/lib/languages";
 
-type Lang = "ko" | "en";
+/** 화면 언어 10개. 여기서 언어를 쓰는 곳은 나라 이름(Intl)뿐이다 */
+type Lang = AppLang;
 
 /** [code, name, category, country, event_time, activation_time, closed, lat, lon, n_aois, n_products] */
 type DamageRow = [string, string, string, string, string, string, boolean, number, number, number, number];

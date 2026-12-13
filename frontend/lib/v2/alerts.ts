@@ -237,7 +237,9 @@ function onAlerts(fn: (a: V2Alerts) => void) {
 }
 
 const synced = new Set<string>();
-/** 서버 기본값이 ko / Asia/Seoul 이라 알림 언어·조용한 시간이 어긋난다. 계정마다 이 기기에서 한 번만 */
+/** 서버 기본값이 Asia/Seoul 이라 조용한 시간이 어긋난다. 계정마다 이 기기에서 한 번만.
+ *  언어는 여기서 보내지 않는다: AccountLangSync(app/providers.tsx)가 10개 언어 기준으로
+ *  직접 고른 언어(chosen)와 기기 언어(device)를 구분해 저장한다 (여기서 ko/en 을 보내면 고른 언어를 덮는다) */
 function syncDevice(s: V2Session) {
   const who = s.user?.email || s.user?.nickname;
   if (!who || synced.has(who)) return;
@@ -248,9 +250,9 @@ function syncDevice(s: V2Session) {
   } catch {
     return;
   }
-  const language = document.documentElement.dataset.lang === "ko" ? "ko" : "en";
   const tz = timezone();
-  void savePrefs({ language, ...(tz ? { timezone: tz } : {}) }).then((r) => {
+  if (!tz) return;
+  void savePrefs({ timezone: tz }).then((r) => {
     if (!r.ok) return;
     try {
       localStorage.setItem(key, "1");
