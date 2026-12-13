@@ -45,14 +45,10 @@ PRD "데스크톱 위젯·Dynamic Island: 팔로우한 나라 변화와 갱신 �
 - 서버 캐시는 없다. main.py 미들웨어가 모든 응답에 `Cache-Control: private, no-store`를 붙인다.
   앱이 `next_refresh_sec`(15분) 동안 마지막 응답을 들고 있다가 다시 부르면 된다.
 
-## 2. 위젯 앱 자체 (아직 없음)
+## 2. 위젯 앱 자체 (2026-12-13 추가)
 
-- 저장소에 위젯 코드는 없다. `mobile/`은 Expo + WebView 껍데기, `ios/WeWantPeace`는 Swift WebView 껍데기.
-- 필요한 작업: iOS는 WidgetKit 확장(Swift, Xcode에서 빌드), Dynamic Island는 ActivityKit(라이브 액티비티),
-  Android는 AppWidget(Kotlin 또는 Glance). 둘 다 스토어 심사를 다시 받아야 한다.
-- 이 작업은 Mac과 Xcode, 실제 기기 빌드가 필요해서 클라우드 세션에서는 만들고 확인할 수 없다.
-- 로그인 토큰을 위젯과 나누려면 iOS는 App Group, Android는 SharedPreferences가 필요하다.
-  처음에는 로그인 없이 `/widget/snapshot`에 앱이 저장한 팔로우 나라를 넘기는 쪽이 단순하다.
+안드로이드·iPhone 위젯, 다이내믹 아일랜드, PC 바탕화면 지구본을 만들었다.
+구조, 디자인을 얹는 자리, Mac·Windows에서 할 일은 `docs/widgets.md`에 있다.
 
 ## 3. 공유 카드 이미지: PRD와의 차이 (화면 쪽이라 고치지 않음, 원래 세션용)
 

@@ -1821,6 +1821,32 @@ def flush_alert_digests(self):
 
 
 @app.task(
+    name="worker.tasks.push_live_activities",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def push_live_activities(self):
+    """iOS 다이내믹 아일랜드: 확인된 새 변화를 라이브 액티비티로 보낸다. APNS_* 설정이 없으면 아무것도 안 함."""
+
+    async def _run():
+        from worker.push.live_activity import push_live_activities as _push
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await _push(db=db, redis=get_redis())
+                logger.info("push_live_activities: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("push_live_activities 오류: %s", exc)
+        return {"status": "error"}
+
+
+@app.task(
     name="worker.tasks.sync_store_subscriptions",
     queue="process",
     bind=True,

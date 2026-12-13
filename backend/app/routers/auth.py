@@ -552,7 +552,9 @@ async def delete_account(
     # 계정에 딸린 기기·관심 지역 데이터도 지운다 (Google Play 계정 삭제 요구사항: 계정 관련 데이터 삭제)
     from sqlalchemy import delete as _delete
     from backend.app.models.user import UserPushToken, UserArea
+    from backend.app.models.live_activity import LiveActivityToken
     await db.execute(_delete(UserPushToken).where(UserPushToken.user_id == current_user.id))
+    await db.execute(_delete(LiveActivityToken).where(LiveActivityToken.user_id == current_user.id))
     await db.execute(_delete(UserArea).where(UserArea.user_id == current_user.id))
     await db.flush()
 

@@ -1,0 +1,7 @@
+{
+  "name": "wwp-widgets",
+  "version": "1.0.0",
+  "description": "WeWantPeace home screen widgets (Android AppWidget, iOS WidgetKit bridge) and Dynamic Island live activities",
+  "main": "index.ts",
+  "private": true
+}

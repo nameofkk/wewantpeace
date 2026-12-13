@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위젯 고르는 화면에 보이는 미리보기(안드로이드 12+) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/wwp_widget_bg"
+  android:padding="@dimen/wwp_widget_pad">
+  <ImageView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@string/wwp_widget_globe_name"
+    android:scaleType="fitCenter"
+    android:src="@drawable/wwp_widget_preview_globe" />
+</FrameLayout>

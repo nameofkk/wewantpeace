@@ -159,6 +159,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="*/15"),  # 매 15분: 다이제스트 버퍼 플러시
         "options": {"queue": "process"},
     },
+    "push-live-activities": {
+        "task": "worker.tasks.push_live_activities",
+        "schedule": crontab(minute="2-59/5"),  # 5분마다(+2분): 다이내믹 아일랜드. APNS_* 없으면 바로 끝남
+        "options": {"queue": "process"},
+    },
     "reconcile-delivery-logs": {
         "task": "worker.tasks.reconcile_delivery_logs",
         "schedule": crontab(minute=0, hour=4),  # 매일 04:00 UTC

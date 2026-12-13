@@ -1,0 +1,80 @@
+# Mac 기본 위젯(알림 센터·바탕화면 위젯, macOS 14 이상) Xcode 프로젝트 설명서.
+# Mac 에서: brew install xcodegen && cd desktop-mac && xcodegen && open WWPGlobeMac.xcodeproj
+# 위젯 화면 코드는 iPhone 위젯(mobile/targets/widget)과 같은 파일을 함께 쓴다.
+name: WWPGlobeMac
+options:
+  bundleIdPrefix: com.wewantpeace
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Xcode 의 Signing & Capabilities 에서 팀을 고르면 채워진다
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  WWPGlobeMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: ../mobile/targets/widget
+        includes:
+          - WidgetModels.swift
+          - WidgetStore.swift
+          - WwpTheme.swift
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: WeWantPeace Globe
+        LSApplicationCategoryType: public.app-category.news
+        WWPAppGroup: $(TeamIdentifierPrefix)com.wewantpeace.globe
+        CFBundleURLTypes:
+          - CFBundleURLName: com.wewantpeace.globe
+            CFBundleURLSchemes: [wewantpeace]
+    entitlements:
+      path: App/WWPGlobeMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.wewantpeace.globe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wewantpeace.globe
+    dependencies:
+      - target: WWPGlobeMacWidget
+        embed: true
+  WWPGlobeMacWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ../mobile/targets/widget
+        excludes:
+          - expo-target.config.js
+          - Info.plist
+          - "*.md"
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: WeWantPeace
+        WWPAppGroup: $(TeamIdentifierPrefix)com.wewantpeace.globe
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/WWPGlobeMacWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)com.wewantpeace.globe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wewantpeace.globe.widget
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework

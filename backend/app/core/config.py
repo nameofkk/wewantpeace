@@ -141,6 +141,13 @@ class Settings(BaseSettings):
     apple_bundle_id: str = "com.wewantpeace.app"
     apple_environment: str = "Sandbox"  # "Production" when live
 
+    # APNs: iOS 다이내믹 아일랜드(라이브 액티비티) 푸시. App Store Server API 키와는 다른 키다
+    # (Apple Developer > Keys 에서 "Apple Push Notifications service" 를 켠 .p8 키).
+    live_activity_enabled: bool = False  # LIVE_ACTIVITY_ENABLED=true 일 때만 보낸다
+    apns_team_id: str = ""               # APNS_TEAM_ID (10자리 팀 ID)
+    apns_key_id: str = ""                # APNS_KEY_ID (10자리 키 ID)
+    apns_key_p8: str = ""                # APNS_KEY_P8 (.p8 파일 내용 그대로, 또는 base64)
+
     # 토스 앱인토스 (Toss Apps-in-Toss) — mTLS 인증
     toss_client_cert_b64: str = ""     # mTLS 인증서 (base64, Railway용)
     toss_client_key_b64: str = ""      # mTLS 개인키 (base64, Railway용)

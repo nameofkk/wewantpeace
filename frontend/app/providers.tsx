@@ -12,6 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 import { usePatchPreferences } from "@/lib/api";
 import { accountLang } from "@/lib/languages";
 import { captureReferral } from "@/lib/referral-capture";
+import NativeWidgetSync from "@/components/NativeWidgetSync";
 
 function ThemeSync() {
   const theme = useAppStore((s) => s.theme);
@@ -195,6 +196,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AccountLangSync />
       <VisitBeacon />
       <NativePushClickHandler />
+      <NativeWidgetSync />
       {children}
       {process.env.NODE_ENV === "development" && (
         <ReactQueryDevtools initialIsOpen={false} />

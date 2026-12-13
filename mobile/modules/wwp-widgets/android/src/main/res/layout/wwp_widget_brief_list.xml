@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 정보형 위젯(중간·큰 크기): 머리줄 + 줄 목록(wwp_widget_brief_row) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/wwp_brief_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/wwp_widget_bg"
+  android:orientation="vertical"
+  android:padding="@dimen/wwp_widget_pad">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+    <TextView
+      android:id="@+id/wwp_brief_title"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:fontFamily="serif"
+      android:maxLines="1"
+      android:text="@string/wwp_widget_world"
+      android:textColor="@color/wwp_widget_ink"
+      android:textSize="@dimen/wwp_widget_text_title" />
+    <TextView
+      android:id="@+id/wwp_brief_updated"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:fontFamily="monospace"
+      android:textColor="@color/wwp_widget_dim"
+      android:textSize="@dimen/wwp_widget_text_meta" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/wwp_brief_empty"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:gravity="center"
+    android:text="@string/wwp_widget_waiting"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_body"
+    android:visibility="gone" />
+
+  <LinearLayout
+    android:id="@+id/wwp_brief_rows"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/wwp_widget_row_gap"
+    android:orientation="vertical" />
+</LinearLayout>

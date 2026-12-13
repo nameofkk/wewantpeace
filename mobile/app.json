@@ -4,6 +4,7 @@
     "slug": "wewantpeace",
     "version": "3.1.0",
     "orientation": "portrait",
+    "scheme": "wewantpeace",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
@@ -15,7 +16,12 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.wewantpeace.app",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"]
+        "UIBackgroundModes": ["remote-notification"],
+        "NSSupportsLiveActivities": true
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.wewantpeace.app"],
+        "aps-environment": "development"
       }
     },
     "android": {
@@ -33,6 +39,7 @@
       "@react-native-firebase/messaging",
       "react-native-iap",
       "expo-splash-screen",
+      "@bacons/apple-targets",
       [
         "expo-build-properties",
         {
