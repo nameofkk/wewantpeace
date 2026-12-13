@@ -22,6 +22,13 @@ function impactScoreColor(score: number) {
   return { text: "text-emerald-500", bar: "bg-emerald-500", border: "border-l-emerald-500" };
 }
 
+/** 영향도 숫자 대신 쓰는 말 (색 기준 70·40 과 같음) */
+function impactWord(score: number, lang: "ko" | "en") {
+  if (score >= 70) return lang === "ko" ? "큼" : "High";
+  if (score >= 40) return lang === "ko" ? "보통" : "Medium";
+  return lang === "ko" ? "적음" : "Low";
+}
+
 /* ── Full card for #1 issue ── */
 
 interface SmartSummaryFullProps {
@@ -134,7 +141,7 @@ export function SmartSummaryCardFull({ item, homeCountry, lang, market, topIssue
           </div>
           {/* Impact Score */}
           <div className="shrink-0 text-right">
-            <div className={cn("text-2xl font-bold tabular-nums leading-none", colors.text)}>{impactScore}</div>
+            <div className={cn("text-base font-bold leading-none whitespace-nowrap", colors.text)}>{impactWord(impactScore, lang)}</div>
             <div className="text-[8px] text-muted-foreground mt-0.5">{lang === "ko" ? "영향도" : "Impact"}</div>
           </div>
         </div>
@@ -175,7 +182,6 @@ export function SmartSummaryCardFull({ item, homeCountry, lang, market, topIssue
               style={{ width: `${Math.min(impactScore, 100)}%` }}
             />
           </div>
-          <span className={cn("text-[9px] font-bold tabular-nums", colors.text)}>{impactScore}/100</span>
         </div>
         {impactReason && (
           <p className="text-[9px] text-foreground/40 mt-1 leading-tight whitespace-nowrap overflow-x-auto scrollbar-hide">{impactReason}</p>
@@ -294,7 +300,6 @@ export function SmartSummaryCompact({ item, index, homeCountry, lang, topIssueRa
         <div className="flex-1 h-1 bg-muted/30 rounded-full overflow-hidden">
           <div className={cn("h-full rounded-full", colors.bar)} style={{ width: `${Math.min(impactScore, 100)}%` }} />
         </div>
-        <span className={cn("text-[10px] font-bold tabular-nums w-5 text-right", colors.text)}>{impactScore}</span>
       </div>
 
       <ChevronRight className="h-3 w-3 text-muted-foreground shrink-0" />

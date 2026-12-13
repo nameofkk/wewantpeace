@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t, type Lang } from "@/lib/i18n";
+import { tensionWord } from "@/lib/score-words";
 import { useMe, useWeeklyReport, useWeeklyPdf } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { getFlag, getCountryName } from "@/lib/countries";
@@ -200,17 +201,18 @@ function WeeklyReportContent() {
                 "text-lg font-bold tabular-nums",
                 trendUp ? "text-red-500 dark:text-red-400" : trendDown ? "text-blue-500 dark:text-blue-400" : "text-emerald-500 dark:text-emerald-400",
               )}>
-                {tension.current}
-                <span className="text-xs font-normal text-muted-foreground ml-0.5">/100</span>
+                {tensionWord(tension.current, lang)}
               </p>
               <p className="text-[10px] text-muted-foreground">
                 {lang === "ko" ? "긴장도" : "Tension"}
                 {tension.delta !== 0 && (
                   <span className={cn(
-                    "ml-1 tabular-nums",
+                    "ml-1",
                     trendUp ? "text-red-500" : "text-blue-500",
                   )}>
-                    {trendUp ? "+" : ""}{tension.delta}
+                    {trendUp
+                      ? (lang === "ko" ? "▲ 오름" : "▲ Rising")
+                      : (lang === "ko" ? "▼ 내림" : "▼ Easing")}
                   </span>
                 )}
               </p>

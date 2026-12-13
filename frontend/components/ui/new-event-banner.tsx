@@ -243,9 +243,6 @@ export function NewEventBanner() {
                 <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
                   {t(lang, "banner_tension_rise")}
                 </span>
-                <span className="text-[10px] text-muted-foreground/50 font-mono ml-auto">
-                  {td.raw_score.toFixed(1)}{t(lang, "banner_score_suffix")}
-                </span>
               </div>
               <p className="text-[13px] font-medium text-foreground whitespace-nowrap">
                 {flag} {countryName} {prevLabel}→{newLabel}
