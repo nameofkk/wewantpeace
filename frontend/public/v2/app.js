@@ -1118,16 +1118,18 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
   const cl=new T.Mesh(new T.BoxGeometry(.07,.05,.046),[clampM,clampM,labelM,clampM,clampM,clampM]);cl.position.set(0,.025,-.12);st.add(cl);
   /* the loop: tilted a little across the foot, sagging where it bears on the instep */
   const ap=[[-.064,.027],[-.062,.05],[-.048,.072],[-.024,.081],[0,.083],[.024,.081],[.048,.072],[.062,.05],[.064,.027]];
-  const arch=new T.CatmullRomCurve3(ap.map(([x,y])=>new T.Vector3(x,y,0))),loop=new T.Mesh(strapGeo(arch,.017,64),strapM);loop.rotation.y=side*.1;st.add(loop);
+  /* the loop hangs from the two side clips, so when the heel comes up and the foot tips forward the webbing swings forward with the instep and rides up a touch instead of the foot pushing through it */
+  const lg=new T.Group(),li=new T.Group();lg.position.y=.03;li.position.y=-.03;lg.add(li);st.add(lg);
+  const arch=new T.CatmullRomCurve3(ap.map(([x,y])=>new T.Vector3(x,y,0))),loop=new T.Mesh(strapGeo(arch,.017,64),strapM);loop.rotation.y=side*.1;li.add(loop);
   for(const e of[-1,1]){const c=new T.Mesh(clipG,blackM);c.position.set(e*.0645,.03,0);c.rotation.y=side*.1;st.add(c)}
   /* cam buckle on the outer leg of the loop, the free end coming out of it */
   const bt=side>0?.8:.2,bp=arch.getPointAt(bt),btg=arch.getTangentAt(bt),bk=new T.Group();bk.position.copy(bp);bk.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),btg);
   const bf=new T.Mesh(new T.BoxGeometry(.009,.03,.044),blackM),bc=new T.Mesh(new T.BoxGeometry(.004,.012,.038),buckleM);bf.position.x=side*.004;bc.position.set(side*.009,.004,0);bk.add(bf,bc);
-  const bw=new T.Group();bw.rotation.y=side*.1;bw.add(bk);st.add(bw);
+  const bw=new T.Group();bw.rotation.y=side*.1;bw.add(bk);li.add(bw);
   const tp=[[0,0,0],[.014,.006,.006],[.032,.012,.016],[.05,.02,.03],[.064,.03,.048],[.074,.042,.066]].map(([x,y,z])=>new T.Vector3(bp.x+side*(.01+x),bp.y+.004+y,z));
-  const tl=new T.Mesh(ribbon(tp,.0135,side*.9),strapM);tl.rotation.y=side*.1;st.add(tl);
+  const tl=new T.Mesh(ribbon(tp,.0135,side*.9),strapM);tl.rotation.y=side*.1;li.add(tl);
   const sh2=new T.Mesh(new T.PlaneGeometry(.15,.34),blobM);sh2.rotation.x=-Math.PI/2;sh2.rotation.z=-piv.userData.yaw;sh2.position.set(side*.17+.02,Y+.002,-.43);G.add(sh2);
-  return{side,piv,thigh,shin,cuff,knee,hip:new T.Vector3(side*.1,Y+.86,0),A:new T.Vector3(),K:new T.Vector3()}});
+  return{side,piv,lg,thigh,shin,cuff,knee,hip:new T.Vector3(side*.1,Y+.86,0),A:new T.Vector3(),K:new T.Vector3()}});
  /* the handrail the plates clamp to, standoffs, a seat track, floor seams with fasteners: all in perspective because they are in the room */
  {const r=new T.Mesh(new T.CylinderGeometry(.016,.016,1.0,14),blueM);r.rotation.z=Math.PI/2;r.position.set(0,Y+.025,-.66);G.add(r);for(const x of[-.5,.5]){const so=new T.Mesh(new T.BoxGeometry(.04,.034,.05),steelM);so.position.set(x,Y+.017,-.66);G.add(so)}
   const tr=new T.Mesh(new T.BoxGeometry(2.3,.006,.03),trackM);tr.position.set(0,Y+.003,-.34);cabin.add(tr);
@@ -1145,7 +1147,7 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
  const bump=(t,P,o,w)=>{const ph=((t+o)%P+P)%P;return ph<w?Math.sin(Math.PI*ph/w)**2:0};
  const upd=t=>{const sway=RM?0:.012*Math.sin(t*.37);
   for(const L of legs){const sg=L.side,lift=RM?0:.17*bump(t,sg<0?7.3:9.7,sg<0?2.2:6.1,1.5),twist=RM?0:.13*bump(t,sg<0?11.9:8.3,sg<0?7.4:1.3,1.3)*(sg<0?1:-1);
-   L.piv.rotation.set(-lift,L.piv.userData.yaw+twist,0,'YXZ');L.piv.updateMatrix();L.A.copy(ANK).applyMatrix4(L.piv.matrix);
+   L.piv.rotation.set(-lift,L.piv.userData.yaw+twist,0,'YXZ');L.lg.rotation.x=-lift*1.45;L.lg.position.y=.03+.012*lift;L.piv.updateMatrix();L.A.copy(ANK).applyMatrix4(L.piv.matrix);
    const H=pv.copy(L.hip);H.x+=sway;const dd=Math.min(H.distanceTo(L.A),(L1+L2)*.998);n.subVectors(L.A,H).normalize();
    const ka=RM?0:.2*Math.sin(t*.53+sg*1.9)+.09*Math.sin(t*1.21+sg);pole.set(sg*.42,.12,-1).normalize().applyAxisAngle(n,ka);pole.addScaledVector(n,-pole.dot(n)).normalize();
    const a=(L1*L1-L2*L2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,L1*L1-a*a));L.K.copy(H).addScaledVector(n,a).addScaledVector(pole,h);
