@@ -1061,6 +1061,7 @@ export const translations = {
 
     // 관리자 피드백
     admin_feedbacks: "피드백 관리",
+    admin_verification: "독자 검증 검토",
 
     // 소스 신뢰도 등급 설명
     source_tier_A_desc: "공식·주요언론",
@@ -2776,6 +2777,7 @@ export const translations = {
 
     // admin feedback
     admin_feedbacks: "Feedbacks",
+    admin_verification: "Reader verification",
 
     // source tier descriptions
     source_tier_A_desc: "Official / Major Media",

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { V2_HOME } from "./lib/v2-home";
 
 /**
  * 검색 봇 UA 감지 → 깔끔한 HTML 직접 반환 (root `/` 전용).
@@ -131,6 +132,8 @@ export function middleware(request: NextRequest) {
     });
   }
 
+  // 전환 스위치가 켜지면 첫 페이지는 새 화면 (주소는 / 그대로)
+  if (V2_HOME) return NextResponse.rewrite(new URL("/v2", request.url));
   if (request.cookies.get("onboarding_done")) return;
   return NextResponse.rewrite(new URL("/onboarding", request.url));
 }

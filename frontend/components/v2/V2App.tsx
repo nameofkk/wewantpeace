@@ -12,6 +12,8 @@ import { useAppStore } from "@/lib/store";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
+import { enrichBrief } from "@/lib/v2/team/enrich";
+import { attachTeamFeatures } from "@/lib/v2/team/features";
 
 declare global {
   interface Window {
@@ -79,7 +81,8 @@ export function V2App() {
         })();
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
-        const img = await earth;
+        // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
+        const [img, team] = await Promise.all([earth, enrichBrief(data, lang)]);
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
@@ -93,6 +96,8 @@ export function V2App() {
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
+        // 팀원 서버 기능을 시안이 그린 화면에 붙인다 (lib/v2/team/features.ts)
+        attachTeamFeatures(data, team);
         setPhase("ready");
       } catch (e) {
         console.error("[v2]", e);

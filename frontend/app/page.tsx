@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { V2_HOME } from "@/lib/v2-home";
 
 /**
  * Root page: client-side redirect.
@@ -15,6 +16,10 @@ export default function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
+    if (V2_HOME) {
+      router.replace("/v2");
+      return;
+    }
     const done = localStorage.getItem("onboarding_done");
     router.replace(done ? "/home" : "/onboarding");
   }, [router]);
