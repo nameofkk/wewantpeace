@@ -646,17 +646,6 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 #tab .term.hw::before,#tab .term .scan,#tab .tscr::after{display:none}
 #tab .term.m{border-radius:0;padding:10px}
 @media (prefers-reduced-motion:reduce){#tab,#tab .tdim,#tHold,#tab.on #tHold,.trefl,#tab.on .trefl{transition:none;transform:none}#tab.on #hL,#tab.on #hR{animation:none}}
-/* your own feet at the console: socks hooked under IVA foot restraints on a blue handrail (after NASA iss061e026260, Jessica Meir in Kibo). Drawn from feetSVG, light from the top left, idle fidget, gone under reduced motion */
-#feet{position:fixed;left:0;right:0;top:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s ease}
-#feet.on{opacity:1}
-body:not(.cabin) #feet{display:none}
-#feet>svg{position:absolute;left:0;top:0;overflow:visible}
-#feet .fl,#feet .fr{will-change:transform}
-#feet.on .fl{animation:ftL 11s ease-in-out infinite}
-#feet.on .fr{animation:ftR 13.6s ease-in-out -5.2s infinite}
-@keyframes ftL{0%,44%,100%{transform:none}12%{transform:rotate(-.9deg)}27%{transform:translateY(.5px) rotate(.5deg)}50%{transform:translateY(2.6px) rotate(.4deg)}57%{transform:translateY(.3px)}73%{transform:rotate(1.1deg)}88%{transform:rotate(-.3deg)}}
-@keyframes ftR{0%,38%,100%{transform:none}15%{transform:rotate(.8deg)}30%{transform:translateY(.4px) rotate(-.4deg)}62%{transform:rotate(-1.2deg)}70%{transform:translateY(2.2px) rotate(-.5deg)}77%{transform:translateY(.2px)}90%{transform:rotate(.3deg)}}
-@media (prefers-reduced-motion:reduce){#feet{transition:none}#feet.on .fl,#feet.on .fr{animation:none}}
 
 /* the paper: the same brief, printed. Built from newspaper conventions: newsprint stock, a blackletter
    nameplate between two ears, a folio line, a six-column grid with column rules, kicker, headline, deck,
@@ -1669,36 +1658,44 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 
 /* confirmed-changes strip, set into the top bar like a recessed cockpit readout */
 .tkx{display:none}
-body.cabin .tkx{display:flex;align-items:center;flex:1 1 0;min-width:0;max-width:660px;height:34px;margin:0 auto;padding:0 2px 0 10px;border-radius:9px;background:linear-gradient(#020408,#070b12);box-shadow:inset 0 1px 3px rgba(0,0,0,.9),inset 0 0 0 1px rgba(233,238,245,.07),0 1px 0 rgba(233,238,245,.05);overflow:hidden}
-.tkh{display:inline-flex;align-items:center;gap:7px;flex:none;height:20px;padding-right:10px;border-right:1px solid var(--line);font-size:12px;font-weight:500;color:var(--ink)}
+/* the window ticker is a tri-colour LED dot-matrix sign (amber text, red and green status) behind a smoked filter, in a black anodized bezel. Pixels sit on a fixed 3px pitch and the text steps one column at a time, as a real sign does */
+body.cabin .tkx{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;max-width:660px;height:36px;margin:0 auto;padding:0 15px 0 17px;border-radius:6px;
+ background:linear-gradient(135deg,transparent 42%,rgba(0,0,0,.75) 43% 57%,transparent 58%) 5px calc(50% - 2px)/4px 4px no-repeat,linear-gradient(45deg,transparent 42%,rgba(0,0,0,.75) 43% 57%,transparent 58%) calc(100% - 5px) calc(50% - 2px)/4px 4px no-repeat,
+ radial-gradient(circle at 7px 50%,#a9b0b9 0 1.6px,#5b626b 2.3px,rgba(0,0,0,.65) 2.7px,rgba(0,0,0,.18) 3.5px,transparent 4.2px),radial-gradient(circle at calc(100% - 7px) 50%,#a9b0b9 0 1.6px,#5b626b 2.3px,rgba(0,0,0,.65) 2.7px,rgba(0,0,0,.18) 3.5px,transparent 4.2px),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),linear-gradient(#23272d,#14171a 55%,#0d0f11);
+ box-shadow:inset 0 1px 0 rgba(233,238,245,.16),inset 1px 0 0 rgba(233,238,245,.06),inset 0 -1px 0 rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.55);overflow:hidden}
+.tkh{display:inline-flex;align-items:center;gap:6px;flex:none;height:20px;font:600 11px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(233,238,245,.78);text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.tkh .wled{width:7px;height:7px;background:radial-gradient(circle at 35% 30%,#e6fff0 0 14%,#6fe0a6 42%,#1f7048 100%);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 7px rgba(95,211,154,.75)}
 .wled{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--ease);box-shadow:0 0 6px rgba(95,211,154,.8)}
 .tkx.blink .tkh .wled{animation:wblink .9s 3}
 @keyframes wblink{50%{background:var(--worse);box-shadow:0 0 10px var(--worse)}}
-.tkv{position:relative;flex:1;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent)}
-.tkt{display:flex;width:max-content;height:100%;animation:tkxr var(--d,80s) linear infinite}
+.tkv{position:relative;flex:1;height:24px;overflow:hidden;border-radius:3px;background:radial-gradient(circle,rgba(255,168,60,.12) 0 .5px,transparent .8px) 0 0/2px 2px,linear-gradient(#0e0a07,#080605);box-shadow:inset 0 1px 2px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 rgba(233,238,245,.09)}
+.tkv::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:linear-gradient(rgba(255,255,255,.075),rgba(255,255,255,0) 45%),linear-gradient(104deg,transparent 16%,rgba(255,255,255,.035) 21%,transparent 29%,transparent 63%,rgba(255,255,255,.025) 67%,transparent 72%)}
+/* 실제 LED 전광판처럼 5×7 점 글꼴(Doto)을 점 간격 2px 격자에 딱 맞춰 찍는다: 글자 0.6em=6칸, 점 0.1em=2px */
+.tkt{display:flex;width:max-content;height:100%;position:relative;top:var(--sy,0px);animation:tkxr var(--d,80s) steps(var(--n,1200),end) infinite}
+.tkc{display:flex;flex:none;height:100%}
 .tkx:hover .tkt,.tkx:focus-within .tkt{animation-play-state:paused}
 @keyframes tkxr{to{transform:translateX(-50%)}}
-.tki{display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 14px;border:0;background:none;color:var(--dim);font:13px var(--ui);white-space:nowrap;cursor:pointer;position:relative}
-.tki::after{content:"";position:absolute;right:0;top:11px;bottom:11px;width:1px;background:var(--line)}
-.tki:hover,.tki:focus-visible{color:var(--ink)}
-.tki b{color:var(--ink);font-weight:500}
-.tki .num{font:500 11.5px var(--num);color:var(--faint)}
-.tki em{font-style:normal;font-size:11.5px;line-height:1;padding:3px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
-.tki em.w{color:var(--worse);border-color:rgba(255,107,87,.45)}
-.tki em.e{color:var(--ease);border-color:rgba(95,211,154,.45)}
-.tki em.n{color:var(--dim);border-style:dashed}
-.tki.new{background:linear-gradient(90deg,rgba(255,107,87,.16),rgba(255,107,87,0))}
+.tki{display:inline-flex;align-items:center;gap:12px;height:100%;padding:0 0 0 12px;border:0;background:none;color:#ffab2e;font:700 20px/1 Doto,var(--num);letter-spacing:0;text-shadow:0 0 3px rgba(255,140,30,.5);white-space:nowrap;cursor:pointer;position:relative}
+.tki::after{content:"\00B7";color:#c27c1e}
+.tki:hover,.tki:focus-visible{color:#ffd27a;outline:none}
+.tki b{color:#ffcd6a;font-weight:900}
+.tki .num{font:inherit;color:#e0901f}
+.tki em{font:inherit;font-style:normal;text-transform:uppercase;color:#ffab2e}
+.tki em.w{color:#ff4d3d}
+.tki em.e{color:#5fe592}
+.tki em.n{color:#d4952e}
+.tki.new b{color:#ff4d3d}
 .tkx.rm .tkt{animation:none;width:100%}
 .tkx.rm .tki{position:absolute;inset:0;opacity:0;transition:opacity .4s;padding-left:12px}
 .tkx.rm .tki.on{opacity:1}
 .tkx.rm .tki::after{display:none}
 @media(max-width:999px){
  body.cabin .tkx{display:none}
- body.cabin.v-window .tkx{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(60px + env(safe-area-inset-top,0px));max-width:none;height:30px;margin:0;background:linear-gradient(rgba(2,4,8,.92),rgba(7,11,18,.92))}
- .tki{font-size:12.5px;padding:0 12px}
- .tki::after{top:9px;bottom:9px}
+ body.cabin.v-window .tkx{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(60px + env(safe-area-inset-top,0px));max-width:none;height:33px;margin:0}
+ .tkv{height:24px}
 }
-@media(max-width:600px){.tkh span{display:none}.tkh{padding-right:8px}}
+@media(max-width:600px){.tkh span{display:none}.tkh{padding-right:0}}
 
 /* conflict layer switch in the window HUD */
 
