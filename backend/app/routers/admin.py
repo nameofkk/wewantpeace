@@ -4042,7 +4042,7 @@ async def send_weekly_report_test(
     """
     import asyncio as _asyncio
     from worker.weekly.edition import latest_edition
-    from worker.weekly.render import render_email
+    from worker.weekly.letter import render_mail as render_email
     from backend.app.core.mailer import send_email
 
     if not admin.email:

@@ -4714,6 +4714,16 @@ def build_weekly_edition(self):
         # sync_playwright 는 이벤트 루프 안에서 못 돈다
         loop = asyncio.get_running_loop()
         data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+        # 주간 편지 "우주에서 온 편지": 사실 모으기 → 8개 언어 번역 → 부품 굽기. 실패하면 예전 메일로 보낸다
+        try:
+            from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+            async with AsyncSessionLocal() as db:
+                data["letter"] = await letter_compose.compose(db, data)
+            data["letter"]["i18n"] = await loop.run_in_executor(None, lambda: letter_tr.translate_issue(data))
+            data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+        except Exception:
+            logger.exception("주간 편지 만들기 실패 — 이번 호는 예전 메일로")
+            data.pop("letter", None)
         async with AsyncSessionLocal() as db:
             row = await edition.save_edition(db, data)
             await db.commit()

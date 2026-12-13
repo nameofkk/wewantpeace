@@ -87,7 +87,9 @@ async def subscribe(request: Request, response: Response, body: SubscribeBody, d
     if not countries:
         raise HTTPException(422, detail="countries_required")
     countries = countries[:MAX_COUNTRIES]
-    lang = "ko" if body.lang == "ko" else "en"
+    # 주간 편지 10개 언어. 화면이 기기 언어 코드('pt-BR' 등)를 보내도 앞부분만 본다. 그 밖은 영어
+    _code = (body.lang or "").strip().lower().replace("_", "-").split("-")[0]
+    lang = _code if _code in ("en", "ko", "zh", "es", "ar", "pt", "fr", "ja", "ru", "id") else "en"
     now = datetime.now(timezone.utc)
 
     sub = (await db.execute(select(BriefSubscriber).where(BriefSubscriber.email == email))).scalar_one_or_none()
