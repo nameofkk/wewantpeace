@@ -2,7 +2,9 @@
 // 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
 //   예) node design/prototype/check/run.js before
 //       node design/prototype/check/run.js after t1024,l1280 console,board
-// 결과: design/prototype/check/out/<이름>.json (문제 목록) + 크기·화면별 캡처 png
+//       L10N=ko node design/prototype/check/run.js ko-after     (한국어 사전으로 열어 검사)
+// 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
+// 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
 // 문제 종류:
@@ -25,19 +27,26 @@ const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
+// 언어 사전: L10N=ko 로 돌리면 그 언어로 열어 검사합니다 (기본은 영어 원문)
+fs.cpSync(path.join(ROOT_DIR, 'design/prototype/i18n'), path.join(site, 'i18n'), { recursive: true });
+const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
-  const rep = {};
+  // 크기 하나 끝날 때마다 결과를 저장합니다. 끊겼으면 RESUME=1 로 같은 이름을 다시 돌리면 끝난 크기는 건너뛰고 이어서 합칩니다
+  const JSONP = path.join(OUT, `${tag}.json`);
+  const rep = process.env.RESUME && fs.existsSync(JSONP) ? JSON.parse(fs.readFileSync(JSONP, 'utf8')) : {};
+  rep._done = rep._done || [];
   for (const sz of sizes) {
+    if (rep._done.includes(sz)) { console.log(sz, '이미 끝남, 건너뜀'); continue }
     const [w, h, mob] = SIZES[sz];
     const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    await p.goto('file://' + site + '/index.html' + Q + '#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of views) {
@@ -81,11 +90,12 @@ fs.mkdirSync(OUT, { recursive: true });
     }
     if (errs.length) rep[sz + ' errors'] = errs;
     await p.close();
+    rep._done.push(sz); fs.writeFileSync(JSONP, JSON.stringify(rep, null, 1));
     console.log(sz, 'done');
   }
-  fs.writeFileSync(path.join(OUT, `${tag}.json`), JSON.stringify(rep, null, 1));
+  fs.writeFileSync(JSONP, JSON.stringify(rep, null, 1));
   let n = 0;
-  for (const k in rep) if (rep[k].length) { n += rep[k].length; console.log(k, rep[k].length) }
+  for (const k in rep) if (k[0] !== '_' && rep[k].length) { n += rep[k].length; console.log(k, rep[k].length) }
   console.log(n ? `문제 ${n}건: ${path.join(OUT, tag + '.json')}` : '문제 없음');
   await b.close();
   fs.rmSync(site, { recursive: true, force: true });

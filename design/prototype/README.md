@@ -14,6 +14,17 @@ python3 scripts/sync_v2.py design/prototype/index.html <텍스처 폴더>   # �
   운영에서는 `frontend/lib/v2/brief.ts` 가 공개 API로 같은 모양을 만듭니다.
 - 시안이 바뀌어 동기화 스크립트가 치환 지점을 못 찾으면 멈춥니다. 그때는 `scripts/sync_v2.py` 의 치환 규칙을 고칩니다.
 
+## 다른 언어 (한국어 등)
+
+시안 원문은 **영어**입니다. 다른 언어는 `i18n/<언어>.js` 사전이 화면에 보이는 영어 문장을 그 언어로 바꿉니다
+(엔진: `i18n/l10n.js`, 사용법과 사전 형식은 그 파일 맨 위 설명). 사전에 없는 문장은 영어 그대로 보입니다.
+
+- 시안의 영어 문장은 평소처럼 고치면 됩니다. 고친 문장은 사전에 넣기 전까지 영어로 보입니다.
+- 한국어로 보기: `index.html?lang=ko`. 운영 `/v2` 는 화면 언어(`window.WWP_LANG`)를 따릅니다.
+- 번역 빠진 문장 찾기: `node design/prototype/check/i18n.js ko` → `check/out/i18n-ko.json` (missing: 보였는데 번역 없음, unused: 시안에서 사라진 번역)
+- 한국어로 폼팩터 검사: `L10N=ko node design/prototype/check/run.js <이름>`
+- 스크립트가 화면 글자를 다시 읽어 비교할 때는 영어 대신 `TR(영어)` 와 비교합니다 (번역된 글자와 맞추기 위해).
+
 ## 시안 단독으로 열기
 
 `data.sample.js` 를 `data.js` 로 복사하고, 지구 텍스처(`tex/`)를 옆에 두면 브라우저에서 바로 열립니다.

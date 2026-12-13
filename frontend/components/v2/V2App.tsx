@@ -5,7 +5,7 @@
  *
  * 화면 자체는 개편 시안을 그대로 옮긴 public/v2/app.js·app.css 가 그린다
  * (scripts/sync_v2.py 가 design/prototype/index.html 에서 만든다 — 디자인 수정은 시안에서).
- * 여기서는 순서만 맡는다: 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 신문 사진 → 실제 기능(lib/v2/bridge.ts) → 시안 시작.
+ * 여기서는 순서만 맡는다: 언어 사전(public/v2/i18n) → 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 신문 사진 → 실제 기능(lib/v2/bridge.ts) → 시안 시작.
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
@@ -21,11 +21,13 @@ declare global {
     __WWP_FONTS?: string[];
     __wwpStarted?: boolean;
     WWP_API?: V2Api;
+    /** 화면 언어. en 이 아니면 /v2/i18n/<언어>.js 사전이 시안의 영어를 바꾼다 (없으면 영어 그대로) */
+    WWP_LANG?: string;
   }
 }
 
 // 바뀌면 브라우저 캐시를 새로 받도록 (sync_v2.py 로 다시 만들 때 함께 올린다)
-const V = "1";
+const V = "2";
 
 function loadScript(src: string): Promise<void> {
   return new Promise((ok, bad) => {
@@ -72,7 +74,12 @@ export function V2App() {
     (async () => {
       try {
         setPhase("loading");
+        // 시안 원문은 영어. 다른 언어는 사전 엔진 + 그 언어 사전을 먼저 읽어 두면, 시안이 그린 화면을 바로 바꾼다.
+        // 사전 파일이 없거나 못 읽으면 영어로 보인다 (대체 언어 = 영어)
+        window.WWP_LANG = lang;
         const libs = (async () => {
+          await loadScript(`/v2/i18n/l10n.js?v=${V}`);
+          if (lang !== "en") await loadScript(`/v2/i18n/${lang}.js?v=${V}`).catch((e) => console.warn("[v2] 사전 없음, 영어로 보입니다", e));
           await loadScript(`/v2/vendor/three-r128.min.js`);
           await loadScript(`/v2/vendor/CSS3DRenderer-r128.js`);
           await loadScript(`/v2/app.js?v=${V}`);
