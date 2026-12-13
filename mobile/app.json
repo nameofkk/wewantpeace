@@ -20,7 +20,8 @@
         "NSSupportsLiveActivities": true
       },
       "entitlements": {
-        "com.apple.security.application-groups": ["group.com.wewantpeace.app"]
+        "com.apple.security.application-groups": ["group.com.wewantpeace.app"],
+        "aps-environment": "development"
       }
     },
     "android": {
