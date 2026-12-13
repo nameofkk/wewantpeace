@@ -249,7 +249,8 @@ async def test_rss_collect_all_skips_rfa(test_engine, monkeypatch):
 
     fetched: list[str] = []
 
-    async def fake_collect_feed(self, source, db, redis=None):
+    # **kwargs: PR #16 이 collect_feed 에 fetched= 등 인자를 더해도 이 가짜가 깨지지 않게
+    async def fake_collect_feed(self, source, db, redis=None, **kwargs):
         fetched.append(source.display_name)
         return rc.RSSCollectResult(feed_url=source.feed_url or "", display_name=source.display_name)
 
