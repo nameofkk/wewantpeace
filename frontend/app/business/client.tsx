@@ -74,7 +74,7 @@ function BusinessInner() {
     if (r.ok) setState("sent");
     else {
       setState("idle");
-      setErr(r.status === 422 ? t(lang, "biz_invalid_email") : t(lang, "biz_error"));
+      setErr(t(lang, r.status === 422 ? "biz_invalid_email" : r.status === 429 ? "biz_too_many" : "biz_error"));
     }
   }
 
