@@ -763,18 +763,32 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .prh{position:absolute;z-index:2;left:var(--npl,16px);right:var(--npr,16px);top:var(--npt,12px);height:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:1px solid var(--ni);font:500 12px/1 var(--nsans);color:var(--nm);white-space:nowrap;overflow:hidden}
 .prh b{color:var(--ni);font-weight:700;margin-right:8px}
 .pjmp{position:absolute;z-index:2;right:var(--npr,16px);bottom:var(--npb,10px);font:italic 13px/1.2 var(--nbody);color:var(--nm);white-space:nowrap}
+/* the last page ends where the others say 'Continued on': the paper's sign-off */
+.pjmp.end{left:var(--npl,16px);font:12.5px/1.2 var(--nsans);color:var(--nd);text-align:left}
+.paper.npm .nfoot{display:none}
 #paper .ppg{width:min(1200px,100%);margin:10px 0 0;padding:0}
+/* on a big, tall screen the sheet opens wider, as a broadsheet does on a desk, so the edition takes fewer pages */
+@media(min-width:1800px) and (min-height:1000px){.pbar,.pfr,#paper .ppg{width:min(1480px,100%)}}
+@media(min-width:2400px) and (min-height:1300px){.pbar,.pfr,#paper .ppg{width:min(2040px,100%)}}
 #paper .ppg .pk{height:40px}
-/* the leaf being turned: a copy of the page, lifted at its right edge and swung over its left edge; its back is bare newsprint with the print showing through */
-.pturn{position:absolute;inset:0;z-index:4;transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none}
-.pturn>.ptf,.pturn>.ptb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.pturn .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
-.pturn>.ptb{transform:rotateY(180deg)}
-.pturn .ptgh{position:absolute;inset:0;transform:scaleX(-1);opacity:.075;filter:blur(.35px) grayscale(1);pointer-events:none}
-.pturn .ptsh{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
-.ptf .ptsh{background:linear-gradient(90deg,rgba(30,24,16,.10),rgba(30,24,16,.42) 82%,rgba(255,250,240,.10) 97%,rgba(30,24,16,.28))}
-.ptb .ptsh{background:linear-gradient(270deg,rgba(30,24,16,.06),rgba(30,24,16,.34))}
-.npcs{position:absolute;top:0;bottom:0;left:0;z-index:3;width:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,16,10,.38),rgba(20,16,10,.16) 45%,rgba(20,16,10,0));opacity:0}
+/* the leaf being turned, as on the terms pages: a copy of the old page clipped to the part still flat, and its back (bare newsprint with the print
+   showing through) reflected across the fold; the fold throws a shadow on the page beneath and catches the light along its edge */
+.npov{position:absolute;z-index:4;pointer-events:none}
+.npov-cl{position:absolute;inset:0;overflow:hidden}
+.npov-cs,.npov-bs,.npov-fs{position:absolute;left:0;top:0;transform-origin:0 0}
+.npov-cs{height:72px;background:linear-gradient(180deg,rgba(12,14,18,.42),rgba(12,14,18,.16) 20px,rgba(12,14,18,0) 72px)}
+.npov-fr{position:absolute;inset:0}
+.npov-fs{height:48px;z-index:6;background:linear-gradient(0deg,rgba(30,26,18,.16),rgba(30,26,18,.05) 14px,rgba(30,26,18,0) 48px)}
+.npov-bw{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(2px 4px 4px rgba(0,0,0,.24)) drop-shadow(7px 13px 14px rgba(0,0,0,.2))}
+.npov-bk{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.npov-bs{z-index:6;height:96px;background:linear-gradient(180deg,rgba(40,34,24,.34),rgba(40,34,24,.12) 5px,rgba(255,252,242,.6) 15px,rgba(255,252,242,.18) 34px,rgba(40,34,24,.07) 62px,rgba(40,34,24,0) 96px)}
+.npov .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
+.npov-bk>.paper::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))}
+.npov .npgh{opacity:.075;filter:blur(.35px) grayscale(1);background:none!important}
+/* the sheet's own folds go with it */
+.npov-fr::after,.npov-bk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px)),linear-gradient(180deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px))}
+.nhand{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;visibility:hidden;isolation:isolate;transform-origin:0 0;will-change:transform}
+.nhand img{position:absolute;display:block;max-width:none;height:auto;opacity:0;mix-blend-mode:plus-lighter;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 
 /* folded in four: the top-left quarter shows, then the right half and the bottom half swing out from behind */
 .pfr.q0{transform:translate(25%,25%) translateY(100vh) rotate(-8deg) scale(.9)}
@@ -908,7 +922,8 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .nband .h2nd{margin-top:16px}
 /* the colophon, as on a paper's back page: how the paper is made */
 .ncolo{margin-top:16px;padding-top:12px;border-top:4px double var(--ni)}
-.ncolo h4{margin:0 0 8px;padding:0 0 5px;border-bottom:2px solid var(--ni);font:700 14.5px/1.2 var(--nsans)}
+.ncolo h4{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px;padding:0 0 5px;border-bottom:2px solid var(--ni);font:700 14.5px/1.2 var(--nsans)}
+.ncolo h4 a{font:600 13.5px/1.2 var(--nsans);color:var(--ni);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ncg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px}
 .ncg p{margin:0;padding:0 0 4px;font:14px/1.45 var(--nbody);color:var(--nd)}
 .ncg p+p{border-left:1px solid var(--nh);padding-left:13px;margin-left:-13px}
@@ -2390,7 +2405,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
   <div class="pn"><div class="ph"><b>Email</b><span>In your language</span></div><div class="pb">
    <div class="sw"><span>Weekly brief<small>Monday mornings: what got worse or eased, and your countries. Free</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Monday mornings, in your language." data-off="Weekly brief off. You can turn it back on here any time."></button><i class="tgl" aria-hidden="true"></i></span></div>
-   <div class="sw"><span>Daily edition<small>Mornings at <span id="dEdT">07:00 your time</span>. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 your time." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
+   <div class="sw"><span>Daily edition<small>Every morning, <span id="dEdT">07:00 your time</span>. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 your time." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
   <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro sends up to 20 a day, with quiet hours.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
@@ -2673,7 +2688,7 @@ ${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside'
 ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p></div>
 <div class="nband"><section class="ncorr"><h4>Corrections</h4><div class="nfxs">${D.fixes.map(f=>`<div class="nfx"><time class="num">${utc(f.t)}, ${D_US}</time>${esc(f.what)}</div>`).join('')}</div></section>
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
-<section class="ncolo"><h4>About this paper</h4><div class="ncg"><p><b>What gets in.</b> A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.</p><p><b>Where it comes from.</b> ${(()=>{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');return f&&m?`About ${f} news feeds, read in a full pass about every ${m[0]} minutes.`:'News feeds from outlets around the world, read in full passes through the day.'})()} Each story names its outlets and their times.</p><p><b>What we print.</b> Headlines, outlet names and links. The full story is at the outlet.</p><p><b>Mistakes.</b> Report one from any story. Every correction is printed here, with its time.</p></div></section><footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
+<section class="ncolo"><h4>About this paper <a href="#method">How we count</a></h4><div class="ncg"><p><b>What gets in.</b> A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.</p><p><b>Where it comes from.</b> ${(()=>{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');return f&&m?`About ${f} news feeds, read in a full pass about every ${m[0]} minutes.`:'News feeds from outlets around the world, read in full passes through the day.'})()} Each story names its outlets and their times.</p><p><b>What we print.</b> Headlines, outlet names and links. The full story is at the outlet.</p><p><b>Mistakes.</b> Report one from any story. Every correction is printed here, with its time.</p></div></section><footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span></footer>`};
 const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`;if(!inList&&window.npFit)npFit('reset')});
  const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>HK.openCard&&HK.openCard(i),700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
  root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
@@ -2717,23 +2732,23 @@ const npScan=(el,y0)=>{const out=[],heads=[],rg=document.createRange();
  const visit=n=>{if(n.nodeType===3){if(!n.data.trim())return;rg.selectNodeContents(n);for(const r of rg.getClientRects())if(r.height>0&&r.width>0)out.push([r.top-y0,r.bottom-y0]);return}
   if(n.nodeType!==1||n.hidden)return;const cs=getComputedStyle(n),d=cs.display;if(d==='none'||cs.position==='absolute'||cs.position==='fixed')return;
   if(d==='contents'||(d==='inline'&&!/^(IMG|svg|BUTTON|INPUT)$/.test(n.tagName))){for(const c of n.childNodes)visit(c);return}
-  const r=n.getBoundingClientRect();if(!r.height)return;const t=r.top-y0,b=r.bottom-y0;if(/^H[1-5]$/.test(n.tagName)||n.matches('.nkick'))heads.push([t,b]);
+  const r=n.getBoundingClientRect();if(!r.height)return;const t=r.top-y0,b=r.bottom-y0;if(/^H[1-5]$/.test(n.tagName)||n.tagName==='THEAD'||n.matches('.nkick'))heads.push([t,b]);
   if(n!==el&&(n.matches(NKEEP)||d.startsWith('inline'))){out.push([t,b]);return}
   for(const c of n.childNodes)visit(c)};
  visit(el);out.sort((a,b)=>a[0]-b[0]);const iv=[];for(const a of out){const l=iv[iv.length-1];if(l&&a[0]<l[1]-.5){if(a[1]>l[1])l[1]=a[1]}else iv.push([a[0],a[1]])}
  const gaps=[];for(let i=0;i+1<iv.length;i++)gaps.push([iv[i][1],iv[i+1][0]]);return{gaps,heads}};
-/* where to cut one block so it ends above `top`: a wide gap low on the page first, never straight after a heading, then any gap.
-   A short story (about a third of a page) is never cut, a cut never leaves only a few lines to run on,
-   and never falls straight after a heading or a kicker. */
-const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(110,(I.b-s)*.4);let pick=null;
- for(const [f,min,h] of [[.7,6,1],[.35,0,1],[0,0,0]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
+/* where to cut one block so it ends above `top`: between paragraphs if that leaves little bare paper, otherwise between lines as low as it goes,
+   as a paper runs a story on mid-paragraph. A short story (about a third of a page) is not cut while the hole it leaves is small;
+   a cut never leaves only a few lines to run on, and never falls straight after a heading or a kicker. */
+const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36&&room<hc*.3)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(110,(I.b-s)*.4);let pick=null;
+ for(const [f,min,h] of [[.88,6,1],[.35,0,1],[0,0,0]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
  if(!pick)return null;const g=pick[1]-pick[0];return{e:pick[0]+Math.min(2,g/2),ns:pick[1]-Math.min(3,g/2)}};
 const npPlan=(B,hc0,hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
  while(bi<B.length&&guard++<60){const hc=L.length?hcN:hc0,pl=[];let y=0,cont=false;
   while(bi<B.length){const b=B[bi],fresh=b.items.every((i,j)=>st[bi][j]<=i.t+.5),gap=pl.length&&fresh?Math.max(0,b.t-B[bi-1].b):0;
    const rem=b.items.map((i,j)=>Math.max(0,i.b-st[bi][j])),need=Math.max(...rem),room=hc-y-gap;
    if(need<=room+6){b.items.forEach((i,j)=>{if(rem[j]>0)pl.push({i,s:st[bi][j],e:i.b,y:y+gap})});y+=gap+need;bi++;continue}
-   if(pl.length&&room<Math.min(hc*.22,need*.5))break;
+   if(pl.length&&room<Math.min(hc*.12,need*.5))break;
    let placed=false;b.items.forEach((i,j)=>{if(rem[j]<=0)return;const s0=st[bi][j],c=rem[j]<=room+.5?{e:i.b,ns:i.b}:npCut(i,s0,room,hc);if(!c)return;pl.push({i,s:s0,e:c.e,y:y+gap});st[bi][j]=c.ns;placed=true});
    if(!placed&&!pl.length)b.items.forEach((i,j)=>{if(rem[j]<=0)return;const s0=st[bi][j],e=Math.min(i.b,s0+room);pl.push({i,s:s0,e,y:y+gap});st[bi][j]=e});
    if(b.items.every((i,j)=>st[bi][j]>=i.b-.5))bi++;else if(placed||!pl.length)cont=true;if(placed)y=hc;break}
@@ -2746,7 +2761,7 @@ const npShow=k=>{const pr=$('#ppr'),L=NP.L[k];if(!L)return;NP.k=k;const off=k?NP
   e.style.visibility='';e.style.transform=`translateY(${(off+p.y-p.s).toFixed(1)}px)`;e.style.clipPath=`inset(${Math.max(0,p.s-I.t).toFixed(1)}px -60px ${Math.max(0,I.b-p.e).toFixed(1)}px -60px)`});
  const rh=pr.querySelector(':scope>.prh'),jm=pr.querySelector(':scope>.pjmp');
  rh.hidden=!k;if(k)rh.innerHTML=`<span><b>A${k+1}</b>WeWantPeace</span><span>${npDate()}</span>`;
- jm.hidden=!L.cont;jm.textContent=`Continued on A${k+2}`;
+ const last=k===NP.n-1;jm.hidden=!L.cont&&!last;jm.className=last?'pjmp end':'pjmp';if(last)jm.innerHTML=`<b>You're caught up.</b> Next edition in <span class="num cdn">${cdTxt()}</span>.`;else jm.textContent=`Continued on A${k+2}`;
  const pg=$('#ppg');pg.querySelector('.pgl').textContent=`Page ${k+1} of ${NP.n}`;pg.querySelector('[data-np="-1"]').disabled=k<=0;pg.querySelector('[data-np="1"]').disabled=k>=NP.n-1};
 const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)return;if(NP.anim)NP.anim.finish();
  /* measured only while the sheet lies flat and still: during the unfold it is tilted and scaled, and the folded flaps already show page 1 */
@@ -2760,48 +2775,106 @@ const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)retur
  /* the page keys take their row first, so the paper is measured at the height it will have */
  pg.hidden=false;let avail2=pr.clientHeight-pt-pb;
  /* a picture is never cut, so on a page it is cropped to a wide strip, under a quarter of the page (the ring stays in the middle); otherwise a tall one leaves a hole the height of itself under the headline */
- pr.style.setProperty('--npfh',Math.round(avail2*.22)+'px');pr.classList.add('npm');avail2=pr.clientHeight-pt-pb;pr.scrollTop=0;
- const R0=pr.getBoundingClientRect(),y0=R0.top+parseFloat(cs.borderTopWidth)+pt,items=[];
- [...pr.children].forEach(e=>{if(getComputedStyle(e).display==='none'||!e.offsetHeight)return;if(e.matches('.ng,.nband'))[...e.children].forEach(c=>{if(!c.hidden&&getComputedStyle(c).display!=='none'&&c.offsetHeight)items.push(c)});else items.push(e)});
- const I=items.map(e=>{const r=e.getBoundingClientRect();return{e,t:r.top-y0,b:r.bottom-y0,l:r.left,r:r.right}});
- I.forEach(i=>i.sc=npScan(i.e,y0));
- const S2=I.slice().sort((a,b)=>a.t-b.t||a.l-b.l),B=[];
- for(const i of S2){const l=B[B.length-1];if(l&&i.t<l.b-4&&l.items.every(o=>i.l>=o.r-2||i.r<=o.l+2)){l.items.push(i);l.b=Math.max(l.b,i.b)}else B.push({t:i.t,b:i.b,items:[i]})}
- const hc0=avail2-NP.JH,hcN=avail2-NP.RH-NP.JH;let L=npPlan(B,hc0,hcN);
- /* pages may give up the same share of their room so the last one isn't left nearly empty, but never at the price of a hole:
-    where stories side by side run on to the next page, their columns should stop at about the same line */
+ /* one try at a given picture height: measure every story where it sits, then plan the pages */
+ const R0=pr.getBoundingClientRect(),y0=R0.top+parseFloat(cs.borderTopWidth)+pt;
  const rag=P=>P.reduce((a,Q)=>{const c=Q.pl.filter(p=>p.e<p.i.b-.5);if(c.length<2)return a;const bt=c.map(p=>p.y+p.e-p.s),m=Math.max(...bt);return a+bt.reduce((x,v)=>x+m-v,0)},0);
- /* a page in the middle left a quarter empty looks like a mistake; the last page may run short, but not under half */
- const score=P=>rag(P)+P.slice(0,-1).reduce((a,Q,k)=>a+Math.max(0,(k?hcN:hc0)*.75-Q.used),0)+Math.max(0,hcN*.5-P[P.length-1].used);
- if(L.length>1){const n=L.length;let best=score(L);NP.bal=1;for(let m=.97;m>.54;m-=.03){const P=npPlan(B,hc0-(1-m)*hcN,hcN*m);if(P.length>n)break;const sc=score(P);if(sc<best-1){best=sc;L=P;NP.bal=m}}}NP.hc=[hc0,hcN]
+ const bot=Q=>Math.max(0,...Q.pl.map(p=>p.y+p.e-p.s));
+ const trial=fr=>{pr.style.setProperty('--npfh',Math.round(avail2*fr)+'px');pr.classList.add('npm');const av=pr.clientHeight-pt-pb;pr.scrollTop=0;const items=[];
+  [...pr.children].forEach(e=>{if(getComputedStyle(e).display==='none'||!e.offsetHeight)return;if(e.matches('.ng,.nband'))[...e.children].forEach(c=>{if(!c.hidden&&getComputedStyle(c).display!=='none'&&c.offsetHeight)items.push(c)});else items.push(e)});
+  const I=items.map(e=>{const r=e.getBoundingClientRect();return{e,t:r.top-y0,b:r.bottom-y0,l:r.left,r:r.right}});
+  I.forEach(i=>i.sc=npScan(i.e,y0));
+  const S2=I.slice().sort((a,b)=>a.t-b.t||a.l-b.l),B=[];
+  for(const i of S2){const l=B[B.length-1];if(l&&i.t<l.b-4&&l.items.every(o=>i.l>=o.r-2||i.r<=o.l+2)){l.items.push(i);l.b=Math.max(l.b,i.b)}else B.push({t:i.t,b:i.b,items:[i]})}
+  const hc0=av-NP.JH,hcN=av-NP.RH-NP.JH;
+  /* bare paper at the foot of a page in the middle looks like a mistake (measured where the print really stops); the last page may run short, but not under half.
+     Where stories side by side run on to the next page, their columns should stop at about the same line */
+  /* how much of a page carries print: columns that stop short leave bare paper under them even when the longest one reaches the foot */
+  const W0=Math.min(...I.map(i=>i.l)),W1=Math.max(...I.map(i=>i.r)),ink=(Q,hc)=>Q.pl.reduce((a,p)=>a+(p.i.r-p.i.l)*(p.e-p.s),0)/((W1-W0)*hc);
+  const score=P=>{const e=bot(P[P.length-1]);return rag(P)+P.slice(0,-1).reduce((a,Q,k)=>{const hc=k?hcN:hc0;return a+2*Math.max(0,hc*.85-bot(Q))+2*hc*Math.max(0,.78-ink(Q,hc))},0)+Math.max(0,hcN*.5-e)+2*Math.max(0,hcN*.3-e)};
+  let L=npPlan(B,hc0,hcN),best=score(L),bal=1;
+  /* pages may give up the same share of their room so the last one isn't left nearly empty, but only where that costs less than the holes it makes */
+  if(L.length>1){const n=L.length;for(let m=.97;m>.54;m-=.03){const P=npPlan(B,hc0-(1-m)*hcN,hcN*m);if(P.length>n)break;const sc=score(P);if(sc<best-1){best=sc;L=P;bal=m}}}
+  return{fr,L,I,hc0,hcN,bal,ink,sc:best+(.22-fr)*av*.8+L.length*hcN*.2}};
+ /* copy fitting, as an editor does it: if a page ends up nearly empty or holed, the pictures are cropped a little flatter and the pages are planned again */
+ let T=trial(.22);NP.tr=[];const note=X=>NP.tr.push(X.fr+': '+X.L.map((Q,k)=>Math.round(100*bot(Q)/(k?X.hcN:X.hc0))+'/'+Math.round(100*X.ink(Q,k?X.hcN:X.hc0))).join(' ')+' sc '+Math.round(X.sc));note(T);
+ for(const fr of [.18,.14]){if(T.L.length<2)break;const ok=T.L.slice(0,-1).every((Q,k)=>bot(Q)>=(k?T.hcN:T.hc0)*.85)&&bot(T.L[T.L.length-1])>=T.hcN*.5;if(ok)break;const U=trial(fr);note(U);if(U.sc<T.sc-1)T=U}
+ if(pr.style.getPropertyValue('--npfh')!==Math.round(avail2*T.fr)+'px')T=trial(T.fr);
+ avail2=pr.clientHeight-pt-pb;const I=T.I,L=T.L,hc0=T.hc0,hcN=T.hcN;NP.bal=T.bal;NP.fr=T.fr;NP.hc=[hc0,hcN]
  done();
- if(L.length<2){pg.hidden=true;pr.classList.remove('npm');return}
+ /* two pages with the second under half full: one sheet that scrolls a little reads better than a page turned for a few lines */
+ if(L.length<2||(L.length===2&&bot(L[1])<hcN*.5)){pg.hidden=true;pr.classList.remove('npm');return}
  NP.L=L;NP.n=L.length;NP.it=I;NP.on=true;pr.classList.add('npd');
  const rh=document.createElement('div');rh.className='prh';rh.setAttribute('aria-hidden','true');const jm=document.createElement('div');jm.className='pjmp';pr.append(rh,jm);
  const np=pr.querySelector('.npg');if(np)np.textContent=`Page A${NP.n}`;
- npShow(Math.round(keep*(NP.n-1)))};
+ npShow(Math.round(keep*(NP.n-1)));npHandPre()};
 window.npFit=npFit;
 if(document.fonts)['16px "PT Serif"','italic 16px "PT Serif"','700 16px "PT Serif"','400 30px "Old Standard TT"','700 30px "Old Standard TT"','italic 16px "Old Standard TT"','60px "UnifrakturMaguntia"','500 13px "Libre Franklin"','700 13px "Libre Franklin"'].forEach(f=>document.fonts.load(f).catch(()=>{}));
-/* turning: the page lifts at its right edge and swings over its left edge toward the reader, as the sheet in the footage does; the eye sits at the page's middle, 55 cm away */
-const npEye=()=>55*Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48));
 const npCopy=src=>{const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.inert=true;return c};
 const npRun=(ms,f,done)=>{const a={},t0=performance.now();const fin=()=>{if(a.done)return;a.done=1;cancelAnimationFrame(a.raf);if(NP.anim===a)NP.anim=null;done&&done()};
  const step=n=>{if(a.done)return;const t=Math.min(1,(n-t0)/ms);f(t);if(t<1)a.raf=requestAnimationFrame(step);else fin()};a.finish=()=>{if(a.done)return;f(1);fin()};NP.anim=a;a.raf=requestAnimationFrame(step);return a};
-const npTurn=d=>{if(!NP.on)return;if(NP.anim)NP.anim.finish();const k2=NP.k+d;if(k2<0||k2>=NP.n)return;
+/* turning, the same way the terms pages turn (pages.html): a right hand reaches in from the lower right, pinches the bottom edge near the right corner
+   (fingers on the face, thumb tucked behind it), peels the corner up and to the left, pushes the flap with its fingertips and lets it go. The sheet
+   folds flat along the line halfway between the pinched point and where that point is now, and lands face down over its left edge.
+   45 frames of a right hand rendered in 3D, lit from the top left like the room, its shadow baked in; each row: time, width, height and the index
+   fingertip (the anchor) in px at 32 px per cm.
+   Hand mesh: WebXR generic hand, @webxr-input-profiles/assets 1.0.19, MIT License, Copyright (c) 2019 Amazon */
+const NHF=[[0,675,936,59.4,63],[0.04,683,950,55.2,57.8],[0.08,699,975,52.7,53.8],[0.12,704,986,49.8,52.7],[0.135,707,987,50.6,50.4],[0.15,710,1007,48.9,63.5],[0.165,716,1018,50.4,77.8],[0.18,718,1023,49.5,88.5],[0.195,718,1023,48.8,90.4],[0.21,719,1027,48.6,90.5],[0.225,720,1030,48.5,89.7],[0.24,720,1031,48.6,90],[0.255,719,1032,48.7,88.8],[0.27,719,1034,50.1,87.9],[0.285,719,1037,51,88.3],[0.3,718,1039,50.2,85.7],[0.315,715,1027,47.9,75.1],[0.33,713,1010,46.8,59.9],[0.345,708,1000,42.6,51.2],[0.36,706,1001,40.9,52.2],[0.375,706,1001,41,51.3],[0.39,705,1001,40.3,50.5],[0.405,705,1001,40.6,49.7],[0.42,710,1002,45.9,49.8],[0.435,713,1002,49.2,48.9],[0.45,715,1003,51.4,48.9],[0.465,718,1004,54.5,48.9],[0.48,732,1010,68.9,54.5],[0.495,722,1026,91.5,70.6],[0.51,703,1037,113.9,81.7],[0.525,698,1039,119.1,83.3],[0.54,700,1040,119.9,84.1],[0.555,700,1039,117.1,82.7],[0.57,701,1042,116.2,85.3],[0.585,700,1042,114.5,85.2],[0.6,712,1038,107.2,82.2],[0.615,732,1028,93.8,74.1],[0.64,721,1008,68.4,59],[0.67,699,994,51.3,51.8],[0.7,697,1000,51.7,61.3],[0.74,694,993,52.5,61.5],[0.78,687,978,53.9,62.6],[0.83,681,963,56.4,64],[0.88,679,956,57.9,63.4],[0.94,669,935,58.9,62.8]];
+/* where the fingertip is: 'a' = cm from the pinched point on the bottom edge, 'o' = cm from the lifted corner, 'r' = cm from the previous key (y up) */
+const NHK=[[0,'a',10,-13],[.12,'a',3.6,-2.6],[.19,'o',.4,1.7],[.23,'o',0,2.2],[.29,'o',-.1,1.6],[.36,'o',-.4,-.6],[.46,'o',-.6,-.9],[.52,'o',-.7,-1.2],[.58,'r',.4,1.2],[.7,'a',2.5,6],[.84,'a',8,-6],[1,'a',13,-16]];
+const nsst=x=>x<=0?0:x>=1?1:x*x*(3-2*x),nmix=(a,b,u)=>a+(b-a)*u,nseg=(t,a,b)=>t<=a?0:t>=b?1:(t-a)/(b-a),NBLEND=!!(window.CSS&&CSS.supports&&CSS.supports('mix-blend-mode','plus-lighter'));
+let NHD=null;
+const npHandPre=()=>{if(NHD||RM||(navigator.connection&&navigator.connection.saveData))return;NHD=document.createElement('div');NHD.className='nhand';NHD.setAttribute('aria-hidden','true');
+ NHD.innerHTML=NHF.map((f,i)=>`<img alt="" src="tex/hand/hand-${String(i).padStart(2,'0')}.webp" width="${f[1]}" height="${f[2]}" style="left:${-f[3]}px;top:${-f[4]}px" draggable="false">`).join('');
+ document.body.append(NHD);NHD.im=[...NHD.children];NHD.on=[];Promise.all(NHD.im.map(i=>i.decode())).then(()=>{NHD.ok=1},()=>{})};
+const npHandHide=()=>{if(!NHD)return;NHD.style.visibility='hidden';NHD.on.forEach(m=>m.style.opacity=0);NHD.on=[]};
+/* the pose for time t with the fingertip at X,Y; halfway between two rendered poses the frames cross-fade (plus-lighter adds them exactly) */
+const npHandShow=(t,X,Y,k)=>{const F=NHF;let i=0;while(i<F.length-1&&F[i+1][0]<=t)i++;const j=Math.min(i+1,F.length-1),u=j>i?Math.min(1,Math.max(0,(t-F[i][0])/(F[j][0]-F[i][0]))):0;
+ if(Y-Math.max(F[i][4],F[j][4])*k>=innerHeight||X-Math.max(F[i][3],F[j][3])*k>=innerWidth){npHandHide();return}
+ const v=nsst((u-.3)/.4),nw=new Map();if(NBLEND&&v>0&&v<1){nw.set(NHD.im[i],1-v);nw.set(NHD.im[j],v)}else nw.set(NHD.im[v<.5?i:j],1);
+ NHD.on.forEach(m=>{if(!nw.has(m))m.style.opacity=0});nw.forEach((o,m)=>m.style.opacity=o.toFixed(3));NHD.on=[...nw.keys()];
+ NHD.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${k.toFixed(4)})`;NHD.style.visibility='visible'};
+const npMkOv=src=>{const F=$('#pfr'),pr=$('#ppr'),W=pr.offsetWidth,H=pr.offsetHeight,ov=document.createElement('div');ov.className='npov';ov.setAttribute('aria-hidden','true');
+ ov.style.cssText=`left:${pr.offsetLeft}px;top:${pr.offsetTop}px;width:${W}px;height:${H}px`;
+ ov.innerHTML=`<div class="npov-cl"><i class="npov-cs"></i></div><div class="npov-fr"><i class="npov-fs"></i></div><div class="npov-bw"><div class="npov-bk" style="width:${W}px;height:${H}px"><div class="paper"></div><i class="npov-bs"></i></div></div>`;
+ const gh=src.cloneNode(true);gh.classList.add('npgh');ov.querySelector('.npov-bk>.paper').append(gh);ov.querySelector('.npov-fr').prepend(src);F.append(ov);
+ const q=c=>ov.querySelector(c),o={ov,W,H,fr:q('.npov-fr'),len:2*(W+H),cs:q('.npov-cs'),fs:q('.npov-fs'),bw:q('.npov-bw'),bk:q('.npov-bk'),bs:q('.npov-bs')};
+ [o.cs,o.fs,o.bs].forEach(x=>x.style.width=o.len+'px');npFold(o,[0,H],[0,H]);return o};
+const npFold=(o,G,P)=>{const {W,H}=o;let nx=P[0]-G[0],ny=P[1]-G[1];const L=Math.hypot(nx,ny);
+ if(L<.6){o.fr.style.clipPath='none';o.bw.style.visibility='hidden';o.cs.style.opacity=0;o.fs.style.opacity=0;return}
+ nx/=L;ny/=L;const mx=(G[0]+P[0])/2,my=(G[1]+P[1])/2,c=mx*nx+my*ny,R=[[0,0],[W,0],[W,H],[0,H]];
+ const half=sg=>{const q=[];for(let i=0;i<4;i++){const A=R[i],B=R[(i+1)%4],da=sg*(A[0]*nx+A[1]*ny-c),db=sg*(B[0]*nx+B[1]*ny-c);if(da>=0)q.push(A);if((da>=0)!==(db>=0)){const t=da/(da-db);q.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}}
+  return q.length>2?`polygon(${q.map(v=>v[0].toFixed(1)+'px '+v[1].toFixed(1)+'px').join(',')})`:'polygon(0 0,0 0,0 0)'};
+ o.fr.style.clipPath=half(1);o.bk.style.clipPath=half(-1);
+ o.bk.style.transform=`matrix(${1-2*nx*nx},${-2*nx*ny},${-2*nx*ny},${1-2*ny*ny},${2*c*nx},${2*c*ny})`;o.bw.style.visibility='';
+ const th=Math.atan2(nx,-ny)*180/Math.PI,base=`translate(${mx.toFixed(1)}px,${my.toFixed(1)}px) rotate(${th.toFixed(2)}deg) translate(${-o.len/2}px,`;
+ o.cs.style.transform=base+'0)';o.bs.style.transform=base+'0)';o.fs.style.transform=base+'-48px)';
+ const z=Math.min(1,L/70);o.cs.style.opacity=z;o.fs.style.opacity=z;o.bs.style.opacity=.55+.45*z};
+const npStop=()=>{if(NP.anim)NP.anim.finish();$$('#pfr>.npov').forEach(x=>x.remove());npHandHide()};
+/* the corner's path: still while the fingers pinch, a short peel, the push up and to the left, then the page swings over its left edge by itself.
+   While it swings the fold turns upright, as a page turning on its spine keeps its height, and it lands flat at t=.9, face down beside the sheet */
+const npPath=(t,gx,H,s)=>{if(t<.23)return[gx,H];if(t<.3){const u=nsst((t-.23)/.07);return[gx-.3*s*u,H-.8*s*u]}
+ if(t<.5){const u=nsst((t-.3)/.2);return[gx-nmix(.3,7,u)*s,H-nmix(.8,11,u)*s]}
+ const v=Math.min(1,(t-.5)/.4),u=v<.5?2*v*v:1-2*(1-v)*(1-v),x0=gx-7*s,y0=H-11*s;return[nmix(x0,-gx,u),nmix(y0,H,1-(1-u)*(1-u))]};
+/* how=='swipe': the reader's own finger did the pinch, so no hand is drawn and the turn starts at the peel */
+const npTurn=(d,how)=>{if(!NP.on)return;npStop();const k2=NP.k+d;if(k2<0||k2>=NP.n)return;
  if(RM){npShow(k2);return}
  const pr=$('#ppr'),F=$('#pfr');F.classList.add('rd');
- let src;if(d>0){src=npCopy(pr);npShow(k2)}else{npShow(k2);src=npCopy(pr);npShow(k2+1)}
- const ov=document.createElement('div');ov.className='pturn';ov.setAttribute('aria-hidden','true');
- ov.innerHTML='<div class="ptf"><i class="ptsh"></i></div><div class="ptb"><div class="paper"></div><i class="ptsh"></i></div>';
- ov.firstChild.prepend(src);const gh=src.cloneNode(true);gh.className='ptgh';ov.querySelector('.ptb>.paper').append(gh);
- const cs=document.createElement('i');cs.className='npcs';F.append(cs,ov);F.style.perspective=npEye().toFixed(0)+'px';
- const W=pr.offsetWidth,shF=ov.querySelector('.ptf .ptsh'),shB=ov.querySelector('.ptb .ptsh');
- const ang=t=>d>0?180*(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2):180*(1-(1-Math.pow(1-t,3)));
- const draw=t=>{const a=ang(t),r=a*Math.PI/180,sn=Math.sin(r);ov.style.transform=`rotateY(${(-a).toFixed(2)}deg)`;
-  shF.style.opacity=(a<90?sn:0).toFixed(3);shB.style.opacity=(a>90?sn:0).toFixed(3);
-  cs.style.width=(W*.55*Math.max(0,Math.cos(r)>0?sn:sn*.5)).toFixed(1)+'px';cs.style.opacity=(sn*(a<90?1:.6)).toFixed(3);
-  ov.style.opacity=a>120?(1-(a-120)/60).toFixed(3):'1'};
- draw(0);npRun(d>0?950:820,draw,()=>{ov.remove();cs.remove();F.style.perspective='';F.classList.remove('rd');if(d<0)npShow(k2)})};
+ if(d>0){const src=npCopy(pr);npShow(k2);const o=npMkOv(src),W=o.W,H=o.H,r=pr.getBoundingClientRect(),hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+  const s=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),k=s/32,gx=hand?Math.max(W*.6,W-7*s):W*.72;
+  const Pt=t=>npPath(t,gx,H,s);
+  const kp=i=>{const q=NHK[i],p=q[1]==='a'?[gx,H]:q[1]==='o'?Pt(q[0]):kp(i-1);return[p[0]+q[2]*s,p[1]-q[3]*s]};
+  const tip=t=>{let i=0;while(i<NHK.length-2&&NHK[i+1][0]<=t)i++;const A=NHK[i],B=NHK[i+1],u=nsst((t-A[0])/(B[0]-A[0]));
+   if(A[1]==='o'&&B[1]==='o'){const p=Pt(t);return[p[0]+nmix(A[2],B[2],u)*s,p[1]-nmix(A[3],B[3],u)*s]}
+   const p=kp(i),q=kp(i+1);return[nmix(p[0],q[0],u),nmix(p[1],q[1],u)]};
+  /* the hand starts and ends fully below the screen, whatever the sheet's size */
+  const below=(t,f)=>Math.max(0,innerHeight+8-(r.top+tip(t)[1]-NHF[f][4]*k)),e0=hand?below(0,0):0,e1=hand?below(1,NHF.length-1):0,t0=hand?0:.23;
+  npRun(hand?1450:1000,tt=>{const t=t0+(1-t0)*tt;npFold(o,[gx,H],Pt(t));o.ov.style.opacity=t<.9?1:(1-nseg(t,.9,1)).toFixed(3);
+   if(!hand)return;const p=tip(t),e=e0*(1-nsst(t/.12))+e1*nsst(nseg(t,.76,1));npHandShow(t,r.left+p[0]+e*.45,r.top+p[1]+e,k)},
+   ()=>{o.ov.remove();npHandHide();F.classList.remove('rd')})}
+ else{npShow(k2);const src=npCopy(pr);npShow(k2+1);const o=npMkOv(src),W=o.W,H=o.H,s=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),gx=Math.max(W*.6,W-7*s);
+  /* back again: the same path run backwards, so the page rises from where it lay beside the sheet and its corner comes down last */
+  npRun(820,t=>{const u=1-(1-t)*(1-t);npFold(o,[gx,H],npPath(.9-.67*u,gx,H,s));o.ov.style.opacity=nseg(t,0,.12).toFixed(3)},
+   ()=>{o.ov.remove();npShow(k2);F.classList.remove('rd')})}};
 window.npTurn=npTurn;
 $('#ppg').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b&&!b.disabled)npTurn(+b.dataset.np)});
 addEventListener('keydown',e=>{if(!paperOn||!NP.on||e.target.closest('input,textarea,select,[contenteditable]'))return;
@@ -2809,7 +2882,7 @@ addEventListener('keydown',e=>{if(!paperOn||!NP.on||e.target.closest('input,text
 /* a swipe across the paper turns it: to the left for the next page, to the right for the previous one */
 {let sw=null;const pr=$('#ppr');
  pr.addEventListener('pointerdown',e=>{if(!NP.on||e.button||e.target.closest('input,a'))return;sw={x:e.clientX,y:e.clientY,id:e.pointerId}});
- pr.addEventListener('pointerup',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){NP.noClick=performance.now();npTurn(dx<0?1:-1)}});
+ pr.addEventListener('pointerup',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){NP.noClick=performance.now();npTurn(dx<0?1:-1,'swipe')}});
  pr.addEventListener('click',e=>{if(NP.noClick&&performance.now()-NP.noClick<400){e.stopPropagation();e.preventDefault()}},true);
  let due=0;new ResizeObserver(()=>{if(!paperOn||due)return;due=requestAnimationFrame(()=>{due=0;const F=$('#pfr');if(paperOn&&F.classList.contains('flat')&&!NP.anim)npFit('resize')})}).observe(pr)}
 

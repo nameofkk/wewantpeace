@@ -65,6 +65,8 @@ def main() -> None:
     js = must_sub(r'src="tex/og-\$\{SH\.i\}\.jpg"', 'src="${WWPH.og(S[SH.i])}"', js, 3, "폰 공유 미리보기 그림")
     # 신문 사진: 시안은 미리 만든 ph-<id>.png, 운영은 브라우저에서 만든 위성 하프톤
     js = must_sub(r'src="tex/ph-\$\{esc\(s\.id\.slice\(0,8\)\)\}\.png"', 'src="${esc(WWPH.ph(s))}"', js, 1, "신문 사진")
+    # 신문 장 넘기는 손 그림 45장: pages.html 과 같은 파일(frontend/public/v2/tex/hand/)을 함께 쓴다
+    js = must_sub(r'src="tex/hand/', 'src="/v2/tex/hand/', js, 1, "신문 넘기는 손 그림")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
 

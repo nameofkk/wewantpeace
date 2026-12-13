@@ -20,7 +20,12 @@ window.__fit = (rootSel) => {
       // marquees run past their edge on purpose; screen-reader-only text is never seen
       if (e.closest('.tkt,.tk,.tkw,.sr,[aria-hidden=true]')) continue;
       const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
-      if (!shown(b, cpBox(e))) continue;
+      const cb = cpBox(e); if (!shown(b, cb)) continue;
+      // the part a clip-path inset leaves showing (the newspaper shows one page of a story this way); what it cuts away is hidden on purpose
+      const vb = { left: Math.max(b.left, cb.left), right: Math.min(b.right, cb.right), top: Math.max(b.top, cb.top), bottom: Math.min(b.bottom, cb.bottom) };
+      // ...but a page edge must fall between two lines, never through one
+      if (cb.top > -1e8 || cb.bottom < 1e8) for (const n of tn) { const r = document.createRange(); r.selectNodeContents(n);
+        for (const q of r.getClientRects()) { const cut = y => q.top < y - 3 && q.bottom > y + 3; if (q.height > 1 && (cut(cb.top) || cut(cb.bottom))) { add(e, 'linecut', { at: Math.round(cut(cb.top) ? cb.top : cb.bottom) }); break } } }
       const s = getComputedStyle(e), sc = b.width / (e.offsetWidth || b.width) || 1;
       // 1) text cut by its own box
       if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && /hidden|clip/.test(s.overflowX)) add(e, s.textOverflow === 'ellipsis' ? 'ellipsis' : 'cut', { w: e.clientWidth, need: e.scrollWidth });
@@ -42,9 +47,9 @@ window.__fit = (rootSel) => {
         // pages.html: a leaf window shows one slice of a long page; text on the other leaves is hidden on purpose (cuts through text are caught by leafcut)
         if (a.classList.contains('win') && document.documentElement.classList.contains('paged')) { const ab = a.getBoundingClientRect(); if (b.left >= ab.left - 2 && b.right <= ab.right + 2) break }
         if (/hidden|clip/.test(as.overflowX + as.overflowY)) { const ab = a.getBoundingClientRect(), t = 1.5 * sc;
-          if ((/hidden|clip/.test(as.overflowX) && (b.left < ab.left - t || b.right > ab.right + t)) || (/hidden|clip/.test(as.overflowY) && (b.top < ab.top - t || b.bottom > ab.bottom + t))) {
+          if ((/hidden|clip/.test(as.overflowX) && (vb.left < ab.left - t || vb.right > ab.right + t)) || (/hidden|clip/.test(as.overflowY) && (vb.top < ab.top - t || vb.bottom > ab.bottom + t))) {
             // a scrolled-away row inside a scroll box is fine; only flag boxes that do not scroll
-            add(e, 'clipped', { by: name(a), over: Math.round(Math.max(ab.left - b.left, b.right - ab.right, ab.top - b.top, b.bottom - ab.bottom) / sc) }); break }
+            add(e, 'clipped', { by: name(a), over: Math.round(Math.max(ab.left - vb.left, vb.right - ab.right, ab.top - vb.top, vb.bottom - ab.bottom) / sc) }); break }
         }
         if (/auto|scroll/.test(as.overflowX) && a.scrollWidth > a.clientWidth + 2) { add(a, 'hscroll', { w: a.clientWidth, need: a.scrollWidth }); break }
         if (/auto|scroll/.test(as.overflowY)) break;
