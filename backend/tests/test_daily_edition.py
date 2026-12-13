@@ -426,3 +426,16 @@ async def test_extras_with_real_rank_api(db, monkeypatch):
     monkeypatch.setattr(tr, "build_rank", fake_build)
     got = await X.rank_table(db, NOW)
     assert got == {"UA": {"rank": 2, "rank_30d_ago": 5, "rank_change": 3, "direction": "worse"}}
+
+
+# ── 예약 등록 ────────────────────────────────────────────────────────────────
+
+def test_daily_edition_is_scheduled_every_day():
+    from celery.schedules import crontab
+    from worker.celery_app import app as celery_app
+    import worker.tasks  # noqa: F401 — 작업 등록
+
+    s = celery_app.conf.beat_schedule
+    assert s["daily-edition-send-ko"]["schedule"] == crontab(minute=0, hour=22) and s["daily-edition-send-ko"]["args"] == ["ko"]
+    assert s["daily-edition-send-en"]["schedule"] == crontab(minute=0, hour=11) and s["daily-edition-send-en"]["args"] == ["en"]
+    assert s["daily-edition-send-ko"]["task"] in celery_app.tasks
