@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
-const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
+const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
 const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api').split(',');
@@ -118,6 +118,26 @@ fs.mkdirSync(OUT, { recursive: true });
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
       await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}.png`) });
+      // 휴대폰 벽은 장으로 나뉩니다: 장마다 글자 검사, 장 밖으로 넘쳐 잘리는 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다
+      if (['board', 'console', 'shelf'].includes(v)) {
+        const id = { board: 'wBoard', console: 'wCons', shelf: 'wShelf' }[v];
+        const n = await p.evaluate(id => { const st = window.__pgw && window.__pgw.WS.get(document.getElementById(id)); return st && st.P ? st.P.length : 1 }, id);
+        for (let k = 0; k < n && n > 1; k++) {
+          if (k) { await p.evaluate(id => document.querySelector('#' + id + '>.pgw [data-pg="1"]').click(), id); await p.waitForTimeout(450) }
+          const pk = await p.evaluate(([id, k, n]) => {
+            const W = document.getElementById(id), out = [], el = '#' + id + ' page ' + (k + 1) + '/' + n;
+            const top = W.querySelector(':scope>.whead').getBoundingClientRect().bottom, pgt = W.querySelector(':scope>.pgw').getBoundingClientRect().top;
+            let bot = top;
+            for (const e of W.children) { if (e.matches('.pgw,.whead') || e.classList.contains('pgx') || /absolute|fixed/.test(getComputedStyle(e).position)) continue; const r = e.getBoundingClientRect(); if (r.height) bot = Math.max(bot, r.bottom) }
+            const fill = (bot - top) / (pgt - top), o = W.scrollHeight - W.clientHeight;
+            if (fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
+            if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the page' });
+            return out }, [id, k, n]);
+          const r = k ? (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis') : [];
+          rep[sz + ' ' + v + ' page ' + (k + 1) + '/' + n] = r.concat(pk);
+          if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-p${k + 1}.png`) });
+        }
+      }
       // 요금제는 연간·평생 탭에서 문구와 버튼이 바뀌므로 그것도 봅니다
       if (v === 'plans') {
         for (const bb of ['y', 'l']) {

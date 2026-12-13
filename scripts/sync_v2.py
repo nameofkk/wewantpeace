@@ -10,6 +10,9 @@
                                window.__wwpBoot(root) 를 부르면 root 안에 화면을 그리고 시작한다.
                                데이터는 부르기 전에 window.WWP 에 넣어 둔다 (frontend/lib/v2/brief.ts).
   frontend/public/v2/tex/      지구 텍스처 (시안이 실제로 쓰는 것만)
+  frontend/public/v2/pages.html 캐빈 밖 페이지 시안(design/prototype/pages.html) 그대로 — 이슈·나라·설정·알림함·약관 등.
+                               캐빈에서 넘어오면 그 화면의 데이터(sessionStorage wwp-brief)를 쓰고,
+                               주소로 바로 열면 예시 데이터(data.js = data.sample.js)를 쓴다.
 
 시안이 바뀌어 아래 치환 지점을 못 찾으면 멈춘다 — 조용히 잘못 만들지 않도록.
 
@@ -72,6 +75,8 @@ def main() -> None:
     js = must_sub(r'src="tex/letter/', 'src="/v2/tex/letter/', js, 5, "편지 그림")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
+    # 캐빈 밖 페이지(이슈·나라·설정·알림함·약관): 시안은 옆의 pages.html, 운영 미리보기는 /v2/pages.html
+    js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 12, "페이지 시안 링크(스크립트)")
 
     # ── 화면 뼈대: 본문에서 title·meta·link·style·script 를 뺀 나머지 ────────
     markup = body
@@ -83,6 +88,7 @@ def main() -> None:
     markup = markup.strip()
     if "tex/" in markup:
         sys.exit("[sync_v2] 화면 뼈대에 tex/ 경로가 남아 있습니다.")
+    markup = must_sub(r'href="pages\.html#', 'href="/v2/pages.html#', markup, 5, "페이지 시안 링크(화면 뼈대)")
 
     fonts = re.findall(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)"', html)
 
@@ -103,6 +109,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "app.css").write_text(banner + css, encoding="utf-8")
     (OUT / "app.js").write_text(app_js, encoding="utf-8")
+
+    # 캐빈 밖 페이지 시안: 검색에 나오지 않게 하고, 텍스처는 같은 /v2/tex/ 를 함께 쓴다 (상대 경로 tex/ 그대로)
+    pages = (SRC.parent / "pages.html").read_text(encoding="utf-8")
+    pages = must_sub(r'<meta name="viewport"', '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"', pages, 1, "페이지 시안 검색 제외")
+    (OUT / "pages.html").write_text(pages, encoding="utf-8")
+    shutil.copyfile(SRC.parent / "data.sample.js", OUT / "data.js")
 
     if TEX_SRC:
         (OUT / "tex").mkdir(exist_ok=True)

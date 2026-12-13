@@ -764,6 +764,8 @@ body.reading .hud{display:none!important}
 #card.on{opacity:1;visibility:visible;transition:opacity var(--t)}
 #card .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);color:var(--dim)}
 #card .pl{font-size:12.5px;color:var(--dim);padding-right:40px}
+#card .pl a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+#card .pl a:hover{color:var(--ink);text-decoration-color:currentColor}
 #card h3{font:400 23px/1.15 var(--head);margin:6px 30px 8px 0}
 #card p{margin:0 0 10px;color:var(--dim);font-size:14px}
 .cmeta{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}
@@ -1158,9 +1160,10 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 #list .cons .pn,#list .cons .pb{overflow:visible}
 
 /* phones and narrow panes: the same cabin, with each wall sized to the screen */
-.wall.m{display:flex!important;flex-direction:column;gap:12px;padding:14px;overflow:auto;overscroll-behavior:contain;border-radius:16px}
+.wall.m{display:flex!important;flex-direction:column;gap:10px;padding:12px;overflow:auto;overscroll-behavior:contain;border-radius:16px}
 .wall.m>*{flex:none}
 .wall.m .pn,.wall.m .pb{overflow:visible}
+.wall.m .it{padding:8px 0}
 .wall.m .whead h2{font-size:25px}
 .wall.m .whead{padding:0 4px}
 .wall.m .lamp,.wall.m .lamps{margin-left:0}
@@ -1182,7 +1185,21 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m.pgd{overflow:hidden}
 .pn.pgc .flt{display:none}
 .pn.pgnf>.pf:not(.pgf){display:none}
-.pn.pgc>.ph b::after{content:", continued";font-weight:400;color:var(--faint)}
+.pn.pgc>.ph b::after,.plc.pgc>b::after{content:", continued";font-weight:400;color:var(--faint)}
+/* on a phone wall a page has room for little: the search folds into a round key at the head of the chips (it opens across the row when tapped
+   or while it holds words), and a continued panel keeps only its name */
+.wall.m .flt{flex-wrap:nowrap;padding:10px 16px 4px}
+.wall.m .flt>*{flex:none}
+/* the four chips do not fit across a phone, so there they become one picker that opens the phone's own list */
+.fsel{display:none}
+.wall.m .flt .chip{display:none}
+.wall.m .fsel{display:block;height:30px;padding:0 30px 0 13px;border:1px solid var(--line2);border-radius:999px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23f2f0ea' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") right 11px center/12px no-repeat;color:var(--bg);font:500 13px var(--ui);-webkit-appearance:none;appearance:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.25)}
+.wall.m .flt .q:focus~.fsel,.wall.m .flt .q:not(:placeholder-shown)~.fsel{display:none}
+.wall.m .flt .q{flex:0 0 32px;width:32px;height:30px;padding:0 0 0 30px;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23434a52' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6'/%3E%3Cpath d='m10.3 10.3 3.6 3.6'/%3E%3C/svg%3E") 8px 50%/15px no-repeat;transition:flex-basis .22s cubic-bezier(.2,.7,.2,1)}
+.wall.m .flt .q::placeholder{color:transparent}
+.wall.m .flt .q:focus,.wall.m .flt .q:not(:placeholder-shown){flex-basis:100%;padding-right:10px}
+.wall.m .flt .q:focus::placeholder{color:var(--faint)}
+.wall.m .pn.pgc>.ph>span{display:none}
 .pgin{animation:pgIn .24s cubic-bezier(.2,.7,.2,1)}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
@@ -1622,6 +1639,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .cons.m>.vel{display:none}
 .shelf.m.hw{padding:14px 30px}
 .shelf.m.hw .plank{display:none}
+/* on a phone the shelf's name sits close over the first device, so a laptop and a phone share the first page */
+.shelf.m.hw .whead{margin:0 0 4px}
 .shelf.m.hw .dv{padding-bottom:16px;margin-bottom:6px;background:linear-gradient(180deg,transparent calc(100% - 16px),#fdfdfd calc(100% - 16px),#c4c9ce calc(100% - 13px),#8f959c calc(100% - 9px),#3a3f45 calc(100% - 8px),#2a2e33 100%)}
 .shelf.m.hw .dv::after{bottom:9px}
 .shelf.m.hw .plc{margin-top:10px}
@@ -2459,7 +2478,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, 20 alerts a day, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
-  <nav class="hleg" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/account-deletion">Delete your account</a></nav>
+  <nav class="hleg" aria-label="Legal"><a href="pages.html#terms">Terms</a><a href="pages.html#privacy">Privacy</a><a href="pages.html#refund">Refunds</a><a href="pages.html#deletion">Delete your account</a></nav>
   <p class="hrep"><button type="button" id="inRe">Replay the opening</button></p>
   <details class="hbiz"><summary>Business details</summary><p>도핑연구소 (Dopinglab) · Representative <span class="bl">to be added</span> · Business registration <span class="bl">to be added</span> · Mail-order sales report <span class="bl">number and office</span> · Address <span class="bl">to be added</span> · Phone <span class="bl">to be added</span> · Email <span class="bl">contact address</span> · Hosting: Railway Corporation</p></details>
  </section>
@@ -2542,7 +2561,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div class="ov" id="fbOv" role="dialog" aria-labelledby="fbH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="fbC"></div></div></div>
 <div class="ov" id="buyOv" role="dialog" aria-labelledby="byH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="byC"></div></div></div>
 <div id="toast" aria-live="polite"></div>
-<div id="ckb" role="region" aria-label="Cookies" hidden><b>Cookies</b><p>We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p><div class="ckr"><button type="button" data-ck="no">Reject</button><button type="button" data-ck="yes">Accept</button></div></div>
+<div id="ckb" role="region" aria-label="Cookies" hidden><b>Cookies</b><p>We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold. <a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a></p><div class="ckr"><button type="button" data-ck="no">Reject</button><button type="button" data-ck="yes">Accept</button></div></div>
 
 <div id="tab" role="dialog" aria-modal="true" aria-label="Account"><div class="tdim"></div><div id="tHold"><div class="tsc" id="tSc"><div class="tdev" id="tDev"><div id="tGlass"><i class="trefl"></i></div></div><svg class="tdeco" id="tDeco" aria-hidden="true"></svg><svg class="hand" id="hL" aria-hidden="true"></svg><svg class="hand" id="hR" aria-hidden="true"></svg></div></div></div>
 
@@ -2561,7 +2580,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="whead"><h2>Board</h2><div class="m"><span>Today, <b id="bDate"></b></span><span>Updated <b class="num ago" data-t="cap">3 min</b> ago</span><span><b class="num" id="bChecked"></b> stories checked</span></div><span class="lamp"><span class="dot live" aria-hidden="true"></span>Live</span></div>
   <div class="tkr"><b><span class="led2 on" aria-hidden="true"></span>Incoming</b><div class="tkw"><div class="tk" id="tk"></div></div></div>
   <div class="pn brief"><div class="ph"><b>What changed today</b><span id="bCount"></span></div>
-   <div class="flt" role="group" aria-label="Filter"><input class="q" id="q" type="search" placeholder="Search places or topics" aria-label="Search the brief" autocomplete="off"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="worse" aria-pressed="false">Getting worse</button><button class="chip" data-f="ease" aria-pressed="false">Easing</button><button class="chip" data-f="u" aria-pressed="false">Unconfirmed</button></div>
+   <div class="flt" role="group" aria-label="Filter"><input class="q" id="q" type="search" placeholder="Search places or topics" aria-label="Search the brief" autocomplete="off"><select class="fsel" id="fSel" aria-label="Show"><option value="all">All</option><option value="worse">Getting worse</option><option value="ease">Easing</option><option value="u">Unconfirmed</option></select><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="worse" aria-pressed="false">Getting worse</button><button class="chip" data-f="ease" aria-pressed="false">Easing</button><button class="chip" data-f="u" aria-pressed="false">Unconfirmed</button></div>
    <div class="pb" id="brief"><div class="empty">Loading the brief</div></div><div class="pf"><a href="#list">Read the whole brief in today's paper</a></div></div>
   <div class="pn bFol"><div class="ph"><b>Following</b><span class="num" id="fCount"></span></div><div class="pb" id="follow"></div><div class="pf" id="fNote">Lines show 7 days; 30-day lines come with Pro.</div></div>
   <div class="pn bRk"><div class="ph"><b><span class="lbl-l">Most verified reporting</span><span class="lbl-s">Most verified</span></b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
@@ -2608,6 +2627,10 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <script>
 {
 const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* the pages outside the cabin (one story or one country on its own page, settings, the alerts inbox, the legal pages) are drafted in pages.html beside this file; /v2 points the same links at its own copy */
+const PG=(k,a)=>'pages.html#'+k+(a!=null?'/'+encodeURIComponent(a):'');
+/* going there takes today's stories and the signed-in plan along, so the page opens on the same story and the same account */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="pages.html#"]');if(!a)return;try{sessionStorage.setItem('wwp-brief',JSON.stringify(D));sessionStorage.setItem('wwp-who',JSON.stringify({plan:AU.user?(AU.plan||'free'):'out'}))}catch(x){}},true);
 /* MATERIALS. Every surface gets a material, a light and an age (README, design rule).
    Small textures are painted once and handed to CSS as --tx-*; the cabin's 3D panels use the same painters.
    Wear always has a cause: hands at switch tips and card edges, tools around fasteners, lint along seams and vents,
@@ -2763,7 +2786,8 @@ const drawBrief=()=>{const B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAI
  +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
 drawBrief();
 $('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();drawBrief();tickAll()});
-$('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawBrief();tickAll()});
+$('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#fSel').value=flt;drawBrief();tickAll()});
+$('#fSel').addEventListener('change',e=>{const b=$('.flt .chip[data-f="'+e.target.value+'"]');if(b)b.click()});
 /* following */
 const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=lim>50?`${fol.length} followed, ${PLN()}`:`${fol.length} of ${lim} on ${PLN()}`;
  $('#follow').innerHTML=(fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver),r=D.rank.find(x=>x.cc===c);return`<div class="row3${c===fNew?' new':''}" data-cc="${c}"><span class="fn">${esc(NM[c])}${RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s?agoTxt(s.t)+' ago':''}</span>${spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(NM[c])}" title="Unfollow"></button><small>${s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any country. Follow up to ${lim>50?'as many as you like':lim} on ${PLN()}.</div>`)
@@ -3090,11 +3114,11 @@ const PERK={free:['Follow 2 countries','Up to 5 alerts a day','7 days of history
 const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
  if(st===0)return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.plan?PNM[AU.plan]+' plan':'Free plan'}</b><ul>${PERK[AU.plan||'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  if(st==='gone')return`<b>Changed your mind later?</b>You can make a new account with the same email at any time.`;
- return`<b>Other ways</b><ul><li><a href="#console">Turn alerts off</a> and keep the account</li><li><a href="/account-deletion" target="_blank" rel="noopener">Ask us by email</a> to delete it</li></ul>`};
+ return`<b>Other ways</b><ul><li><a href="#console">Turn alerts off</a> and keep the account</li><li><a href="pages.html#deletion" target="_blank" rel="noopener">Ask us by email</a> to delete it</li></ul>`};
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
  if(st==='del1'){
   const sub=p&&so?`<div class="dsub warn"><span><b>Cancel ${pn} in ${so[0]} first</b>Deleting your account doesn't stop ${so[0]} from billing you. It renews on ${ren}.</span><a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Open ${so[1]}</a></div>`
-   :p&&!AU.cancel?`<div class="dsub"><span><b>Your ${pn} plan ends with your account</b>We cancel it for you, so the ${ren} renewal isn't charged. Paid in the last 7 days? You can still ask for a refund. <a href="/refund" target="_blank" rel="noopener">Refunds</a></span></div>`
+   :p&&!AU.cancel?`<div class="dsub"><span><b>Your ${pn} plan ends with your account</b>We cancel it for you, so the ${ren} renewal isn't charged. Paid in the last 7 days? You can still ask for a refund. <a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a></span></div>`
    :`<div class="dsub"><span>${p?`Your ${pn} plan is already cancelled, so nothing more is charged.`:'You have no paid plan, so there is nothing else to cancel.'}</span></div>`;
   return`<h3>Delete your account?</h3><p>This deletes <b>${em}</b> on the web and in the app. You can't undo it.</p><div class="dgrid"><div class="dbox"><b>Deleted right away</b><ul><li>Email, nickname and birth year</li><li>Your sign-in</li><li>Countries, alerts and device tokens</li><li>Consent records</li></ul></div><div class="dbox kp"><b>Kept, as the law requires</b><ul><li><span>Payment records</span><span class="num">5 years</span></li><li><span>Complaint records</span><span class="num">3 years</span></li><li><span>Abuse prevention</span><span class="num">1 year</span></li></ul></div></div><p class="legal">Sources you suggested and mistakes you reported stay on their stories, credited to "a deleted account" instead of your name.</p>${sub}<div class="tact"><button type="button" class="tlink" data-akeep>Keep my account</button><button type="button" class="tbtn danger" data-anext>Continue</button></div>`}
  if(st==='del2'){const pw=!AU.prov;
@@ -3105,7 +3129,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div></div><nav class="aleg" aria-label="Legal"><a href="/terms" target="_blank" rel="noopener">Terms</a><a href="/privacy" target="_blank" rel="noopener">Privacy</a><a href="/refund" target="_blank" rel="noopener">Refunds</a><a href="/account-deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, countries and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Legal"><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, countries and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
@@ -3114,7 +3138,7 @@ const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU
  let h='';
  if(ac)h=acMain(st);
  else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 countries and 5 alerts a day, free. No card.':'Log in to get your countries and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld2" id="tForm" novalidate><div class="fi"><label for="tEmail">Email</label><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" value="${esc(AU.email)}"></div><div class="fi"><label for="tPw">Password${m==='signup'?'<small>8 or more characters</small>':''}</label><span class="pw"><input id="tPw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div><button class="tbtn solid" type="submit">${m==='signup'?'Create account':'Log in'}</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span><button type="button" class="tlink" data-forgot>Forgot your password?</button>'}</div>${m==='signup'?'<p class="legal">Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.</p>':''}`;
- else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="/terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>The weekly brief and news by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
+ else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="pages.html#terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="pages.html#privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>The weekly brief and news by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
  else if(st===2)h=`<h3>Pick&nbsp;up&nbsp;to&nbsp;2 countries to follow</h3><p>You hear about a verified change there, at most 5 times a day. Change them any time.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'<span class="lbl-l">Unconfirmed today</span><span class="lbl-s">Unconfirmed</span>':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
  else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Weekly brief by email<small>Monday mornings, in your language</small></span><button class="tg" role="switch" aria-checked="${!!AU.mkt}" aria-label="Weekly email" data-k="wk"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
  else if(st==='reset')h=`<h3>Reset your password</h3><p>Enter the email you log in with. We send a link to set a new password; it works for one hour.</p><form class="fld" id="tReset" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" spellcheck="false" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send the link</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot"><button type="button" class="tlink" data-back>Back to log in</button></div>`;
@@ -4571,7 +4595,7 @@ const GR={A:1,B:.62,C:.36,D:.18};
 const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest. Political lean comes once we have lean ratings.</span></div></div>`};
 const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
 const openCard=i=>{evI=-1;closePaper();cardI=i;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
- $('#cardC').innerHTML=`<div class="pl">${esc(s.place)}, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
+ $('#cardC').innerHTML=`<div class="pl"><a href="${PG('country',s.cc)}">${esc(s.place)}</a>, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><a class="tlink" href="${PG('issue',i)}">Full page</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
  $('#card').classList.add('on');placeCard()};
 const closeCard=()=>{cardI=-1;evI=-1;$('#card').classList.remove('on')};
 HK.openCard=openCard;HK.closeCard=closeCard;HK.refreshCard=()=>{if(cardI>=0)$('#cActs').firstElementChild.outerHTML=folBtn(S[cardI].cc)};
@@ -5102,6 +5126,8 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const units=bx=>{const k=kids(bx);if(bx.tagName!=='DL')return k.map(e=>[e]);const U=[];k.forEach(e=>{if(e.tagName==='DT'||!U.length)U.push([e]);else U[U.length-1].push(e)});return U};
  const hide=(it,a,b)=>it.forEach((u,k)=>u.forEach(e=>e.classList.toggle('pgx',k<a||k>b)));
  const ab=e=>{let y=0;for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return y};
+ /* a block's height with its outer margins, since a margin on a wall block takes room on the page like the block does */
+ const oh=e=>{const c=getComputedStyle(e);return e.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)};
  const span=(it,i,j)=>{let t=1e9,b=-1e9;for(let k=i;k<=j;k++)for(const e of it[k]){const y=ab(e);if(y<t)t=y;if(y+e.offsetHeight>b)b=y+e.offsetHeight}return b-t};
  const greedy=(it,av,a1=av)=>{const P=[];let i=0;while(i<it.length){const m=P.length?av:a1;let j=i;while(j+1<it.length&&span(it,i,j+1)<=m)j++;P.push([i,j]);i=j+1}return P};
  const even=(it,av,a1=av)=>{const k=greedy(it,av,a1).length;if(k<2)return greedy(it,av,a1);let lo=0,hi=av;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(greedy(it,m,a1-(av-m)).length<=k)hi=m;else lo=m}return greedy(it,hi,a1-(av-hi))};
@@ -5134,24 +5160,37 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   if(!pg){pg=document.createElement('div');pg.className='pgw';pg.setAttribute('role','group');pg.setAttribute('aria-label','Pages');
    pg.innerHTML=`<button type="button" class="pk" data-pg="-1">${IP}<span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-pg="1"><span>Next</span>${IN}</button>`;w.append(pg)}
   pg.hidden=true;if(w.scrollHeight<=w.clientHeight+1)return;pg.hidden=false;w.classList.add('pgd');
-  const cs=getComputedStyle(w),gap=parseFloat(cs.rowGap)||12,want=st.p,HD=kids(w).filter(e=>e.matches('.whead')),U=kids(w).filter(e=>!HD.includes(e));st.U=U;
+  const cs=getComputedStyle(w),gap=parseFloat(cs.rowGap)||12,want=st.p,HD=kids(w).filter(e=>e.matches('.whead')),U=kids(w).filter(e=>!HD.includes(e)&&getComputedStyle(e).display!=='none');st.U=U;
   const inner=w.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const SP=new Map();const split=c=>{if(SP.has(c))return SP.get(c);let s=null;const pb=c.matches('.pn')&&c.querySelector('.pb');
    if(pb){const bx=box(pb),it=units(bx);if(it.length>1){bx.dataset.pgbox='';const fl=c.querySelector('.flt'),pf=c.querySelector(':scope>.pf');
-    s={it,ch:c.offsetHeight-span(it,0,it.length-1),fl:fl?fl.offsetHeight+parseFloat(getComputedStyle(fl).marginTop)+parseFloat(getComputedStyle(fl).marginBottom):0,pf:pf?pf.offsetHeight:0}}}
+    const ph=c.querySelector(':scope>.ph'),h0=ph?ph.offsetHeight:0;c.classList.add('pgc');const dph=ph?h0-ph.offsetHeight:0;c.classList.remove('pgc');
+    s={it,ch:oh(c)-span(it,0,it.length-1),fl:(fl?fl.offsetHeight+parseFloat(getComputedStyle(fl).marginTop)+parseFloat(getComputedStyle(fl).marginBottom):0)+dph,pf:pf?pf.offsetHeight:0}}}
+   /* a placard on the shelf: its name stays at the top of every page, the blocks under it are what carries on */
+   else if(c.matches('.plc')){const it=kids(c).filter(e=>e.tagName!=='B').map(e=>[e]);if(it.length>1){c.dataset.pgbox='';s={it,ch:oh(c)-span(it,0,it.length-1),fl:0,pf:0}}}
    SP.set(c,s);return s};
   const plan=av=>{const P=[];let cur=[],h=0;const push=()=>{if(cur.length){P.push(cur);cur=[];h=0}};
-   for(const c of U){const hc=c.offsetHeight,g=cur.length?gap:0;
+   for(const c of U){const hc=oh(c),g=cur.length?gap:0;
     if(h+g+hc<=av){cur.push({e:c});h+=g+hc;continue}
-    const s=hc>av?split(c):null;if(!s){push();cur.push({e:c});h=hc;continue}
-    const n=s.it.length;let i=0;
-    while(i<n){const g2=cur.length?gap:0,ch=s.ch-(i>0?s.fl:0),need=k=>ch-(k<n-1?s.pf:0)+span(s.it,i,k);let j=i-1;
-     for(let k=i;k<n;k++){if(h+g2+need(k)<=av)j=k;else break}
-     if(j<i){if(cur.length){push();continue}j=i}
-     cur.push({e:c,a:i,b:j,it:s.it,cont:i>0,last:j===n-1});h+=g2+need(j);i=j+1;if(i<n)push()}}
+    /* a block is cut when it is taller than a page, or when moving it whole to the next page would leave this one less than half full */
+    const s=hc>av||cur.length&&h<av*.5?split(c):null;if(!s){push();cur.push({e:c});h=hc;continue}
+    const n=s.it.length,need=(a,b)=>s.ch-(a>0?s.fl:0)-(b<n-1?s.pf:0)+span(s.it,a,b);
+    /* the panel starts on this page when its first entry fits under what is already here, otherwise on a new one */
+    if(cur.length&&h+gap+need(0,0)>av)push();
+    /* cut it into as few pages as filling each one needs */
+    const base=cur.length?h+gap:0,cuts=(m,f)=>{const C=[];let i=0;while(i<n){const cap=C.length?m:f;let j=i;while(j+1<n&&need(i,j+1)<=cap)j++;C.push([i,j]);i=j+1}return C};
+    let C=cuts(av,av-base);
+    /* keep that many pages, and place the cuts so the emptiest of them is as full as it can be (the first page counts what already sits above the panel) */
+    if(C.length>1){const K=C.length,NM=new Map(),nd=(a,b)=>{const k=a*999+b;if(!NM.has(k))NM.set(k,need(a,b));return NM.get(k)},
+      fit=(c,a,b)=>{const t=(c?0:base)+nd(a,b);return t<=av||a===b?Math.min(1,t/av):-1},F=[],B=[];
+     for(let c=0;c<=K;c++){F.push(new Array(n+1).fill(-1));B.push(new Array(n+1).fill(-1))}F[0][0]=2;
+     for(let c=1;c<=K;c++)for(let j=c;j<=n;j++)for(let i=c-1;i<j;i++){if(F[c-1][i]<0)continue;const x=fit(c-1,i,j-1);if(x<0)continue;const v=Math.min(F[c-1][i],x);if(v>F[c][j]){F[c][j]=v;B[c][j]=i}}
+     if(F[K][n]>=0){const R=[];let j=n;for(let c=K;c>0;c--){const i=B[c][j];R.unshift([i,j-1]);j=i}C=R}}
+    C.forEach(([a,b],k)=>{if(k)push();const g2=cur.length?gap:0;cur.push({e:c,a,b,it:s.it,cont:a>0,last:b===n-1});h+=g2+need(a,b)})}
    push();return P};
-  let av=inner-HD.reduce((a,e)=>a+e.offsetHeight+gap,0)-pg.offsetHeight-gap;
-  for(let n=0;n<4;n++){unhide(w);SP.clear();st.P=plan(av);let over=0;for(let p=0;p<st.P.length;p++){wShow(w,st,p,0);over=Math.max(over,w.scrollHeight-w.clientHeight)}if(over<=1)break;av-=over}
+  let av=inner-HD.reduce((a,e)=>a+oh(e)+gap,0)-oh(pg)-gap;
+  /* when a page still runs over (a measurement was off), fill every page a little less and plan again; a page holding one block that cannot be cut is left out of that, since less room would not help it */
+  for(let n=0;n<4;n++){unhide(w);SP.clear();st.P=plan(av);let over=0;for(let p=0;p<st.P.length;p++){const pg=st.P[p];wShow(w,st,p,0);if(pg.length>1||pg[0].a!=null)over=Math.max(over,w.scrollHeight-w.clientHeight)}if(over<=1||av-over<160)break;av-=over}
   wShow(w,st,Math.min(want,st.P.length-1),0)};
  const wShow=(w,st,p,d)=>{st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
   for(const q of pg){q.e.classList.remove('pgx');if(q.a!=null){hide(q.it,q.a,q.b);q.e.classList.toggle('pgc',q.cont);q.e.classList.toggle('pgnf',!q.last)}}
