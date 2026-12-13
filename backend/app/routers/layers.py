@@ -15,7 +15,9 @@ from backend.app.services.map_layers import BadLayerRequest, LayerUnavailable
 
 router = APIRouter(prefix="/layers", tags=["layers"])
 
-_CACHE_HEADER = "public, max-age=600, stale-while-revalidate=3600"
+# 응답 헤더 캐시는 쓰지 않는다. main.py 의 security_headers 가 모든 응답을 "private, no-store" 로 덮는다
+# (Railway CDN 이 CORS 헤더 없이 캐시하던 문제). 원본 API 부담은 map_layers 의 Redis 캐시가 막는다.
+# response 인자는 slowapi 가 요청 한도 헤더를 넣는 데 필요해서 남겨 둔다.
 
 
 async def _run(response: Response, coro):
@@ -25,7 +27,6 @@ async def _run(response: Response, coro):
         raise HTTPException(status_code=400, detail=str(e))
     except LayerUnavailable:
         raise HTTPException(status_code=503, detail="원본 데이터를 지금 받을 수 없어요. 잠시 후 다시 시도해 주세요.")
-    response.headers["Cache-Control"] = _CACHE_HEADER
     return result
 
 
@@ -33,7 +34,6 @@ async def _run(response: Response, coro):
 @limiter.limit("60/minute")
 async def list_layers(request: Request, response: Response):
     """레이어 목록과 출처 표기."""
-    response.headers["Cache-Control"] = "public, max-age=3600"
     return map_layers.catalog()
 
 
