@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * 업무용 안내 + 문의 (PRD B-1). 가격은 문의 뒤 정한다(근거 없는 숫자를 걸지 않음).
+ * 업무용 안내 + 문의 (PRD B-1). 가격은 "월 49달러부터, 3명"만 보여 주고 최종 가격은 문의 뒤 정한다.
+ * 숫자는 서버 GET /business/info 의 plan.prices.monthly_from·seats_included (entitlements.py 한 곳).
  * 서버: GET /business/info, POST /business/inquiries (숨은 칸 website 는 봇 걸러내기용, 사람에게 안 보임).
  * 결제 단계 기록: 들어오면 business_view, 보내면 서버가 inquiry 를 남긴다.
  * 모양은 디자인 세션이 다듬는다 (docs/design-handoff-pricing-1214.md).
@@ -32,6 +33,7 @@ function BusinessInner() {
   const params = useSearchParams();
   const from = params.get("from") || "direct";
   const [lim, setLim] = useState<Limits | null>(null);
+  const [price, setPrice] = useState<{ from: number; seats: number } | null>(null);
   const [form, setForm] = useState({ email: "", name: "", company: "", role: "", team_size: "", use_case: "", website: "" });
   const [interests, setInterests] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -40,7 +42,11 @@ function BusinessInner() {
   useEffect(() => {
     logPaywall("business_view", from, { plan: "business" });
     pricingApi.businessInfo().then((r) => {
-      if (r.ok) setLim((r.data as { limits: Limits }).limits);
+      if (!r.ok) return;
+      const d = r.data as { limits: Limits; plan?: { prices?: { monthly_from?: number }; seats_included?: number } };
+      setLim(d.limits);
+      const cents = d.plan?.prices?.monthly_from;
+      if (cents) setPrice({ from: cents / 100, seats: d.plan?.seats_included || 3 });
     });
   }, [from]);
 
@@ -92,6 +98,11 @@ function BusinessInner() {
         <Link href="/v2" className="text-xs text-muted-foreground hover:text-foreground">WeWantPeace</Link>
         <h1 className="mt-2 text-2xl font-bold">{t(lang, "biz_title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t(lang, "biz_lead")}</p>
+        {price && (
+          <p className="mt-3 text-base font-semibold">
+            {t(lang, "biz_price", { price: `$${price.from % 1 ? price.from.toFixed(2) : price.from}`, n: price.seats })}
+          </p>
+        )}
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           <section>
