@@ -74,7 +74,10 @@ async function damage(): Promise<DamageRow[]> {
     .map((a): DamageRow => [a.code, a.name, a.category || "Other", (a.countries || [])[0] || "", minute(a.event_time), minute(a.activation_time), !!a.closed, a.lat, a.lon, a.n_aois || 1, a.n_products || 0]);
 }
 
-async function displaced(): Promise<V2Layers["displaced"]> {
+// 나라 이름은 화면 언어로 (iso2 가 있으면 브라우저 내장 이름, 없으면 서버가 준 영어 이름)
+const place = (iso2: string | undefined, name: string, lang: Lang) => (iso2 && /^[A-Z]{2}$/.test(iso2) ? getCountryName(iso2, lang) || name : name);
+
+async function displaced(lang: Lang): Promise<V2Layers["displaced"]> {
   type C = { iso3?: string; iso2?: string; name: string; lat: number | null; lon: number | null; refugees?: number; asylum_seekers?: number; idps?: number; other_protection?: number; total?: number };
   const one = async (view: "origin" | "asylum") => {
     const e = await get<Envelope<{ year?: number; countries?: C[] }>>("/layers/displacement", { view });
@@ -82,15 +85,15 @@ async function displaced(): Promise<V2Layers["displaced"]> {
       .filter((c) => num(c.lat) != null && num(c.lon) != null && (c.total || 0) > 0)
       .sort((a, b) => (b.total || 0) - (a.total || 0))
       .slice(0, 24)
-      .map((c): DisplacedRow => [c.iso3 || c.iso2 || c.name, c.name, c.lat as number, c.lon as number, c.refugees || 0, c.asylum_seekers || 0, c.idps || 0, c.other_protection || 0, c.total || 0]);
+      .map((c): DisplacedRow => [c.iso3 || c.iso2 || c.name, place(c.iso2, c.name, lang), c.lat as number, c.lon as number, c.refugees || 0, c.asylum_seekers || 0, c.idps || 0, c.other_protection || 0, c.total || 0]);
     return { year: e?.data?.year ?? null, rows };
   };
   const [o, a] = await Promise.all([one("origin"), one("asylum")]);
   return { year: o.year ?? a.year, origin: o.rows, asylum: a.rows };
 }
 
-async function airspace(): Promise<AirspaceRow[]> {
-  type W = { id: string | number; name: string; countries?: { name: string; lat?: number; lon?: number }[]; lat: number; lon: number; issued?: string; valid_until?: string; updated_at?: string };
+async function airspace(lang: Lang): Promise<AirspaceRow[]> {
+  type W = { id: string | number; name: string; countries?: { name: string; iso2?: string; lat?: number; lon?: number }[]; lat: number; lon: number; issued?: string; valid_until?: string; updated_at?: string };
   const e = await get<Envelope<{ warnings?: W[] }>>("/layers/airspace-warnings");
   return (e?.data?.warnings || [])
     .filter((w) => num(w.lat) != null && num(w.lon) != null)
@@ -98,7 +101,9 @@ async function airspace(): Promise<AirspaceRow[]> {
       const cs = w.countries || [];
       // EASA 가 좌표를 안 주면 서버가 첫 나라 대표 좌표를 넣는다(docs/layers-api.md)
       const est = !!cs[0] && cs[0].lat === w.lat && cs[0].lon === w.lon;
-      return [String(w.id), w.name, cs.map((c) => c.name).join(", "), w.lat, w.lon, day(w.issued), day(w.valid_until), day(w.updated_at) || null, est];
+      // "Airspace of Syria" 의 나라 이름만 화면 언어로 바꾼다. 나머지 말은 시안 사전(패턴 ^Airspace of (.+)$)이 옮긴다
+      const name = cs.length === 1 && cs[0].iso2 ? w.name.replace(cs[0].name, place(cs[0].iso2, cs[0].name, lang)) : w.name;
+      return [String(w.id), name, cs.map((c) => place(c.iso2, c.name, lang)).join(", "), w.lat, w.lon, day(w.issued), day(w.valid_until), day(w.updated_at) || null, est];
     });
 }
 
@@ -150,6 +155,6 @@ export const emptyLayers = (): V2Layers => ({
 
 /** 시작할 때 부른다. 실패한 레이어는 비어 있고, 전체가 실패해도 throw 하지 않는다. */
 export async function loadLayers(lang: Lang): Promise<V2Layers> {
-  const [n, dm, dp, as, fr, ou] = await Promise.all([night(), damage(), displaced(), airspace(), fires(), outage(lang)]);
+  const [n, dm, dp, as, fr, ou] = await Promise.all([night(), damage(), displaced(lang), airspace(lang), fires(), outage(lang)]);
   return { live: true, asOf: new Date().toISOString(), night: n, damage: dm, displaced: dp, airspace: as, fires: fr, outage: ou };
 }
