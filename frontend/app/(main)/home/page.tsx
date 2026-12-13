@@ -7,7 +7,7 @@ const SITE_URL = "https://www.wewantpeace.live";
 export const metadata: Metadata = {
   title: "My Global Risk Dashboard",
   description:
-    "Your personalized global risk dashboard. See how conflicts affect you in real time — economy, trade, energy & travel risk analysis with KScore.",
+    "Your personal global risk dashboard. See how conflicts affect economy, trade, energy and travel where you live.",
   alternates: {
     canonical: `${SITE_URL}/home`,
     languages: {

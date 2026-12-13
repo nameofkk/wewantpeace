@@ -63,8 +63,8 @@ export default function ReferralPage() {
         await navigator.share({
           title: "WeWantPeace",
           text: lang === "ko"
-            ? "WeWantPeace에서 전 세계 분쟁 이슈를 실시간으로 추적하세요!"
-            : "Track global conflict issues in real time with WeWantPeace!",
+            ? "WeWantPeace에서 전 세계 분쟁 소식을 출처와 함께 확인해 보세요."
+            : "Follow conflict news from around the world, with sources, on WeWantPeace.",
           url: data.referral_url,
         });
         return;

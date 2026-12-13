@@ -4,6 +4,8 @@ window.__fit = (rootSel) => {
   const roots = [...document.querySelectorAll(rootSel)].filter(r => { const b = r.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(r).visibility !== 'hidden' });
   const name = e => { const p = []; for (let n = e, i = 0; n && n.nodeType === 1 && i < 4; n = n.parentElement, i++) p.unshift(n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.classList.length ? '.' + [...n.classList].slice(0, 2).join('.') : '')); return p.join('>') };
   const vis = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; if (n.hasAttribute('hidden')) return false } return true };
+  // Hangul, CJK and full-width letters draw about two Latin letters wide; the 28 and 13 limits below were set for Latin text, so those count as 2
+  const wl = t => { let n = 0; for (const ch of t) { const c = ch.codePointAt(0); n += (c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xfe30 && c <= 0xfe4f) || (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6) ? 2 : 1 } return n };
   const add = (e, kind, info) => { const k = kind + name(e); if (seen.has(k)) return; seen.add(k); out.push({ kind, el: name(e), text: (e.innerText || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), ...info }) };
   for (const root of roots) {
     const rb = root.getBoundingClientRect();
@@ -19,14 +21,14 @@ window.__fit = (rootSel) => {
       // 2) short label wrapping onto two lines
       const txt = tn.map(n => n.textContent).join('').trim();
       // table cells, descriptions and run-in datelines wrap the way print does; labels, buttons and headers must not
-      if (txt.length <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('td,th:not(thead th),.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p')) {
+      if (wl(txt) <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('td,th:not(thead th),.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p')) {
         const r = document.createRange(); r.selectNodeContents(tn[0]); const tops = new Set([...r.getClientRects()].map(q => Math.round(q.top / (2 * sc))));
         if (tops.size > 1) add(e, 'wrap', { lines: tops.size });
       }
       // 2b) a column so narrow that words stack one or two per line
-      if (txt.length > 18 && s.whiteSpace !== 'nowrap') {
+      if (wl(txt) > 18 && s.whiteSpace !== 'nowrap') {
         const r = document.createRange(); r.selectNodeContents(tn[0]); const tops = new Set([...r.getClientRects()].map(q => Math.round(q.top / (2 * sc))));
-        if (tops.size >= 3 && tn[0].textContent.trim().length / tops.size < 13) add(e, 'narrow', { lines: tops.size, perLine: Math.round(tn[0].textContent.trim().length / tops.size) });
+        if (tops.size >= 3 && wl(tn[0].textContent.trim()) / tops.size < 13) add(e, 'narrow', { lines: tops.size, perLine: Math.round(wl(tn[0].textContent.trim()) / tops.size) });
       }
       // 3) clipped by an ancestor that hides overflow
       for (let a = e.parentElement; a && a !== root.parentElement; a = a.parentElement) {

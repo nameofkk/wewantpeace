@@ -75,7 +75,7 @@ export function NewsletterCTA() {
         onSuccess: () => {
           showToast(
             turningOn
-              ? lang === "ko" ? "구독 완료! 매주 월요일 브리핑을 보내드릴게요" : "Subscribed! Briefings every Monday"
+              ? lang === "ko" ? "구독했습니다. 매주 월요일에 브리핑을 보냅니다." : "Subscribed. You will get a briefing once a week."
               : lang === "ko" ? "구독이 해지되었습니다" : "Unsubscribed",
           );
         },

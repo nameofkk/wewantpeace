@@ -6,7 +6,7 @@ const SITE_URL = "https://www.wewantpeace.live";
 export const metadata: Metadata = {
   title: "Country Tension Ranking",
   description:
-    "Countries ranked by tension, updated every 15 minutes — combining event severity, activity volume, and spillover analysis.",
+    "Countries ranked by tension, updated every 15 minutes from event severity, activity volume and spillover.",
   alternates: {
     canonical: `${SITE_URL}/tension`,
     languages: {

@@ -1,0 +1,1275 @@
+/* 새 화면(/v2) 한국어 사전. 영어 원문 → 한국어. 형식과 규칙은 i18n/l10n.js 맨 위 설명을 보세요.
+ * 심각도: Watch 관심 · Serious 주의 · Severe 경계 · Critical 심각 (위기경보 4단계). 0~100 점수는 쓰지 않습니다.
+ * 낱말: outlet 매체, source 출처, brief 브리핑, follow 팔로우, Free 무료(Pro·Pro+ 는 그대로), quiet hours 방해 금지 시간.
+ * 이 파일은 WWPL10N.add("ko", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
+WWPL10N.add("ko", {
+ "text": {
+  "\"Only what three outlets confirm.\"": "\"매체 세 곳이 확인한 것만.\"",
+  ", a link to set a new password is on its way. It can take a minute; look in spam too.": "|(으)로 가입한 계정이 있다면 새 비밀번호 링크를 보냈습니다. 1분쯤 걸릴 수 있으니 스팸함도 확인하세요.",
+  ", latest": "|, 최근",
+  ". The globe also shows": "|. 지구본에는 그 밖에",
+  "1 like": "좋아요 1",
+  "1 of 5 today": "오늘 1/5",
+  "1 outlet": "1곳",
+  "1 upvote": "추천 1",
+  "10 or more deaths, or a country-wide emergency": "사망 10명 이상, 또는 나라 전체 비상사태",
+  "100 alerts a day and quiet hours": "하루 알림 100건과 방해 금지 시간",
+  "2 outlets": "2곳",
+  "2 to 20 letters, numbers or _": "영문·숫자·_ 2~20자",
+  "20 alerts a day and quiet hours": "하루 알림 20건과 방해 금지 시간",
+  "23:00 to 07:00, Pro": "23:00~07:00, Pro",
+  "3 independent outlets, and above that country's 30-day range": "독립 매체 3곳, 그리고 그 나라의 30일 범위보다 높을 때",
+  "3 independent outlets, at most 5 a day": "독립 매체 3곳, 하루 5건까지",
+  "30 days in the time machine": "타임머신 30일",
+  "30 days of history is part of Pro.": "30일 기록은 Pro 기능입니다.",
+  "5 countries, 20 alerts a day, 30 days of history. 7 days free": "나라 5곳, 하루 알림 20건, 30일 기록. 7일 무료",
+  "7 days free": "7일 무료",
+  "7 days of history": "7일 기록",
+  "8 or more characters": "8자 이상",
+  "90 days in the time machine": "타임머신 90일",
+  "90 days of history is part of Pro+.": "90일 기록은 Pro+ 기능입니다.",
+  "a budget decision, no one hurt": "예산 결정, 다친 사람 없음",
+  "a day": "|건까지",
+  "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "데스크톱 위젯은 지구본을 보여 줍니다. 팔로우한 나라에 변화가 생기면 아이폰 다이내믹 아일랜드에 최대 8시간 보이고, 잠금 화면 위젯에는 최신 소식이 남습니다. 안드로이드는 홈 화면 위젯을 씁니다.",
+  "A is the highest.": "A가 가장 높습니다.",
+  "a month": "|/월",
+  "A new code is on its way.": "새 코드를 보냈습니다.",
+  "A news globe that only shows changes three outlets agree on": "매체 세 곳이 같은 내용을 보도한 변화만 보여 주는 뉴스 지구본",
+  "a phone opens its own share sheet, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "휴대폰에서는 휴대폰의 공유 화면이 열려서 가진 앱 어디로든 보낼 수 있습니다. 컴퓨터에서는 X, 레딧, 텔레그램, 왓츠앱이 이 글과 링크를 채운 글쓰기 화면을 엽니다. 따로 연결할 것은 없습니다. 그림은 링크에서 나오고, 휴대폰에서 보는 카드와 같습니다.",
+  "A pin appears when three outlets agree": "매체 세 곳이 같은 내용을 보도하면 핀이 생깁니다",
+  "a policy step, no one hurt": "정책 조치, 다친 사람 없음",
+  "A weekly report": "주간 리포트",
+  "a year": "|/년",
+  "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "뉴스 피드 약 230개를 약 20분마다 한 바퀴씩 읽고, GDELT와 UCDP도 씁니다. 매체 이름은 글자로만 적고, 로고를 쓰지 않으며 제휴 관계가 있다는 뜻도 아닙니다.",
+  "About WeWantPeace": "WeWantPeace 소개",
+  "Access": "입장",
+  "Account": "계정",
+  "Account created. Follow a country from any card to get alerts.": "계정을 만들었습니다. 카드에서 나라를 팔로우하면 알림을 받습니다.",
+  "Add a link": "링크 추가",
+  "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "다른 매체의 보도 링크를 더하거나, 잘못된 장소나 주제를 알려 주세요. 확인된 링크는 기여자 배지로 이어집니다.",
+  "Add a source": "출처 추가",
+  "Add a widget": "위젯 추가",
+  "ago": "전",
+  "Agree to all": "모두 동의",
+  "Agreements": "동의",
+  "Air strike": "공습",
+  "air strike": "공습",
+  "Al Hudaydah": "후다이다",
+  "Alerts": "알림",
+  "Alerts a day": "하루 알림 수",
+  "Alerts come through the app or the browser. You can change all of this on the console.": "알림은 앱이나 브라우저로 갑니다. 모두 콘솔에서 바꿀 수 있습니다.",
+  "Alerts off": "알림 꺼짐",
+  "Alerts on": "알림 켜짐",
+  "Alerts only for verified changes": "알림은 확인된 변화만",
+  "Alerts, history and email": "알림, 지난 기록, 메일",
+  "All": "전체",
+  "Already have an account?": "이미 계정이 있나요?",
+  "Already paying?": "이미 결제하셨나요?",
+  "Also verified today": "오늘 확인된 다른 소식",
+  "Anything new on Riyadh?": "리야드 쪽 새 소식 있어?",
+  "Anything we should know?": "더 알려 주실 것이 있나요?",
+  "API and database": "API와 데이터베이스",
+  "App": "앱",
+  "Apple": "Apple",
+  "Applies to alerts and the brief": "알림과 브리핑에 적용",
+  "Apr": "4월",
+  "April": "4월",
+  "Are you seeing the news from Kyiv?": "키이우 소식 봤어?",
+  "Armed clash": "무력 충돌",
+  "armed clash": "무력 충돌",
+  "at": "|",
+  "At least 2 characters.": "2자 이상이어야 합니다.",
+  "At most": "하루",
+  "Aug": "8월",
+  "August": "8월",
+  "Available": "쓸 수 있음",
+  "Back": "뒤로",
+  "Back to log in": "로그인으로 돌아가기",
+  "Back to the board": "게시판으로 돌아가기",
+  "Back to the cabin": "캐빈으로 돌아가기",
+  "Back to the console": "콘솔로 돌아가기",
+  "Back to the globe": "지구본으로 돌아가기",
+  "Back to the share sheet": "공유 화면으로 돌아가기",
+  "Back to the shelf": "선반으로 돌아가기",
+  "Back to today: the globe shows the last 24 hours.": "오늘로 돌아왔습니다. 지구본이 최근 24시간을 보여 줍니다.",
+  "Basis": "근거",
+  "Before a third outlet confirms, so they can be wrong": "세 번째 매체 확인 전이라 틀릴 수 있음",
+  "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "세 번째 매체 확인 전이라 틀릴 수 있습니다. 덮개를 열어야 켜집니다",
+  "Belgorod": "벨고로드",
+  "Belgorod oblast": "벨고로드주",
+  "Billed monthly. Cancel any time.": "매달 결제. 언제든 해지할 수 있습니다.",
+  "Billing period": "결제 주기",
+  "Birth year": "태어난 해",
+  "Board": "게시판",
+  "Buy for life": "평생 이용권 구매",
+  "Buy Pro for life": "Pro 평생 이용권 구매",
+  "Buy Pro+ for life": "Pro+ 평생 이용권 구매",
+  "by": "|, 매체",
+  "Cabin": "캐빈",
+  "CABIN TAB 02": "CABIN TAB 02",
+  "Cancel": "취소",
+  "Cancel any time": "언제든 해지 가능",
+  "Cancelled.": "해지됨.",
+  "Check the details and try again.": "내용을 확인하고 다시 시도하세요.",
+  "Check your email": "메일을 확인하세요",
+  "Checking": "확인하는 중",
+  "Choose how you appear": "표시될 이름 정하기",
+  "Choose Pro+": "Pro+ 선택",
+  "City-level location": "도시 단위 위치",
+  "Close": "닫기",
+  "Close the cover": "덮개 닫기",
+  "Collection": "수집 현황",
+  "Collector heartbeat": "수집기 상태",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "콜롬비아 폭발 공격 소식에 출처가 12곳으로 나왔습니다. 공격이 13건이라고 보도한 매체는 1곳뿐이었습니다. 미확인으로 옮겼습니다.",
+  "Compare plans": "플랜 비교",
+  "Compiled from": "취재 출처: 독립 매체",
+  "Confirmed": "확인됨",
+  "Confirmed by an official statement. Outlet reports are still coming in.": "공식 발표로 확인됐습니다. 매체 보도는 아직 들어오는 중입니다.",
+  "Confirmed changes": "확인된 변화",
+  "Confirming with your account": "계정으로 확인하는 중",
+  "Conflict": "분쟁",
+  "Conflict layer": "분쟁 레이어",
+  "Console": "콘솔",
+  "Continue": "계속",
+  "Continue to payment": "결제 계속",
+  "Continue with Apple": "Apple로 계속",
+  "Continue with Google": "Google로 계속",
+  "Copy link": "링크 복사",
+  "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "여기서는 복사가 막혀 있습니다. 링크를 선택해 두었으니 Ctrl+C(맥은 Cmd+C)를 누르세요.",
+  "Correction": "정정",
+  "Corrections": "정정 기록",
+  "Countries": "나라",
+  "Countries you follow": "팔로우한 나라",
+  "Country": "나라",
+  "Cover closed, so fast alerts are off. Only verified changes reach you.": "덮개를 닫아 빠른 알림이 꺼졌습니다. 확인된 변화만 받습니다.",
+  "Create a free account": "무료 계정 만들기",
+  "Create a free account first. Your plan attaches to it, on the web and in the app.": "먼저 무료 계정을 만드세요. 플랜은 계정에 붙어서 웹과 앱 어디서나 같습니다.",
+  "Create account": "계정 만들기",
+  "Create an account": "계정 만들기",
+  "Create your account": "계정 만들기",
+  "Create your free account": "무료 계정 만들기",
+  "Creating your account": "계정을 만드는 중",
+  "Critical": "심각",
+  "critical": "심각",
+  "Daily edition": "매일 아침 메일",
+  "Daily edition off.": "매일 아침 메일을 껐습니다.",
+  "Daily edition on. It arrives every morning.": "매일 아침 메일을 켰습니다. 매일 아침에 옵니다.",
+  "Daily email": "매일 아침 메일",
+  "Daily email edition": "매일 아침 메일",
+  "Daily email editions are part of Pro.": "매일 아침 메일은 Pro 기능입니다.",
+  "Daily limit 5": "하루 한도 5건",
+  "Daily limit 5, raise it with Pro": "하루 한도 5건, Pro에서 늘릴 수 있음",
+  "damage reports coming in": "피해 보도가 들어오는 중",
+  "Damage, disruption or injuries": "피해, 마비 또는 부상",
+  "Death tolls come only from UCDP records, weeks after an event": "사망자 수는 사건 몇 주 뒤 UCDP 기록에서만 가져옵니다",
+  "Deaths": "사망",
+  "Deaths confirmed": "사망 확인",
+  "deaths confirmed by the mayor": "시장이 사망 확인",
+  "Dec": "12월",
+  "December": "12월",
+  "Delivered": "전송됨",
+  "Desktop": "데스크톱",
+  "Desktop widget": "데스크톱 위젯",
+  "Devices and extras": "기기와 부가 기능",
+  "Did the EU agree anything today?": "EU가 오늘 뭐 합의했어?",
+  "Disaster": "재난",
+  "Dismiss": "닫기",
+  "Done": "완료",
+  "Donetsk oblast": "도네츠크주",
+  "Dots: stories by hour": "점: 시간별 소식",
+  "Down": "중단",
+  "Drone strike": "드론 공격",
+  "drone strike": "드론 공격",
+  "Drone strike on Odesa port": "오데사 항구 드론 공격",
+  "drone strike on the port, 4 outlets": "항구 드론 공격, 매체 4곳",
+  "Dynamic Island and lock screen": "아일랜드·잠금 화면",
+  "Each dot is a story, at the hour of its latest report": "점 하나가 소식 하나이고, 가장 최근 보도 시각에 놓입니다",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "사건은 종류대로 그립니다. 폭풍은 구름 소용돌이, 공격은 섬광, 미사일은 경로, 봉쇄는 바다 위 선입니다. 이 모양은 보도된 장소에 놓은 기호이고, 위성 사진이 아닙니다.",
+  "Each friend who joins counts toward a free month of Pro.": "가입한 친구마다 Pro 무료 한 달에 한 명씩 더해집니다.",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "보도한 매체마다 보도 시각과 기사 링크가 있습니다. 장소나 매체 수를 고치면 고친 기록을 공개합니다.",
+  "Easing": "완화",
+  "Edition of": "발행",
+  "Eilat": "에일라트",
+  "El Fasher": "엘파셰르",
+  "Email": "이메일",
+  "Email address": "이메일 주소",
+  "English": "한국어",
+  "Enter": "Enter",
+  "Enter an email address like name@example.com.": "name@example.com 같은 이메일 주소를 넣으세요.",
+  "Enter the cabin": "캐빈으로 들어가기",
+  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "로그인할 때 쓰는 이메일을 넣으세요. 새 비밀번호를 정하는 링크를 보내 드리고, 링크는 한 시간 동안 쓸 수 있습니다.",
+  "Enter the year you were born, like 1990.": "태어난 해를 1990처럼 넣으세요.",
+  "Enter your password.": "비밀번호를 넣으세요.",
+  "Escape": "Esc",
+  "Estimated": "추정",
+  "Events over time": "시간에 따른 사건",
+  "Every morning at": "매일 아침",
+  "Every pin lists its sources": "모든 핀에 출처가 붙어 있습니다",
+  "Every source count, label and correction": "모든 출처 수, 표시, 정정 기록",
+  "Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.": "출처 수, 표시, 정정 기록은 모두에게 무료입니다. 돈을 내면 더 많은 나라, 더 많은 알림, 지구본의 지난 기록을 볼 수 있습니다.",
+  "Every summary sentence comes from the linked reports.": "요약 문장은 모두 링크된 보도에서 나옵니다.",
+  "Facts are wrong": "사실이 틀림",
+  "Family": "가족",
+  "Fast alerts": "빠른 알림",
+  "Fast alerts off. Only verified changes reach you.": "빠른 알림을 껐습니다. 확인된 변화만 받습니다.",
+  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "빠른 알림을 켰습니다. 세 번째 매체가 확인하기 전에 오기 때문에 모두 미확인으로 표시됩니다.",
+  "Feb": "2월",
+  "February": "2월",
+  "File": "파일",
+  "Filter": "걸러 보기",
+  "Finish your account first.": "먼저 계정 만들기를 마치세요.",
+  "First report": "첫 보도",
+  "Flag a mistake": "오류 신고",
+  "Follow": "팔로우",
+  "Follow 2 countries": "나라 2곳 팔로우",
+  "Follow 5 countries": "나라 5곳 팔로우",
+  "Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.": "나라를 팔로우하면 그 나라의 확인된 변화가 여기로 옵니다. 하루 5건까지, 같은 사건은 두 번 보내지 않습니다.",
+  "Follow as many countries as you like": "원하는 만큼 팔로우",
+  "Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.": "무료 플랜은 나라 2곳까지 팔로우합니다. 그 나라에 확인된 변화가 생기면 알려 드립니다. 같은 사건은 두 번 보내지 않고, 하루 5건까지입니다.",
+  "Following": "팔로우 중",
+  "Following and alerts": "팔로우와 알림",
+  "For everyone, no card needed": "모두에게, 카드 필요 없음",
+  "for life": "평생",
+  "Forgot your password?": "비밀번호를 잊으셨나요?",
+  "Four outlets reported damage to port buildings. The Air Force named the area the drones came from.": "매체 4곳이 항구 건물 피해를 보도했습니다. 공군은 드론이 날아온 지역을 밝혔습니다.",
+  "Free": "무료",
+  "free": "무료",
+  "Free follows 2 countries. Pro follows 5, Pro+ as many as you like.": "무료는 나라 2곳을 팔로우합니다. Pro는 5곳, Pro+는 원하는 만큼입니다.",
+  "Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.": "무료는 나라 2곳을 팔로우합니다. 게시판에서 한 곳을 팔로우 취소하거나, Pro로 5곳까지 팔로우하세요.",
+  "Free for everyone": "모두에게 무료",
+  "Free includes": "무료에 포함",
+  "Free plan": "무료 플랜",
+  "Free, no ads": "무료, 광고 없음",
+  "Fri": "금",
+  "Friday": "금요일",
+  "Gaza City": "가자시티",
+  "Gaza Civil Defence": "가자 민방위",
+  "Gaza Strip": "가자지구",
+  "Getting worse": "악화",
+  "Globe shows today": "지구본: 오늘",
+  "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "이 앱 안 브라우저에서는 Google 로그인이 되지 않습니다. 크롬이나 사파리에서 열거나 이메일을 쓰세요.",
+  "Heard anything about Colombia?": "콜롬비아 소식 들었어?",
+  "Held for review": "검토 대기",
+  "Help verify": "확인 돕기",
+  "Hide": "숨기기",
+  "Hide password": "비밀번호 숨기기",
+  "Hide topics": "주제 숨기기",
+  "History and depth": "지난 기록과 깊이",
+  "History range": "기간",
+  "Hodeidah": "호데이다",
+  "Hollow": "빈 표시",
+  "How it works": "작동 방식",
+  "How it's ranked": "순위 매기는 법",
+  "How should we reach you?": "어떻게 알려 드릴까요?",
+  "How we count": "세는 법",
+  "How we count and rank": "세는 법과 순위 매기는 법",
+  "https://": "https://",
+  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "WeWantPeace로 세계 분쟁 소식을 봅니다. 매체 세 곳이 같은 내용을 보도한 변화만, 출처와 함께, 광고 없이. 내 링크로 가입하세요.",
+  "If an account uses": "|",
+  "in a row": "|주 연속",
+  "In the real service": "실제 서비스에서는",
+  "In this edition": "이번 호",
+  "in today's brief": "|건, 오늘의 브리핑",
+  "Included": "포함",
+  "Incoming": "들어오는 보도",
+  "independent outlets": "|곳",
+  "Invite 3 friends, get a month of Pro": "친구 3명 초대, Pro 한 달",
+  "Invite friends": "친구 초대",
+  "Is the cyclone bad?": "사이클론 심해?",
+  "Israeli military statement and 6 outlets": "이스라엘군 발표와 매체 6곳",
+  "Jan": "1월",
+  "January": "1월",
+  "Jenin": "제닌",
+  "Join me on WeWantPeace": "WeWantPeace에서 함께 봐요",
+  "joined": "가입",
+  "Jul": "7월",
+  "July": "7월",
+  "Jun": "6월",
+  "June": "6월",
+  "Keys 1 to 5": "숫자 키 1~5",
+  "Khan Yunis": "칸유니스",
+  "Kharkiv": "하르키우",
+  "Kharkiv oblast": "하르키우주",
+  "Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.": "하르키우: 이제 매체 3곳이 같은 내용을 보도했습니다. 표시가 꽉 찬 모양이 되고 위쪽 띠에 올라갑니다.",
+  "Khartoum state": "하르툼주",
+  "Kherson": "헤르손",
+  "Kherson oblast": "헤르손주",
+  "Kostiantynivka": "코스티안티니우카",
+  "Kursk": "쿠르스크",
+  "Kursk oblast": "쿠르스크주",
+  "Kyiv": "키이우",
+  "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "키이우 남부 다리 소식에 출처가 36곳으로 나왔습니다. 다리 자체를 보도한 매체는 3곳뿐이고, 나머지 33곳은 같은 묶음에 들어간 다른 소식이었습니다. 매체 수를 3곳으로 고쳤습니다.",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "키이우 남부 다리 공격이 러시아로 분류돼 있었습니다. 우크라이나로 옮겼습니다. 러시아군이 키이우의 다리를 공격한 사건입니다.",
+  "Laptop": "노트북",
+  "Last 7 days": "최근 7일",
+  "Last full pass": "마지막 전체 수집",
+  "Last story": "마지막 소식",
+  "Latest report": "최근 보도",
+  "Launch area": "발사 지역",
+  "Launch area (est.)": "발사 지역 (추정)",
+  "Launch area, est.": "발사 지역, 추정",
+  "Leave the terminal": "단말기 나가기",
+  "Lebanese Health Ministry": "레바논 보건부",
+  "Lifetime": "평생",
+  "Lift the cover": "덮개 열기",
+  "Lines show 7 days; 30-day lines come with Pro.": "선은 7일을 보여 줍니다. 30일 선은 Pro에서 볼 수 있습니다.",
+  "Lines show the last 7 days.": "선은 최근 7일을 보여 줍니다.",
+  "Link": "링크",
+  "Link copied": "링크 복사됨",
+  "Link copied. Paste it anywhere; the preview card comes with it.": "링크를 복사했습니다. 어디에 붙여 넣어도 미리보기 카드가 함께 보입니다.",
+  "Link preview": "링크 미리보기",
+  "Link sent for checking.": "링크를 보냈습니다. 확인 뒤 반영합니다.",
+  "Link to the report": "보도 링크",
+  "List": "목록",
+  "List view": "목록 보기",
+  "Live": "실시간",
+  "Live now": "지금 실시간",
+  "Live now. Updated": "지금 실시간. 업데이트",
+  "Live status": "실시간 상태",
+  "Loading satellite imagery": "위성 사진을 불러오는 중",
+  "Loading the brief": "브리핑을 불러오는 중",
+  "Local authorities": "지역 당국",
+  "Location": "위치",
+  "Locations": "위치",
+  "Log in": "로그인",
+  "Log in first, then restore. Purchases belong to your account.": "먼저 로그인한 뒤 복원하세요. 구매는 계정에 붙어 있습니다.",
+  "Log in first.": "먼저 로그인하세요.",
+  "Log in to get your countries and alerts back.": "로그인하면 내 나라와 알림을 다시 볼 수 있습니다.",
+  "Log in to manage your plan.": "플랜을 관리하려면 로그인하세요.",
+  "Log in to send this; it keeps spam out.": "보내려면 로그인하세요. 스팸을 막기 위해서입니다.",
+  "Log out": "로그아웃",
+  "Logged out. Your countries stay on this device until you log in again.": "로그아웃했습니다. 다시 로그인할 때까지 내 나라는 이 기기에 남아 있습니다.",
+  "Logging in": "로그인하는 중",
+  "Manage or cancel": "관리 또는 해지",
+  "Mar": "3월",
+  "March": "3월",
+  "Maritime": "해상",
+  "May": "5월",
+  "Message": "메시지",
+  "Messages": "메시지",
+  "Method": "방법",
+  "mina.park@example.com": "mina.park@example.com",
+  "Missile fired at Eilat, intercepted": "에일라트로 날아온 미사일 요격",
+  "missile from Yemen intercepted, Israeli military": "예멘에서 온 미사일 요격, 이스라엘군",
+  "Missile strike": "미사일 공격",
+  "missile strike": "미사일 공격",
+  "Missile strike on Kyiv's Southern Bridge": "키이우 남부 다리 미사일 공격",
+  "missile strike, Ukrainian Air Force and 3 outlets": "미사일 공격, 우크라이나 공군과 매체 3곳",
+  "Missing": "응답 없음",
+  "Mon": "월",
+  "Monday": "월요일",
+  "Mondays. Stop it from any email": "매주 월요일. 메일에서 바로 끌 수 있음",
+  "Mondays: what got worse or eased, and your countries. Free": "월요일마다: 악화되거나 완화된 곳, 그리고 내 나라. 무료",
+  "Monthly": "월간",
+  "monthly": "월간",
+  "More apps": "다른 앱",
+  "more outlets.": "|곳 더.",
+  "Most verified": "많이 확인됨",
+  "Most verified reporting": "가장 많이 확인된 보도",
+  "Most verified, last 7 days": "많이 확인됨, 최근 7일",
+  "Nabatieh": "나바티예",
+  "NASA Blue Marble": "NASA 블루 마블",
+  "Never the same event twice. Pro 20, Pro+ 100": "같은 사건은 두 번 보내지 않습니다. Pro 20건, Pro+ 100건",
+  "New here?": "처음이세요?",
+  "new in Following": "팔로우에 새 소식",
+  "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "새 보도: 하르키우에 드론 공격이 있었을 수 있습니다. 아직 한 매체만 보도해서 추정으로 표시합니다.",
+  "News feeds read": "읽은 뉴스 피드",
+  "Next": "다음",
+  "Next alert": "다음 알림",
+  "Next alert, preview": "다음 알림 미리보기",
+  "Next brief at": "다음 브리핑",
+  "Next brief in": "다음 브리핑까지",
+  "Next edition at": "다음 호",
+  "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "다음으로 닉네임을 정하고 이용약관과 개인정보 처리방침에 동의합니다. 개인정보는 절대 팔지 않습니다.",
+  "Nickname": "닉네임",
+  "No ads": "광고 없음",
+  "No ads, no betting": "광고 없음, 베팅 없음",
+  "No ads.": "광고 없음.",
+  "No betting": "전쟁 베팅 없음",
+  "No betting on wars.": "전쟁 베팅 없음.",
+  "No clear trend": "뚜렷한 추세 없음",
+  "No connection. Check it and try again.": "인터넷 연결이 없습니다. 확인하고 다시 시도하세요.",
+  "No country yet": "아직 나라 없음",
+  "No endless feed. Read today's brief, close it, come back tomorrow.": "끝없이 내려가는 피드는 없습니다. 오늘의 브리핑을 읽고 닫았다가 내일 다시 오세요.",
+  "no one hurt": "다친 사람 없음",
+  "No one hurt, nothing damaged": "다친 사람 없음, 피해 없음",
+  "No renewals": "갱신 없음",
+  "No renewals.": "갱신 없음.",
+  "No stories": "소식 없음",
+  "No verified change today": "오늘 확인된 변화 없음",
+  "North Darfur": "북다르푸르",
+  "northern Yemen": "예멘 북부",
+  "Not included": "포함 안 됨",
+  "Nothing is waiting.": "기다리는 소식이 없습니다.",
+  "Notice": "알림",
+  "Nov": "11월",
+  "November": "11월",
+  "now": "방금",
+  "Oct": "10월",
+  "October": "10월",
+  "Odesa": "오데사",
+  "Odesa oblast": "오데사주",
+  "of": "/",
+  "of 3 outlets so far.": "|곳 보도, 3곳 중.",
+  "of 5": "/ 5",
+  "Off": "끔",
+  "Official statement": "공식 발표",
+  "oil exports halted": "석유 수출 중단",
+  "OK": "정상",
+  "Omdurman": "옴두르만",
+  "On": "켬",
+  "On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.": "안드로이드에서는 Google Play 구독에서도 해지할 수 있습니다. 복원과 해지는 웹과 앱에서 똑같이 됩니다.",
+  "on any plan.": "|. 모든 플랜 공통.",
+  "on every plan.": "|입니다.",
+  "on wars.": "|.",
+  "once": "한 번",
+  "One missed week does not reset the count.": "한 주를 놓쳐도 기록은 이어집니다.",
+  "One payment, no renewals": "한 번 결제, 갱신 없음",
+  "One widget for now, and it is already on your desktop.": "지금은 위젯이 하나뿐이고, 이미 데스크톱에 있습니다.",
+  "Only letters, numbers and _ work.": "영문, 숫자, _만 쓸 수 있습니다.",
+  "Open the console": "콘솔 열기",
+  "Open the first report": "첫 보도 열기",
+  "Open the list view": "목록 보기 열기",
+  "Optional": "선택",
+  "or scroll to see how it works": "또는 아래로 내려 작동 방식 보기",
+  "or with email": "또는 이메일로",
+  "outlet": "|곳",
+  "Outlets": "매체",
+  "outlets": "|곳",
+  "outlets agree.": "|곳이 같은 내용을 보도했습니다.",
+  "outlets today": "|곳 보도",
+  "outlets verified": "|곳 확인",
+  "outlets.": "|곳.",
+  "Page A1": "A1면",
+  "Paid in Pro time and a badge, never cash.": "보상은 Pro 이용 기간과 배지이고, 현금은 없습니다.",
+  "Paid once": "한 번 결제",
+  "Password": "비밀번호",
+  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it counts toward verification and toward your contributor badge.": "이 사건을 보도한 다른 매체의 링크를 붙여 넣으세요. 같은 사건인지 확인하고, 맞으면 확인 매체 수와 기여자 배지에 더해집니다.",
+  "Path, 24 h": "경로, 24시간",
+  "Pause the replay": "다시 보기 멈춤",
+  "Pay with Google Play, in the app": "앱에서 Google Play로 결제",
+  "Phone": "휴대폰",
+  "Pick what is wrong.": "틀린 부분을 고르세요.",
+  "Pins sit at city or region level. Military positions are shown only as a region, and only after a delay.": "핀은 도시나 지역 단위로 놓습니다. 군사 위치는 지역 단위로만, 시간이 지난 뒤에만 보여 줍니다.",
+  "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "최근 7일 동안 그 나라의 변화를 확인한 독립 매체가 몇 곳인지로 순위를 매깁니다. 옆의 선은 그 7일을 그 나라의 30일 범위와 비교해 보여 줍니다.",
+  "Places are ranked by verified reporting. We do not give countries a score.": "순위는 확인된 보도로 매깁니다. 나라에 점수를 매기지 않습니다.",
+  "Plans": "요금제",
+  "Pokrovsk": "포크로우스크",
+  "Post": "올리기",
+  "Post on X": "X에 올리기",
+  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "숫자 키 1~5나 이 버튼으로 옮겨 다닙니다. 목록은 오늘의 브리핑을 지구본 없이 읽는 신문으로 엽니다.",
+  "Primorsko-Akhtarsk area, Russia": "러시아 프리모르스코아흐타르스크 일대",
+  "Privacy Policy": "개인정보 처리방침",
+  "Pro": "Pro",
+  "Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.": "Pro는 나라 5곳을 팔로우합니다. 게시판에서 한 곳을 팔로우 취소하거나, Pro+로 바꿔 원하는 만큼 팔로우하세요.",
+  "Pro raises the limit to 20 a day, Pro+ to 100.": "Pro는 하루 한도를 20건, Pro+는 100건으로 늘립니다.",
+  "Pro+": "Pro+",
+  "Pro+,": "Pro+,",
+  "Pro,": "Pro,",
+  "Profile": "프로필",
+  "Prototype: no payment is taken and no card is asked for. In the real service the web opens the payment page and the app opens Google Play.": "시안이라 결제가 되지 않고 카드도 묻지 않습니다. 실제 서비스에서는 웹은 결제 페이지를, 앱은 Google Play를 엽니다.",
+  "Provisional, can still change": "잠정, 바뀔 수 있음",
+  "Public log": "공개 기록",
+  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "지구본을 데스크톱과 잠금 화면에 두거나, 출처 수가 늘 함께 보이는 카드를 공유하세요.",
+  "Quiet hours": "방해 금지 시간",
+  "Quiet hours are part of Pro.": "방해 금지 시간은 Pro 기능입니다.",
+  "Quiet hours off": "방해 금지 시간 꺼짐",
+  "Quiet hours on": "방해 금지 시간 켜짐",
+  "Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00.": "방해 금지 시간을 켰습니다. 23:00부터 07:00까지는 알림이 울리지 않고, 07:00에 요약을 한 번 보내 드립니다.",
+  "Quiet today": "오늘 조용함",
+  "Range": "기간",
+  "Rank": "순위",
+  "Ranking": "순위",
+  "Read": "읽기",
+  "Read from api.wewantpeace.live/health at": "api.wewantpeace.live/health 기준 시각",
+  "Read the whole brief in today's paper": "오늘의 신문에서 브리핑 전체 읽기",
+  "Red and green": "빨강과 초록",
+  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "빨강은 그 나라의 최근 평소 범위보다 보도가 늘었다는 뜻이고, 초록은 줄었다는 뜻입니다. 보도량을 보여 줄 뿐, 누가 옳은지는 말하지 않습니다.",
+  "Reddit": "레딧",
+  "Region only": "지역 단위만",
+  "Replay this range": "이 기간 다시 보기",
+  "Replaying": "다시 보는 중",
+  "Replaying,": "다시 보는 중,",
+  "Report a mistake": "오류 신고",
+  "Report sent. A person reviews it.": "신고를 보냈습니다. 사람이 검토합니다.",
+  "Reports in the last 24 h": "최근 24시간 보도",
+  "Required": "필수",
+  "Reset your password": "비밀번호 재설정",
+  "Restore a purchase": "구매 복원",
+  "Running": "작동 중",
+  "Russian regional governor": "러시아 지역 주지사",
+  "Same story twice": "같은 소식이 두 번",
+  "Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.": "이 시안을 위해 그린 예시 사건입니다. 실제 사건은 GDELT 신호, 매체 수, UCDP 기록에서 가져옵니다.",
+  "Sample events for review.": "검토용 예시 사건입니다.",
+  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "검토용 예시 사건입니다. 사망자 수는 몇 주 뒤 UCDP 기록에서만 나옵니다.",
+  "Sanctions": "제재",
+  "Saratov region, Russia": "러시아 사라토프주",
+  "Sat": "토",
+  "Satellite view": "위성 사진",
+  "Saturday": "토요일",
+  "Save 25%": "25% 절약",
+  "Saving": "저장하는 중",
+  "Saw something about Japan's budget": "일본 예산 얘기 봤어",
+  "Scope": "레이더",
+  "Search places or topics": "장소나 주제 검색",
+  "Search the brief": "브리핑 검색",
+  "Search this edition": "이번 호 검색",
+  "See all plans": "모든 플랜 보기",
+  "See plans": "플랜 보기",
+  "See the globe": "지구본 보기",
+  "See your list": "내 목록 보기",
+  "Select the link to copy": "복사할 링크 선택",
+  "Send": "보내기",
+  "Send for checking": "확인 요청 보내기",
+  "Send it again": "다시 보내기",
+  "Send report": "신고 보내기",
+  "Send the link": "링크 보내기",
+  "Send with": "보낼 앱",
+  "Sending": "보내는 중",
+  "sent today": "오늘 보냄",
+  "Sep": "9월",
+  "Sept": "9월",
+  "September": "9월",
+  "Serious": "주의",
+  "serious": "주의",
+  "Severe": "경계",
+  "severe": "경계",
+  "Severity": "심각도",
+  "Share": "공유",
+  "Share again": "다시 공유",
+  "Share card": "공유 카드",
+  "Share this story": "이 소식 공유",
+  "Shelf": "선반",
+  "Shelling": "포격",
+  "shelling": "포격",
+  "Show": "보기",
+  "Show password": "비밀번호 보기",
+  "Show the globe anyway": "그래도 지구본 보기",
+  "Showing the list view.": "목록 보기를 보여 주는 중입니다.",
+  "Shown at city level.": "도시 단위로 표시합니다.",
+  "Shows the globe and the countries you follow.": "지구본과 팔로우한 나라를 보여 줍니다.",
+  "Sign up": "가입",
+  "Sign up free": "무료 가입",
+  "Signed in": "로그인됨",
+  "Simulate a new report": "새 보도 흉내 내기",
+  "Site": "사이트",
+  "Skip for now": "나중에 하기",
+  "Skip tour": "안내 건너뛰기",
+  "Something else": "기타",
+  "Something went wrong on our side. Try again in a minute.": "저희 쪽에 문제가 생겼습니다. 1분 뒤 다시 시도하세요.",
+  "Source counts, labels and corrections are": "모든 플랜에서 출처 수, 표시, 정정 기록은",
+  "South Lebanon": "레바논 남부",
+  "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "남부 다리 공격을 러시아에서 우크라이나로 옮김, 이제 매체 3곳",
+  "Southern District": "남부 지구",
+  "Start 7-day free trial": "7일 무료 체험 시작",
+  "stories checked": "|건 확인",
+  "stories checked, updated": "|건 확인, 업데이트",
+  "Stories grouped": "묶은 소식",
+  "Stories placed by the hour of their latest report": "가장 최근 보도 시각에 맞춰 놓은 소식",
+  "Story": "소식",
+  "Strike confirmed": "공격 확인",
+  "Strike path (24 h)": "공격 경로 (24시간)",
+  "Sudanese army": "수단군",
+  "Summaries": "요약",
+  "Sumy": "수미",
+  "Sumy oblast": "수미주",
+  "Sun": "일",
+  "Sunday": "일요일",
+  "Supporter list, monthly notes, new features first": "후원자 명단, 매달 소식, 새 기능 먼저",
+  "Switch": "전환",
+  "Switch to Pro": "Pro로 전환",
+  "Taken. Try another.": "이미 있습니다. 다른 것을 넣으세요.",
+  "Telegram": "텔레그램",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "틀려 보이는 곳을 알려 주세요. 신고는 사람이 모두 검토하고, 고친 것은 시각과 함께 정정 기록에 올립니다.",
+  "Terms of Service": "이용약관",
+  "Thanks. I will wait for a third outlet.": "고마워요. 세 번째 매체가 나올 때까지 기다릴게요.",
+  "That email already has an account. Log in instead.": "이 이메일로 이미 계정이 있습니다. 로그인하세요.",
+  "That email and password do not match. Check both, or reset your password.": "이메일과 비밀번호가 맞지 않습니다. 둘 다 확인하거나 비밀번호를 재설정하세요.",
+  "That is our own page. Paste the outlet's report instead.": "저희 페이지 링크입니다. 매체의 보도 링크를 붙여 넣으세요.",
+  "That is the limit on your plan.": "지금 플랜의 한도입니다.",
+  "That nickname is taken or not allowed. Try another.": "이미 쓰고 있거나 쓸 수 없는 닉네임입니다. 다른 닉네임을 넣으세요.",
+  "That nickname is taken. Try another.": "이미 쓰고 있는 닉네임입니다. 다른 닉네임을 넣으세요.",
+  "That one is taken or not allowed. Try another.": "이미 쓰고 있거나 쓸 수 없습니다. 다른 것을 넣으세요.",
+  "that outlet": "그 매체",
+  "The": "|",
+  "The 3D globe, today": "오늘의 3D 지구본",
+  "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "공군은 폭격기가 사라토프주 상공에서 순항 미사일을 쐈다고 밝혔습니다. 같은 공격이 오늘 소식에도 있습니다.",
+  "The board": "게시판",
+  "The brief": "브리핑",
+  "The console": "콘솔",
+  "The globe is taking a while.": "지구본을 그리는 데 시간이 걸리고 있습니다.",
+  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "지구본은 최근 24시간을 보여 줍니다. 7일 전까지는 무료이고, 30일은 Pro, 90일은 Pro+입니다.",
+  "the Houthi claim and the Israeli military": "후티 반군 주장과 이스라엘군",
+  "the invite card": "초대 카드",
+  "The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.": "변화가 생기면 다이내믹 아일랜드에 최대 8시간 떠 있습니다. 잠금 화면 위젯은 하루 내내 새로 고칩니다. 안드로이드는 홈 화면 위젯입니다.",
+  "The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.": "이스라엘군은 예멘에서 날아온 미사일을 요격했다고 밝혔습니다. 후티 반군은 자신들이 쐈다고 주장했습니다.",
+  "the last": "지난",
+  "The same 1200 by 630 image a shared link shows. Every card carries its source count.": "링크를 공유하면 보이는 1200×630 그림과 같습니다. 모든 카드에 출처 수가 들어갑니다.",
+  "The same brief and the same sources, printed": "같은 브리핑, 같은 출처를 신문으로",
+  "The same sources for everyone.": "모두에게 같은 출처.",
+  "The satellite imagery did not load.": "위성 사진을 불러오지 못했습니다.",
+  "The shelf": "선반",
+  "the Ukrainian Air Force statement": "우크라이나 공군 발표",
+  "The weekly brief and news by email": "주간 브리핑과 소식을 메일로",
+  "This is the window": "여기는 창문입니다",
+  "Thu": "목",
+  "Thursday": "목요일",
+  "Time machine": "타임머신",
+  "Times in UTC, and": "시각은 UTC, 그 밖에",
+  "Today": "오늘",
+  "Today's brief and every source": "오늘의 브리핑과 모든 출처",
+  "Today's brief, 3 to 5 verified changes": "오늘의 브리핑, 확인된 변화 3~5건",
+  "Today's brief, every source, 2 countries and 5 alerts a day, free. No card.": "오늘의 브리핑, 모든 출처, 나라 2곳, 하루 알림 5건. 무료이고 카드가 필요 없습니다.",
+  "Today's brief, every source, 2 countries, 7 days of history": "오늘의 브리핑, 모든 출처, 나라 2곳, 7일 기록",
+  "Today's brief, list view": "오늘의 브리핑, 목록 보기",
+  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "오늘의 브리핑: 변화는 많아야 다섯 개이고, 읽고 나면 끝입니다. 변화마다 보도한 매체를 밝히고, 빨강과 초록은 보도가 늘어나는지 줄어드는지 보여 줍니다.",
+  "Today's paper": "오늘의 신문",
+  "Today's verified changes, each with its sources.": "오늘의 확인된 변화, 출처와 함께.",
+  "Today,": "오늘,",
+  "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "안내가 끝났습니다. 숫자 키 1~5나 버튼으로 캐빈을 옮겨 다니세요.",
+  "Town-level location": "마을 단위 위치",
+  "Trend line per country": "나라별 추세선",
+  "Try 7 days free": "7일 무료로 써 보기",
+  "Tue": "화",
+  "Tuesday": "화요일",
+  "Type": "종류",
+  "UCDP confirmed record": "UCDP 확인 기록",
+  "Ukrainian Air Force statement and 3 outlets": "우크라이나 공군 발표와 매체 3곳",
+  "Ukrainian regional administration": "우크라이나 지역 행정청",
+  "Unconfirmed": "미확인",
+  "Unconfirmed today": "오늘 미확인",
+  "Undo": "되돌리기",
+  "Unfollow": "팔로우 취소",
+  "Unfollowed": "팔로우 취소됨",
+  "Unlimited": "무제한",
+  "Unlimited countries, 100 alerts a day, 90 days, weekly report": "나라 무제한, 하루 알림 100건, 90일 기록, 주간 리포트",
+  "Unlocked just now:": "방금 열린 기능:",
+  "Up to 5 alerts a day": "하루 알림 5건까지",
+  "Up to five changes, then you're done": "변화는 많아야 다섯 개, 읽고 나면 끝",
+  "Updated": "업데이트",
+  "Upgrade": "업그레이드",
+  "Upgrade to Pro+": "Pro+로 업그레이드",
+  "Use 2 to 20 letters, numbers or _ for your nickname.": "닉네임은 영문·숫자·_ 2~20자로 정하세요.",
+  "Use 8 or more characters for your password.": "비밀번호는 8자 이상으로 정하세요.",
+  "Use 8 or more characters.": "8자 이상으로 정하세요.",
+  "UTC": "UTC",
+  "UTC,": "UTC,",
+  "UTC.": "UTC.",
+  "Verified": "확인됨",
+  "verified": "확인됨",
+  "Verified alerts": "확인된 알림",
+  "Verified alerts off. The brief and the globe still update.": "확인된 알림을 껐습니다. 브리핑과 지구본은 계속 업데이트됩니다.",
+  "Verified alerts on. At most 5 a day, never the same event twice.": "확인된 알림을 켰습니다. 하루 5건까지, 같은 사건은 두 번 보내지 않습니다.",
+  "Verified at 3": "3곳이면 확인됨",
+  "Verified by three outlets or more. Free.": "매체 세 곳 이상이 확인한 소식. 무료.",
+  "verified changes": "|건의 확인된 변화",
+  "Verified changes": "확인된 변화",
+  "Verified changes in countries I follow": "팔로우한 나라의 확인된 변화",
+  "Verified changes in my countries": "내 나라의 확인된 변화",
+  "Verified means three independent outlets": "확인됨: 독립 매체 3곳이 보도",
+  "View": "보기",
+  "Waiting for a third": "세 번째 매체 대기",
+  "Waiting for a third outlet": "세 번째 매체를 기다리는 중",
+  "Watch": "관심",
+  "watch": "관심",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "키이우를 보세요. 첫 보도는 흐린 점선 고리를 남기고, 두 번째 보도가 더해집니다. 세 번째 독립 매체가 확인하면 핀이 꽉 찬 모양으로 바뀝니다. 알림은 그때만 나갑니다.",
+  "We could not find that.": "찾을 수 없습니다.",
+  "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "그 나라에 관한 기사를 다 세지 않고, 같은 사건을 보도한 매체를 셉니다. 세 곳이 안 되면 미확인으로 남고 알림도 보내지 않습니다.",
+  "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "지구본에 광고나 노출 자리를 팔지 않고, 분쟁에 거는 베팅도 없습니다.",
+  "WE WANT PEACE": "WE WANT PEACE",
+  "Wed": "수",
+  "Wednesday": "수요일",
+  "Week": "주간",
+  "Weekly brief": "주간 브리핑",
+  "Weekly brief by email": "메일로 받는 주간 브리핑",
+  "Weekly brief off. You can turn it back on here any time.": "주간 브리핑을 껐습니다. 언제든 여기서 다시 켤 수 있습니다.",
+  "Weekly brief on. It arrives on Mondays, in English.": "주간 브리핑을 켰습니다. 월요일마다 옵니다.",
+  "Weekly briefs read:": "주간 브리핑 읽음:",
+  "Weekly email": "주간 메일",
+  "Weekly English brief": "주간 브리핑 메일",
+  "Weekly English email": "주간 브리핑 메일",
+  "Weekly report": "주간 리포트",
+  "Welcome back": "다시 오셨네요",
+  "West Bank": "요르단강 서안",
+  "WeWantPeace": "WeWantPeace",
+  "WeWantPeace home": "WeWantPeace 첫 화면",
+  "What changed in the world today, and who reported it": "오늘 세계에서 무엇이 바뀌었고, 누가 보도했는지",
+  "What changed today": "오늘 바뀐 것",
+  "What happened in Burkina Faso?": "부르키나파소에 무슨 일 있어?",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "무슨 일이 일어났는지 4단계로 나누고, 늘 이유를 옆에 적습니다. 빨강·초록과는 따로입니다. 빈 표시는 매체 세 곳이 확인할 때까지 바뀔 수 있다는 뜻입니다.",
+  "What is free and what you pay for": "무료인 것과 유료인 것",
+  "What is going on with the oil tankers?": "유조선들 무슨 일이야?",
+  "What is wrong": "무엇이 틀렸나요",
+  "What should it say?": "어떻게 고쳐야 하나요?",
+  "What the globe draws": "지구본이 그리는 것",
+  "What this means": "무슨 뜻인가요",
+  "WhatsApp": "왓츠앱",
+  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "장소, 매체 수, 표시를 고치면 고친 시각과 함께 적습니다. 몰래 바꾸는 것은 없습니다.",
+  "Where the data comes from": "데이터 출처",
+  "Who reported it, in order": "보도한 매체, 순서대로",
+  "Widgets for your desktop and phone": "데스크톱과 휴대폰 위젯",
+  "Widgets, sharing and invites": "위젯, 공유, 초대",
+  "Window": "창문",
+  "Wrong country": "나라가 틀림",
+  "Wrong place": "장소가 틀림",
+  "Wrong topic": "주제가 틀림",
+  "Yearly": "연간",
+  "yearly": "연간",
+  "You": "나",
+  "You are on Free. There is nothing to cancel, and Free never runs out.": "지금 무료 플랜입니다. 해지할 것이 없고, 무료는 기한이 없습니다.",
+  "You can follow 5 countries now.": "이제 나라 5곳을 팔로우할 수 있습니다.",
+  "You chose the list view: the same brief and the same sources, without the globe.": "목록 보기를 골랐습니다. 지구본 없이 같은 브리핑과 같은 출처를 봅니다.",
+  "You hear about a verified change there, at most 5 times a day. Change them any time.": "그 나라에 확인된 변화가 생기면 하루 5번까지 알려 드립니다. 언제든 바꿀 수 있습니다.",
+  "You opened yesterday's alert. Pro raises the limit to 20 a day.": "어제 알림을 여셨네요. Pro는 하루 20건까지 받습니다.",
+  "You pay for more countries, more alerts and the globe's history.": "돈을 내면 더 많은 나라, 더 많은 알림, 지구본의 지난 기록을 봅니다.",
+  "You're caught up": "다 읽었습니다",
+  "You're caught up.": "다 읽었습니다.",
+  "You're signed in": "로그인했습니다",
+  "you@example.com": "you@example.com",
+  "Your 7 free days start today.": "오늘부터 7일 무료입니다.",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "이 브라우저는 3D 지구본을 그리지 못해서, 같은 브리핑을 신문으로 보여 드립니다.",
+  "Your countries": "내 나라",
+  "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "기기에 '동작 줄이기'가 켜져 있어 지구본을 끄고 브리핑을 신문으로 보여 드립니다.",
+  "Your list is full again. Unfollow another country first.": "목록이 다시 꽉 찼습니다. 먼저 다른 나라를 팔로우 취소하세요.",
+  "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "내 규칙: 지역, 주제, 필요한 매체 수를 고릅니다. 실제 서비스에서는 여기서 편집기가 열립니다.",
+  "Your plan": "내 플랜",
+  "Your post is live": "글이 올라갔습니다",
+  "your time": "(내 시간)",
+  "your time, in": "(내 시간), 남은 시간",
+  "your time. Pro": "(내 시간). Pro",
+  "Zaporizhzhia": "자포리자",
+  "Zaporizhzhia oblast": "자포리자주",
+  "Zoom in": "확대",
+  "Zoom in (+)": "확대 (+)",
+  "Zoom out": "축소",
+  "Zoom out (−)": "축소 (−)",
+  "Zoom the globe": "지구본 확대·축소"
+ },
+ "patterns": [
+  [
+   "^Pick up to (\\d+) countries to follow$",
+   "팔로우할 나라를 $1곳까지 고르세요"
+  ],
+  [
+   "^(Watch|Serious|Severe|Critical): (.+)$",
+   "$t1: $t2"
+  ],
+  [
+   "^smaller verified changes? and$",
+   "|건의 작은 확인된 변화와"
+  ],
+  [
+   "^stor(?:y|ies) waiting for a third outlet\\.$",
+   "|건의 소식이 세 번째 매체를 기다리고 있습니다."
+  ],
+  [
+   "^(.+) on (Telegram|WhatsApp|Messages)$",
+   "$t2의 $t1"
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (\\d+) outlets?\\.$",
+   "$1에 올렸습니다. 링크 미리보기에 매체 $2곳이 함께 보입니다."
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows the invite card\\.$",
+   "$1에 올렸습니다. 링크 미리보기에 초대 카드가 보입니다."
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "$t1(으)로 초대를 보냈습니다."
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "$t1(으)로 보냈습니다. 카드에 매체 $2곳이 함께 표시됩니다."
+  ],
+  [
+   "^(.+)\\. Shown at city level\\.$",
+   "$1. 도시 단위로 표시합니다."
+  ],
+  [
+   "^(.+) and (\\d+) outlets$",
+   "$t1와(과) 매체 $2곳"
+  ],
+  [
+   "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$t3 $2일 ($t1)"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t3 $2일 $t1"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{1,2}), (\\d{4})$",
+   "$4년 $t2 $3일 $t1"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t2 $1일"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{4})$",
+   "$3년 $t2 $1일"
+  ],
+  [
+   "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$t1 $2일"
+  ],
+  [
+   "^(\\d{1,2}) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t3 $1일~$2일"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t2 $1일~$t4 $3일"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$t3 $2일 $1 UTC"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$t2 $3일 $1 UTC"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec), (\\d\\d:\\d\\d) UTC$",
+   "$t2 $1일 $3 UTC"
+  ],
+  [
+   "^Paused at (.+)$",
+   "$t1에서 멈춤"
+  ],
+  [
+   "^Replaying, (.+)$",
+   "다시 보는 중, $t1"
+  ],
+  [
+   "^(\\d+) h (\\d+) min$",
+   "$1시간 $2분"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1분"
+  ],
+  [
+   "^(\\d+) h$",
+   "$1시간"
+  ],
+  [
+   "^(\\d+) d$",
+   "$1일"
+  ],
+  [
+   "^(\\d+) min ago$",
+   "$1분 전"
+  ],
+  [
+   "^(\\d+) h ago$",
+   "$1시간 전"
+  ],
+  [
+   "^(\\d+) days? ago$",
+   "$1일 전"
+  ],
+  [
+   "^\\((.+) ago\\)$",
+   "($t1 전)"
+  ],
+  [
+   "^(\\d+) days$",
+   "$1일"
+  ],
+  [
+   "^(\\d+) hours:$",
+   "$1시간:"
+  ],
+  [
+   "^(\\d+) h$",
+   "$1시간"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$",
+   "$1~$2"
+  ],
+  [
+   "^Last (\\d+) days$",
+   "최근 $1일"
+  ],
+  [
+   "^Globe shows (\\d+) days$",
+   "지구본: $1일"
+  ],
+  [
+   "^The globe shows (.+): (\\d+) older stor(?:y|ies) came back \\((.*)\\)\\.$",
+   "지구본에 $t1 기간이 보입니다. 이전 소식 $2건이 다시 나왔습니다($3)."
+  ],
+  [
+   "^The globe now shows (\\d+) days: (\\d+) older stor(?:y|ies) came back\\.$",
+   "지구본이 $1일을 보여 줍니다. 이전 소식 $2건이 다시 나왔습니다."
+  ],
+  [
+   "^Events per hour, (\\d+) in all$",
+   "시간별 사건, 모두 $1건"
+  ],
+  [
+   "^Events per 6 hours, (\\d+) in all$",
+   "6시간별 사건, 모두 $1건"
+  ],
+  [
+   "^Events per day, (\\d+) in all$",
+   "일별 사건, 모두 $1건"
+  ],
+  [
+   "^(\\d+) events · (\\d+) confirmed$",
+   "사건 $1건 · 확인 $2건"
+  ],
+  [
+   "^Stories by day of their latest report: (.+)$",
+   "최근 보도 날짜별 소식: $1"
+  ],
+  [
+   "^(\\d+) outlets?$",
+   "$1곳"
+  ],
+  [
+   "^(\\d+) stor(?:y|ies)$",
+   "소식 $1건"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1/$2"
+  ],
+  [
+   "^(\\d+) of (\\d+) on (Free|Pro\\+?)$",
+   "$t3 플랜 $1/$2"
+  ],
+  [
+   "^(\\d+) followed, (Free|Pro\\+?)$",
+   "$1곳 팔로우, $t2"
+  ],
+  [
+   "^(\\d+) independent outlets?$",
+   "독립 매체 $1곳"
+  ],
+  [
+   "^and (\\d+) more outlets$",
+   "그 밖에 매체 $1곳"
+  ],
+  [
+   "^and (\\d+) more$",
+   "그 밖에 $1곳"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min$",
+   "변화 $1건, 약 $2분"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min, (\\d+) topics? hidden$",
+   "변화 $1건, 약 $2분, 주제 $3개 숨김"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) minutes? to read\\.$",
+   "변화 $1건, 읽는 데 약 $2분."
+  ],
+  [
+   "^changes?, about (\\d+) minutes? to read\\.$",
+   "|건의 변화, 읽는 데 약 $1분."
+  ],
+  [
+   "^(\\d+) waiting for a third outlet$",
+   "$1건이 세 번째 매체를 기다리는 중"
+  ],
+  [
+   "^Daily limit (\\d+)$",
+   "하루 한도 $1건"
+  ],
+  [
+   "^About \\$([\\d.]+) a month$",
+   "월 약 $$1"
+  ],
+  [
+   "^About \\$([\\d.]+) a month, 25% less than monthly$",
+   "월 약 $$1, 월간보다 25% 저렴"
+  ],
+  [
+   "^Outlet grades, (\\d+) listed:$",
+   "매체 등급, $1곳:"
+  ],
+  [
+   "^\\+ (.+)$",
+   "+ $1"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets$",
+   "$1: 매체 $2곳 확인"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets\\. (.+)$",
+   "$1: 매체 $2곳 확인. $3"
+  ],
+  [
+   "^verified by (\\d+) outlets · (.+)$",
+   "매체 $1곳 확인 · $2"
+  ],
+  [
+   "^(.+?), verified by (\\d+) outlets$",
+   "$t1, 매체 $2곳 확인"
+  ],
+  [
+   "^All (\\d+) sources, each with its link: on the globe, (.+)\\.$",
+   "출처 $1곳 전부와 링크는 지구본의 $2에 있습니다."
+  ],
+  [
+   "^Full details: all (\\d+) outlets, earliest first$",
+   "자세히: 매체 $1곳 전부, 먼저 보도한 순"
+  ],
+  [
+   "^First reported by (.+), (\\d\\d:\\d\\d) UTC\\.$",
+   "처음 보도: $1, $2 UTC."
+  ],
+  [
+   "^(.+) was first to report it, at (\\d\\d:\\d\\d) UTC\\. Since then$",
+   "처음 보도한 곳은 $1($2 UTC)입니다. 그 뒤로"
+  ],
+  [
+   "^independent outlets have reported it; the latest was (.+), at (\\d\\d:\\d\\d) UTC\\.$",
+   "|곳의 독립 매체가 보도했습니다. 가장 최근은 $1($2 UTC)입니다."
+  ],
+  [
+   "^independent outlets have reported it\\.$",
+   "|곳의 독립 매체가 보도했습니다."
+  ],
+  [
+   "^We rate it (\\w+), level$",
+   "심각도는 $t1, 단계"
+  ],
+  [
+   "^: (.+)\\. It sits inside the country's usual 30-day range\\.$",
+   ": $t1. 이 나라의 평소 30일 범위 안입니다."
+  ],
+  [
+   "^: (.+)\\. It is getting worse against the country's 30-day range\\.$",
+   ": $t1. 이 나라의 30일 범위보다 악화되고 있습니다."
+  ],
+  [
+   "^: (.+)\\. It is easing against the country's 30-day range\\.$",
+   ": $t1. 이 나라의 30일 범위보다 완화되고 있습니다."
+  ],
+  [
+   "^Satellite view around (.+), with a ring on the place of the first report$",
+   "$1 주변 위성 사진, 첫 보도 위치에 고리 표시"
+  ],
+  [
+   "^(.+) from orbit\\. The ring marks where the first report placed it\\.$",
+   "궤도에서 본 $1. 고리는 첫 보도가 가리킨 위치입니다."
+  ],
+  [
+   "^Link preview: (.+), (\\d+) sources?$",
+   "링크 미리보기: $1, 출처 $2곳"
+  ],
+  [
+   "^Open the first report, (.+)$",
+   "첫 보도 열기: $1"
+  ],
+  [
+   "^(.+): (.+)\\. Verified by (\\d+) independent outlets\\.$",
+   "$1: $2. 독립 매체 $3곳이 확인했습니다."
+  ],
+  [
+   "^(.+): (.+)\\. Unconfirmed so far, (\\d+) outlets?\\.$",
+   "$1: $2. 아직 미확인, 매체 $3곳."
+  ],
+  [
+   "^Verified by (\\d+) independent outlets$",
+   "독립 매체 $1곳 확인"
+  ],
+  [
+   "^Unconfirmed, (\\d+) outlets? so far$",
+   "미확인, 지금까지 매체 $1곳"
+  ],
+  [
+   "^Confirmed by (\\d+) independent outlets\\.$",
+   "독립 매체 $1곳이 확인했습니다."
+  ],
+  [
+   "^(One outlet|\\d+ outlets) so far\\. It stays estimated until 3 independent outlets or an official statement agree\\.$",
+   "지금까지 $t1. 독립 매체 3곳이나 공식 발표가 같은 내용을 밝힐 때까지 추정으로 남습니다."
+  ],
+  [
+   "^One outlet$",
+   "매체 1곳"
+  ],
+  [
+   "^(\\d+) outlets$",
+   "매체 $1곳"
+  ],
+  [
+   "^UCDP confirmed this event weeks later, with a best estimate of (\\d+) deaths?\\.$",
+   "UCDP가 몇 주 뒤 이 사건을 확인했습니다. 가장 그럴듯한 사망자 추정은 $1명입니다."
+  ],
+  [
+   "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
+   "핀은 오늘의 확인된 변화입니다. $1을(를) 누르면 보도한 매체 $2곳과 각 링크가 보입니다."
+  ],
+  [
+   "^Nothing in this edition matches (.+)\\. Try a country or a topic such as sanctions\\.$",
+   "이번 호에는 $1에 맞는 소식이 없습니다. 나라 이름이나 제재 같은 주제로 찾아 보세요."
+  ],
+  [
+   "^We read about 230 news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
+   "하루 종일 뉴스 피드 약 230개를 읽습니다. 오늘은 확인한 소식 $2건 가운데 확인된 변화 $1건이 브리핑에 올랐고, 각 변화마다 보도한 매체를 밝힙니다."
+  ],
+  [
+   "^(\\d+) changes, about (\\d+) minutes to read\\.$",
+   "변화 $1건, 읽는 데 약 $2분."
+  ],
+  [
+   "^Following ([^.,:;]{1,40})$",
+   "$1 팔로우 중"
+  ],
+  [
+   "^Unfollow ([^.,:;]{1,40})$",
+   "$1 팔로우 취소"
+  ],
+  [
+   "^Follow ([^.,:;0-9]{1,40})$",
+   "$1 팔로우"
+  ],
+  [
+   "^You're on (Free|Pro\\+?)$",
+   "지금 플랜: $t1"
+  ],
+  [
+   "^Cancel (Pro\\+?)\\?$",
+   "$1을(를) 해지할까요?"
+  ],
+  [
+   "^Cancel (Pro\\+?)$",
+   "$1 해지"
+  ],
+  [
+   "^Keep (Pro\\+?)$",
+   "$1 유지"
+  ],
+  [
+   "^Ends on (.+)$",
+   "$t1에 끝남"
+  ],
+  [
+   "^Cancelled\\. You keep (Pro\\+?) until then\\.$",
+   "해지됨. 그때까지 $1을(를) 쓸 수 있습니다."
+  ],
+  [
+   "^(Pro\\+?) cancelled\\. It stays on until (.+), and nothing more is charged\\.$",
+   "$1을(를) 해지했습니다. $t2까지 그대로 쓸 수 있고, 더 청구되지 않습니다."
+  ],
+  [
+   "^(Pro\\+?) continues\\. Nothing changes\\.$",
+   "$1이(가) 그대로 이어집니다. 바뀌는 것은 없습니다."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
+   "$t2까지 $1을(를) 쓸 수 있습니다. 그다음에는 무료 플랜(나라 2곳, 하루 알림 5건, 7일 기록)으로 돌아갑니다. 목록은 남고, 앞의 2곳을 넘는 나라는 쉬었다가 다시 결제하면 돌아옵니다."
+  ],
+  [
+   "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
+   "$2 계정에 $1이(가) 이미 켜져 있습니다. 복원할 것이 없습니다."
+  ],
+  [
+   "^No purchases found for (.+)\\. Bought in the app\\? Open the app on that phone and log in to this same account\\.$",
+   "$1 계정에서 구매 기록을 찾지 못했습니다. 앱에서 샀다면 그 휴대폰에서 앱을 열고 같은 계정으로 로그인하세요."
+  ],
+  [
+   "^Welcome to (Pro\\+?)\\. (.+)$",
+   "$1에 오신 것을 환영합니다. $t2"
+  ],
+  [
+   "^Daily limit is (\\d+) on (Free|Pro\\+?)\\. Turn the dial on the real console to set it lower\\.$",
+   "$t2 플랜의 하루 한도는 $1건입니다. 실제 콘솔에서 다이얼을 돌려 더 낮출 수 있습니다."
+  ],
+  [
+   "^That is the most your plan follows(?:, (\\d+) countries)?\\. Unfollow one first, or see plans\\.$",
+   "지금 플랜으로 팔로우할 수 있는 최대치입니다. 먼저 한 곳을 팔로우 취소하거나 플랜을 보세요."
+  ],
+  [
+   "^You're not following any country\\. Follow up to (\\d+|as many as you like) on (Free|Pro\\+?)\\.$",
+   "팔로우한 나라가 없습니다. $t2 플랜은 $t1곳까지 팔로우할 수 있습니다."
+  ],
+  [
+   "^as many as you like$",
+   "원하는 만큼"
+  ],
+  [
+   "^Following (.+) on this device\\. Create a free account to get alerts\\.$",
+   "이 기기에서 $1을(를) 팔로우합니다. 알림을 받으려면 무료 계정을 만드세요."
+  ],
+  [
+   "^Following (.+)\\. Verified changes there reach you, at most (\\d+) a day\\.$",
+   "$1 팔로우를 시작했습니다. 그 나라의 확인된 변화를 하루 $2건까지 알려 드립니다."
+  ],
+  [
+   "^Unfollowed (.+)\\. No more alerts from there\\.$",
+   "$1 팔로우를 취소했습니다. 이제 그 나라 알림은 오지 않습니다."
+  ],
+  [
+   "^Could not follow (.+)\\. (.+)$",
+   "$1을(를) 팔로우하지 못했습니다. $t2"
+  ],
+  [
+   "^Could not unfollow (.+)\\. (.+)$",
+   "$1 팔로우를 취소하지 못했습니다. $t2"
+  ],
+  [
+   "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
+   "$1 알림을 켰습니다. 하루 5건까지, 같은 사건은 두 번 보내지 않습니다. 타임머신은 7일 전까지 갑니다."
+  ],
+  [
+   "^Account created\\. Following (.+); alerts are on\\.$",
+   "계정을 만들었습니다. $1을(를) 팔로우하고 알림을 켰습니다."
+  ],
+  [
+   "^Logged in as (.+)\\.$",
+   "$1 계정으로 로그인했습니다."
+  ],
+  [
+   "^You need to be (\\d+) or older to create an account\\.$",
+   "계정을 만들려면 만 $1세 이상이어야 합니다."
+  ],
+  [
+   "^Your nickname shows only on what you add, like a source or a correction\\. You need to be (\\d+) or older\\.$",
+   "닉네임은 내가 더한 출처나 정정 같은 곳에만 보입니다. 만 $1세 이상이어야 합니다."
+  ],
+  [
+   "^Connecting to (.+)$",
+   "$1에 연결하는 중"
+  ],
+  [
+   "^(.+) hidden: (\\d+) stor(?:y|ies) left your alerts, the brief and the globe\\.$",
+   "$1 숨김: 소식 $2건이 알림, 브리핑, 지구본에서 빠졌습니다."
+  ],
+  [
+   "^(.+) is back in your alerts, the brief and on the globe\\.$",
+   "$1 주제가 알림, 브리핑, 지구본에 다시 나옵니다."
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "$1에 초대를 보냈습니다."
+  ],
+  [
+   "^(.+) joined\\. (\\d) of 3: (\\d) more for a free month of Pro\\.$",
+   "$1님이 가입했습니다. 3명 중 $2명, $3명 더 오면 Pro 한 달 무료입니다."
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "$1(으)로 보냈습니다. 카드에 매체 $2곳이 함께 표시됩니다."
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (.+)\\.$",
+   "$1에 올렸습니다. 링크 미리보기에 $2이(가) 보입니다."
+  ],
+  [
+   "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
+   "$1 위젯을 추가했습니다. $2을(를) 보여 주고, 위젯에서 바로 바꿀 수 있습니다."
+  ]
+ ],
+ "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}"
+});
