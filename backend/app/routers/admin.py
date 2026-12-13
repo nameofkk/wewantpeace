@@ -1198,6 +1198,11 @@ async def update_cluster(
         changes["title"] = body.title
 
     if change_logs:
+        # 묶음이 나중에 정리돼도 정정 공개 목록(/corrections)에 남도록 고친 뒤 제목·나라를 같이 적는다
+        for log in change_logs:
+            log.cluster_title = cluster.title
+            log.cluster_title_ko = cluster.title_ko
+            log.country_code = cluster.country_code
         db.add_all(change_logs)
 
     await db.flush()

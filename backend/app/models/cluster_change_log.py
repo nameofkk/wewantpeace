@@ -10,12 +10,16 @@ class ClusterChangeLog(Base):
     __tablename__ = "cluster_change_logs"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    cluster_id: Mapped[uuid.UUID] = mapped_column(
+    cluster_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True),
-        ForeignKey("issue_clusters.id", ondelete="CASCADE"),
-        nullable=False,
+        ForeignKey("issue_clusters.id", ondelete="SET NULL"),
+        nullable=True,  # 0065: 묶음이 정리돼도 정정 기록은 남는다
         index=True,
     )
+    # 0065: 묶음이 지워진 뒤에도 공개 목록에 보여 줄 스냅샷 (기록할 때의 고친 뒤 값)
+    cluster_title: Mapped[str | None] = mapped_column(String, nullable=True)
+    cluster_title_ko: Mapped[str | None] = mapped_column(String, nullable=True)
+    country_code: Mapped[str | None] = mapped_column(String(4), nullable=True)
     field: Mapped[str] = mapped_column(String(32), nullable=False)  # "title" | "severity" | "title_ko" | "topic"
     old_value: Mapped[str | None] = mapped_column(String, nullable=True)
     new_value: Mapped[str | None] = mapped_column(String, nullable=True)
