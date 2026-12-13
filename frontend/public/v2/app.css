@@ -980,6 +980,17 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .cons.hw .tg[aria-checked=true]{background:radial-gradient(circle at 50% 50%,#1b1e21 0 13px,#5d636a 13.5px,#9aa0a7 14.5px,#4a4f55 16px,rgba(0,0,0,.35) 17px,transparent 18px)}
 .cons.hw .tg:focus-visible{outline:2px solid #f4f6f8;outline-offset:2px;border-radius:50%}
 .cons.hw .tg[aria-checked=true]::after{transform:none}
+/* 토글 아래 표시등: 패널 표시등(MS25041 계열)처럼 크롬 테두리 안의 둥근 렌즈. 꺼지면 어두운 유리에 천장 빛만, 켜지면 렌즈가 빛나고 주변 패널에 빛번짐. 빛은 왼쪽 위 */
+.cons.hw .tgw{display:inline-flex;flex-direction:column;align-items:center;flex:none}
+.cons.hw .tgl{position:relative;display:block;width:15px;height:15px;margin-top:3px;border-radius:50%;background:linear-gradient(150deg,#eef1f3,#a3a9b0 38%,#5a6067 72%,#3b4046);box-shadow:0 1px 1.5px rgba(0,0,0,.6),0 0 0 .5px rgba(0,0,0,.65),inset 0 .5px 0 rgba(255,255,255,.5);pointer-events:none}
+.cons.hw .tgw.gd .tgl{margin-top:10px}
+.cons.hw .tgl::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.42) 0 11%,transparent 30%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.07) 0 30deg,rgba(0,0,0,.16) 30deg 60deg),radial-gradient(circle at 55% 62%,#2d3f32,#121814 72%);box-shadow:inset 0 1px 1.5px rgba(0,0,0,.85),0 0 0 .6px #0b0d0e;transition:background .06s,box-shadow .06s}
+.cons.hw .tgl::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,rgba(95,240,145,.26),rgba(95,240,145,.08) 45%,transparent 70%);opacity:0;transition:opacity .06s}
+.cons.hw .tgw:has(.tg[aria-checked=true]) .tgl::before{background:radial-gradient(circle at 34% 28%,#f4fff7 0 11%,transparent 30%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.16) 0 30deg,rgba(0,70,25,.1) 30deg 60deg),radial-gradient(circle,#d4ffe0 0 16%,#5ce391 46%,#1a9a4b 82%);box-shadow:inset 0 1px 1px rgba(0,60,20,.45),0 0 0 .6px #0b0d0e,0 0 6px 1.5px rgba(95,240,145,.6)}
+.cons.hw .tgw:has(.tg[aria-checked=true]) .tgl::after{opacity:1}
+.cons.hw .tgl.amb::before{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.42) 0 11%,transparent 30%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.07) 0 30deg,rgba(0,0,0,.16) 30deg 60deg),radial-gradient(circle at 55% 62%,#4a3518,#1c140a 72%)}
+.cons.hw .tgl.amb::after{background:radial-gradient(circle,rgba(255,176,60,.28),rgba(255,176,60,.08) 45%,transparent 70%)}
+.cons.hw .tgw:has(.tg[aria-checked=true]) .tgl.amb::before{background:radial-gradient(circle at 34% 28%,#fff8e8 0 11%,transparent 30%),repeating-conic-gradient(from 15deg,rgba(255,255,255,.16) 0 30deg,rgba(90,40,0,.1) 30deg 60deg),radial-gradient(circle,#ffeec4 0 16%,#ffb444 46%,#c26a0c 82%);box-shadow:inset 0 1px 1px rgba(80,35,0,.45),0 0 0 .6px #0b0d0e,0 0 6px 1.5px rgba(255,176,60,.6)}
 .cons.hw .tg:active::after{transform:scaleY(.35)}
 /* the fast-alert switch sits under a red guard you lift first */
 .cons.hw .guard .cover::before{content:"";position:absolute;left:28%;right:28%;bottom:0;height:8px;border-radius:50% 50% 4px 4px/100% 100% 4px 4px;background:radial-gradient(50% 95% at 50% 100%,rgba(255,214,198,.34),rgba(255,214,198,0))}
