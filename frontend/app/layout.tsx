@@ -203,15 +203,15 @@ export default function RootLayout({
                       "price": "6.99",
                       "priceCurrency": "USD",
                       "description":
-                        "Interactive issue map, 5 watched countries, quiet hours, 30-day history",
+                        "Interactive issue map, 10 places (a country, or a city with a radius), up to 50 alerts a day, quiet hours, 30-day history. 7-day free trial, no card needed.",
                     },
                     {
                       "@type": "Offer",
-                      "name": "Pro+",
-                      "price": "9.99",
+                      "name": "Business",
+                      "price": "49",
                       "priceCurrency": "USD",
                       "description":
-                        "Unlimited watched countries, weekly report, 90-day history",
+                        "For teams, from $49 a month for 3 people: 50 places, up to 200 alerts a day, 90-day history. Quote on request.",
                     },
                   ],
                   "featureList": [
@@ -260,7 +260,7 @@ export default function RootLayout({
                       "name": "Is WeWantPeace free to use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. The free plan includes real-time trending issues, the country tension ranking, and alerts for 2 countries, up to 5 a day. Pro and Pro+ add the interactive issue map, more watched countries, quiet hours, and longer history (30 or 90 days).",
+                        "text": "Yes. The free plan includes real-time trending issues, the country tension ranking, and alerts for 2 countries, up to 5 a day. Pro adds the interactive issue map, up to 10 places, quiet hours, and 30-day history, with a 7-day free trial.",
                       },
                     },
                     {
@@ -268,7 +268,7 @@ export default function RootLayout({
                       "name": "How do alerts work?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace checks new conflict and security reports as they arrive. When an issue in a country you watch passes the alert threshold, you get a push notification. Free sends up to 5 alerts a day, Pro up to 20 and Pro+ up to 100. Verified alerts, sent after trusted sources confirm a report, are part of Pro and Pro+.",
+                        "text": "WeWantPeace checks new conflict and security reports as they arrive. When an issue in a country you watch passes the alert threshold, you get a push notification. Free sends up to 5 alerts a day and Pro up to 50. Verified alerts, sent after trusted sources confirm a report, are part of Pro.",
                       },
                     },
                     {
