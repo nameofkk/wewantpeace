@@ -77,6 +77,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="3,18,33,48"),  # GKG 15분 파일이 올라온 3분 뒤 (2026-10-02 DOC API → 파일)
         "options": {"queue": "collect"},
     },
+    "collect-gdelt-events": {
+        "task": "worker.tasks.collect_gdelt_events",
+        "schedule": crontab(minute="5,20,35,50"),  # 같은 15분 묶음의 이벤트 파일 (conflict_events, 2026-12)
+        "options": {"queue": "collect"},
+    },
     "collect-reliefweb": {
         "task": "worker.tasks.collect_reliefweb",
         "schedule": crontab(minute="*/30"),  # 30분마다

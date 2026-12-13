@@ -128,6 +128,51 @@ class UCDPCollectResult:
     raw_event_ids: list = field(default_factory=list)
     version: str = ""
     state: dict = field(default_factory=dict)  # 다음에 이어 받을 위치 (커밋 후 저장)
+    conflict_events: int = 0  # conflict_events 표에 넣은 점 수
+
+
+# UCDP 정밀도(where_prec 1~7) → conflict_events.geo_precision (1 도시, 2 주·도, 3 나라 이상)
+def _geo_precision(where_prec) -> int:
+    try:
+        p = int(where_prec)
+    except (TypeError, ValueError):
+        return 3
+    return 1 if p <= 2 else 2 if p <= 4 else 3
+
+
+def _conflict_event(ev: dict, event_id, occurred_at, cc, lat, lon, side_a, side_b, where_desc, best):
+    from backend.app.models.conflict_event import ConflictEvent
+    vt = ev.get("type_of_violence", 1)
+    return ConflictEvent(
+        source="ucdp", external_id=str(event_id),
+        event_type="violence_civilians" if vt == 3 else "battle",
+        occurred_at=occurred_at, country_code=cc or None, place_name=(where_desc or "")[:256] or None,
+        lat=lat, lon=lon, geo_precision=_geo_precision(ev.get("where_prec")),
+        actor1=(side_a or "")[:256] or None, actor2=(side_b or "")[:256] or None,
+        fatalities=int(best or 0), source_count=int(ev.get("number_of_sources") or 1),
+        confidence=0.9, is_estimated=False,
+        raw={"type_of_violence": vt, "low": ev.get("low"), "high": ev.get("high"),
+             "conflict_name": ev.get("conflict_name"), "date_end": ev.get("date_end")},
+    )
+
+
+async def _save_conflict_events(db, conflicts: list) -> int:
+    """이미 있는 점은 빼고 넣는다. 표가 아직 없거나(배포 직후) 실패해도 원래 수집은 그대로 진행."""
+    from sqlalchemy import select
+    from backend.app.models.conflict_event import ConflictEvent
+    try:
+        async with db.begin_nested():
+            ids = [c.external_id for c in conflicts]
+            have = set((await db.execute(
+                select(ConflictEvent.external_id).where(ConflictEvent.source == "ucdp", ConflictEvent.external_id.in_(ids))
+            )).scalars())
+            new = [c for c in conflicts if c.external_id not in have]
+            db.add_all(new)
+            await db.flush()
+            return len(new)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("UCDP conflict_events 저장 건너뜀: %s", e)
+        return 0
 
 
 class UCDPCollector:
@@ -211,6 +256,7 @@ class UCDPCollector:
                         break
 
                     batch = []
+                    conflicts = []  # 교전 이벤트 표(conflict_events)에도 한 점씩 — 지도·지구본 연출용
                     for ev in events:
                         try:
                             event_id = ev.get("id", ev.get("event_id_cnty", ""))
@@ -277,6 +323,9 @@ class UCDPCollector:
                                 collected_at=datetime.now(timezone.utc),
                             )
                             batch.append(raw_event)
+                            if lat or lon:
+                                conflicts.append(_conflict_event(ev, event_id, published_at, cc, lat, lon,
+                                                                 side_a, side_b, where_desc, best_fatalities))
                             existing_ids.add(external_id)
                             result.collected += 1
                         except Exception:
@@ -288,6 +337,8 @@ class UCDPCollector:
                         db.add_all(batch)
                         await db.flush()
                         result.raw_event_ids.extend(batch)
+                    if conflicts:
+                        result.conflict_events += await _save_conflict_events(db, conflicts)
                         # 10 페이지(10,000건)마다 중간 커밋
                         if page % 10 == 0:
                             await db.commit()
