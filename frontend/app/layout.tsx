@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   },
   description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
   keywords: [
-    "분쟁 모니터링", "국제 안보", "긴장도 지수", "실시간 뉴스", "위기 분석",
-    "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협", "KScore",
-    "conflict monitoring", "global security", "tension index", "real-time news",
+    "분쟁 모니터링", "국제 안보", "긴장도 순위", "실시간 뉴스", "위기 분석",
+    "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협",
+    "conflict monitoring", "global security", "tension ranking", "real-time news",
     "geopolitical risk", "crisis analysis", "war news", "security alert",
     "WeWantPeace", "위원트피스",
     "OSINT", "open source intelligence", "conflict tracker", "war tracker",
@@ -173,7 +173,7 @@ export default function RootLayout({
                   "operatingSystem": "Web, Android (TWA)",
                   "browserRequirements": "Requires JavaScript. Requires HTML5.",
                   "description":
-                    "Monitor how global conflicts affect you in real time. Personalized impact dashboard with AI-powered KScore scoring, country tension ranking, real-time alerts, and interactive crisis maps.",
+                    "Monitor how global conflicts affect you in real time: country tension ranking, alerts for the countries you follow, and an interactive crisis map, with the source of every report.",
                   "offers": [
                     {
                       "@type": "Offer",
@@ -181,22 +181,29 @@ export default function RootLayout({
                       "price": "0",
                       "priceCurrency": "USD",
                       "description":
-                        "Real-time trending issues, basic tension index, KScore alerts",
+                        "Real-time trending issues, country tension ranking, alerts for 2 countries, 7-day history",
                     },
                     {
                       "@type": "Offer",
                       "name": "Pro",
-                      "price": "4.99",
+                      "price": "6.99",
                       "priceCurrency": "USD",
                       "description":
-                        "Interactive issue map, 5 watched countries, KScore filter, 30-day history",
+                        "Interactive issue map, 5 watched countries, quiet hours, 30-day history",
+                    },
+                    {
+                      "@type": "Offer",
+                      "name": "Pro+",
+                      "price": "9.99",
+                      "priceCurrency": "USD",
+                      "description":
+                        "Unlimited watched countries, weekly report, 90-day history",
                     },
                   ],
                   "featureList": [
                     "Real-time conflict monitoring worldwide",
-                    "KScore (Key Impact Score) personalized to your country",
                     "Country tension ranking",
-                    "AI-powered KScore alerts with push notifications",
+                    "Push alerts for the countries you follow",
                     "Interactive global crisis map",
                     "Multi-source news aggregation (RSS, Telegram)",
                     "Bilingual interface (Korean/English)",
@@ -215,20 +222,12 @@ export default function RootLayout({
                       "name": "What is WeWantPeace?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform. It aggregates news from international RSS feeds and Telegram channels, uses AI to classify and score events, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
+                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform. It aggregates news from international RSS feeds and Telegram channels, groups and labels events automatically, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
                       },
                     },
                     {
                       "@type": "Question",
-                      "name": "What is KScore (Key Impact Score)?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "KScore is a 0-10 score that measures how much a global issue impacts your home country. It combines a base score (event velocity, severity, source spread, and credibility) with a country-specific impact factor that accounts for geographic proximity, security alliances, and economic ties. Scores above 8 indicate extreme impact; below 2 is stable.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "How does the Tension Index work?",
+                      "name": "How is the country tension ranking made?",
                       "acceptedAnswer": {
                         "@type": "Answer",
                         "text": "Countries are ranked by tension, recalculated every 15 minutes. The ranking blends three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries).",
@@ -239,7 +238,7 @@ export default function RootLayout({
                       "name": "What data sources does WeWantPeace use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace aggregates data from international RSS news feeds and Telegram channels. Feeds are checked every 10 minutes, then processed through an AI pipeline using GPT-4o-mini for topic classification, severity scoring, country/coordinate extraction, and deduplication. Sources include major wire services, regional news outlets, and defense/security-focused channels.",
+                        "text": "WeWantPeace aggregates data from international RSS news feeds and Telegram channels. Feeds are checked every 10 minutes, then processed automatically for topic classification, severity, country and location extraction, and deduplication. Sources include major wire services, regional news outlets, and defense/security-focused channels.",
                       },
                     },
                     {
@@ -247,15 +246,15 @@ export default function RootLayout({
                       "name": "Is WeWantPeace free to use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes, WeWantPeace offers a free tier that includes real-time trending issues, basic tension index views, and KScore alert notifications. Pro and Pro+ plans unlock additional features like the interactive issue map, more watched countries, KScore filtering, quiet hours, and extended history (30 or 90 days).",
+                        "text": "Yes. The free plan includes real-time trending issues, the country tension ranking, and alerts for 2 countries, up to 5 a day. Pro and Pro+ add the interactive issue map, more watched countries, quiet hours, and longer history (30 or 90 days).",
                       },
                     },
                     {
                       "@type": "Question",
-                      "name": "How does the KScore alert system work?",
+                      "name": "How do alerts work?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "The KScore alert system monitors global conflict and security events in real-time. When an issue's KScore exceeds the user's configured threshold and severity reaches a minimum level, users receive push notifications (via Firebase Cloud Messaging) for issues related to their watched countries. Fast alerts are available for all plans, while verified alerts (confirmed by trusted sources) are available for Pro and Pro+ plans.",
+                        "text": "WeWantPeace checks new conflict and security reports as they arrive. When an issue in a country you watch passes the alert threshold, you get a push notification. Free sends up to 5 alerts a day, Pro up to 20 and Pro+ up to 100. Verified alerts, sent after trusted sources confirm a report, are part of Pro and Pro+.",
                       },
                     },
                     {
@@ -263,7 +262,7 @@ export default function RootLayout({
                       "name": "How often is the data updated?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Data is collected continuously: RSS feeds and Telegram channels are checked every 10 minutes. The KScore trending list and the country tension ranking are recalculated every 15 minutes. KScore-based alerts are processed in real-time as new events arrive.",
+                        "text": "Data is collected continuously: RSS feeds and Telegram channels are checked every 10 minutes. Trending issues and the country tension ranking are recalculated every 15 minutes. Alerts are processed as new events arrive.",
                       },
                     },
                   ],
