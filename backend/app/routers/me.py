@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone, time as dt_time
-from typing import Optional
+from typing import Literal, Optional
 
 import structlog
 from fastapi import APIRouter, Depends, HTTPException, Body, Request
@@ -62,6 +62,7 @@ class PreferencesOut(BaseModel):
     timezone: str
     home_country: str = ""
     notify_engagement: bool = True
+    language_source: Optional[str] = None
 
 
 class PreferencesPatch(BaseModel):
@@ -74,6 +75,8 @@ class PreferencesPatch(BaseModel):
     timezone: Optional[str] = None
     home_country: Optional[str] = None
     notify_engagement: Optional[bool] = None
+    # "chosen" = 설정에서 직접 고른 언어, "device" = 기기·브라우저 언어 자동 저장 (chosen 을 덮지 않음)
+    language_source: Optional[Literal["chosen", "device"]] = None
 
 
 class PushTokenCreate(BaseModel):
@@ -159,6 +162,7 @@ def _pref_to_out(p: UserPreference) -> PreferencesOut:
         timezone=p.timezone,
         home_country=getattr(p, "home_country", ""),
         notify_engagement=getattr(p, "notify_engagement", True),
+        language_source=getattr(p, "language_source", None),
     )
 
 
@@ -399,6 +403,14 @@ async def update_preferences(
         pref = UserPreference(user_id=current_user.id)
         db.add(pref)
         await db.flush()
+
+    # 언어 출처: 기기 언어 자동 저장("device")은 사용자가 직접 고른 언어("chosen")를 덮지 않는다.
+    # 아래 language 처리(검증 실패 시 422 → 롤백)와 같이 묶여 저장된다.
+    if body.language_source is not None:
+        if body.language_source == "device" and getattr(pref, "language_source", None) == "chosen":
+            body.language = None
+        elif body.language is not None:
+            pref.language_source = body.language_source
 
     # v7: notify_fast는 모든 플랜에서 가능 (제한 제거)
     # notify_verified_global은 Pro 이상만 가능
