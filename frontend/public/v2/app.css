@@ -1683,7 +1683,7 @@ body.cabin .tkx{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;m
 .tkv{position:relative;flex:1;height:24px;overflow:hidden;border-radius:3px;background:radial-gradient(circle,rgba(255,168,60,.12) 0 .5px,transparent .8px) 0 0/2px 2px,linear-gradient(#0e0a07,#080605);box-shadow:inset 0 1px 2px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 rgba(233,238,245,.09)}
 .tkv::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;background:linear-gradient(rgba(255,255,255,.075),rgba(255,255,255,0) 45%),linear-gradient(104deg,transparent 16%,rgba(255,255,255,.035) 21%,transparent 29%,transparent 63%,rgba(255,255,255,.025) 67%,transparent 72%)}
 /* 실제 LED 전광판처럼 5×7 점 글꼴(Doto)을 점 간격 2px 격자에 딱 맞춰 찍는다: 글자 0.6em=6칸, 점 0.1em=2px */
-.tkt{display:flex;width:max-content;height:100%;position:relative;top:var(--sy,0px);animation:tkxr var(--d,80s) steps(var(--n,1200),end) infinite}
+.tkt{display:flex;width:max-content;height:100%;position:relative;top:var(--sy,0px);animation:tkxr var(--d,80s) linear infinite;will-change:transform}
 .tkc{display:flex;flex:none;height:100%}
 .tkx:hover .tkt,.tkx:focus-within .tkt{animation-play-state:paused}
 @keyframes tkxr{to{transform:translateX(-50%)}}
