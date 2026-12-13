@@ -9,6 +9,7 @@
  */
 import { API_BASE } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
+import { clearReferral, pendingReferral } from "@/lib/referral-capture";
 
 export type V2Plan = "pro" | "plus" | null;
 export type V2Cycle = "m" | "y" | "l";
@@ -343,10 +344,12 @@ async function register(p: V2Profile, countries: string[] = []): Promise<V2Resul
       marketing_agreed: !!p.marketing,
       display_name: u.displayName || undefined,
       email: u.email || undefined,
+      referral_code: pendingReferral(), // 초대 링크(?ref=)로 들어왔으면 (lib/referral-capture.ts)
     },
   });
   if (!r.ok) return r.detail && /nickname|닉네임/i.test(r.detail) ? fail("taken", { detail: r.detail }) : r;
   trackEvent("auth_success", { provider: u.providerData[0]?.providerId || "email", source: "v2_register" });
+  clearReferral();
   for (const cc of countries.slice(0, 2)) await follow(cc);
   return session();
 }
@@ -438,22 +441,22 @@ async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<
 
 /**
  * 구매 복원. 구매는 계정에 붙어 있어서, 같은 계정으로 로그인하면 웹·앱 어디서나 그대로다.
- * iOS 앱(StoreKit 연결이 있는 경우)만 기기의 구매 기록을 서버에 한 번 더 보낸다.
+ * 앱(안드로이드·iOS 앱 껍데기, TWA, iOS StoreKit)은 기기 스토어의 구매 기록을 서버에 한 번 더 보내고
+ * (lib/restore-purchases.ts, 서버 PR #24), 그다음 구독 상태를 다시 읽는다. 웹은 상태만 다시 읽는다.
  */
 async function restore(): Promise<V2Result<V2Session>> {
   const before = await session();
   if (!before.ok) return before;
   if (!before.data.user) return fail("auth");
-  if (before.data.platform === "ios-app") {
-    try {
-      const { restoreViaStoreKit } = await import("@/lib/ios-storekit");
-      const txs = (await restoreViaStoreKit()) || [];
-      for (const t of txs) {
-        const id = (t as { transactionId?: string }).transactionId;
-        if (id) await call("/subscriptions/store/restore", { method: "POST", auth: true, body: { platform: "ios", transaction_id: id } });
-      }
-    } catch {
-      /* 기기 연결이 없으면 서버 기록만 다시 읽는다 */
+  const tok = await idToken();
+  if (tok) {
+    const { restoreStorePurchases } = await import("@/lib/restore-purchases");
+    const out = await restoreStorePurchases(before.data.platform as Parameters<typeof restoreStorePurchases>[0], tok);
+    if (out.restored) trackEvent("purchase_restored", { platform: before.data.platform, count: out.restored, source: "v2" });
+    if (out.error === "owned_by_other") {
+      const [{ toast }, { tr }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings")]);
+      const lang = document.documentElement.dataset.lang === "ko" ? "ko" : "en";
+      toast(tr(lang, "restore_owned"), { ic: "info", ms: 8000 });
     }
   }
   return session();

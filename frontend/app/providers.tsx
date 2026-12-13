@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/auth";
 import { trackEvent } from "@/lib/analytics";
 import { usePatchPreferences } from "@/lib/api";
 import { accountLang } from "@/lib/languages";
+import { captureReferral } from "@/lib/referral-capture";
 
 function ThemeSync() {
   const theme = useAppStore((s) => s.theme);
@@ -130,6 +131,17 @@ function NativePushClickHandler() {
  */
 function VisitBeacon() {
   useEffect(() => {
+    // 초대 링크(?ref=ABCD1234)로 들어오면 가입 때 보낼 추천 코드를 보관 (탭마다 한 번이 아니라 들어올 때마다)
+    captureReferral();
+    // 공유 카드 링크(?ref=share&ch=x)로 들어온 방문 = 성공 지표 "유입" (PR #28). /v2 는 시안이 직접 보낸다.
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const rf = q.get("ref") || "";
+      if (/^share/.test(rf) && !window.location.pathname.startsWith("/v2") && !sessionStorage.getItem("wwp_share_landing")) {
+        sessionStorage.setItem("wwp_share_landing", "1");
+        trackEvent("share_landing", { channel: q.get("ch") || rf.replace(/^share[_-]?/, "") || "link" });
+      }
+    } catch {}
     try {
       if (sessionStorage.getItem("wwp_visit_sent")) return;
       sessionStorage.setItem("wwp_visit_sent", "1");

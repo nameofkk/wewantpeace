@@ -30,6 +30,8 @@ interface ClusterOut {
   event_count: number;
   first_event_at: string;
   last_event_at: string;
+  /** 군사 위치를 흐렸으면 그 범위(km). PR #20 배포 전·흐리지 않았으면 없음 */
+  location_precision_km?: number | null;
 }
 
 interface EventOut {
@@ -79,6 +81,8 @@ export interface V2Story {
   t: string; first: string; dir: "worse" | "ease" | "flat"; k: number;
   sev: { l: number; r: string }; key?: boolean; alt?: boolean;
   fix?: string; fixTk?: string; fixT?: string;
+  /** 위치 흐림 범위(km), lib/v2/team/enrich.ts 가 위치 설명(loc)을 바꿀 때 쓴다 */
+  prec?: number | null;
 }
 
 export interface V2Data {
@@ -255,6 +259,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       t: c.last_event_at, first: c.first_event_at,
       dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
       k: c.kscore, sev: sevOf(c, lang),
+      prec: c.location_precision_km ?? null,
     };
     // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
     const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
