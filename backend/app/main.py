@@ -26,6 +26,7 @@ from backend.app.routers import supporters as supporters_router
 from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
+from backend.app.routers import translations as translations_router
 from backend.app.routers import live as live_router
 from backend.app.routers import conflict as conflict_router
 from backend.app.routers import billing_report as billing_report_router
@@ -312,6 +313,7 @@ app.include_router(supporters_router.router)
 app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
+app.include_router(translations_router.router)
 app.include_router(live_router.router)
 app.include_router(conflict_router.router)
 app.include_router(billing_report_router.router)

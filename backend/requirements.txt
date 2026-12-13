@@ -29,6 +29,8 @@ Telethon==1.37.0
 langdetect==1.0.9
 deep-translator>=1.11.4
 openai>=1.30.0
+# Claude(유료 폴백): 무료 Groq/Gemini 가 막혔을 때만 쓴다. 1.x 이상(httpx2 기반)이라 위 httpx<1 고정과 안 부딪힌다
+anthropic>=1.0,<3
 # 보안
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
