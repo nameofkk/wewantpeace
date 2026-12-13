@@ -19,7 +19,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Body
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import select, func, and_, text
+from sqlalchemy import select, func, and_, text, true, false
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.auth import get_current_user, get_optional_user, plan_required, get_db
@@ -39,6 +39,18 @@ import structlog
 logger = structlog.get_logger()
 
 
+def _commodity_ok(model):
+    """상업 이용이 되는 원자재 행만 (PRD P0-4). EIA 품목이고, 야후 파이낸스 자료를 쓰던 날짜 이후."""
+    from backend.app.core.data_licenses import LICENSED_COMMODITIES, COMMODITY_CUTOVER
+    return and_(model.symbol.in_(LICENSED_COMMODITIES), model.price_date >= COMMODITY_CUTOVER)
+
+
+def _indices_ok():
+    """주가 지수는 상업 이용 가능한 자료가 없어 멈춤. 켜지기 전엔 어떤 행도 고르지 않는다."""
+    from backend.app.core.data_licenses import market_indices_enabled
+    return true() if market_indices_enabled() else false()
+
+
 def _sanitize_floats(obj):
     """재귀적으로 inf/nan float를 0.0으로 치환 (JSON 직렬화 안전)."""
     if isinstance(obj, float):
@@ -54,8 +66,8 @@ def _sanitize_floats(obj):
 
 router = APIRouter(prefix="/impact", tags=["impact"])
 
-OPENAI_KEY = os.getenv("OPENAI_API_KEY", "")
-_CACHE_VERSION = "v19"
+# OPENAI_API_KEY 직접 호출은 2026-12-14 에 뺐다 (영향 브리핑은 worker/ai_config 공용 AI 를 쓴다)
+_CACHE_VERSION = "v20"  # v20: 업종 응답에 sector_key (요금제 개편 /impact/my-sectors)
 
 # 홈 국가 → 주가지수 심볼 매핑
 _HOME_INDEX_MAP: dict[str, str] = {
@@ -196,6 +208,9 @@ class MarketSnapshotOut(BaseModel):
     indices: list[MarketIndexSnapshotOut] = []
     exchange_rates: list[ExchangeRateSnapshotOut] = []
     last_updated_at: Optional[str] = None
+    # 약관 문제로 멈춘 자료(PRD P0-4). 화면은 이 이름들 자리에 "자료 중단" 을 보여 준다.
+    # 원자재 심볼(예: GOLD, WHEAT) 과, 주가 지수를 멈췄으면 "indices".
+    stopped: list[str] = []
 
 
 class TradePartnerOut(BaseModel):
@@ -422,7 +437,7 @@ async def _build_impact_summary(
     # 배치 2: WTI 유가 (공유)
     oil_q = await db.execute(
         select(CommodityPrice.price_usd, CommodityPrice.change_pct)
-        .where(CommodityPrice.symbol == "WTI")
+        .where(CommodityPrice.symbol == "WTI", _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.price_date.desc())
         .limit(1)
     )
@@ -480,7 +495,7 @@ async def _build_impact_summary(
     _cp_q = await db.execute(
         select(CommodityPrice)
         .distinct(CommodityPrice.symbol)
-        .where(CommodityPrice.symbol.in_(_cp_symbols))
+        .where(CommodityPrice.symbol.in_(_cp_symbols), _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.symbol, CommodityPrice.price_date.desc())
     )
     commodity_prices: dict[str, tuple[float, float]] = {}  # symbol → (price, change_pct)
@@ -602,7 +617,7 @@ async def _build_impact_summary(
         # 금 (1 쿼리)
         gold_q = await db.execute(
             select(CP2.price_usd, CP2.change_pct)
-            .where(CP2.symbol == "GOLD")
+            .where(CP2.symbol == "GOLD", _commodity_ok(CP2))
             .order_by(CP2.price_date.desc()).limit(1)
         )
         _gold_raw = gold_q.first()
@@ -619,7 +634,7 @@ async def _build_impact_summary(
         if home_idx_sym:
             idx_q = await db.execute(
                 select(MI2.name, MI2.change_pct)
-                .where(MI2.symbol == home_idx_sym)
+                .where(MI2.symbol == home_idx_sym, _indices_ok())
                 .order_by(MI2.index_date.desc()).limit(1)
             )
             idx_row = idx_q.first()
@@ -970,6 +985,78 @@ def _brief_cache_key(cluster_id: str, home_country: str, lang: str = "ko") -> st
     return f"impact:brief:{_CACHE_VERSION}:{cluster_id}:{home_country}:{lang}"
 
 
+IMPACT_AI_TIMEOUT_S = 20.0
+
+
+def _shared_ai_available() -> bool:
+    """뉴스 분류가 쓰는 공용 AI(worker/ai_config: Groq → Gemini → Claude → OpenAI) 중 하나라도 쓸 수 있는지."""
+    try:
+        from worker.ai_config import is_available
+        return bool(is_available())
+    except Exception:
+        return False
+
+
+def _parse_json_object(text: str | None) -> dict | None:
+    if not text:
+        return None
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.strip("`")
+        t = t[t.find("{"):] if "{" in t else t
+    start, end = t.find("{"), t.rfind("}")
+    if start < 0 or end <= start:
+        return None
+    try:
+        out = json.loads(t[start:end + 1])
+    except ValueError:
+        return None
+    return out if isinstance(out, dict) else None
+
+
+def _shared_ai_json(system_prompt: str, user_prompt: str) -> dict | None:
+    """공용 AI 를 한 번 부른다 (별도 스레드에서). JSON 모드를 모든 제공자가 받지 않아 글에서 JSON 을 꺼낸다."""
+    from worker.ai_config import get_client, get_model
+    client = get_client(timeout=IMPACT_AI_TIMEOUT_S)
+    response = client.chat.completions.create(
+        model=get_model(),
+        messages=[
+            {"role": "system", "content": system_prompt + "\nReturn only one JSON object, no other text."},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0,
+        max_tokens=800,
+    )
+    return _parse_json_object(response.choices[0].message.content)
+
+
+async def _ai_safe_cluster_title(cluster: IssueCluster, db: AsyncSession) -> str:
+    """AI 에 보낼 묶음 제목. 'AI 학습 금지' 출처(source_terms.ai_training_banned) 기사 제목을 그대로 쓴 묶음이면
+    나라+분야로 만든 제목으로 바꾼다 (무료 AI 는 입력을 학습에 쓸 수 있어서)."""
+    title = cluster.title or "Unknown"
+    try:
+        from backend.app.models.issue_cluster import ClusterEvent
+        from backend.app.models.raw_event import RawEvent
+        from backend.app.models.source_channel import SourceChannel
+        from backend.app.services.source_terms import ai_training_banned
+        rows = (await db.execute(
+            select(NormalizedEvent.title, RawEvent.raw_metadata, SourceChannel.feed_url)
+            .join(ClusterEvent, ClusterEvent.event_id == NormalizedEvent.id)
+            .outerjoin(RawEvent, RawEvent.id == NormalizedEvent.raw_event_id)
+            .outerjoin(SourceChannel, SourceChannel.id == RawEvent.source_channel_id)
+            .where(ClusterEvent.cluster_id == cluster.id)
+            .limit(50)
+        )).all()
+        norm = " ".join(title.split()).lower()
+        for ev_title, meta, feed in rows:
+            if " ".join((ev_title or "").split()).lower() == norm and ai_training_banned((meta or {}).get("link"), feed):
+                from worker.processor.clusterer import _make_fallback_titles
+                return _make_fallback_titles(cluster.topic or "", cluster.country_code)[0]
+    except Exception:
+        logger.debug("impact_brief_title_check_failed", exc_info=True)
+    return title
+
+
 async def _generate_impact_brief(
     cluster: IssueCluster,
     home_country: str,
@@ -979,26 +1066,9 @@ async def _generate_impact_brief(
 ) -> dict:
     """AI를 사용하여 클러스터의 경제/무역/여행 영향 분석을 생성합니다."""
 
-    # 클러스터의 최근 이벤트 수집 (최대 10개)
-    from backend.app.models.issue_cluster import ClusterEvent
-    event_ids_q = await db.execute(
-        select(ClusterEvent.event_id)
-        .where(ClusterEvent.cluster_id == cluster.id)
-        .limit(10)
-    )
-    event_ids = [r[0] for r in event_ids_q.fetchall()]
-
-    event_titles = []
-    if event_ids:
-        events_q = await db.execute(
-            select(NormalizedEvent.title, NormalizedEvent.body)
-            .where(NormalizedEvent.id.in_(event_ids))
-        )
-        for row in events_q.fetchall():
-            event_titles.append(row[0] or "")
-
-    events_text = "\n".join(f"- {t}" for t in event_titles[:10])
-    cluster_title = cluster.title or "Unknown"
+    # 요금제 개편 P0-3: 기사 제목·본문은 AI 에 보내지 않는다. 묶음 제목(우리 글)·나라·심각도·교역 숫자만.
+    # 묶음 제목이 'AI 학습 금지' 출처 기사 제목 그대로면(AI 제목 실패 시) 나라+분야 제목으로 바꿔 보낸다.
+    cluster_title = await _ai_safe_cluster_title(cluster, db)
     cluster_topic = cluster.topic or "unknown"
     country_code = cluster.country_code or "Unknown"
 
@@ -1063,11 +1133,8 @@ async def _generate_impact_brief(
     )
     tension_score = tension_q.scalar_one_or_none() or 0
 
-    if OPENAI_KEY:
+    if _shared_ai_available():
         try:
-            from openai import OpenAI
-            client = OpenAI(api_key=OPENAI_KEY)
-
             system_prompt = """You are an expert geopolitical risk analyst providing impact assessments for a conflict monitoring platform.
 
 Analyze how a global conflict/crisis affects a specific country across three dimensions:
@@ -1116,26 +1183,17 @@ Trade relationship ({home_country} sectors affected by {country_code}):
 {trade_context}
 {_commodity_context}
 
-Recent events:
-{events_text}
-
 Respond in {"Korean" if lang == "ko" else "English"} as JSON:
 {{"economy": "2-3 sentences", "trade": "2-3 sentences", "travel": "2-3 sentences", "summary": "2-3 sentence brief covering key risks and their magnitude", "score": {impact_score}, "data_sources": ["World Bank", ...]}}
 
 Note: The score should be close to {impact_score} (pre-calculated based on trade dependency and severity). You may adjust ±10 based on qualitative factors."""
 
-            response = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                response_format={"type": "json_object"},
-                temperature=0,
-                max_tokens=800,
+            result = await asyncio.wait_for(
+                asyncio.to_thread(_shared_ai_json, system_prompt, user_prompt),
+                timeout=IMPACT_AI_TIMEOUT_S,
             )
-
-            result = json.loads(response.choices[0].message.content)
+            if not isinstance(result, dict):
+                raise ValueError("ai_no_json")
             return {
                 "economy": result.get("economy", ""),
                 "trade": result.get("trade", ""),
@@ -1313,7 +1371,7 @@ async def get_impact_brief(
     _brief_cp_q = await db.execute(
         select(CommodityPrice)
         .distinct(CommodityPrice.symbol)
-        .where(CommodityPrice.symbol.in_(["WTI", "BRENT", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY"]))
+        .where(CommodityPrice.symbol.in_(["WTI", "BRENT", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY"]), _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.symbol, CommodityPrice.price_date.desc())
     )
     _brief_cp: dict[str, tuple[float, float]] = {}
@@ -1344,6 +1402,7 @@ async def get_impact_brief(
 
 class SectorExposure(BaseModel):
     sector: str
+    sector_key: str | None = Field(None, description="업종 코드 (SECTOR_LABELS 의 키). /me/sectors 와 같은 값")
     exposure_pct: float = Field(description="GDP exposure percentage")
     trade_dependency: float = Field(description="Trade dependency 0-1")
     risk_level: str = Field(description="low|medium|high|critical")
@@ -2052,7 +2111,7 @@ async def _compute_risk_radar(home: str, scored: list, sectors_data: dict, oil_r
         if idx_sym:
             idx_q = await db.execute(
                 select(MarketIndex.change_pct)
-                .where(MarketIndex.symbol == idx_sym)
+                .where(MarketIndex.symbol == idx_sym, _indices_ok())
                 .order_by(MarketIndex.index_date.desc())
                 .limit(1)
             )
@@ -2313,7 +2372,7 @@ async def _generate_issue_reason(
         try:
             oil_q = await db.execute(
                 select(CommodityPrice.price_usd, CommodityPrice.change_pct)
-                .where(CommodityPrice.symbol == "WTI")
+                .where(CommodityPrice.symbol == "WTI", _commodity_ok(CommodityPrice))
                 .order_by(CommodityPrice.price_date.desc())
                 .limit(1)
             )
@@ -2438,7 +2497,7 @@ async def _get_market_snapshot(
     commodity_q = await db.execute(
         select(CommodityPrice)
         .distinct(CommodityPrice.symbol)
-        .where(CommodityPrice.symbol.in_(_commodity_symbols))
+        .where(CommodityPrice.symbol.in_(_commodity_symbols), _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.symbol, CommodityPrice.price_date.desc())
     )
     for row in commodity_q.scalars().all():
@@ -2455,7 +2514,7 @@ async def _get_market_snapshot(
     index_q = await db.execute(
         select(MarketIndex)
         .distinct(MarketIndex.symbol)
-        .where(MarketIndex.symbol.in_(list(_HOME_INDEX_MAP.values())))
+        .where(MarketIndex.symbol.in_(list(_HOME_INDEX_MAP.values())), _indices_ok())
         .order_by(MarketIndex.symbol, MarketIndex.index_date.desc())
     )
     for row in index_q.scalars().all():
@@ -2519,14 +2578,14 @@ async def _get_market_snapshot(
     latest_dates: list[str] = []
     _cp_date_q = await db.execute(
         select(func.max(CommodityPrice.price_date))
-        .where(CommodityPrice.symbol.in_(_commodity_symbols))
+        .where(CommodityPrice.symbol.in_(_commodity_symbols), _commodity_ok(CommodityPrice))
     )
     cp_max = _cp_date_q.scalar()
     if cp_max:
         latest_dates.append(str(cp_max))
     _mi_date_q = await db.execute(
         select(func.max(MarketIndex.index_date))
-        .where(MarketIndex.symbol.in_(list(_HOME_INDEX_MAP.values())))
+        .where(MarketIndex.symbol.in_(list(_HOME_INDEX_MAP.values())), _indices_ok())
     )
     mi_max = _mi_date_q.scalar()
     if mi_max:
@@ -2534,11 +2593,17 @@ async def _get_market_snapshot(
 
     last_updated = max(latest_dates) if latest_dates else None
 
+    from backend.app.core.data_licenses import STOPPED_COMMODITIES, market_indices_enabled
+    stopped = [s for s in _commodity_symbols if s in STOPPED_COMMODITIES]
+    if not market_indices_enabled() and home_country in _HOME_INDEX_MAP:
+        stopped.append("indices")
+
     return {
         "commodities": commodities,
         "indices": indices,
         "exchange_rates": exchange_rates,
         "last_updated_at": last_updated,
+        "stopped": stopped,
     }
 
 
@@ -3057,6 +3122,7 @@ async def _calc_sector_exposure(
 
         entry: dict = {
             "sector": sector_label,
+            "sector_key": sector,
             "exposure_pct": gdp_pct,
             "trade_dependency": round(trade_dep, 2),
             "risk_level": risk_level,
@@ -3132,7 +3198,7 @@ async def get_sector_analysis(
     _sector_cp_q = await db.execute(
         select(CommodityPrice)
         .distinct(CommodityPrice.symbol)
-        .where(CommodityPrice.symbol.in_(["WTI", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY", "JET_FUEL"]))
+        .where(CommodityPrice.symbol.in_(["WTI", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY", "JET_FUEL"]), _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.symbol, CommodityPrice.price_date.desc())
     )
     _sector_cp: dict[str, tuple[float, float]] = {}
@@ -3242,7 +3308,7 @@ async def get_sector_overview(
     _ov_cp_q = await db.execute(
         select(CommodityPrice)
         .distinct(CommodityPrice.symbol)
-        .where(CommodityPrice.symbol.in_(["WTI", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY", "JET_FUEL"]))
+        .where(CommodityPrice.symbol.in_(["WTI", "NATGAS", "WHEAT", "CORN", "GOLD", "BDRY", "JET_FUEL"]), _commodity_ok(CommodityPrice))
         .order_by(CommodityPrice.symbol, CommodityPrice.price_date.desc())
     )
     _overview_cp: dict[str, tuple[float, float]] = {}
@@ -3460,6 +3526,7 @@ async def get_sector_overview(
 
         entry: dict = {
             "sector": sector_label,
+            "sector_key": sector,
             "exposure_pct": gdp_pct,
             "trade_dependency": round(max_trade_dep, 2),
             "risk_level": risk_level,

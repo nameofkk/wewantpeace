@@ -179,7 +179,11 @@ CATALOG: dict = {
             "days": TRAVEL_PASS_DAYS,
             "price": 599,
             "auto_renew": False,
-            "blocked_if_plan": [PRO, PRO_PLUS, BUSINESS],
+            # 서버 규칙(dodopayments._check_sellable): 업무용이거나, 자동 갱신되는 유료 Pro
+            # (체험·여행 패스 아님)이면 409 ALREADY_PRO. 무료·체험 중·여행 패스 중이면 살 수 있고,
+            # 여행 패스 중에 사면 남은 날짜 뒤로 30일이 이어 붙는다.
+            "blocked_if": ["business", "paid_pro_subscription"],
+            "stacks": True,
         },
     ],
     "retired": [PRO_PLUS],
@@ -194,6 +198,13 @@ CATALOG: dict = {
 
 def catalog() -> dict:
     """요금제 표 + 요금제별 한도. 화면은 이 값으로 가격을 먼저 보여 준다."""
-    out = dict(CATALOG)
+    import copy
+    from backend.app.core.config import settings
+
+    out = copy.deepcopy(CATALOG)
+    # 상품 id 가 없으면 결제가 안 되므로 화면이 "준비 중" 으로 보이게 한다.
+    for p in out.get("passes", []):
+        if p.get("id") == "travel_pass":
+            p["available"] = bool(settings.dodo_product_travel_pass)
     out["limits"] = {p: _BY_PLAN[p].to_dict() for p in (FREE, PRO, BUSINESS)}
     return out

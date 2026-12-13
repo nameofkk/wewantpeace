@@ -169,6 +169,16 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="2,17,32,47"),  # 15분마다: 조용한 시간이 끝난 사람에게 요약 1건
         "options": {"queue": "process"},
     },
+    "release-alert-summaries": {
+        "task": "worker.tasks.release_alert_summaries",
+        "schedule": crontab(minute=5),  # 매시 5분: 그 사람 시간 8시가 된 하루·주간 요약을 다이제스트로 (요금제 개편 R-2)
+        "options": {"queue": "process"},
+    },
+    "sync-calendar-feeds": {
+        "task": "worker.tasks.sync_calendar_feeds",
+        "schedule": crontab(minute=40, hour="*/6"),  # 6시간마다: 일정 구독 주소(ICS) 다시 읽기 (요금제 개편 H-4)
+        "options": {"queue": "process"},
+    },
     "push-live-activities": {
         "task": "worker.tasks.push_live_activities",
         "schedule": crontab(minute="2-59/5"),  # 5분마다(+2분): 다이내믹 아일랜드. APNS_* 없으면 바로 끝남

@@ -71,8 +71,10 @@ def _client_with_user(test_db: AsyncSession, user: User):
 # ── plan_required 단위 테스트 ─────────────────────────────────────────────────
 
 def test_plan_order():
+    # 요금제 개편(2026-12-14): Pro+ 는 판매 중단, 권한은 Pro 와 같다. 그 위는 업무용(business).
     assert _PLAN_ORDER["free"] < _PLAN_ORDER["pro"]
-    assert _PLAN_ORDER["pro"] < _PLAN_ORDER["pro_plus"]
+    assert _PLAN_ORDER["pro"] == _PLAN_ORDER["pro_plus"]
+    assert _PLAN_ORDER["pro"] < _PLAN_ORDER["business"]
 
 
 @pytest.mark.asyncio
@@ -114,9 +116,14 @@ async def test_pro_user_blocked_from_90d(test_db):
 
 
 @pytest.mark.asyncio
-async def test_pro_plus_allowed_90d(test_db):
-    """Pro+ 유저 → /tension/country/UA/history?range=90d → 200."""
-    user = await _make_user(test_db, "pro_plus")
-    async with _client_with_user(test_db, user) as c:
+async def test_business_allowed_90d_pro_plus_blocked(test_db):
+    """업무용 → 90d 200. 판매 중단된 Pro+ 는 Pro 와 같아서 90d 403."""
+    biz = await _make_user(test_db, "business")
+    async with _client_with_user(test_db, biz) as c:
         resp = await c.get("/tension/country/UA/history?range=90d")
     assert resp.status_code == 200
+    plus = await _make_user(test_db, "pro_plus")
+    async with _client_with_user(test_db, plus) as c:
+        resp = await c.get("/tension/country/UA/history?range=90d")
+    assert resp.status_code == 403
+    assert resp.json()["detail"]["required"] == "business"

@@ -4,6 +4,7 @@
 from __future__ import annotations
 import logging
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -169,12 +170,18 @@ async def cancel_subscription(
     }
 
 
+class StartTrialBody(BaseModel):
+    session_id: Optional[str] = None   # 결제 단계 기록용 브라우저 세션 id (요금제 개편 P0-2)
+    trigger: Optional[str] = None
+
+
 @router.post("/start-trial")
 async def start_trial(
+    body: Optional[StartTrialBody] = None,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Pro 7일 무료 체험. Pro만 가능, Pro+ 제외. 무료 혜택 계정당 1회."""
+    """Pro 7일 무료 체험 (카드 없음). 무료 혜택 계정당 1회."""
     if current_user.plan != "free":
         raise HTTPException(409, detail="이미 유료 플랜을 사용 중입니다.")
 
@@ -217,6 +224,13 @@ async def start_trial(
     current_user.plan = "pro"
     current_user.admin_plan_override = False
     await sync_area_activation(current_user.id, "pro", db)
+    try:
+        from backend.app.services.paywall import log_paywall
+        await log_paywall(db, "trial", user_id=current_user.id, plan="pro", source="server",
+                          trigger=(body.trigger if body else None) or "trial",
+                          session_id=body.session_id if body else None)
+    except Exception:
+        pass
     await db.flush()
 
     return {

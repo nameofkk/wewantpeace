@@ -18,7 +18,11 @@
    - 무료, 무제한, 인증 불필요
    - API: https://api.frankfurter.app/
 
-수집 주기: 1일 1회 (Worker cron)
+4. EIA (미국 에너지정보청) 원자재 일별 현물가
+   - 원유(WTI·브렌트)·제트연료·천연가스(헨리허브), 공공 자료
+   - EIA_API_KEY 필요(무료). API v2: https://api.eia.gov/v2/
+
+수집 주기: 1일 1회 (Worker cron), 시장 데이터는 6시간마다
 """
 
 import asyncio
@@ -380,285 +384,136 @@ async def collect_exchange_rates(db: AsyncSession) -> int:
     return saved
 
 
-# ── 4. yfinance 원자재 가격 수집 ─────────────────────────────────────────
+# ── 4. 원자재 가격 수집 (미국 에너지정보청 EIA, 공공 자료) ─────────────────
+# 야후 파이낸스(yfinance)는 개인 용도 조건이라 2026-12-14 뺐다(요금제 개편 PRD P0-4).
+# EIA 자료는 미국 정부 공공 자료라 상업 서비스에서 출처만 밝히면 쓸 수 있다.
+# 금·밀·옥수수·대두·쌀·은·해운 지수는 상업 이용 가능한 무료 일별 자료가 없어 멈췄다.
+# 어떤 품목을 보여 줄지는 backend/app/core/data_licenses.py 가 정한다.
 
-COMMODITY_TICKERS = {
-    # 에너지
-    "WTI": ("CL=F", "WTI Crude Oil"),
-    "BRENT": ("BZ=F", "Brent Crude Oil"),
-    "NATGAS": ("NG=F", "Natural Gas"),
-    # 곡물/식량
-    "WHEAT": ("ZW=F", "Wheat Futures"),
-    "CORN": ("ZC=F", "Corn Futures"),
-    "SOYBEAN": ("ZS=F", "Soybean Futures"),
-    "RICE": ("ZR=F", "Rough Rice Futures"),
-    # 금속/안전자산
-    "GOLD": ("GC=F", "Gold"),
-    "SILVER": ("SI=F", "Silver"),
-    # 해운 (BDI proxy)
-    "BDRY": ("BDRY", "Breakwave Dry Bulk Shipping ETF"),
+EIA_API_BASE = "https://api.eia.gov/v2"
+EIA_ATTRIBUTION = "Source: U.S. Energy Information Administration (EIA)"
+
+# (EIA 경로, 시리즈 id) → (우리 심볼, 이름)
+EIA_SERIES: dict[tuple[str, str], tuple[str, str]] = {
+    ("petroleum/pri/spt", "RWTC"): ("WTI", "WTI Crude Oil (Cushing, spot)"),
+    ("petroleum/pri/spt", "RBRTE"): ("BRENT", "Brent Crude Oil (Europe, spot)"),
+    ("petroleum/pri/spt", "EER_EPJK_PF4_RGC_DPG"): ("JET_FUEL", "Jet Fuel (US Gulf Coast, spot)"),
+    ("natural-gas/pri/fut", "RNGWHHD"): ("NATGAS", "Natural Gas (Henry Hub, spot)"),
 }
+
+
+def _eia_latest_two(rows: list[dict]) -> dict[str, list[tuple[str, float]]]:
+    """EIA 응답 행에서 시리즈별 최신 두 값(날짜, 값) 을 고른다. 값이 비었거나 숫자가 아니면 건너뛴다."""
+    out: dict[str, list[tuple[str, float]]] = {}
+    for r in sorted(rows, key=lambda r: str(r.get("period") or ""), reverse=True):
+        sid = r.get("series")
+        period = str(r.get("period") or "")[:10]
+        try:
+            val = float(r.get("value"))
+        except (TypeError, ValueError):
+            continue
+        if not sid or len(period) != 10 or val != val:  # val != val: NaN
+            continue
+        bucket = out.setdefault(sid, [])
+        if len(bucket) < 2 and all(p != period for p, _ in bucket):
+            bucket.append((period, val))
+    return out
+
+
+async def _fetch_eia(session: aiohttp.ClientSession, route: str, series: list[str], api_key: str) -> list[dict]:
+    params: list[tuple[str, str]] = [
+        ("api_key", api_key),
+        ("frequency", "daily"),
+        ("data[0]", "value"),
+        ("sort[0][column]", "period"),
+        ("sort[0][direction]", "desc"),
+        ("length", str(10 * len(series))),
+    ]
+    for sid in series:
+        params.append(("facets[series][]", sid))
+    url = f"{EIA_API_BASE}/{route}/data/"
+    async with session.get(url, params=params, timeout=aiohttp.ClientTimeout(total=20)) as resp:
+        if resp.status != 200:
+            logger.warning("eia_api_error route=%s status=%d", route, resp.status)
+            return []
+        data = await resp.json()
+    return list(((data or {}).get("response") or {}).get("data") or [])
 
 
 async def collect_commodity_prices(db: AsyncSession) -> int:
-    """yfinance로 원자재 가격 수집 (WTI, Brent, Gold).
+    """EIA 공개 API(v2) 로 원유(WTI·브렌트)·제트연료·천연가스(헨리허브) 일별 현물가를 모은다.
 
-    yfinance는 동기 라이브러리이므로 asyncio.to_thread로 실행.
-    Returns: 저장된 레코드 수
-    """
-    from backend.app.models.economic_data import CommodityPrice
-
-    saved = 0
-
-    def _fetch_yf():
-        """동기 yfinance 호출 (스레드에서 실행)"""
-        import yfinance as yf
-        results = {}
-        for symbol, (ticker, name) in COMMODITY_TICKERS.items():
-            try:
-                t = yf.Ticker(ticker)
-                hist = t.history(period="5d")
-                if hist.empty or len(hist) < 2:
-                    continue
-                # 주말/공휴일 제거: 마지막 거래일 기준으로만 사용
-                # yfinance가 주말 날짜를 반환하는 경우가 있어 weekday 필터링
-                trading_days = hist[hist.index.dayofweek < 5]  # Mon-Fri only
-                if len(trading_days) < 2:
-                    trading_days = hist  # 필터링 후 부족하면 원본 사용
-                close_today = float(trading_days["Close"].iloc[-1])
-                close_prev = float(trading_days["Close"].iloc[-2])
-                change_pct = ((close_today - close_prev) / close_prev) * 100 if close_prev else 0
-                price_date = trading_days.index[-1].strftime("%Y-%m-%d")
-                results[symbol] = {
-                    "name": name,
-                    "price_usd": round(close_today, 2),
-                    "change_pct": round(change_pct, 2),
-                    "price_date": price_date,
-                }
-            except Exception as e:
-                logger.warning("yfinance_commodity_error symbol=%s err=%s", symbol, str(e))
-        return results
-
-    try:
-        data = await asyncio.to_thread(_fetch_yf)
-    except Exception as e:
-        logger.error("yfinance_thread_error: %s", str(e))
-        return 0
-
-    for symbol, info in data.items():
-        # upsert: 같은 symbol+price_date가 있으면 업데이트
-        existing = await db.execute(
-            select(CommodityPrice).where(
-                and_(
-                    CommodityPrice.symbol == symbol,
-                    CommodityPrice.price_date == info["price_date"],
-                )
-            ).limit(1)
-        )
-        row = existing.scalar_one_or_none()
-        if row:
-            row.price_usd = info["price_usd"]
-            row.change_pct = info["change_pct"]
-            row.name = info["name"]
-            saved += 1
-        else:
-            db.add(CommodityPrice(
-                symbol=symbol,
-                name=info["name"],
-                price_usd=info["price_usd"],
-                change_pct=info["change_pct"],
-                price_date=info["price_date"],
-            ))
-            saved += 1
-
-    await db.flush()
-    logger.info("commodity_prices_collected count=%d", saved)
-    return saved
-
-
-# ── 4b. FRED API 제트연료 수집 ─────────────────────────────────────────────
-
-FRED_API_KEY = None  # 환경변수에서 로드
-
-FRED_SERIES = {
-    "JET_FUEL": ("DJFUELUSGULF", "Jet Fuel (US Gulf Coast)"),
-}
-
-
-async def collect_fred_commodities(db: AsyncSession) -> int:
-    """FRED API로 제트연료 등 yfinance에 없는 원자재 가격 수집.
-
-    FRED_API_KEY 환경변수 필요 (https://fred.stlouisfed.org/docs/api/api_key.html).
-    Returns: 저장된 레코드 수
+    EIA_API_KEY 환경 변수가 필요하다(무료 발급: https://www.eia.gov/opendata/register.php).
+    없으면 아무것도 하지 않고 0 을 돌려준다.
+    Returns: 저장(추가·갱신)한 행 수
     """
     import os
     from backend.app.models.economic_data import CommodityPrice
 
-    api_key = os.environ.get("FRED_API_KEY", "")
+    api_key = os.environ.get("EIA_API_KEY", "").strip()
     if not api_key:
-        logger.warning("fred_skip: FRED_API_KEY not set")
+        logger.warning("eia_skip: EIA_API_KEY not set")
         return 0
 
-    saved = 0
+    by_route: dict[str, list[str]] = {}
+    for route, sid in EIA_SERIES:
+        by_route.setdefault(route, []).append(sid)
+
+    rows: list[dict] = []
     async with aiohttp.ClientSession() as session:
-        for symbol, (series_id, name) in FRED_SERIES.items():
+        for route, sids in by_route.items():
             try:
-                url = (
-                    f"https://api.stlouisfed.org/fred/series/observations"
-                    f"?series_id={series_id}&api_key={api_key}&file_type=json"
-                    f"&sort_order=desc&limit=2"
-                )
-                async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as resp:
-                    if resp.status != 200:
-                        logger.warning("fred_api_error series=%s status=%d", series_id, resp.status)
-                        continue
-                    data = await resp.json()
-
-                obs = [o for o in data.get("observations", []) if o.get("value", ".") != "."]
-                if not obs:
-                    continue
-
-                price = float(obs[0]["value"])
-                price_date = obs[0]["date"]
-                change_pct = 0.0
-                if len(obs) >= 2:
-                    prev = float(obs[1]["value"])
-                    if prev:
-                        change_pct = round(((price - prev) / prev) * 100, 2)
-
-                # 중복 확인
-                existing = await db.execute(
-                    select(CommodityPrice.id).where(
-                        and_(
-                            CommodityPrice.symbol == symbol,
-                            CommodityPrice.price_date == price_date,
-                        )
-                    ).limit(1)
-                )
-                if existing.scalar_one_or_none():
-                    continue
-
-                db.add(CommodityPrice(
-                    symbol=symbol,
-                    name=name,
-                    price_usd=round(price, 2),
-                    change_pct=change_pct,
-                    price_date=price_date,
-                ))
-                saved += 1
+                rows.extend(await _fetch_eia(session, route, sids, api_key))
             except Exception as e:
-                logger.warning("fred_commodity_error series=%s err=%s", series_id, str(e))
+                logger.warning("eia_fetch_error route=%s err=%s", route, str(e))
 
-    await db.flush()
-    logger.info("fred_commodities_collected count=%d", saved)
-    return saved
-
-
-# ── 5. yfinance 주요 주가지수 수집 ────────────────────────────────────────
-
-MARKET_INDEX_TICKERS = {
-    "KOSPI": ("^KS11", "KOSPI", "KRW"),
-    "SPX": ("^GSPC", "S&P 500", "USD"),
-    "NASDAQ": ("^IXIC", "NASDAQ", "USD"),   # NASDAQ Composite (영어권 뉴스레터용)
-    "NKY": ("^N225", "Nikkei 225", "JPY"),
-    "DAX": ("^GDAXI", "DAX", "EUR"),
-    "FTSE": ("^FTSE", "FTSE 100", "GBP"),
-    "SSE": ("000001.SS", "SSE Composite", "CNY"),
-    # 추가 지수 (25개국 커버)
-    "TWII": ("^TWII", "TAIEX", "TWD"),          # 대만
-    "SET": ("^SET.BK", "SET Index", "THB"),      # 태국
-    "STI": ("^STI", "STI", "SGD"),               # 싱가포르
-    "SENSEX": ("^BSESN", "SENSEX", "INR"),       # 인도
-    "BOVESPA": ("^BVSP", "Bovespa", "BRL"),      # 브라질
-    "TSX": ("^GSPTSE", "S&P/TSX", "CAD"),        # 캐나다
-    "CAC": ("^FCHI", "CAC 40", "EUR"),            # 프랑스
-    "TASI": ("^TASI.SR", "Tadawul", "SAR"),      # 사우디
-    "TA35": ("^TA125.TA", "TA-35", "ILS"),       # 이스라엘
-    "BIST": ("XU100.IS", "BIST 100", "TRY"),     # 튀르키예
-    "ASX": ("^AXJO", "ASX 200", "AUD"),          # 호주
-    "MXX": ("^MXX", "IPC Mexico", "MXN"),        # 멕시코
-    # 추가 커버 (yfinance 지원 국가)
-    "VNINDEX": ("^VNINDEX.VN", "VN-Index", "VND"), # 베트남
-    "JCI": ("^JKSE", "Jakarta Comp.", "IDR"),      # 인도네시아
-    "PSEI": ("PSEI.PS", "PSEi", "PHP"),            # 필리핀
-    "WIG20": ("WIG20.WA", "WIG20", "PLN"),         # 폴란드
-    "EGX30": ("^CASE30", "EGX 30", "EGP"),         # 이집트
-}
-
-
-async def collect_market_indices(db: AsyncSession) -> int:
-    """yfinance로 주요 주가지수 수집.
-
-    Returns: 저장된 레코드 수
-    """
-    from backend.app.models.economic_data import MarketIndex
-
+    latest = _eia_latest_two(rows)
     saved = 0
-
-    def _fetch_yf():
-        import yfinance as yf
-        results = {}
-        for symbol, (ticker, name, currency) in MARKET_INDEX_TICKERS.items():
-            try:
-                t = yf.Ticker(ticker)
-                hist = t.history(period="5d")
-                if hist.empty or len(hist) < 2:
-                    continue
-                # 주말/공휴일 필터링
-                trading_days = hist[hist.index.dayofweek < 5]
-                if len(trading_days) < 2:
-                    trading_days = hist
-                close_today = float(trading_days["Close"].iloc[-1])
-                close_prev = float(trading_days["Close"].iloc[-2])
-                change_pct = ((close_today - close_prev) / close_prev) * 100 if close_prev else 0
-                index_date = trading_days.index[-1].strftime("%Y-%m-%d")
-                results[symbol] = {
-                    "name": name,
-                    "value": round(close_today, 2),
-                    "change_pct": round(change_pct, 2),
-                    "index_date": index_date,
-                    "currency": currency,
-                }
-            except Exception as e:
-                logger.warning("yfinance_index_error symbol=%s err=%s", symbol, str(e))
-        return results
-
-    try:
-        data = await asyncio.to_thread(_fetch_yf)
-    except Exception as e:
-        logger.error("yfinance_index_thread_error: %s", str(e))
-        return 0
-
-    for symbol, info in data.items():
+    for (route, sid), (symbol, name) in EIA_SERIES.items():
+        vals = latest.get(sid)
+        if not vals:
+            continue
+        price_date, price = vals[0]
+        change_pct = 0.0
+        if len(vals) >= 2 and vals[1][1]:
+            change_pct = round(((price - vals[1][1]) / vals[1][1]) * 100, 2)
         existing = await db.execute(
-            select(MarketIndex).where(
-                and_(
-                    MarketIndex.symbol == symbol,
-                    MarketIndex.index_date == info["index_date"],
-                )
+            select(CommodityPrice).where(
+                and_(CommodityPrice.symbol == symbol, CommodityPrice.price_date == price_date)
             ).limit(1)
         )
         row = existing.scalar_one_or_none()
         if row:
-            row.value = info["value"]
-            row.change_pct = info["change_pct"]
-            row.name = info["name"]
-            row.currency = info["currency"]
-            saved += 1
+            row.price_usd = round(price, 3)
+            row.change_pct = change_pct
+            row.name = name
         else:
-            db.add(MarketIndex(
+            db.add(CommodityPrice(
                 symbol=symbol,
-                name=info["name"],
-                value=info["value"],
-                change_pct=info["change_pct"],
-                index_date=info["index_date"],
-                currency=info["currency"],
+                name=name,
+                price_usd=round(price, 3),
+                change_pct=change_pct,
+                price_date=price_date,
             ))
-            saved += 1
+        saved += 1
 
     await db.flush()
-    logger.info("market_indices_collected count=%d", saved)
+    logger.info("commodity_prices_collected source=eia count=%d", saved)
     return saved
+
+
+# ── 5. 주가 지수: 멈춤 ───────────────────────────────────────────────────
+# 상업 이용 가능한 무료 일별 지수 자료가 없어 2026-12-14 수집을 멈췄다(PRD P0-4).
+# 화면과 API 는 "자료 중단" 을 보여 준다. 다시 켜려면 데이터 계약부터 맺고
+# data_licenses.market_indices_enabled() 와 이 함수를 함께 바꾼다.
+
+_HOME_INDEX_NOTE = "market indices stopped: no commercial-use daily source"
+
+
+async def collect_market_indices(db: AsyncSession) -> int:
+    """주가 지수 수집은 멈췄다. 호출해도 아무것도 하지 않고 0 을 돌려준다."""
+    logger.info("market_indices_skip: %s", _HOME_INDEX_NOTE)
+    return 0
 
 
 # ── 6. 구조화된 여행 경보 수집 (US State Dept) ────────────────────────────
@@ -837,7 +692,7 @@ async def collect_all_economic_data(db: AsyncSession) -> dict:
 
 
 async def collect_market_data(db: AsyncSession) -> dict:
-    """시장 데이터 수집 — 원자재 + 지수 + 구조화 여행 경보 (6시간마다)"""
+    """시장 데이터 수집 — 원자재(EIA) + 구조화 여행 경보 (6시간마다). 주가 지수는 멈춤."""
     results = {}
 
     try:
@@ -845,12 +700,6 @@ async def collect_market_data(db: AsyncSession) -> dict:
     except Exception as e:
         logger.error("commodity_collection_failed: %s", str(e))
         results["commodities"] = -1
-
-    try:
-        results["fred_commodities"] = await collect_fred_commodities(db)
-    except Exception as e:
-        logger.error("fred_commodity_collection_failed: %s", str(e))
-        results["fred_commodities"] = -1
 
     try:
         results["indices"] = await collect_market_indices(db)

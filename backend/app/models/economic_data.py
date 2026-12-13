@@ -77,7 +77,7 @@ class ExchangeRate(Base):
 
 
 class CommodityPrice(Base):
-    """원자재 가격 (yfinance 수집)"""
+    """원자재 가격. 2026-12-14 부터 EIA 공공 자료(WTI·BRENT·NATGAS·JET_FUEL)만 모은다. 그 전 행은 야후 파이낸스 자료라 API 가 보여 주지 않는다(data_licenses.COMMODITY_CUTOVER)."""
     __tablename__ = "commodity_price"
     __table_args__ = (
         Index("ix_commodity_price_symbol_date", "symbol", "price_date"),
@@ -96,7 +96,7 @@ class CommodityPrice(Base):
 
 
 class MarketIndex(Base):
-    """주요 주가 지수 (yfinance 수집)"""
+    """주요 주가 지수. 상업 이용 가능한 자료가 없어 2026-12-14 수집을 멈췄고 API 도 보여 주지 않는다(data_licenses.market_indices_enabled)."""
     __tablename__ = "market_index"
     __table_args__ = (
         Index("ix_market_index_symbol_date", "symbol", "index_date"),

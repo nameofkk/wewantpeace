@@ -766,7 +766,7 @@ def collect_economic_data(self):
     default_retry_delay=600,
 )
 def collect_market_data(self):
-    """시장 데이터 수집 (6시간마다) — yfinance 원자재/지수 + 구조화 여행경보"""
+    """시장 데이터 수집 (6시간마다) — EIA 원자재 + 구조화 여행경보 (주가 지수는 멈춤)"""
     _record_heartbeat("collect_market_data")
 
     async def _run():
@@ -1801,6 +1801,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     redis=redis,
                     cluster_title_ko=cluster.title_ko,
                     signal_corroboration_count=getattr(cluster, "signal_corroboration_count", 0) or 0,
+                    lat=cluster.lat,
+                    lon=cluster.lon,
                 )
 
                 # 인앱 알림 저장
@@ -1812,6 +1814,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     notif_type=notif_type,
                     db=db,
                     cluster_topic=cluster.topic,
+                    lat=cluster.lat,
+                    lon=cluster.lon,
                 )
 
                 logger.info("push_alert 완료: kind=%s result=%s", alert_kind, result)
@@ -1880,6 +1884,82 @@ def send_quiet_summaries(self):
     except Exception as exc:
         logger.error("send_quiet_summaries 오류: %s", exc)
         raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.release_alert_summaries",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def release_alert_summaries(self):
+    """하루·주간 요약 알림: 그 사람 시간으로 8시(주간은 월요일 8시)가 된 사람의 대기열을 다이제스트로 옮긴다 (매시 5분).
+    다음 flush_alert_digests(15분마다)가 요약 1건으로 보낸다. 요금제 개편 PRD R-2."""
+
+    async def _run():
+        from worker.push.push_service import release_due_summaries
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await release_due_summaries(db=db, redis=get_redis())
+                logger.info("release_alert_summaries: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("release_alert_summaries 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.forward_team_alert",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def forward_team_alert(self, owner_ids: list, cluster: dict):
+    """업무용 팀 알림: 사건 1건을 업무용 사용자들의 팀 받는 사람(메일)과 Slack·Teams 웹훅으로. PRD H-4."""
+
+    async def _run():
+        from backend.app.services.team_alerts import forward_team_alert as _fwd
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _fwd(db, get_redis(), owner_ids, cluster)
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("forward_team_alert 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.sync_calendar_feeds",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def sync_calendar_feeds(self):
+    """일정 구독 주소(ICS)를 6시간마다 다시 읽어, 그 주소에서 만든 장소를 새 일정에 맞춘다. PRD H-4."""
+
+    async def _run():
+        from backend.app.services.calendar_import import sync_all_feeds
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await sync_all_feeds(db)
+                logger.info("sync_calendar_feeds: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("sync_calendar_feeds 오류: %s", exc)
+        return {"status": "error"}
 
 
 @app.task(

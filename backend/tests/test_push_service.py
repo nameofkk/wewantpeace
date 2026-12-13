@@ -227,11 +227,13 @@ class TestV7DailyPushLimits:
     def test_free_limit_5(self):
         assert DAILY_PUSH_LIMITS["free"] == 5
 
-    def test_pro_limit_20(self):
-        assert DAILY_PUSH_LIMITS["pro"] == 20
+    def test_pro_limit_50(self):
+        # 요금제 개편(2026-12-14): Pro 하루 50건 (core/entitlements.py)
+        assert DAILY_PUSH_LIMITS["pro"] == 50
 
-    def test_pro_plus_limit_100(self):
-        assert DAILY_PUSH_LIMITS["pro_plus"] == 100
+    def test_pro_plus_same_as_pro_business_200(self):
+        assert DAILY_PUSH_LIMITS["pro_plus"] == DAILY_PUSH_LIMITS["pro"]
+        assert DAILY_PUSH_LIMITS["business"] == 200
 
 
 class TestV7CriticalBypass:

@@ -37,7 +37,9 @@ def _dodo_product_to_plan(product_id: str) -> str | None:
         settings.dodo_product_proplus_annual: ("pro_plus", "annual"),
         settings.dodo_product_pro_lifetime: ("pro", "lifetime"),
         settings.dodo_product_proplus_lifetime: ("pro_plus", "lifetime"),
+        settings.dodo_product_travel_pass: ("pro", "pass_30d"),
     }
+    _map.pop("", None)  # 설정 안 된 상품 ID(빈 값)는 아무 상품과도 맞지 않게
     result = _map.get(product_id)
     if result:
         return result[0]  # base plan for backward compat
@@ -53,12 +55,21 @@ def _dodo_product_to_billing_interval(product_id: str) -> str:
         settings.dodo_product_proplus_annual: "annual",
         settings.dodo_product_pro_lifetime: "lifetime",
         settings.dodo_product_proplus_lifetime: "lifetime",
+        settings.dodo_product_travel_pass: TRAVEL_PASS_INTERVAL,
     }
+    _map.pop("", None)
     return _map.get(product_id, "monthly")
+
+
+TRAVEL_PASS = "travel_pass"
+TRAVEL_PASS_INTERVAL = "pass_30d"
+SELLABLE = ("pro", TRAVEL_PASS)
 
 
 def _plan_to_dodo_product(plan: str, billing_interval: str = "monthly") -> str | None:
     """plan + billing_interval → product_id 매핑."""
+    if plan == TRAVEL_PASS:
+        return settings.dodo_product_travel_pass or None
     if billing_interval == "annual":
         if plan == "pro":
             return settings.dodo_product_pro_annual
@@ -215,8 +226,47 @@ async def _link_orphan_payments(db: AsyncSession, sub: Subscription) -> int:
 # ── 스키마 ────────────────────────────────────────────────────────────────────
 
 class CheckoutBody(BaseModel):
-    plan: str  # "pro" | "pro_plus"
-    billing_interval: str = "monthly"  # "monthly" | "annual" | "lifetime"
+    plan: str  # "pro" | "travel_pass" (pro_plus 는 판매 중단, 410)
+    billing_interval: str = "monthly"  # "monthly" | "annual" | "lifetime" (travel_pass 는 무시)
+    session_id: str | None = None      # 결제 단계 기록용 브라우저 세션 id
+    trigger: str | None = None         # 어디서 열렸는지 (plans, place_limit 등)
+
+
+async def _check_sellable(plan: str, billing_interval: str, user: User, db: AsyncSession) -> str:
+    """팔 수 있는 요금제인지 확인하고 실제 결제 주기를 돌려준다 (요금제 개편 2026-12-14).
+    pro_plus 는 410. 여행 패스는 이미 Pro(체험·패스 제외)·업무용이면 409, 패스끼리는 기간을 더한다."""
+    if plan == "pro_plus":
+        raise HTTPException(410, detail={"code": "PLAN_RETIRED", "plan": "pro_plus", "use": "pro"})
+    if plan not in SELLABLE:
+        raise HTTPException(422, detail="유효하지 않은 플랜입니다. pro 또는 travel_pass 만 가능합니다.")
+    if plan == TRAVEL_PASS:
+        from backend.app.core.entitlements import plan_level, PLAN_ORDER
+        if plan_level(user.plan) >= PLAN_ORDER["business"]:
+            raise HTTPException(409, detail={"code": "ALREADY_PRO", "plan": user.plan})
+        if plan_level(user.plan) >= PLAN_ORDER["pro"]:
+            now = datetime.now(timezone.utc)
+            subs = (await db.execute(
+                select(Subscription).where(
+                    Subscription.user_id == user.id,
+                    Subscription.status.in_(["active", "grace_period", "trial", "cancelled"]),
+                )
+            )).scalars().all()
+            paid_pro = [
+                s for s in subs
+                if s.status != "trial" and s.billing_interval != TRAVEL_PASS_INTERVAL
+                and (s.billing_interval == "lifetime" or (s.expires_at and _aware(s.expires_at) > now)
+                     or s.status in ("active", "grace_period"))
+            ]
+            if paid_pro or getattr(user, "admin_plan_override", False):
+                raise HTTPException(409, detail={"code": "ALREADY_PRO", "plan": user.plan})
+        return TRAVEL_PASS_INTERVAL
+    if billing_interval not in ("monthly", "annual", "lifetime"):
+        raise HTTPException(422, detail="유효하지 않은 결제 주기입니다.")
+    return billing_interval
+
+
+def _aware(t: datetime) -> datetime:
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 class TossCheckoutBody(BaseModel):
@@ -233,11 +283,9 @@ async def create_checkout(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """DodoPayments Checkout URL 생성."""
-    if body.plan not in ("pro", "pro_plus"):
-        raise HTTPException(422, detail="유효하지 않은 플랜입니다. pro 또는 pro_plus만 가능합니다.")
-    if body.billing_interval not in ("monthly", "annual", "lifetime"):
-        raise HTTPException(422, detail="유효하지 않은 결제 주기입니다.")
+    """DodoPayments Checkout URL 생성. plan=pro(월·연·평생) 또는 travel_pass(30일, 한 번 결제)."""
+    billing_interval = await _check_sellable(body.plan, body.billing_interval, current_user, db)
+    body.billing_interval = billing_interval
 
     product_id = _plan_to_dodo_product(body.plan, body.billing_interval)
     if not product_id:
@@ -256,6 +304,8 @@ async def create_checkout(
         )
     )
     for existing_sub in existing_result.scalars().all():
+        if body.plan == TRAVEL_PASS:
+            continue  # 패스는 남은 기간에 30일을 더한다
         if existing_sub.plan == body.plan and existing_sub.billing_interval == body.billing_interval:
             raise HTTPException(409, detail="이미 같은 플랜·결제 주기의 활성 구독이 있습니다.")
 
@@ -270,18 +320,34 @@ async def create_checkout(
         product_cart=[{"product_id": product_id, "quantity": 1}],
         customer={"email": customer_email, "name": current_user.display_name or "사용자"},
         return_url="https://www.wewantpeace.live/upgrade/success",
-        metadata={"user_id": str(current_user.id), "plan": body.plan, "billing_interval": body.billing_interval},
+        metadata={"user_id": str(current_user.id), "plan": body.plan, "billing_interval": body.billing_interval,
+                  "session_id": (body.session_id or "")[:64]},
     )
 
     logger.info(
         "DodoPayments checkout 생성: user=%s plan=%s billing=%s product=%s",
         current_user.id, body.plan, body.billing_interval, product_id,
     )
+    await _log_paywall_safe(db, "checkout_open", current_user.id, body.plan, body.billing_interval,
+                            session_id=body.session_id, trigger=body.trigger)
 
     return {
         "checkout_url": session.checkout_url,
         "plan": body.plan,
+        "billing_interval": body.billing_interval,
     }
+
+
+async def _log_paywall_safe(db: AsyncSession, action: str, user_id, plan: str | None, cycle: str | None,
+                            session_id: str | None = None, trigger: str | None = None) -> None:
+    """결제 단계 기록 (P0-2). 기록 실패가 결제를 막지 않게 삼킨다."""
+    try:
+        from backend.app.services.paywall import log_paywall
+        shown_plan = TRAVEL_PASS if cycle == TRAVEL_PASS_INTERVAL else plan
+        await log_paywall(db, action, user_id=user_id, plan=shown_plan, trigger=trigger or "checkout",
+                          source="server", session_id=session_id, meta={"cycle": cycle} if cycle else None)
+    except Exception:
+        logger.warning("paywall 기록 실패: action=%s user=%s", action, user_id)
 
 
 # ── Toss WebView 전용: Form-urlencoded fetch (CORS preflight 우회) ────────────
@@ -304,10 +370,9 @@ async def create_checkout_simple(
 
     current_user = await _get_or_create_user(token_info["uid"], db, email=token_info.get("email"))
 
-    if plan not in ("pro", "pro_plus"):
-        raise HTTPException(422, detail="유효하지 않은 플랜입니다.")
     if billing_interval not in ("monthly", "annual", "lifetime"):
         billing_interval = "monthly"
+    billing_interval = await _check_sellable(plan, billing_interval, current_user, db)
 
     product_id = _plan_to_dodo_product(plan, billing_interval)
     if not product_id:
@@ -324,6 +389,8 @@ async def create_checkout_simple(
         )
     )
     for existing_sub in existing_result.scalars().all():
+        if plan == TRAVEL_PASS:
+            continue
         if existing_sub.plan == plan and existing_sub.billing_interval == billing_interval:
             raise HTTPException(409, detail="이미 같은 플랜·결제 주기의 활성 구독이 있습니다.")
 
@@ -345,7 +412,8 @@ async def create_checkout_simple(
         raise HTTPException(502, detail=f"결제 생성 실패: {str(e)[:200]}")
 
     logger.info("DodoPayments simple checkout: user=%s plan=%s billing=%s", current_user.id, plan, billing_interval)
-    return {"checkout_url": session.checkout_url, "plan": plan}
+    await _log_paywall_safe(db, "checkout_open", current_user.id, plan, billing_interval, trigger="toss")
+    return {"checkout_url": session.checkout_url, "plan": plan, "billing_interval": billing_interval}
 
 
 # ── 웹훅 ─────────────────────────────────────────────────────────────────────
@@ -475,6 +543,9 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
             next_billing_at=next_billing if billing_interval != "lifetime" else None,
         )
         db.add(sub)
+        # 결제 단계 기록: 새 구독이 처음 활성화될 때 한 번 (P0-2)
+        await _log_paywall_safe(db, "purchase", user_id, plan, billing_interval,
+                                session_id=(metadata or {}).get("session_id"))
 
     target_sub = existing if existing else sub
 
@@ -793,6 +864,10 @@ async def _handle_payment_succeeded(data, db: AsyncSession) -> None:
     billing_interval = _dodo_product_to_billing_interval(product_id)
     plan = _dodo_product_to_plan(product_id)
 
+    if billing_interval == TRAVEL_PASS_INTERVAL and plan:
+        await _handle_travel_pass_paid(data, db, payment_id, product_id, metadata, paid_at)
+        return
+
     if billing_interval != "lifetime" or not plan:
         logger.info("DodoPayments 일회성 결제 성공 (non-lifetime): payment_id=%s product=%s", payment_id, product_id)
         return
@@ -865,6 +940,7 @@ async def _handle_payment_succeeded(data, db: AsyncSession) -> None:
     # 퍼널 계측: 유료전환 (최초 1회)
     from backend.app.services.funnel import log_funnel_event, EV_PAID
     await log_funnel_event(db, EV_PAID, user_id, props={"plan": plan, "platform": "dodopayments", "billing": "lifetime"}, once=True)
+    await _log_paywall_safe(db, "purchase", user_id, plan, "lifetime", session_id=metadata.get("session_id"))
 
     await db.flush()
 
@@ -872,3 +948,60 @@ async def _handle_payment_succeeded(data, db: AsyncSession) -> None:
         "DodoPayments lifetime 결제 처리 완료: user=%s plan=%s payment=%s",
         user_id, plan, payment_id,
     )
+
+
+async def _handle_travel_pass_paid(data, db: AsyncSession, payment_id, product_id, metadata: dict, paid_at) -> None:
+    """여행 패스 결제 완료 (PRD H-1): 30일 Pro. 이미 패스가 있으면 남은 기간 끝에 30일을 더한다. 자동 갱신 없음.
+    만료는 expire_subscriptions(매일 02:00 UTC)가 처리한다."""
+    from backend.app.core.entitlements import TRAVEL_PASS_DAYS
+    try:
+        user_id = _uuid.UUID(str(metadata.get("user_id", "")))
+    except ValueError:
+        logger.error("DodoPayments 여행 패스: user_id 누락·오류 (payment=%s)", payment_id)
+        return
+    user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
+    if not user:
+        logger.error("DodoPayments 여행 패스: 사용자 없음 user_id=%s", user_id)
+        return
+    now = datetime.now(timezone.utc)
+    current = (await db.execute(
+        select(Subscription).where(
+            Subscription.user_id == user_id,
+            Subscription.billing_interval == TRAVEL_PASS_INTERVAL,
+            Subscription.status == "active",
+        ).order_by(Subscription.expires_at.desc())
+    )).scalars().first()
+    if current and current.expires_at and _aware(current.expires_at) > now:
+        current.expires_at = _aware(current.expires_at) + timedelta(days=TRAVEL_PASS_DAYS)
+        current.amount = (current.amount or 0) + int(getattr(data, "total_amount", 0) or 0)
+        current.updated_at = now
+        sub = current
+    else:
+        # 체험 중이면 체험을 끝내고 패스로 (체험 기록은 남김)
+        trials = (await db.execute(
+            select(Subscription).where(Subscription.user_id == user_id, Subscription.status == "trial")
+        )).scalars().all()
+        for t in trials:
+            t.status = "expired"
+            t.updated_at = now
+        sub = Subscription(
+            user_id=user_id, plan="pro", status="active", platform="dodopayments",
+            amount=int(getattr(data, "total_amount", 0) or 0), currency=str(getattr(data, "currency", "USD")),
+            billing_interval=TRAVEL_PASS_INTERVAL, dodo_product_id=product_id, auto_renewing=False,
+            started_at=now, expires_at=now + timedelta(days=TRAVEL_PASS_DAYS), next_billing_at=None,
+        )
+        db.add(sub)
+        await db.flush()
+    db.add(PaymentHistory(
+        user_id=user_id, subscription_id=sub.id, amount=int(getattr(data, "total_amount", 0) or 0),
+        currency=str(getattr(data, "currency", "USD")), status="success", platform="dodopayments",
+        pg_transaction_id=payment_id, created_at=paid_at,
+    ))
+    if not user.admin_plan_override and user.plan in ("free", "pro", "pro_plus"):
+        user.plan = "pro"
+        await sync_area_activation(user_id, "pro", db)
+    from backend.app.services.funnel import log_funnel_event, EV_PAID
+    await log_funnel_event(db, EV_PAID, user_id, props={"plan": "pro", "platform": "dodopayments", "billing": TRAVEL_PASS_INTERVAL}, once=True)
+    await _log_paywall_safe(db, "purchase", user_id, "pro", TRAVEL_PASS_INTERVAL, session_id=metadata.get("session_id"))
+    await db.flush()
+    logger.info("DodoPayments 여행 패스 처리 완료: user=%s expires=%s payment=%s", user_id, sub.expires_at, payment_id)

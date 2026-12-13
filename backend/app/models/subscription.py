@@ -44,6 +44,7 @@ class Subscription(Base):
     __table_args__ = (
         CheckConstraint("status IN ('active','cancelled','expired','trial','grace_period','billing_retry')", name="ck_subscriptions_status"),
         CheckConstraint("plan IN ('pro','pro_plus','business')", name="ck_subscriptions_plan"),
+        CheckConstraint("billing_interval IN ('monthly','annual','lifetime','pass_30d')", name="ck_subscriptions_billing_interval"),
     )
 
 

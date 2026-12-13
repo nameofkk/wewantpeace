@@ -37,6 +37,10 @@ from backend.app.routers import widget as widget_router
 from backend.app.routers import verification as verification_router
 from backend.app.routers import success_metrics as success_metrics_router
 from backend.app.routers import daily_edition as daily_edition_router
+from backend.app.routers import pricing as pricing_router
+from backend.app.routers import safety as safety_router
+from backend.app.routers import sharing as sharing_router
+from backend.app.routers import business_tools as business_tools_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -327,6 +331,11 @@ app.include_router(verification_router.router)  # 검증 커뮤니티: 출처 �
 app.include_router(success_metrics_router.router)
 app.include_router(daily_edition_router.router)
 app.include_router(history_router.router)  # 지난 이야기 다시 보기 (요금제별 7/30/90일)
+# 요금제 개편 (2026-12-14, DB 0078): 요금제 표·도시 검색·업무용 문의 / 안부 / 공유 링크·여행 카드 / 업무용 도구·일정
+app.include_router(pricing_router.router)
+app.include_router(safety_router.router)
+app.include_router(sharing_router.router)
+app.include_router(business_tools_router.router)
 
 
 @app.get("/livez")

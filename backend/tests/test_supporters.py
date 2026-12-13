@@ -121,7 +121,9 @@ async def test_wall_is_opt_in_and_paid_only(db):
         assert set(s) == {"display_name", "anonymous", "message", "since"}
 
 
-@pytest.mark.parametrize("kind", ["free", "trial", "promo", "expired", "pro", "admin_override"])
+# 요금제 개편(2026-12-14): Pro+ 를 없애고 후원 혜택을 돈을 낸 Pro·업무용 전체로 넓혔다.
+# 그래서 유료 Pro 는 이제 벽에 오를 수 있다(아래 test_paid_pro_can_list).
+@pytest.mark.parametrize("kind", ["free", "trial", "promo", "expired", "admin_override"])
 async def test_not_paid_pro_plus_cannot_list(db, kind):
     if kind == "free":
         u = await make_user(db, "free")
@@ -134,9 +136,6 @@ async def test_not_paid_pro_plus_cannot_list(db, kind):
     elif kind == "expired":
         u = await make_user(db, "pro_plus")
         await add_sub(db, u, expires_at=NOW - timedelta(days=1))
-    elif kind == "pro":
-        u = await make_user(db, "pro")
-        await add_sub(db, u, plan="pro", amount=699)
     else:  # 관리자가 손으로 Pro+ 로 바꾼 사람(구독 기록 없음)
         u = await make_user(db, "pro_plus")
 
@@ -230,10 +229,19 @@ async def test_admin_can_hide(db):
         assert me["profile"]["hidden_by_admin"] is True and me["visible_on_wall"] is False
 
 
+async def test_paid_pro_can_list(db):
+    u = await make_user(db, "pro")
+    await add_sub(db, u, plan="pro", amount=699)
+    async with as_user(db, u) as c:
+        assert (await c.get("/supporters/me")).json()["eligible"] is True
+        r = await c.put("/supporters/me", json={"listed": True, "display_name": "X"})
+        assert r.status_code == 200, r.text
+
+
 async def test_perks_text(db):
     async with as_user(db, None) as c:
         body = (await c.get("/supporters/perks")).json()
-        assert body["plan"] == "pro_plus"
+        assert body["plan"] == "pro"
         assert [p["key"] for p in body["perks"]] == ["supporter_wall", "operator_notes", "early_access"]
 
 
@@ -309,8 +317,11 @@ async def test_early_access(db):
             "key": "evil", "name_ko": "a", "name_en": "a", "link": "javascript:alert(1)",
         })).status_code == 422
 
-    async with as_user(db, pro) as c:
+    free = await make_user(db, "free")
+    async with as_user(db, free) as c:
         assert (await c.get("/supporters/early-access")).status_code == 403
+    async with as_user(db, pro) as c:
+        assert (await c.get("/supporters/early-access")).status_code == 200
 
     async with as_user(db, plus) as c:
         feats = (await c.get("/supporters/early-access")).json()["features"]

@@ -164,7 +164,8 @@ class Settings(BaseSettings):
     dodo_product_pro_annual: str = ""       # DodoPayments Pro 연간 상품 ID
     dodo_product_proplus_annual: str = ""   # DodoPayments Pro+ 연간 상품 ID
     dodo_product_pro_lifetime: str = ""     # DodoPayments Pro Lifetime 상품 ID
-    dodo_product_proplus_lifetime: str = "" # DodoPayments Pro+ Lifetime 상품 ID
+    dodo_product_proplus_lifetime: str = "" # DodoPayments Pro+ Lifetime 상품 ID (Pro+ 판매 중단 2026-12-14, 옛 웹훅 해석용)
+    dodo_product_travel_pass: str = ""      # DodoPayments 여행 패스(30일 Pro, 한 번 결제) 상품 ID. 상품은 사용자가 Dodo 에서 만든다
     dodo_environment: str = "live_mode"  # "test_mode" | "live_mode"
 
     # SMTP (마케팅 메일링)

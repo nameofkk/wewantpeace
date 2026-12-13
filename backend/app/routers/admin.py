@@ -676,6 +676,9 @@ async def update_user(
 
     changes = {}
     if body.plan is not None:
+        # 요금제 개편(2026-12-14): 업무용(business)은 문의 뒤 관리자가 여기서 올린다. Pro+ 는 판매 중단
+        if body.plan not in ("free", "pro", "business"):
+            raise HTTPException(422, detail="plan 은 free, pro, business 중 하나입니다.")
         user.plan = body.plan
         changes["plan"] = body.plan
         # 어드민 수동 플랜 설정 플래그 (expire_subscriptions 다운그레이드 방지)

@@ -57,6 +57,9 @@ def upgrade() -> None:
     # 1. 요금제 값
     _swap_check("users", "ck_users_plan", "plan IN ('free','pro','pro_plus','business')")
     _swap_check("subscriptions", "ck_subscriptions_plan", "plan IN ('pro','pro_plus','business')")
+    # 여행 패스(30일, 한 번 결제) 구독 행은 billing_interval='pass_30d'. 0057 제약이 막아서 넓힌다.
+    _swap_check("subscriptions", "ck_subscriptions_billing_interval",
+                "billing_interval IN ('monthly','annual','lifetime','pass_30d')")
 
     # 5-1. calendar_feeds 먼저 (user_areas.feed_id 가 참조)
     if not _has_table(bind, "calendar_feeds"):
@@ -240,3 +243,9 @@ def downgrade() -> None:
         op.execute("DELETE FROM subscriptions WHERE plan='business'")
     _swap_check("users", "ck_users_plan", "plan IN ('free','pro','pro_plus')")
     _swap_check("subscriptions", "ck_subscriptions_plan", "plan IN ('pro','pro_plus')")
+    # 여행 패스 행은 결제 기록을 남기려고 지우지 않고 자동 갱신 없는 monthly 로 바꾼 뒤 제약을 되돌린다
+    if bind.dialect.name == "postgresql":
+        op.execute("UPDATE subscriptions SET billing_interval='monthly', auto_renewing=false "
+                   "WHERE billing_interval='pass_30d'")
+    _swap_check("subscriptions", "ck_subscriptions_billing_interval",
+                "billing_interval IN ('monthly', 'annual', 'lifetime')")
