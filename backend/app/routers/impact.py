@@ -575,7 +575,7 @@ async def _build_impact_summary(
     trade = None
     travel = None
 
-    is_pro = user_plan in ("pro", "pro_plus")
+    is_pro = user_plan in ("pro", "pro_plus", "business")
 
     if is_pro and top_10:
         from backend.app.models.economic_data import CommodityPrice as CP2, MarketIndex as MI2, TradeBilateral as TB2, TravelAdvisory
@@ -3086,7 +3086,7 @@ async def _calc_sector_exposure(
 @router.get("/sector/{cluster_id}", response_model=SectorAnalysisOut)
 async def get_sector_analysis(
     cluster_id: str,
-    user: User = Depends(plan_required("pro_plus")),
+    user: User = Depends(plan_required("business")),
     db: AsyncSession = Depends(get_db),
     lang: str | None = Query(None, description="응답 언어 (ko/en). 미지정 시 사용자 설정 사용"),
     home_country: str | None = Query(None, description="분석 기준 국가 (ISO2). 미지정 시 사용자 설정 사용"),
@@ -3543,7 +3543,7 @@ def _weekly_display_title(cluster, lang: str) -> str:
 
 @router.get("/weekly-report", response_model=WeeklyReportOut)
 async def get_weekly_report(
-    user: User = Depends(plan_required("pro_plus")),
+    user: User = Depends(plan_required("business")),
     db: AsyncSession = Depends(get_db),
 ):
     """주간 영향 리포트 (Pro+ 이상)"""
@@ -3931,7 +3931,7 @@ class WeeklyPdfOut(BaseModel):
 
 @router.get("/weekly-pdf", response_model=WeeklyPdfOut)
 async def get_weekly_pdf(
-    user: User = Depends(plan_required("pro_plus")),
+    user: User = Depends(plan_required("business")),
 ):
     """최신 주간 리포트 PDF URL (Pro+ 이상)."""
     import httpx

@@ -21,31 +21,13 @@ router = APIRouter(prefix="/subscriptions", tags=["subscriptions"])
 
 PROMO_CODES = {
     "PRODUCTHUNT": {"plan": "pro", "days": 7, "description": "Product Hunt launch offer"},
-    "THREADS": {"plan": "pro_plus", "days": 14, "description": "Threads 친구들 전용 Pro+ 2주 체험"},
-    "TESTERFORYOU": {"plan": "pro_plus", "days": 30, "description": "테스터 전용 Pro+ 1개월"},
-    "WWPRANKED1": {"plan": "pro_plus", "days": 14, "description": "Pro+ 2주 체험"},
+    "THREADS": {"plan": "pro", "days": 14, "description": "Threads 친구들 전용 Pro 2주 체험"},
+    "TESTERFORYOU": {"plan": "pro", "days": 30, "description": "테스터 전용 Pro 1개월"},
+    "WWPRANKED1": {"plan": "pro", "days": 14, "description": "Pro 2주 체험"},
 }
 
-PLANS = {
-    "pro": {"name": "Pro", "amount": 390, "features": [
-        {"ko": "관심 국가 5개", "en": "5 monitored countries"},
-        {"ko": "내 국가 변경", "en": "Change home country"},
-        {"ko": "실시간 이슈 지도", "en": "Real-time issue map"},
-        {"ko": "속보 알림 (미확인 포함)", "en": "Fast alerts (breaking news)"},
-        {"ko": "일일 알림 10건", "en": "10 daily alerts"},
-        {"ko": "KScore 필터 조정 (3.0~10.0)", "en": "KScore filter (3.0–10.0)"},
-        {"ko": "토픽 필터", "en": "Topic filter"},
-        {"ko": "방해금지 시간", "en": "Quiet hours"},
-        {"ko": "30일 히스토리", "en": "30-day history"},
-    ]},
-    "pro_plus": {"name": "Pro+", "amount": 690, "features": [
-        {"ko": "Pro 기능 전체", "en": "All Pro features"},
-        {"ko": "관심 국가 무제한", "en": "Unlimited monitored countries"},
-        {"ko": "일일 알림 50건", "en": "50 daily alerts"},
-        {"ko": "KScore 필터 조정 (1.5~10.0)", "en": "KScore filter (1.5–10.0)"},
-        {"ko": "90일 히스토리", "en": "90-day history"},
-    ]},
-}
+# 옛 기능 목록(10/50 알림, 390/690 금액)은 2026-12-14 요금제 개편으로 지웠다.
+# 요금제 표는 core/entitlements.py CATALOG 한 곳이 기준이고, GET /plans 와 이 길이 같은 값을 준다.
 
 
 # ── 스키마 ────────────────────────────────────────────────────────────────────
@@ -76,16 +58,9 @@ async def _dodo_cancel_at_period_end(dodo_subscription_id: str) -> None:
 
 @router.get("/plans")
 async def get_plans():
-    return [
-        {
-            "id": plan_id,
-            "name": info["name"],
-            "amount": info["amount"],
-            "currency": "USD",
-            "features": info["features"],
-        }
-        for plan_id, info in PLANS.items()
-    ]
+    """옛 주소. GET /plans 와 같은 요금제 표를 준다 (지금 화면은 쓰지 않음)."""
+    from backend.app.core.entitlements import catalog
+    return catalog()
 
 
 @router.get("/my")

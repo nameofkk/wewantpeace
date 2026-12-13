@@ -72,11 +72,20 @@ _SPIKE_PUSH_COUNT_PREFIX = "spike_push_count:"
 _SPIKE_PUSH_COUNT_TTL = 30 * 86400  # 30일
 
 # T12: 일일 푸시 상한
+# 요금제별 하루 상한은 core/entitlements.py 가 기준 (2026-12-14 개편: free 5, pro 50, business 200)
+from backend.app.core.entitlements import limits_for as _limits_for, normalize_plan as _normalize_plan  # noqa: E402
+
 DAILY_PUSH_LIMITS = {
-    "free": 5,
-    "pro": 20,
-    "pro_plus": 100,
+    "free": _limits_for("free").daily_push,
+    "pro": _limits_for("pro").daily_push,
+    "pro_plus": _limits_for("pro_plus").daily_push,
+    "business": _limits_for("business").daily_push,
 }
+
+# 알림 빈도(하루 요약·주간 요약)를 고른 사람의 대기열. 아침 8시(현지)에 다이제스트 버퍼로 옮겨 1건으로 보낸다.
+SUMMARY_BUFFER_KEY_PREFIX = "alert:summary:"
+SUMMARY_BUFFER_TTL = 8 * 86400
+SUMMARY_SEND_HOUR = 8
 _DAILY_PUSH_KEY_PREFIX = "push:daily:"
 _DAILY_LIMIT_NOTIFIED_PREFIX = "push:daily_limit_notified:"
 
@@ -85,11 +94,11 @@ _DAILY_LIMIT_MESSAGES = {
     "ko": {
         "free": {
             "title": "오늘의 알림 상한 도달",
-            "body": "오늘 알림 {limit}건을 모두 받았습니다. Pro로 업그레이드하면 일일 20건까지 받을 수 있습니다.",
+            "body": "오늘 알림 {limit}건을 모두 받았습니다. Pro로 업그레이드하면 하루 50건까지, 또는 하루 요약 1건으로 받을 수 있습니다.",
         },
         "pro": {
             "title": "오늘의 알림 상한 도달",
-            "body": "오늘 알림 {limit}건을 모두 받았습니다. Pro+로 업그레이드하면 일일 100건까지 받을 수 있습니다.",
+            "body": "오늘 알림 {limit}건을 모두 받았습니다. 알림 빈도를 하루 요약으로 바꾸면 놓치지 않고 1건으로 받습니다.",
         },
         "pro_plus": {
             "title": "오늘의 알림 상한 도달",
@@ -99,11 +108,11 @@ _DAILY_LIMIT_MESSAGES = {
     "en": {
         "free": {
             "title": "Daily alert limit reached",
-            "body": "You've received all {limit} alerts for today. Upgrade to Pro for up to 20 daily alerts.",
+            "body": "You've received all {limit} alerts for today. Upgrade to Pro for up to 50 a day, or get one daily summary.",
         },
         "pro": {
             "title": "Daily alert limit reached",
-            "body": "You've received all {limit} alerts for today. Upgrade to Pro+ for up to 100 daily alerts.",
+            "body": "You've received all {limit} alerts for today. Switch to a daily summary to get everything in one alert.",
         },
         "pro_plus": {
             "title": "Daily alert limit reached",
@@ -179,7 +188,7 @@ def _is_in_quiet_hours(current: dt_time, start: dt_time, end: dt_time) -> bool:
 
 # ── 토큰 타입 (플랫폼 + user_id + 개인화 정보 포함) ──
 class _TokenInfo:
-    __slots__ = ("fcm_token", "platform", "user_id", "home_country", "language", "tz_name")
+    __slots__ = ("fcm_token", "platform", "user_id", "home_country", "language", "tz_name", "plan", "frequency")
 
     def __init__(
         self,
@@ -189,6 +198,8 @@ class _TokenInfo:
         home_country: str = "",
         language: str = "ko",
         tz_name: str = "",
+        plan: str = "free",
+        frequency: str = "instant",
     ):
         self.fcm_token = fcm_token
         self.platform = platform  # "web" | "android" | "ios"
@@ -196,6 +207,9 @@ class _TokenInfo:
         self.home_country = home_country
         self.language = language
         self.tz_name = tz_name
+        self.plan = plan
+        # 실제로 쓰는 알림 빈도 (요금제가 허락하지 않으면 instant). effective_frequency 참고
+        self.frequency = frequency
 
 
 # ── 억제된 사용자 정보 ──
@@ -217,6 +231,30 @@ class _TargetResult:
         self.suppressed = suppressed
 
 
+def area_window_open(starts_on, ends_on, today=None) -> bool:
+    """여행 날짜가 달린 장소의 알림 창: 시작 TRIP_LEAD_DAYS 일 전부터 끝난 다음 날까지 (PRD H-1).
+    날짜가 없으면 언제나 열림."""
+    if starts_on is None and ends_on is None:
+        return True
+    today = today or datetime.now(timezone.utc).date()
+    if starts_on is not None and today < starts_on - timedelta(days=TRIP_LEAD_DAYS):
+        return False
+    if ends_on is not None and today > ends_on + timedelta(days=TRIP_TAIL_DAYS):
+        return False
+    return True
+
+
+def effective_frequency(plan: str, pref_frequency: Optional[str]) -> str:
+    """요금제가 허락하는 알림 빈도만 쓴다. 무료로 돌아간 사람은 저장값과 상관없이 instant (PRD 2장)."""
+    f = (pref_frequency or "instant").lower()
+    return f if f in _limits_for(plan).alert_frequencies else "instant"
+
+
+TRIP_LEAD_DAYS = 3
+TRIP_TAIL_DAYS = 1
+RADIUS_MAX_KM = 200
+
+
 async def _get_target_tokens_by_platform(
     country_code: Optional[str],
     notify_fast: bool,
@@ -224,13 +262,19 @@ async def _get_target_tokens_by_platform(
     cluster_topic: Optional[str],
     db: AsyncSession,
     alert_kind: str = "",
+    lat: Optional[float] = None,
+    lon: Optional[float] = None,
 ) -> _TargetResult:
     """
-    해당 국가에 관심 설정한 사용자의 FCM 토큰 + 플랫폼 수집.
+    해당 국가(나라 장소) 또는 사건 좌표 반경 안(도시+반경 장소)에 관심 설정한 사용자의 FCM 토큰 + 플랫폼 수집.
 
     피벗(2026-12) 변경:
       Fast alert → notify_fast=True 로 직접 켠 관심국가 구독자만 (모든 플랜). 예전 v7 은 notify_fast 무관
       Verified alert → notify_verified=True (모든 플랜, 하루 상한은 _apply_daily_limits)
+    요금제 개편(2026-12-14):
+      도시+반경 장소(area_type='radius')는 나라 전체가 아니라 사건 좌표가 반경 안일 때만. 좌표 없는 사건은 안 보냄.
+      여행 날짜가 달린 장소는 시작 3일 전 ~ 끝난 다음 날만 (area_window_open).
+      토큰마다 요금제와 실제 알림 빈도를 같이 돌려준다(요약 모드 분리는 _split_summary_users).
 
     kscore: 사용자 min_kscore 이하인 경우만 발송
     cluster_topic: 사용자 topics 목록에 포함된 경우만 발송
@@ -238,57 +282,77 @@ async def _get_target_tokens_by_platform(
 
     PRD 8.5 멀티디바이스: 유저당 last_seen_at 최신 1개 토큰만 반환.
     """
-    if not country_code:
+    has_point = lat is not None and lon is not None
+    if not country_code and not has_point:
         return _TargetResult([], [])
 
     if alert_kind == "verified":
-        # v7: Verified alert → notify_verified=True AND Pro/Pro+ only
-        area_filter = (
-            UserArea.country_code == country_code,
-            UserArea.is_active == True,
-            UserArea.notify_verified == True,
-        )
+        flag = UserArea.notify_verified == True
     elif alert_kind == "fast" or notify_fast:
         # Fast alert → 신속 알림을 직접 켠 구독자만 (확인 전이라 틀릴 수 있음)
-        area_filter = (
-            UserArea.country_code == country_code,
-            UserArea.is_active == True,
-            UserArea.notify_fast == True,
-        )
+        flag = UserArea.notify_fast == True
     else:
         # legacy: verified lane
-        area_filter = (
-            UserArea.country_code == country_code,
-            UserArea.is_active == True,
-            UserArea.notify_verified == True,
+        flag = UserArea.notify_verified == True
+
+    cols = (
+        UserPushToken.user_id,
+        UserPushToken.fcm_token,
+        UserPushToken.platform,
+        UserPushToken.last_seen_at,
+        UserPreference.topics,
+        UserPreference.quiet_hours_start,
+        UserPreference.quiet_hours_end,
+        UserPreference.timezone,
+        UserPreference.home_country,
+        UserPreference.language,
+        UserPreference.alert_frequency,
+        User.plan,
+        UserArea.starts_on,
+        UserArea.ends_on,
+        UserArea.area_type,
+        UserArea.lat,
+        UserArea.lon,
+        UserArea.radius_km,
+    )
+
+    def _base():
+        return (
+            select(*cols)
+            .join(UserArea, UserArea.user_id == UserPushToken.user_id)
+            .join(UserPreference, UserPreference.user_id == UserPushToken.user_id)
+            .join(User, User.id == UserPushToken.user_id)
+            .where(UserArea.is_active == True, flag,
+                   UserPreference.min_kscore <= kscore, UserPushToken.status == "active")
         )
 
-    result = await db.execute(
-        select(
-            UserPushToken.user_id,
-            UserPushToken.fcm_token,
-            UserPushToken.platform,
-            UserPushToken.last_seen_at,
-            UserPreference.topics,
-            UserPreference.quiet_hours_start,
-            UserPreference.quiet_hours_end,
-            UserPreference.timezone,
-            UserPreference.home_country,
-            UserPreference.language,
-        )
-        .join(UserArea, UserArea.user_id == UserPushToken.user_id)
-        .join(UserPreference, UserPreference.user_id == UserPushToken.user_id)
-        .where(*area_filter, UserPreference.min_kscore <= kscore, UserPushToken.status == "active")
-    )
-    rows = result.fetchall()
+    rows: list = []
+    if country_code:
+        rows += (await db.execute(
+            _base().where(UserArea.country_code == country_code, UserArea.area_type != "radius")
+        )).fetchall()
+    if has_point:
+        from backend.app.services.places import bbox, haversine_km
+        la0, la1, lo0, lo1 = bbox(lat, lon, RADIUS_MAX_KM)
+        for r in (await db.execute(
+            _base().where(UserArea.area_type == "radius", UserArea.lat.is_not(None), UserArea.lon.is_not(None),
+                          UserArea.lat.between(la0, la1), UserArea.lon.between(lo0, lo1))
+        )).fetchall():
+            if haversine_km(lat, lon, r.lat, r.lon) <= float(r.radius_km or 50):
+                rows.append(r)
 
     now_utc = datetime.now(timezone.utc)
+    today = now_utc.date()
 
     # 1차: 유저별로 모든 토큰 수집 + 필터링 사유 판별
-    # user_id -> list of (fcm_token, platform, last_seen_at, suppression_reason|None, home_country, language)
     user_rows: dict[_uuid.UUID, list[tuple]] = defaultdict(list)
-    for user_id, fcm_token, platform, last_seen_at, topics, qh_start, qh_end, tz_name, home_country, language in rows:
+    for (user_id, fcm_token, platform, last_seen_at, topics, qh_start, qh_end, tz_name, home_country, language,
+         alert_frequency, plan, starts_on, ends_on, _area_type, _alat, _alon, _arad) in rows:
         suppression_reason = None
+
+        # 여행 날짜 창 밖이면 이 장소로는 보내지 않음 (기록도 안 함)
+        if not area_window_open(starts_on, ends_on, today):
+            continue
 
         # topics 필터: cluster_topic이 사용자가 구독한 topic 목록에 없으면 스킵
         if cluster_topic and topics and cluster_topic not in topics:
@@ -305,7 +369,13 @@ async def _get_target_tokens_by_platform(
             except (ZoneInfoNotFoundError, Exception):
                 pass  # timezone 파싱 실패 시 조용한 시간 무시
 
-        user_rows[user_id].append((fcm_token, platform or "web", last_seen_at, suppression_reason, home_country or "", language or "ko", tz_name or ""))
+        plan_n = _normalize_plan(plan)
+        freq = effective_frequency(plan_n, alert_frequency)
+        # 요약 모드는 아침 8시에 보내므로 조용한 시간 규칙을 적용하지 않는다 (PRD R-2)
+        if freq != "instant" and suppression_reason == "dnd":
+            suppression_reason = None
+        user_rows[user_id].append((fcm_token, platform or "web", last_seen_at, suppression_reason, home_country or "",
+                                   language or "ko", tz_name or "", plan_n, freq))
 
     # 2차: 유저당 last_seen_at 최신 1개 토큰만 선택 (PRD 8.5)
     tokens: list[_TokenInfo] = []
@@ -315,32 +385,141 @@ async def _get_target_tokens_by_platform(
         # 억제 사유가 있는 토큰이 하나라도 있으면 유저 전체 억제
         # (같은 유저의 모든 토큰은 동일한 suppression_reason을 가짐)
         first_suppression = None
-        for _, _, _, reason, _, _, _ in token_list:
-            if reason is not None:
-                first_suppression = reason
+        for item in token_list:
+            if item[3] is not None:
+                first_suppression = item[3]
                 break
 
-        if first_suppression:
-            # 유저 억제: 가장 최신 토큰의 platform으로 기록
-            sorted_by_seen = sorted(
-                token_list,
-                key=lambda x: x[2] or datetime.min.replace(tzinfo=timezone.utc),
-                reverse=True,
-            )
-            best = sorted_by_seen[0]
-            suppressed.append(_SuppressedInfo(user_id, best[1], first_suppression))
-            continue
-
-        # 억제 아닌 경우: last_seen_at 최신 1개만 선택
         sorted_by_seen = sorted(
             token_list,
             key=lambda x: x[2] or datetime.min.replace(tzinfo=timezone.utc),
             reverse=True,
         )
         best = sorted_by_seen[0]
-        tokens.append(_TokenInfo(best[0], best[1], user_id, home_country=best[4], language=best[5], tz_name=best[6]))
+        if first_suppression:
+            # 유저 억제: 가장 최신 토큰의 platform으로 기록
+            suppressed.append(_SuppressedInfo(user_id, best[1], first_suppression))
+            continue
+
+        # 억제 아닌 경우: last_seen_at 최신 1개만 선택
+        tokens.append(_TokenInfo(best[0], best[1], user_id, home_country=best[4], language=best[5], tz_name=best[6],
+                                 plan=best[7], frequency=best[8]))
 
     return _TargetResult(tokens, suppressed)
+
+
+def _split_summary_users(target: "_TargetResult", severity: int) -> tuple["_TargetResult", list[_TokenInfo]]:
+    """하루·주간 요약을 고른 사람을 바로 보낼 목록에서 뺀다.
+    심각도 80 이상은 Pro·업무용이면 요약 설정과 상관없이 바로 (PRD R-2, 지금 상한 무시 규칙과 같음)."""
+    from worker.processor.calibration import CRITICAL_SEVERITY_MIN
+    now_tokens: list[_TokenInfo] = []
+    later: list[_TokenInfo] = []
+    for t in target.tokens:
+        if t.frequency != "instant" and not (
+            severity >= CRITICAL_SEVERITY_MIN and _limits_for(t.plan).critical_bypass
+        ):
+            later.append(t)
+        else:
+            now_tokens.append(t)
+    return _TargetResult(now_tokens, target.suppressed), later
+
+
+async def _queue_summary_for_users(
+    token_infos: list[_TokenInfo],
+    token_to_log_id: dict[str, "_uuid.UUID"],
+    cluster_id: str,
+    cluster_title: str,
+    cluster_title_ko: Optional[str],
+    country_code: Optional[str],
+    severity: int,
+    kscore: float,
+    lane: str,
+    redis,
+    verified: bool = False,
+) -> int:
+    """요약 대기열에 쌓는다. 항목 모양은 다이제스트 버퍼와 같아서, 8시에 그대로 옮기면 flush_alert_digests 가 보낸다."""
+    n = 0
+    for ti in token_infos:
+        item = json.dumps({
+            "cluster_id": cluster_id,
+            "title": cluster_title,
+            "title_ko": cluster_title_ko or cluster_title,
+            "country_code": country_code or "",
+            "severity": severity,
+            "kscore": kscore,
+            "lane": lane,
+            "verified": bool(verified),
+            "ts": int(_time.time()),
+            "log_id": str(token_to_log_id.get(ti.fcm_token)) if token_to_log_id.get(ti.fcm_token) else None,
+            "platform": ti.platform,
+            "language": ti.language,
+            "tz_name": ti.tz_name,
+            "home_country": ti.home_country,
+            "summary": ti.frequency,
+        })
+        key = f"{SUMMARY_BUFFER_KEY_PREFIX}{ti.user_id}"
+        await redis.rpush(key, item)
+        await redis.expire(key, SUMMARY_BUFFER_TTL)
+        n += 1
+    return n
+
+
+def summary_due(frequency: str, tz_name: str, now_utc: Optional[datetime] = None) -> bool:
+    """그 사람 시간으로 요약을 보낼 때인지: 하루 요약은 매일 8시, 주간 요약은 월요일 8시. 바로(instant)로 바꿨으면 바로."""
+    if frequency == "instant":
+        return True
+    now_utc = now_utc or datetime.now(timezone.utc)
+    try:
+        local = now_utc.astimezone(ZoneInfo(tz_name or "UTC"))
+    except (ZoneInfoNotFoundError, Exception):
+        local = now_utc
+    if local.hour != SUMMARY_SEND_HOUR:
+        return False
+    if frequency == "weekly":
+        return local.weekday() == 0
+    return True
+
+
+async def release_due_summaries(db: AsyncSession, redis, now_utc: Optional[datetime] = None) -> dict:
+    """매시 5분(beat 'release-alert-summaries'): 보낼 때가 된 사람의 요약 대기열을 다이제스트 버퍼로 옮긴다.
+    다음 다이제스트 flush(15분 주기)가 1건으로 묶어 보낸다. 지금 설정(빈도·시간대·요금제)을 다시 읽어 판단한다."""
+    keys: list[str] = []
+    async for key in redis.scan_iter(f"{SUMMARY_BUFFER_KEY_PREFIX}*"):
+        keys.append(key.decode() if isinstance(key, bytes) else key)
+    if not keys:
+        return {"released_users": 0, "items": 0}
+    uids = []
+    for k in keys:
+        try:
+            uids.append(_uuid.UUID(k.removeprefix(SUMMARY_BUFFER_KEY_PREFIX)))
+        except ValueError:
+            continue
+    prefs = {}
+    if uids:
+        res = await db.execute(
+            select(UserPreference.user_id, UserPreference.alert_frequency, UserPreference.timezone, User.plan)
+            .join(User, User.id == UserPreference.user_id)
+            .where(UserPreference.user_id.in_(uids))
+        )
+        prefs = {r[0]: (r[1], r[2], r[3]) for r in res.fetchall()}
+    released = 0
+    moved = 0
+    for uid in uids:
+        freq, tz_name, plan = prefs.get(uid, ("instant", "UTC", "free"))
+        freq = effective_frequency(plan, freq)
+        if not summary_due(freq, tz_name, now_utc):
+            continue
+        src = f"{SUMMARY_BUFFER_KEY_PREFIX}{uid}"
+        dst = f"{DIGEST_BUFFER_KEY_PREFIX}{uid}"
+        items = await redis.lrange(src, 0, -1)
+        if not items:
+            continue
+        await redis.delete(src)
+        await redis.rpush(dst, *items)
+        await redis.expire(dst, DIGEST_BUFFER_TTL)
+        released += 1
+        moved += len(items)
+    return {"released_users": released, "items": moved}
 
 
 async def _send_daily_limit_notification(

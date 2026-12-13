@@ -40,7 +40,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
 
-PAID_PLANS = ("pro", "pro_plus")
+PAID_PLANS = ("pro", "pro_plus", "business")  # core/entitlements.py PAID_PLANS
 MAX_FOLLOW = 5                     # Pro 팔로우 상한과 같게. Pro+ 무제한이어도 메일 길이 때문에 5개까지
 LOCAL_HOUR = 7                     # 화면 약속: 매일 아침 7시 (내 시간)
 FALLBACK_UTC_HOUR = 11             # 시간대를 모르는 사람 (예전 영어판 시각, 영국 정오·미 동부 07시)

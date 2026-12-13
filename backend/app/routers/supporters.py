@@ -65,9 +65,16 @@ def _aware(dt: datetime | None) -> datetime | None:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
+_PAID_SUB_PLANS = ("pro", "pro_plus", "business")
+
+
 def _paid_pro_plus_condition(now: datetime):
-    """돈을 내고 지금 유효한 Pro+ 구독 (관리자 화면 /admin/stats 와 같은 기준 + 플랜 Pro+)."""
-    return and_(Subscription.plan == "pro_plus", _active_not_expired(now), ~_IS_PROMO_SUB)
+    """돈을 내고 지금 유효한 유료 구독 (관리자 화면 /admin/stats 와 같은 기준).
+
+    2026-12-14 요금제 개편으로 Pro+ 를 없애고 후원 혜택을 유료(Pro·업무용) 전체로 넓혔다.
+    함수 이름은 다른 곳에서 불러 쓰고 있어 그대로 둔다.
+    """
+    return and_(Subscription.plan.in_(_PAID_SUB_PLANS), _active_not_expired(now), ~_IS_PROMO_SUB)
 
 
 async def _is_paid_supporter(db: AsyncSession, user: User) -> bool:
@@ -143,7 +150,7 @@ async def supporters_wall(
             select(Subscription.user_id, func.min(Subscription.started_at))
             .where(
                 Subscription.user_id.in_(ids),
-                Subscription.plan == "pro_plus",
+                Subscription.plan.in_(_PAID_SUB_PLANS),
                 Subscription.status != "trial",
                 ~_IS_PROMO_SUB,
             )
@@ -168,7 +175,7 @@ async def supporters_wall(
 @router.get("/perks")
 async def supporter_perks():
     """요금표·업그레이드 화면에 쓸 Pro+ 후원 혜택 문구. 금액은 바꾸지 않았다."""
-    return {"plan": "pro_plus", "perks": PERKS}
+    return {"plan": "pro", "perks": PERKS}
 
 
 # ── 내 설정 ─────────────────────────────────────────────────────────────────
@@ -188,7 +195,7 @@ async def my_supporter(
     eligible = await _is_paid_supporter(db, user)
     return {
         "eligible": eligible,
-        "perks_unlocked": user.plan == "pro_plus",
+        "perks_unlocked": user.plan in _PAID_SUB_PLANS,
         "visible_on_wall": bool(eligible and profile and profile.listed and not profile.hidden_by_admin),
         "profile": _profile_out(profile),
     }
@@ -269,7 +276,7 @@ async def list_notes(
         .order_by(OperatorNote.published_at.desc(), OperatorNote.id.desc()).limit(limit)
     )).scalars().all()
     return {
-        "can_read": bool(user and user.plan == "pro_plus"),
+        "can_read": bool(user and user.plan in _PAID_SUB_PLANS),
         "notes": [_note_head(n) for n in rows],
     }
 
@@ -277,7 +284,7 @@ async def list_notes(
 @router.get("/notes/{note_id}")
 async def read_note(
     note_id: int,
-    user: User = Depends(plan_required("pro_plus")),
+    user: User = Depends(plan_required("pro")),
     db: AsyncSession = Depends(get_db),
 ):
     note = await db.get(OperatorNote, note_id)
@@ -303,7 +310,7 @@ def _feature_out(f: EarlyAccessFeature) -> dict:
 
 @router.get("/early-access")
 async def early_access(
-    user: User = Depends(plan_required("pro_plus")),
+    user: User = Depends(plan_required("pro")),
     db: AsyncSession = Depends(get_db),
 ):
     rows = (await db.execute(

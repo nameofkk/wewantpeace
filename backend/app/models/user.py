@@ -1,8 +1,9 @@
 from datetime import datetime, time, timezone
 from sqlalchemy import (
-    Boolean, CheckConstraint, ForeignKey, Integer, JSON, SmallInteger,
+    Boolean, CheckConstraint, Date, Float, ForeignKey, Index, Integer, JSON, SmallInteger,
     String, TIMESTAMP, Text, Time, UniqueConstraint, Uuid
 )
+from datetime import date
 from sqlalchemy.orm import Mapped, mapped_column
 import uuid
 from backend.app.core.database import Base, StringArray
@@ -61,7 +62,7 @@ class User(Base):
     )
 
     __table_args__ = (
-        CheckConstraint("plan IN ('free','pro','pro_plus')", name="ck_users_plan"),
+        CheckConstraint("plan IN ('free','pro','pro_plus','business')", name="ck_users_plan"),
         CheckConstraint("status IN ('active','suspended','deleted')", name="ck_users_status"),
         CheckConstraint("role IN ('user','moderator','admin')", name="ck_users_role"),
     )
@@ -95,11 +96,26 @@ class UserArea(Base):
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
+    # 0078 요금제 개편: 도시+반경 장소, 여행 날짜, 일정(ICS)에서 만든 장소, 여행 카드 공유
+    lat: Mapped[float | None] = mapped_column(Float, nullable=True)
+    lon: Mapped[float | None] = mapped_column(Float, nullable=True)
+    radius_km: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    geonameid: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    starts_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    ends_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    source: Mapped[str] = mapped_column(String(8), nullable=False, server_default="manual", default="manual")
+    feed_id: Mapped[int | None] = mapped_column(
+        Integer, ForeignKey("calendar_feeds.id", ondelete="CASCADE"), nullable=True
+    )
+    share_slug: Mapped[str | None] = mapped_column(String(12), nullable=True, unique=True)
+    share_show_dates: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false", default=False)
 
     __table_args__ = (
         CheckConstraint(
             "area_type IN ('country','polygon','radius')", name="ck_user_areas_type"
         ),
+        CheckConstraint("source IN ('manual','ics')", name="ck_user_areas_source"),
+        Index("ix_user_areas_type_active", "area_type", "is_active"),
     )
 
 
@@ -156,3 +172,6 @@ class UserPreference(Base):
     notify_engagement: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="true", default=True)
     # 매일판 메일(Pro 이상) 받기를 켠 시각. None = 안 받음. 플랜이 free 로 내려가면 이 값은 두고 발송만 멈춘다 (0069)
     daily_edition_at: Mapped[datetime | None] = mapped_column(TIMESTAMP(timezone=True), nullable=True)
+    # 0078 요금제 개편: 알림 빈도(바로·하루 요약·주간 요약), 업무용 관심 업종
+    alert_frequency: Mapped[str] = mapped_column(String(8), nullable=False, server_default="instant", default="instant")
+    sectors: Mapped[list | None] = mapped_column(JSON, nullable=True)

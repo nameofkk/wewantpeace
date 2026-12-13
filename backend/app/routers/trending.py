@@ -503,7 +503,7 @@ async def kscore_history(
 
     # 플랜별 최대 조회 기간 제한
     plan = (current_user.plan if current_user else "free") or "free"
-    max_days_map = {"free": 7, "pro": 30, "pro_plus": 90}
+    max_days_map = {"free": 7, "pro": 30, "pro_plus": 30, "business": 90}  # core/entitlements.py history_days
     days = min(days, max_days_map.get(plan, 7))
 
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)

@@ -1,7 +1,7 @@
 from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import ForeignKey, String, TIMESTAMP, Uuid
+from sqlalchemy import JSON, ForeignKey, String, TIMESTAMP, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 from backend.app.core.database import Base
 
@@ -16,4 +16,6 @@ class PaywallEvent(Base):
     source: Mapped[str | None] = mapped_column(String(64), nullable=True)
     plan: Mapped[str | None] = mapped_column(String(16), nullable=True)
     session_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # 0078: 결제 주기 같은 덧붙일 값 (예: {"cycle": "monthly"})
+    meta: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))

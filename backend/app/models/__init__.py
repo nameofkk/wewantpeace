@@ -22,6 +22,7 @@ from backend.app.models.conflict_event import ConflictEvent
 from backend.app.models.content_translation import ContentTranslation
 from backend.app.models.live_activity import LiveActivityToken
 from backend.app.models.story_archive import StoryArchive
+from backend.app.models.pricing import BusinessInquiry, UserContact, SafetyCheckin, ShareMoment, ApiKey, TeamWebhook, CalendarFeed
 from backend.app.models.economic_data import TradeBilateral, EconomicIndicator, ExchangeRate, CommodityPrice, MarketIndex, TravelAdvisory
 from backend.app.models.community import Post, Comment, CommentReaction, PostReaction, Report, Feedback, AdminLog, MarketingEmailLog, Bookmark
 
@@ -71,4 +72,11 @@ __all__ = [
     "AdminLog",
     "MarketingEmailLog",
     "Bookmark",
+    "BusinessInquiry",
+    "UserContact",
+    "SafetyCheckin",
+    "ShareMoment",
+    "ApiKey",
+    "TeamWebhook",
+    "CalendarFeed",
 ]

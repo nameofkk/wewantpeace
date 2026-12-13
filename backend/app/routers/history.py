@@ -33,7 +33,7 @@ from backend.app.services.source_terms import display_terms
 router = APIRouter(prefix="/history", tags=["history"])
 
 # 요금제별 볼 수 있는 날 수 (routers/tension.py _HISTORY_PLAN_DAYS 와 같은 약속)
-PLAN_DAYS = {7: "free", 30: "pro", 90: "pro_plus"}
+PLAN_DAYS = {7: "free", 30: "pro", 90: "business"}  # core/entitlements.py history_days 와 같음 (2026-12-14 개편)
 
 
 class OutletOut(BaseModel):

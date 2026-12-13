@@ -440,8 +440,8 @@ async def update_preferences(
         pref.min_severity = body.min_severity
     if body.min_kscore is not None:
         # Free 플랜은 4.0 고정, Pro는 3.0~10.0, Pro+는 1.5~10.0 (0-10 스케일)
-        plan_lower = current_user.plan.lower()
-        min_allowed = 4.0 if plan_lower == "free" else (1.5 if plan_lower == "pro_plus" else 3.0)
+        from backend.app.core.entitlements import limits_for
+        min_allowed = limits_for(current_user.plan).min_kscore
         pref.min_kscore = max(min_allowed, min(body.min_kscore, 10.0))
     if body.topics is not None:
         # 주제 숨기기는 모든 플랜 (피벗 PRD "특정 주제 한 번에 숨기기", /v2 콘솔 Hide topics 는 Free 포함).

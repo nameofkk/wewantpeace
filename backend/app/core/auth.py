@@ -201,7 +201,8 @@ async def require_admin(current_user: User = Depends(get_current_user)) -> User:
     return current_user
 
 
-_PLAN_ORDER = {"free": 0, "pro": 1, "pro_plus": 2}
+# 요금제 순위는 core/entitlements.py 한 곳에서 정한다 (2026-12-14 개편: free < pro(= 옛 pro_plus) < business).
+from backend.app.core.entitlements import PLAN_ORDER as _PLAN_ORDER, plan_required_detail as _plan_required_detail  # noqa: E402
 
 
 def plan_required(min_plan: str):
@@ -213,18 +214,15 @@ def plan_required(min_plan: str):
         async def history(user: User = Depends(plan_required("pro"))):
     """
     async def _check(current_user: User = Depends(get_current_user)) -> User:
-        user_level = _PLAN_ORDER.get(current_user.plan.lower(), 0)
+        user_level = _PLAN_ORDER.get((current_user.plan or "free").lower(), 0)
         required_level = _PLAN_ORDER.get(min_plan.lower(), 0)
         if user_level < required_level:
             raise HTTPException(
                 status_code=403,
-                detail={
-                    "code": "PLAN_REQUIRED",
-                    "required": min_plan,
-                    "current": current_user.plan,
-                    "message": f"이 기능은 {min_plan.upper()} 이상 플랜이 필요합니다.",
-                    "upgrade_url": "/upgrade",
-                },
+                detail=_plan_required_detail(
+                    min_plan.lower(), current_user.plan,
+                    f"이 기능은 {min_plan.upper()} 이상 플랜이 필요합니다.",
+                ),
             )
         return current_user
     return _check
