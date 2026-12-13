@@ -879,6 +879,9 @@ import secrets
 import string
 
 
+from backend.app.services.referral import REWARD_TYPE as REFERRAL_REWARD_TYPE, progress as referral_progress
+
+
 def _generate_referral_code() -> str:
     """8자리 대문자+숫자 레퍼럴 코드 생성."""
     chars = string.ascii_uppercase + string.digits
@@ -932,4 +935,8 @@ async def get_referral(
         "total_invited": len(rewards),
         "total_activated": sum(1 for r in rewards if r["activated"]),
         "rewards": rewards,
+        # 3명마다 Pro 30일 — 다음 보상까지 남은 인원 (예전 규칙 'pro_7d' 줄은 세지 않는다)
+        "progress": referral_progress(sum(
+            1 for r in rewards if r["reward_type"] == REFERRAL_REWARD_TYPE and not r["rewarded"]
+        )),
     }

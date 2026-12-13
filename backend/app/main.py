@@ -28,6 +28,7 @@ from backend.app.routers import status as status_router
 from backend.app.routers import live as live_router
 from backend.app.routers import conflict as conflict_router
 from backend.app.routers import billing_report as billing_report_router
+from backend.app.routers import widget as widget_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -309,6 +310,7 @@ app.include_router(status_router.router)
 app.include_router(live_router.router)
 app.include_router(conflict_router.router)
 app.include_router(billing_report_router.router)
+app.include_router(widget_router.router)  # 위젯: /widget/snapshot, /widget/me
 
 
 @app.get("/livez")
