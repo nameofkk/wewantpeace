@@ -55,6 +55,8 @@ WWPL10N.add("ru", {
   "Agreements": "Соглашения",
   "Air strike": "Авиаудар",
   "air strike": "авиаудар",
+  "Airspace": "Небо",
+  "Airspace warnings": "Авиапредупреждения",
   "Al Hudaydah": "Ходейда",
   "Alerts": "Оповещения",
   "Alerts a day": "Оповещений в день",
@@ -81,6 +83,7 @@ WWPL10N.add("ru", {
   "at": "в",
   "At least 2 characters.": "Не менее 2 символов.",
   "At most": "Не больше",
+  "Attack on civilians": "Нападение на мирных жителей",
   "Aug": "авг.",
   "August": "августа",
   "Available": "Доступно",
@@ -102,6 +105,7 @@ WWPL10N.add("ru", {
   "Billing period": "Период оплаты",
   "Birth year": "Год рождения",
   "Board": "Доска",
+  "Bombing": "Бомбардировка",
   "Buy for life": "Купить навсегда",
   "Buy Pro for life": "Купить Pro навсегда",
   "Buy Pro+ for life": "Купить Pro+ навсегда",
@@ -139,6 +143,7 @@ WWPL10N.add("ru", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Здесь копирование заблокировано. Ссылка выделена: нажмите Ctrl+C или Cmd+C на Mac.",
   "Correction": "Исправление",
   "Corrections": "Исправления",
+  "Could not save that change.": "Не удалось сохранить изменение.",
   "Countries": "Страны",
   "Countries you follow": "Ваши страны",
   "Country": "Страна",
@@ -160,6 +165,8 @@ WWPL10N.add("ru", {
   "Daily email editions are part of Pro.": "Ежедневные выпуски на почту входят в Pro.",
   "Daily limit 5": "Лимит в день: 5",
   "Daily limit 5, raise it with Pro": "Лимит в день: 5, в Pro больше",
+  "Damage": "Ущерб",
+  "Damage maps": "Карты разрушений",
   "damage reports coming in": "поступают сообщения об ущербе",
   "Damage, disruption or injuries": "Ущерб, перебои или пострадавшие",
   "Death tolls come only from UCDP records, weeks after an event": "Число погибших берётся только из данных UCDP, через несколько недель после события",
@@ -175,6 +182,8 @@ WWPL10N.add("ru", {
   "Did the EU agree anything today?": "ЕС сегодня о чём-нибудь договорился?",
   "Disaster": "Бедствие",
   "Dismiss": "Скрыть",
+  "Displaced": "Переселенцы",
+  "Displaced people": "Переселенцы",
   "Done": "Готово",
   "Donetsk oblast": "Донецкая область",
   "Dots: stories by hour": "Точки: события по часам",
@@ -184,6 +193,7 @@ WWPL10N.add("ru", {
   "Drone strike on Odesa port": "Удар дронов по порту Одессы",
   "drone strike on the port, 4 outlets": "удар дронов по порту, 4 СМИ",
   "Dynamic Island and lock screen": "Dynamic Island и экран блокировки",
+  "Each bulletin": "Исходные тексты",
   "Each dot is a story, at the hour of its latest report": "Каждая точка означает событие и стоит в час его последнего сообщения",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Каждое событие рисуется по своему типу: шторм в виде спирали облаков, удар в виде вспышки, ракета в виде её траектории, блокада в виде линии в море. Это значки в месте, указанном в сообщениях, а не спутниковые снимки.",
   "Each friend who joins counts toward a free month of Pro.": "Каждый друг, который присоединится, приближает бесплатный месяц Pro.",
@@ -219,6 +229,9 @@ WWPL10N.add("ru", {
   "File": "Файл",
   "Filter": "Фильтр",
   "Finish your account first.": "Сначала завершите создание аккаунта.",
+  "Fires": "Пожары",
+  "Fires and internet outages are part of Pro.": "Пожары и отключения интернета доступны в Pro.",
+  "Fires and internet outages are part of Pro. Log in first.": "Пожары и отключения интернета доступны в Pro. Сначала войдите.",
   "First report": "Первое сообщение",
   "Flag a mistake": "Сообщить об ошибке",
   "Follow": "Подписаться",
@@ -274,6 +287,7 @@ WWPL10N.add("ru", {
   "Included": "Входит",
   "Incoming": "Поступает",
   "independent outlets": "независимых СМИ",
+  "Internet outages": "Отключения интернета",
   "Invite 3 friends, get a month of Pro": "Пригласите 3 друзей и получите месяц Pro",
   "Invite friends": "Пригласить друзей",
   "Is the cyclone bad?": "Циклон сильный?",
@@ -309,6 +323,8 @@ WWPL10N.add("ru", {
   "Launch area": "Район пуска",
   "Launch area (est.)": "Район пуска (оценка)",
   "Launch area, est.": "Район пуска, оценка",
+  "Layer data comes from the live site. This prototype has none.": "Данные слоёв приходят с рабочего сайта. В этом прототипе их нет.",
+  "Layers": "Слои",
   "Leave the terminal": "Выйти из терминала",
   "Lebanese Health Ministry": "Министерство здравоохранения Ливана",
   "Lifetime": "Навсегда",
@@ -332,16 +348,19 @@ WWPL10N.add("ru", {
   "Local authorities": "Местные власти",
   "Location": "Место",
   "Locations": "Места",
+  "Locations blurred to about 55 km.": "Места размыты примерно до 55 км.",
   "Log in": "Войти",
   "Log in first, then restore. Purchases belong to your account.": "Сначала войдите, затем восстановите покупку. Покупки привязаны к аккаунту.",
   "Log in first.": "Сначала войдите.",
   "Log in to get your countries and alerts back.": "Войдите, чтобы вернуть свои страны и оповещения.",
   "Log in to manage your plan.": "Войдите, чтобы управлять тарифом.",
   "Log in to send this; it keeps spam out.": "Войдите, чтобы отправить; так мы защищаемся от спама.",
+  "Log in to set alerts and email. They follow your account to every device.": "Войдите, чтобы настроить оповещения и почту. Настройки хранятся в аккаунте и действуют на всех устройствах.",
   "Log out": "Выйти",
   "Logged out. Your countries stay on this device until you log in again.": "Вы вышли. Ваши страны останутся на этом устройстве, пока вы снова не войдёте.",
   "Logging in": "Входим",
   "Manage or cancel": "Управлять или отменить",
+  "Map layers": "Слои карты",
   "Mar": "мар.",
   "March": "марта",
   "Maritime": "На море",
@@ -383,12 +402,17 @@ WWPL10N.add("ru", {
   "Next edition at": "Следующий выпуск в",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Дальше вы выберете ник и примете Условия и Политику конфиденциальности. Мы никогда не продаём ваши данные.",
   "Nickname": "Ник",
+  "Night": "Ночь",
+  "Night lights": "Ночные огни",
+  "Night lights.": "Ночные огни.",
   "No ads": "Без рекламы",
   "No ads, no betting": "Без рекламы и ставок",
   "No ads.": "Без рекламы.",
   "No betting": "Никаких ставок на войны",
   "No betting on wars.": "Никаких ставок на войны.",
   "No clear trend": "Нет явной тенденции",
+  "No conflict events right now.": "Сейчас нет событий конфликта.",
+  "No conflict events to show right now.": "Сейчас нет событий конфликта для показа.",
   "No connection. Check it and try again.": "Нет соединения. Проверьте его и попробуйте снова.",
   "No country yet": "Пока нет страны",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "Никакой бесконечной ленты. Прочитайте сегодняшнюю сводку, закройте и возвращайтесь завтра.",
@@ -401,6 +425,7 @@ WWPL10N.add("ru", {
   "North Darfur": "Северный Дарфур",
   "northern Yemen": "север Йемена",
   "Not included": "Не входит",
+  "Not stated": "Не указано",
   "Nothing is waiting.": "Ничего не ждёт.",
   "Notice": "Уведомление",
   "Nov": "нояб.",
@@ -434,6 +459,8 @@ WWPL10N.add("ru", {
   "Optional": "Необязательно",
   "or scroll to see how it works": "или прокрутите вниз, чтобы узнать, как это работает",
   "or with email": "или по почте",
+  "Other attack": "Другое нападение",
+  "Outages": "Отключения",
   "outlet": "СМИ",
   "Outlets": "СМИ",
   "outlets": "СМИ",
@@ -509,6 +536,8 @@ WWPL10N.add("ru", {
   "Satellite view": "Спутниковый вид",
   "Saturday": "суббота",
   "Save 25%": "−25%",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "Сохранено. Этот браузер блокирует наши уведомления. Разрешите их в настройках сайта, чтобы получать оповещения здесь.",
+  "Saved. This browser cannot show notifications. The app can.": "Сохранено. Этот браузер не умеет показывать уведомления. Приложение умеет.",
   "Saving": "Сохраняем",
   "Saw something about Japan's budget": "Видел что-то про бюджет Японии",
   "Scope": "Радар",
@@ -548,6 +577,9 @@ WWPL10N.add("ru", {
   "Show the globe anyway": "Всё равно показать глобус",
   "Showing the list view.": "Показан список.",
   "Shown at city level.": "Показано с точностью до города.",
+  "Shown only once UCDP confirms": "Показывается только после подтверждения UCDP",
+  "shown, update delayed.": "на карте, обновление задерживается.",
+  "shown.": "на карте.",
   "Shows the globe and the countries you follow.": "Показывает глобус и страны, на которые вы подписаны.",
   "Sign up": "Регистрация",
   "Sign up free": "Регистрация",
@@ -556,8 +588,10 @@ WWPL10N.add("ru", {
   "Site": "Сайт",
   "Skip for now": "Пропустить",
   "Skip tour": "Пропустить обзор",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Сплошные метки обозначают проверенные записи UCDP, пунктирные оценены по сообщениям СМИ. Места размыты примерно до 55 км. Число погибших берётся только из записей UCDP.",
   "Something else": "Другое",
   "Something went wrong on our side. Try again in a minute.": "У нас что-то пошло не так. Попробуйте снова через минуту.",
+  "Source": "Источник",
   "Source counts, labels and corrections are": "Числа источников, пометки и исправления",
   "South Lebanon": "Южный Ливан",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Удар по Южному мосту перенесён из России в Украину, теперь 3 СМИ",
@@ -582,6 +616,7 @@ WWPL10N.add("ru", {
   "Taken. Try another.": "Уже занято. Попробуйте другое.",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Расскажите, что выглядит неверно. Каждую жалобу проверяет человек, а каждое исправление попадает в «Исправления» со временем.",
+  "Terms": "Условия",
   "Terms of Service": "Условия использования",
   "Thanks. I will wait for a third outlet.": "Спасибо. Подожду третье СМИ.",
   "That email already has an account. Log in instead.": "На эту почту уже есть аккаунт. Войдите.",
@@ -777,11 +812,11 @@ WWPL10N.add("ru", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "Приглашение отправлено: $t1."
+   "Приглашение отправлено: $1."
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "Отправлено: $t1. На карточке указано число СМИ: $2."
+   "Отправлено: $1. На карточке указано число СМИ: $2."
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1274,6 +1309,34 @@ WWPL10N.add("ru", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Виджет $1 добавлен. Он показывает: $2. Изменить можно прямо в виджете."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1,"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "Ночные огни, $1, обновление задерживается."
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "Ночные огни, $1."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "Слой «$t1» пока недоступен."
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "Не удалось загрузить слой «$t1». $t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "Не удалось загрузить слой «$t1»."
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "Не удалось сохранить изменение. $t1"
   ]
  ],
  "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}"

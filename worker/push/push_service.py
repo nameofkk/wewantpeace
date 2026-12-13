@@ -219,9 +219,9 @@ async def _get_target_tokens_by_platform(
     """
     해당 국가에 관심 설정한 사용자의 FCM 토큰 + 플랫폼 수집.
 
-    v7 변경:
-      Fast alert → 모든 플랜의 관심국가 구독자 대상 (notify_fast 체크 불필요, is_active만)
-      Verified alert → notify_verified=True AND plan in ("pro","pro_plus") 조건
+    피벗(2026-12) 변경:
+      Fast alert → notify_fast=True 로 직접 켠 관심국가 구독자만 (모든 플랜). 예전 v7 은 notify_fast 무관
+      Verified alert → notify_verified=True (모든 플랜, 하루 상한은 _apply_daily_limits)
 
     kscore: 사용자 min_kscore 이하인 경우만 발송
     cluster_topic: 사용자 topics 목록에 포함된 경우만 발송
@@ -240,10 +240,11 @@ async def _get_target_tokens_by_platform(
             UserArea.notify_verified == True,
         )
     elif alert_kind == "fast" or notify_fast:
-        # v7: Fast alert → 모든 관심국가 구독자 (notify_fast 무관)
+        # Fast alert → 신속 알림을 직접 켠 구독자만 (확인 전이라 틀릴 수 있음)
         area_filter = (
             UserArea.country_code == country_code,
             UserArea.is_active == True,
+            UserArea.notify_fast == True,
         )
     else:
         # legacy: verified lane
@@ -1162,7 +1163,7 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
         # 요약 메시지 구성
         if lang == "ko":
             title = "🚨 위기 알림" if count == 1 else f"🚨 위기 알림 {count}건"
-            lines = [f"· {it['title_ko']} (심각도 {it['severity']})" for it in items[:DIGEST_MAX_DISPLAY]]
+            lines = [f"· {it['title_ko']}" for it in items[:DIGEST_MAX_DISPLAY]]
             if count > DIGEST_MAX_DISPLAY:
                 lines.append(f"외 {count - DIGEST_MAX_DISPLAY}건 더...")
             ctx_str = generate_alert_context(
@@ -1173,7 +1174,7 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
             ) if top.get("country_code") else "최근 위기 상황 요약"
         else:
             title = "🚨 Crisis Alert" if count == 1 else f"🚨 {count} Crisis Alerts"
-            lines = [f"· {it['title']} (Sev {it['severity']})" for it in items[:DIGEST_MAX_DISPLAY]]
+            lines = [f"· {it['title']}" for it in items[:DIGEST_MAX_DISPLAY]]
             if count > DIGEST_MAX_DISPLAY:
                 lines.append(f"+{count - DIGEST_MAX_DISPLAY} more...")
             ctx_str = generate_alert_context(
@@ -1551,10 +1552,11 @@ async def save_in_app_notifications(
         title = f"⚠️ {cluster_title}"
         base_body = "공식 확인된 이슈입니다 / Verified issue"
     else:
-        # v7: Fast alert → 모든 관심국가 구독자 (notify_fast 무관)
+        # Fast alert → 신속 알림을 직접 켠 구독자만
         area_filter = (
             UserArea.country_code == country_code,
             UserArea.is_active == True,
+            UserArea.notify_fast == True,
         )
         title = f"🚨 {cluster_title}"
         base_body = "속보 알림 / Breaking alert"

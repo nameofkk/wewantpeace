@@ -19,7 +19,6 @@ import {
   Plane,
   Shield,
 } from "lucide-react";
-import { useCountUp } from "@/hooks/useCountUp";
 import dynamic from "next/dynamic";
 
 const RadialBarChart = dynamic(
@@ -108,7 +107,6 @@ export function ImpactBriefCard({ clusterId }: { clusterId?: string } = {}) {
       ? summaryQuery.data
       : null;
 
-  const animatedScore = useCountUp(data?.score ?? 0, 900);
   const color = scoreColor(data?.score ?? 0);
   const hasPro = !!(data?.economy || data?.trade || data?.travel);
 
@@ -167,11 +165,6 @@ export function ImpactBriefCard({ clusterId }: { clusterId?: string } = {}) {
                             <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
                             <RadialBar background={{ fill: "hsl(var(--muted) / 0.3)" }} dataKey="value" cornerRadius={3} />
                           </RadialBarChart>
-                          <div className="absolute inset-0 flex flex-col items-center justify-center">
-                            <span className="text-sm font-bold tabular-nums leading-none" style={{ color: demoColor }}>
-                              {demoScore}
-                            </span>
-                          </div>
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 mb-1">
@@ -260,11 +253,6 @@ export function ImpactBriefCard({ clusterId }: { clusterId?: string } = {}) {
                       cornerRadius={3}
                     />
                   </RadialBarChart>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-sm font-bold tabular-nums leading-none" style={{ color }}>
-                      {Math.round(animatedScore)}
-                    </span>
-                  </div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 mb-1">

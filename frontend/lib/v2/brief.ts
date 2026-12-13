@@ -45,6 +45,8 @@ interface ClusterOut {
   country_code: string | null;
   severity: number;
   is_verified: boolean;
+  /** PR #20 판정. hide = 사건이 아닌 기사(개인 비극·정책 논평·오락), unverified = 근거가 약함. #20 배포 전엔 없음 */
+  cause_status?: "show" | "unverified" | "hide" | null;
   kscore: number;
   independent_sources: number;
   event_count: number;
@@ -221,8 +223,12 @@ const FIELD_LABEL: Record<string, L10n> = {
   severity: { en: "severity", ko: "심각도", zh: "严重程度", ja: "深刻度", es: "gravedad", pt: "gravidade", fr: "gravité", ru: "серьёзность", ar: "درجة الخطورة", id: "tingkat keparahan" },
 };
 
+/** 확인됨으로 보여도 되는지: 서버가 확인했고, #20 판정이 "미확인"이 아님. 미확인이면 화면에는 "확인 중"으로 나간다 */
+export const verifiedOf = (c: { is_verified: boolean; cause_status?: string | null }) => c.is_verified && c.cause_status !== "unverified";
+
 function choose(clusters: ClusterOut[], now: number): ClusterOut[] {
-  const placed = clusters.filter((c) => c.lat != null && c.lon != null && c.country_code && c.severity > 0 && c.topic !== "unknown");
+  // #20 이 "hide"로 판정한 기사(사건이 아닌 것)는 브리프에 올리지 않는다
+  const placed = clusters.filter((c) => c.lat != null && c.lon != null && c.country_code && c.severity > 0 && c.topic !== "unknown" && c.cause_status !== "hide");
   const recent = (c: ClusterOut) => now - +new Date(c.last_event_at) < H24;
   const byN = (a: ClusterOut, b: ClusterOut) => b.independent_sources - a.independent_sources || b.kscore - a.kscore;
   const picked: ClusterOut[] = [];
@@ -238,9 +244,9 @@ function choose(clusters: ClusterOut[], now: number): ClusterOut[] {
       k++;
     }
   };
-  take(placed.filter((c) => c.is_verified && recent(c)).sort(byN), 7); // 오늘의 브리프
-  take(placed.filter((c) => !c.is_verified && recent(c)).sort((a, b) => b.kscore - a.kscore), 3); // 확인 중
-  take(placed.filter((c) => c.is_verified && !recent(c)).sort(byN), 2); // 어제 (타임머신에서만)
+  take(placed.filter((c) => verifiedOf(c) && recent(c)).sort(byN), 7); // 오늘의 브리프
+  take(placed.filter((c) => !verifiedOf(c) && recent(c)).sort((a, b) => b.kscore - a.kscore), 3); // 확인 중
+  take(placed.filter((c) => verifiedOf(c) && !recent(c)).sort(byN), 2); // 어제 (타임머신에서만)
   if (picked.length < 4) take(placed.filter(recent).sort(byN), MAX_STORIES); // 확인된 게 적은 날
   return picked;
 }
@@ -275,7 +281,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       loc: pick(TXT.loc, lang),
       h, why: whyOf(h, outlets, lang), short: shorten(h, 44),
       lat: c.lat as number, lon: c.lon as number, topic: c.topic,
-      n, ver: c.is_verified, need: c.is_verified ? 0 : Math.max(0, 3 - n),
+      n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
       outlets, more: Math.max(0, n - outlets.length),
       t: c.last_event_at, first: c.first_event_at,
       dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
@@ -305,7 +311,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   // 순위: 오늘(24시간) 확인된 이슈의 독립 출처 수를 나라별로 더한 값
   const recent = clusters.filter((c) => c.country_code && now - +new Date(c.last_event_at) < H24);
   const tally = new Map<string, number>();
-  for (const c of recent) if (c.is_verified) tally.set(c.country_code as string, (tally.get(c.country_code as string) || 0) + (c.independent_sources || 0));
+  for (const c of recent) if (verifiedOf(c) && c.cause_status !== "hide") tally.set(c.country_code as string, (tally.get(c.country_code as string) || 0) + (c.independent_sources || 0));
   const top = [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
   const hist = await Promise.all(top.map(([cc]) => tryJSON<TensionPoint[]>(`/tension/country/${cc}/history?range=7d`, [])));
   const rank = top.map(([cc, n], i) => {

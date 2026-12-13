@@ -55,6 +55,8 @@ WWPL10N.add("ja", {
   "Agreements": "同意事項",
   "Air strike": "空爆",
   "air strike": "空爆",
+  "Airspace": "空域",
+  "Airspace warnings": "空域警報",
   "Al Hudaydah": "ホデイダ",
   "Alerts": "通知",
   "Alerts a day": "1日の通知数",
@@ -81,6 +83,7 @@ WWPL10N.add("ja", {
   "at": "|",
   "At least 2 characters.": "2文字以上で入力してください。",
   "At most": "最大",
+  "Attack on civilians": "民間人への攻撃",
   "Aug": "8月",
   "August": "8月",
   "Available": "利用可能",
@@ -102,6 +105,7 @@ WWPL10N.add("ja", {
   "Billing period": "請求期間",
   "Birth year": "生まれた年",
   "Board": "掲示板",
+  "Bombing": "爆撃",
   "Buy for life": "買い切りで購入",
   "Buy Pro for life": "Proを買い切りで購入",
   "Buy Pro+ for life": "Pro+を買い切りで購入",
@@ -139,6 +143,7 @@ WWPL10N.add("ja", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "ここではコピーできません。リンクを選択済みです。Ctrl+C（MacはCmd+C）を押してください。",
   "Correction": "訂正",
   "Corrections": "訂正履歴",
+  "Could not save that change.": "変更を保存できませんでした。",
   "Countries": "国",
   "Countries you follow": "フォロー中の国",
   "Country": "国",
@@ -160,6 +165,8 @@ WWPL10N.add("ja", {
   "Daily email editions are part of Pro.": "毎朝のメールはProの機能です。",
   "Daily limit 5": "1日の上限5件",
   "Daily limit 5, raise it with Pro": "1日の上限5件、Proで増やせます",
+  "Damage": "被害",
+  "Damage maps": "被害マップ",
   "damage reports coming in": "被害の報道が入ってきています",
   "Damage, disruption or injuries": "被害、混乱、または負傷",
   "Death tolls come only from UCDP records, weeks after an event": "死者数は、事件の数週間後にUCDPの記録からのみ取得します",
@@ -175,6 +182,8 @@ WWPL10N.add("ja", {
   "Did the EU agree anything today?": "EUは今日何か合意した？",
   "Disaster": "災害",
   "Dismiss": "閉じる",
+  "Displaced": "避難民",
+  "Displaced people": "避難民",
   "Done": "完了",
   "Donetsk oblast": "ドネツク州",
   "Dots: stories by hour": "点：時間ごとのニュース",
@@ -184,6 +193,7 @@ WWPL10N.add("ja", {
   "Drone strike on Odesa port": "オデーサ港へのドローン攻撃",
   "drone strike on the port, 4 outlets": "港へのドローン攻撃、メディア4社",
   "Dynamic Island and lock screen": "Dynamic Islandとロック画面",
+  "Each bulletin": "警報の原文",
   "Each dot is a story, at the hour of its latest report": "点1つがニュース1件で、最新の報道時刻に置かれます",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "出来事は種類ごとに描きます。嵐は雲の渦、攻撃は閃光、ミサイルはその軌道、封鎖は海上の線です。これらの形は報じられた場所に置いた記号で、衛星写真ではありません。",
   "Each friend who joins counts toward a free month of Pro.": "参加した友だち1人ごとに、Pro無料1か月に近づきます。",
@@ -219,6 +229,9 @@ WWPL10N.add("ja", {
   "File": "ファイル",
   "Filter": "絞り込み",
   "Finish your account first.": "先にアカウント作成を完了してください。",
+  "Fires": "火災",
+  "Fires and internet outages are part of Pro.": "火災とネット遮断のレイヤーは Pro の機能です。",
+  "Fires and internet outages are part of Pro. Log in first.": "火災とネット遮断のレイヤーは Pro の機能です。先にログインしてください。",
   "First report": "最初の報道",
   "Flag a mistake": "誤りを報告",
   "Follow": "フォロー",
@@ -274,6 +287,7 @@ WWPL10N.add("ja", {
   "Included": "含まれる",
   "Incoming": "届いた報道",
   "independent outlets": "|社の独立メディア",
+  "Internet outages": "ネット遮断",
   "Invite 3 friends, get a month of Pro": "友だちを3人招待するとProが1か月",
   "Invite friends": "友だちを招待",
   "Is the cyclone bad?": "サイクロンはひどいの？",
@@ -309,6 +323,8 @@ WWPL10N.add("ja", {
   "Launch area": "発射地域",
   "Launch area (est.)": "発射地域（推定）",
   "Launch area, est.": "発射地域、推定",
+  "Layer data comes from the live site. This prototype has none.": "レイヤーのデータは実際のサイトから取得します。この試作版にはありません。",
+  "Layers": "レイヤー",
   "Leave the terminal": "端末を離れる",
   "Lebanese Health Ministry": "レバノン保健省",
   "Lifetime": "買い切り",
@@ -332,16 +348,19 @@ WWPL10N.add("ja", {
   "Local authorities": "地元当局",
   "Location": "場所",
   "Locations": "場所",
+  "Locations blurred to about 55 km.": "位置は約55kmの範囲でぼかしています。",
   "Log in": "ログイン",
   "Log in first, then restore. Purchases belong to your account.": "先にログインしてから復元してください。購入はアカウントに紐づいています。",
   "Log in first.": "先にログインしてください。",
   "Log in to get your countries and alerts back.": "ログインすると、国と通知が元に戻ります。",
   "Log in to manage your plan.": "プランを管理するにはログインしてください。",
   "Log in to send this; it keeps spam out.": "送信するにはログインしてください。スパム対策のためです。",
+  "Log in to set alerts and email. They follow your account to every device.": "ログインすると通知とメールを設定できます。設定はアカウントに保存され、すべての端末で同じになります。",
   "Log out": "ログアウト",
   "Logged out. Your countries stay on this device until you log in again.": "ログアウトしました。再びログインするまで、国の設定はこの端末に残ります。",
   "Logging in": "ログイン中",
   "Manage or cancel": "管理または解約",
+  "Map layers": "地図レイヤー",
   "Mar": "3月",
   "March": "3月",
   "Maritime": "海上",
@@ -383,12 +402,17 @@ WWPL10N.add("ja", {
   "Next edition at": "次号の時刻",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "次にニックネームを決め、利用規約とプライバシーポリシーに同意します。データを売ることは決してありません。",
   "Nickname": "ニックネーム",
+  "Night": "夜間",
+  "Night lights": "夜間光",
+  "Night lights.": "夜間光。",
   "No ads": "広告なし",
   "No ads, no betting": "広告なし、賭けなし",
   "No ads.": "広告なし。",
   "No betting": "戦争の賭けなし",
   "No betting on wars.": "戦争の賭けなし。",
   "No clear trend": "はっきりした傾向なし",
+  "No conflict events right now.": "現在、交戦の記録はありません。",
+  "No conflict events to show right now.": "現在、表示できる交戦の記録はありません。",
   "No connection. Check it and try again.": "インターネットに接続されていません。確認して、もう一度お試しください。",
   "No country yet": "まだ国がありません",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "終わりのないフィードはありません。今日のブリーフィングを読んだら閉じて、また明日来てください。",
@@ -401,6 +425,7 @@ WWPL10N.add("ja", {
   "North Darfur": "北ダルフール",
   "northern Yemen": "イエメン北部",
   "Not included": "含まれない",
+  "Not stated": "不明",
   "Nothing is waiting.": "待っているものはありません。",
   "Notice": "お知らせ",
   "Nov": "11月",
@@ -434,6 +459,8 @@ WWPL10N.add("ja", {
   "Optional": "任意",
   "or scroll to see how it works": "または下にスクロールして仕組みを見る",
   "or with email": "またはメールで",
+  "Other attack": "その他の攻撃",
+  "Outages": "遮断",
   "outlet": "|社",
   "Outlets": "メディア",
   "outlets": "|社",
@@ -509,6 +536,8 @@ WWPL10N.add("ja", {
   "Satellite view": "衛星写真",
   "Saturday": "土曜日",
   "Save 25%": "25%お得",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "保存しました。このブラウザは通知をブロックしています。ここで通知を受け取るには、ブラウザのサイト設定で許可してください。",
+  "Saved. This browser cannot show notifications. The app can.": "保存しました。このブラウザは通知を表示できません。アプリでは受け取れます。",
   "Saving": "保存中",
   "Saw something about Japan's budget": "日本の予算の話を見たよ",
   "Scope": "レーダー",
@@ -548,6 +577,9 @@ WWPL10N.add("ja", {
   "Show the globe anyway": "それでも地球儀を表示",
   "Showing the list view.": "リスト表示にしています。",
   "Shown at city level.": "都市単位で表示しています。",
+  "Shown only once UCDP confirms": "UCDP が確認した後にのみ表示",
+  "shown, update delayed.": "|件を表示、更新が遅れています。",
+  "shown.": "|件を表示。",
   "Shows the globe and the countries you follow.": "地球儀とフォロー中の国を表示します。",
   "Sign up": "登録",
   "Sign up free": "無料で登録",
@@ -556,8 +588,10 @@ WWPL10N.add("ja", {
   "Site": "サイト",
   "Skip for now": "あとで",
   "Skip tour": "案内をスキップ",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "実線は研究者が確認した UCDP の記録、点線は報道から推定した出来事です。位置は約55kmの範囲でぼかしています。死者数は UCDP の記録からのみ表示します。",
   "Something else": "その他",
   "Something went wrong on our side. Try again in a minute.": "こちらで問題が発生しました。1分後にもう一度お試しください。",
+  "Source": "出典",
   "Source counts, labels and corrections are": "情報源数、表示、訂正履歴はすべてのプランで|",
   "South Lebanon": "レバノン南部",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "南橋への攻撃をロシアからウクライナへ移動、現在メディア3社",
@@ -582,6 +616,7 @@ WWPL10N.add("ja", {
   "Taken. Try another.": "すでに使われています。別のものを入力してください。",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "おかしく見える点を教えてください。報告はすべて担当者が確認し、直した点は時刻とともに訂正履歴に載せます。",
+  "Terms": "利用規約",
   "Terms of Service": "利用規約",
   "Thanks. I will wait for a third outlet.": "ありがとう。3社目のメディアを待つよ。",
   "That email already has an account. Log in instead.": "このメールアドレスはすでに登録されています。ログインしてください。",
@@ -777,11 +812,11 @@ WWPL10N.add("ja", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "$t1に招待を送りました。"
+   "$1に招待を送りました。"
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "$t1に送りました。カードには$2社という数が表示されます。"
+   "$1に送りました。カードには$2社という数が表示されます。"
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1270,6 +1305,34 @@ WWPL10N.add("ja", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "ウィジェット$1を追加しました。$2を表示します。ウィジェットから直接変更できます。"
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1、|"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "夜間光、$1、更新が遅れています。"
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "夜間光、$1。"
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "$t1レイヤーはまだ準備中です。"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "$t1レイヤーを読み込めませんでした。$t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "$t1レイヤーを読み込めませんでした。"
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "変更を保存できませんでした。$t1"
   ]
  ],
  "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"

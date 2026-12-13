@@ -8,6 +8,7 @@ import { useClusters, useMe, useTensionAll, useFirmsSignals, useOutageSignals, u
 import { useAuth } from "@/lib/auth";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { t, type Lang } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { getFlag, getCountryName, COUNTRY_CENTERS } from "@/lib/countries";
 import { PaywallModal, usePaywall } from "@/components/ui/PaywallModal";
 import { ShareButton } from "@/components/issue/ShareButton";
@@ -273,7 +274,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
           </p>
         </div>
         <div className="rounded-lg bg-secondary p-2">
-          <p className="text-lg font-bold">{cluster.severity}</p>
+          <p className="text-base font-bold whitespace-nowrap">{severityWord(cluster.severity, lang, cluster.topic)}</p>
           <p className="flex items-center justify-center gap-0.5 text-[10px] text-muted-foreground">
             {t(lang, "map_popup_severity")}
             <InfoTooltip direction="up" text={t(lang, "map_popup_severity_tooltip")} />
@@ -1340,7 +1341,7 @@ export default function MapPage() {
         const scoreText = tensionLabel(score);
 
         const html = `<div style="font-size:12px;line-height:1.5;padding:6px 8px;background:#1f2937;color:#e5e7eb;border-radius:8px;white-space:nowrap;">
-          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${score}
+          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${scoreText}
         </div>`;
 
         if (maplibreRef.current) {
@@ -1424,7 +1425,7 @@ export default function MapPage() {
             <span>📤 ${fmtUsd(expUsd)}</span><span>📥 ${fmtUsd(impUsd)}</span><span style="color:${balanceColor};font-weight:600;">${balStr}</span>
           </div>
           <div style="margin-top:4px;padding-top:4px;border-top:1px solid #374151;">
-            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${score}</b> (${scoreText})
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${scoreText}</b>
           </div>
         </div>`;
 

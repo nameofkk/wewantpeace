@@ -55,6 +55,8 @@ WWPL10N.add("pt", {
   "Agreements": "Termos",
   "Air strike": "Ataque aéreo",
   "air strike": "ataque aéreo",
+  "Airspace": "Espaço aéreo",
+  "Airspace warnings": "Alertas de espaço aéreo",
   "Al Hudaydah": "Hodeida",
   "Alerts": "Alertas",
   "Alerts a day": "Alertas por dia",
@@ -81,6 +83,7 @@ WWPL10N.add("pt", {
   "at": "às",
   "At least 2 characters.": "No mínimo 2 caracteres.",
   "At most": "No máximo",
+  "Attack on civilians": "Ataque a civis",
   "Aug": "ago",
   "August": "agosto",
   "Available": "Disponível",
@@ -102,6 +105,7 @@ WWPL10N.add("pt", {
   "Billing period": "Período de cobrança",
   "Birth year": "Nascimento",
   "Board": "Mural",
+  "Bombing": "Bombardeio",
   "Buy for life": "Comprar vitalício",
   "Buy Pro for life": "Comprar Pro vitalício",
   "Buy Pro+ for life": "Comprar Pro+ vitalício",
@@ -139,6 +143,7 @@ WWPL10N.add("pt", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Não é possível copiar aqui. O link está selecionado: pressione Ctrl+C, ou Cmd+C no Mac.",
   "Correction": "Correção",
   "Corrections": "Correções",
+  "Could not save that change.": "Não foi possível salvar a alteração.",
   "Countries": "Países",
   "Countries you follow": "Países que você segue",
   "Country": "País",
@@ -160,6 +165,8 @@ WWPL10N.add("pt", {
   "Daily email editions are part of Pro.": "As edições diárias por e-mail fazem parte do Pro.",
   "Daily limit 5": "Limite diário 5",
   "Daily limit 5, raise it with Pro": "Limite diário 5, aumente com o Pro",
+  "Damage": "Danos",
+  "Damage maps": "Mapas de danos",
   "damage reports coming in": "relatos de danos chegando",
   "Damage, disruption or injuries": "Danos, interrupções ou feridos",
   "Death tolls come only from UCDP records, weeks after an event": "O número de mortos vem só dos registros do UCDP, semanas depois do evento",
@@ -175,6 +182,8 @@ WWPL10N.add("pt", {
   "Did the EU agree anything today?": "A UE fechou algum acordo hoje?",
   "Disaster": "Desastre",
   "Dismiss": "Dispensar",
+  "Displaced": "Deslocados",
+  "Displaced people": "Pessoas deslocadas",
   "Done": "Concluído",
   "Donetsk oblast": "Oblast de Donetsk",
   "Dots: stories by hour": "Pontos: notícias por hora",
@@ -184,6 +193,7 @@ WWPL10N.add("pt", {
   "Drone strike on Odesa port": "Ataque de drone ao porto de Odessa",
   "drone strike on the port, 4 outlets": "ataque de drone ao porto, 4 veículos",
   "Dynamic Island and lock screen": "Dynamic Island e tela de bloqueio",
+  "Each bulletin": "Cada boletim",
   "Each dot is a story, at the hour of its latest report": "Cada ponto é uma notícia, na hora da reportagem mais recente",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada evento é desenhado pelo tipo: uma tempestade como uma espiral de nuvens, um ataque como um clarão, um míssil como sua trajetória, um bloqueio como uma linha no mar. As formas são símbolos colocados no local informado, não imagens de satélite.",
   "Each friend who joins counts toward a free month of Pro.": "Cada amigo que entra conta para um mês grátis de Pro.",
@@ -219,6 +229,9 @@ WWPL10N.add("pt", {
   "File": "Arquivo",
   "Filter": "Filtrar",
   "Finish your account first.": "Primeiro termine sua conta.",
+  "Fires": "Incêndios",
+  "Fires and internet outages are part of Pro.": "Incêndios e quedas de internet fazem parte do Pro.",
+  "Fires and internet outages are part of Pro. Log in first.": "Incêndios e quedas de internet fazem parte do Pro. Entre primeiro.",
   "First report": "Primeira reportagem",
   "Flag a mistake": "Apontar um erro",
   "Follow": "Seguir",
@@ -274,6 +287,7 @@ WWPL10N.add("pt", {
   "Included": "Incluído",
   "Incoming": "Chegando",
   "independent outlets": "veículos independentes",
+  "Internet outages": "Quedas de internet",
   "Invite 3 friends, get a month of Pro": "Convide 3 amigos e ganhe um mês de Pro",
   "Invite friends": "Convidar amigos",
   "Is the cyclone bad?": "O ciclone está forte?",
@@ -309,6 +323,8 @@ WWPL10N.add("pt", {
   "Launch area": "Área de lançamento",
   "Launch area (est.)": "Área de lançamento (est.)",
   "Launch area, est.": "Área de lançamento, est.",
+  "Layer data comes from the live site. This prototype has none.": "Os dados das camadas vêm do site real. Este protótipo não tem.",
+  "Layers": "Camadas",
   "Leave the terminal": "Sair do terminal",
   "Lebanese Health Ministry": "Ministério da Saúde do Líbano",
   "Lifetime": "Vitalício",
@@ -332,16 +348,19 @@ WWPL10N.add("pt", {
   "Local authorities": "Autoridades locais",
   "Location": "Local",
   "Locations": "Locais",
+  "Locations blurred to about 55 km.": "Locais desfocados em cerca de 55 km.",
   "Log in": "Entrar",
   "Log in first, then restore. Purchases belong to your account.": "Entre primeiro e depois restaure. As compras pertencem à sua conta.",
   "Log in first.": "Entre primeiro.",
   "Log in to get your countries and alerts back.": "Entre para ter de volta seus países e alertas.",
   "Log in to manage your plan.": "Entre para gerenciar seu plano.",
   "Log in to send this; it keeps spam out.": "Entre para enviar; isso evita spam.",
+  "Log in to set alerts and email. They follow your account to every device.": "Entre para configurar alertas e e-mail. Eles ficam na sua conta e valem em todos os seus dispositivos.",
   "Log out": "Sair",
   "Logged out. Your countries stay on this device until you log in again.": "Você saiu. Seus países ficam neste aparelho até você entrar de novo.",
   "Logging in": "Entrando",
   "Manage or cancel": "Gerenciar ou cancelar",
+  "Map layers": "Camadas do mapa",
   "Mar": "mar",
   "March": "março",
   "Maritime": "Marítimo",
@@ -383,12 +402,17 @@ WWPL10N.add("pt", {
   "Next edition at": "Próxima edição às",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Em seguida você escolhe um apelido e aceita os Termos e a Política de Privacidade. Nunca vendemos seus dados.",
   "Nickname": "Apelido",
+  "Night": "Noite",
+  "Night lights": "Luzes noturnas",
+  "Night lights.": "Luzes noturnas.",
   "No ads": "Sem anúncios",
   "No ads, no betting": "Sem anúncios, sem apostas",
   "No ads.": "Sem anúncios.",
   "No betting": "Sem apostas em guerras",
   "No betting on wars.": "Sem apostas em guerras.",
   "No clear trend": "Sem tendência clara",
+  "No conflict events right now.": "Nenhum evento de conflito agora.",
+  "No conflict events to show right now.": "Nenhum evento de conflito para mostrar agora.",
   "No connection. Check it and try again.": "Sem conexão. Verifique e tente de novo.",
   "No country yet": "Nenhum país ainda",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "Sem feed infinito. Leia o resumo de hoje, feche e volte amanhã.",
@@ -401,6 +425,7 @@ WWPL10N.add("pt", {
   "North Darfur": "Darfur do Norte",
   "northern Yemen": "norte do Iêmen",
   "Not included": "Não incluído",
+  "Not stated": "Não informado",
   "Nothing is waiting.": "Nada aguardando.",
   "Notice": "Aviso",
   "Nov": "nov",
@@ -434,6 +459,8 @@ WWPL10N.add("pt", {
   "Optional": "Opcional",
   "or scroll to see how it works": "ou role para ver como funciona",
   "or with email": "ou com e-mail",
+  "Other attack": "Outro ataque",
+  "Outages": "Quedas",
   "outlet": "veículo",
   "Outlets": "Veículos",
   "outlets": "veículos",
@@ -509,6 +536,8 @@ WWPL10N.add("pt", {
   "Satellite view": "Vista de satélite",
   "Saturday": "sábado",
   "Save 25%": "Economize 25%",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "Salvo. Este navegador bloqueia nossas notificações. Permita nas configurações do site para receber alertas aqui.",
+  "Saved. This browser cannot show notifications. The app can.": "Salvo. Este navegador não pode mostrar notificações. O app pode.",
   "Saving": "Salvando",
   "Saw something about Japan's budget": "Vi algo sobre o orçamento do Japão",
   "Scope": "Radar",
@@ -548,6 +577,9 @@ WWPL10N.add("pt", {
   "Show the globe anyway": "Mostrar o globo mesmo assim",
   "Showing the list view.": "Mostrando a visualização em lista.",
   "Shown at city level.": "Mostrado no nível da cidade.",
+  "Shown only once UCDP confirms": "Exibido só depois que a UCDP confirma",
+  "shown, update delayed.": "exibidos, atualização atrasada.",
+  "shown.": "exibidos.",
   "Shows the globe and the countries you follow.": "Mostra o globo e os países que você segue.",
   "Sign up": "Cadastrar",
   "Sign up free": "Cadastre-⁠se",
@@ -556,8 +588,10 @@ WWPL10N.add("pt", {
   "Site": "Site",
   "Skip for now": "Agora não",
   "Skip tour": "Pular o tour",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Marcas sólidas são registros revisados da UCDP; as tracejadas são estimadas a partir de notícias. Os locais são desfocados em cerca de 55 km. Mortes aparecem só a partir de registros da UCDP.",
   "Something else": "Outra coisa",
   "Something went wrong on our side. Try again in a minute.": "Algo deu errado do nosso lado. Tente de novo em um minuto.",
+  "Source": "Fonte",
   "Source counts, labels and corrections are": "Contagens de fontes, rótulos e correções são",
   "South Lebanon": "Sul do Líbano",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque à Ponte Sul movido de Rússia para Ucrânia, agora 3 veículos",
@@ -582,6 +616,7 @@ WWPL10N.add("pt", {
   "Taken. Try another.": "Já está em uso. Tente outro.",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Conte o que parece errado. Uma pessoa revisa cada informe, e cada correção aparece em Correções com o horário.",
+  "Terms": "Termos",
   "Terms of Service": "Termos de Serviço",
   "Thanks. I will wait for a third outlet.": "Obrigado. Vou esperar um terceiro veículo.",
   "That email already has an account. Log in instead.": "Esse e-mail já tem uma conta. Entre em vez disso.",
@@ -777,11 +812,11 @@ WWPL10N.add("pt", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "Convite enviado para $t1."
+   "Convite enviado para $1."
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "Enviado para $t1. O cartão mostra seus $2 veículos."
+   "Enviado para $1. O cartão mostra seus $2 veículos."
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1302,6 +1337,34 @@ WWPL10N.add("pt", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 adicionado. Ele mostra $2; mude pelo próprio widget."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1,"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "Luzes noturnas, $1, atualização atrasada."
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "Luzes noturnas, $1."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "A camada $t1 ainda não está disponível."
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "Não foi possível carregar a camada $t1. $t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "Não foi possível carregar a camada $t1."
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "Não foi possível salvar a alteração. $t1"
   ]
  ],
  "css": "/* 포르투갈어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(pt) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(pt) body .lnt .t span, html:lang(pt) body .ck a{white-space:nowrap}html:lang(pt) body .ck em{display:inline-block}"

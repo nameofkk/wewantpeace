@@ -55,6 +55,8 @@ WWPL10N.add("ar", {
   "Agreements": "الاتفاقيات",
   "Air strike": "غارة جوية",
   "air strike": "غارة جوية",
+  "Airspace": "المجال الجوي",
+  "Airspace warnings": "تحذيرات المجال الجوي",
   "Al Hudaydah": "الحديدة",
   "Alerts": "التنبيهات",
   "Alerts a day": "التنبيهات يوميًا",
@@ -81,6 +83,7 @@ WWPL10N.add("ar", {
   "at": "في",
   "At least 2 characters.": "حرفان على الأقل.",
   "At most": "بحد أقصى",
+  "Attack on civilians": "هجوم على مدنيين",
   "Aug": "أغسطس",
   "August": "أغسطس",
   "Available": "متاح",
@@ -102,6 +105,7 @@ WWPL10N.add("ar", {
   "Billing period": "فترة الفوترة",
   "Birth year": "سنة الميلاد",
   "Board": "اللوحة",
+  "Bombing": "قصف",
   "Buy for life": "شراء مدى الحياة",
   "Buy Pro for life": "شراء Pro مدى الحياة",
   "Buy Pro+ for life": "شراء Pro+ مدى الحياة",
@@ -139,6 +143,7 @@ WWPL10N.add("ar", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "النسخ محظور هنا. الرابط محدد: اضغط Ctrl+C، أو Cmd+C على Mac.",
   "Correction": "تصحيح",
   "Corrections": "التصحيحات",
+  "Could not save that change.": "تعذّر حفظ هذا التغيير.",
   "Countries": "الدول",
   "Countries you follow": "الدول التي تتابعها",
   "Country": "البلد",
@@ -160,6 +165,8 @@ WWPL10N.add("ar", {
   "Daily email editions are part of Pro.": "النشرات اليومية بالبريد من مزايا Pro.",
   "Daily limit 5": "الحد اليومي 5",
   "Daily limit 5, raise it with Pro": "الحد اليومي 5، ارفعه مع Pro",
+  "Damage": "الأضرار",
+  "Damage maps": "خرائط الأضرار",
   "damage reports coming in": "تقارير عن أضرار تصل",
   "Damage, disruption or injuries": "أضرار أو تعطّل أو إصابات",
   "Death tolls come only from UCDP records, weeks after an event": "أعداد الوفيات تأتي فقط من سجلات UCDP، بعد أسابيع من الحدث",
@@ -175,6 +182,8 @@ WWPL10N.add("ar", {
   "Did the EU agree anything today?": "هل اتفق الاتحاد الأوروبي على شيء اليوم؟",
   "Disaster": "كارثة",
   "Dismiss": "تجاهل",
+  "Displaced": "النازحون",
+  "Displaced people": "النازحون",
   "Done": "تم",
   "Donetsk oblast": "مقاطعة دونيتسك",
   "Dots: stories by hour": "النقاط: الأخبار حسب الساعة",
@@ -184,6 +193,7 @@ WWPL10N.add("ar", {
   "Drone strike on Odesa port": "ضربة بطائرة مسيّرة على ميناء أوديسا",
   "drone strike on the port, 4 outlets": "ضربة بطائرة مسيّرة على الميناء، 4 وسائل إعلام",
   "Dynamic Island and lock screen": "الجزيرة وشاشة القفل",
+  "Each bulletin": "نص كل تحذير",
   "Each dot is a story, at the hour of its latest report": "كل نقطة خبر، في ساعة أحدث تقرير عنه",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "يُرسم كل حدث حسب نوعه: العاصفة دوامة سحب، والضربة وميض، والصاروخ مساره، والحصار خط في البحر. هذه الأشكال رموز موضوعة في المكان المذكور في التقارير، وليست صورًا من الأقمار الصناعية.",
   "Each friend who joins counts toward a free month of Pro.": "كل صديق ينضم يُحتسب نحو شهر مجاني من Pro.",
@@ -219,6 +229,9 @@ WWPL10N.add("ar", {
   "File": "ملف",
   "Filter": "تصفية",
   "Finish your account first.": "أكمل حسابك أولًا.",
+  "Fires": "الحرائق",
+  "Fires and internet outages are part of Pro.": "طبقتا الحرائق وانقطاع الإنترنت ضمن Pro.",
+  "Fires and internet outages are part of Pro. Log in first.": "طبقتا الحرائق وانقطاع الإنترنت ضمن Pro. سجّل الدخول أولًا.",
   "First report": "أول تقرير",
   "Flag a mistake": "الإبلاغ عن خطأ",
   "Follow": "متابعة",
@@ -274,6 +287,7 @@ WWPL10N.add("ar", {
   "Included": "مشمول",
   "Incoming": "تقارير واردة",
   "independent outlets": "وسائل إعلام مستقلة",
+  "Internet outages": "انقطاع الإنترنت",
   "Invite 3 friends, get a month of Pro": "ادعُ 3 أصدقاء واحصل على شهر من Pro",
   "Invite friends": "دعوة الأصدقاء",
   "Is the cyclone bad?": "هل الإعصار سيئ؟",
@@ -309,6 +323,8 @@ WWPL10N.add("ar", {
   "Launch area": "منطقة الإطلاق",
   "Launch area (est.)": "منطقة الإطلاق (تقديرية)",
   "Launch area, est.": "منطقة الإطلاق، تقديرية",
+  "Layer data comes from the live site. This prototype has none.": "بيانات الطبقات تأتي من الموقع الفعلي. لا توجد بيانات في هذا النموذج.",
+  "Layers": "الطبقات",
   "Leave the terminal": "مغادرة المحطة",
   "Lebanese Health Ministry": "وزارة الصحة اللبنانية",
   "Lifetime": "مدى الحياة",
@@ -332,16 +348,19 @@ WWPL10N.add("ar", {
   "Local authorities": "السلطات المحلية",
   "Location": "الموقع",
   "Locations": "المواقع",
+  "Locations blurred to about 55 km.": "المواقع مموّهة في نطاق 55 كم تقريبًا.",
   "Log in": "تسجيل الدخول",
   "Log in first, then restore. Purchases belong to your account.": "سجّل الدخول أولًا ثم استعد الشراء. المشتريات مرتبطة بحسابك.",
   "Log in first.": "سجّل الدخول أولًا.",
   "Log in to get your countries and alerts back.": "سجّل الدخول لاستعادة دولك وتنبيهاتك.",
   "Log in to manage your plan.": "سجّل الدخول لإدارة خطتك.",
   "Log in to send this; it keeps spam out.": "سجّل الدخول لإرسال هذا؛ فذلك يمنع الرسائل المزعجة.",
+  "Log in to set alerts and email. They follow your account to every device.": "سجّل الدخول لضبط التنبيهات والبريد. تُحفظ في حسابك وتعمل على كل أجهزتك.",
   "Log out": "تسجيل الخروج",
   "Logged out. Your countries stay on this device until you log in again.": "تم تسجيل الخروج. تبقى دولك على هذا الجهاز حتى تسجّل الدخول مجددًا.",
   "Logging in": "جارٍ تسجيل الدخول",
   "Manage or cancel": "الإدارة أو الإلغاء",
+  "Map layers": "طبقات الخريطة",
   "Mar": "مارس",
   "March": "مارس",
   "Maritime": "بحري",
@@ -383,12 +402,17 @@ WWPL10N.add("ar", {
   "Next edition at": "العدد التالي في",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "بعد ذلك تختار اسمًا مستعارًا وتوافق على الشروط وسياسة الخصوصية. لا نبيع بياناتك أبدًا.",
   "Nickname": "الاسم المستعار",
+  "Night": "الليل",
+  "Night lights": "الأضواء الليلية",
+  "Night lights.": "الأضواء الليلية.",
   "No ads": "دون إعلانات",
   "No ads, no betting": "دون إعلانات ولا مراهنات",
   "No ads.": "دون إعلانات.",
   "No betting": "لا مراهنات على الحروب",
   "No betting on wars.": "لا مراهنات على الحروب.",
   "No clear trend": "لا اتجاه واضح",
+  "No conflict events right now.": "لا أحداث نزاع الآن.",
+  "No conflict events to show right now.": "لا أحداث نزاع لعرضها الآن.",
   "No connection. Check it and try again.": "لا يوجد اتصال. تحقّق منه وحاول مرة أخرى.",
   "No country yet": "لا يوجد بلد بعد",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "لا تمرير بلا نهاية. اقرأ موجز اليوم، وأغلقه، وعُد غدًا.",
@@ -401,6 +425,7 @@ WWPL10N.add("ar", {
   "North Darfur": "شمال دارفور",
   "northern Yemen": "شمال اليمن",
   "Not included": "غير مشمول",
+  "Not stated": "غير مذكور",
   "Nothing is waiting.": "لا شيء في الانتظار.",
   "Notice": "إشعار",
   "Nov": "نوفمبر",
@@ -434,6 +459,8 @@ WWPL10N.add("ar", {
   "Optional": "اختياري",
   "or scroll to see how it works": "أو مرّر لترى كيف يعمل",
   "or with email": "أو بالبريد الإلكتروني",
+  "Other attack": "هجوم آخر",
+  "Outages": "الانقطاع",
   "outlet": "وسيلة إعلام",
   "Outlets": "وسائل الإعلام",
   "outlets": "وسائل إعلام",
@@ -509,6 +536,8 @@ WWPL10N.add("ar", {
   "Satellite view": "عرض الأقمار الصناعية",
   "Saturday": "السبت",
   "Save 25%": "وفّر 25%",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "تم الحفظ. هذا المتصفح يحظر إشعاراتنا. اسمح بها من إعدادات الموقع لتصلك التنبيهات هنا.",
+  "Saved. This browser cannot show notifications. The app can.": "تم الحفظ. هذا المتصفح لا يستطيع عرض الإشعارات، أما التطبيق فيستطيع.",
   "Saving": "جارٍ الحفظ",
   "Saw something about Japan's budget": "رأيت شيئًا عن ميزانية اليابان",
   "Scope": "الرادار",
@@ -548,6 +577,9 @@ WWPL10N.add("ar", {
   "Show the globe anyway": "اعرض الكرة الأرضية على أي حال",
   "Showing the list view.": "يُعرض الآن عرض القائمة.",
   "Shown at city level.": "معروض على مستوى المدينة.",
+  "Shown only once UCDP confirms": "يُعرض فقط بعد تأكيد UCDP",
+  "shown, update delayed.": "معروضة، التحديث متأخر.",
+  "shown.": "معروضة.",
   "Shows the globe and the countries you follow.": "تعرض الكرة الأرضية والدول التي تتابعها.",
   "Sign up": "التسجيل",
   "Sign up free": "سجّل مجانًا",
@@ -556,8 +588,10 @@ WWPL10N.add("ar", {
   "Site": "الموقع",
   "Skip for now": "ليس الآن",
   "Skip tour": "تخطي الجولة",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "العلامات المتصلة سجلات راجعها UCDP، والمتقطعة تقديرات من التقارير الإخبارية. المواقع مموّهة في نطاق 55 كم تقريبًا. أعداد القتلى من سجلات UCDP فقط.",
   "Something else": "شيء آخر",
   "Something went wrong on our side. Try again in a minute.": "حدث خطأ من جهتنا. حاول مرة أخرى بعد دقيقة.",
+  "Source": "المصدر",
   "Source counts, labels and corrections are": "أعداد المصادر والتصنيفات والتصحيحات",
   "South Lebanon": "جنوب لبنان",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "نُقلت ضربة الجسر الجنوبي من روسيا إلى أوكرانيا، الآن 3 وسائل إعلام",
@@ -582,6 +616,7 @@ WWPL10N.add("ar", {
   "Taken. Try another.": "مستخدم بالفعل. جرّب غيره.",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "أخبرنا بما يبدو خاطئًا. يراجع شخص كل بلاغ، ويُدرج كل تصحيح في التصحيحات مع وقته.",
+  "Terms": "الشروط",
   "Terms of Service": "شروط الخدمة",
   "Thanks. I will wait for a third outlet.": "شكرًا. سأنتظر وسيلة إعلام ثالثة.",
   "That email already has an account. Log in instead.": "لهذا البريد حساب بالفعل. سجّل الدخول بدلًا من ذلك.",
@@ -777,11 +812,11 @@ WWPL10N.add("ar", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "أُرسلت الدعوة إلى $t1."
+   "أُرسلت الدعوة إلى $1."
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "أُرسلت إلى $t1. تحمل البطاقة عدد وسائل الإعلام: $2."
+   "أُرسلت إلى $1. تحمل البطاقة عدد وسائل الإعلام: $2."
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1286,6 +1321,34 @@ WWPL10N.add("ar", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "تمت إضافة الأداة $1. تعرض $2؛ غيّرها من الأداة نفسها."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1،"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "الأضواء الليلية، $1، التحديث متأخر."
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "الأضواء الليلية، $1."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "طبقة $t1 غير متاحة بعد."
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "تعذّر تحميل طبقة $t1. $t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "تعذّر تحميل طبقة $t1."
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "تعذّر حفظ هذا التغيير. $t1"
   ]
  ],
  "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}"

@@ -55,6 +55,8 @@ WWPL10N.add("id", {
   "Agreements": "Persetujuan",
   "Air strike": "Serangan udara",
   "air strike": "serangan udara",
+  "Airspace": "Wilayah udara",
+  "Airspace warnings": "Peringatan wilayah udara",
   "Al Hudaydah": "Hudaydah",
   "Alerts": "Peringatan",
   "Alerts a day": "Peringatan per hari",
@@ -81,6 +83,7 @@ WWPL10N.add("id", {
   "at": "pukul",
   "At least 2 characters.": "Minimal 2 karakter.",
   "At most": "Paling banyak",
+  "Attack on civilians": "Serangan terhadap warga sipil",
   "Aug": "Agu",
   "August": "Agustus",
   "Available": "Tersedia",
@@ -102,6 +105,7 @@ WWPL10N.add("id", {
   "Billing period": "Periode tagihan",
   "Birth year": "Tahun lahir",
   "Board": "Papan",
+  "Bombing": "Pengeboman",
   "Buy for life": "Beli seumur hidup",
   "Buy Pro for life": "Beli Pro seumur hidup",
   "Buy Pro+ for life": "Beli Pro+ seumur hidup",
@@ -139,6 +143,7 @@ WWPL10N.add("id", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Menyalin diblokir di sini. Tautan sudah dipilih: tekan Ctrl+C, atau Cmd+C di Mac.",
   "Correction": "Koreksi",
   "Corrections": "Koreksi",
+  "Could not save that change.": "Perubahan tidak dapat disimpan.",
   "Countries": "Negara",
   "Countries you follow": "Negara yang Anda ikuti",
   "Country": "Negara",
@@ -160,6 +165,8 @@ WWPL10N.add("id", {
   "Daily email editions are part of Pro.": "Edisi email harian termasuk dalam Pro.",
   "Daily limit 5": "Batas harian 5",
   "Daily limit 5, raise it with Pro": "Batas harian 5, naikkan dengan Pro",
+  "Damage": "Kerusakan",
+  "Damage maps": "Peta kerusakan",
   "damage reports coming in": "laporan kerusakan berdatangan",
   "Damage, disruption or injuries": "Kerusakan, gangguan, atau korban luka",
   "Death tolls come only from UCDP records, weeks after an event": "Jumlah korban jiwa hanya diambil dari catatan UCDP, beberapa minggu setelah kejadian",
@@ -175,6 +182,8 @@ WWPL10N.add("id", {
   "Did the EU agree anything today?": "Apakah UE menyepakati sesuatu hari ini?",
   "Disaster": "Bencana",
   "Dismiss": "Tutup",
+  "Displaced": "Pengungsi",
+  "Displaced people": "Pengungsi",
   "Done": "Selesai",
   "Donetsk oblast": "Oblast Donetsk",
   "Dots: stories by hour": "Titik: berita per jam",
@@ -184,6 +193,7 @@ WWPL10N.add("id", {
   "Drone strike on Odesa port": "Serangan drone di pelabuhan Odesa",
   "drone strike on the port, 4 outlets": "serangan drone di pelabuhan, 4 media",
   "Dynamic Island and lock screen": "Dynamic Island dan layar kunci",
+  "Each bulletin": "Teks tiap peringatan",
   "Each dot is a story, at the hour of its latest report": "Setiap titik adalah satu berita, pada jam laporan terbarunya",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Setiap kejadian digambar menurut jenisnya: badai sebagai pusaran awan, serangan sebagai kilatan, rudal sebagai lintasannya, blokade sebagai garis di laut. Bentuk-bentuk ini adalah simbol yang diletakkan di tempat yang dilaporkan, bukan foto satelit.",
   "Each friend who joins counts toward a free month of Pro.": "Setiap teman yang bergabung dihitung untuk sebulan Pro gratis.",
@@ -219,6 +229,9 @@ WWPL10N.add("id", {
   "File": "Berkas",
   "Filter": "Saring",
   "Finish your account first.": "Selesaikan akun Anda dulu.",
+  "Fires": "Kebakaran",
+  "Fires and internet outages are part of Pro.": "Kebakaran dan gangguan internet termasuk fitur Pro.",
+  "Fires and internet outages are part of Pro. Log in first.": "Kebakaran dan gangguan internet termasuk fitur Pro. Masuk dulu.",
   "First report": "Laporan pertama",
   "Flag a mistake": "Laporkan kesalahan",
   "Follow": "Ikuti",
@@ -274,6 +287,7 @@ WWPL10N.add("id", {
   "Included": "Termasuk",
   "Incoming": "Masuk",
   "independent outlets": "media independen",
+  "Internet outages": "Gangguan internet",
   "Invite 3 friends, get a month of Pro": "Undang 3 teman, dapatkan sebulan Pro",
   "Invite friends": "Undang teman",
   "Is the cyclone bad?": "Apakah siklonnya parah?",
@@ -309,6 +323,8 @@ WWPL10N.add("id", {
   "Launch area": "Area peluncuran",
   "Launch area (est.)": "Area peluncuran (perk.)",
   "Launch area, est.": "Area peluncuran, perk.",
+  "Layer data comes from the live site. This prototype has none.": "Data lapisan berasal dari situs asli. Prototipe ini tidak memilikinya.",
+  "Layers": "Lapisan",
   "Leave the terminal": "Tinggalkan terminal",
   "Lebanese Health Ministry": "Kementerian Kesehatan Lebanon",
   "Lifetime": "Selamanya",
@@ -332,16 +348,19 @@ WWPL10N.add("id", {
   "Local authorities": "Otoritas setempat",
   "Location": "Lokasi",
   "Locations": "Lokasi",
+  "Locations blurred to about 55 km.": "Lokasi disamarkan sekitar 55 km.",
   "Log in": "Masuk",
   "Log in first, then restore. Purchases belong to your account.": "Masuk dulu, lalu pulihkan. Pembelian terikat ke akun Anda.",
   "Log in first.": "Masuk dulu.",
   "Log in to get your countries and alerts back.": "Masuk untuk mendapatkan kembali negara dan peringatan Anda.",
   "Log in to manage your plan.": "Masuk untuk mengelola paket Anda.",
   "Log in to send this; it keeps spam out.": "Masuk untuk mengirim ini; ini mencegah spam.",
+  "Log in to set alerts and email. They follow your account to every device.": "Masuk untuk mengatur peringatan dan email. Pengaturan tersimpan di akun Anda dan berlaku di semua perangkat.",
   "Log out": "Keluar",
   "Logged out. Your countries stay on this device until you log in again.": "Anda sudah keluar. Negara Anda tetap di perangkat ini sampai Anda masuk lagi.",
   "Logging in": "Sedang masuk",
   "Manage or cancel": "Kelola atau batalkan",
+  "Map layers": "Lapisan peta",
   "Mar": "Mar",
   "March": "Maret",
   "Maritime": "Maritim",
@@ -383,12 +402,17 @@ WWPL10N.add("id", {
   "Next edition at": "Edisi berikutnya pukul",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Berikutnya Anda memilih nama panggilan dan menyetujui Ketentuan serta Kebijakan Privasi. Kami tidak pernah menjual data Anda.",
   "Nickname": "Nama panggilan",
+  "Night": "Malam",
+  "Night lights": "Cahaya malam",
+  "Night lights.": "Cahaya malam.",
   "No ads": "Tanpa iklan",
   "No ads, no betting": "Tanpa iklan, tanpa taruhan",
   "No ads.": "Tanpa iklan.",
   "No betting": "Tanpa taruhan perang",
   "No betting on wars.": "Tanpa taruhan perang.",
   "No clear trend": "Tidak ada tren jelas",
+  "No conflict events right now.": "Belum ada kejadian konflik saat ini.",
+  "No conflict events to show right now.": "Belum ada kejadian konflik untuk ditampilkan saat ini.",
   "No connection. Check it and try again.": "Tidak ada koneksi. Periksa lalu coba lagi.",
   "No country yet": "Belum ada negara",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "Tidak ada feed tanpa akhir. Baca ringkasan hari ini, tutup, kembali besok.",
@@ -401,6 +425,7 @@ WWPL10N.add("id", {
   "North Darfur": "Darfur Utara",
   "northern Yemen": "Yaman utara",
   "Not included": "Tidak termasuk",
+  "Not stated": "Tidak disebutkan",
   "Nothing is waiting.": "Tidak ada yang menunggu.",
   "Notice": "Pemberitahuan",
   "Nov": "Nov",
@@ -434,6 +459,8 @@ WWPL10N.add("id", {
   "Optional": "Opsional",
   "or scroll to see how it works": "atau gulir untuk melihat cara kerjanya",
   "or with email": "atau dengan email",
+  "Other attack": "Serangan lain",
+  "Outages": "Gangguan",
   "outlet": "media",
   "Outlets": "Media",
   "outlets": "media",
@@ -509,6 +536,8 @@ WWPL10N.add("id", {
   "Satellite view": "Tampilan satelit",
   "Saturday": "Sabtu",
   "Save 25%": "−25%",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "Tersimpan. Browser ini memblokir notifikasi dari kami. Izinkan di pengaturan situs agar peringatan muncul di sini.",
+  "Saved. This browser cannot show notifications. The app can.": "Tersimpan. Browser ini tidak bisa menampilkan notifikasi. Aplikasi bisa.",
   "Saving": "Menyimpan",
   "Saw something about Japan's budget": "Lihat berita soal anggaran Jepang",
   "Scope": "Radar",
@@ -548,6 +577,9 @@ WWPL10N.add("id", {
   "Show the globe anyway": "Tetap tampilkan globe",
   "Showing the list view.": "Menampilkan tampilan daftar.",
   "Shown at city level.": "Ditampilkan di tingkat kota.",
+  "Shown only once UCDP confirms": "Hanya ditampilkan setelah dikonfirmasi UCDP",
+  "shown, update delayed.": "ditampilkan, pembaruan tertunda.",
+  "shown.": "ditampilkan.",
   "Shows the globe and the countries you follow.": "Menampilkan globe dan negara yang Anda ikuti.",
   "Sign up": "Daftar",
   "Sign up free": "Daftar gratis",
@@ -556,8 +588,10 @@ WWPL10N.add("id", {
   "Site": "Situs",
   "Skip for now": "Nanti saja",
   "Skip tour": "Lewati tur",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Tanda garis penuh adalah catatan UCDP yang sudah ditinjau, garis putus-putus diperkirakan dari laporan berita. Lokasi disamarkan sekitar 55 km. Jumlah korban tewas hanya dari catatan UCDP.",
   "Something else": "Lainnya",
   "Something went wrong on our side. Try again in a minute.": "Ada masalah di pihak kami. Coba lagi dalam semenit.",
+  "Source": "Sumber",
   "Source counts, labels and corrections are": "Jumlah sumber, label, dan koreksi",
   "South Lebanon": "Lebanon Selatan",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Serangan Jembatan Selatan dipindahkan dari Rusia ke Ukraina, kini 3 media",
@@ -582,6 +616,7 @@ WWPL10N.add("id", {
   "Taken. Try another.": "Sudah dipakai. Coba yang lain.",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Beri tahu kami apa yang terlihat salah. Setiap laporan ditinjau oleh orang, dan setiap perbaikan dicantumkan di Koreksi beserta waktunya.",
+  "Terms": "Ketentuan",
   "Terms of Service": "Ketentuan Layanan",
   "Thanks. I will wait for a third outlet.": "Terima kasih. Saya tunggu media ketiga.",
   "That email already has an account. Log in instead.": "Email itu sudah punya akun. Masuk saja.",
@@ -777,11 +812,11 @@ WWPL10N.add("id", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "Undangan dikirim ke $t1."
+   "Undangan dikirim ke $1."
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "Dikirim ke $t1. Kartu memuat jumlah medianya: $2."
+   "Dikirim ke $1. Kartu memuat jumlah medianya: $2."
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1270,6 +1305,34 @@ WWPL10N.add("id", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 ditambahkan. Menampilkan $2; ubah langsung dari widget."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1,"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "Cahaya malam, $1, pembaruan tertunda."
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "Cahaya malam, $1."
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "Lapisan $t1 belum tersedia."
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "Lapisan $t1 gagal dimuat. $t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "Lapisan $t1 gagal dimuat."
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "Perubahan tidak dapat disimpan. $t1"
   ]
  ],
  "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}"

@@ -55,6 +55,8 @@ WWPL10N.add("zh", {
   "Agreements": "协议",
   "Air strike": "空袭",
   "air strike": "空袭",
+  "Airspace": "空域",
+  "Airspace warnings": "空域警告",
   "Al Hudaydah": "荷台达",
   "Alerts": "提醒",
   "Alerts a day": "每天提醒数",
@@ -81,6 +83,7 @@ WWPL10N.add("zh", {
   "at": "|",
   "At least 2 characters.": "至少 2 个字符。",
   "At most": "最多",
+  "Attack on civilians": "袭击平民",
   "Aug": "8月",
   "August": "8月",
   "Available": "可用",
@@ -102,6 +105,7 @@ WWPL10N.add("zh", {
   "Billing period": "计费周期",
   "Birth year": "出生年份",
   "Board": "公告板",
+  "Bombing": "轰炸",
   "Buy for life": "购买终身版",
   "Buy Pro for life": "购买 Pro 终身版",
   "Buy Pro+ for life": "购买 Pro+ 终身版",
@@ -139,6 +143,7 @@ WWPL10N.add("zh", {
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "此处无法复制。链接已选中：请按 Ctrl+C，Mac 上按 Cmd+C。",
   "Correction": "更正",
   "Corrections": "更正记录",
+  "Could not save that change.": "无法保存此更改。",
   "Countries": "国家",
   "Countries you follow": "你关注的国家",
   "Country": "国家",
@@ -160,6 +165,8 @@ WWPL10N.add("zh", {
   "Daily email editions are part of Pro.": "每日邮件早报是 Pro 功能。",
   "Daily limit 5": "每日上限 5 条",
   "Daily limit 5, raise it with Pro": "每日上限 5 条，Pro 可提高",
+  "Damage": "损毁",
+  "Damage maps": "损毁地图",
   "damage reports coming in": "损失报道陆续传来",
   "Damage, disruption or injuries": "损失、中断或受伤",
   "Death tolls come only from UCDP records, weeks after an event": "死亡人数只来自 UCDP 记录，在事件发生几周后",
@@ -175,6 +182,8 @@ WWPL10N.add("zh", {
   "Did the EU agree anything today?": "欧盟今天达成什么协议了吗？",
   "Disaster": "灾害",
   "Dismiss": "关闭",
+  "Displaced": "流离失所",
+  "Displaced people": "流离失所者",
   "Done": "完成",
   "Donetsk oblast": "顿涅茨克州",
   "Dots: stories by hour": "圆点：按小时的消息",
@@ -184,6 +193,7 @@ WWPL10N.add("zh", {
   "Drone strike on Odesa port": "敖德萨港遭无人机袭击",
   "drone strike on the port, 4 outlets": "港口遭无人机袭击，4 家媒体",
   "Dynamic Island and lock screen": "灵动岛和锁屏",
+  "Each bulletin": "公告原文",
   "Each dot is a story, at the hour of its latest report": "每个圆点是一条消息，位于其最新报道的时刻",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "每个事件按类型绘制：风暴是云的漩涡，袭击是闪光，导弹是其轨迹，封锁是海上的一条线。这些形状是放在报道地点的符号，不是卫星图像。",
   "Each friend who joins counts toward a free month of Pro.": "每位加入的朋友都计入一个月免费 Pro。",
@@ -219,6 +229,9 @@ WWPL10N.add("zh", {
   "File": "文件",
   "Filter": "筛选",
   "Finish your account first.": "请先完成账号创建。",
+  "Fires": "火情",
+  "Fires and internet outages are part of Pro.": "火情和断网图层属于 Pro 功能。",
+  "Fires and internet outages are part of Pro. Log in first.": "火情和断网图层属于 Pro 功能。请先登录。",
   "First report": "首次报道",
   "Flag a mistake": "报告错误",
   "Follow": "关注",
@@ -274,6 +287,7 @@ WWPL10N.add("zh", {
   "Included": "包含",
   "Incoming": "新到报道",
   "independent outlets": "家独立媒体",
+  "Internet outages": "断网",
   "Invite 3 friends, get a month of Pro": "邀请 3 位朋友，获得一个月 Pro",
   "Invite friends": "邀请朋友",
   "Is the cyclone bad?": "气旋严重吗？",
@@ -309,6 +323,8 @@ WWPL10N.add("zh", {
   "Launch area": "发射区域",
   "Launch area (est.)": "发射区域（估计）",
   "Launch area, est.": "发射区域，估计",
+  "Layer data comes from the live site. This prototype has none.": "图层数据来自正式网站。此原型中没有数据。",
+  "Layers": "图层",
   "Leave the terminal": "离开终端",
   "Lebanese Health Ministry": "黎巴嫩卫生部",
   "Lifetime": "终身",
@@ -332,16 +348,19 @@ WWPL10N.add("zh", {
   "Local authorities": "地方当局",
   "Location": "位置",
   "Locations": "位置",
+  "Locations blurred to about 55 km.": "位置已模糊到约 55 公里范围。",
   "Log in": "登录",
   "Log in first, then restore. Purchases belong to your account.": "请先登录，再恢复购买。购买记录属于你的账号。",
   "Log in first.": "请先登录。",
   "Log in to get your countries and alerts back.": "登录后即可找回你的国家和提醒。",
   "Log in to manage your plan.": "登录后管理你的方案。",
   "Log in to send this; it keeps spam out.": "登录后才能发送，这样可以防止垃圾信息。",
+  "Log in to set alerts and email. They follow your account to every device.": "登录后即可设置提醒和邮件。设置保存在账户中，所有设备通用。",
   "Log out": "退出登录",
   "Logged out. Your countries stay on this device until you log in again.": "已退出登录。在你再次登录前，你的国家会保留在这台设备上。",
   "Logging in": "正在登录",
   "Manage or cancel": "管理或取消",
+  "Map layers": "地图图层",
   "Mar": "3月",
   "March": "3月",
   "Maritime": "海上",
@@ -383,12 +402,17 @@ WWPL10N.add("zh", {
   "Next edition at": "下一期时间",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "接下来你要选一个昵称，并同意服务条款和隐私政策。我们绝不出售你的数据。",
   "Nickname": "昵称",
+  "Night": "夜间",
+  "Night lights": "夜间灯光",
+  "Night lights.": "夜间灯光。",
   "No ads": "无广告",
   "No ads, no betting": "无广告，无博彩",
   "No ads.": "无广告。",
   "No betting": "不拿战争博彩",
   "No betting on wars.": "不拿战争博彩。",
   "No clear trend": "无明显趋势",
+  "No conflict events right now.": "目前没有冲突事件。",
+  "No conflict events to show right now.": "目前没有可显示的冲突事件。",
   "No connection. Check it and try again.": "没有网络连接。请检查后重试。",
   "No country yet": "还没有国家",
   "No endless feed. Read today's brief, close it, come back tomorrow.": "没有无尽的信息流。读完今天的简报就关掉，明天再来。",
@@ -401,6 +425,7 @@ WWPL10N.add("zh", {
   "North Darfur": "北达尔富尔",
   "northern Yemen": "也门北部",
   "Not included": "不包含",
+  "Not stated": "未说明",
   "Nothing is waiting.": "没有待处理的内容。",
   "Notice": "通知",
   "Nov": "11月",
@@ -434,6 +459,8 @@ WWPL10N.add("zh", {
   "Optional": "选填",
   "or scroll to see how it works": "或向下滚动查看运作方式",
   "or with email": "或使用邮箱",
+  "Other attack": "其他袭击",
+  "Outages": "断网",
   "outlet": "家媒体",
   "Outlets": "媒体",
   "outlets": "家媒体",
@@ -509,6 +536,8 @@ WWPL10N.add("zh", {
   "Satellite view": "卫星视图",
   "Saturday": "星期六",
   "Save 25%": "省 25%",
+  "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "已保存。此浏览器拦截了我们的通知。如需在这里接收提醒，请在浏览器的网站设置中允许通知。",
+  "Saved. This browser cannot show notifications. The app can.": "已保存。此浏览器无法显示通知，App 可以。",
   "Saving": "正在保存",
   "Saw something about Japan's budget": "看到日本预算的消息了",
   "Scope": "雷达",
@@ -548,6 +577,9 @@ WWPL10N.add("zh", {
   "Show the globe anyway": "仍然显示地球仪",
   "Showing the list view.": "正在显示列表视图。",
   "Shown at city level.": "以城市级显示。",
+  "Shown only once UCDP confirms": "仅在 UCDP 确认后显示",
+  "shown, update delayed.": "条已显示，更新延迟。",
+  "shown.": "条已显示。",
   "Shows the globe and the countries you follow.": "显示地球仪和你关注的国家。",
   "Sign up": "注册",
   "Sign up free": "免费注册",
@@ -556,8 +588,10 @@ WWPL10N.add("zh", {
   "Site": "网站",
   "Skip for now": "暂时跳过",
   "Skip tour": "跳过导览",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "实线标记是经过审核的 UCDP 记录，虚线是根据新闻报道估计的事件。位置已模糊到约 55 公里范围。死亡人数仅来自 UCDP 记录。",
   "Something else": "其他",
   "Something went wrong on our side. Try again in a minute.": "我们这边出了问题。请一分钟后重试。",
+  "Source": "来源",
   "Source counts, labels and corrections are": "来源数、标记和更正在所有方案中都是|",
   "South Lebanon": "黎巴嫩南部",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "南桥遇袭从俄罗斯移到乌克兰，现在 3 家媒体",
@@ -582,6 +616,7 @@ WWPL10N.add("zh", {
   "Taken. Try another.": "已被使用，请换一个。",
   "Telegram": "Telegram",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "告诉我们哪里看起来不对。每份报告都由人工审核，每次修正都会连同时间列在更正记录中。",
+  "Terms": "条款",
   "Terms of Service": "服务条款",
   "Thanks. I will wait for a third outlet.": "谢谢。我等第三家媒体。",
   "That email already has an account. Log in instead.": "该邮箱已有账号，请直接登录。",
@@ -777,11 +812,11 @@ WWPL10N.add("zh", {
   ],
   [
    "^Invite sent to (.+)\\.$",
-   "已向 $t1 发送邀请。"
+   "已向 $1 发送邀请。"
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
-   "已发送到 $t1。卡片上显示 $2 家媒体。"
+   "已发送到 $1。卡片上显示 $2 家媒体。"
   ],
   [
    "^(.+)\\. Shown at city level\\.$",
@@ -1270,6 +1305,34 @@ WWPL10N.add("zh", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "已添加小组件 $1。它显示 $2；可直接在小组件上更改。"
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
+   "$t1，|"
+  ],
+  [
+   "^Night lights, (.+), update delayed\\.$",
+   "夜间灯光，$1，更新延迟。"
+  ],
+  [
+   "^Night lights, (.+)\\.$",
+   "夜间灯光，$1。"
+  ],
+  [
+   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
+   "$t1图层尚未开放。"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
+   "无法加载$t1图层。$t2"
+  ],
+  [
+   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
+   "无法加载$t1图层。"
+  ],
+  [
+   "^Could not save that change\\. (.+)$",
+   "无法保存此更改。$t1"
   ]
  ],
  "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"

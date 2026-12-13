@@ -55,8 +55,8 @@ export interface V2Profile {
 
 export const MIN_AGE = 14;
 
-const ok = <T>(data: T): V2Result<T> => ({ ok: true, data });
-const fail = (code: V2Code, extra?: { detail?: string; limit?: number }): V2Result<never> => ({ ok: false, code, ...extra });
+export const ok = <T>(data: T): V2Result<T> => ({ ok: true, data });
+export const fail = (code: V2Code, extra?: { detail?: string; limit?: number }): V2Result<never> => ({ ok: false, code, ...extra });
 
 const auth = () => import("@/lib/auth");
 
@@ -93,7 +93,7 @@ function detailText(body: unknown): string | undefined {
   return undefined;
 }
 
-interface CallOpts {
+export interface CallOpts {
   method?: string;
   body?: unknown;
   query?: Record<string, string | number | undefined>;
@@ -101,7 +101,7 @@ interface CallOpts {
   token?: string | null; // 이미 받은 토큰 (가입 직후 등)
 }
 
-async function call<T>(path: string, o: CallOpts = {}): Promise<V2Result<T>> {
+export async function call<T>(path: string, o: CallOpts = {}): Promise<V2Result<T>> {
   const url = new URL(`${API_BASE}${path}`);
   for (const [k, v] of Object.entries(o.query || {})) if (v !== undefined && v !== "") url.searchParams.set(k, String(v));
   const headers: Record<string, string> = { "Content-Type": "application/json" };
