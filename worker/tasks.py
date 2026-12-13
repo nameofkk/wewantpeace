@@ -4928,3 +4928,24 @@ def send_weekly_edition(self, lang: str, only: str | None = None, force: bool = 
         return result
 
     return run_async(_run())
+
+
+@app.task(bind=True, name="worker.tasks.send_daily_edition", queue="process", max_retries=0)
+def send_daily_edition(self, lang: str, only: str | None = None, dry_run: bool = False):
+    """매일판(Pro) 발송. ko=매일 22:00 UTC(07:00 KST), en=매일 11:00 UTC.
+
+    받는 사람은 매일판 받기를 직접 켠 Pro·Pro+ 회원뿐이다(worker/daily/send.py).
+    하루 한 번(Redis daily:sent:{날짜}:{언어}), 긴급 정지는 Redis daily:auto_send="0".
+    주간판 정지 토글(newsletter:auto_send)과는 따로 움직인다.
+    only=이메일 하나에만(관리자 테스트), dry_run=True 면 보내지 않고 몇 통인지만 센다.
+    """
+    _record_heartbeat("send_daily_edition")
+
+    async def _run():
+        from worker.daily.send import run_daily
+        async with AsyncSessionLocal() as db:
+            result = await run_daily(db, lang, only=only, dry_run=dry_run)
+            await db.commit()
+        return result
+
+    return run_async(_run())

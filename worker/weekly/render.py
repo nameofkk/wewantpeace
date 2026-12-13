@@ -72,6 +72,7 @@ T = {
         "why_get_user": "You get this because you agreed to receive WeWantPeace news.",
         "why_get_sub": "You get this because you asked for the weekly brief.",
         "switch": "Always send me the Korean edition", "unsub": "Unsubscribe",
+        "moves": "BIGGEST MOVES IN 30 DAYS", "corr": "CORRECTIONS THIS WEEK",
     },
     "ko": {
         "title": "주간 브리핑", "view": "잘림 없이 읽기", "other_lang": "Read in English",
@@ -92,6 +93,7 @@ T = {
         "why_get_user": "WeWantPeace 소식 받기에 동의하셔서 보내드려요.",
         "why_get_sub": "주간 브리핑을 신청하셔서 보내드려요.",
         "switch": "앞으로 영어판으로 받기", "unsub": "수신거부",
+        "moves": "30일 동안 크게 움직인 나라", "corr": "이번 주 정정",
     },
 }
 
@@ -436,6 +438,8 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
                  unsubscribe_url: str | None = None, switch_url: str | None = None,
                  feedback_token: str = "", subscriber: bool = False) -> dict:
     """{subject, preheader, html, text}. follow=구독자가 고른 나라(없으면 칸 생략)."""
+    from worker.daily.render import correction_line, moves_lines, rank_line
+
     t = T[lang]
     ty = TYPE[lang]
     pad = ty["pad"]
@@ -503,6 +507,9 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
             line = f'<b style="color:{INK};">{esc(country(cc, lang))}</b>'
             if adv:
                 line += f' <span style="color:{GRAY};font-size:13px;">({esc(adv)})</span>'
+            rl = rank_line((data.get("ranks") or {}).get(cc), lang)
+            if rl:
+                line += f'<br><span style="color:{GRAY};font-size:13px;">{esc(rl)}</span>'
             if entry and entry.get("top"):
                 top_item = entry["top"]
                 u = story_url(top_item["cluster_id"], week, lang)
@@ -512,6 +519,12 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
                 line += f'<br><span style="color:{GRAY};">{esc(t["no_story"])}</span>'
             rows.append(line)
         yours = _label(t["yours"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(rows, ty)
+
+    # 30일 동안 크게 움직인 나라 (긴장도 순위, 점수 숫자 없음) · 이번 주 정정 — worker/daily/render.py 와 같은 줄
+    moves_items = moves_lines(data.get("moves"), lang)
+    moves_html = (_label(t["moves"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(moves_items, ty)) if moves_items else ""
+    corr_items = [correction_line(c, lang) for c in ((data.get("corrections") or {}).get(lang) or [])]
+    corr_html = (_label(t["corr"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(corr_items, ty)) if corr_items else ""
 
     # 이번 주 다른 소식 (NYT "Here's what else is happening")
     else_items = []
@@ -560,7 +573,9 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
         _row(_bar() + lead, pad, 4, 30) if lead else "",
         _row(_bar() + '<div style="height:14px;"></div>' + more, pad, 0, 30) if more else "",
         _row(_hair() + '<div style="height:20px;"></div>' + yours, pad, 0, 20) if yours else "",
+        _row(_hair() + '<div style="height:20px;"></div>' + moves_html, pad, 0, 20) if moves_html else "",
         _row(_hair() + '<div style="height:20px;"></div>' + else_html, pad, 0, 20) if else_html else "",
+        _row(_hair() + '<div style="height:20px;"></div>' + corr_html, pad, 0, 20) if corr_html else "",
         _row(_hair() + '<div style="height:18px;"></div>' + feedback + app, pad, 0, 24),
         f'<tr><td style="padding:18px {pad}px 28px;background:#F4F4F4;">{footer}</td></tr>',
     ]
