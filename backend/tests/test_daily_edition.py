@@ -2,6 +2,7 @@
 
 메일은 절대 실제로 보내지 않는다: 발송기는 전부 가짜(FakeSender)이고 Resend 키도 없다.
 """
+import copy
 import re
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -74,12 +75,17 @@ def _cluster(cc, title, *, sources=4, verified=False, kscore=5.0, hours_ago=2, f
     )
 
 
-async def _user(db, *, plan="pro", opted=True, email=None, status="active", nickname=None, areas=(), language="en"):
+async def _user(db, *, plan="pro", opted=True, email=None, status="active", nickname=None, areas=(), language="en",
+                source=None, tz=None):
     u = User(firebase_uid=f"t-{uuid.uuid4()}", plan=plan, email=email or f"{uuid.uuid4().hex[:8]}@example.com",
              status=status, nickname=nickname)
     db.add(u)
     await db.flush()
-    db.add(UserPreference(user_id=u.id, language=language, daily_edition_at=NOW - timedelta(days=3) if opted else None))
+    pref = UserPreference(user_id=u.id, language=language, daily_edition_at=NOW - timedelta(days=3) if opted else None,
+                          language_source=source)
+    if tz is not None:
+        pref.timezone = tz
+    db.add(pref)
     for cc in areas:
         db.add(UserArea(user_id=u.id, area_type="country", country_code=cc, is_active=True))
     await db.flush()
@@ -263,7 +269,8 @@ async def test_collect_only_opted_in_paid_users(db):
 # ── 발송 (가짜 발송기) ────────────────────────────────────────────────────────
 
 async def _build_ok(db, now):
-    return {**DATA, "date": now.date().isoformat()}
+    # 진짜 build_daily 처럼 부를 때마다 새 데이터 (8개 언어 제목을 채워도 DATA 가 바뀌지 않게)
+    return copy.deepcopy({**DATA, "date": now.date().isoformat()})
 
 
 async def _build_empty(db, now):
@@ -280,6 +287,18 @@ def no_email_log(monkeypatch):
 
     monkeypatch.setattr(DS, "log_send", fake_log)
     return logged
+
+
+@pytest.fixture(autouse=True)
+def no_tz_redis(monkeypatch):
+    """켜고 끄기 API 가 진짜 Redis 에 기기 시간대 표시를 남기지 않게 (필요한 테스트는 다시 바꿔 끼운다)."""
+    async def remember(uid):
+        return None
+
+    async def confirmed(uid):
+        return False
+    monkeypatch.setattr(daily_router, "_remember_tz", remember)
+    monkeypatch.setattr(daily_router, "_tz_confirmed", confirmed)
 
 
 @pytest.fixture
@@ -316,7 +335,7 @@ async def test_run_daily_stop_switch_empty_day_and_dry_run(db, redis):
     dry = await DS.run_daily(db, "en", now=NOW, sender=fake, redis=redis, build=_build_ok, dry_run=True, gap=0)
     assert dry["status"] == "dry_run" and dry["sent"] == 1
     assert fake.calls == []                                   # 아무것도 안 나갔다
-    assert await redis.get("daily:sent:2026-12-15:en") is None  # 드라이런은 하루 한 번 표시를 남기지 않는다
+    assert await redis.keys("daily:sent:*") == []             # 드라이런은 하루 한 번 표시를 남기지 않는다
 
 
 async def test_run_daily_skips_weekly_readers_on_weekly_morning(db, redis):
@@ -337,7 +356,7 @@ async def test_run_daily_failure_releases_lock(db, redis):
 
     with pytest.raises(RuntimeError):
         await DS.run_daily(db, "en", now=NOW, sender=boom, redis=redis, build=_build_ok, gap=0)
-    assert await redis.get("daily:sent:2026-12-15:en") is None
+    assert await redis.keys("daily:sent:*") == []             # 다음 시도가 다시 보낼 수 있다
 
 
 # ── 켜고 끄기 API ────────────────────────────────────────────────────────────
@@ -367,7 +386,8 @@ async def test_api_turn_on_needs_pro_and_turn_off_always_works(db):
             assert body["enabled"] and body["eligible"] and body["since"] and body["follow_count"] == 2
             assert (await c.get("/me/daily-edition")).json()["enabled"]
             r = await c.put("/me/daily-edition", json={"enabled": False})
-            assert r.json() == {"enabled": False, "eligible": False, "since": None, "follow_count": 2}
+            assert r.json() == {"enabled": False, "eligible": False, "since": None, "follow_count": 2,
+                                "timezone": "UTC", "local_hour": 11, "timezone_known": False}
     finally:
         app.dependency_overrides.clear()
 
@@ -436,6 +456,160 @@ def test_daily_edition_is_scheduled_every_day():
     import worker.tasks  # noqa: F401 — 작업 등록
 
     s = celery_app.conf.beat_schedule
-    assert s["daily-edition-send-ko"]["schedule"] == crontab(minute=0, hour=22) and s["daily-edition-send-ko"]["args"] == ["ko"]
-    assert s["daily-edition-send-en"]["schedule"] == crontab(minute=0, hour=11) and s["daily-edition-send-en"]["args"] == ["en"]
-    assert s["daily-edition-send-ko"]["task"] in celery_app.tasks
+    # 매시 정각에 돌며 현지 아침 7시인 사람에게만 보낸다 (12/13 S8). 예전 언어별 고정 시각 두 개는 없앴다
+    assert s["daily-edition-send-due"]["schedule"] == crontab(minute=0)
+    assert s["daily-edition-send-due"]["task"] in celery_app.tasks
+    assert "daily-edition-send-ko" not in s and "daily-edition-send-en" not in s
+    assert "worker.tasks.send_daily_edition" in celery_app.tasks   # 관리자 수동 발송은 남는다
+
+
+# ── 10개 언어 · 현지 아침 7시 (12/13 전수 검토 S8) ─────────────────────────────
+
+def test_resolve_tz_trusts_only_real_zones():
+    assert DS.resolve_tz("Europe/Paris", "fr") == "Europe/Paris"
+    assert DS.resolve_tz("Asia/Seoul", "ko") == "Asia/Seoul"
+    assert DS.resolve_tz("Asia/Seoul", "en") is None                      # 칸 기본값일 수 있다
+    assert DS.resolve_tz("Asia/Seoul", "en", confirmed=True) == "Asia/Seoul"
+    assert DS.resolve_tz("", "en") is None and DS.resolve_tz("Mars/Olympus", "en") is None
+
+
+def test_due_at_7am_local_or_11_utc():
+    paris = DS.DailyRecipient("u1", "p@x", "fr", "t", tz="Europe/Paris")
+    seoul = DS.DailyRecipient("u2", "s@x", "ko", "t", tz="Asia/Seoul")
+    unknown = DS.DailyRecipient("u3", "n@x", "en", "t", tz=None)
+
+    def at(h):
+        return datetime(2026, 12, 15, h, 0, tzinfo=timezone.utc)
+    assert [h for h in range(24) if DS.is_due(paris, at(h))] == [6]       # 겨울 파리 = UTC+1
+    assert [h for h in range(24) if DS.is_due(seoul, at(h))] == [22]
+    assert [h for h in range(24) if DS.is_due(unknown, at(h))] == [11]
+    assert DS.is_due(paris, datetime(2026, 7, 15, 5, 0, tzinfo=timezone.utc))   # 여름 파리 = UTC+2
+    assert DS.local_date(seoul, at(22)).isoformat() == "2026-12-16"
+
+
+def test_weekly_same_day_follows_each_users_calendar():
+    ko = DS.DailyRecipient("u", "k@x", "ko", "t", tz="Asia/Seoul")
+    ny = DS.DailyRecipient("u", "n@x", "en", "t", tz="America/New_York")
+    tokyo_en = DS.DailyRecipient("u", "j@x", "en", "t", tz="Asia/Tokyo")
+    # 한국어 주간판 일 22:00 UTC = 월 07:00 KST 와 같은 아침
+    assert DS.weekly_same_day(ko, datetime(2026, 12, 13, 22, 0, tzinfo=timezone.utc))
+    assert not DS.weekly_same_day(ko, datetime(2026, 12, 14, 22, 0, tzinfo=timezone.utc))
+    # 영어 주간판 월 11:00 UTC = 월 06:00 뉴욕 → 월 07:00 뉴욕(12:00 UTC) 매일판과 같은 날
+    assert DS.weekly_same_day(ny, datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc))
+    # 도쿄 영어 사용자: 주간판 월 20:00 JST, 매일판 월 07:00 JST(일 22:00 UTC) → 같은 날
+    assert DS.weekly_same_day(tokyo_en, datetime(2026, 12, 13, 22, 0, tzinfo=timezone.utc))
+    assert not DS.weekly_same_day(tokyo_en, datetime(2026, 12, 15, 22, 0, tzinfo=timezone.utc))
+
+
+async def test_run_daily_due_sends_by_local_morning_in_users_language(db, redis):
+    paris = await _user(db, email="fr@example.com", language="fr", source="chosen", tz="Europe/Paris", areas=["UA"])
+    await _user(db, email="ko@example.com", nickname="한글이름", language="ko")   # 칸 기본값 Asia/Seoul
+    await _user(db, email="en@example.com")                                      # 영어 + 칸 기본값 = 시간대 모름
+    fake = FakeSender()
+    calls = []
+
+    def tr(titles, lang):
+        calls.append((lang, list(titles)))
+        return [f"[{lang}] {t}" for t in titles]
+
+    async def run(h):
+        return await DS.run_daily_due(db, now=datetime(2026, 12, 15, h, 0, tzinfo=timezone.utc), sender=fake,
+                                      redis=redis, build=_build_ok, gap=0, translate=tr)
+
+    r = await run(6)                                   # 파리 07:00
+    assert r["status"] == "sent" and [c["to"] for c in fake.calls] == ["fr@example.com"]
+    fr = fake.calls[0]
+    assert '<html lang="fr">' in fr["html"] and "mardi 15 décembre 2026" in fr["html"]
+    assert fr["subject"] == "[fr] Drone strike hits Odesa port"
+    assert "Ukraine" in fr["html"] and "Les titres sont traduits automatiquement" in fr["html"]
+    assert calls[0][0] == "fr"
+    assert (await run(6))["status"] == "already_sent" and len(fake.calls) == 1
+    await run(11)                                      # 시간대 모르는 영어 사용자
+    assert fake.calls[-1]["to"] == "en@example.com"
+    await run(22)                                      # 서울 07:00 (16일)
+    assert fake.calls[-1]["to"] == "ko@example.com" and "2026.12.16." in fake.calls[-1]["html"]
+    assert len(fake.calls) == 3
+    assert (await run(7))["status"] == "none_due"
+    # 옮긴 제목은 Redis 에 남아 다음 날 같은 제목이면 다시 부르지 않는다
+    n = len(calls)
+    await redis.delete(f"daily:sent:u:{paris.id}:2026-12-15")
+    await run(6)
+    assert len(calls) == n and len(fake.calls) == 4
+
+
+async def test_localize_uses_saved_translation_and_falls_back_to_english(db, redis):
+    from backend.app.models.content_translation import ContentTranslation
+
+    c = _cluster("UA", "Drone strike hits Odesa port", sources=8, verified=True)
+    db.add(c)
+    await db.flush()
+    db.add_all([
+        ContentTranslation(entity_type="cluster", entity_id=str(c.id), field="title", lang="es",
+                           text="Un dron alcanza el puerto de Odesa", source_hash=D._hash(c.title),
+                           provider="anthropic", model="test"),
+        ContentTranslation(entity_type="cluster", entity_id=str(c.id), field="title", lang="ja",
+                           text="古い見出し", source_hash=D._hash("Old headline"), provider="anthropic", model="test"),
+    ])
+    await db.flush()
+    data = await D.build_daily(db, NOW, corrections_fn=_fake_corr, ranks_fn=_fake_ranks)
+    s0 = data["stories"][0]
+    assert s0["es"] == {"headline": "Un dron alcanza el puerto de Odesa", "mt": True}
+    assert "ja" not in s0                                   # 제목이 바뀐 뒤의 옛 번역은 쓰지 않는다
+
+    def broken(titles, lang):
+        raise RuntimeError("no key")
+    group = [DS.DailyRecipient("u", "j@x", "ja", "t", follow=["UA"])]
+    assert await DS.localize(data, "ja", group, redis, translate=broken) == 0
+    m = DR.render_daily(data, "ja", follow=["UA"])
+    assert m["subject"] == "Drone strike hits Odesa port"   # 번역 실패 → 영어 제목
+    assert "機械翻訳" not in m["html"]                      # 기계 번역 제목이 없으면 표시도 없다
+    await db.execute(delete(ContentTranslation))
+
+
+def test_render_daily_arabic_is_rtl_and_cjk_wraps():
+    ar = DR.render_daily(DATA, "ar", follow=["UA"])
+    assert '<html lang="ar" dir="rtl">' in ar["html"] and "أوكرانيا" in ar["html"]
+    # 아랍어판 정정 줄은 화살표 대신 글로 (영어 정정 목록을 쓴다)
+    iso = '<span dir="auto" style="unicode-bidi:isolate;">'
+    assert f"من «{iso}Strike on Kyiv kills 40</span>» إلى «{iso}Strike on Kyiv kills 4</span>»" in ar["html"]
+    assert "Drone strike hits Odesa port" in ar["html"]     # 아랍어 제목이 없으면 영어 제목
+    ja = DR.render_daily(DATA, "ja", follow=["UA"])
+    assert "word-break:keep-all" not in ja["html"] and "ウクライナ" in ja["html"]
+    assert "word-break:keep-all" in DR.render_daily(DATA, "es")["html"]
+
+
+def test_every_language_has_every_string_and_no_em_dash():
+    keys = set(DR.T["en"])
+    for lang in DR.LANGS:
+        assert set(DR.T[lang]) >= keys, lang
+        assert "—" not in str(DR.T[lang]), lang
+        m = DR.render_daily(DATA, lang, follow=["UA", "KP"], unsubscribe_url="https://api.x/u")
+        assert not re.search(r"\{(n|rank|was|before|after)\}", m["html"] + m["text"]), lang
+        assert m["subject"] and DR.issue_date("2026-12-01", lang)
+
+
+async def test_api_turn_on_saves_device_timezone(db, monkeypatch):
+    saved = set()
+
+    async def remember(uid):
+        saved.add(str(uid))
+
+    async def confirmed(uid):
+        return str(uid) in saved
+    monkeypatch.setattr(daily_router, "_remember_tz", remember)
+    monkeypatch.setattr(daily_router, "_tz_confirmed", confirmed)
+    pro = await _user(db, plan="pro", opted=False)
+    await db.commit()
+    try:
+        async with await _client(db, pro) as c:
+            r = (await c.put("/me/daily-edition", json={"enabled": True, "timezone": "Asia/Seoul"})).json()
+            assert r["timezone"] == "Asia/Seoul" and r["local_hour"] == 7 and r["timezone_known"]
+            assert (await c.get("/me/daily-edition")).json()["timezone"] == "Asia/Seoul"   # 영어 사용자도 믿는다
+            r = (await c.put("/me/daily-edition", json={"enabled": True, "timezone": "Not/AZone"})).json()
+            assert r["timezone"] == "Asia/Seoul"                                          # 틀린 값은 무시
+        await db.refresh(await db.get(UserPreference, pro.id))
+        assert (await db.get(UserPreference, pro.id)).timezone == "Asia/Seoul"
+        got = {x.email: x for x in await DS.collect_daily_recipients(db, explicit_lang=set(), tz_confirmed=saved)}
+        assert got[pro.email].tz == "Asia/Seoul"
+    finally:
+        app.dependency_overrides.clear()

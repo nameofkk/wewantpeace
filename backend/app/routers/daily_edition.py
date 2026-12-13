@@ -1,8 +1,10 @@
 """
 매일판(daily edition) 메일 받기 켜기·끄기
 
-GET  /me/daily-edition                     — 내 상태 {enabled, eligible, since, follow_count}
-PUT  /me/daily-edition  {"enabled": bool}  — 켜기(Pro 이상만)·끄기(누구나)
+GET  /me/daily-edition                     — 내 상태 {enabled, eligible, since, follow_count, timezone, local_hour, timezone_known}
+PUT  /me/daily-edition  {"enabled": bool, "timezone"?: "Europe/Paris"}
+                                           — 켜기(Pro 이상만)·끄기(누구나). 켤 때 기기 시간대를 같이 보내면
+                                             그 시간으로 아침 7시에 받는다 (12/13 S8, 틀린 값은 무시)
 GET  /newsletter/daily/unsubscribe?u=&t=   — 메일의 "매일판 끄기" 확인 화면 (링크 검사기가 눌러도 꺼지지 않게)
 POST /newsletter/daily/unsubscribe?u=&t=   — 끄기 실행. 메일 앱의 한 번 눌러 수신거부(RFC 8058)도 여기로 온다
 
@@ -17,7 +19,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,6 +32,7 @@ router = APIRouter(tags=["daily-edition"])
 
 class DailyEditionIn(BaseModel):
     enabled: bool
+    timezone: str | None = Field(None, max_length=64)   # 기기 시간대 (Intl...resolvedOptions().timeZone)
 
 
 class DailyEditionOut(BaseModel):
@@ -37,14 +40,48 @@ class DailyEditionOut(BaseModel):
     eligible: bool         # 지금 플랜으로 실제로 받는지 (Pro 이상)
     since: str | None      # 켠 시각 (UTC ISO)
     follow_count: int      # 메일의 "내가 팔로우한 나라" 칸에 들어갈 나라 수 (최대 5)
+    timezone: str = "UTC"         # 보낼 때 쓰는 시간대. 시간대를 모르면 "UTC" (매일 11:00 UTC 에 보낸다)
+    local_hour: int = 7           # 그 시간대로 몇 시에 받는지 (알면 7, 모르면 11)
+    timezone_known: bool = False  # 기기 시간대를 알고 있는지 (False 면 화면에서 켤 때 시간대를 다시 보내면 된다)
 
 
 def _eligible(user: User) -> bool:
     return _PLAN_ORDER.get((user.plan or "free").lower(), 0) >= _PLAN_ORDER["pro"]
 
 
-async def _state(db: AsyncSession, user: User, pref: UserPreference | None) -> DailyEditionOut:
-    from worker.daily.send import MAX_FOLLOW
+async def _tz_confirmed(user_id) -> bool:
+    from worker.daily.send import TZ_SET_KEY
+    try:
+        from backend.app.core.redis import get_redis
+        return bool(await get_redis().sismember(TZ_SET_KEY, str(user_id)))
+    except Exception:
+        return False
+
+
+async def _remember_tz(user_id) -> None:
+    from worker.daily.send import TZ_SET_KEY
+    try:
+        from backend.app.core.redis import get_redis
+        await get_redis().sadd(TZ_SET_KEY, str(user_id))
+    except Exception:
+        pass  # Redis 가 없으면 기본값 판정(한국어 사용자만 서울)으로 보낸다
+
+
+def _valid_tz(name: str | None) -> str | None:
+    from zoneinfo import ZoneInfo
+    name = (name or "").strip()
+    if not name or "/" not in name and name != "UTC":
+        return None
+    try:
+        ZoneInfo(name)
+    except Exception:
+        return None
+    return name
+
+
+async def _state(db: AsyncSession, user: User, pref: UserPreference | None, *, tz_confirmed: bool | None = None) -> DailyEditionOut:
+    from worker.daily.send import FALLBACK_UTC_HOUR, LOCAL_HOUR, MAX_FOLLOW, resolve_tz
+    from worker.weekly.send import decide_user_lang
 
     n = (await db.execute(
         select(func.count(func.distinct(UserArea.country_code))).where(
@@ -53,8 +90,17 @@ async def _state(db: AsyncSession, user: User, pref: UserPreference | None) -> D
     at = pref.daily_edition_at if pref else None
     if at is not None and at.tzinfo is None:
         at = at.replace(tzinfo=timezone.utc)
+    tz = None
+    if pref is not None:
+        lang = decide_user_lang(user.nickname, user.display_name, pref.language,
+                                source=getattr(pref, "language_source", None))
+        if tz_confirmed is None:
+            tz_confirmed = await _tz_confirmed(user.id)
+        tz = resolve_tz(pref.timezone, lang, confirmed=tz_confirmed)
     return DailyEditionOut(enabled=at is not None, eligible=_eligible(user) and at is not None and bool(user.email),
-                           since=at.isoformat() if at else None, follow_count=min(n, MAX_FOLLOW))
+                           since=at.isoformat() if at else None, follow_count=min(n, MAX_FOLLOW),
+                           timezone=tz or "UTC", local_hour=LOCAL_HOUR if tz else FALLBACK_UTC_HOUR,
+                           timezone_known=bool(tz))
 
 
 @router.get("/me/daily-edition", response_model=DailyEditionOut)
@@ -80,10 +126,17 @@ async def set_daily_edition(body: DailyEditionIn, user: User = Depends(get_curre
             db.add(pref)
         if pref.daily_edition_at is None:
             pref.daily_edition_at = datetime.now(timezone.utc)
+        tz = _valid_tz(body.timezone)
+        if tz:
+            pref.timezone = tz
     elif pref is not None:
         pref.daily_edition_at = None
     await db.commit()
-    return await _state(db, user, pref)
+    confirmed = None
+    if body.enabled and _valid_tz(body.timezone):
+        await _remember_tz(user.id)
+        confirmed = True
+    return await _state(db, user, pref, tz_confirmed=confirmed)
 
 
 # ── 메일의 "매일판 끄기" 링크 ─────────────────────────────────────────────────

@@ -368,17 +368,11 @@ app.conf.beat_schedule = {
         "args": ["en"],
         "options": {"queue": "process"},
     },
-    # ── 매일판 (Pro, 본인이 켠 사람만 · worker/daily) — 주간판과 같은 시각, 주간판 받는 날엔 주간판 독자는 빠진다 ──
-    "daily-edition-send-ko": {
-        "task": "worker.tasks.send_daily_edition",
-        "schedule": crontab(minute=0, hour=22),  # 매일 22:00 UTC = 07:00 KST
-        "args": ["ko"],
-        "options": {"queue": "process"},
-    },
-    "daily-edition-send-en": {
-        "task": "worker.tasks.send_daily_edition",
-        "schedule": crontab(minute=0, hour=11),  # 매일 11:00 UTC (영국 정오·미 동부 07시)
-        "args": ["en"],
+    # ── 매일판 (Pro, 본인이 켠 사람만 · worker/daily) — 매시 정각에 돌며 그 사람 시간으로 아침 7시인 사람에게만 보낸다 ──
+    #   시간대를 모르는 사람은 11:00 UTC. 주간판이 같은 날 나가는 주간판 독자는 그날 빠진다 (worker/daily/send.py)
+    "daily-edition-send-due": {
+        "task": "worker.tasks.send_daily_edition_due",
+        "schedule": crontab(minute=0),
         "options": {"queue": "process"},
     },
     # ── Beat heartbeat ──

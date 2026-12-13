@@ -4,8 +4,9 @@ PRD(피벗 PRD 5·7·8장): 무료는 주간 영어 브리핑, 매일판은 Pro.
 팔로우한 나라 변화 + 정정 기록, 끝에 "You're caught up" 으로 끝이 있는 브리핑.
 
 설계
-- AI 를 쓰지 않는다. 주간판이 쓰는 전용 모델 무료 할당량(하루 20건 안팎)을 매일 나눠 쓸 수 없고,
-  제목은 이미 사건 묶음 표에 영어·한국어로 있다. 그래서 매일 같은 시각에 확실히 만들어진다.
+- 호를 만들 때는 AI 를 쓰지 않는다. 제목은 이미 사건 묶음 표에 영어·한국어로 있고, 8개 언어는
+  content_translations 에 쌓인 기계 번역을 붙인다. 그래서 매일 같은 시각에 확실히 만들어진다.
+  (번역이 아직 없는 제목만 보낼 때 send.py 가 그 언어 받는 사람이 있을 때 한 번 옮긴다.)
 - 숫자는 센 것만: 독립 출처 수, 확인됨 여부, 24시간 이슈 수. 0~100 점수(severity·kscore·긴장도 값)는
   순서를 정할 때만 안에서 쓰고 메일에는 싣지 않는다 (12/13 점수 숨김 확정).
 - "오늘 바뀐 것"은 독립 출처 3곳 이상만 (PRD "확인됨" 기준과 같은 문턱), 나라당 1건.
@@ -15,6 +16,7 @@ data 모양
   date            : 발행일 (YYYY-MM-DD, 발송 시각 UTC 기준)
   since, until    : 다룬 24시간 (ISO)
   stories[]       : 오늘 바뀐 것. cluster_id, cc, topic, n_sources, verified, last, en{headline}, ko{headline}
+                    (+ 기계 번역이 있으면 zh·es·ar·pt·fr·ja·ru·id{headline, mt: True})
   countries       : {cc: {n: 24시간 이슈 수, top: stories 와 같은 모양 | None}} — 팔로우 칸
   ranks           : {cc: {rank, rank_30d_ago, rank_change, direction}} — 팔로우 칸 (PR #21 없으면 {})
   corrections     : {en: [...], ko: [...]} — /corrections 항목 모양 (PR #22 없으면 빈 목록)
@@ -134,6 +136,44 @@ async def sale_banned_ids(db: AsyncSession, clusters: list) -> set:
     return banned
 
 
+def _hash(text: str | None) -> str:
+    # worker/translate_tasks.source_hash 와 같은 계산 (그 모듈은 Celery 앱을 불러와 여기선 직접 쓴다)
+    import hashlib
+    return hashlib.sha1((text or "").strip().encode("utf-8")).hexdigest()
+
+
+async def attach_translations(db: AsyncSession, items: list[dict]) -> int:
+    """8개 언어 제목을 content_translations(PR #32 기계 번역 저장소)에서 붙인다. 붙인 개수를 돌려준다.
+
+    지금 영어 제목과 같은 원문으로 옮긴 것(source_hash 일치)만 쓴다. 제목이 고쳐졌는데 옛 번역이 남아
+    다른 뜻으로 나가는 일을 막는다. 없는 언어는 그대로 두고, 보낼 때 send.py 가 필요한 것만 옮기거나 영어로 보낸다.
+    """
+    from worker.daily.i18n import EXTRA
+    try:
+        from backend.app.models.content_translation import ContentTranslation
+    except ImportError:
+        return 0
+    by_id: dict[str, list[dict]] = {}
+    for it in items:
+        if it and it.get("cluster_id"):
+            by_id.setdefault(it["cluster_id"], []).append(it)
+    if not by_id:
+        return 0
+    rows = (await db.execute(
+        select(ContentTranslation.entity_id, ContentTranslation.lang, ContentTranslation.text,
+               ContentTranslation.source_hash)
+        .where(ContentTranslation.entity_type == "cluster", ContentTranslation.field == "title",
+               ContentTranslation.lang.in_(EXTRA), ContentTranslation.entity_id.in_(list(by_id)))
+    )).all()
+    n = 0
+    for eid, lang, text, h in rows:
+        for it in by_id.get(eid, []):
+            if text and h == _hash(it["en"]["headline"]):
+                it[lang] = {"headline": text, "mt": True}
+                n += 1
+    return n
+
+
 async def build_daily(db: AsyncSession, now: datetime | None = None, *, corrections_fn=None, ranks_fn=None) -> dict:
     """오늘 호 데이터. corrections_fn·ranks_fn 은 테스트에서 바꿔 끼우는 자리 (기본은 extras.py)."""
     from backend.app.models.issue_cluster import IssueCluster
@@ -153,6 +193,11 @@ async def build_daily(db: AsyncSession, now: datetime | None = None, *, correcti
         logger.info("매일판: 판매 금지 출처 제목을 그대로 쓴 묶음 %d개 뺌", len(banned))
         clusters = [c for c in clusters if c.id not in banned]
     stories = [item(c) for c in pick_stories(clusters)]
+    countries = by_country(clusters)
+    try:
+        await attach_translations(db, stories + [e["top"] for e in countries.values() if e.get("top")])
+    except Exception:
+        logger.exception("매일판: 기계 번역 제목 붙이기 실패 — 8개 언어는 영어 제목으로 나간다")
 
     return {
         "date": now.date().isoformat(),
@@ -160,7 +205,7 @@ async def build_daily(db: AsyncSession, now: datetime | None = None, *, correcti
         "until": now.isoformat(),
         "generated_at": now.isoformat(),
         "stories": stories,
-        "countries": by_country(clusters),
+        "countries": countries,
         "ranks": await ranks_fn(db, now),
         "corrections": {lang: await corrections_fn(db, since, lang) for lang in ("en", "ko")},
         "status_reason": None if stories else "no_stories",

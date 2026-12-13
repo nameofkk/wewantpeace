@@ -5078,13 +5078,31 @@ def send_weekly_edition(self, lang: str, only: str | None = None, force: bool = 
     return run_async(_run())
 
 
+@app.task(bind=True, name="worker.tasks.send_daily_edition_due", queue="process", max_retries=0)
+def send_daily_edition_due(self, dry_run: bool = False):
+    """매일판(Pro) 정시 발송. 매시 정각에 돌며 그 사람 시간으로 아침 7시인 사람에게만 보낸다.
+
+    시간대를 모르는 사람은 11:00 UTC. 한 사람에게 하루 한 번(Redis daily:sent:u:{회원}:{현지 날짜}),
+    긴급 정지는 Redis daily:auto_send="0" (주간판 정지 토글 newsletter:auto_send 와는 따로).
+    """
+    _record_heartbeat("send_daily_edition_due")
+
+    async def _run():
+        from worker.daily.send import run_daily_due
+        async with AsyncSessionLocal() as db:
+            result = await run_daily_due(db, dry_run=dry_run)
+            await db.commit()
+        return result
+
+    return run_async(_run())
+
+
 @app.task(bind=True, name="worker.tasks.send_daily_edition", queue="process", max_retries=0)
 def send_daily_edition(self, lang: str, only: str | None = None, dry_run: bool = False):
-    """매일판(Pro) 발송. ko=매일 22:00 UTC(07:00 KST), en=매일 11:00 UTC.
+    """매일판 한 언어 판을 지금 바로 보낸다 (관리자 수동 발송·테스트용, 정시 발송은 send_daily_edition_due).
 
-    받는 사람은 매일판 받기를 직접 켠 Pro·Pro+ 회원뿐이다(worker/daily/send.py).
-    하루 한 번(Redis daily:sent:{날짜}:{언어}), 긴급 정지는 Redis daily:auto_send="0".
-    주간판 정지 토글(newsletter:auto_send)과는 따로 움직인다.
+    lang 은 10개 언어(en ko zh es ar pt fr ja ru id) 중 하나. 정시 발송과 같은 '사람마다 하루 한 번' 표시를 써서
+    오늘 이미 받은 사람은 건너뛴다. 긴급 정지는 Redis daily:auto_send="0".
     only=이메일 하나에만(관리자 테스트), dry_run=True 면 보내지 않고 몇 통인지만 센다.
     """
     _record_heartbeat("send_daily_edition")

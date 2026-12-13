@@ -3,15 +3,21 @@
 생김새는 주간판(worker/weekly/render.py)의 글자 체계·색·표 레이아웃을 그대로 따른다
 (영어 NYT The Morning, 한국어 뉴닉 실측). 매일판은 짧아야 해서 사진·지도·차트는 없다.
 끝에 "You're caught up" 으로 끝을 알려 준다 (PRD 7장 "끝이 있는 브리핑").
+
+언어는 서비스 10개 언어 전부(12/13 S8). 영어·한국어 문구는 아래 T, 나머지 8개는 i18n.py.
+아랍어는 오른쪽에서 왼쪽(dir="rtl"), 중국어·일본어는 띄어쓰기가 없어 word-break 를 normal 로 둔다.
 """
 from __future__ import annotations
 
 from datetime import datetime
 
+from worker.daily import i18n as I
 from worker.weekly.render import (
-    ACCENT, API, BODY, GRAY, INK, SANS_EN, SANS_KO, SITE, TYPE,
-    _bullets, _hair, _label, _row, country, esc,
+    ACCENT, API, BODY, GRAY, INK, SANS_EN, SITE, TYPE,
+    _hair, _label, _row, country, esc,
 )
+
+LANGS = ("en", "ko") + I.EXTRA
 
 T = {
     "en": {
@@ -58,7 +64,43 @@ T = {
     },
 }
 
+T.update(I.T_EXTRA)
+TYPES = {**TYPE, **I.type_extra(TYPE)}
+
 _WD_KO = ["월", "화", "수", "목", "금", "토", "일"]
+
+
+def cname(cc: str | None, lang: str) -> str:
+    """나라 이름. 영어·한국어는 주간판과 같은 표, 8개 언어는 Intl 이름(없으면 영어 이름)."""
+    if not cc:
+        return ""
+    if lang in ("en", "ko"):
+        return country(cc, lang)
+    return I.country_name(cc, lang) or country(cc, "en")
+
+
+def head(it: dict | None, lang: str) -> str:
+    """기사 제목. 그 언어 제목이 없으면 영어 제목."""
+    it = it or {}
+    return (it.get(lang) or it.get("en") or {}).get("headline", "")
+
+
+def is_mt(it: dict | None, lang: str) -> bool:
+    return bool(((it or {}).get(lang) or {}).get("mt"))
+
+
+def _wb(lang: str) -> str:
+    return "normal" if lang in I.CJK else "keep-all"
+
+
+def _bullets(items: list[str], ty: dict, lang: str) -> str:
+    """주간판 _bullets 와 같은 모양. 중국어·일본어만 줄바꿈 규칙이 다르다."""
+    fs, lh = ty["body"]
+    return "".join(
+        f'<table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>'
+        f'<td valign="top" style="width:18px;font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;color:{BODY};">•</td>'
+        f'<td style="font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;color:{BODY};padding-bottom:12px;word-break:{_wb(lang)};">{it}</td>'
+        f'</tr></table>' for it in items)
 
 
 def daily_story_url(cluster_id: str, date: str, lang: str) -> str:
@@ -70,6 +112,8 @@ def issue_date(date: str, lang: str) -> str:
     d = datetime.fromisoformat(date)
     if lang == "ko":
         return f"{d:%Y.%m.%d}. {_WD_KO[d.weekday()]}요일"
+    if lang in I.EXTRA:
+        return I.issue_date(date, lang)
     return f"{d:%A}, {d:%B} {d.day}, {d.year}"
 
 
@@ -100,8 +144,25 @@ def _corr_value(c: dict, key: str, lang: str) -> str:
     if field == "is_verified":
         return T[lang]["verified"] if v == "verified" else T[lang]["unverified"]
     if field == "country_code":
-        return country(v, lang) or v
+        return cname(v, lang) or v
     return v
+
+
+def _change(before: str, after: str, lang: str, *, html: bool = False) -> str:
+    """'고치기 전 → 고친 뒤'. 아랍어는 화살표 대신 '«전»에서 «후»로' 글로 쓴다.
+
+    오른쪽에서 왼쪽으로 읽는 글 속에 영어 제목이 섞이면 화살표가 어느 쪽을 가리킬지 글자 방향 규칙(bidi)에 따라
+    바뀐다. 글로 쓰면 어느 메일 앱에서도 뜻이 같다.
+    """
+    if lang in I.RTL:
+        # 영어 제목이 아랍어 글 속에서 «» 와 엉키지 않게 값마다 글자 방향을 따로 정한다
+        if html:
+            before = f'<span dir="auto" style="unicode-bidi:isolate;">{before}</span>'
+            after = f'<span dir="auto" style="unicode-bidi:isolate;">{after}</span>'
+        else:
+            before, after = f"\u2068{before}\u2069", f"\u2068{after}\u2069"
+        return f"من «{before}» إلى «{after}»"
+    return f"{before} → {after}"
 
 
 def correction_line(c: dict, lang: str) -> str:
@@ -109,10 +170,10 @@ def correction_line(c: dict, lang: str) -> str:
     t = T[lang]
     field = c.get("field") or ""
     label = t.get(f"f_{field}", t["f_title"])
-    where = country(c.get("country_code"), lang)
+    where = cname(c.get("country_code"), lang)
     head = f'<b style="color:{INK};">{esc(label)}{" · " + esc(where) if where else ""}:</b> '
     if c.get("before") and c.get("after"):
-        body = f'{esc(_corr_value(c, "before", lang))} → {esc(_corr_value(c, "after", lang))}'
+        body = _change(esc(_corr_value(c, "before", lang)), esc(_corr_value(c, "after", lang)), lang, html=True)
     else:
         body = esc(c.get("title") or "")
     if c.get("issue_id"):
@@ -124,7 +185,7 @@ def correction_text(c: dict, lang: str) -> str:
     t = T[lang]
     label = t.get(f"f_{c.get('field') or ''}", t["f_title"])
     if c.get("before") and c.get("after"):
-        return f"{label}: {_corr_value(c, 'before', lang)} → {_corr_value(c, 'after', lang)}"
+        return f"{label}: {_change(_corr_value(c, 'before', lang), _corr_value(c, 'after', lang), lang)}"
     return f"{label}: {c.get('title') or ''}"
 
 
@@ -136,21 +197,29 @@ def moves_lines(moves: dict | None, lang: str) -> list[str]:
     out = []
     for direction in ("worse", "ease"):
         for m in moves.get(direction) or []:
-            out.append(f'<b style="color:{INK};">{esc(t[direction])} · {esc(country(m["cc"], lang))}:</b> '
+            out.append(f'<b style="color:{INK};">{esc(t[direction])} · {esc(cname(m["cc"], lang))}:</b> '
                        f'{esc(rank_line(m, lang, direction=False))}')
     return out
 
 
 def render_daily(data: dict, lang: str, *, follow: list[str] | None = None,
                  unsubscribe_url: str | None = None, settings_url: str | None = None) -> dict:
-    """{subject, preheader, html, text}. follow=이 사람이 팔로우한 나라 (없으면 칸 생략)."""
+    """{subject, preheader, html, text}. follow=이 사람이 팔로우한 나라 (없으면 칸 생략).
+
+    lang 은 10개 언어 중 하나. 그 언어 기사 제목이 없으면 영어 제목, 정정 목록이 없으면 영어 목록을 쓴다.
+    """
+    if lang not in LANGS:
+        lang = "en"
     t = T[lang]
-    ty = TYPE[lang]
+    ty = TYPES[lang]
     pad = ty["pad"]
     date = data["date"]
     stories = data.get("stories") or []
-    sans = SANS_EN if lang == "en" else SANS_KO
+    sans = ty["label"]
     fs, lh = ty["body"]
+    wb = _wb(lang)
+    rtl = lang in I.RTL
+    used = list(stories)   # 기계 번역 표시를 붙일지 볼 기사들
 
     mast = (_hair() +
             f'<div style="text-align:center;padding:18px 0 4px;font-family:{SANS_EN};font-size:12px;line-height:16px;'
@@ -160,18 +229,18 @@ def render_daily(data: dict, lang: str, *, follow: list[str] | None = None,
             f'<div style="text-align:center;padding:8px 0 16px;font-family:{ty["font"]};font-size:12px;line-height:16px;color:{BODY};">'
             f'{esc(issue_date(date, lang))}</div>' + _hair())
     intro = (f'<p style="margin:16px 0 0;font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;color:{BODY};'
-             f'word-break:keep-all;">{esc(t["intro"])}</p>')
+             f'word-break:{wb};">{esc(t["intro"])}</p>')
 
     # 오늘 바뀐 것 — 번호 + 제목 링크 + 나라 · 출처 수 · 확인 라벨
     rows = []
     for k, s in enumerate(stories, 1):
         u = daily_story_url(s["cluster_id"], date, lang)
-        meta = " · ".join(x for x in (country(s.get("cc"), lang), source_label(s, lang)) if x)
+        meta = " · ".join(x for x in (cname(s.get("cc"), lang), source_label(s, lang)) if x)
         rows.append(
             f'<tr><td valign="top" style="width:26px;font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;'
             f'color:{ACCENT};font-weight:700;">{k}.</td>'
-            f'<td style="font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;color:{INK};padding-bottom:14px;word-break:keep-all;">'
-            f'<a href="{esc(u)}" style="color:{INK};text-decoration:none;font-weight:700;">{esc(s[lang]["headline"])}</a>'
+            f'<td style="font-family:{ty["font"]};font-size:{fs}px;line-height:{lh}px;color:{INK};padding-bottom:14px;word-break:{wb};">'
+            f'<a href="{esc(u)}" style="color:{INK};text-decoration:none;font-weight:700;">{esc(head(s, lang))}</a>'
             f'<br><span style="font-family:{ty["label"]};font-size:13px;line-height:19px;color:{GRAY};">{esc(meta)}</span></td></tr>')
     today = (_label(t["today"], ty, lang) + '<div style="height:10px;"></div>'
              f'<table role="presentation" cellpadding="0" cellspacing="0" width="100%">{"".join(rows)}</table>')
@@ -182,24 +251,26 @@ def render_daily(data: dict, lang: str, *, follow: list[str] | None = None,
         lines = []
         for cc in follow:
             entry = (data.get("countries") or {}).get(cc)
-            line = f'<b style="color:{INK};">{esc(country(cc, lang))}</b>'
+            line = f'<b style="color:{INK};">{esc(cname(cc, lang))}</b>'
             rl = rank_line((data.get("ranks") or {}).get(cc), lang)
             if rl:
                 line += f' <span style="color:{GRAY};font-size:13px;">({esc(rl)})</span>'
             if entry and entry.get("top"):
                 top = entry["top"]
+                used.append(top)
                 u = daily_story_url(top["cluster_id"], date, lang)
                 n_line = t["n_today"].format(n=entry["n"]) if entry["n"] > 1 else t["n_today1"]
-                line += (f'<br><a href="{esc(u)}" style="color:{BODY};text-decoration:underline;">{esc(top[lang]["headline"])}</a>'
+                line += (f'<br><a href="{esc(u)}" style="color:{BODY};text-decoration:underline;">{esc(head(top, lang))}</a>'
                          f' <span style="color:{GRAY};font-size:13px;">· {esc(source_label(top, lang))} · {esc(n_line)}</span>')
             else:
                 line += f'<br><span style="color:{GRAY};">{esc(t["quiet"])}</span>'
             lines.append(line)
-        yours = _label(t["yours"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(lines, ty)
+        yours = _label(t["yours"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(lines, ty, lang)
 
-    corrections = (data.get("corrections") or {}).get(lang) or []
+    corr_all = data.get("corrections") or {}
+    corrections = corr_all.get(lang) if lang in corr_all else corr_all.get("en") or []
     corr = (_label(t["corr"], ty, lang) + '<div style="height:10px;"></div>'
-            + _bullets([correction_line(c, lang) for c in corrections], ty)) if corrections else ""
+            + _bullets([correction_line(c, lang) for c in corrections], ty, lang)) if corrections else ""
 
     done = (f'<p style="margin:0;font-family:{ty["font"]};font-size:{fs + 1}px;line-height:{lh}px;color:{INK};font-weight:700;">'
             f'{esc(t["done"])}</p>'
@@ -210,13 +281,15 @@ def render_daily(data: dict, lang: str, *, follow: list[str] | None = None,
         links.append(f'<a href="{esc(settings_url)}" style="color:{GRAY};">{esc(t["settings"])}</a>')
     if unsubscribe_url:
         links.append(f'<a href="{esc(unsubscribe_url)}" style="color:{GRAY};">{esc(t["unsub"])}</a>')
+    mt = t.get("mt_note") if any(is_mt(it, lang) for it in used) else ""
     footer = (f'<div style="font-family:{sans};font-size:12px;line-height:19px;color:{GRAY};">'
-              f'<b style="color:{BODY};">{esc(t["how"])}</b> {esc(t["how_body"])}<br><br>{esc(t["why_get"])} '
+              f'<b style="color:{BODY};">{esc(t["how"])}</b> {esc(t["how_body"])}'
+              f'{"<br><br>" + esc(mt) if mt else ""}<br><br>{esc(t["why_get"])} '
               f'{" · ".join(links)}<br>WeWantPeace · Seoul, South Korea</div>')
 
-    first = stories[0][lang]["headline"] if stories else t["title"]
+    first = head(stories[0], lang) if stories else t["title"]
     subject = first if len(first) <= 70 else first[:69].rstrip() + "…"
-    preheader = " · ".join(s[lang]["headline"] for s in stories[1:3]) or t["intro"]
+    preheader = " · ".join(head(s, lang) for s in stories[1:3]) or t["intro"]
 
     body_rows = [
         _row(mast, pad, 14),
@@ -227,32 +300,35 @@ def render_daily(data: dict, lang: str, *, follow: list[str] | None = None,
         _row(_hair() + '<div style="height:18px;"></div>' + done, pad, 0, 24),
         f'<tr><td style="padding:18px {pad}px 28px;background:#F4F4F4;">{footer}</td></tr>',
     ]
+    d = ' dir="rtl"' if rtl else ""
     html = f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"{d}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
 <title>{esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#FFFFFF;">
+<body{d} style="margin:0;padding:0;background:#FFFFFF;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">{esc(preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
+<table role="presentation"{d} width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
 <tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
+<table role="presentation"{d} width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;">
 {''.join(r for r in body_rows if r)}
 </table></td></tr></table></body></html>"""
 
     text = [f'{t["title"]} · {issue_date(date, lang)}', "", t["intro"], "", t["today"]]
     for k, s in enumerate(stories, 1):
-        text += [f'{k}. {s[lang]["headline"]}', f'   {source_label(s, lang)}',
+        text += [f'{k}. {head(s, lang)}', f'   {source_label(s, lang)}',
                  f'   {daily_story_url(s["cluster_id"], date, lang)}']
     if follow:
         text += ["", t["yours"]]
         for cc in follow:
             entry = (data.get("countries") or {}).get(cc)
             rl = rank_line((data.get("ranks") or {}).get(cc), lang)
-            text.append(f'- {country(cc, lang)}' + (f' ({rl})' if rl else ""))
-            text.append(f'  {entry["top"][lang]["headline"]}' if entry and entry.get("top") else f'  {t["quiet"]}')
+            text.append(f'- {cname(cc, lang)}' + (f' ({rl})' if rl else ""))
+            text.append(f'  {head(entry["top"], lang)}' if entry and entry.get("top") else f'  {t["quiet"]}')
     if corrections:
         text += ["", t["corr"]] + [f"- {correction_text(c, lang)}" for c in corrections]
     text += ["", t["done"], t["next"]]
+    if mt:
+        text += ["", mt]
     if unsubscribe_url:
         text += ["", f'{t["unsub"]}: {unsubscribe_url}']
     return {"subject": subject, "preheader": preheader, "html": html, "text": "\n".join(text)}

@@ -199,6 +199,21 @@ export interface DailyEdition {
   eligible: boolean;
   since: string | null;
   follow_count: number;
+  /** 보낼 때 쓰는 시간대. 모르면 "UTC" (그때는 11:00 UTC 에 보낸다) */
+  timezone?: string;
+  /** 그 시간대로 몇 시에 받는지 (알면 7, 모르면 11) */
+  local_hour?: number;
+  timezone_known?: boolean;
 }
+/** 기기 시간대 (예: "Europe/Paris"). 못 읽으면 undefined */
+const deviceTz = (): string | undefined => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+};
 export const getDaily = () => req<DailyEdition>("/me/daily-edition", { auth: true });
-export const putDaily = (enabled: boolean) => req<DailyEdition>("/me/daily-edition", { method: "PUT", auth: true, body: { enabled } });
+/** 켤 때 기기 시간대를 같이 보낸다: 매일판은 그 시간으로 아침 7시에 나간다 (12/13 S8) */
+export const putDaily = (enabled: boolean) =>
+  req<DailyEdition>("/me/daily-edition", { method: "PUT", auth: true, body: enabled ? { enabled, timezone: deviceTz() } : { enabled } });

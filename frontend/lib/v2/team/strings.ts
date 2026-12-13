@@ -79,7 +79,7 @@ const S = {
   fix_open: { ko: "소식 열기", en: "Open the story" },
 
   // ── #29 매일판 ──
-  daily_on: { ko: "매일판을 켰습니다. 매일 아침 메일로 보냅니다.", en: "Daily edition on. It arrives by email every morning." },
+  daily_on: { ko: "매일판을 켰습니다. 매일 아침 7시(내 시간)에 메일로 보냅니다.", en: "Daily edition on. It arrives by email at 7 a.m. your time." },
   daily_off: { ko: "매일판을 껐습니다.", en: "Daily edition off." },
   daily_pro: { ko: "매일판은 Pro부터 받을 수 있습니다.", en: "Daily email editions are part of Pro." },
   daily_noemail: { ko: "이 계정에는 메일 주소가 없어 매일판을 보낼 수 없습니다.", en: "This account has no email address, so we cannot send the daily edition." },
