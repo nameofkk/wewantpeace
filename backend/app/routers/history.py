@@ -28,6 +28,7 @@ from backend.app.models.user import User
 from backend.app.services.cause_relevance import HIDE, assess_cluster
 from backend.app.services.geo_safety import blur_point
 from backend.app.services.severity_level import level_of
+from backend.app.services.source_terms import display_terms
 
 router = APIRouter(prefix="/history", tags=["history"])
 
@@ -38,6 +39,7 @@ PLAN_DAYS = {7: "free", 30: "pro", 90: "pro_plus"}
 class OutletOut(BaseModel):
     name: str
     url: Optional[str] = None
+    terms: Optional[dict] = None   # 출처 약관 표시 조건 (services/source_terms.display_terms)
 
 
 class HistoryStory(BaseModel):
@@ -88,7 +90,8 @@ def story_out(a: StoryArchive) -> HistoryStory:
         level=level_of(a),
         is_verified=bool(a.is_verified),
         independent_sources=a.independent_sources or 0,
-        outlets=[OutletOut(**o) for o in (a.outlets or []) if isinstance(o, dict) and o.get("name")],
+        outlets=[OutletOut(name=o["name"], url=o.get("url"), terms=display_terms(o.get("url")))
+                 for o in (a.outlets or []) if isinstance(o, dict) and o.get("name")],
         first_event_at=_aware(a.first_event_at).isoformat(),
         last_event_at=last.isoformat(),
     )

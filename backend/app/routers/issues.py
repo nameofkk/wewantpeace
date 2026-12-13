@@ -25,6 +25,7 @@ from backend.app.models.cluster_change_log import ClusterChangeLog
 from backend.app.services.geo_safety import blur_point
 from backend.app.services.cause_relevance import assess_cluster
 from backend.app.services.severity_level import level_of
+from backend.app.services.source_terms import display_terms
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -90,6 +91,9 @@ class EventOut(BaseModel):
     source_name: Optional[str] = None   # 출처 채널/매체명
     source_url: Optional[str] = None    # 원문 링크 (RSS: 기사 URL, Telegram: t.me 링크)
     image_url: Optional[str] = None     # 기사 사진 — 링크 미리보기(OG) 배경 후보
+    # 출처 약관 표시 조건 (services/source_terms.display_terms). 표에 없는 출처면 None.
+    # 예: RFE/RL 은 {"excerpt": true, "translated_from": "fa", ...} → 화면이 "발췌 · 번역" 표시와 원문 링크를 단다
+    terms: Optional[dict] = None
     event_time: str
     country_code: Optional[str]
     entity_anchor: Optional[str]
@@ -178,6 +182,8 @@ def _event_to_out(
                      else None) or (sc.display_name if sc else None),
         source_url=_build_source_url(raw, sc),
         image_url=getattr(e, "image_url", None),
+        terms=display_terms(_build_source_url(raw, sc), sc.feed_url if sc else None,
+                            lang=raw.lang if raw is not None else None),
         event_time=e.event_time.isoformat(),
         country_code=e.country_code,
         entity_anchor=e.entity_anchor,

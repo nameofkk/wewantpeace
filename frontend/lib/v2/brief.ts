@@ -33,6 +33,8 @@ const TXT = {
   fix: { en: "Corrected {hm} UTC: the {what} was fixed after review.", ko: "{hm} UTC 정정: 검토 후 {what}을(를) 고쳤습니다.", zh: "{hm} UTC 更正：经核查后修改了{what}。", ja: "{hm} UTC 訂正：確認のうえ{what}を修正しました。", es: "Corregido a las {hm} UTC tras revisión: {what}.", pt: "Corrigido às {hm} UTC após revisão: {what}.", fr: "Corrigé à {hm} UTC après vérification\u00a0: {what}.", ru: "Исправлено в {hm} UTC после проверки: {what}.", ar: "تصحيح {hm} UTC: صُحّح {what} بعد المراجعة.", id: "Dikoreksi {hm} UTC: {what} diperbaiki setelah ditinjau." },
   fixTk: { en: "{what} corrected", ko: "{what} 정정", zh: "{what}已更正", ja: "{what}を訂正", es: "{What}: corregido", pt: "{What}: corrigido", fr: "{What}\u00a0: corrigé", ru: "{What}: исправлено", ar: "تصحيح {what}", id: "{What} dikoreksi" },
   fixLine: { en: "{place}: {title}. The {what} was corrected after review.", ko: "{place}: {title}. {what} 정정.", zh: "{place}：{title}。经核查后更正了{what}。", ja: "{place}：{title}。確認のうえ{what}を訂正しました。", es: "{place}: {title}. Corregido tras revisión: {what}.", pt: "{place}: {title}. Corrigido após revisão: {what}.", fr: "{place}\u00a0: {title}. Corrigé après vérification\u00a0: {what}.", ru: "{place}: {title}. Исправлено после проверки: {what}.", ar: "{place}: {title}. صُحّح {what} بعد المراجعة.", id: "{place}: {title}. {What} dikoreksi setelah ditinjau." },
+  excerpt: { en: "excerpt", ko: "발췌", zh: "摘录", ja: "抜粋", es: "extracto", pt: "excerto", fr: "extrait", ru: "отрывок", ar: "مقتطف", id: "kutipan" },
+  translated: { en: "translated from {lang}", ko: "번역 · 원문 {lang}", zh: "译自{lang}", ja: "{lang}から翻訳", es: "traducido del {lang}", pt: "traduzido do {lang}", fr: "traduit du {lang}", ru: "перевод с языка: {lang}", ar: "مترجم من {lang}", id: "diterjemahkan dari bahasa {lang}" },
   pass: { en: "about {n} min", ko: "약 {n}분", zh: "约 {n} 分钟", ja: "約{n}分", es: "unos {n} min", pt: "cerca de {n} min", fr: "environ {n} min", ru: "около {n} мин", ar: "نحو {n} دقيقة", id: "sekitar {n} mnt" },
 } satisfies Record<string, L10n>;
 
@@ -66,6 +68,8 @@ interface EventOut {
   source_name: string | null;
   source_url: string | null;
   event_time: string;
+  /** 출처 약관 표시 조건 (서버 services/source_terms.display_terms). 표에 없는 출처면 null */
+  terms?: { id: string; excerpt: boolean; translated_from: string | null; link_required: boolean; paid_ok: boolean } | null;
 }
 
 interface ChangeLogOut {
@@ -92,7 +96,8 @@ interface NoticeOut {
   created_at: string;
 }
 
-export interface V2Outlet { n: string; t: string; u: string; tier: string; h: string }
+/** x: 이 매체 제목을 보여 줄 때 "발췌" 표시가 필요(RFE/RL 등), tl: 기계 번역한 제목이면 원문 언어 코드 */
+export interface V2Outlet { n: string; t: string; u: string; tier: string; h: string; x?: boolean; tl?: string }
 
 export interface V2Story {
   id: string; cc: string; place: string; region: string; lb: string; loc: string;
@@ -202,7 +207,10 @@ function outletsOf(events: EventOut[], lang: Lang): V2Outlet[] {
   for (const e of asc) {
     const name = (e.source_name || "").trim();
     if (!name || !e.source_url || seen.has(name)) continue;
-    seen.set(name, { n: name, t: e.event_time, u: e.source_url, tier: e.source_tier || "C", h: titleOf(e, lang) });
+    const o: V2Outlet = { n: name, t: e.event_time, u: e.source_url, tier: e.source_tier || "C", h: titleOf(e, lang) };
+    if (e.terms?.excerpt) o.x = true;
+    if (e.terms?.translated_from) o.tl = e.terms.translated_from;
+    seen.set(name, o);
   }
   return [...seen.values()];
 }
@@ -214,10 +222,29 @@ function whyOf(h: string, outlets: V2Outlet[], lang: Lang): string {
   const named = outlets.filter((o) => o.h && o.h !== h);
   // 영어 화면에는 한국어 매체의 한국어 제목을 쓰지 않는다
   const other = lang === "ko" ? named : named.filter((o) => !HANGUL.test(o.h));
-  const best = other.find((o) => o.tier === "A") || other[other.length - 1];
+  // 발췌 표시가 필요한 매체(RFE/RL 등, 약관)는 다른 매체가 없을 때만 고르고, 고르면 표시를 붙인다
+  const free = other.filter((o) => !o.x);
+  const pool = free.length ? free : other;
+  const best = pool.find((o) => o.tier === "A") || pool[pool.length - 1];
   if (!best && named.length) return named.length === 1 ? pick(TXT.others1, lang) : fill(pick(TXT.othersN, lang), { n: named.length });
   if (!best) return pick(TXT.waiting, lang);
-  return `${best.n}: “${shorten(best.h, 140)}”`;
+  return `${best.n}${termsNote(best, lang)}: “${shorten(best.h, 140)}”`;
+}
+
+/** 약관 표시: " (발췌, 번역 · 원문 페르시아어)" 처럼. 필요 없으면 빈 문자열 */
+export function termsNote(o: V2Outlet, lang: Lang): string {
+  const bits: string[] = [];
+  if (o.x) bits.push(pick(TXT.excerpt, lang));
+  if (o.tl) {
+    let name = o.tl;
+    try {
+      name = new Intl.DisplayNames([lang], { type: "language" }).of(o.tl) || o.tl;
+    } catch {
+      /* 언어 이름을 못 구하면 코드 그대로 */
+    }
+    bits.push(fill(pick(TXT.translated, lang), { lang: name }));
+  }
+  return bits.length ? ` (${bits.join(", ")})` : "";
 }
 
 const HEADLINE: L10n = { en: "headline", ko: "제목", zh: "标题", ja: "見出し", es: "titular", pt: "manchete", fr: "titre", ru: "заголовок", ar: "العنوان", id: "judul" };

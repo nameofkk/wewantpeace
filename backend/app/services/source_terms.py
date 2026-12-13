@@ -224,6 +224,46 @@ def apply_collect_rules(feed_url: str | None, title: str, text: str) -> str:
     return text
 
 
+def sale_banned(*urls: str | None) -> bool:
+    """주소 중 하나라도 '판매 금지' 출처(free_text_required)면 True.
+
+    유료 전용 자리(Pro 매일판 메일 등)에는 이런 출처의 제목·발췌를 싣지 않고 출처 이름과 링크만 둔다.
+    """
+    for url in urls:
+        t = terms_for_url(url)
+        if t is not None and t.free_text_required:
+            return True
+    return False
+
+
+def display_terms(*urls: str | None, lang: str | None = None) -> dict | None:
+    """기사 한 건을 화면·메일에 보일 때 붙일 표시 조건 (12/13 전수 검토 S9).
+
+    urls: 기사 주소, 피드 주소 순으로 넘기면 먼저 맞는 것을 쓴다. lang: 원문 언어 코드(raw_events.lang).
+    표에 없는 출처면 None. 돌려주는 값:
+      id, credit, terms_url,
+      excerpt: 제목·요약 옆에 "발췌(Excerpt)" 표시를 달 것
+      translated_from: 기계 번역한 글이면 원문 언어 코드("fa" 등), 아니면 None. "번역 · 원문 {언어}" 표시
+      link_required: 원문 링크를 같은 자리에 둘 것
+      photos_allowed: 기사 사진을 써도 되는지
+      paid_ok: 유료 전용 자리에 제목·발췌를 실어도 되는지 (False 면 이름과 링크만)
+    """
+    t = next((x for x in (terms_for_url(u) for u in urls) if x is not None), None)
+    if t is None:
+        return None
+    code = (lang or "").split("-")[0].lower()
+    return {
+        "id": t.id,
+        "credit": t.credit,
+        "terms_url": t.terms_url,
+        "excerpt": t.label_excerpt,
+        "translated_from": code if t.label_translation and code and code not in ("en", "unknown") else None,
+        "link_required": t.link_required,
+        "photos_allowed": t.photos_allowed,
+        "paid_ok": not t.free_text_required,
+    }
+
+
 def all_terms() -> dict:
     return {
         "checked_at": CHECKED_AT,

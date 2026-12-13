@@ -98,6 +98,42 @@ def by_country(clusters: list) -> dict:
     return out
 
 
+def _norm_title(t: str | None) -> str:
+    return " ".join((t or "").lower().split())
+
+
+async def sale_banned_ids(db: AsyncSession, clusters: list) -> set:
+    """제목이 '판매 금지' 출처(RFE/RL·Eurasianet 등) 기사 제목을 그대로 쓴 묶음 id (12/13 전수 검토 S9).
+
+    매일판은 Pro 전용(유료)이라 이런 출처의 제목·발췌를 실을 수 없다(services/source_terms.py free_text_required).
+    묶음 제목은 보통 AI 가 여러 기사로 새로 쓴 우리 글이지만, AI 제목이 실패하면 첫 기사 제목을 그대로 쓴다.
+    그 첫 기사가 판매 금지 출처면 그 묶음은 매일판에서 뺀다.
+    """
+    from backend.app.models.issue_cluster import ClusterEvent
+    from backend.app.models.normalized_event import NormalizedEvent
+    from backend.app.models.raw_event import RawEvent
+    from backend.app.models.source_channel import SourceChannel
+    from backend.app.services.source_terms import sale_banned
+
+    titles = {c.id: _norm_title(c.title) for c in clusters}
+    if not titles:
+        return set()
+    rows = (await db.execute(
+        select(ClusterEvent.cluster_id, NormalizedEvent.title, RawEvent.raw_metadata, SourceChannel.feed_url)
+        .join(NormalizedEvent, NormalizedEvent.id == ClusterEvent.event_id)
+        .outerjoin(RawEvent, RawEvent.id == NormalizedEvent.raw_event_id)
+        .outerjoin(SourceChannel, SourceChannel.id == RawEvent.source_channel_id)
+        .where(ClusterEvent.cluster_id.in_(list(titles)))
+    )).all()
+    banned = set()
+    for cid, title, meta, feed in rows:
+        if cid in banned or _norm_title(title) != titles.get(cid):
+            continue
+        if sale_banned((meta or {}).get("link"), feed):
+            banned.add(cid)
+    return banned
+
+
 async def build_daily(db: AsyncSession, now: datetime | None = None, *, corrections_fn=None, ranks_fn=None) -> dict:
     """오늘 호 데이터. corrections_fn·ranks_fn 은 테스트에서 바꿔 끼우는 자리 (기본은 extras.py)."""
     from backend.app.models.issue_cluster import IssueCluster
@@ -112,6 +148,10 @@ async def build_daily(db: AsyncSession, now: datetime | None = None, *, correcti
         select(IssueCluster).where(IssueCluster.last_event_at >= since, *_public(IssueCluster))
         .order_by(IssueCluster.last_event_at.desc()).limit(MAX_SCAN)
     )).scalars())
+    banned = await sale_banned_ids(db, clusters)
+    if banned:
+        logger.info("매일판: 판매 금지 출처 제목을 그대로 쓴 묶음 %d개 뺌", len(banned))
+        clusters = [c for c in clusters if c.id not in banned]
     stories = [item(c) for c in pick_stories(clusters)]
 
     return {
