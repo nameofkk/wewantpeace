@@ -1,9 +1,9 @@
-# 지도 레이어 데이터 API (야간 조명 · 피해 지도 · 난민 통계 · 분쟁 공역 경고)
+# 지도 레이어 데이터 API (야간 조명 · 피해 지도 · 난민 통계·경로 · 분쟁 공역 경고 · 큰 불 · 인터넷 끊김)
 
 화면(지구본·2D 지도)에 새 레이어를 얹을 때 쓰는 서버 API 명세다.
 서버는 데이터와 출처 표기만 준다. 어떻게 그릴지는 디자인 세션이 정하고, 화면에 넣기 전에 사용자에게 시안을 먼저 보여 준다.
 
-- 모든 엔드포인트는 로그인 없이 열려 있다(요금제 제한 없음). Pro 전용으로 하려면 화면에서 막거나, 라우터에 `plan_required("pro")` 한 줄을 넣으면 된다.
+- 대부분 로그인 없이 열려 있다. **큰 불(`/layers/fires`)과 인터넷 끊김(`/layers/outages`)만 Pro 전용**이다. 기존 `/signals/firms`·`/signals/outage` 가 이미 Pro 전용이라 같은 데이터를 무료로 풀지 않으려고 맞췄다. 로그인 안 하면 `401`, Free 플랜이면 `403` 과 `{"detail": {"code": "PLAN_REQUIRED", ...}}`. 레이어 목록의 `plan` 값으로 미리 알 수 있다.
 - 좌표는 전부 WGS84 경위도. 점은 `lat`/`lon`, 면은 GeoJSON(`[경도, 위도]` 순서), 위성 사진은 이미지 주소 또는 타일 주소 템플릿.
 - 서버는 원본 사이트 응답을 Redis에 캐시한다. 원본이 잠깐 죽으면 마지막으로 받은 값을 `stale: true` 로 돌려준다.
 - 약관 원문은 2026-12-13에 직접 읽고 확인했다(맨 아래 "확인한 원문").
@@ -35,6 +35,12 @@
 
 원본을 처음부터 못 받으면(캐시도 없음) `503` 과 `{"detail": "..."}` 를 준다.
 
+제공처 허락을 받기 전이라 운영에서 꺼 둔 레이어(지금은 인터넷 끊김)는 `503` 과 아래를 준다. 레이어 목록에서도 `available: false` 로 나오니 켜기 버튼을 숨기면 된다.
+
+```json
+{"detail": {"code": "SOURCE_PERMISSION_PENDING", "source": "IODA", "message": "데이터 제공처의 이용 허락을 받는 중이라 아직 열지 않았어요."}}
+```
+
 ## GET /layers
 
 레이어 목록. 레이어 켜기/끄기 패널을 만들 때 쓴다.
@@ -48,21 +54,28 @@
       "title": {"ko": "야간 조명", "en": "Night lights"},
       "summary": {"ko": "밤 위성 사진. 불빛이 사라진 곳은 정전일 수 있어요.", "en": "Night satellite imagery. Lights that vanish can mean a blackout."},
       "update": "daily",
+      "plan": "free",
+      "available": true,
       "endpoint": "/layers/night-lights",
       "attribution": { }
     },
-    {"id": "damage-maps", "kind": "polygon", "update": "hourly", "endpoint": "/layers/damage-maps"},
-    {"id": "displacement", "kind": "country-value", "update": "twice-yearly", "endpoint": "/layers/displacement"},
-    {"id": "airspace-warnings", "kind": "country-value", "update": "as-issued", "endpoint": "/layers/airspace-warnings"}
+    {"id": "damage-maps", "kind": "polygon", "update": "hourly", "plan": "free", "endpoint": "/layers/damage-maps"},
+    {"id": "displacement", "kind": "country-value", "update": "twice-yearly", "plan": "free", "endpoint": "/layers/displacement"},
+    {"id": "displacement-flows", "kind": "flow", "update": "twice-yearly", "plan": "free", "endpoint": "/layers/displacement/flows"},
+    {"id": "airspace-warnings", "kind": "country-value", "update": "as-issued", "plan": "free", "endpoint": "/layers/airspace-warnings"},
+    {"id": "fires", "kind": "point", "update": "30min", "plan": "pro", "endpoint": "/layers/fires"},
+    {"id": "outages", "kind": "country-value", "update": "15min", "plan": "pro", "available": false,
+     "unavailable_reason": "source_permission_pending", "endpoint": "/layers/outages"}
   ],
   "existing": [
-    {"id": "firms", "endpoint": "/signals/firms", "note": "위성 열점(산불·화재), Pro 전용, 이미 있음"},
-    {"id": "outage", "endpoint": "/signals/outage", "note": "인터넷 단절(IODA), Pro 전용, 이미 있음"}
+    {"id": "firms", "endpoint": "/signals/firms", "note": "위성 열점 점 하나하나(산불·화재), Pro 전용, 이미 있음"},
+    {"id": "outage", "endpoint": "/signals/outage", "note": "인터넷 단절 알림(IODA, 16개 나라), Pro 전용, 이미 있음"}
   ]
 }
 ```
 
-`kind` 값: `raster`(위성 사진을 덮음), `polygon`(구역 경계선·점·선), `country-value`(나라마다 숫자 하나).
+- `kind` 값: `raster`(위성 사진을 덮음), `polygon`(구역 경계선·점·선), `country-value`(나라마다 숫자 하나), `flow`(나라에서 나라로 잇는 선), `point`(점 하나에 크기 값).
+- `plan`: `free` 또는 `pro`. `available: false` 면 서버가 아직 열지 않은 레이어다(`unavailable_reason` 참고). 개발 PC에서는 인터넷 끊김도 `true` 로 나온다.
 
 ---
 
@@ -323,6 +336,63 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 - `lat`/`lon` 은 나라 대표 좌표(우리 서버 표, 없으면 `null`). 지구본에 나라 경계 데이터가 없으면 이 좌표에 크기가 다른 원을 그리면 된다. 나라 경계로 색칠하려면 `iso2`/`iso3` 로 맞춘다.
 - UNHCR이 1년에 두 번(연말 기준, 연중 기준) 갱신한다. 그해 숫자는 갱신 때마다 바뀐다.
 - `view=asylum` 일 때 `idps` 는 그 나라 안의 국내 피란민이다.
+- 출신 미상(`UNK`)·무국적(`XXA`) 묶음은 나라가 아니라서 목록에서 뺀다.
+
+---
+
+## 3-2. 난민 경로: 어디서 어디로 (UNHCR)
+
+디자인 요청: "난민은 어디서 어디로 경로 데이터". UNHCR 원본은 **출신국 x 지금 머무는 나라** 짝마다 연말 기준 인원을 준다. 실제로 지나간 길(경유지·날짜)은 없다. 그래서 선은 "출신국 대표 좌표 → 머무는 나라 대표 좌표" 직선(또는 지구본 위 호)으로 그리면 된다.
+
+### GET /layers/displacement/flows
+
+| 파라미터 | 기본값 | 뜻 |
+|---|---|---|
+| `year` | 데이터가 있는 가장 최근 해 | 연도 |
+| `country` | 없음(전 세계) | ISO 두 글자(`SD`) 또는 세 글자(`SDN`). 이 나라와 관련된 선만 |
+| `direction` | `both` | `country` 가 있을 때만 씀. `out` = 그 나라를 **떠난** 사람의 선, `in` = 그 나라가 **받아 준** 사람의 선 |
+| `limit` | 100 | 큰 순으로 몇 개까지(1~500) |
+| `min_people` | 1000 | 이보다 적은 짝은 뺌(100 이상) |
+
+```json
+{
+  "layer": "displacement-flows",
+  "attribution": {"text": "UNHCR Refugee Population Statistics Database", "terms_url": "..."},
+  "data": {
+    "year": 2026,
+    "country": null,
+    "direction": "all",
+    "min_people": 1000,
+    "total_flows": 875,
+    "shown": 100,
+    "people_in_shown": 34702458,
+    "max_total": 2844488,
+    "fields": {
+      "refugees": {"ko": "난민", "en": "Refugees"},
+      "asylum_seekers": {"ko": "망명 신청자", "en": "Asylum-seekers"},
+      "other_protection": {"ko": "기타 국제 보호 필요", "en": "Other people in need of international protection"},
+      "total": {"ko": "합계(국경을 넘은 사람)", "en": "Total (crossed a border)"}
+    },
+    "flows": [
+      {
+        "rank": 1,
+        "from": {"iso2": "VE", "iso3": "VEN", "name": "Venezuela (Bolivarian Republic of)", "lat": 8.0, "lon": -66.0},
+        "to": {"iso2": "CO", "iso3": "COL", "name": "Colombia", "lat": 4.57, "lon": -74.3},
+        "refugees": 1172,
+        "asylum_seekers": 18586,
+        "other_protection": 2824730,
+        "total": 2844488
+      }
+    ]
+  }
+}
+```
+
+- 2026년 실제 값으로 확인한 상위 경로: 베네수엘라→콜롬비아 284만, 시리아→튀르키예 225만, 베네수엘라→페루 163만, 아프가니스탄→이란 155만, 수단→차드 137만, 우크라이나→독일 121만, 미얀마→방글라데시 120만, 아프가니스탄→파키스탄 107만.
+- `total` = 난민 + 망명 신청자 + 기타 국제 보호 필요. **국내 피란민은 넣지 않는다**(국경을 넘지 않아 선이 없다. 나라 안 숫자는 `/layers/displacement` 에 있다).
+- 빠지는 것: 같은 나라 안의 짝, 출신 미상(UNHCR 코드 `UNK`)과 무국적(`XXA`), 대표 좌표가 없는 곳(예: 티베트). 출신 미상은 UNHCR 표에서 두 글자 코드가 `UK` 라서 그대로 두면 영국에 찍히는 문제가 있어 서버가 막았다(나라별 `/layers/displacement` 에도 같이 고침).
+- 선 굵기·밝기는 `total / max_total` 로 맞추면 된다. 수가 아주 큰 몇 개가 나머지를 덮으니 제곱근이나 로그로 줄이는 것을 권한다.
+- 전 세계 짝(약 6,300개)을 하루에 한 번 받아 Redis 에 두고, `country`·`direction`·`limit` 는 그 안에서 고른다. 필터를 바꿔도 원본을 다시 부르지 않는다.
 
 ---
 
@@ -361,6 +431,141 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 
 - 경계선 데이터는 없다. 경고 하나에 점 하나(`lat`/`lon`: EASA가 준 좌표, 없으면 첫 나라 대표 좌표)와 나라 목록만 있다. 나라를 색칠하려면 `countries[].iso2` 로 맞춘다.
 - 페르시아만 경고처럼 여러 나라를 묶은 것도 있다(`countries` 여러 개).
+
+---
+
+## 5. 큰 불 (NASA FIRMS, Pro 전용)
+
+디자인 요청: "산불은 큰 불부터 잘라 받기". 위성 열점(점 하나 = 위성이 본 뜨거운 칸 하나, 약 375m~1km)을 서버가 **불 하나 단위로 묶고, 큰 불부터 줄 세워 위에서 N개만** 준다. 원본은 이미 30분마다 모으고 있는 NASA FIRMS 열점이다(`/signals/firms` 와 같은 데이터, MODIS + VIIRS NOAA-20, 약한 열점은 수집할 때 이미 거름).
+
+### GET /layers/fires
+
+| 파라미터 | 기본값 | 뜻 |
+|---|---|---|
+| `hours` | 24 | 최근 몇 시간(1~24). 수집기가 열점을 24시간 뒤 지워서 그 이상은 없다 |
+| `limit` | 100 | 큰 순으로 몇 개까지(1~500) |
+| `min_frp` | 0 | 불 하나의 크기(`total_frp_mw`) 최솟값 |
+
+아래 숫자는 모양을 보여 주는 예시다(운영 DB 를 못 봐서 실제 값이 아님).
+
+```json
+{
+  "layer": "fires",
+  "attribution": {
+    "text": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
+    "text_ko": "화재 데이터: NASA FIRMS (MODIS, VIIRS NOAA-20)",
+    "acknowledgment": "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://www.earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).",
+    "url": "https://firms.modaps.eosdis.nasa.gov/",
+    "disclaimer_url": "https://www.earthdata.nasa.gov/data/projects/lance/disclaimer"
+  },
+  "data": {
+    "hours": 24,
+    "min_frp": 0,
+    "total_hotspots": 8421,
+    "total_clusters": 2930,
+    "shown": 100,
+    "max_total_frp_mw": 2194.1,
+    "fires": [
+      {
+        "rank": 1,
+        "share_of_max": 1.0,
+        "lat": -7.48,
+        "lon": 30.51,
+        "bbox": [30.012, -7.99, 30.987, -7.017],
+        "total_frp_mw": 2194.1,
+        "max_frp_mw": 312.4,
+        "hotspots": 83,
+        "by_sensor": {
+          "MODIS_NRT": {"name": "MODIS (Aqua/Terra)", "hotspots": 30, "frp_mw": 1540.2},
+          "VIIRS_NOAA20_NRT": {"name": "VIIRS (NOAA-20)", "hotspots": 53, "frp_mw": 2194.1}
+        },
+        "grid_area_km2": 3410,
+        "first_seen": "2026-12-12T14:20:00+00:00",
+        "last_seen": "2026-12-13T11:05:00+00:00",
+        "part_of_wider_area": true
+      }
+    ]
+  }
+}
+```
+
+- 묶는 방법: 위도·경도 0.1도(약 11km) 칸으로 나누고, 옆이나 대각선 칸에 열점이 있으면 같은 불로 본다.
+- 너무 넓게 이어지면(1도, 약 110km 넘게) 1도 칸으로 다시 나누고 `part_of_wider_area: true` 를 붙인다. 건기의 아프리카 초원처럼 작은 불이 끝없이 이어진 곳이 "거대한 불 하나"로 뭉치지 않게 하려는 것이다. 화면에서는 "넓은 화재 지역의 일부" 정도로 표시하면 된다.
+- 크기 `total_frp_mw`: 화재 복사 에너지(FRP, 메가와트) 합. 두 위성이 같은 불을 같이 보기 때문에 위성별로 따로 더한 뒤 큰 쪽을 쓴다(두 번 세지 않게). 원 크기는 `share_of_max` 로 맞추면 된다.
+- `lat`/`lon` 은 FRP 로 가중한 가운데, `bbox` 는 `[서, 남, 동, 북]`. `grid_area_km2` 는 0.1도 칸 개수로 센 **대략 범위**이지 실제로 탄 면적이 아니다.
+- 나라 이름은 없다(원본 열점에 나라 코드가 없음). 필요하면 화면이 지구본 나라 경계로 찾는다.
+- 30,000개 열점 기준 묶는 데 0.2초. 10분 캐시.
+- 열점은 산불만이 아니다. 농사용 불, 가스 불꽃, 공장 열, 폭격으로 난 불도 잡힌다. 원인은 모른다.
+
+---
+
+## 6. 인터넷 끊김 나라별 심각도 (IODA, Pro 전용, 운영은 허락 뒤 켬)
+
+디자인 요청: "통신 두절은 나라별 심각도". 조지아공대 IODA 가 계산한 나라별 끊김 점수를 단계로 바꿔 준다.
+
+**운영 전에 할 일:** IODA 응답에 `Copyright Georgia Tech Research Corporation. All Rights Reserved.` 가 붙어 있고 공개 이용 약관이 없다. 유료 서비스에서 쓰려면 Georgia Tech 의 서면 허락이 필요하다(다른 서비스가 2026-12-12 서면 허락을 받았다고 밝힌 사례 있음). 그래서 서버는 운영(Railway)에서 환경 변수 `IODA_COMMERCIAL_PERMISSION=true` 를 넣기 전까지 이 레이어를 꺼 둔다(`503 SOURCE_PERMISSION_PENDING`). 개발 PC에서는 켜져 있어서 화면 작업은 지금 할 수 있다.
+
+다른 후보도 확인했지만 지금은 모두 막혀 있다. Cloudflare Radar 는 비상업 전용(CC BY-NC), RIPEstat 은 약관 3.3조가 상업 이용에 서면 허락을 요구한다.
+
+### GET /layers/outages
+
+| 파라미터 | 기본값 | 뜻 |
+|---|---|---|
+| `hours` | 24 | 최근 몇 시간. `6`, `24`, `72`, `168` 중 하나 |
+| `min_level` | 1 | 이 단계 이상만(1~3) |
+
+```json
+{
+  "layer": "outages",
+  "attribution": {
+    "text": "Internet outage data: IODA, Georgia Tech (© Georgia Tech Research Corporation)",
+    "text_ko": "인터넷 끊김 데이터: IODA, 조지아공대 (© Georgia Tech Research Corporation)",
+    "url": "https://ioda.inetintel.cc.gatech.edu/",
+    "permission": "pending"
+  },
+  "data": {
+    "hours": 24,
+    "from": "2026-12-12T13:00:00+00:00",
+    "until": "2026-12-13T13:00:00+00:00",
+    "min_level": 1,
+    "levels": [
+      {"level": 3, "min_score": 1000000.0, "name": {"ko": "심함", "en": "Severe"}},
+      {"level": 2, "min_score": 100000.0, "name": {"ko": "중간", "en": "Moderate"}},
+      {"level": 1, "min_score": 10000.0, "name": {"ko": "약함", "en": "Minor"}}
+    ],
+    "signals": {
+      "bgp": {"ko": "인터넷 경로(BGP)", "en": "Routing (BGP)"},
+      "ping-slash24": {"ko": "응답하는 기기(능동 핑)", "en": "Active probing"},
+      "merit-nt": {"ko": "들어오는 잡음 트래픽(망원경)", "en": "Telescope traffic"}
+    },
+    "count": 52,
+    "countries": [
+      {
+        "iso2": "TN",
+        "name": "Tunisia",
+        "lat": 33.89,
+        "lon": 9.54,
+        "score": 4760897462,
+        "severity": 1.0,
+        "level": 3,
+        "level_name": {"ko": "심함", "en": "Severe"},
+        "events": 2,
+        "signals": [
+          {"source": "ping-slash24", "name": {"ko": "응답하는 기기(능동 핑)", "en": "Active probing"}, "score": 212756},
+          {"source": "bgp", "name": {"ko": "인터넷 경로(BGP)", "en": "Routing (BGP)"}, "score": 22351}
+        ],
+        "details_url": "https://ioda.inetintel.cc.gatech.edu/country/TN?from=1797080400&until=1797166800"
+      }
+    ]
+  }
+}
+```
+
+- 나라 색칠은 `iso2` 로 맞춘다. `severity`(0~1)는 점수를 로그로 줄인 값이라 색 진하기에 바로 쓰면 된다. `level`(1~3)은 범례용.
+- 단계 기준은 우리가 정했다(IODA 공식 단계가 아님). 점수 1만 미만은 잡음으로 보고 뺀다. 망원경 신호 하나만 움직인 나라는 잡음이 많아 "약함"까지만 준다.
+- 2026-12-13 실제 값: 튀니지·부룬디 심함, 이집트·프랑스령 폴리네시아 중간, 태평양 작은 섬나라 여럿 약함(작은 나라는 경로 몇 개만 끊겨도 점수가 오른다).
+- IODA 원본 계산이 **한 번에 40~65초** 걸린다. 서버는 15분마다 새로 받되, 오래된 값을 먼저 주고 뒤에서 갱신한다. 서버가 켜진 뒤 첫 요청만 1분쯤 기다릴 수 있으니 화면은 불러오는 중 상태를 두면 된다. 1시간 넘게 못 받으면 `stale: true`.
+- 끊김의 원인(정부 차단, 정전, 케이블 사고)은 알려 주지 않는다. "차단"이라고 단정하지 말 것.
 
 ---
 
@@ -439,9 +644,12 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 | 피해 지도 | 활성화를 보여 줄 때 그 건의 `credit` 문구(`Copernicus Emergency Management Service (© 2026 European Union), EMSR939`)를 표시하고 `page_url` 로 연결. 여러 건을 한꺼번에 보여 줄 땐 `Copernicus Emergency Management Service (© European Union, 2012-2026)` 한 줄도 됨. "정보 제공용, 정확성 보증 없음" 성격이라 안전 판단용처럼 쓰지 않기 |
 | 난민 통계 | 출처 문구 `UNHCR Refugee Population Statistics Database` 를 그대로 표시하고, 데이터 링크를 줄 땐 UNHCR 데이터 이용 약관 주소(`attribution.terms_url`)도 함께. UNHCR 이름·로고를 우리가 협력·후원받는 것처럼 쓰면 안 됨 |
 | 분쟁 공역 경고 | `Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins` 표시하고 각 경고는 `url` 로 연결. EASA 공식 발표처럼 보이게 꾸미지 말 것(EASA도 웹페이지 내용이 늦거나 빠질 수 있다고 적어 둠) |
+| 난민 경로 | 난민 통계와 같다. 선은 "지금 그 나라에 머무는 사람"이지 실제로 지나간 길이 아니라는 걸 범례에 적을 것(예: "출신국 → 머무는 나라, 연말 기준") |
+| 큰 불 | `attribution.text` 표시, 자세히 보기·정보 화면에 `acknowledgment` 문장과 `disclaimer_url`(NASA 면책 문구) 링크. NASA 로고 쓰지 않기. "위성이 본 열, 원인 미확인"이라고 적고 산불·폭격으로 단정하지 않기 |
+| 인터넷 끊김 | 허락 받기 전에는 운영에 내보내지 않음(서버가 막음). 켜면 `attribution.text`(© Georgia Tech Research Corporation) 표시, 나라를 누르면 `details_url`(IODA 화면) 링크. 원인은 단정하지 않기 |
 | 공통 | 출처 문구는 줄이거나 번역해서 바꾸지 말고 영어 원문 그대로 둘 것(한국어 화면은 `text_ko` 를 옆에 붙여도 됨). 레이어를 끄면 문구도 같이 사라져도 됨 |
 
-군사 좌표 흐리기 규칙(PR #20, 50km·6시간 내 100km)은 이 네 레이어에 해당하지 않는다. 야간 조명·피해 지도는 지나간 위성 영상이고, 난민 통계와 공역 경고는 나라 단위라 부대 위치가 아니다.
+군사 좌표 흐리기 규칙(PR #20, 50km·6시간 내 100km)은 이 레이어들에 해당하지 않는다. 야간 조명·피해 지도는 지나간 위성 영상이고, 난민 통계·경로, 공역 경고, 인터넷 끊김은 나라 단위라 부대 위치가 아니다. 큰 불은 누구나 받을 수 있는 NASA 공개 위성 열점이고 기존 `/signals/firms` 가 이미 점 하나하나를 주고 있어서, 묶은 가운데 좌표를 따로 흐리지 않았다.
 
 ## 확인한 원문 (2026-12-13)
 
@@ -453,10 +661,17 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 - EASA 저작권 안내: https://www.easa.europa.eu/en/copyright-disclaimer ("Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.")
 - RFE/RL 콘텐츠 이용 안내: https://about.rferl.org/use-our-content/ (판매·광고·보증 사용 금지, AI 학습 금지, 발췌·번역 표시와 원문 링크, 사진·영상·음성은 서면 허락 필요)
 - Eurasianet 재게시 안내: https://eurasianet.org/about/republishing (CC BY-ND 4.0, "Author Name, Eurasianet" 표기와 원문 링크, 수정 금지, 사진·영상 금지, 판매 금지지만 광고 붙은 페이지는 허용)
+- NASA FIRMS 안내(README): https://nrt3.modaps.eosdis.nasa.gov/archive/FIRMS/README.pdf ("NASA promotes the full and open sharing of all data with the research and applications communities, private industry, academia, and the general public." / "If you provide LANCE / FIRMS data to a third party, please follow the acknowledgments guidelines and copy or link to the disclaimer"). 같은 문구가 Google Earth Engine FIRMS 카탈로그 이용 조건에도 있다: https://developers.google.com/earth-engine/datasets/catalog/FIRMS . 감사 문장은 earthdata FIRMS 페이지의 문장이다(earthdata.nasa.gov 는 자동 접속을 막아 검색 결과로 확인).
+- FIRMS API 한도: https://firms.modaps.eosdis.nasa.gov/api/area/ ("MAP_KEY limit is 5000 transactions / 10-minute interval"). 수집기가 이미 쓰는 키 그대로.
+- IODA: 응답 본문의 `"copyright": "This data is Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved."`. 공개 약관 없음. 연락처 ioda-info@cc.gatech.edu
+- RIPEstat 약관: https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/ (3.3조 "Use of the RIPEstat Service for commercial purposes ... is not allowed unless permission to do so is granted in writing by the RIPE NCC.")
+- RIPE RIS 상업 이용: https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/commercial-use/ (RIS 원자료는 로고·링크·안내 문구를 지키면 기본 허락. RIPEstat 을 거치면 위 3.3조가 걸려서 쓰지 않음)
 
-## 원본 주소 (서버가 부르는 곳, 모두 무료·키 없음)
+## 원본 주소 (서버가 부르는 곳, 모두 무료. 키는 FIRMS 수집기만 씀)
 
 - NASA GIBS: `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/{layer}/default/500m/all/{start}--{end}.xml` (최신 날짜 확인), WMS·WMTS 이미지
 - Copernicus EMS: `https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/` (목록), `.../public-activations/?code=EMSR939` (상세). 공식 문서가 없는 화면용 API라 바뀔 수 있다. 바뀌면 서버가 `stale` 로 버티고 로그에 남긴다.
-- UNHCR: `https://api.unhcr.org/population/v1/population/`, `https://api.unhcr.org/population/v1/countries/`
+- UNHCR: `https://api.unhcr.org/population/v1/population/`, `https://api.unhcr.org/population/v1/countries/`. 경로는 `?coo_all=true&coa_all=true&limit=10000&yearFrom=2026&yearTo=2026`(한 번에 약 6,300짝). `coo`/`coa` 는 UNHCR 자체 코드라(이집트 = `ARE`) `coo_iso`/`coa_iso` 를 쓴다
+- NASA FIRMS: 서버가 직접 부르지 않는다. worker 수집기가 `https://firms.modaps.eosdis.nasa.gov/api/area/csv/{MAP_KEY}/{센서}/world/2` 로 30분마다 받아 DB(`signal_points`)에 넣고, API 는 DB 를 읽는다
+- IODA: `https://api.ioda.inetintel.cc.gatech.edu/v2/outages/summary?from=&until=&entityType=country&limit=300`
 - EASA: `https://www.easa.europa.eu/en/domains/air-operations/czibs/export-json?page&_format=json`

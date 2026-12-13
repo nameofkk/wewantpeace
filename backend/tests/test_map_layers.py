@@ -91,6 +91,13 @@ UNHCR_COUNTRIES = {"items": [
     {"iso": "AFG", "iso2": "AF", "name": "Afghanistan"},
     {"iso": "SDN", "iso2": "SD", "name": "Sudan"},
     {"iso": "ABW", "iso2": "AW", "name": "Aruba"},
+    {"iso": "TCD", "iso2": "TD", "name": "Chad"},
+    {"iso": "EGY", "iso2": "EG", "name": "Egypt"},
+    {"iso": "IRN", "iso2": "IR", "name": "Iran (Islamic Rep. of)"},
+    {"iso": "PAK", "iso2": "PK", "name": "Pakistan"},
+    {"iso": "GBR", "iso2": "GB", "name": "United Kingdom"},
+    {"iso": "UNK", "iso2": "UK", "name": "Unknown "},  # 실제 UNHCR 표 그대로: 출신 미상인데 iso2 가 UK
+    {"iso": "TIB", "iso2": None, "name": "Tibetan"},
 ]}
 
 
@@ -105,7 +112,58 @@ def _unhcr_rows(year: int) -> dict:
         {"year": 2026, "coo_iso": "ABW", "coo_name": "Aruba", "refugees": "0", "asylum_seekers": "0",
          "idps": "0", "oip": "-"},
         {"year": 2026, "coo_iso": "-", "coo_name": "Unknown", "refugees": 5},
+        {"year": 2026, "coo_iso": "UNK", "coo_name": "Unknown ", "refugees": 9999999},
     ]}
+
+
+def _unhcr_pairs(year: int, page: int) -> dict:
+    """출신국 x 비호국 짝. coo/coa 는 UNHCR 자체 코드(이집트 ARE), *_iso 가 ISO3."""
+    if year != 2026:
+        return {"page": page, "maxPages": 0, "items": []}
+    pages = {
+        1: [
+            {"coo": "SUD", "coo_iso": "SDN", "coo_name": "Sudan", "coa": "CHD", "coa_iso": "TCD", "coa_name": "Chad",
+             "refugees": 1000000, "asylum_seekers": 50000, "idps": "-", "oip": "-"},
+            {"coo": "SUD", "coo_iso": "SDN", "coo_name": "Sudan", "coa": "ARE", "coa_iso": "EGY", "coa_name": "Egypt",
+             "refugees": 800000, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+            {"coo": "AFG", "coo_iso": "AFG", "coo_name": "Afghanistan", "coa": "IRN", "coa_iso": "IRN", "coa_name": "Iran",
+             "refugees": 700000, "asylum_seekers": "0", "idps": 99, "oip": 300000},
+            {"coo": "AFG", "coo_iso": "AFG", "coo_name": "Afghanistan", "coa": "AFG", "coa_iso": "AFG",
+             "coa_name": "Afghanistan", "refugees": "0", "asylum_seekers": "0", "idps": 3000000, "oip": "-"},
+            {"coo": "UKN", "coo_iso": "UNK", "coo_name": "Unknown ", "coa": "GBR", "coa_iso": "GBR",
+             "coa_name": "United Kingdom", "refugees": 500000, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+            {"coo": "TIB", "coo_iso": "TIB", "coo_name": "Tibetan", "coa": "PAK", "coa_iso": "PAK",
+             "coa_name": "Pakistan", "refugees": 90000, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+            {"coo": "AFG", "coo_iso": "AFG", "coo_name": "Afghanistan", "coa": "PAK", "coa_iso": "PAK",
+             "coa_name": "Pakistan", "refugees": 50, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+        ],
+        2: [
+            {"coo": "AFG", "coo_iso": "AFG", "coo_name": "Afghanistan", "coa": "PAK", "coa_iso": "PAK",
+             "coa_name": "Pakistan", "refugees": 2000, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+            {"coo": "SUD", "coo_iso": "SDN", "coo_name": "Sudan", "coa": "GBR", "coa_iso": "GBR",
+             "coa_name": "United Kingdom", "refugees": 900, "asylum_seekers": "0", "idps": "-", "oip": "-"},
+        ],
+    }
+    return {"page": page, "maxPages": 2, "items": pages.get(page, [])}
+
+
+def _ioda_summary(variant: str = "a") -> dict:
+    def row(code, name, overall, **sig):
+        return {"scores": {**{k.replace("_", "-").replace("-median", ".median"): v for k, v in sig.items()},
+                           "overall": overall},
+                "event_cnt": 2, "entity": {"code": code, "name": name, "type": "country"}}
+    rows = [
+        row("TN", "Tunisia", 4755385446.4, ping_slash24_median=212756.2, bgp_median=22351.3),
+        row("EG", "Egypt", 460198.0, ping_slash24_median=460198.0),
+        row("IL", "Israel", 112880.0, merit_nt_median=112880.0),
+        row("KI", "Kiribati", 52431.0, bgp_median=52431.0),
+        row("NO", "Norway", 5000.0, bgp_median=5000.0),
+        row("", "nowhere", 9e9, bgp_median=9e9),
+    ]
+    if variant == "b":
+        rows = [row("BI", "Burundi", 13648438.0, bgp_median=13648438.0)]
+    return {"type": "outages.summary", "data": rows,
+            "copyright": "This data is Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved."}
 
 
 EASA = {"conflict_zones": [
@@ -126,11 +184,15 @@ class FakeSource:
 
     def __init__(self):
         self.calls: list[str] = []
+        self.timeouts: dict[str, float] = {}
         self.fail = False
+        self.ioda = "a"
         self.now = datetime.now(timezone.utc)
 
-    async def get_text(self, url, params=None):
+    async def get_text(self, url, params=None, timeout=None):
         self.calls.append(url)
+        if timeout is not None:
+            self.timeouts[url] = timeout
         if self.fail:
             raise RuntimeError("source down")
         if "1.0.0/" in url and url.endswith(".xml"):
@@ -146,8 +208,12 @@ class FakeSource:
             return EMS_DETAIL if params.get("code") == "EMSR939" else {"count": 0, "results": []}
         if url.endswith("/countries/"):
             return UNHCR_COUNTRIES
+        if url.endswith("/population/") and params.get("coo_all") and params.get("coa_all"):
+            return _unhcr_pairs(int(params["yearFrom"]), int(params.get("page", 1)))
         if url.endswith("/population/"):
             return _unhcr_rows(int(params["yearFrom"]))
+        if url.endswith("/outages/summary"):
+            return _ioda_summary(self.ioda)
         if "czibs/export-json" in url:
             return EASA
         raise AssertionError(f"unexpected url {url}")
@@ -160,8 +226,8 @@ def source(monkeypatch):
     monkeypatch.setattr(m, "get_redis", lambda: redis)
     monkeypatch.setattr(m, "_http_get_text", fake.get_text)
 
-    async def get_json(url, params=None):
-        return json.loads(await fake.get_text(url, params))
+    async def get_json(url, params=None, timeout=None):
+        return json.loads(await fake.get_text(url, params, timeout))
 
     monkeypatch.setattr(m, "_http_get_json", get_json)
     monkeypatch.setattr(m, "_country_coords", lambda iso2: (10.0, 20.0) if iso2 else (None, None))
@@ -335,6 +401,58 @@ async def test_displacement_rejects_bad_params(source):
         await m.displacement(year=1900)
 
 
+# ── 3-2. 난민 경로 ───────────────────────────────────────────────────────────
+
+async def test_displacement_flows_pairs(source):
+    d = (await m.displacement_flows())["data"]
+    pairs = [(f["from"]["iso3"], f["to"]["iso3"], f["total"]) for f in d["flows"]]
+    # 큰 순. 같은 나라 안(AFG→AFG), 출신 미상(UNK, 영국 좌표에 찍히면 안 됨), 좌표 없는 TIB,
+    # 1,000명 미만(SDN→GBR 900)은 빠진다. 2쪽에 있던 AFG→PAK 2,000 도 받아 온다.
+    assert pairs == [
+        ("SDN", "TCD", 1050000),
+        ("AFG", "IRN", 1000000),  # 국내 피란민(idps 99)은 안 더한다
+        ("SDN", "EGY", 800000),   # coa=ARE(UNHCR 코드)가 아니라 coa_iso=EGY 를 쓴다
+        ("AFG", "PAK", 2000),
+    ]
+    assert d["total_flows"] == 4 and d["shown"] == 4 and d["max_total"] == 1050000
+    assert d["direction"] == "all" and d["country"] is None and d["year"] == 2026
+    first = d["flows"][0]
+    assert first["rank"] == 1
+    assert first["from"] == {"iso2": "SD", "iso3": "SDN", "name": "Sudan", "lat": 10.0, "lon": 20.0}
+    assert first["to"]["name"] == "Chad"
+    assert (first["refugees"], first["asylum_seekers"], first["other_protection"]) == (1000000, 50000, 0)
+    assert d["people_in_shown"] == 1050000 + 1000000 + 800000 + 2000
+
+
+async def test_displacement_flows_filters(source):
+    out = (await m.displacement_flows(country="SD", direction="out"))["data"]
+    assert out["country"] == "SDN" and out["direction"] == "out"
+    assert [f["to"]["iso3"] for f in out["flows"]] == ["TCD", "EGY"]
+
+    assert (await m.displacement_flows(country="SDN", direction="in"))["data"]["flows"] == []
+
+    gb = (await m.displacement_flows(country="GB", direction="in", min_people=100))["data"]
+    assert [(f["from"]["iso3"], f["total"]) for f in gb["flows"]] == [("SDN", 900)]
+
+    top2 = (await m.displacement_flows(limit=2))["data"]
+    assert top2["shown"] == 2 and top2["total_flows"] == 4
+    assert [f["rank"] for f in top2["flows"]] == [1, 2]
+
+    with pytest.raises(m.BadLayerRequest):
+        await m.displacement_flows(country="UK")  # UNHCR 표의 "UK" 는 출신 미상이라 받지 않는다
+    with pytest.raises(m.BadLayerRequest):
+        await m.displacement_flows(direction="sideways")
+    with pytest.raises(m.BadLayerRequest):
+        await m.displacement_flows(min_people=10)
+
+
+async def test_displacement_flows_one_cache_for_all_filters(source):
+    await m.displacement_flows()
+    n = len(source.calls)
+    await m.displacement_flows(country="AF", direction="both", limit=1)
+    assert len(source.calls) == n
+
+
 # ── 4. 분쟁 공역 경고 ────────────────────────────────────────────────────────
 
 async def test_airspace_warnings_parse(source):
@@ -356,13 +474,142 @@ async def test_airspace_warnings_parse(source):
     assert nk["valid_until"] is None
 
 
+# ── 5. 큰 불 (FIRMS 열점 묶기) ──────────────────────────────────────────────
+
+def _hotspot(lat, lon, frp, sensor="MODIS_NRT", hours_ago=1.0, signal_type="firms_hotspot", expires_in=20.0):
+    from backend.app.models.signal_point import SignalPoint
+
+    now = datetime.now(timezone.utc)
+    observed = now - timedelta(hours=hours_ago)
+    return SignalPoint(
+        signal_type=signal_type, external_id=f"t:{sensor}:{lat}:{lon}:{hours_ago}:{signal_type}",
+        lat=lat, lon=lon, raw_value=frp, intensity=0.5, confidence=0.8,
+        extra_data={"source": sensor, "frp": frp}, observed_at=observed,
+        expires_at=now + timedelta(hours=expires_in),
+    )
+
+
+@pytest.fixture
+async def fire_db(db):
+    rows = [
+        # 불 A: MODIS 3점(180) + 옆 칸 VIIRS 2점(200). 두 위성이 같은 불을 봤으니 큰 쪽 200.
+        _hotspot(10.05, 20.05, 100), _hotspot(10.06, 20.06, 50), _hotspot(10.07, 20.04, 30),
+        _hotspot(10.15, 20.05, 120, "VIIRS_NOAA20_NRT"), _hotspot(10.16, 20.06, 80, "VIIRS_NOAA20_NRT"),
+        # 불 B: 한 점이지만 가장 크다.
+        _hotspot(-5.0, 30.0, 400, "VIIRS_NOAA20_NRT", hours_ago=3),
+        # 넓게 이어진 작은 불들(경도 1.6도): 1도 칸으로 나뉜다.
+        *[_hotspot(0.05, 40.05 + 0.1 * i, 10) for i in range(16)],
+        # 빠져야 하는 것: 30시간 전, 이미 만료, 다른 신호
+        _hotspot(50.0, 50.0, 999, hours_ago=30),
+        _hotspot(51.0, 51.0, 999, expires_in=-1),
+        _hotspot(52.0, 52.0, 999, signal_type="ioda_outage"),
+    ]
+    db.add_all(rows)
+    await db.flush()
+    return db
+
+
+async def test_fires_groups_and_ranks(source, fire_db):
+    d = (await m.fires(fire_db))["data"]
+    assert d["total_hotspots"] == 1 + 5 + 16
+    assert d["total_clusters"] == 4
+    sizes = [f["total_frp_mw"] for f in d["fires"]]
+    assert sizes == [400.0, 200.0, 100.0, 60.0]
+    b, a, w1, w2 = d["fires"]
+    assert b["rank"] == 1 and b["share_of_max"] == 1.0 and (b["lat"], b["lon"]) == (-5.0, 30.0)
+    assert a["hotspots"] == 5 and a["max_frp_mw"] == 120.0 and a["share_of_max"] == 0.5
+    assert a["by_sensor"]["MODIS_NRT"] == {"name": "MODIS (Aqua/Terra)", "hotspots": 3, "frp_mw": 180.0}
+    assert a["by_sensor"]["VIIRS_NOAA20_NRT"]["frp_mw"] == 200.0
+    assert a["bbox"] == [20.04, 10.05, 20.06, 10.16]
+    assert 10.05 < a["lat"] < 10.16 and a["part_of_wider_area"] is False
+    assert w1["part_of_wider_area"] and w2["part_of_wider_area"]
+    assert (w1["hotspots"], w2["hotspots"]) == (10, 6)
+    assert b["first_seen"] <= b["last_seen"]
+    assert a["grid_area_km2"] > 0
+    assert d["max_total_frp_mw"] == 400.0
+    assert "FIRMS" in (await m.fires(fire_db))["attribution"]["acknowledgment"]
+
+
+async def test_fires_limit_and_min_frp_share_cache(source, fire_db):
+    top = (await m.fires(fire_db, limit=2))["data"]
+    assert [f["total_frp_mw"] for f in top["fires"]] == [400.0, 200.0] and top["total_clusters"] == 4
+    big = (await m.fires(fire_db, min_frp=150))["data"]
+    assert big["shown"] == 2
+    with pytest.raises(m.BadLayerRequest):
+        await m.fires(fire_db, hours=48)
+
+
+def test_fire_clusters_empty():
+    assert m._fire_clusters([]) == []
+
+
+# ── 6. 인터넷 끊김 (IODA) ───────────────────────────────────────────────────
+
+@pytest.fixture
+def ioda_dev(monkeypatch):
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    monkeypatch.delenv("IODA_COMMERCIAL_PERMISSION", raising=False)
+
+
+async def test_outages_levels(source, ioda_dev):
+    r = await m.outages()
+    d = r["data"]
+    assert [c["iso2"] for c in d["countries"]] == ["TN", "EG", "IL", "KI"]  # 잡음 점수(NO)와 코드 없는 줄은 빠짐
+    tn, eg, il, ki = d["countries"]
+    assert (tn["level"], tn["severity"]) == (3, 1.0)
+    assert [s["source"] for s in tn["signals"]] == ["ping-slash24", "bgp"]
+    assert tn["signals"][1]["name"]["ko"] == "인터넷 경로(BGP)"
+    assert (eg["level"], eg["severity"]) == (2, 0.333)
+    assert il["level"] == 1  # 망원경 신호 하나만이면 "약함" 까지만
+    assert ki["level"] == 1 and ki["level_name"]["en"] == "Minor"
+    assert "country/EG" in eg["details_url"] and (eg["lat"], eg["lon"]) == (10.0, 20.0)
+    assert d["count"] == 4 and d["hours"] == 24
+    assert d["until"] > d["from"]
+    assert source.timeouts[m.IODA_API + "/outages/summary"] == m.IODA_TIMEOUT
+    assert r["attribution"]["permission"] == "pending"
+
+    assert [c["iso2"] for c in (await m.outages(min_level=2))["data"]["countries"]] == ["TN", "EG"]
+    with pytest.raises(m.BadLayerRequest):
+        await m.outages(hours=5)
+
+
+async def test_outages_off_in_production_until_permission(source, monkeypatch):
+    monkeypatch.setenv("RAILWAY_ENVIRONMENT", "production")
+    monkeypatch.delenv("IODA_COMMERCIAL_PERMISSION", raising=False)
+    with pytest.raises(m.LayerNotPermitted):
+        await m.outages()
+    item = next(x for x in m.catalog()["layers"] if x["id"] == "outages")
+    assert item["available"] is False and item["unavailable_reason"] == "source_permission_pending"
+
+    monkeypatch.setenv("IODA_COMMERCIAL_PERMISSION", "true")
+    r = await m.outages()
+    assert r["data"]["count"] == 4 and r["attribution"]["permission"] == "granted"
+    assert next(x for x in m.catalog()["layers"] if x["id"] == "outages")["available"] is True
+
+
+async def test_outages_serves_cache_and_refreshes_in_background(source, ioda_dev, monkeypatch):
+    import asyncio
+
+    await m.outages()
+    monkeypatch.setattr(m, "IODA_TTL", 0)  # 캐시가 오래됐다고 치고
+    source.ioda = "b"
+    second = await m.outages()
+    assert [c["iso2"] for c in second["data"]["countries"]][0] == "TN"  # 기다리지 않고 예전 값
+    await asyncio.gather(*list(m._BACKGROUND))
+    third = await m.outages()
+    assert [c["iso2"] for c in third["data"]["countries"]] == ["BI"]
+
+
 # ── 라우터 ──────────────────────────────────────────────────────────────────
 
 async def test_routes(source):
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
         res = await c.get("/layers")
         assert res.status_code == 200
-        assert {x["id"] for x in res.json()["layers"]} == {"night-lights", "damage-maps", "displacement", "airspace-warnings"}
+        assert {x["id"] for x in res.json()["layers"]} == {
+            "night-lights", "damage-maps", "displacement", "displacement-flows", "airspace-warnings", "fires", "outages",
+        }
+        assert {x["id"]: x["plan"] for x in res.json()["layers"]}["fires"] == "pro"
         assert "2012-" in res.json()["layers"][1]["attribution"]["text"]  # {year} 가 채워짐
         assert "{year}" not in res.json()["layers"][1]["attribution"]["text"]
 
@@ -384,6 +631,51 @@ async def test_routes(source):
         assert (await c.get("/layers/displacement", params={"view": "asylum"})).status_code == 200
         assert (await c.get("/layers/displacement", params={"view": "bad"})).status_code == 422
         assert (await c.get("/layers/airspace-warnings")).status_code == 200
+
+        res = await c.get("/layers/displacement/flows", params={"country": "SD", "direction": "out", "limit": 1})
+        assert res.status_code == 200 and res.json()["data"]["flows"][0]["to"]["iso3"] == "TCD"
+        assert res.json()["layer"] == "displacement-flows"
+        assert (await c.get("/layers/displacement/flows", params={"direction": "x"})).status_code == 422
+        assert (await c.get("/layers/displacement/flows", params={"country": "ZZ"})).status_code == 400
+
+        # Pro 전용: 로그인 없으면 막힌다
+        assert (await c.get("/layers/fires")).status_code in (401, 403)
+        assert (await c.get("/layers/outages")).status_code in (401, 403)
+
+
+@pytest.fixture
+def pro_user(fire_db):
+    from backend.app.core.auth import get_current_user, get_db
+    from backend.app.models.user import User
+
+    async def override_db():
+        yield fire_db
+
+    async def override_user():
+        return User(firebase_uid="t-pro", plan="pro")
+
+    app.dependency_overrides[get_db] = override_db
+    app.dependency_overrides[get_current_user] = override_user
+    yield
+    app.dependency_overrides.pop(get_db, None)
+    app.dependency_overrides.pop(get_current_user, None)
+
+
+async def test_pro_routes(source, pro_user, monkeypatch):
+    monkeypatch.delenv("IODA_COMMERCIAL_PERMISSION", raising=False)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        res = await c.get("/layers/fires", params={"limit": 1})
+        assert res.status_code == 200 and res.json()["data"]["fires"][0]["total_frp_mw"] == 400.0
+        assert (await c.get("/layers/fires", params={"hours": 48})).status_code == 422
+
+        monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+        res = await c.get("/layers/outages", params={"min_level": 3})
+        assert res.status_code == 200 and [x["iso2"] for x in res.json()["data"]["countries"]] == ["TN"]
+        assert (await c.get("/layers/outages", params={"hours": 5})).status_code == 400
+
+        monkeypatch.setenv("RAILWAY_ENVIRONMENT", "production")
+        res = await c.get("/layers/outages")
+        assert res.status_code == 503 and res.json()["detail"]["code"] == "SOURCE_PERMISSION_PENDING"
 
 
 async def test_route_503_when_source_down(source):

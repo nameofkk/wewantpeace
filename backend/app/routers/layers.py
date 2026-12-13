@@ -1,17 +1,20 @@
 """
-지도 레이어 데이터 API: 야간 조명, 피해 지도, 난민 통계, 분쟁 공역 경고.
+지도 레이어 데이터 API: 야간 조명, 피해 지도, 난민 통계·경로, 분쟁 공역 경고, 큰 불, 인터넷 끊김.
 
 명세·표시 요구사항: docs/layers-api.md
 데이터는 원본 공개 API 를 Redis 에 캐시해서 준다(backend/app/services/map_layers.py).
-로그인 없이 열려 있다. 요금제 제한이 필요하면 화면에서 막거나 plan_required("pro") 를 붙인다.
+대부분 로그인 없이 열려 있다. 큰 불·인터넷 끊김은 기존 /signals/firms·/signals/outage 와 같이 Pro 전용.
 """
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.core.auth import get_db, plan_required
 from backend.app.core.limiter import limiter
+from backend.app.models.user import User
 from backend.app.services import map_layers
-from backend.app.services.map_layers import BadLayerRequest, LayerUnavailable
+from backend.app.services.map_layers import BadLayerRequest, LayerNotPermitted, LayerUnavailable
 
 router = APIRouter(prefix="/layers", tags=["layers"])
 
@@ -27,6 +30,12 @@ async def _run(response: Response, coro):
         raise HTTPException(status_code=400, detail=str(e))
     except LayerUnavailable:
         raise HTTPException(status_code=503, detail="원본 데이터를 지금 받을 수 없어요. 잠시 후 다시 시도해 주세요.")
+    except LayerNotPermitted as e:
+        raise HTTPException(status_code=503, detail={
+            "code": "SOURCE_PERMISSION_PENDING",
+            "source": str(e),
+            "message": "데이터 제공처의 이용 허락을 받는 중이라 아직 열지 않았어요.",
+        })
     return result
 
 
@@ -103,6 +112,21 @@ async def displacement(
     return await _run(response, map_layers.displacement(year, view))
 
 
+@router.get("/displacement/flows")
+@limiter.limit("60/minute")
+async def displacement_flows(
+    request: Request,
+    response: Response,
+    year: int | None = Query(None),
+    country: str | None = Query(None, min_length=2, max_length=3, description="ISO 두 글자 또는 세 글자"),
+    direction: str = Query("both", pattern="^(out|in|both)$", description="country 기준 떠난(out)·받은(in)·둘 다"),
+    limit: int = Query(100, ge=1, le=500),
+    min_people: int = Query(1000, ge=100),
+):
+    """UNHCR 난민 경로: 출신국 → 머무는 나라, 인원 큰 순."""
+    return await _run(response, map_layers.displacement_flows(year, country, direction, limit, min_people))
+
+
 @router.get("/airspace-warnings")
 @limiter.limit("60/minute")
 async def airspace_warnings(
@@ -112,3 +136,31 @@ async def airspace_warnings(
 ):
     """EASA 분쟁 공역 경고(CZIB)."""
     return await _run(response, map_layers.airspace_warnings(include_withdrawn))
+
+
+@router.get("/fires")
+@limiter.limit("60/minute")
+async def fires(
+    request: Request,
+    response: Response,
+    user: User = Depends(plan_required("pro")),
+    db: AsyncSession = Depends(get_db),
+    hours: int = Query(24, ge=1, le=24),
+    limit: int = Query(100, ge=1, le=500),
+    min_frp: float = Query(0, ge=0, description="불 하나의 FRP 합(MW) 최솟값"),
+):
+    """NASA FIRMS 열점을 불 단위로 묶어 큰 불부터 (Pro 전용)."""
+    return await _run(response, map_layers.fires(db, hours, limit, min_frp))
+
+
+@router.get("/outages")
+@limiter.limit("60/minute")
+async def outages(
+    request: Request,
+    response: Response,
+    user: User = Depends(plan_required("pro")),
+    hours: int = Query(24, description="6, 24, 72, 168 중 하나"),
+    min_level: int = Query(1, ge=1, le=3),
+):
+    """IODA 나라별 인터넷 끊김 심각도 (Pro 전용, 운영은 IODA 허락 뒤 켬)."""
+    return await _run(response, map_layers.outages(hours, min_level))

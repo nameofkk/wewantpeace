@@ -1,5 +1,5 @@
 """
-지도 레이어 데이터 (야간 조명 · 피해 지도 · 난민 통계 · 분쟁 공역 경고).
+지도 레이어 데이터 (야간 조명 · 피해 지도 · 난민 통계·경로 · 분쟁 공역 경고 · 산불 · 인터넷 끊김).
 
 DB 에 저장하지 않고, 요청이 오면 원본 공개 API 를 불러 Redis 에 캐시한다.
 - 원본이 잠깐 죽으면 마지막으로 받은 값을 stale=True 로 돌려준다(최대 STALE_TTL 동안).
@@ -10,12 +10,16 @@ DB 에 저장하지 않고, 요청이 오면 원본 공개 API 를 불러 Redis 
 - Copernicus EMS Rapid Mapping: 무료 배포 가능, 활성화별 출처 표기 의무
 - UNHCR Refugee Population Statistics Database: CC BY 4.0, 정해진 표기 + 약관 주소
 - EASA Conflict Zone Information Bulletins: 출처 표기 조건으로 복제 허용
+- NASA FIRMS (산불): NASA 공개 데이터, 민간 업체 이용 포함. 감사 문구 + 면책 문구 링크
+- IODA (인터넷 끊김): All Rights Reserved. 상업 이용은 Georgia Tech 서면 허락 필요 → 운영에서는 꺼 둠
 """
 from __future__ import annotations
 
+import asyncio
 import html
 import json
 import logging
+import os
 import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable
@@ -38,15 +42,15 @@ class LayerUnavailable(Exception):
 
 # ── HTTP (테스트에서 이 두 함수를 바꿔 끼운다) ─────────────────────────────────
 
-async def _http_get_text(url: str, params: dict | None = None) -> str:
-    async with httpx.AsyncClient(timeout=HTTP_TIMEOUT, headers={"User-Agent": USER_AGENT}, follow_redirects=True) as c:
+async def _http_get_text(url: str, params: dict | None = None, timeout: float = HTTP_TIMEOUT) -> str:
+    async with httpx.AsyncClient(timeout=timeout, headers={"User-Agent": USER_AGENT}, follow_redirects=True) as c:
         r = await c.get(url, params=params)
         r.raise_for_status()
         return r.text
 
 
-async def _http_get_json(url: str, params: dict | None = None) -> Any:
-    return json.loads(await _http_get_text(url, params))
+async def _http_get_json(url: str, params: dict | None = None, timeout: float = HTTP_TIMEOUT) -> Any:
+    return json.loads(await _http_get_text(url, params, timeout=timeout))
 
 
 # ── 캐시 ────────────────────────────────────────────────────────────────────
@@ -55,8 +59,50 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-async def _cached(key: str, ttl: int, fetch: Callable[[], Awaitable[Any]]) -> tuple[Any, str, bool]:
-    """(값, fetched_at ISO, stale) 를 돌려준다."""
+_BACKGROUND: set = set()  # 뒤에서 도는 갱신 작업(가비지 수집 방지용 참조)
+_REFRESHING: set[str] = set()
+
+
+async def _store(redis, key: str, value: Any) -> str:
+    fetched_at = _now().isoformat()
+    if redis is not None:
+        try:
+            await redis.set(
+                CACHE_PREFIX + key,
+                json.dumps({"value": value, "fetched_at": fetched_at}, ensure_ascii=False),
+                ex=STALE_TTL,
+            )
+        except Exception as e:
+            logger.debug("layers cache write failed key=%s err=%s", key, e)
+    return fetched_at
+
+
+def _refresh_later(redis, key: str, fetch: Callable[[], Awaitable[Any]]) -> None:
+    """캐시를 먼저 돌려주고 원본은 뒤에서 새로 받는다(한 프로세스에 키당 하나만)."""
+    if key in _REFRESHING:
+        return
+    _REFRESHING.add(key)
+
+    async def run():
+        try:
+            await _store(redis, key, await fetch())
+        except Exception as e:
+            logger.warning("layers background refresh failed key=%s err=%r", key, e)
+        finally:
+            _REFRESHING.discard(key)
+
+    task = asyncio.get_running_loop().create_task(run())
+    _BACKGROUND.add(task)
+    task.add_done_callback(_BACKGROUND.discard)
+
+
+async def _cached(key: str, ttl: int, fetch: Callable[[], Awaitable[Any]],
+                  background: bool = False) -> tuple[Any, str, bool]:
+    """(값, fetched_at ISO, stale) 를 돌려준다.
+
+    background=True: 캐시가 ttl 보다 오래됐어도 일단 그 값을 주고, 원본은 뒤에서 새로 받는다.
+    원본이 아주 느린 곳(IODA, 40~50초)에 쓴다. 이때 fetch 는 요청의 DB 세션 같은 것을 쓰면 안 된다.
+    """
     redis = None
     cached: dict | None = None
     try:
@@ -75,6 +121,9 @@ async def _cached(key: str, ttl: int, fetch: Callable[[], Awaitable[Any]]) -> tu
             age = ttl + 1
         if age < ttl:
             return cached["value"], cached["fetched_at"], False
+        if background and redis is not None:
+            _refresh_later(redis, key, fetch)
+            return cached["value"], cached["fetched_at"], age > ttl * 4  # 한참 못 받았으면 stale
 
     try:
         value = await fetch()
@@ -84,17 +133,7 @@ async def _cached(key: str, ttl: int, fetch: Callable[[], Awaitable[Any]]) -> tu
             return cached["value"], cached["fetched_at"], True
         raise LayerUnavailable(str(e)) from e
 
-    fetched_at = _now().isoformat()
-    if redis is not None:
-        try:
-            await redis.set(
-                CACHE_PREFIX + key,
-                json.dumps({"value": value, "fetched_at": fetched_at}, ensure_ascii=False),
-                ex=STALE_TTL,
-            )
-        except Exception as e:
-            logger.debug("layers cache write failed key=%s err=%s", key, e)
-    return value, fetched_at, False
+    return value, await _store(redis, key, value), False
 
 
 def _envelope(layer: str, data: Any, fetched_at: str, stale: bool) -> dict:
@@ -135,6 +174,27 @@ ATTRIBUTION: dict[str, dict] = {
         "license": "CC BY 4.0",
         "terms_url": "https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets",
     },
+    "fires": {
+        "text": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
+        "text_ko": "화재 데이터: NASA FIRMS (MODIS, VIIRS NOAA-20)",
+        "acknowledgment": (
+            "We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource "
+            "Management System (FIRMS) (https://www.earthdata.nasa.gov/firms), part of NASA's Earth Science "
+            "Data and Information System (ESDIS)."
+        ),
+        "url": "https://firms.modaps.eosdis.nasa.gov/",
+        "license": "NASA open data (free, including private industry). Acknowledge FIRMS and link the LANCE disclaimer",
+        "terms_url": "https://www.earthdata.nasa.gov/learn/use-data/data-use-policy",
+        "disclaimer_url": "https://www.earthdata.nasa.gov/data/projects/lance/disclaimer",
+    },
+    "outages": {
+        "text": "Internet outage data: IODA, Georgia Tech (© Georgia Tech Research Corporation)",
+        "text_ko": "인터넷 끊김 데이터: IODA, 조지아공대 (© Georgia Tech Research Corporation)",
+        "url": "https://ioda.inetintel.cc.gatech.edu/",
+        "license": "All rights reserved. Commercial use needs written permission from Georgia Tech Research Corporation",
+        "terms_url": "https://ioda.inetintel.cc.gatech.edu/",
+        "permission": "pending",
+    },
     "airspace-warnings": {
         "text": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
         "text_ko": "출처: 유럽 항공안전청(EASA) 분쟁 지역 정보 공지",
@@ -145,14 +205,20 @@ ATTRIBUTION: dict[str, dict] = {
 }
 
 
+ATTRIBUTION["displacement-flows"] = ATTRIBUTION["displacement"]
+
+
 def attribution(layer: str) -> dict:
     """출처 표기 (Copernicus 문구의 {year} 는 올해로 채운다)."""
     year = str(_now().year)
-    return {k: (v.replace("{year}", year) if isinstance(v, str) else v) for k, v in ATTRIBUTION[layer].items()}
+    out = {k: (v.replace("{year}", year) if isinstance(v, str) else v) for k, v in ATTRIBUTION[layer].items()}
+    if layer == "outages" and os.getenv("IODA_COMMERCIAL_PERMISSION", "").strip().lower() in ("1", "true", "yes"):
+        out["permission"] = "granted"
+    return out
 
 
 def catalog() -> dict:
-    """GET /layers 응답."""
+    """GET /layers 응답. plan 이 "pro" 인 레이어는 Pro 이상 로그인이 필요하다(아니면 403)."""
     return {
         "layers": [
             {
@@ -164,6 +230,8 @@ def catalog() -> dict:
                     "en": "Night satellite imagery. Lights that vanish can mean a blackout.",
                 },
                 "update": "daily",
+                "plan": "free",
+                "available": True,
                 "endpoint": "/layers/night-lights",
                 "attribution": attribution("night-lights"),
             },
@@ -176,6 +244,8 @@ def catalog() -> dict:
                     "en": "Damage areas mapped from satellite by the EU Copernicus service, made on request.",
                 },
                 "update": "hourly",
+                "plan": "free",
+                "available": True,
                 "endpoint": "/layers/damage-maps",
                 "attribution": attribution("damage-maps"),
             },
@@ -188,8 +258,24 @@ def catalog() -> dict:
                     "en": "People forced from their homes, by country (UNHCR, updated twice a year).",
                 },
                 "update": "twice-yearly",
+                "plan": "free",
+                "available": True,
                 "endpoint": "/layers/displacement",
                 "attribution": attribution("displacement"),
+            },
+            {
+                "id": "displacement-flows",
+                "kind": "flow",
+                "title": {"ko": "난민 경로", "en": "Refugee flows"},
+                "summary": {
+                    "ko": "어느 나라 사람이 어느 나라에 피란해 있는지 이은 선이에요(UNHCR, 1년에 두 번 갱신).",
+                    "en": "Lines from the country people fled to the country hosting them (UNHCR, twice a year).",
+                },
+                "update": "twice-yearly",
+                "plan": "free",
+                "available": True,
+                "endpoint": "/layers/displacement/flows",
+                "attribution": attribution("displacement-flows"),
             },
             {
                 "id": "airspace-warnings",
@@ -200,13 +286,44 @@ def catalog() -> dict:
                     "en": "Airspace the EU Aviation Safety Agency warns airlines about because of conflict.",
                 },
                 "update": "as-issued",
+                "plan": "free",
+                "available": True,
                 "endpoint": "/layers/airspace-warnings",
                 "attribution": attribution("airspace-warnings"),
             },
+            {
+                "id": "fires",
+                "kind": "point",
+                "title": {"ko": "큰 불", "en": "Major fires"},
+                "summary": {
+                    "ko": "위성이 본 불을 묶어서 큰 불부터 보여 줘요(지난 24시간, 30분마다 갱신).",
+                    "en": "Satellite fire detections grouped into fires, largest first (last 24 hours).",
+                },
+                "update": "30min",
+                "plan": "pro",
+                "available": True,
+                "endpoint": "/layers/fires",
+                "attribution": attribution("fires"),
+            },
+            {
+                "id": "outages",
+                "kind": "country-value",
+                "title": {"ko": "인터넷 끊김", "en": "Internet outages"},
+                "summary": {
+                    "ko": "나라마다 인터넷이 얼마나 끊겼는지 단계로 보여 줘요.",
+                    "en": "How badly the internet is disrupted in each country.",
+                },
+                "update": "15min",
+                "plan": "pro",
+                "available": ioda_permitted(),
+                "unavailable_reason": None if ioda_permitted() else "source_permission_pending",
+                "endpoint": "/layers/outages",
+                "attribution": attribution("outages"),
+            },
         ],
         "existing": [
-            {"id": "firms", "endpoint": "/signals/firms", "note": "위성 열점(산불·화재), Pro 전용, 이미 있음"},
-            {"id": "outage", "endpoint": "/signals/outage", "note": "인터넷 단절(IODA), Pro 전용, 이미 있음"},
+            {"id": "firms", "endpoint": "/signals/firms", "note": "위성 열점 점 하나하나(산불·화재), Pro 전용, 이미 있음"},
+            {"id": "outage", "endpoint": "/signals/outage", "note": "인터넷 단절 알림(IODA, 16개 나라), Pro 전용, 이미 있음"},
         ],
     }
 
@@ -648,6 +765,9 @@ DISPLACEMENT_FIELDS = {
     "other_protection": {"ko": "기타 국제 보호 필요", "en": "Other people in need of international protection"},
     "total": {"ko": "합계", "en": "Total"},
 }
+# 출신 미상(UNK)·무국적(XXA) 묶음은 나라가 아니다. 특히 UNK 는 UNHCR 표에서 iso2 가 "UK" 라
+# 그대로 두면 영국 좌표에 찍힌다. 지도에서는 뺀다.
+_UNKNOWN_ISO3 = {"UNK", "XXA"}
 
 
 def _int(v: Any) -> int:
@@ -703,7 +823,7 @@ async def displacement(year: int | None = None, view: str = "origin") -> dict:
         countries = []
         for r in rows:
             iso3 = r.get(iso_key)
-            if not iso3 or iso3 == "-":
+            if not iso3 or iso3 == "-" or iso3 in _UNKNOWN_ISO3:
                 continue
             meta = names.get(iso3, {})
             iso2 = meta.get("iso2")
@@ -740,6 +860,138 @@ async def displacement(year: int | None = None, view: str = "origin") -> dict:
 
     data, fetched_at, stale = await _cached(f"unhcr:{view}:{year or 'latest'}", UNHCR_TTL, fetch)
     return _envelope("displacement", data, fetched_at, stale)
+
+
+# ── 3-2. 난민 경로: 어디서(출신국) 어디로(머무는 나라) ─────────────────────────
+# UNHCR 원본은 "출신국 x 비호국" 짝마다 연말 기준 인원을 준다(이동한 날짜·경로는 없음).
+# 국경을 넘은 사람만 센다: 난민 + 망명 신청자 + 기타 국제 보호 필요. 국내 피란민(idps)은 뺀다.
+
+FLOW_FIELDS = {
+    "refugees": DISPLACEMENT_FIELDS["refugees"],
+    "asylum_seekers": DISPLACEMENT_FIELDS["asylum_seekers"],
+    "other_protection": DISPLACEMENT_FIELDS["other_protection"],
+    "total": {"ko": "합계(국경을 넘은 사람)", "en": "Total (crossed a border)"},
+}
+FLOW_STORE_MIN = 100     # 캐시에 담는 최소 인원(이보다 작은 짝은 화면에 안 쓰여서 버린다)
+FLOW_PAGE_LIMIT = 10000  # 2026년 기준 짝이 약 6,300개라 한 번에 다 온다
+FLOW_MAX_PAGES = 5
+
+
+async def _unhcr_pairs(year: int) -> list[dict]:
+    items: list[dict] = []
+    for page in range(1, FLOW_MAX_PAGES + 1):
+        payload = await _http_get_json(f"{UNHCR_API}/population/", {
+            "limit": FLOW_PAGE_LIMIT, "page": page, "yearFrom": year, "yearTo": year,
+            "coo_all": "true", "coa_all": "true",
+        })
+        items.extend(payload.get("items", []))
+        if page >= int(payload.get("maxPages") or 1):
+            break
+    return items
+
+
+def _resolve_iso3(code: str, names: dict[str, dict]) -> str:
+    c = (code or "").strip().upper()
+    if len(c) == 3 and c.isalpha():
+        return c
+    if len(c) == 2 and c.isalpha():
+        for iso3, meta in names.items():
+            if iso3 not in _UNKNOWN_ISO3 and (meta.get("iso2") or "").upper() == c:
+                return iso3
+        raise BadLayerRequest(f"모르는 나라 코드예요: {code}")
+    raise BadLayerRequest("country 는 ISO 두 글자(SD) 또는 세 글자(SDN) 코드예요")
+
+
+async def displacement_flows(year: int | None = None, country: str | None = None, direction: str = "both",
+                             limit: int = 100, min_people: int = 1000) -> dict:
+    if direction not in ("out", "in", "both"):
+        raise BadLayerRequest("direction 은 out, in, both 중 하나예요")
+    if not (1 <= limit <= 500):
+        raise BadLayerRequest("limit 는 1 ~ 500 사이여야 해요")
+    if min_people < FLOW_STORE_MIN:
+        raise BadLayerRequest(f"min_people 은 {FLOW_STORE_MIN} 이상이어야 해요")
+    this_year = _now().year
+    if year is not None and not (1951 <= year <= this_year):
+        raise BadLayerRequest(f"year 는 1951 ~ {this_year} 사이여야 해요")
+
+    try:
+        names = await _unhcr_countries()
+    except LayerUnavailable:
+        names = {}
+    iso3 = _resolve_iso3(country, names) if country else None
+
+    async def fetch() -> dict:
+        years = [year] if year else [this_year, this_year - 1, this_year - 2]
+        rows: list[dict] = []
+        used_year = years[0]
+        for y in years:
+            rows = await _unhcr_pairs(y)
+            used_year = y
+            if rows:
+                break
+
+        ends: dict[str, dict | None] = {}
+
+        def end(code: str | None, fallback_name: str | None) -> dict | None:
+            # 같은 나라를 여러 번 찾지 않게 한 번 만든 값을 쓴다.
+            if not code or code == "-" or code in _UNKNOWN_ISO3:
+                return None
+            if code not in ends:
+                meta = names.get(code, {})
+                iso2 = meta.get("iso2")
+                lat, lon = _country_coords(iso2)
+                ends[code] = None if lat is None or lon is None else {
+                    "iso2": iso2, "iso3": code, "name": meta.get("name") or fallback_name, "lat": lat, "lon": lon,
+                }
+            return ends[code]
+
+        flows = []
+        for r in rows:
+            # coo/coa 는 UNHCR 자체 코드(이집트 = ARE)라서 반드시 *_iso 를 쓴다.
+            o, a = r.get("coo_iso"), r.get("coa_iso")
+            if not o or not a or o == a:
+                continue  # 같은 나라 안(국내 피란민 등)은 경로가 아니다
+            refugees = _int(r.get("refugees"))
+            asylum = _int(r.get("asylum_seekers"))
+            oip = _int(r.get("oip"))
+            total = refugees + asylum + oip
+            if total < FLOW_STORE_MIN:
+                continue
+            src, dst = end(o, r.get("coo_name")), end(a, r.get("coa_name"))
+            if src is None or dst is None:
+                continue
+            flows.append({
+                "from": src, "to": dst,
+                "refugees": refugees, "asylum_seekers": asylum, "other_protection": oip, "total": total,
+            })
+        flows.sort(key=lambda f: f["total"], reverse=True)
+        return {"year": used_year, "flows": flows}
+
+    stored, fetched_at, stale = await _cached(f"unhcr:flows:{year or 'latest'}", UNHCR_TTL, fetch)
+
+    picked = []
+    for f in stored["flows"]:
+        if f["total"] < min_people:
+            break  # 큰 순으로 정렬돼 있다
+        if iso3:
+            is_out, is_in = f["from"]["iso3"] == iso3, f["to"]["iso3"] == iso3
+            if not ((direction in ("out", "both") and is_out) or (direction in ("in", "both") and is_in)):
+                continue
+        picked.append(f)
+    shown = picked[:limit]
+    data = {
+        "year": stored["year"],
+        "country": iso3,
+        "direction": direction if iso3 else "all",
+        "min_people": min_people,
+        "total_flows": len(picked),
+        "shown": len(shown),
+        "people_in_shown": sum(f["total"] for f in shown),
+        "max_total": shown[0]["total"] if shown else 0,
+        "fields": FLOW_FIELDS,
+        "flows": [{"rank": i + 1, **f} for i, f in enumerate(shown)],
+    }
+    return _envelope("displacement-flows", data, fetched_at, stale)
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -833,3 +1085,285 @@ async def airspace_warnings(include_withdrawn: bool = False) -> dict:
     if not include_withdrawn:
         items = [w for w in items if (w.get("status") or "").lower() == "active"]
     return _envelope("airspace-warnings", {"count": len(items), "warnings": items}, fetched_at, stale)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 5. 산불·큰 화재 (NASA FIRMS, 이미 모으고 있는 위성 열점을 불 단위로 묶음)
+# ═════════════════════════════════════════════════════════════════════════════
+# 원본 수집은 worker/collector/firms_collector.py 가 30분마다 한다(signal_points, firms_hotspot).
+# 여기서는 열점(점 하나 = 위성이 본 뜨거운 칸 하나)을 붙어 있는 것끼리 "불 하나"로 묶고,
+# 큰 불부터 줄 세워 위에서 N개만 준다.
+#   - 묶는 칸: 위도·경도 0.1도(약 11km). 옆·대각선 칸에 열점이 있으면 같은 불로 본다.
+#   - 너무 넓게 이어지면(1도, 약 110km 넘게) 1도 칸으로 다시 나눈다(part_of_wider_area=True).
+#     건기의 아프리카 초원처럼 작은 불이 끝없이 이어진 곳이 "불 하나"로 뭉치는 것을 막는다.
+#   - 크기: 화재 복사 에너지(FRP, MW) 합. 두 위성(MODIS, VIIRS)이 같은 불을 함께 보므로
+#     위성별로 따로 더한 뒤 큰 쪽을 쓴다(두 번 세지 않게).
+
+FIRE_CELL_DEG = 0.1
+FIRE_MAX_SPAN_CELLS = 10   # 0.1도 x 10 = 1도
+FIRE_TTL = 10 * 60
+FIRE_STORE_MAX = 500
+FIRE_MAX_HOURS = 24        # 수집기가 열점을 24시간 뒤 지운다(expires_at)
+FIRE_SENSOR_NAMES = {"MODIS_NRT": "MODIS (Aqua/Terra)", "VIIRS_NOAA20_NRT": "VIIRS (NOAA-20)"}
+_KM_PER_DEG = 111.32
+
+
+def _as_utc(dt: datetime) -> datetime:
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _fire_clusters(points: list[tuple[float, float, float, str, datetime]]) -> list[dict]:
+    """points: (lat, lon, frp_mw, sensor, observed_at). 큰 불부터 정렬된 목록을 돌려준다."""
+    import math
+
+    cells: dict[tuple[int, int], list[int]] = {}
+    for i, (lat, lon, _, _, _) in enumerate(points):
+        cells.setdefault((math.floor(lat / FIRE_CELL_DEG), math.floor(lon / FIRE_CELL_DEG)), []).append(i)
+
+    parent = {k: k for k in cells}
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for a, b in cells:
+        for da in (-1, 0, 1):
+            for db in (-1, 0, 1):
+                n = (a + da, b + db)
+                if n in cells:
+                    ra, rb = find((a, b)), find(n)
+                    if ra != rb:
+                        parent[ra] = rb
+
+    groups: dict[tuple[int, int], list[tuple[int, int]]] = {}
+    for k in cells:
+        groups.setdefault(find(k), []).append(k)
+
+    pieces: list[tuple[list[tuple[int, int]], bool]] = []
+    for ks in groups.values():
+        span_a = max(k[0] for k in ks) - min(k[0] for k in ks)
+        span_b = max(k[1] for k in ks) - min(k[1] for k in ks)
+        if span_a < FIRE_MAX_SPAN_CELLS and span_b < FIRE_MAX_SPAN_CELLS:
+            pieces.append((ks, False))
+            continue
+        tiles: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for k in ks:
+            tiles.setdefault((k[0] // FIRE_MAX_SPAN_CELLS, k[1] // FIRE_MAX_SPAN_CELLS), []).append(k)
+        pieces.extend((t, True) for t in tiles.values())
+
+    clusters = []
+    for ks, wider in pieces:
+        idx = [i for k in ks for i in cells[k]]
+        frp_by: dict[str, float] = {}
+        count_by: dict[str, int] = {}
+        w = wlat = wlon = 0.0
+        for i in idx:
+            lat, lon, frp, sensor, _ = points[i]
+            frp_by[sensor] = frp_by.get(sensor, 0.0) + frp
+            count_by[sensor] = count_by.get(sensor, 0) + 1
+            weight = frp if frp > 0 else 0.001
+            w += weight
+            wlat += lat * weight
+            wlon += lon * weight
+        lats = [points[i][0] for i in idx]
+        lons = [points[i][1] for i in idx]
+        seen = [points[i][4] for i in idx]
+        clat = wlat / w
+        clusters.append({
+            "lat": round(clat, 4),
+            "lon": round(wlon / w, 4),
+            "bbox": [round(min(lons), 4), round(min(lats), 4), round(max(lons), 4), round(max(lats), 4)],
+            "total_frp_mw": round(max(frp_by.values()), 1),
+            "max_frp_mw": round(max(points[i][2] for i in idx), 1),
+            "hotspots": len(idx),
+            "by_sensor": {
+                s: {"name": FIRE_SENSOR_NAMES.get(s, s), "hotspots": count_by[s], "frp_mw": round(frp_by[s], 1)}
+                for s in sorted(frp_by)
+            },
+            "grid_area_km2": round(len(ks) * (_KM_PER_DEG * FIRE_CELL_DEG) ** 2 * max(math.cos(math.radians(clat)), 0.01)),
+            "first_seen": min(seen).isoformat(),
+            "last_seen": max(seen).isoformat(),
+            "part_of_wider_area": wider,
+        })
+    clusters.sort(key=lambda c: (c["total_frp_mw"], c["hotspots"]), reverse=True)
+    return clusters
+
+
+async def fires(db, hours: int = 24, limit: int = 100, min_frp: float = 0) -> dict:
+    """큰 불부터 상위 N개. db 는 AsyncSession."""
+    if not (1 <= hours <= FIRE_MAX_HOURS):
+        raise BadLayerRequest(f"hours 는 1 ~ {FIRE_MAX_HOURS} 사이여야 해요")
+    if not (1 <= limit <= FIRE_STORE_MAX):
+        raise BadLayerRequest(f"limit 는 1 ~ {FIRE_STORE_MAX} 사이여야 해요")
+    if min_frp < 0:
+        raise BadLayerRequest("min_frp 는 0 이상이어야 해요")
+
+    async def fetch() -> dict:
+        from sqlalchemy import or_, select
+
+        from backend.app.models.signal_point import SignalPoint
+
+        now = _now()
+        rows = (await db.execute(
+            select(SignalPoint.lat, SignalPoint.lon, SignalPoint.raw_value, SignalPoint.extra_data,
+                   SignalPoint.observed_at)
+            .where(
+                SignalPoint.signal_type == "firms_hotspot",
+                SignalPoint.observed_at >= now - timedelta(hours=hours),
+                or_(SignalPoint.expires_at.is_(None), SignalPoint.expires_at > now),
+            )
+        )).all()
+        points = []
+        for lat, lon, frp, meta, observed in rows:
+            if lat is None or lon is None or observed is None:
+                continue
+            sensor = (meta or {}).get("source") or "unknown"
+            points.append((float(lat), float(lon), float(frp or 0), sensor, _as_utc(observed)))
+        clusters = _fire_clusters(points)
+        return {
+            "total_hotspots": len(points),
+            "total_clusters": len(clusters),
+            "clusters": clusters[:FIRE_STORE_MAX],
+        }
+
+    stored, fetched_at, stale = await _cached(f"firms:fires:{hours}", FIRE_TTL, fetch)
+    picked = [c for c in stored["clusters"] if c["total_frp_mw"] >= min_frp]
+    shown = picked[:limit]
+    top = shown[0]["total_frp_mw"] if shown else 0
+    data = {
+        "hours": hours,
+        "min_frp": min_frp,
+        "total_hotspots": stored["total_hotspots"],
+        "total_clusters": stored["total_clusters"],
+        "shown": len(shown),
+        "max_total_frp_mw": top,
+        "fires": [
+            {"rank": i + 1, "share_of_max": round(c["total_frp_mw"] / top, 4) if top else 0, **c}
+            for i, c in enumerate(shown)
+        ],
+    }
+    return _envelope("fires", data, fetched_at, stale)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# 6. 인터넷 끊김 나라별 심각도 (IODA, Georgia Tech)
+# ═════════════════════════════════════════════════════════════════════════════
+# 원본: IODA /v2/outages/summary. 정해진 시간 동안 나라마다 "끊김 점수(overall)"와
+# 신호별 점수(BGP 경로, 능동 핑, 망원경 트래픽)를 준다. 점수는 클수록 심하다.
+#
+# 약관: IODA 응답에 "Copyright Georgia Tech Research Corporation. All Rights Reserved." 가 붙어 있고
+# 공개된 이용 약관이 없다. 유료 서비스(Pro)에서 쓰려면 Georgia Tech 의 서면 허락이 필요하다
+# (연락처 ioda-info@cc.gatech.edu). 그래서 운영(Railway)에서는 IODA_COMMERCIAL_PERMISSION=true
+# 를 넣기 전까지 꺼 둔다. 개발 PC 에서는 켜져 있어 화면 작업을 할 수 있다.
+# (RIPEstat 도 상업 이용은 서면 허락이 필요하고, Cloudflare Radar 는 비상업 전용이라 쓰지 않는다.)
+
+IODA_API = "https://api.ioda.inetintel.cc.gatech.edu/v2"
+IODA_DASHBOARD = "https://ioda.inetintel.cc.gatech.edu/country/{code}?from={start}&until={end}"
+IODA_TTL = 15 * 60
+IODA_TIMEOUT = 120.0         # summary 계산이 실측 40~55초 걸린다(2026-12-13)
+OUTAGE_HOURS = (6, 24, 72, 168)  # 느린 원본이라 구간 종류를 줄여 캐시를 같이 쓴다
+IODA_MIN_SCORE = 1e4         # 이보다 작은 점수는 잡음으로 보고 뺀다
+IODA_SCALE = (4.0, 9.0)      # severity 0~1 로 바꿀 때 쓰는 log10(점수) 범위
+OUTAGE_LEVELS = [            # (최소 점수, 단계, 이름)
+    (1e6, 3, {"ko": "심함", "en": "Severe"}),
+    (1e5, 2, {"ko": "중간", "en": "Moderate"}),
+    (IODA_MIN_SCORE, 1, {"ko": "약함", "en": "Minor"}),
+]
+OUTAGE_SIGNALS = {
+    "bgp": {"ko": "인터넷 경로(BGP)", "en": "Routing (BGP)"},
+    "ping-slash24": {"ko": "응답하는 기기(능동 핑)", "en": "Active probing"},
+    "merit-nt": {"ko": "들어오는 잡음 트래픽(망원경)", "en": "Telescope traffic"},
+}
+
+
+class LayerNotPermitted(Exception):
+    """원본 쪽 허락을 받기 전이라 운영에서 꺼 둔 레이어."""
+
+
+def ioda_permitted() -> bool:
+    if os.getenv("IODA_COMMERCIAL_PERMISSION", "").strip().lower() in ("1", "true", "yes"):
+        return True
+    return not os.getenv("RAILWAY_ENVIRONMENT")
+
+
+def _outage_level(score: float, signals: list[str]) -> tuple[int, dict]:
+    for min_score, level, name in OUTAGE_LEVELS:
+        if score >= min_score:
+            # 망원경 신호 하나만 움직였으면 잡음일 때가 많아서 "약함" 까지만 준다.
+            if signals == ["merit-nt"] and level > 1:
+                return 1, OUTAGE_LEVELS[-1][2]
+            return level, name
+    return 0, {"ko": "", "en": ""}
+
+
+async def outages(hours: int = 24, min_level: int = 1) -> dict:
+    import math
+
+    if not ioda_permitted():
+        raise LayerNotPermitted("IODA")
+    if hours not in OUTAGE_HOURS:
+        raise BadLayerRequest("hours 는 6, 24, 72, 168 중 하나예요")
+    if min_level not in (1, 2, 3):
+        raise BadLayerRequest("min_level 은 1, 2, 3 중 하나예요")
+
+    async def fetch() -> dict:
+        # 15분 단위로 끊어서 IODA 쪽에서도 같은 구간을 다시 계산하지 않게 한다.
+        end = int(_now().timestamp()) // 900 * 900
+        start = end - hours * 3600
+        payload = await _http_get_json(f"{IODA_API}/outages/summary", {
+            "from": start, "until": end, "entityType": "country", "limit": 300,
+        }, timeout=IODA_TIMEOUT)
+        lo, hi = IODA_SCALE
+        countries = []
+        for r in payload.get("data") or []:
+            ent = r.get("entity") or {}
+            code = (ent.get("code") or "").upper()
+            scores = r.get("scores") or {}
+            score = float(scores.get("overall") or 0)
+            if len(code) != 2 or score < IODA_MIN_SCORE:
+                continue
+            sig = []
+            for key, val in scores.items():
+                if key == "overall":
+                    continue
+                src = key.split(".")[0]
+                sig.append({"source": src, "name": OUTAGE_SIGNALS.get(src, {"ko": src, "en": src}),
+                            "score": round(float(val or 0))})
+            sig.sort(key=lambda s: s["score"], reverse=True)
+            level, level_name = _outage_level(score, sorted(s["source"] for s in sig))
+            lat, lon = _country_coords(code)
+            countries.append({
+                "iso2": code,
+                "name": ent.get("name"),
+                "lat": lat,
+                "lon": lon,
+                "score": round(score),
+                "severity": round(min(1.0, max(0.0, (math.log10(score) - lo) / (hi - lo))), 3),
+                "level": level,
+                "level_name": level_name,
+                "events": int(r.get("event_cnt") or 0),
+                "signals": sig,
+                "details_url": IODA_DASHBOARD.format(code=code, start=start, end=end),
+            })
+        countries.sort(key=lambda c: c["score"], reverse=True)
+        return {
+            "from": datetime.fromtimestamp(start, timezone.utc).isoformat(),
+            "until": datetime.fromtimestamp(end, timezone.utc).isoformat(),
+            "countries": countries,
+        }
+
+    stored, fetched_at, stale = await _cached(f"ioda:summary:{hours}", IODA_TTL, fetch, background=True)
+    shown = [c for c in stored["countries"] if c["level"] >= min_level]
+    data = {
+        "hours": hours,
+        "from": stored["from"],
+        "until": stored["until"],
+        "min_level": min_level,
+        "levels": [{"level": lv, "min_score": ms, "name": nm} for ms, lv, nm in OUTAGE_LEVELS],
+        "signals": OUTAGE_SIGNALS,
+        "count": len(shown),
+        "countries": shown,
+    }
+    return _envelope("outages", data, fetched_at, stale)
