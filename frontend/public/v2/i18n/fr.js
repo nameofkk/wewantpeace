@@ -41,6 +41,7 @@ WWPL10N.add("fr", {
   "a policy step, no one hurt": "une mesure politique, aucun blessé",
   "A weekly report": "Un rapport hebdomadaire",
   "a year": "par an",
+  "A yearly composite.": "Composite annuel.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Environ 230 flux d’actualités, lus en entier à peu près toutes les 20 minutes, plus GDELT et UCDP. Les médias sont nommés en texte ; nous n’affichons aucun logo et ne suggérons aucun partenariat.",
   "About WeWantPeace": "À propos de WeWantPeace",
   "Access": "Accès",
@@ -193,7 +194,6 @@ WWPL10N.add("fr", {
   "Drone strike on Odesa port": "Frappe de drone sur le port d’Odessa",
   "drone strike on the port, 4 outlets": "frappe de drone sur le port, 4 médias",
   "Dynamic Island and lock screen": "Dynamic Island et écran verrouillé",
-  "Each bulletin": "Chaque bulletin",
   "Each dot is a story, at the hour of its latest report": "Chaque point est une actualité, placée à l’heure de son article le plus récent",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Chaque événement est dessiné selon son type : une tempête en spirale de nuages, une frappe en éclair, un missile en trajectoire, un blocus en ligne sur la mer. Ces formes sont des symboles placés au lieu rapporté, pas des images satellite.",
   "Each friend who joins counts toward a free month of Pro.": "Chaque ami qui s’inscrit compte pour un mois gratuit de Pro.",
@@ -324,7 +324,6 @@ WWPL10N.add("fr", {
   "Launch area": "Zone de lancement",
   "Launch area (est.)": "Zone de lancement (est.)",
   "Launch area, est.": "Zone de lancement, est.",
-  "Layer data comes from the live site. This prototype has none.": "Les données des calques viennent du site réel. Ce prototype n’en a pas.",
   "Layers": "Calques",
   "Leave the terminal": "Quitter le terminal",
   "Lebanese Health Ministry": "Ministère libanais de la Santé",
@@ -403,9 +402,7 @@ WWPL10N.add("fr", {
   "Next edition at": "Prochaine édition à",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Ensuite, vous choisissez un pseudo et acceptez les Conditions et la Politique de confidentialité. Nous ne vendons jamais vos données.",
   "Nickname": "Pseudo",
-  "Night": "Nuit",
   "Night lights": "Lumières nocturnes",
-  "Night lights.": "Lumières nocturnes.",
   "No ads": "Sans pub",
   "No ads, no betting": "Sans pub, sans paris",
   "No ads.": "Sans pub.",
@@ -579,8 +576,6 @@ WWPL10N.add("fr", {
   "Showing the list view.": "Affichage de la vue en liste.",
   "Shown at city level.": "Affiché à l’échelle de la ville.",
   "Shown only once UCDP confirms": "Affiché seulement après confirmation par UCDP",
-  "shown, update delayed.": "affichés, mise à jour retardée.",
-  "shown.": "affichés.",
   "Shows the globe and the countries you follow.": "Affiche le globe et les pays que vous suivez.",
   "Sign up": "S’inscrire",
   "Sign up free": "S’inscrire",
@@ -1338,30 +1333,6 @@ WWPL10N.add("fr", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 ajouté. Il affiche $2 ; modifiez-le depuis le widget lui-même."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "Lumières nocturnes, $1, mise à jour retardée."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "Lumières nocturnes, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "Le calque $t1 n’est pas encore disponible."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "Impossible de charger le calque $t1. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "Impossible de charger le calque $t1."
   ],
   [
    "^Could not save that change\\. (.+)$",

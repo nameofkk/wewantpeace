@@ -523,6 +523,58 @@ body.reading .hud{display:none!important}
 .grant{display:grid;justify-items:start;gap:4px}
 .gk{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 0 0 8px rgba(233,238,245,.06)}
 .gk::after{content:"";width:20px;height:11px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(-45deg)}
+/* account page on the tablet: an ID block on the side, the settings in one recessed tray (like the agreements panel),
+   legal links, then deletion set apart below a dashed red line. Deletion takes two steps: what goes and what stays
+   (Play and App Store ask for both, and that a store subscription be cancelled in the store), then a fresh password */
+.tfree.acs{border-top:0;padding-top:0}
+.tid{display:grid;justify-items:start;gap:2px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tid .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;font:600 18px var(--ui);color:var(--bg);background:radial-gradient(circle at 34% 28%,#fff,var(--ink) 55%,#aeb7c1);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.6),0 0 0 3px rgba(233,238,245,.06)}
+.tid b{color:var(--ink);font-weight:500;font-size:15px;margin:0}
+.tid span:not(.av){font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.tpl b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+.tpl ul{margin:0;padding-left:1.05em;display:grid;gap:4px;list-style:disc}
+.tfree a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.arows{padding:2px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(233,238,245,.035),rgba(233,238,245,0) 40%),rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06)}
+.arow,.adel,.dsub{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.arow{min-height:60px;padding:9px 0}
+.arow+.arow{border-top:1px solid rgba(233,238,245,.07)}
+.arow>span,.adel>span,.dsub>span{display:grid;gap:2px;min-width:0}
+.arow b,.adel b{font-weight:500;font-size:15px}
+.arow small,.adel small{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.tbtn.sm{height:36px;padding:0 13px;font-size:13.5px;border-radius:8px;flex:none}
+.aleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 2px 0;font-size:13px}
+.aleg a{display:inline-flex;align-items:center;min-height:28px;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.aleg a:hover{color:var(--ink)}
+.adel{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,107,87,.3)}
+.tbtn.danger:hover{border-color:var(--worse)}
+.tbtn.danger.solid{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 55%),#c23b27;border-color:#c23b27;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #3a0d07}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dbox{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.dbox b{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.dbox ul{margin:0;padding-left:1.05em;display:grid;gap:3px;list-style:disc;font-size:13.5px;color:var(--dim)}
+.dbox.kp ul{list-style:none;padding:0}
+.dbox.kp li{display:flex;justify-content:space-between;gap:10px}
+.dbox.kp .num{color:var(--ink);white-space:nowrap}
+.dsub{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:var(--dim)}
+.dsub b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.dsub.warn{border-color:rgba(242,177,52,.45);background:linear-gradient(rgba(242,177,52,.08),rgba(242,177,52,.03))}
+.dsub.warn b{color:#f6c768}
+.dform{display:grid;gap:10px;max-width:460px}
+.dform>.tbtn{justify-self:start}
+.dform .tact{margin-top:2px}
+.grant .tact{align-self:stretch}
+.hleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:28px;font-size:13px}
+.hleg a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
+.hleg a:hover{color:var(--ink)}
+.term.m .tfree.acs{display:block;width:100%}
+.term.m .tid{grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;padding:0;margin:0;border:0}
+.term.m .tid .av{grid-row:span 2;width:38px;height:38px;margin:0;font-size:16px}
+.term.m .tpl{display:none}
+.term.m .dgrid{grid-template-columns:1fr}
+.term.m .dsub,.term.m .adel,.term.m .arow{flex-wrap:wrap;row-gap:8px}
+.term.m .arow>span{flex:1 1 auto}
+.term.m .arow .lbl-l{display:none}.term.m .arow .lbl-s{display:inline}
+#tab .term.n .dgrid{grid-template-columns:1fr}
 .gbar{width:100%;max-width:360px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:6px 0 6px}
 .gbar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.4,0,.2,1)}
 .gbar.go i{transform:none}
@@ -1716,7 +1768,6 @@ body.cabin .tkx{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0;m
 /* conflict layer switch in the window HUD */
 
 /* legend and replay strip above the HUD */
-#warP{left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(660px,calc(100vw - 24px));flex-direction:column;gap:9px;padding:10px 12px 9px 14px;border:1px solid var(--line2);border-radius:16px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:12.5px;color:var(--dim)}
 #warP[hidden]{display:none!important}
 .wrow{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
 .wk{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -1756,7 +1807,7 @@ body.cabin.v-window #wLab{display:block}
 #card .lbl.wc{border-color:rgba(255,107,87,.55);color:var(--ink)}
 #card .lbl.wc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--worse)}
 @media(max-width:600px){
- #warP{bottom:calc(138px + env(safe-area-inset-bottom,0px));padding:9px 10px 8px;gap:7px;font-size:12px}
+ #warP{padding:8px 9px 7px;gap:7px;font-size:12px}
  .wleg{gap:4px 10px}
  #warP .wl{display:none}
  .wbars{height:30px}
@@ -1765,20 +1816,9 @@ body.cabin.v-window #wLab{display:block}
 }
 @media(min-width:601px){#warP .ws{display:none}}
 @media(max-width:600px){#warP .ws{display:inline}}
-/* map layers: wiring only, drawn plainly until the design pass. Restyle here and in LYS (script), nothing else depends on the look */
-.wlyr{gap:4px 8px}
-.wlyr .lyk{font-size:11.5px;color:var(--faint)}
-.lyb{display:flex;flex-wrap:wrap;gap:2px}
-.lyb button{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:999px;font-size:11.5px;color:var(--dim);white-space:nowrap}
-.lyb button[aria-pressed=true]{background:rgba(233,238,245,.13);color:var(--ink)}
-.lyb button[aria-busy=true]{opacity:.55}
-.wlyA{font-size:11px;line-height:1.45;color:var(--faint)}
-.wlyA a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.wlyA summary{cursor:pointer;width:max-content}
-@media(max-width:600px){.lyb button{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}}
-body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300px)}
-@media(max-width:600px){body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:62svh}}
+body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
+@media(max-width:600px){body.cabin.v-window:has(#hudT.xp) #card{max-height:62svh}}
 
 /* WINDOW CONTROL STRIP. A small anodised plate screwed below the window, lit from the ceiling lamp at the upper left:
    a recessed backlit readout for the date, one lit pushbutton in the MIL-PRF-22885 style (the name is engraved and
@@ -1848,4 +1888,193 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 @media(max-width:360px){
  #hudT>span.rdout:first-child{display:inline-grid}
  #hudT{padding:5px 12px 5px 13px;gap:6px}
+}
+/* MAP LAYERS. A second lit pushbutton on the plate opens the layer bank: a row of the same MIL-PRF-22885 pushbuttons, one per
+   layer (the job the map buttons of an airliner's EFIS panel do for its navigation display), on a second tier of the plate.
+   The selector lamp is advisory white; each layer keeps one lamp colour of its own, and red and green stay reserved for the direction
+   of change. While any layer is on, its source line stays printed in a corner of the glass, even with the selector shut. */
+#hudT .pbi.lyb{min-width:96px}
+#hudT .pbi.lyb[data-on=true] .off{display:none}
+#hudT .pbi.lyb[data-on=true] .on{display:inline;color:#e8f1ff;text-shadow:0 0 5px rgba(176,208,255,.95),0 0 12px rgba(150,190,255,.55)}
+#hudT .pbi.lyb[data-on=true]{background:linear-gradient(162deg,rgba(255,255,255,.11) 0 26%,rgba(255,255,255,0) 27%) padding-box,var(--tx-print) 30% 60%/70px 44px no-repeat padding-box,radial-gradient(75% 55% at 50% 80%,rgba(170,205,255,.26),rgba(170,205,255,0)) padding-box,linear-gradient(180deg,#121519,#07090b) padding-box,linear-gradient(180deg,#b3bac1,#5d636a 48%,#33383d) border-box}
+#hudT .pbi.lyb[aria-expanded=true]{transform:translateY(1px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6)}
+/* ONE PLATE, TWO TIERS. Nothing floats over the window. The layer bank and the conflict display are a second tier of the same
+   plate, the way the A320 EFIS control panel carries its row of map-overlay pushbuttons on the plate that holds its selectors.
+   One tier shows at a time (the layer bank while it is open, otherwise the conflict display while Conflict is on). The plate
+   keeps the width of its bottom row, so it only grows upward, and its screws move out to the four corners. */
+#hudT .tier{order:-1;flex:0 0 100%;contain:inline-size;display:flex;flex-direction:column;white-space:normal}
+#hudT .tier[hidden]{display:none!important}
+#hudT.xp{flex-wrap:wrap;justify-content:center;row-gap:9px;padding-top:21px;padding-bottom:7px}
+#hudT.xp::before,#hudT.xp::after{top:5px;margin-top:0}
+#hudT .scr{display:none;position:absolute;bottom:5px;width:7px;height:7px;border-radius:50%;pointer-events:none;
+ background:linear-gradient(135deg,transparent 0 44%,rgba(0,0,0,.75) 44% 58%,transparent 58%),radial-gradient(circle at 35% 30%,#b9c0c7,#6d747b 55%,#3b4046);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.08)}
+#hudT.xp .scr{display:block}
+#hudT .scr.c{left:5px;transform:rotate(23deg)}
+#hudT .scr.d{right:5px;transform:rotate(-38deg)}
+/* Plate detail, after a MIL-DTL-7788 information panel on a Dzus rail, lit from the ceiling at the top left: a machined chamfer round the
+   edge (bright top and left, dark bottom and right); the finish rubbed through to bare metal on the front lip where palms rest and chipped
+   along the edges; Dzus quarter-turn fasteners sitting in recessed cups, with tool marks round them and slots left at random angles; a palm
+   print on the lip, specks of dust; lit keys spill a little of their light onto the plate. Wear stays at about a quarter. */
+#hudT{background:radial-gradient(70% 140% at 12% -30%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),radial-gradient(46% 70% at 46% 128%,rgba(210,218,227,.17),rgba(210,218,227,0) 70%),linear-gradient(0deg,rgba(220,228,236,.07),rgba(220,228,236,0) 3px),var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-tool) -6px 50%/32px no-repeat,var(--tx-tool) calc(100% + 6px) 50%/32px no-repeat,var(--tx-print) 34% 135%/130px 46px no-repeat,var(--tx-dusts) 0 0/420px,var(--tx-scratch) 0 0/320px,var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#2c3238,#1e2328 58%,#181c21);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(0,0,0,.6),inset 2px 2px 0 rgba(255,255,255,.04),inset -2px -2px 0 rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.035),0 2px 3px rgba(0,0,0,.6),0 10px 22px rgba(0,0,0,.5)}
+#hudT.xp{background:radial-gradient(70% 140% at 12% -30%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),radial-gradient(46% 70% at 46% 128%,rgba(210,218,227,.17),rgba(210,218,227,0) 70%),linear-gradient(0deg,rgba(220,228,236,.07),rgba(220,228,236,0) 3px),var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-tool) -6px -7px/32px no-repeat,var(--tx-tool) calc(100% + 6px) -7px/32px no-repeat,var(--tx-tool) -6px calc(100% + 7px)/32px no-repeat,var(--tx-tool) calc(100% + 6px) calc(100% + 7px)/32px no-repeat,var(--tx-print) 34% 135%/130px 46px no-repeat,var(--tx-dusts) 0 0/420px,var(--tx-scratch) 0 0/320px,var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#2c3238,#1e2328 58%,#181c21)}
+#hudT::before,#hudT::after,#hudT .scr{width:10px;height:10px;margin-top:-5px;border-radius:50%;
+ background:linear-gradient(90deg,transparent 0 40%,rgba(0,0,0,.85) 40% 60%,transparent 60%) 50% 50%/6px 6px no-repeat,
+  radial-gradient(circle at 40% 35%,#e2e7ec 0,#9da4ab 1.5px,#60676e 2.8px,#363b41 3.5px,rgba(0,0,0,0) 3.6px),
+  radial-gradient(circle,rgba(0,0,0,0) 0 3.5px,#07090b 3.8px,#14181c 4.5px,rgba(0,0,0,0) 5px);
+ box-shadow:.6px .9px 0 rgba(255,255,255,.1),-.5px -.7px 0 rgba(0,0,0,.65)}
+#hudT::before{left:4px}
+#hudT::after{right:4px}
+#hudT.xp::before,#hudT.xp::after{top:4px;margin-top:0}
+#hudT .scr{bottom:4px;margin-top:0}
+#hudT .scr.c{left:4px}
+#hudT .scr.d{right:4px}
+/* key bezels sit in a cut in the plate: a dark gap round each, then the cut's lit lower edge; the bezel itself is turned metal, brighter where
+   the light falls on its top left */
+#hudT .pbi,.lpb{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 2px 0 #040506,0 3px 6px rgba(0,0,0,.6)}
+#hudT .pbi[aria-pressed=true],#hudT .pbi.lyb[aria-expanded=true],.lpb[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6)}
+.lpb[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6),0 0 16px -3px color-mix(in srgb,var(--lc) 45%,transparent)}
+#hudT #warBtn[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6),0 0 16px -3px rgba(255,107,87,.4)}
+#hudT .pbi.lyb[data-on=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 2px 0 #040506,0 3px 6px rgba(0,0,0,.6),0 0 16px -4px rgba(150,190,255,.35)}
+.lpb[aria-pressed=true] .lamp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,rgba(255,255,255,0) 1px 2px),var(--lc)}
+.lpb .lamp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 2px),color-mix(in srgb,var(--lc) 22%,#0b0d10)}
+/* dust settles along the bottom of every recess: the readouts and the conflict display */
+.lyro,#warP{background-image:linear-gradient(0deg,rgba(150,142,126,.12),rgba(150,142,126,0) 4px),var(--tx-dustg),linear-gradient(118deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%),radial-gradient(120% 100% at 50% 30%,#0c1116,#05070a);background-size:auto,280px,auto,auto}
+/* the groove between the two tiers: cut into the plate, dark floor, lit lower lip, a little dust caught in it */
+#layD{position:relative;border-bottom:2px solid rgba(0,0,0,.72);box-shadow:0 1px 0 rgba(255,255,255,.075)}
+#layD::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--tx-dusts) 0 0/220px;opacity:.7;pointer-events:none}
+/* engraved legends, cut through the finish and lit from inside like the legends of an integrally lit panel: the cut's upper wall in shadow,
+   its lower lip catching the ceiling light */
+#hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+ color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
+#hudT .tier{position:relative}
+#layD::before{content:"Map layers"}
+#warP::before{content:"Conflict replay"}
+@media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
+/* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
+#layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.lybk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.lpb{position:relative;display:grid;grid-template-rows:1fr 1fr;place-items:center;height:40px;padding:2px 4px;border-radius:5px;border:3px solid transparent;color:#e9eef5;cursor:pointer;
+ background:linear-gradient(162deg,rgba(255,255,255,.11) 0 26%,rgba(255,255,255,0) 27%) padding-box,linear-gradient(180deg,#121519,#07090b) padding-box,linear-gradient(180deg,#b3bac1,#5d636a 48%,#33383d) border-box;
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 2px 0 #040506,0 3px 6px rgba(0,0,0,.6);transition:transform .07s,box-shadow .07s}
+.lpb::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:1px;background:rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(0,0,0,.6)}
+.lpb .pl,.lpb .ps{font:700 10px/1 var(--num);letter-spacing:.1em;text-transform:uppercase;padding-left:.1em;white-space:nowrap}
+.lpb .pl{color:#e9eef5;text-shadow:0 1px 0 #000}
+.lpb .ps{display:inline-flex;align-items:center;gap:6px}
+.lpb .lamp{width:12px;height:4px;border-radius:1px;background:color-mix(in srgb,var(--lc) 22%,#0b0d10);box-shadow:inset 0 1px 1px rgba(0,0,0,.7)}
+.lpb .on{display:none}
+.lpb .off{color:rgba(233,238,245,.4)}
+.lpb .pro{position:absolute;right:4px;bottom:4px;font:700 8.5px/1 var(--num);letter-spacing:.06em;font-style:normal;color:rgba(233,238,245,.5)}
+.lpb:hover .pl{color:#fff}
+.lpb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lpb[aria-pressed=true]{transform:translateY(1px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6);
+ background:linear-gradient(162deg,rgba(255,255,255,.11) 0 26%,rgba(255,255,255,0) 27%) padding-box,radial-gradient(70% 55% at 50% 82%,color-mix(in srgb,var(--lc) 30%,transparent),transparent) padding-box,linear-gradient(180deg,#121519,#07090b) padding-box,linear-gradient(180deg,#b3bac1,#5d636a 48%,#33383d) border-box}
+.lpb[aria-pressed=true] .off{display:none}
+.lpb[aria-pressed=true] .on{display:inline;color:#f3f6fa;text-shadow:0 0 6px var(--lc)}
+.lpb[aria-pressed=true] .lamp{background:var(--lc);box-shadow:0 0 6px var(--lc),0 0 1px #fff inset}
+.lyro{display:flex;align-items:flex-start;gap:10px;min-height:36px;padding:8px 11px 8px 9px;border-radius:4px;font-size:12.5px;line-height:1.45;color:rgba(226,233,241,.84);
+ background:linear-gradient(118deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%),radial-gradient(120% 100% at 50% 30%,#0c1116,#05070a);
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.95),inset 2px 0 3px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(0,0,0,.7)}
+.lyro .lsw{flex:none;padding-top:1px}
+.lyro .lsw svg{display:block;width:26px;height:17px;overflow:visible}
+.lyro p{flex:1;margin:0}
+.lyro b{font-weight:600;color:var(--ink);margin-right:7px;white-space:nowrap}
+.lyro .lyd{margin-right:7px;font:500 11.5px/1 var(--num);color:rgba(226,233,241,.66);white-space:nowrap}
+.lyro .lys{color:rgba(226,233,241,.62)}
+.lyro .lye{color:rgba(226,233,241,.7)}
+.lyro .lysh{display:none}
+.lyseg{display:inline-flex;vertical-align:middle;gap:2px;margin:2px 0 0 4px;padding:2px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.lyseg button{height:24px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--dim);white-space:nowrap}
+.lyseg button[aria-pressed=true]{background:rgba(233,238,245,.14);color:var(--ink)}
+.lyseg button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+/* the conflict display: the recessed backlit glass of the date readout, made wide */
+#warP{gap:8px;padding:9px 11px 8px;border-radius:4px;font-size:12.5px;color:rgba(226,233,241,.8);
+ background:linear-gradient(118deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%),radial-gradient(120% 100% at 50% 30%,#0c1116,#05070a);
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.95),inset 2px 0 3px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(0,0,0,.7)}
+#warP .wnote{color:rgba(226,233,241,.6)}
+#warP .wnote button{color:rgba(226,233,241,.78)}
+#warP .wbars{border-bottom-color:rgba(233,238,245,.18)}
+/* Sources of the layers that are on. The licences (Copernicus EMS, UNHCR under CC BY 4.0, EASA) ask for the source to be shown while a layer
+   is on, so it never goes away, but it is folded into an (i) Sources button just above the plate's right corner: the compact attribution
+   Mapbox uses on its maps. It opens by itself when a layer is turned on and folds away at the first touch of the globe, or after 5 seconds. */
+#layCred{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(340px,calc(50vw - 360px));display:none;flex-direction:column;align-items:flex-end;gap:6px;font-size:11px;line-height:1.4;text-align:right;color:rgba(233,238,245,.72);text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9);pointer-events:none}
+body.cabin.v-window #layCred:not([hidden]){display:flex}
+#layCredL{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#layCredB{display:none}
+#layCred a{pointer-events:auto;color:inherit;text-decoration:none}
+#layCred a:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
+#layCred a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+@media all{
+ #layCred{max-width:min(400px,calc(100vw - 24px));text-shadow:none}
+ #layCredL{display:none;align-items:flex-start;text-align:left;padding:8px 11px 9px;border-radius:8px;background:rgba(4,7,12,.86);border:1px solid var(--line2);color:rgba(233,238,245,.8);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+ #layCred.open #layCredL{display:flex}
+ #layCredB{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 7px;border-radius:13px;background:rgba(4,7,12,.9);border:1px solid var(--line2);color:rgba(233,238,245,.86);font-size:11.5px;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+ #layCredB::before{content:"";position:absolute;inset:-9px -6px}
+ #layCredB:hover,#layCred.open #layCredB{color:var(--ink);border-color:rgba(233,238,245,.32)}
+ #layCredB:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+}
+/* Stowable plate (phones and tablets, where it stands on the tab bar). A machined pull tab on its top edge runs the whole plate down into the
+   sill behind the tab bar and back up again, the way a keyboard tray or a stowable instrument panel slides on its rails. Only the tab stays out,
+   resting on the tab bar, its chevron turned up. */
+.hpull{display:none}
+@media(max-width:899.98px){
+ body.cabin.v-window #hudT{transition:transform .46s cubic-bezier(.32,.72,.2,1)}
+ #hudT.col{transform:translate(-50%,calc(100% + var(--hgap,13px)));box-shadow:none}
+ .hpull{display:flex;position:absolute;left:50%;top:-18px;z-index:1;transform:translateX(-50%);width:60px;height:19px;align-items:center;justify-content:center;padding:1px 0 0;border:1px solid #040608;border-bottom:0;border-radius:10px 10px 0 0;color:rgba(233,238,245,.8);cursor:pointer;
+  background:radial-gradient(80% 120% at 30% 0,rgba(255,255,255,.12),rgba(255,255,255,0) 70%),var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#363d44,#2c3238);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.3),0 -2px 5px rgba(0,0,0,.35)}
+ .hpull::before{content:"";position:absolute;inset:-14px -12px -6px}
+ .hpull::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(40% 50% at 50% 0,rgba(255,255,255,.16),rgba(255,255,255,0) 80%),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.1) 1px 2px,rgba(255,255,255,0) 2px 3px) 7px 6px/12px 8px no-repeat,
+   repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.1) 1px 2px,rgba(255,255,255,0) 2px 3px) calc(100% - 7px) 6px/12px 8px no-repeat}
+ .hpull svg{transition:transform .46s cubic-bezier(.32,.72,.2,1);filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+ .hpull:hover,.hpull:focus-visible{color:var(--ink)}
+ .hpull:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ #hudT.col .hpull svg{transform:rotate(180deg)}
+}
+@media(prefers-reduced-motion:reduce){body.cabin.v-window #hudT,.hpull svg{transition:none}}
+#card .lyc{font-size:13px;color:var(--dim)}
+#card .lynum{font:400 34px/1 var(--head);color:var(--ink);margin:8px 0 2px}
+#card .wfoot a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+#card .wfoot a:hover{color:var(--ink)}
+#card .wfoot a.nw{white-space:nowrap}
+#card .lyk{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:899.98px){
+ .lybk{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.cabin.v-window:has(#hudT.xp) #zoomC{display:none}
+}
+@media(max-width:600px){
+ #hudT .key2 .kt{display:none}
+ #hudT .key2 svg{display:block}
+ #hudT .key2{padding:0 9px}
+ #hudT .pbi.lyb{min-width:76px}
+ /* phones: the tiers shrink to a strip so the globe keeps the screen */
+ #hudT.xp{row-gap:7px;padding-top:18px}
+ #layD{gap:6px;padding-bottom:8px}
+ .lybk{gap:6px}
+ .lpb{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 4px}
+ .lpb::after{display:none}
+ .lpb .ps{order:-1}
+ .lpb .ps b,.lpb[aria-pressed=true] .ps .on{display:none}
+ .lpb .pro{position:static;font-size:8px;margin-left:-1px}
+ .lyro{min-height:0;padding:6px 9px 6px 7px;font-size:12px;line-height:1.4;gap:8px;align-items:center}
+ .lyro .lsw svg{width:22px;height:15px}
+ .lyro .lyl{display:none}
+ .lyro .lysh{display:inline}
+ .lyseg{margin:0 0 0 4px}
+ .lyseg button{height:22px;padding:0 8px;font-size:11.5px}
+ #warP{gap:6px;padding:7px 9px 6px;font-size:11.5px}
+ #warP .wka,#warP .wnote,#warP #wCnt{display:none}
+ #warP .wleg{flex-wrap:nowrap;gap:0 12px}
+ #warP .wbars{height:26px}
+ #warP .wplay{width:30px;height:30px}
+ #warP .wrep{gap:10px}
+ #warP .wseg button[aria-pressed=false]{display:none}
+ #warP .wseg button[aria-pressed=true]{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 10px;border:1px solid rgba(233,238,245,.22)}
+ #warP .wseg button[aria-pressed=true]::after{content:"";width:5px;height:5px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.7}
+}
+@media(max-width:400px){
+ #hudT .pbi.lyb{min-width:70px;padding:2px 6px}
+ .lpb .pl,.lpb .ps{letter-spacing:.1em}
 }

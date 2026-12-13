@@ -41,6 +41,7 @@ WWPL10N.add("es", {
   "a policy step, no one hurt": "una medida política, sin heridos",
   "A weekly report": "Un informe semanal",
   "a year": "al año",
+  "A yearly composite.": "Composición anual.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Unas 230 fuentes de noticias, leídas por completo cada 20 minutos aproximadamente, además de GDELT y UCDP. Los medios se nombran en texto; no mostramos logotipos ni damos a entender ninguna colaboración.",
   "About WeWantPeace": "Acerca de WeWantPeace",
   "Access": "Acceso",
@@ -193,7 +194,6 @@ WWPL10N.add("es", {
   "Drone strike on Odesa port": "Ataque con drones contra el puerto de Odesa",
   "drone strike on the port, 4 outlets": "ataque con drones contra el puerto, 4 medios",
   "Dynamic Island and lock screen": "Dynamic Island y pantalla de bloqueo",
-  "Each bulletin": "Cada aviso",
   "Each dot is a story, at the hour of its latest report": "Cada punto es una noticia, a la hora de su informe más reciente",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada hecho se dibuja según su tipo: una tormenta como una espiral de nubes, un ataque como un destello, un misil como su trayectoria, un bloqueo como una línea en el mar. Las formas son símbolos colocados en el lugar informado, no imágenes de satélite.",
   "Each friend who joins counts toward a free month of Pro.": "Cada amigo que se une cuenta para un mes gratis de Pro.",
@@ -324,7 +324,6 @@ WWPL10N.add("es", {
   "Launch area": "Zona de lanzamiento",
   "Launch area (est.)": "Zona de lanzamiento (est.)",
   "Launch area, est.": "Zona de lanzamiento, est.",
-  "Layer data comes from the live site. This prototype has none.": "Los datos de las capas vienen del sitio real. Este prototipo no tiene.",
   "Layers": "Capas",
   "Leave the terminal": "Salir del terminal",
   "Lebanese Health Ministry": "Ministerio de Salud del Líbano",
@@ -403,9 +402,7 @@ WWPL10N.add("es", {
   "Next edition at": "Próxima edición a las",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Después eliges un apodo y aceptas los Términos y la Política de privacidad. Nunca vendemos tus datos.",
   "Nickname": "Apodo",
-  "Night": "Noche",
   "Night lights": "Luces nocturnas",
-  "Night lights.": "Luces nocturnas.",
   "No ads": "Sin anuncios",
   "No ads, no betting": "Sin anuncios ni apuestas",
   "No ads.": "Sin anuncios.",
@@ -579,8 +576,6 @@ WWPL10N.add("es", {
   "Showing the list view.": "Mostrando la vista de lista.",
   "Shown at city level.": "Se muestra a nivel de ciudad.",
   "Shown only once UCDP confirms": "Solo se muestra cuando UCDP lo confirma",
-  "shown, update delayed.": "mostrados, actualización con retraso.",
-  "shown.": "mostrados.",
   "Shows the globe and the countries you follow.": "Muestra el globo y los países que sigues.",
   "Sign up": "Registrarse",
   "Sign up free": "Regístrate",
@@ -1342,30 +1337,6 @@ WWPL10N.add("es", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 añadido. Muestra $2; cámbialo desde el propio widget."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "Luces nocturnas, $1, actualización con retraso."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "Luces nocturnas, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "La capa $t1 aún no está disponible."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "No se pudo cargar la capa $t1. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "No se pudo cargar la capa $t1."
   ],
   [
    "^Could not save that change\\. (.+)$",

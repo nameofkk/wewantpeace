@@ -41,6 +41,7 @@ WWPL10N.add("ja", {
   "a policy step, no one hurt": "政策上の措置、負傷者なし",
   "A weekly report": "週間レポート",
   "a year": "|/年",
+  "A yearly composite.": "1年分の合成画像です。",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "約230のニュースフィードを約20分ごとに一巡して読み、GDELTとUCDPも使います。メディア名は文字だけで示し、ロゴは使わず、提携関係を示すものでもありません。",
   "About WeWantPeace": "WeWantPeaceについて",
   "Access": "アクセス",
@@ -193,7 +194,6 @@ WWPL10N.add("ja", {
   "Drone strike on Odesa port": "オデーサ港へのドローン攻撃",
   "drone strike on the port, 4 outlets": "港へのドローン攻撃、メディア4社",
   "Dynamic Island and lock screen": "アイランドとロック画面",
-  "Each bulletin": "警報の原文",
   "Each dot is a story, at the hour of its latest report": "点1つがニュース1件で、最新の報道時刻に置かれます",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "出来事は種類ごとに描きます。嵐は雲の渦、攻撃は閃光、ミサイルはその軌道、封鎖は海上の線です。これらの形は報じられた場所に置いた記号で、衛星写真ではありません。",
   "Each friend who joins counts toward a free month of Pro.": "参加した友だち1人ごとに、Pro無料1か月に近づきます。",
@@ -324,7 +324,6 @@ WWPL10N.add("ja", {
   "Launch area": "発射地域",
   "Launch area (est.)": "発射地域（推定）",
   "Launch area, est.": "発射地域、推定",
-  "Layer data comes from the live site. This prototype has none.": "レイヤーのデータは実際のサイトから取得します。この試作版にはありません。",
   "Layers": "レイヤー",
   "Leave the terminal": "端末を離れる",
   "Lebanese Health Ministry": "レバノン保健省",
@@ -403,9 +402,7 @@ WWPL10N.add("ja", {
   "Next edition at": "次号の時刻",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "次にニックネームを決め、利用規約とプライバシーポリシーに同意します。データを売ることは決してありません。",
   "Nickname": "ニックネーム",
-  "Night": "夜間",
   "Night lights": "夜間光",
-  "Night lights.": "夜間光。",
   "No ads": "広告なし",
   "No ads, no betting": "広告なし、賭けなし",
   "No ads.": "広告なし。",
@@ -579,8 +576,6 @@ WWPL10N.add("ja", {
   "Showing the list view.": "リスト表示にしています。",
   "Shown at city level.": "都市単位で表示しています。",
   "Shown only once UCDP confirms": "UCDP が確認した後にのみ表示",
-  "shown, update delayed.": "|件を表示、更新が遅れています。",
-  "shown.": "|件を表示。",
   "Shows the globe and the countries you follow.": "地球儀とフォロー中の国を表示します。",
   "Sign up": "登録",
   "Sign up free": "無料で登録",
@@ -1306,30 +1301,6 @@ WWPL10N.add("ja", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "ウィジェット$1を追加しました。$2を表示します。ウィジェットから直接変更できます。"
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1、|"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "夜間光、$1、更新が遅れています。"
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "夜間光、$1。"
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "$t1レイヤーはまだ準備中です。"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "$t1レイヤーを読み込めませんでした。$t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "$t1レイヤーを読み込めませんでした。"
   ],
   [
    "^Could not save that change\\. (.+)$",

@@ -41,6 +41,7 @@ WWPL10N.add("pt", {
   "a policy step, no one hurt": "uma medida política, ninguém ferido",
   "A weekly report": "Um relatório semanal",
   "a year": "por ano",
+  "A yearly composite.": "Composição anual.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Cerca de 230 fontes de notícias, lidas por inteiro mais ou menos a cada 20 minutos, além de GDELT e UCDP. Os veículos aparecem só pelo nome; não mostramos logotipos nem sugerimos parceria.",
   "About WeWantPeace": "Sobre o WeWantPeace",
   "Access": "Acesso",
@@ -193,7 +194,6 @@ WWPL10N.add("pt", {
   "Drone strike on Odesa port": "Ataque de drone ao porto de Odessa",
   "drone strike on the port, 4 outlets": "ataque de drone ao porto, 4 veículos",
   "Dynamic Island and lock screen": "Dynamic Island e tela de bloqueio",
-  "Each bulletin": "Cada boletim",
   "Each dot is a story, at the hour of its latest report": "Cada ponto é uma notícia, na hora da reportagem mais recente",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada evento é desenhado pelo tipo: uma tempestade como uma espiral de nuvens, um ataque como um clarão, um míssil como sua trajetória, um bloqueio como uma linha no mar. As formas são símbolos colocados no local informado, não imagens de satélite.",
   "Each friend who joins counts toward a free month of Pro.": "Cada amigo que entra conta para um mês grátis de Pro.",
@@ -324,7 +324,6 @@ WWPL10N.add("pt", {
   "Launch area": "Área de lançamento",
   "Launch area (est.)": "Área de lançamento (est.)",
   "Launch area, est.": "Área de lançamento, est.",
-  "Layer data comes from the live site. This prototype has none.": "Os dados das camadas vêm do site real. Este protótipo não tem.",
   "Layers": "Camadas",
   "Leave the terminal": "Sair do terminal",
   "Lebanese Health Ministry": "Ministério da Saúde do Líbano",
@@ -403,9 +402,7 @@ WWPL10N.add("pt", {
   "Next edition at": "Próxima edição às",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Em seguida você escolhe um apelido e aceita os Termos e a Política de Privacidade. Nunca vendemos seus dados.",
   "Nickname": "Apelido",
-  "Night": "Noite",
   "Night lights": "Luzes noturnas",
-  "Night lights.": "Luzes noturnas.",
   "No ads": "Sem anúncios",
   "No ads, no betting": "Sem anúncios, sem apostas",
   "No ads.": "Sem anúncios.",
@@ -579,8 +576,6 @@ WWPL10N.add("pt", {
   "Showing the list view.": "Mostrando a visualização em lista.",
   "Shown at city level.": "Mostrado no nível da cidade.",
   "Shown only once UCDP confirms": "Exibido só depois que a UCDP confirma",
-  "shown, update delayed.": "exibidos, atualização atrasada.",
-  "shown.": "exibidos.",
   "Shows the globe and the countries you follow.": "Mostra o globo e os países que você segue.",
   "Sign up": "Cadastrar",
   "Sign up free": "Cadastre-⁠se",
@@ -1338,30 +1333,6 @@ WWPL10N.add("pt", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 adicionado. Ele mostra $2; mude pelo próprio widget."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "Luzes noturnas, $1, atualização atrasada."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "Luzes noturnas, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "A camada $t1 ainda não está disponível."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "Não foi possível carregar a camada $t1. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "Não foi possível carregar a camada $t1."
   ],
   [
    "^Could not save that change\\. (.+)$",

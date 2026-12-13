@@ -41,6 +41,7 @@ WWPL10N.add("ru", {
   "a policy step, no one hurt": "политическая мера, никто не пострадал",
   "A weekly report": "Еженедельный отчёт",
   "a year": "в год",
+  "A yearly composite.": "Годовое сводное изображение.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Около 230 новостных лент, которые мы полностью читаем примерно каждые 20 минут, плюс GDELT и UCDP. СМИ названы только текстом; мы не показываем логотипы и не намекаем на партнёрство.",
   "About WeWantPeace": "О WeWantPeace",
   "Access": "Доступ",
@@ -193,7 +194,6 @@ WWPL10N.add("ru", {
   "Drone strike on Odesa port": "Удар дронов по порту Одессы",
   "drone strike on the port, 4 outlets": "удар дронов по порту, 4 СМИ",
   "Dynamic Island and lock screen": "Dynamic Island и экран блокировки",
-  "Each bulletin": "Исходные тексты",
   "Each dot is a story, at the hour of its latest report": "Каждая точка означает событие и стоит в час его последнего сообщения",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Каждое событие рисуется по своему типу: шторм в виде спирали облаков, удар в виде вспышки, ракета в виде её траектории, блокада в виде линии в море. Это значки в месте, указанном в сообщениях, а не спутниковые снимки.",
   "Each friend who joins counts toward a free month of Pro.": "Каждый друг, который присоединится, приближает бесплатный месяц Pro.",
@@ -324,7 +324,6 @@ WWPL10N.add("ru", {
   "Launch area": "Район пуска",
   "Launch area (est.)": "Район пуска (оценка)",
   "Launch area, est.": "Район пуска, оценка",
-  "Layer data comes from the live site. This prototype has none.": "Данные слоёв приходят с рабочего сайта. В этом прототипе их нет.",
   "Layers": "Слои",
   "Leave the terminal": "Выйти из терминала",
   "Lebanese Health Ministry": "Министерство здравоохранения Ливана",
@@ -403,9 +402,7 @@ WWPL10N.add("ru", {
   "Next edition at": "Следующий выпуск в",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Дальше вы выберете ник и примете Условия и Политику конфиденциальности. Мы никогда не продаём ваши данные.",
   "Nickname": "Ник",
-  "Night": "Ночь",
   "Night lights": "Ночные огни",
-  "Night lights.": "Ночные огни.",
   "No ads": "Без рекламы",
   "No ads, no betting": "Без рекламы и ставок",
   "No ads.": "Без рекламы.",
@@ -579,8 +576,6 @@ WWPL10N.add("ru", {
   "Showing the list view.": "Показан список.",
   "Shown at city level.": "Показано с точностью до города.",
   "Shown only once UCDP confirms": "Показывается только после подтверждения UCDP",
-  "shown, update delayed.": "на карте, обновление задерживается.",
-  "shown.": "на карте.",
   "Shows the globe and the countries you follow.": "Показывает глобус и страны, на которые вы подписаны.",
   "Sign up": "Регистрация",
   "Sign up free": "Регистрация",
@@ -1310,30 +1305,6 @@ WWPL10N.add("ru", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Виджет $1 добавлен. Он показывает: $2. Изменить можно прямо в виджете."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "Ночные огни, $1, обновление задерживается."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "Ночные огни, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "Слой «$t1» пока недоступен."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "Не удалось загрузить слой «$t1». $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "Не удалось загрузить слой «$t1»."
   ],
   [
    "^Could not save that change\\. (.+)$",

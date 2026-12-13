@@ -41,6 +41,7 @@ WWPL10N.add("id", {
   "a policy step, no one hurt": "langkah kebijakan, tidak ada yang terluka",
   "A weekly report": "Laporan mingguan",
   "a year": "setahun",
+  "A yearly composite.": "Komposit tahunan.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Sekitar 230 sumber berita, dibaca penuh kira-kira setiap 20 menit, ditambah GDELT dan UCDP. Media disebut dengan teks; kami tidak menampilkan logo dan tidak menyiratkan kemitraan.",
   "About WeWantPeace": "Tentang WeWantPeace",
   "Access": "Akses",
@@ -193,7 +194,6 @@ WWPL10N.add("id", {
   "Drone strike on Odesa port": "Serangan drone di pelabuhan Odesa",
   "drone strike on the port, 4 outlets": "serangan drone di pelabuhan, 4 media",
   "Dynamic Island and lock screen": "Dynamic Island dan layar kunci",
-  "Each bulletin": "Teks tiap peringatan",
   "Each dot is a story, at the hour of its latest report": "Setiap titik adalah satu berita, pada jam laporan terbarunya",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Setiap kejadian digambar menurut jenisnya: badai sebagai pusaran awan, serangan sebagai kilatan, rudal sebagai lintasannya, blokade sebagai garis di laut. Bentuk-bentuk ini adalah simbol yang diletakkan di tempat yang dilaporkan, bukan foto satelit.",
   "Each friend who joins counts toward a free month of Pro.": "Setiap teman yang bergabung dihitung untuk sebulan Pro gratis.",
@@ -324,7 +324,6 @@ WWPL10N.add("id", {
   "Launch area": "Area peluncuran",
   "Launch area (est.)": "Area peluncuran (perk.)",
   "Launch area, est.": "Area peluncuran, perk.",
-  "Layer data comes from the live site. This prototype has none.": "Data lapisan berasal dari situs asli. Prototipe ini tidak memilikinya.",
   "Layers": "Lapisan",
   "Leave the terminal": "Tinggalkan terminal",
   "Lebanese Health Ministry": "Kementerian Kesehatan Lebanon",
@@ -403,9 +402,7 @@ WWPL10N.add("id", {
   "Next edition at": "Edisi berikutnya pukul",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Berikutnya Anda memilih nama panggilan dan menyetujui Ketentuan serta Kebijakan Privasi. Kami tidak pernah menjual data Anda.",
   "Nickname": "Nama panggilan",
-  "Night": "Malam",
   "Night lights": "Cahaya malam",
-  "Night lights.": "Cahaya malam.",
   "No ads": "Tanpa iklan",
   "No ads, no betting": "Tanpa iklan, tanpa taruhan",
   "No ads.": "Tanpa iklan.",
@@ -579,8 +576,6 @@ WWPL10N.add("id", {
   "Showing the list view.": "Menampilkan tampilan daftar.",
   "Shown at city level.": "Ditampilkan di tingkat kota.",
   "Shown only once UCDP confirms": "Hanya ditampilkan setelah dikonfirmasi UCDP",
-  "shown, update delayed.": "ditampilkan, pembaruan tertunda.",
-  "shown.": "ditampilkan.",
   "Shows the globe and the countries you follow.": "Menampilkan globe dan negara yang Anda ikuti.",
   "Sign up": "Daftar",
   "Sign up free": "Daftar gratis",
@@ -1306,30 +1301,6 @@ WWPL10N.add("id", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "Widget $1 ditambahkan. Menampilkan $2; ubah langsung dari widget."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "Cahaya malam, $1, pembaruan tertunda."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "Cahaya malam, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "Lapisan $t1 belum tersedia."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "Lapisan $t1 gagal dimuat. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "Lapisan $t1 gagal dimuat."
   ],
   [
    "^Could not save that change\\. (.+)$",

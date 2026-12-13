@@ -5,7 +5,9 @@
 //       L10N=ko node design/prototype/check/run.js ko-after     (한국어 사전으로 열어 검사)
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
+// 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
+// 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 봅니다.
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
 // 문제 종류:
 //   cut / ellipsis  글자가 자기 칸에서 잘림        clipped   부모 칸 밖으로 나가 가려짐
@@ -20,8 +22,8 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'window,war,board,console,shelf,list,plans,method,signup').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', war: '#warP', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth' };
+const views = (process.argv[4] || 'window,layers,war,board,console,shelf,list,plans,method,signup,account').split(',');
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', war: '#warP', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -50,8 +52,8 @@ fs.mkdirSync(OUT, { recursive: true });
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of views) {
-      // war = 창문 화면에서 교전 패널(지도 레이어 줄 포함)을 연 상태
-      await p.evaluate(v => { location.hash = v === 'war' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
+      // layers 와 war 는 창문 화면에서 엽니다. war = 교전 패널을 연 상태
+      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' || v === 'war' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);
       if (v === 'war') { await p.evaluate(() => { const w = document.querySelector('#warP'); if (w && w.hidden) document.querySelector('#warBtn').click() }); await p.waitForTimeout(900) }
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
@@ -68,6 +70,23 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
       }
       // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      // 지도 레이어: 조작판 서랍을 열고 6개 층을 모두 켠 상태, 거기에 Conflict 를 켠 상태, (휴대폰·태블릿) 조작판을 내려 넣은 상태
+      if (v === 'layers') {
+        const shot = async (name, sel, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), sel)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(2300);
+        await p.evaluate(() => { document.querySelector('#layBtn').click(); document.querySelectorAll('#layBk .lpb').forEach(b => b.click()) });
+        await shot('layers', '#hudT,#tabs,.top,#layCred', 1500);
+        await p.evaluate(() => document.querySelector('#warBtn').click());
+        await shot('layers-war', '#hudT,#tabs,.top,#layCred', 1200);
+        await p.evaluate(() => { document.querySelector('#warBtn').click(); const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click() });
+        await shot('layers-stow', '#tabs,.top,#layCred,#hudPull', 1200);
+        await p.evaluate(() => { const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click(); document.querySelectorAll('#layBk .lpb[aria-pressed=true]').forEach(b => b.click()) });
+        await p.waitForTimeout(600);
+      }
       if (v === 'signup') {
         const snap = async (name, ms) => {
           await p.waitForTimeout(ms);
@@ -89,6 +108,20 @@ fs.mkdirSync(OUT, { recursive: true });
         await snap('login-reset', 1000);
         await act(() => { document.querySelector('#tEmail').value = 'mina.park@example.com'; document.querySelector('#tReset [type=submit]').click() });
         await snap('login-sent', 1500);
+      }
+      // 계정: 삭제 1단계(지워지는 것·남는 것·스토어 구독 안내) → 2단계(비밀번호 다시 확인) → 삭제 완료
+      if (v === 'account') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.account)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => document.querySelector('#wAuth [data-adel]').click());
+        await snap('account-del1', 900);
+        await p.evaluate(() => document.querySelector('#wAuth [data-anext]').click());
+        await snap('account-del2', 900);
+        await p.evaluate(() => { document.querySelector('#dPw').value = 'correct horse'; document.querySelector('#dOk').checked = true; document.querySelector('#tDel [type=submit]').click() });
+        await snap('account-gone', 1800);
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;

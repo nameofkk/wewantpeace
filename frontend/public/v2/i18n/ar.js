@@ -41,6 +41,7 @@ WWPL10N.add("ar", {
   "a policy step, no one hurt": "إجراء سياسي، دون إصابات",
   "A weekly report": "تقرير أسبوعي",
   "a year": "سنويًا",
+  "A yearly composite.": "صورة مركّبة سنوية.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "نحو 230 مصدرًا للأخبار، نقرؤها كاملة كل 20 دقيقة تقريبًا، إضافة إلى GDELT وUCDP. نذكر وسائل الإعلام بالاسم نصًا فقط؛ لا نعرض شعارات ولا نوحي بأي شراكة.",
   "About WeWantPeace": "عن WeWantPeace",
   "Access": "الدخول",
@@ -193,7 +194,6 @@ WWPL10N.add("ar", {
   "Drone strike on Odesa port": "ضربة بطائرة مسيّرة على ميناء أوديسا",
   "drone strike on the port, 4 outlets": "ضربة بطائرة مسيّرة على الميناء، 4 وسائل إعلام",
   "Dynamic Island and lock screen": "الجزيرة وشاشة القفل",
-  "Each bulletin": "نص كل تحذير",
   "Each dot is a story, at the hour of its latest report": "كل نقطة خبر، في ساعة أحدث تقرير عنه",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "يُرسم كل حدث حسب نوعه: العاصفة دوامة سحب، والضربة وميض، والصاروخ مساره، والحصار خط في البحر. هذه الأشكال رموز موضوعة في المكان المذكور في التقارير، وليست صورًا من الأقمار الصناعية.",
   "Each friend who joins counts toward a free month of Pro.": "كل صديق ينضم يُحتسب نحو شهر مجاني من Pro.",
@@ -324,7 +324,6 @@ WWPL10N.add("ar", {
   "Launch area": "منطقة الإطلاق",
   "Launch area (est.)": "منطقة الإطلاق (تقديرية)",
   "Launch area, est.": "منطقة الإطلاق، تقديرية",
-  "Layer data comes from the live site. This prototype has none.": "بيانات الطبقات تأتي من الموقع الفعلي. لا توجد بيانات في هذا النموذج.",
   "Layers": "الطبقات",
   "Leave the terminal": "مغادرة المحطة",
   "Lebanese Health Ministry": "وزارة الصحة اللبنانية",
@@ -403,9 +402,7 @@ WWPL10N.add("ar", {
   "Next edition at": "العدد التالي في",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "بعد ذلك تختار اسمًا مستعارًا وتوافق على الشروط وسياسة الخصوصية. لا نبيع بياناتك أبدًا.",
   "Nickname": "الاسم المستعار",
-  "Night": "الليل",
   "Night lights": "الأضواء الليلية",
-  "Night lights.": "الأضواء الليلية.",
   "No ads": "دون إعلانات",
   "No ads, no betting": "دون إعلانات ولا مراهنات",
   "No ads.": "دون إعلانات.",
@@ -579,8 +576,6 @@ WWPL10N.add("ar", {
   "Showing the list view.": "يُعرض الآن عرض القائمة.",
   "Shown at city level.": "معروض على مستوى المدينة.",
   "Shown only once UCDP confirms": "يُعرض فقط بعد تأكيد UCDP",
-  "shown, update delayed.": "معروضة، التحديث متأخر.",
-  "shown.": "معروضة.",
   "Shows the globe and the countries you follow.": "تعرض الكرة الأرضية والدول التي تتابعها.",
   "Sign up": "التسجيل",
   "Sign up free": "سجّل مجانًا",
@@ -1322,30 +1317,6 @@ WWPL10N.add("ar", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "تمت إضافة الأداة $1. تعرض $2؛ غيّرها من الأداة نفسها."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1،"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "الأضواء الليلية، $1، التحديث متأخر."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "الأضواء الليلية، $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "طبقة $t1 غير متاحة بعد."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "تعذّر تحميل طبقة $t1. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "تعذّر تحميل طبقة $t1."
   ],
   [
    "^Could not save that change\\. (.+)$",

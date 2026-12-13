@@ -41,6 +41,7 @@ WWPL10N.add("zh", {
   "a policy step, no one hurt": "政策措施，无人受伤",
   "A weekly report": "每周报告",
   "a year": "|/年",
+  "A yearly composite.": "年度合成影像。",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "约 230 个新闻源，大约每 20 分钟完整读取一轮，另加 GDELT 和 UCDP。媒体名称仅以文字列出；我们不显示标志，也不表示存在合作关系。",
   "About WeWantPeace": "关于 WeWantPeace",
   "Access": "访问",
@@ -193,7 +194,6 @@ WWPL10N.add("zh", {
   "Drone strike on Odesa port": "敖德萨港遭无人机袭击",
   "drone strike on the port, 4 outlets": "港口遭无人机袭击，4 家媒体",
   "Dynamic Island and lock screen": "灵动岛和锁屏",
-  "Each bulletin": "公告原文",
   "Each dot is a story, at the hour of its latest report": "每个圆点是一条消息，位于其最新报道的时刻",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "每个事件按类型绘制：风暴是云的漩涡，袭击是闪光，导弹是其轨迹，封锁是海上的一条线。这些形状是放在报道地点的符号，不是卫星图像。",
   "Each friend who joins counts toward a free month of Pro.": "每位加入的朋友都计入一个月免费 Pro。",
@@ -324,7 +324,6 @@ WWPL10N.add("zh", {
   "Launch area": "发射区域",
   "Launch area (est.)": "发射区域（估计）",
   "Launch area, est.": "发射区域，估计",
-  "Layer data comes from the live site. This prototype has none.": "图层数据来自正式网站。此原型中没有数据。",
   "Layers": "图层",
   "Leave the terminal": "离开终端",
   "Lebanese Health Ministry": "黎巴嫩卫生部",
@@ -403,9 +402,7 @@ WWPL10N.add("zh", {
   "Next edition at": "下一期时间",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "接下来你要选一个昵称，并同意服务条款和隐私政策。我们绝不出售你的数据。",
   "Nickname": "昵称",
-  "Night": "夜间",
   "Night lights": "夜间灯光",
-  "Night lights.": "夜间灯光。",
   "No ads": "无广告",
   "No ads, no betting": "无广告，无博彩",
   "No ads.": "无广告。",
@@ -579,8 +576,6 @@ WWPL10N.add("zh", {
   "Showing the list view.": "正在显示列表视图。",
   "Shown at city level.": "以城市级显示。",
   "Shown only once UCDP confirms": "仅在 UCDP 确认后显示",
-  "shown, update delayed.": "条已显示，更新延迟。",
-  "shown.": "条已显示。",
   "Shows the globe and the countries you follow.": "显示地球仪和你关注的国家。",
   "Sign up": "注册",
   "Sign up free": "免费注册",
@@ -1306,30 +1301,6 @@ WWPL10N.add("zh", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "已添加小组件 $1。它显示 $2；可直接在小组件上更改。"
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1，|"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "夜间灯光，$1，更新延迟。"
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "夜间灯光，$1。"
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "$t1图层尚未开放。"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "无法加载$t1图层。$t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "无法加载$t1图层。"
   ],
   [
    "^Could not save that change\\. (.+)$",

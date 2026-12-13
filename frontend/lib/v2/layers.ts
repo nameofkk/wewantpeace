@@ -1,145 +1,155 @@
 /**
- * /v2 지구본 지도 레이어 데이터: 시안이 부르는 window.WWP_API.layer(id) 를 더한다.
+ * /v2 지구본 지도 레이어 데이터. 시안의 레이어 조작판(디자인 세션, design/prototype/index.html 의 LAYD)이 읽는 모양 그대로 만든다.
  *
- * 서버 API 모양을 시안이 몰라도 되게, 모든 레이어를 같은 모양으로 바꿔 준다.
- *   { points?: [{lat, lon, v?(0~1 크기), label?}], texture?: 지구 전체 그림 주소, attr: {text, url, terms}, when?, links?, stale, count }
+ * 시작할 때 한 번 받아서 window.WWP.layers 로 넘긴다. 시안은 이 값이 있으면 들어 있던 견본(LAYD0) 대신 이것만 쓴다.
+ * 받지 못한 레이어는 빈 목록으로 둔다. 견본 숫자가 오늘 자료처럼 보이면 안 되기 때문이다.
  *
  * - 야간 조명·피해 지도·피란민·분쟁 공역 경고: GET /layers/* (PR #40, docs/layers-api.md). 로그인 없이 열림.
- *   원본 약관상 레이어가 켜져 있는 동안 출처 문구(attr)를 늘 보여야 한다. 문구는 영어 원문 그대로(번역·축약 금지),
- *   약관 주소가 있으면 같이(난민 통계), 야간 조명은 영상 날짜(when), 공역 경고는 경고마다 원문 링크(links).
- * - 위성 열점(FIRMS)·인터넷 단절(IODA): 기존 GET /signals/firms, /signals/outage. Pro 전용(서버가 막음).
- * - 서버에 아직 그 API 가 없으면(배포 전) { ok:false, code:"notfound" }.
- * - 그리는 모양(색·크기)은 시안의 LYS 표에 따로 있다. 디자인 세션이 레이어 시안을 만들면 그 표와 CSS 만 바꾸면 된다.
+ * - 위성 화재(FIRMS)·인터넷 끊김(IODA): GET /signals/firms, /signals/outage. Pro 전용(서버가 막음). Pro 가 아니면 비어 있고,
+ *   시안이 버튼을 누를 때 Pro 안내를 띄운다.
+ * - 출처 문구·약관 링크는 시안의 LY 표에 원문 그대로 있다(약관상 영어 원문). 여기서는 숫자와 위치만 넘긴다.
+ *
+ * 줄 모양(배열 순서)은 아래 타입과 시안의 LAYD0 견본이 같다.
  */
-import { call, fail, ok, type V2Result } from "@/lib/v2/bridge";
+import { call, type V2Result } from "@/lib/v2/bridge";
+import { getCountryName } from "@/lib/countries";
+import type { AppLang } from "@/lib/languages";
 
-type Lang = "ko" | "en";
+/** 화면 언어 10개. 여기서 언어를 쓰는 곳은 나라 이름(Intl)뿐이다 */
+type Lang = AppLang;
 
-export type V2LayerId = "night" | "damage" | "displacement" | "airspace" | "fires" | "outage";
+/** [code, name, category, country, event_time, activation_time, closed, lat, lon, n_aois, n_products] */
+type DamageRow = [string, string, string, string, string, string, boolean, number, number, number, number];
+/** [iso3, name, lat, lon, refugees, asylum_seekers, idps, other_protection, total] */
+type DisplacedRow = [string, string, number, number, number, number, number, number, number];
+/** [id, name, countries, lat, lon, issued, valid_until, updated, marker_is_country_point] */
+type AirspaceRow = [string, string, string, number, number, string, string, string | null, boolean];
+/** [lat, lon, frp] */
+type FirePoint = [number, number, number];
+/** [cc, name, lat, lon, events, size_score(6~10), signals] */
+type OutageRow = [string, string, number, number, number, number, string[]];
 
-export interface V2LayerPoint {
-  lat: number;
-  lon: number;
-  v?: number;
-  label?: string;
+export interface V2Layers {
+  live: true;
+  asOf: string;
+  night: { date: string | null; compare: string | null; url?: string };
+  damage: DamageRow[];
+  displaced: { year: number | null; origin: DisplacedRow[]; asylum: DisplacedRow[] };
+  airspace: AirspaceRow[];
+  fires: { n: number; pts: FirePoint[] };
+  outage: OutageRow[];
 }
 
-export interface V2LayerData {
-  points?: V2LayerPoint[];
-  texture?: string;
-  attr: { text: string; url?: string; terms?: string };
-  /** 영상 날짜 (야간 조명: 하루 영상이라 날짜가 없으면 오해한다) */
-  when?: string;
-  /** 항목마다 원문 링크 (공역 경고: EASA 경고문) */
-  links?: { label: string; url: string }[];
-  stale: boolean;
-  count: number;
-}
-
-interface LayerEnvelope<T> {
+interface Envelope<T> {
   stale?: boolean;
-  attribution?: { text?: string; text_ko?: string; url?: string; terms_url?: string };
   data: T;
 }
 
-interface GeoJSONPoints {
-  features?: { geometry?: { coordinates?: [number, number] }; properties?: { intensity?: number; country_code?: string } }[];
+const web = (u?: string | null) => (u && /^https?:\/\//.test(u) ? u : undefined);
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const day = (s?: string | null) => (s ? String(s).slice(0, 10) : "");
+const minute = (s?: string | null) => (s ? String(s).slice(0, 16) : "");
+
+// 시작을 오래 붙잡지 않게 레이어마다 8초까지만 기다린다
+function within<T>(p: Promise<V2Result<T>>, ms = 8000): Promise<V2Result<T> | null> {
+  return Promise.race([p.catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), ms))]);
 }
 
-const finite = (p: V2LayerPoint) => Number.isFinite(p.lat) && Number.isFinite(p.lon);
-const web = (u?: string | null) => (u && /^https?:\/\//.test(u) ? u : undefined);
-// 출처 문구는 약관상 영어 원문 그대로 둔다 (docs/layers-api.md "화면 표시 요구사항")
-const attrOf = (e: LayerEnvelope<unknown>) => ({
-  text: e.attribution?.text || "",
-  url: web(e.attribution?.url),
-  terms: web(e.attribution?.terms_url),
+async function get<T>(path: string, query?: Record<string, string | number>, auth = false): Promise<T | null> {
+  const r = await within(call<T>(path, { query, auth }));
+  return r && r.ok ? r.data : null;
+}
+
+async function night(): Promise<V2Layers["night"]> {
+  const e = await get<Envelope<{ date?: string; compare_date?: string; globe_texture?: { url?: string } }>>("/layers/night-lights", { width: 2048 });
+  const d = e?.data;
+  return { date: d?.date || null, compare: d?.compare_date || null, url: web(d?.globe_texture?.url) };
+}
+
+async function damage(): Promise<DamageRow[]> {
+  type A = { code: string; name: string; category?: string; countries?: string[]; event_time?: string; activation_time?: string; closed?: boolean; lat: number; lon: number; n_aois?: number; n_products?: number };
+  const e = await get<Envelope<{ activations?: A[] }>>("/layers/damage-maps", { days: 90, limit: 100 });
+  return (e?.data?.activations || [])
+    .filter((a) => num(a.lat) != null && num(a.lon) != null)
+    .map((a): DamageRow => [a.code, a.name, a.category || "Other", (a.countries || [])[0] || "", minute(a.event_time), minute(a.activation_time), !!a.closed, a.lat, a.lon, a.n_aois || 1, a.n_products || 0]);
+}
+
+async function displaced(): Promise<V2Layers["displaced"]> {
+  type C = { iso3?: string; iso2?: string; name: string; lat: number | null; lon: number | null; refugees?: number; asylum_seekers?: number; idps?: number; other_protection?: number; total?: number };
+  const one = async (view: "origin" | "asylum") => {
+    const e = await get<Envelope<{ year?: number; countries?: C[] }>>("/layers/displacement", { view });
+    const rows = (e?.data?.countries || [])
+      .filter((c) => num(c.lat) != null && num(c.lon) != null && (c.total || 0) > 0)
+      .sort((a, b) => (b.total || 0) - (a.total || 0))
+      .slice(0, 24)
+      .map((c): DisplacedRow => [c.iso3 || c.iso2 || c.name, c.name, c.lat as number, c.lon as number, c.refugees || 0, c.asylum_seekers || 0, c.idps || 0, c.other_protection || 0, c.total || 0]);
+    return { year: e?.data?.year ?? null, rows };
+  };
+  const [o, a] = await Promise.all([one("origin"), one("asylum")]);
+  return { year: o.year ?? a.year, origin: o.rows, asylum: a.rows };
+}
+
+async function airspace(): Promise<AirspaceRow[]> {
+  type W = { id: string | number; name: string; countries?: { name: string; lat?: number; lon?: number }[]; lat: number; lon: number; issued?: string; valid_until?: string; updated_at?: string };
+  const e = await get<Envelope<{ warnings?: W[] }>>("/layers/airspace-warnings");
+  return (e?.data?.warnings || [])
+    .filter((w) => num(w.lat) != null && num(w.lon) != null)
+    .map((w): AirspaceRow => {
+      const cs = w.countries || [];
+      // EASA 가 좌표를 안 주면 서버가 첫 나라 대표 좌표를 넣는다(docs/layers-api.md)
+      const est = !!cs[0] && cs[0].lat === w.lat && cs[0].lon === w.lon;
+      return [String(w.id), w.name, cs.map((c) => c.name).join(", "), w.lat, w.lon, day(w.issued), day(w.valid_until), day(w.updated_at) || null, est];
+    });
+}
+
+interface GeoPoints {
+  features?: { geometry?: { coordinates?: [number, number] }; properties?: { intensity?: number; raw_value?: number; country_code?: string; metadata?: Record<string, unknown> } }[];
+}
+
+async function fires(): Promise<V2Layers["fires"]> {
+  const g = await get<GeoPoints>("/signals/firms", { hours: 24 }, true);
+  const f = g?.features || [];
+  const pts = f
+    .map((x): FirePoint | null => {
+      const [lon, lat] = x.geometry?.coordinates || [NaN, NaN];
+      const frp = num(x.properties?.raw_value) ?? num(x.properties?.metadata?.frp) ?? 1;
+      return Number.isFinite(lat) && Number.isFinite(lon) ? [Math.round(lat * 100) / 100, Math.round(lon * 100) / 100, frp] : null;
+    })
+    .filter((p): p is FirePoint => !!p)
+    .sort((a, b) => b[2] - a[2])
+    .slice(0, 1500);
+  return { n: f.length, pts };
+}
+
+async function outage(lang: Lang): Promise<OutageRow[]> {
+  // 수집기가 48시간 뒤 지우므로 96시간을 달라고 해도 실제로는 약 이틀치다
+  const g = await get<GeoPoints>("/signals/outage", { hours: 96 }, true);
+  const by = new Map<string, { lat: number; lon: number; n: number; top: number; sig: Set<string> }>();
+  for (const x of g?.features || []) {
+    const cc = x.properties?.country_code;
+    const [lon, lat] = x.geometry?.coordinates || [NaN, NaN];
+    if (!cc || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const o = by.get(cc) || { lat, lon, n: 0, top: 0, sig: new Set<string>() };
+    o.n++;
+    o.top = Math.max(o.top, num(x.properties?.intensity) ?? 0);
+    const ds = String(x.properties?.metadata?.datasource || "");
+    if (/bgp/i.test(ds)) o.sig.add("bgp");
+    else if (/ping/i.test(ds)) o.sig.add("ping");
+    by.set(cc, o);
+  }
+  return [...by.entries()]
+    .map(([cc, o]): OutageRow => [cc, getCountryName(cc, lang) || cc, o.lat, o.lon, o.n, 6 + 4 * Math.max(0, Math.min(1, o.top)), [...o.sig]])
+    .sort((a, b) => b[5] - a[5]);
+}
+
+/** 아무것도 못 받았을 때 (시작이 늦어질 때 V2App 이 쓴다) */
+export const emptyLayers = (): V2Layers => ({
+  live: true, asOf: new Date().toISOString(), night: { date: null, compare: null }, damage: [],
+  displaced: { year: null, origin: [], asylum: [] }, airspace: [], fires: { n: 0, pts: [] }, outage: [],
 });
 
-async function envelope<T>(path: string, query?: Record<string, string | number>): Promise<V2Result<LayerEnvelope<T>>> {
-  return call<LayerEnvelope<T>>(path, { query, auth: false });
-}
-
-async function load(id: V2LayerId, lang: Lang): Promise<V2Result<V2LayerData>> {
-  const ko = lang === "ko";
-  switch (id) {
-    case "night": {
-      // 휴대폰도 버티는 2048 폭(약 0.8MB)
-      const r = await envelope<{ date?: string; globe_texture?: { url?: string } }>("/layers/night-lights", { width: 2048 });
-      if (!r.ok) return r;
-      const url = web(r.data.data?.globe_texture?.url);
-      if (!url) return fail("server");
-      const d = r.data.data?.date ? new Date(`${r.data.data.date}T00:00:00Z`) : null;
-      const when = d && !isNaN(+d)
-        ? new Intl.DateTimeFormat(ko ? "ko-KR" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d)
-        : undefined;
-      return ok({ texture: url, when, attr: attrOf(r.data), stale: !!r.data.stale, count: 1 });
-    }
-    case "damage": {
-      const r = await envelope<{ activations?: { lat: number; lon: number; name: string; category?: string }[] }>(
-        "/layers/damage-maps", { days: 90, limit: 100, include_closed: "false" },
-      );
-      if (!r.ok) return r;
-      const points = (r.data.data?.activations || []).map((a) => ({ lat: a.lat, lon: a.lon, label: a.name })).filter(finite);
-      return ok({ points, attr: attrOf(r.data), stale: !!r.data.stale, count: points.length });
-    }
-    case "displacement": {
-      const r = await envelope<{ max_total?: number; countries?: { lat: number | null; lon: number | null; name: string; total: number }[] }>(
-        "/layers/displacement",
-      );
-      if (!r.ok) return r;
-      const max = r.data.data?.max_total || 1;
-      const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US", { notation: "compact", maximumFractionDigits: 1 });
-      const points = (r.data.data?.countries || [])
-        .filter((c) => c.lat != null && c.lon != null && c.total > 0)
-        .map((c) => ({ lat: c.lat as number, lon: c.lon as number, v: Math.sqrt(c.total / max), label: `${c.name}: ${fmt.format(c.total)}` }))
-        .filter(finite);
-      return ok({ points, attr: attrOf(r.data), stale: !!r.data.stale, count: points.length });
-    }
-    case "airspace": {
-      const r = await envelope<{ warnings?: { lat: number; lon: number; name: string; url?: string }[] }>("/layers/airspace-warnings");
-      if (!r.ok) return r;
-      const ws = r.data.data?.warnings || [];
-      const points = ws.map((w) => ({ lat: w.lat, lon: w.lon, label: w.name })).filter(finite);
-      // EASA 약관: 경고마다 원문으로 연결
-      const links = ws.flatMap((w) => { const u = web(w.url); return u ? [{ label: w.name, url: u }] : []; });
-      return ok({ points, links, attr: attrOf(r.data), stale: !!r.data.stale, count: points.length });
-    }
-    case "fires":
-    case "outage": {
-      const r = await call<GeoJSONPoints>(id === "fires" ? "/signals/firms" : "/signals/outage", {
-        auth: true, query: { hours: id === "fires" ? 24 : 48 },
-      });
-      if (!r.ok) return r;
-      const points = (r.data.features || [])
-        .map((f) => {
-          const [lon, lat] = f.geometry?.coordinates || [NaN, NaN];
-          const v = f.properties?.intensity;
-          return { lat, lon, v: typeof v === "number" ? Math.max(0, Math.min(1, v)) : undefined };
-        })
-        .filter(finite);
-      const attr =
-        id === "fires"
-          ? { text: ko ? "위성 열점: NASA FIRMS (VIIRS·MODIS)" : "Hotspots: NASA FIRMS (VIIRS, MODIS)", url: "https://firms.modaps.eosdis.nasa.gov/" }
-          : { text: ko ? "인터넷 단절: IODA (조지아 공대)" : "Internet outages: IODA (Georgia Tech)", url: "https://ioda.inetintel.cc.gatech.edu/" };
-      return ok({ points, attr, stale: false, count: points.length });
-    }
-  }
-}
-
-// 같은 레이어를 껐다 켤 때마다 다시 받지 않게 5분 보관
-const CACHE_MS = 5 * 60_000;
-const cache = new Map<string, { at: number; r: V2Result<V2LayerData> }>();
-
-export function withLayers<T extends object>(base: T, lang: Lang) {
-  return {
-    ...base,
-    layer: async (id: V2LayerId): Promise<V2Result<V2LayerData>> => {
-      const key = `${lang}:${id}`;
-      const hit = cache.get(key);
-      if (hit && Date.now() - hit.at < CACHE_MS) return hit.r;
-      const r = await load(id, lang);
-      if (r.ok) cache.set(key, { at: Date.now(), r });
-      return r;
-    },
-  };
+/** 시작할 때 부른다. 실패한 레이어는 비어 있고, 전체가 실패해도 throw 하지 않는다. */
+export async function loadLayers(lang: Lang): Promise<V2Layers> {
+  const [n, dm, dp, as, fr, ou] = await Promise.all([night(), damage(), displaced(), airspace(), fires(), outage(lang)]);
+  return { live: true, asOf: new Date().toISOString(), night: n, damage: dm, displaced: dp, airspace: as, fires: fr, outage: ou };
 }
