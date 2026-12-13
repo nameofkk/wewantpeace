@@ -28,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.raw_event import RawEvent
+from backend.app.services.source_terms import apply_collect_rules
 
 logger = logging.getLogger(__name__)
 
@@ -509,6 +510,8 @@ class RSSCollector:
                 continue
             seen_guids.add(guid)
             text = _extract_text(entry)
+            # 출처별 약관 조건(발췌 길이 상한, 한 줄 요약 피드는 제목 붙이기): backend/app/services/source_terms.py
+            text = apply_collect_rules(source.feed_url, entry.get("title", ""), text)
             entry_tags = [t.get("term", "") for t in entry.get("tags", [])]
 
             # 1. 품질 필터
