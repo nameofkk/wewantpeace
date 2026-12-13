@@ -182,76 +182,110 @@ async def apple_verify(
 
 # ── 구매 복원 ────────────────────────────────────────────────────────────────
 
+def _parse_iso(value) -> datetime | None:
+    if not value:
+        return None
+    try:
+        if isinstance(value, (int, float)):
+            return datetime.fromtimestamp(value / 1000, tz=timezone.utc)
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError, OSError):
+        return None
+
+
+async def _ensure_not_someone_elses(original_tx: str, current_user: User, db: AsyncSession) -> None:
+    """같은 스토어 구독이 다른 회원에게 묶여 있으면 복원을 막는다 (계정 하나에 산 구독을 여러 계정이 나눠 쓰는 것 방지)."""
+    existing = await db.execute(
+        select(Subscription.user_id).where(
+            Subscription.store_original_transaction_id == original_tx,
+        ).order_by(Subscription.created_at.desc()).limit(1)
+    )
+    owner_id = existing.scalar_one_or_none()
+    if owner_id is not None and owner_id != current_user.id:
+        raise HTTPException(403, detail="해당 구독의 소유자가 아닙니다. 고객지원에 문의해주세요.")
+
+
 @router.post("/restore")
 async def restore_purchase(
     body: RestoreBody,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """기기 변경 시 구매 복원."""
+    """기기 변경·재설치 시 구매 복원.
+
+    스토어에 지금 상태를 다시 물어보고 그대로 반영한다.
+    예전 동작의 문제 세 가지를 고쳤다:
+    1) 스토어 상태와 상관없이 무조건 'active' 로 바꿨다 (해지 예약·체험 중인 구독도 active 로 둔갑).
+    2) 만료일을 갱신하지 않았다.
+    3) 우리 DB 에 기록이 없으면(앱이 결제 직후 서버 검증을 못 했을 때) 404 로 끝났다 → 돈 낸 사람이 복원 불가.
+    지금은 activate_store_subscription 으로 처리해서, 기록이 있으면 갱신하고 없으면 새로 만든다(결제 기록은 멱등).
+    """
     if body.platform == "android" and body.purchase_token:
         from backend.app.services.google_play_billing import verify_subscription
         result = await verify_subscription(PACKAGE_NAME, body.purchase_token)
         if not result.get("valid"):
-            raise HTTPException(400, detail="유효하지 않은 구독입니다.")
+            raise HTTPException(400, detail="유효하지 않거나 이미 끝난 구독입니다.")
+        product_id = result.get("product_id", "")
+        if not google_product_to_plan(product_id):
+            raise HTTPException(422, detail="알 수 없는 상품 ID입니다.")
 
-        # original_transaction_id로 기존 구독 찾기
-        existing = await db.execute(
-            select(Subscription).where(
-                Subscription.store_original_transaction_id == body.purchase_token[:256],
-            ).limit(1)
+        original_tx = body.purchase_token[:256]
+        await _ensure_not_someone_elses(original_tx, current_user, db)
+
+        sub = await activate_store_subscription(
+            user_id=current_user.id,
+            platform="android",
+            product_id=product_id,
+            transaction_id=(result.get("order_id") or body.purchase_token)[:200],
+            original_transaction_id=original_tx,
+            expires_at=_parse_iso(result.get("expiry_time")),
+            auto_renewing=result.get("auto_renewing", False),
+            raw_response=result.get("raw", {}),
+            db=db,
+            is_trial=bool(result.get("in_free_trial")),
+            canceled=bool(result.get("canceled")),
         )
-        sub = existing.scalar_one_or_none()
-        if sub:
-            # 보안: 타인의 구독은 복원 불가 (소유자만 복원 가능)
-            if sub.user_id != current_user.id:
-                raise HTTPException(403, detail="해당 구독의 소유자가 아닙니다. 고객지원에 문의해주세요.")
-            sub.status = "active"
-            await db.flush()
-
-            user_result = await db.execute(select(User).where(User.id == current_user.id))
-            user = user_result.scalar_one_or_none()
-            if user:
-                user.plan = sub.plan
-                user.admin_plan_override = False
-                await sync_area_activation(current_user.id, sub.plan, db)
-            await db.flush()
-            return {"status": "ok", "plan": sub.plan}
-
-        raise HTTPException(404, detail="복원할 구독을 찾을 수 없습니다.")
 
     elif body.platform == "ios" and body.transaction_id:
         from backend.app.services.apple_storekit import verify_transaction
         result = await verify_transaction(body.transaction_id)
         if not result.get("valid"):
             raise HTTPException(400, detail="유효하지 않은 거래입니다.")
+        product_id = result.get("product_id", "")
+        if not apple_product_to_plan(product_id):
+            raise HTTPException(422, detail="알 수 없는 상품 ID입니다.")
+        expires_at = _parse_iso(result.get("expires_date"))
+        if expires_at and expires_at <= datetime.now(timezone.utc):
+            raise HTTPException(400, detail="이미 끝난 구독입니다.")
 
-        orig_tx_id = result.get("original_transaction_id", body.transaction_id)
-        existing = await db.execute(
-            select(Subscription).where(
-                Subscription.store_original_transaction_id == orig_tx_id,
-            ).limit(1)
+        original_tx = result.get("original_transaction_id", body.transaction_id)
+        await _ensure_not_someone_elses(original_tx, current_user, db)
+
+        auto_renewing = result.get("auto_renew_status", 0) == 1
+        sub = await activate_store_subscription(
+            user_id=current_user.id,
+            platform="ios",
+            product_id=product_id,
+            transaction_id=result.get("transaction_id", body.transaction_id),
+            original_transaction_id=original_tx,
+            expires_at=expires_at,
+            auto_renewing=auto_renewing,
+            raw_response=result.get("raw", {}),
+            db=db,
         )
-        sub = existing.scalar_one_or_none()
-        if sub:
-            # 보안: 타인의 구독은 복원 불가 (소유자만 복원 가능)
-            if sub.user_id != current_user.id:
-                raise HTTPException(403, detail="해당 구독의 소유자가 아닙니다. 고객지원에 문의해주세요.")
-            sub.status = "active"
-            await db.flush()
+    else:
+        raise HTTPException(422, detail="platform과 token/transaction_id가 필요합니다.")
 
-            user_result = await db.execute(select(User).where(User.id == current_user.id))
-            user = user_result.scalar_one_or_none()
-            if user:
-                user.plan = sub.plan
-                user.admin_plan_override = False
-                await sync_area_activation(current_user.id, sub.plan, db)
-            await db.flush()
-            return {"status": "ok", "plan": sub.plan}
-
-        raise HTTPException(404, detail="복원할 구독을 찾을 수 없습니다.")
-
-    raise HTTPException(422, detail="platform과 token/transaction_id가 필요합니다.")
+    current_user.admin_plan_override = False
+    await db.flush()
+    slog.info("store_subscription_restored", platform=body.platform,
+              user_id=str(current_user.id), plan=sub.plan, status=sub.status)
+    return {
+        "status": "ok",
+        "plan": sub.plan,
+        "subscription_status": sub.status,
+        "expires_at": sub.expires_at.isoformat() if sub.expires_at else None,
+    }
 
 
 # ── Google RTDN 웹훅 ─────────────────────────────────────────────────────────
@@ -351,6 +385,23 @@ async def google_rtdn_webhook(
 
 # ── Apple Server Notifications V2 ────────────────────────────────────────────
 
+def _apple_event_type(notification_type: str, subtype: str) -> str:
+    """애플 알림(종류+세부종류)을 handle_store_event 가 아는 이름으로 바꾼다.
+
+    - DID_CHANGE_RENEWAL_STATUS: 자동 갱신 끔/켬. 예전엔 무시해서 애플 해지가 기록되지 않았다.
+    - DID_FAIL_TO_RENEW + GRACE_PERIOD: 결제 실패지만 유예 기간이라 아직 쓸 수 있다.
+      예전엔 바로 만료시켜서 유예 중인 손님의 Pro 를 끊었다. 세부종류 없으면 결제 재시도(보류) 상태.
+    - GRACE_PERIOD_EXPIRED: 유예가 끝남 → 만료.
+    """
+    if notification_type == "DID_CHANGE_RENEWAL_STATUS":
+        return "RESTARTED" if subtype == "AUTO_RENEW_ENABLED" else "CANCELED"
+    if notification_type == "DID_FAIL_TO_RENEW":
+        return "IN_GRACE_PERIOD" if subtype == "GRACE_PERIOD" else "ON_HOLD"
+    if notification_type == "GRACE_PERIOD_EXPIRED":
+        return "EXPIRED"
+    return notification_type
+
+
 @router.post("/apple/notifications")
 async def apple_notifications_webhook(
     request: Request,
@@ -398,9 +449,11 @@ async def apple_notifications_webhook(
     renewal_info = data.get("renewalInfo", {})
     auto_renewing = renewal_info.get("autoRenewStatus", 0) == 1
 
+    event_type = _apple_event_type(notification_type, subtype)
+
     await handle_store_event(
         platform="ios",
-        event_type=notification_type,
+        event_type=event_type,
         original_transaction_id=original_transaction_id,
         transaction_id=transaction_id,
         product_id=product_id,
