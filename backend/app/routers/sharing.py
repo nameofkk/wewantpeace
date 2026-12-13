@@ -122,7 +122,7 @@ def _moment_url(slug: str) -> str:
 @router.post("/share/moments", status_code=201)
 @limiter.limit("60/hour")
 async def create_moment(
-    request: Request,
+    request: Request, response: Response,
     body: MomentBody,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),

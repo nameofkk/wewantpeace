@@ -120,7 +120,7 @@ async def my_sectors(
 @router.get("/business/export/stories.csv")
 @limiter.limit("30/hour")
 async def export_csv(
-    request: Request,
+    request: Request, response: Response,
     days: int = Query(30, ge=1, le=90),
     country: Optional[str] = Query(None, max_length=4),
     current_user: User = Depends(get_current_user),
@@ -167,7 +167,7 @@ class KeyBody(BaseModel):
 
 @router.post("/me/api-keys", status_code=201)
 @limiter.limit("10/hour")
-async def create_key(request: Request, body: KeyBody, current_user: User = Depends(get_current_user),
+async def create_key(request: Request, response: Response, body: KeyBody, current_user: User = Depends(get_current_user),
                      db: AsyncSession = Depends(get_db)):
     lim = limits_for(current_user.plan)
     _need(current_user, lim.api_keys > 0)
@@ -280,7 +280,7 @@ class HookBody(BaseModel):
 
 @router.post("/me/webhooks", status_code=201)
 @limiter.limit("20/hour")
-async def add_hook(request: Request, body: HookBody, current_user: User = Depends(get_current_user),
+async def add_hook(request: Request, response: Response, body: HookBody, current_user: User = Depends(get_current_user),
                    db: AsyncSession = Depends(get_db)):
     lim = limits_for(current_user.plan)
     _need(current_user, lim.team_webhooks > 0)
@@ -309,7 +309,7 @@ async def delete_hook(hook_id: int, current_user: User = Depends(get_current_use
 
 @router.post("/me/webhooks/{hook_id}/test")
 @limiter.limit("10/hour")
-async def test_hook(request: Request, hook_id: int, current_user: User = Depends(get_current_user),
+async def test_hook(request: Request, response: Response, hook_id: int, current_user: User = Depends(get_current_user),
                     db: AsyncSession = Depends(get_db)):
     import asyncio
     h = await db.get(TeamWebhook, hook_id)
@@ -330,7 +330,7 @@ class BroadcastBody(BaseModel):
 
 @router.post("/business/broadcast")
 @limiter.limit("3/hour")
-async def broadcast(request: Request, body: BroadcastBody, current_user: User = Depends(get_current_user),
+async def broadcast(request: Request, response: Response, body: BroadcastBody, current_user: User = Depends(get_current_user),
                     db: AsyncSession = Depends(get_db)):
     lim = limits_for(current_user.plan)
     _need(current_user, lim.team_recipients > 0 or lim.team_webhooks > 0)
@@ -374,7 +374,7 @@ class FeedBody(BaseModel):
 
 @router.post("/me/calendar-feeds", status_code=201)
 @limiter.limit("10/hour")
-async def add_feed(request: Request, body: FeedBody, current_user: User = Depends(get_current_user),
+async def add_feed(request: Request, response: Response, body: FeedBody, current_user: User = Depends(get_current_user),
                    db: AsyncSession = Depends(get_db)):
     from backend.app.services.calendar_import import FeedUrlError, normalize_feed_url, sync_feed
     await _feed_slot(db, current_user)
@@ -391,7 +391,7 @@ async def add_feed(request: Request, body: FeedBody, current_user: User = Depend
 
 @router.post("/me/calendar-feeds/upload", status_code=201)
 @limiter.limit("10/hour")
-async def upload_feed(request: Request, file: UploadFile = File(...), current_user: User = Depends(get_current_user),
+async def upload_feed(request: Request, response: Response, file: UploadFile = File(...), current_user: User = Depends(get_current_user),
                       db: AsyncSession = Depends(get_db)):
     from backend.app.services.calendar_import import MAX_BYTES, sync_feed
     await _feed_slot(db, current_user)
@@ -411,7 +411,7 @@ async def upload_feed(request: Request, file: UploadFile = File(...), current_us
 
 @router.post("/me/calendar-feeds/{feed_id}/sync")
 @limiter.limit("20/hour")
-async def resync_feed(request: Request, feed_id: int, current_user: User = Depends(get_current_user),
+async def resync_feed(request: Request, response: Response, feed_id: int, current_user: User = Depends(get_current_user),
                       db: AsyncSession = Depends(get_db)):
     from backend.app.services.calendar_import import sync_feed
     f = await db.get(CalendarFeed, feed_id)

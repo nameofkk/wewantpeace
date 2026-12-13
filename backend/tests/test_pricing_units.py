@@ -286,3 +286,58 @@ def test_new_routes_registered():
               "/api/v1/stories", "/me/webhooks", "/business/broadcast", "/me/calendar-feeds",
               "/sources/freshness", "/admin/business/funnel", "/admin/paywall/funnel"):
         assert p in paths, p
+
+
+def test_rate_limited_routes_take_response_param():
+    """limiter 는 headers_enabled=True 라서, 장식한 함수가 dict·모델을 돌려주면 `response: Response` 매개변수에
+    제한 헤더를 붙인다. 매개변수가 없으면 운영에서 500 이 난다(테스트는 limiter 를 꺼서 못 잡았음, 2026-12-14
+    로컬 Postgres 점검에서 12곳 발견, 토스 로그인 포함). 늘 Response 를 돌려주는 /health 만 예외."""
+    import inspect
+
+    from starlette.responses import Response
+
+    from backend.app.core.limiter import limiter
+
+    always_response = {"backend.app.main.health_check"}
+    limited = set(limiter._route_limits)
+    bad = []
+    for r in app.routes:
+        ep = getattr(r, "endpoint", None)
+        if ep is None:
+            continue
+        key = f"{ep.__module__}.{ep.__name__}"
+        if key not in limited or key in always_response:
+            continue
+        params = inspect.signature(ep).parameters.values()
+        if not any(p.name == "response" or p.annotation is Response for p in params):
+            bad.append(f"{r.path} ({key})")
+    assert bad == []
+
+
+async def test_limited_endpoint_works_with_limiter_on(db):
+    """limiter 를 켠 채로 실제로 불러 본다 (결제 단계 기록, 로그인 없이)."""
+    from httpx import ASGITransport, AsyncClient
+
+    import backend.app.core.auth as auth_mod
+    from backend.app.core.limiter import limiter
+
+    async def _db():
+        yield db
+
+    async def _anon():
+        return None
+
+    app.dependency_overrides[auth_mod.get_db] = _db
+    app.dependency_overrides[auth_mod.get_optional_user] = _anon
+    was = limiter.enabled
+    limiter.enabled = True
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+            r = await c.post("/me/paywall-event", json={"action": "shown", "trigger": "plans", "session_id": "s-lim"},
+                             headers={"X-Forwarded-For": "203.0.113.77"})
+        assert r.status_code == 201, r.text
+        assert "x-ratelimit-limit" in {k.lower() for k in r.headers}
+    finally:
+        limiter.enabled = was
+        limiter.reset()
+        app.dependency_overrides.clear()

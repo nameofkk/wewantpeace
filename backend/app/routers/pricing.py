@@ -145,7 +145,7 @@ class InquiryBody(BaseModel):
 @router.post("/business/inquiries", status_code=201)
 @limiter.limit("3/hour;10/day")
 async def create_inquiry(
-    request: Request,
+    request: Request, response: Response,
     body: InquiryBody,
     current_user: Optional[User] = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),

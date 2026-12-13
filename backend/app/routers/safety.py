@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Literal, Optional
 
 import structlog
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
@@ -90,7 +90,7 @@ class ContactBody(BaseModel):
 @router.post("/me/contacts", status_code=201)
 @limiter.limit("20/hour")
 async def add_contact(
-    request: Request,
+    request: Request, response: Response,
     body: ContactBody,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
@@ -201,7 +201,7 @@ async def _by_token(db: AsyncSession, token: str) -> Optional[UserContact]:
 
 @router.get("/contacts/confirm", response_class=HTMLResponse)
 @limiter.limit("30/minute")
-async def confirm_contact(request: Request, token: str = Query(""), db: AsyncSession = Depends(get_db)):
+async def confirm_contact(request: Request, response: Response, token: str = Query(""), db: AsyncSession = Depends(get_db)):
     c = await _by_token(db, token)
     if not c:
         return _page("invalid", 404)
@@ -215,7 +215,7 @@ async def confirm_contact(request: Request, token: str = Query(""), db: AsyncSes
 @router.get("/contacts/unsubscribe", response_class=HTMLResponse)
 @router.post("/contacts/unsubscribe", response_class=HTMLResponse)
 @limiter.limit("30/minute")
-async def unsubscribe_contact(request: Request, token: str = Query(""), db: AsyncSession = Depends(get_db)):
+async def unsubscribe_contact(request: Request, response: Response, token: str = Query(""), db: AsyncSession = Depends(get_db)):
     c = await _by_token(db, token)
     if not c:
         return _page("invalid", 404)
@@ -255,7 +255,7 @@ async def list_checkins(current_user: User = Depends(get_current_user), db: Asyn
 @router.post("/me/checkins", status_code=201)
 @limiter.limit("5/hour")
 async def send_checkin(
-    request: Request,
+    request: Request, response: Response,
     body: CheckinBody,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),

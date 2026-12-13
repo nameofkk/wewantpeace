@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone, time as dt_time
 from typing import Literal, Optional
 
 import structlog
-from fastapi import APIRouter, Depends, HTTPException, Body, Request
+from fastapi import APIRouter, Depends, HTTPException, Body, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import select, delete, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -897,7 +897,7 @@ async def track_event(
 @router.post("/paywall-event", status_code=201)
 @limiter.limit("120/minute")
 async def track_paywall_event(
-    request: Request,
+    request: Request, response: Response,
     body: PaywallEventBody,
     current_user: Optional[User] = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
