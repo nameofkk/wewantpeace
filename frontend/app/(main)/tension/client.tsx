@@ -776,7 +776,7 @@ export default function TensionPage() {
         return (
           <div className="bg-secondary/30 border-y border-border/40 overflow-hidden h-8 flex items-center">
             <span className="shrink-0 px-2.5 text-[9px] font-bold text-muted-foreground whitespace-nowrap border-r border-border/40 leading-none">
-              {lang === "ko" ? "🌡️ 긴장도 변동" : "🌡️ Tension Δ"}
+              {lang === "ko" ? "긴장도 변동" : "Tension Δ"}
             </span>
             <div className="overflow-hidden flex-1 h-full flex items-center">
               <div className="ticker-track-medium">

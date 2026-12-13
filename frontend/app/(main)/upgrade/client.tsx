@@ -719,7 +719,7 @@ function UpgradeContent() {
               </p>
               {billingCycle === "annual" && (
                 <p className="text-[11px] font-semibold text-green-500">
-                  {lang === "ko" ? "💡 연간 구독 시 3개월 무료!" : "💡 Get 3 months free with annual!"}
+                  {lang === "ko" ? "연간 구독은 3개월 무료" : "Annual plan: 3 months free"}
                 </p>
               )}
             </div>
