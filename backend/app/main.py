@@ -25,6 +25,7 @@ from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
 from backend.app.routers import billing_report as billing_report_router
+from backend.app.routers import success_metrics as success_metrics_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -301,6 +302,7 @@ app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
 app.include_router(billing_report_router.router)
+app.include_router(success_metrics_router.router)
 
 
 @app.get("/livez")
