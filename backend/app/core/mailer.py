@@ -13,6 +13,9 @@ from hashlib import sha256
 logger = logging.getLogger(__name__)
 
 DEFAULT_FROM = "WeWantPeace <noreply@wewantpeace.live>"
+# 답장은 noreply 대신 받는 주소로 (Cloudflare Email Routing 이 hello@ 를 운영자 메일함으로 전달)
+DEFAULT_REPLY_TO = os.environ.get("MAIL_REPLY_TO", "WeWantPeace <hello@wewantpeace.live>")
+
 SITE = "https://www.wewantpeace.live"
 API = os.getenv("PUBLIC_API_BASE", "https://api.wewantpeace.live").rstrip("/")
 
@@ -62,7 +65,7 @@ def sender_info() -> dict:
     """
     return {
         "name": "WeWantPeace",
-        "email": os.getenv("MAIL_SENDER_EMAIL", "noreply@wewantpeace.live"),
+        "email": os.getenv("MAIL_SENDER_EMAIL", "hello@wewantpeace.live"),  # 실제로 받아지는 주소
         "phone": os.getenv("MAIL_SENDER_PHONE", "").strip(),
         "address": os.getenv("MAIL_SENDER_ADDRESS", "").strip(),
     }
@@ -86,7 +89,8 @@ def send_email(to: str, subject: str, html: str, text: str | None = None,
     if not key:
         logger.warning("RESEND_API_KEY 없음 — 메일 미발송: %s", subject)
         return False
-    payload = {"from": from_addr or DEFAULT_FROM, "to": [to], "subject": subject, "html": html}
+    payload = {"from": from_addr or DEFAULT_FROM, "to": [to], "subject": subject, "html": html,
+               "reply_to": DEFAULT_REPLY_TO}
     if text:
         payload["text"] = text
     if headers:

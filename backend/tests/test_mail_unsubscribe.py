@@ -128,7 +128,7 @@ async def test_trial_email_sends_without_smtp(monkeypatch):
     assert "&#9760;" not in html and "☠" not in html
     urls = mailer.member_unsubscribe_urls(uid)
     assert urls["page"] in html and "수신거부" in html and "Unsubscribe" in html  # 한/영 모두 (별표 6)
-    assert "noreply@wewantpeace.live" in html
+    assert "hello@wewantpeace.live" in html
     assert mail.call_args.kwargs["headers"] == mailer.one_click_headers(urls["one_click"])
     assert "from_addr" not in mail.call_args.kwargs  # SMTP 계정 주소로 바뀌지 않고 기본 발신 주소
 
@@ -153,9 +153,10 @@ def test_ad_subject():
 
 
 def test_sender_info_line(monkeypatch):
+    monkeypatch.delenv("MAIL_SENDER_EMAIL", raising=False)
     monkeypatch.delenv("MAIL_SENDER_PHONE", raising=False)
     monkeypatch.delenv("MAIL_SENDER_ADDRESS", raising=False)
-    assert mailer.sender_info_line() == "WeWantPeace · noreply@wewantpeace.live"
+    assert mailer.sender_info_line() == "WeWantPeace · hello@wewantpeace.live"
     monkeypatch.setenv("MAIL_SENDER_PHONE", "010-0000-0000")
     monkeypatch.setenv("MAIL_SENDER_ADDRESS", "서울시 어딘가")
     assert mailer.sender_info_line().endswith("010-0000-0000 · 서울시 어딘가")
