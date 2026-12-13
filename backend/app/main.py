@@ -19,6 +19,8 @@ from backend.app.routers import store_subscriptions
 from backend.app.routers import changes as changes_router
 from backend.app.routers import dodopayments as dodopayments_router
 from backend.app.routers import links as links_router
+from backend.app.routers import layers as layers_router
+from backend.app.routers import sources as sources_router
 from backend.app.routers import public as public_router
 from backend.app.routers import impact as impact_router
 from backend.app.routers import signals as signals_router
@@ -305,6 +307,8 @@ app.include_router(store_subscriptions.router)
 app.include_router(changes_router.router)  # 재방문: /changes/since, /corrections
 app.include_router(dodopayments_router.router)
 app.include_router(terms_router.router)
+app.include_router(layers_router.router)  # 지도 레이어 데이터: /layers/* (docs/layers-api.md)
+app.include_router(sources_router.router)  # 뉴스 출처별 재사용 조건: /sources/terms
 app.include_router(links_router.router)
 app.include_router(public_router.router)
 app.include_router(impact_router.router)
