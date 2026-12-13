@@ -173,3 +173,6 @@ iPhone 앱과 위젯은 Apple 규칙상 Mac의 Xcode로만 빌드할 수 있다.
 - iPhone 앱 설정에 `aps-environment: development`를 넣었다. 스토어용으로 내보낼 때 Xcode가 자동으로 production으로 바꾼다.
 - 다이내믹 아일랜드 화면 구조(`IssueAlertAttributes.swift`)는 두 곳(`mobile/targets/widget`, `mobile/modules/wwp-widgets/ios`)에 똑같이 있고, 서버 `worker/push/live_activity.py`의 필드 이름과 같아야 한다. 하나를 바꾸면 셋 다 바꾼다.
 - PC 지구본은 지구본을 그릴 수 없는 오래된 컴퓨터에서는 지구본 없이 소식 카드만 보여 준다.
+- 위젯 글자는 지금 한국어·영어 두 가지다. 다른 언어 기기에서는 영어로 보인다(프로젝트 원칙 "없으면 영어"와 같음).
+  10개 언어 작업이 끝나면 늘릴 곳: 안드로이드 `res/values-xx/wwp_widget_strings.xml`, iPhone·Mac `WwpTheme.swift`의 `WText`,
+  PC `desktop-widget/renderer/i18n.js`와 트레이 메뉴(`src/main.js`), 웹이 넘기는 언어(`frontend/components/NativeWidgetSync.tsx`).
