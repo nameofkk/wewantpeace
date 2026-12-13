@@ -2055,6 +2055,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS3DRenderer.js"></script>
+<script src="i18n/l10n.js"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -2158,6 +2159,8 @@ glue(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='ch
 S.forEach(s=>s.outlets.sort((a,b)=>new Date(a.t)-new Date(b.t)));
 /* globe labels name the place; the card names the country */
 S.forEach(s=>{s.lb=s.lb||s.region.replace(/ region$/,'');s.loc=s.loc||'Shown at city level.'});
+/* other languages: i18n/l10n.js swaps the English on screen for the reader's language; TR gives the same text a comparison needs */
+const TR=v=>window.WWPL10N?WWPL10N.t(v):v;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAP=new Date(D.captured),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0=Date.now();
@@ -3181,7 +3184,7 @@ addEventListener('hashchange',()=>{if(/^#(signup|login)$/.test(location.hash))[.
 /* clocks and the live tick */
 const cdSec=()=>Math.floor((brfNext()-Date.now())/1000);
 const cdTxt=()=>{const s=cdSec();return`${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} min`};
-const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==v){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt());$$('.brf').forEach(e=>e.textContent=brfAt())};
+const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==TR(v)){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt());$$('.brf').forEach(e=>e.textContent=brfAt())};
 tickAll();setInterval(tickAll,30000);
 const clk=()=>{const t=new Date().toISOString().slice(11,19)+' UTC',s=cdSec();$('#utc').textContent=t;$('#tClk').textContent=t;$('#cdS').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');devTick()};clk();setInterval(clk,1000);
 

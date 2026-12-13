@@ -10,6 +10,7 @@
                                window.__wwpBoot(root) 를 부르면 root 안에 화면을 그리고 시작한다.
                                데이터는 부르기 전에 window.WWP 에 넣어 둔다 (frontend/lib/v2/brief.ts).
   frontend/public/v2/tex/      지구 텍스처 (시안이 실제로 쓰는 것만)
+  frontend/public/v2/i18n/     언어 사전 엔진(l10n.js)과 언어별 사전. 시안 원문은 영어, 사전이 화면 글자를 바꾼다
 
 시안이 바뀌어 아래 치환 지점을 못 찾으면 멈춘다 — 조용히 잘못 만들지 않도록.
 
@@ -90,6 +91,8 @@ def main() -> None:
         + "window.__WWP_FONTS=" + json.dumps(fonts) + ";\n"
         + "window.__wwpBoot=function(root){\n"
         + "root.innerHTML=" + json.dumps(markup, ensure_ascii=False) + ";\n"
+        # 다른 언어: 사전(i18n/<언어>.js)이 있으면 그린 화면의 영어를 시안 스크립트가 돌기 전에 바꾼다
+        + "if(window.WWPL10N)window.WWPL10N.run(root);\n"
         + "var WWPH=window.WWPH||{og:function(){return''},ph:function(){return''}};\n"
         + js
         + "\n};\n"
@@ -99,12 +102,34 @@ def main() -> None:
     (OUT / "app.css").write_text(banner + css, encoding="utf-8")
     (OUT / "app.js").write_text(app_js, encoding="utf-8")
 
+    # ── 언어 사전: design/prototype/i18n/ 의 엔진(l10n.js)과 언어별 사전(<언어>.js)을 그대로 복사 ──
+    i18n_src, i18n_out = SRC.parent / "i18n", OUT / "i18n"
+    i18n_out.mkdir(exist_ok=True)
+    for old in i18n_out.glob("*.js"):
+        old.unlink()
+    langs = []
+    for f in sorted(i18n_src.glob("*.js")):
+        text = f.read_text(encoding="utf-8")
+        if f.name != "l10n.js":
+            # 사전은 WWPL10N.add("<언어>", {JSON}); 한 줄이어야 한다 (다른 도구가 JSON 으로 읽을 수 있게)
+            body = text[text.index("WWPL10N.add("):]
+            try:
+                d = json.loads(body[body.index("{"): body.rindex("}") + 1])
+            except ValueError as e:
+                sys.exit(f"[sync_v2] {f.name} 의 사전이 JSON 이 아닙니다: {e}")
+            for p, _ in d.get("patterns", []):
+                if not (p.startswith("^") and p.endswith("$")):
+                    sys.exit(f"[sync_v2] {f.name} 패턴은 ^…$ 로 문장 전체를 잡아야 합니다: {p}")
+            langs.append(f"{f.stem}({len(d.get('text', {}))}+{len(d.get('patterns', []))})")
+        shutil.copyfile(f, i18n_out / f.name)
+
     if TEX_SRC:
         (OUT / "tex").mkdir(exist_ok=True)
         for name in TEXTURES:
             shutil.copyfile(TEX_SRC / name, OUT / "tex" / name)
 
     print(f"[sync_v2] app.css {len(css):,}자, app.js {len(app_js):,}자, 화면 뼈대 {len(markup):,}자")
+    print(f"[sync_v2] 언어 사전: {', '.join(langs) or '없음'}")
 
 
 if __name__ == "__main__":
