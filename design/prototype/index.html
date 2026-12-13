@@ -80,6 +80,49 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 #skel{position:fixed;text-align:center;padding:20px;left:50%;top:50%;width:min(56vh,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(233,238,245,.04);border:1px solid var(--line);z-index:0;display:grid;place-items:center;color:var(--faint);font-size:13px}
 #skel.fail{top:calc(70px + env(safe-area-inset-top,0px));width:auto;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:12px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:10px 12px 10px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #skel.fail span{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+/* opening, once per visit: Gagarin's words over the stars seen through the glass, then the window, then the earth rising in it */
+body.intro{overflow:hidden}
+.top,#home{transition:opacity .9s ease}
+body.intro .top,body.intro #home,body.intro #labels,body.intro #wf,body.intro #lf{opacity:0!important;pointer-events:none!important}
+body.intro #skel{visibility:hidden}
+/* the phone and landscape text shade over the globe waits for the home page text */
+body.home::after{transition:opacity .9s ease}
+body.intro::after{opacity:0!important}
+/* the window is the real cabin window: the console under it (a 3D page panel) stays in view, then fades with the frame.
+   The control strip that sits over it in the cabin is an app control, so it waits for the cabin */
+body.intro #css3d{display:block!important;z-index:2}
+body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!important}
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(6vw,20px) max(84px,calc(env(safe-area-inset-bottom,0px) + 76px));background:rgba(4,7,12,0);transition:background-color .26s ease,opacity .5s ease;cursor:default}
+#intro[hidden]{display:none}
+#intro.dip{background:rgba(4,7,12,1)}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .iq{margin:0;width:fit-content;max-width:min(19.5em,100%);font:400 clamp(23px,min(3.4vw,4.4vh),50px)/1.3 var(--head);letter-spacing:-.012em;color:#eef2f8;text-shadow:0 1px 2px rgba(4,7,12,.7);transition:opacity 1s ease,transform 1.4s cubic-bezier(.3,.6,.2,1)}
+#intro.out .iq{opacity:0;transform:translateY(-14px)}
+#intro blockquote{margin:0}
+#intro blockquote p{margin:0;text-wrap:balance}
+#intro .ln{display:block}
+#intro .ln:first-child{text-indent:-.4em}
+#intro .w{white-space:nowrap}
+#intro .c{opacity:0;filter:blur(6px);animation:inC .55s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+@keyframes inC{to{opacity:1;filter:blur(0)}}
+#intro .nw{white-space:nowrap}
+#intro figcaption{width:0;min-width:100%;text-wrap:balance;margin-top:1.15em;font:400 max(14px,.39em)/1.5 var(--ui);color:var(--dim);opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform 1.1s ease}
+#intro figcaption.on{opacity:1;transform:none}
+#intro figcaption b{display:block;font:500 max(15px,1.1em)/1.35 var(--ui);color:var(--ink);letter-spacing:.005em}
+#intro figcaption b::before{content:"";display:inline-block;width:22px;height:1px;margin:0 10px .3em 0;vertical-align:middle;background:var(--line2)}
+#intro .iru{display:block;margin-top:.85em;max-width:34em;text-wrap:balance;font:italic 400 max(14px,.98em)/1.5 "PT Serif",Georgia,serif;color:rgba(233,238,245,.6)}
+#inSkip{position:fixed;z-index:31;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 9px 0 15px;border-radius:20px;border:1px solid var(--line2);background:rgba(8,12,19,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:500 13px/1 var(--ui);cursor:pointer;overflow:hidden;white-space:nowrap}
+#inSkip:hover{background:rgba(20,26,36,.75);border-color:rgba(233,238,245,.4)}
+#inSkip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#inSkip kbd{font:500 11px/1 var(--mono,monospace);padding:4px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;color:var(--dim)}
+#inSkip i{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(233,238,245,.45)}
+@media (hover:none){#inSkip kbd{display:none}#inSkip{padding-right:15px}}
+#inCap{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}
+#inCap[hidden]{display:none}
+.st .hrep{margin:6px 0 0;text-align:center;font-size:13px}
+.st .hrep button{appearance:none;background:none;border:0;padding:0;min-height:28px;color:var(--dim);font:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;cursor:pointer;pointer-events:auto}
+.st .hrep button:hover{color:var(--ink)}
+@media (max-width:600px){#intro .iq{font-size:clamp(22px,6.3vw,28px)}#intro figcaption{font-size:13px}#intro figcaption b{font-size:15px}#intro .iru{font-size:13px}}
 
 /* top bar */
 .top{position:fixed;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));pointer-events:none}
@@ -150,7 +193,7 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
 .st h2{font:400 clamp(28px,2.5vw,38px)/1.08 var(--head);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-.st p{color:var(--dim);font-size:16px;margin:0 0 18px}
+.st p{color:var(--dim);font-size:16px;margin:0 0 18px;text-wrap:pretty}
 .st .row{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
 .st.c .row{justify-content:center}
 .hint{font-size:13px;color:var(--faint)}
@@ -2320,6 +2363,14 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="skel"><span id="skelT">Loading satellite imagery</span></div>
+<canvas id="inCap" hidden aria-hidden="true"></canvas>
+<div id="intro" hidden>
+ <figure class="iq">
+  <blockquote lang="en"><p id="inQ"></p></blockquote>
+  <figcaption id="inC"><b>Yuri Gagarin, <span class="nw">the first person</span> <span class="nw">in space</span></b>Written after his flight <span class="nw">on Vostok 1,</span> <span class="nw">12 April 1961</span><span class="iru" lang="ru"><span class="nw">Облетев Землю в&nbsp;корабле-спутнике,</span> <span class="nw">я&nbsp;увидел, как прекрасна наша планета.</span> <span class="nw">Люди, будем хранить и&nbsp;приумножать эту красоту,</span> <span class="nw">а&nbsp;не&nbsp;разрушать&nbsp;её!</span></span></figcaption>
+ </figure>
+ <button type="button" id="inSkip">Skip intro<kbd>Esc</kbd><i aria-hidden="true"></i></button>
+</div>
 <div id="css3d"></div>
 <div id="flat"></div>
 <div id="wLab" aria-hidden="true"></div><div id="labels"></div>
@@ -2394,7 +2445,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  </section>
  <section class="st l" data-k="6" id="letter">
   <h2>A letter every Monday morning</h2>
-  <p>The week's verified changes, how your countries moved and what to watch next. Written in 10 languages, free for everyone. On Pro, a daily edition also arrives at 07:00 your time.</p>
+  <p>The week's verified changes, how your countries moved and what to watch next. Written in 10&nbsp;languages, free for everyone. On Pro, a daily edition also arrives at 07:00 your time.</p>
   <p class="hlng" lang="mul"><span lang="en">English</span> · <span lang="ko">한국어</span> · <span lang="zh">中文</span> · <span lang="es">Español</span> · <span lang="ar" dir="rtl">العربية</span> · <span lang="pt">Português</span> · <span lang="fr">Français</span> · <span lang="ja">日本語</span> · <span lang="ru">Русский</span> · <span lang="id">Bahasa Indonesia</span></p>
  </section>
  <section class="st r" data-k="7" id="layers">
@@ -2404,11 +2455,12 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <p class="hlcr" id="hLayCr" aria-live="polite"></p>
  </section>
  <section class="st c" data-k="8">
-  <h2>Trust is free. Depth is paid.</h2>
+  <h2>What is free and what you pay for</h2>
   <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, 20 alerts a day, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
   <nav class="hleg" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/account-deletion">Delete your account</a></nav>
+  <p class="hrep"><button type="button" id="inRe">Replay the opening</button></p>
   <details class="hbiz"><summary>Business details</summary><p>도핑연구소 (Dopinglab) · Representative <span class="bl">to be added</span> · Business registration <span class="bl">to be added</span> · Mail-order sales report <span class="bl">number and office</span> · Address <span class="bl">to be added</span> · Phone <span class="bl">to be added</span> · Email <span class="bl">contact address</span> · Hosting: Railway Corporation</p></details>
  </section>
 </main>
@@ -2467,7 +2519,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   </tbody>
  </table>
  <div class="acct"><span>Already paying?</span><button class="btn sm" data-acct="restore">Restore a purchase</button><button class="btn sm" data-acct="manage">Manage or cancel</button></div>
- <div class="notes"><span><b>No ads</b>, on any plan.</span><span><b>No betting</b> on wars, ever.</span><span>Trust signals are <b>never</b> behind a paywall.</span></div>
+ <div class="notes"><span><b>No ads</b> on any plan.</span><span><b>No betting</b> on wars.</span><span>Source counts, labels and corrections are <b>free</b> on every plan.</span></div>
 </div></div>
 
 <div class="ov" id="ovMethod" role="dialog" aria-labelledby="mtH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
@@ -2482,7 +2534,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div><b>What the globe draws</b><p>Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.</p></div>
   <div><b>Sounds</b><p>The switches, paper and station machinery are real recordings from <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a>, all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to <a href="https://freesound.org/people/tim.kahn/sounds/91512/" target="_blank" rel="noopener">“switch_01.aif”</a> by tim.kahn, <a href="https://freesound.org/people/copyc4t/sounds/275958/" target="_blank" rel="noopener">“4-position-rotating-switch.flac”</a> by copyc4t and <a href="https://freesound.org/people/byronabadia/sounds/724283/" target="_blank" rel="noopener">“FADERS MIX”</a> by byronabadia, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, and <a href="https://freesound.org/people/qubodup/sounds/194882/" target="_blank" rel="noopener">“Mechanism Stuck.flac”</a> by qubodup, © 2013 Iwan Gabovitch, under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div>
   <div><b>Where the data comes from</b><p><span id="mFeeds">News feeds from outlets around the world, read in full passes through the day</span>, plus Telegram channels, <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">the GDELT Project</a>, <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener">UCDP</a> (cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.</p></div>
-  <div><b>No ads, no betting</b><p>Nothing on the globe is for sale, and we will not turn wars into odds.</p></div>
+  <div><b>No ads, no betting</b><p>We sell no ads or placement on the globe, and we offer no betting on conflicts.</p></div>
  </div>
 </div></div>
 
@@ -2675,7 +2727,8 @@ const dirTxt=d=>d==='worse'?'<span class="worse">Getting worse</span>':d==='ease
 const KY=Math.max(0,S.findIndex(s=>s.key));
 $('#bDate').textContent=CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#dateL').textContent=CAP.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).replace('Sept','Sep');
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
-$('#heroP').textContent=`We read about 230 news feeds around the clock. Today ${BRIEF.length} verified changes made the brief, out of ${D.checked} stories we checked, and each one names the outlets that reported it.`;
+/* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
+$('#heroP').textContent=`We read about 230\u00A0news feeds around the clock. Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
@@ -3929,7 +3982,7 @@ const spin=new T.Group();earthG.add(spin);
 const v3=(lat,lon,r)=>{const la=lat*Math.PI/180,ph=(lon+180)*Math.PI/180;return new T.Vector3(-Math.cos(ph)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(ph)*Math.cos(la)*r)};
 /* key light from the viewer's upper left: the face you look at is in daylight and the night edge, with its city lights, runs down the right side */
 const SUNW=new T.Vector3(-.62,.36,.7).normalize();
-const L=new T.TextureLoader();let loaded=0,failed=0;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true};
+const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true};
 const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t} <a class="btn sm solid" href="#list">Open the list view</a>`};
 const fail=()=>{failed++;skelList('The satellite imagery did not load.')};
 setTimeout(()=>{if(!$('#skel').hidden&&!failed)skelList('The globe is taking a while.')},12000);
@@ -3957,7 +4010,7 @@ earthG.add(clouds);
 earthG.add(new T.Mesh(new T.SphereGeometry(ER*1.06,96,64),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{sun:U.sun,dim:U.dim},
  vertexShader:`varying vec3 vNv;varying vec3 vNw;void main(){vNv=normalize(normalMatrix*normal);vNw=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform vec3 sun;uniform float dim;varying vec3 vNv;varying vec3 vNw;void main(){float i=pow(clamp(-vNv.z/.36,0.,1.),2.2);float l=smoothstep(-.4,.55,dot(vNw,sun));gl_FragColor=vec4(vec3(.36,.62,1.)*i*(.08+.85*l)*dim,1.);}`})));
-{const g=new T.BufferGeometry(),p=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<3000;i++){const u=r()*2-1,a=r()*6.283,R=60+r()*30;p.push(Math.sqrt(1-u*u)*Math.cos(a)*R,u*R,Math.sqrt(1-u*u)*Math.sin(a)*R-8)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));sc.add(new T.Points(g,new T.PointsMaterial({color:0xd8e2ee,size:.12,transparent:true,opacity:.7})))}
+{const g=new T.BufferGeometry(),p=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<3000;i++){const u=r()*2-1,a=r()*6.283,R=60+r()*30;p.push(Math.sqrt(1-u*u)*Math.cos(a)*R,u*R,Math.sqrt(1-u*u)*Math.sin(a)*R-8)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));STARS=new T.Points(g,new T.PointsMaterial({color:0xd8e2ee,size:.12,transparent:true,opacity:.7}));sc.add(STARS)}
 
 /* drawing helpers */
 const cvTex=(s,draw)=>{const c=document.createElement('canvas');c.width=c.height=s;draw(c.getContext('2d'),s);return new T.CanvasTexture(c)};
@@ -3997,7 +4050,7 @@ const setPin=(P,c,v)=>{if(P.c===c&&P.v===v)return;P.c=c;P.v=v;P.g.visible=c>0;co
 /* report ripples */
 const rip=[];for(let k=0;k<28;k++){const m=flat(1,new T.MeshBasicMaterial({map:thinRingT,transparent:true,depthWrite:false,opacity:0}),.002),g=new T.Group();g.add(m);g.visible=false;spin.add(g);rip.push({g,m,t0:-9,dur:1.6,max:.5})}
 let ripK=0,tNow=0;
-const ripple=(i,col,max=.45,dur=1.6)=>{const R=rip[ripK++%rip.length],s=S[i];R.g.position.copy(v3(s.lat,s.lon,ER*1.002));R.g.quaternion.setFromUnitVectors(Y,R.g.position.clone().normalize());R.m.material.color.copy(lin(col||COL.flat));R.t0=tNow;R.dur=dur;R.max=max;R.g.visible=true};
+const ripple=(i,col,max=.45,dur=1.6)=>{if(IN.on)return;const R=rip[ripK++%rip.length],s=S[i];R.g.position.copy(v3(s.lat,s.lon,ER*1.002));R.g.quaternion.setFromUnitVectors(Y,R.g.position.clone().normalize());R.m.material.color.copy(lin(col||COL.flat));R.t0=tNow;R.dur=dur;R.max=max;R.g.visible=true};
 /* each event drawn the way it looks; FX[i].upd(t,alpha,dt) */
 const FX=[];const ix=(cc,re)=>S.findIndex(s=>s.cc===cc&&(!re||re.test(s.h)));
 const boom=(i,sz,ph)=>{if(i<0)return;const s=S[i],g=onSurf(s.lat,s.lon,ER*1.004),fm=new T.SpriteMaterial({map:flashT,blending:T.AdditiveBlending,transparent:true,depthWrite:false}),f=new T.Sprite(fm);f.position.y=.012;g.add(f);
@@ -4134,7 +4187,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
   g.globalAlpha=.55;g.drawImage(MAT.scratch(1024,2.3,40,.4),0,0);g.globalAlpha=.6;g.drawImage(MAT.dust(1024,true,240,10),0,0);g.globalAlpha=1;
   const v=g.createRadialGradient(512,512,360,512,512,600);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(150,165,185,.06)');g.fillStyle=v;g.fillRect(0,0,1024,1024)});
  const gg=new T.ShapeGeometry(oct(RW,0,WY)),uv=gg.attributes.uv,pp=gg.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pp.getX(k)+RW)/(2*RW),(pp.getY(k)-WY+RW)/(2*RW));
- const gl=new T.Mesh(gg,new T.MeshBasicMaterial({map:gT,transparent:true,depthWrite:false}));gl.position.z=CZ0+.05;cabin.add(gl)}
+ const gl=new T.Mesh(gg,new T.MeshBasicMaterial({map:gT,transparent:true,depthWrite:false}));gl.name='pane';gl.position.z=CZ0+.05;cabin.add(gl)}
 const plane=(w,h,mat,pos,rot)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);cabin.add(m);return m};
 const DZ=CZ1-CZ0,MZ=(CZ0+CZ1)/2,HY=CY1-CY0,MY=(CY0+CY1)/2;
 plane(DZ,HY,wallM(1.1,.9),new T.Vector3(CW,MY,MZ),[0,-Math.PI/2,0]);
@@ -4363,6 +4416,8 @@ const unsettle=()=>{if(!flatK)return;const k=flatK,o=objs[k],el=WALL[k].el,ks=ke
 
 /* camera: poses carry position, rotation, view offset and field of view, so every move can be eased */
 const vo={x:0,y:0};let camFov=40,tw=null,seq=[],seqEnd=null,mode='';
+/* opening state (see inStart): ph 0 off, 1 words, 2 earthrise, 3 handing over to the home page */
+const IN={on:false,ph:0,t0:0,th:0,fov:40,grab:0,tm:[]},XA=new T.Vector3(1,0,0),inQt=new T.Quaternion(),inE=new T.Vector3(),inC=new T.Vector3(),inS=new T.Vector3();
 const EZ={o:f=>1-Math.pow(1-f,3),io:f=>f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2};
 const nx=()=>{const n=seq.shift();if(!n){tw=null;if(seqEnd){const e=seqEnd;seqEnd=null;e()}return}if(n.cb)n.cb();tw={f:{p:cam.position.clone(),q:cam.quaternion.clone(),ox:vo.x,oy:vo.y,fov:camFov},to:n,t:0}};
 const run=(list,end)=>{seq=list.slice();seqEnd=end||null;nx()};
@@ -4389,7 +4444,12 @@ const NLF=BRIEF.length?S.indexOf(BRIEF[0]):null;
 const homeStates=(W,H)=>{const land=H<560&&W>H&&W>=500,s5=f0=>SLOT?{cx:SLOT.cx,cy:SLOT.cy,r:SLOT.r*.97,f:KY,k:.8}:f0,s6=f0=>LSLOT?{cx:LSLOT.cx,cy:LSLOT.cy,r:LSLOT.r,f:NLF,k:.85}:f0;
  if(land){const r0=.36*H;return[{cx:.75,cy:.52,r:r0,f:null},{cx:.75,cy:.52,r:r0*1.12,f:KY,k:.9},{cx:.75,cy:.55,r:.95*H,f:KY,k:1},{cx:.75,cy:.52,r:r0,f:'tour',k:.85},{cx:.75,cy:.52,r:r0,f:[42,44],k:.9},s5({cx:.66,cy:.5,r:40,f:KY,k:.8}),s6({cx:.75,cy:.52,r:r0,f:NLF,k:.85}),{cx:.75,cy:.52,r:r0*1.05,f:null},{cx:.75,cy:.52,r:r0,f:null,dim:.6}]}
  if(W<900){const sh=H<700,tab=W>=600,r0=Math.min(.4*W,(sh?.17:tab?.24:.2)*H),cy=sh?.23:tab?.3:.27;return[{cx:.5,cy,r:r0,f:null},{cx:.5,cy,r:r0*1.12,f:KY,k:.9},{cx:.5,cy:sh?.24:.3,r:Math.min(1.2*W,(sh?.38:.48)*H),f:KY,k:1},{cx:.5,cy,r:r0,f:'tour',k:.85},{cx:.5,cy,r:r0*1.05,f:[42,44],k:.9},s5({cx:.5,cy:.22,r:Math.min(46,.12*W),f:KY,k:.8}),s6({cx:.5,cy,r:r0,f:NLF,k:.85}),{cx:.5,cy,r:r0*1.08,f:null},{cx:.5,cy:.28,r:r0,f:null,dim:.5}]}
- const r0=Math.min(.4*H,.27*W),r1=Math.min(.44*H,.29*W),r2=Math.min(.62*H,.42*W),tr=Math.max(40,.07*W)+Math.min(390,.29*W);return[{cx:.63,cy:.53,r:r0,f:null},{cx:.36,cy:.52,r:r1,f:KY,k:.9},{cx:(tr+28+r2)/W,cy:.52,r:r2,f:KY,k:1},{cx:.37,cy:.52,r:r0,f:'tour',k:.85},{cx:.63,cy:.52,r:r1,f:[42,44],k:.9},s5({cx:.27,cy:.5,r:76,f:KY,k:.8}),s6({cx:.63,cy:.52,r:r0,f:NLF,k:.85}),{cx:.37,cy:.52,r:r1,f:null},{cx:.5,cy:.52,r:Math.min(.46*H,.3*W),f:null,dim:.3}]};
+ /* the text column is 33vw wide up to 1100px and 29vw (390px at most) above, as in the .st rules. The globe keeps 28px clear of it:
+    it slides away from the text first, and shrinks only if it would then run off the far edge */
+ const r0=Math.min(.4*H,.27*W),r1=Math.min(.44*H,.29*W),r2=Math.min(.62*H,.42*W),tr=Math.max(40,.07*W)+(W<=1100?Math.min(350,.33*W):Math.min(390,.29*W)),
+  L=(cx,r)=>{let x=Math.max(cx*W,tr+28+r);if(x+r>W-16){r=Math.max(60,(W-16-tr-28)/2);x=tr+28+r}return{cx:x/W,r}},
+  R=(cx,r)=>{let x=Math.min(cx*W,W-tr-28-r);if(x-r<16){r=Math.max(60,(W-tr-28-16)/2);x=16+r}return{cx:x/W,r}};
+ return[{...L(.63,r0),cy:.53,f:null},{...R(.36,r1),cy:.52,f:KY,k:.9},{cx:(tr+28+r2)/W,cy:.52,r:r2,f:KY,k:1},{...R(.37,r0),cy:.52,f:'tour',k:.85},{...L(.63,r1),cy:.52,f:[42,44],k:.9},s5({cx:.27,cy:.5,r:76,f:KY,k:.8}),s6({...L(.63,r0),cy:.52,f:NLF,k:.85}),{...R(.37,r1),cy:.52,f:null},{cx:.5,cy:.52,r:Math.min(.46*H,.3*W),f:null,dim:.3}]};
 const homeTarget=(W,H)=>{const A=homeStates(W,H),sp=hp*(NS-1),k0=Math.min(NS-2,Math.floor(sp)),f=smooth(clamp((sp-k0-.2)/.6)),a=A[k0],b=A[k0+1];return{cx:lerp(a.cx,b.cx,f),cy:lerp(a.cy,b.cy,f),r:Math.exp(lerp(Math.log(a.r),Math.log(b.r),f)),dim:lerp(a.dim||1,b.dim||1,f)}};
 const homePose=st=>{const W=innerWidth,H=innerHeight,tf=Math.tan(20*Math.PI/180),d=ER/Math.sin(Math.atan(st.r/(H/2)*tf)),E=earthG.position;return{p:new T.Vector3(E.x,E.y,E.z+d),q:IDQ,ox:W/2-st.cx*W,oy:H/2-st.cy*H,fov:40}};
 /* step 5: a laptop and a phone; the real globe lands in the laptop's widget */
@@ -4590,7 +4650,7 @@ const updStates=t=>{let rt=null,q=0;if(mode==='home'&&act===0){q=(t-rpStart)%(RP
  S.forEach((s,i)=>{let c,v;if(!shown(i)){c=0;v=false}else if(rt!==null){c=cntAt(i,rt);v=s.ver&&c>=3}else if(mode==='home'&&act===1&&s.cc==='UA'){c=i===KY?demoC:0;v=c>=3}else{c=s.n;v=s.ver}
   const P=pins[i],pc=P.c,pvv=P.v;setPin(P,c,v);if(c>pc&&pc>=0&&(rt!==null||act===1&&mode==='home'&&i===KY))ripple(i);if(v&&pvv===false&&mode==='home')ripple(i,COL[s.dir],.8,1.8)});
  if(rt!==null){$('#rpB').style.setProperty('--pg',(q<RPL?q/RPL:1).toFixed(3));const vN=pins.filter(P=>P.v).length,txt=q<RPL?`Replaying<span class="xs-hide"> the last</span> 24 hours: <b class="num">${new Date(rt).toISOString().slice(11,16)}</b> UTC, <b class="num">${vN}</b> verified`:`Live now. Updated <b>${agoTxt(new Date(CAP-3*6e4))}</b> ago`;if(txt!==rpLast){$('#rpT').innerHTML=txt;rpLast=txt}}};
-const emT=i=>{if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return BRIEF.slice(0,3).includes(s)?1:.25;case 7:return .14;case 8:return .1;default:return 1}};
+const emT=i=>{if(IN.on)return 0;if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return BRIEF.slice(0,3).includes(s)?1:.25;case 7:return .14;case 8:return .1;default:return 1}};
 const lblOK=i=>{if(tw)return false;if(mode!=='home')return view==='window'&&!paperOn;switch(act){case 0:return true;case 1:case 2:return i===KY;case 3:return BRIEF[tour]===S[i];case 4:return fol.includes(S[i].cc);default:return false}};
 const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:hudR).concat(cardR&&W>=900?[cardR]:[]),placed=[];
  const dist=cam.position.distanceTo(earthG.position);cdir.copy(cam.position).sub(earthG.position).normalize();const lim=Math.max(W<600?.4:0,Math.min(.92,ER/dist+.08));
@@ -4939,6 +4999,56 @@ HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCa
 drawBars();playIc();
 
 /* size and loop */
+/* the opening, once per visit to the home page. Gagarin's words appear letter by letter over the stars, seen through the cabin glass
+   zoomed in so the frame is out of sight. Then the view widens to the whole window while the ship pitches and the earth rises
+   into the glass. The universe turns about the eye (earth, its sunlight and the stars together), so it reads as the ship moving.
+   To hand over to the home page without backing through the cabin wall, the last frame is kept as a still over the live globe,
+   the cabin is hidden behind it, and the still fades: the frame dissolves while the earth stays exactly where it was. Only then
+   does the camera move to the home page. Skip with the button, Esc, a scroll or a tap; it does not play with reduced motion */
+/* one phrase to a line on every screen, the way it reads aloud; if a phrase still has to wrap on a very narrow screen,
+   \u00A0 keeps a short word with its neighbour, so no line ends on a lone "I" or starts with "is." or "it!" */
+const INL=['\u201COrbiting Earth in the spaceship,','I\u00A0saw how beautiful our planet\u00A0is.','People, let us preserve and increase','this beauty, not destroy\u00A0it!\u201D'],INQ=INL.join(' ');
+/* zoomed in far enough that no frame, sill or console shows: on tall screens the console sits close below the glass, so further */
+const inFovN=()=>{const asp=innerWidth/innerHeight,a=RW*Math.cos(Math.PI/8),k=asp<.8?.58:asp<1.1?.72:.9;return 2*Math.atan(k*a/(winD()*Math.hypot(1,asp)))*180/Math.PI};
+const inTh0=()=>innerWidth/innerHeight<.8?-1.05:-.9;
+const inUni=()=>{const th=IN.th;inQt.setFromAxisAngle(XA,th);inE.set(0,WY,ecZ());
+ if(th){earthG.position.copy(inE).sub(inC).applyQuaternion(inQt).add(inC);earthG.rotation.x+=th}else earthG.position.copy(inE);
+ if(STARS){STARS.quaternion.copy(inQt);STARS.position.copy(inC).sub(inS.copy(inC).applyQuaternion(inQt))}};
+/* while zoomed on the stars, the pane's dust, lint, smears and scratches would be blown up to the size of the words; a lens focused
+   that far away blurs a pane this close, so they stay faint and come back in focus as the view widens to the window */
+let inPn=null;const inPane=o=>{inPn=inPn||cabin.getObjectByName('pane');if(inPn)inPn.material.opacity=o};
+const inCam=()=>{inC.set(0,WY,CZ0+winD());cam.position.copy(inC);cam.quaternion.copy(IDQ);vo.x=vo.y=0;camFov=IN.fov;inUni();
+ const f0=inFovN(),f1=cabFov();inPane(.06+.94*smooth(clamp((IN.fov-f0)/Math.max(1e-3,f1-f0))))};
+const inTick=t=>{const e=t-IN.t0,sk=$('#inSkip');
+ if(IN.ph===4)return;
+ if(IN.ph===1){if(e>=IN.qe-.25&&!IN.cOn){IN.cOn=1;$('#inC').classList.add('on')}
+  if(e>=IN.qe+1.3){if(failed){inEnd(true);return}if(loaded<need&&e<IN.qe+10)return;IN.ph=2;IN.tb=e;$('#intro').classList.add('out')}}
+ if(IN.ph>=2){const b=e-IN.tb;IN.th=inTh0()*(1-EZ.io(clamp(b/4.4)));IN.fov=lerp(inFovN(),cabFov(),EZ.io(clamp((b-.25)/3.3)));
+  if(b>=2.9&&!IN.win){IN.win=1;document.body.classList.add('inwin')}if(IN.ph===2&&b>=5.1){IN.ph=3;IN.th=0;IN.grab=1}}
+ if(sk)sk.style.setProperty('--p',(IN.ph>=2?.5+.5*clamp((e-IN.tb)/5.1):.5*clamp(e/(IN.qe+1.3))).toFixed(3))};
+const inGrab=()=>{IN.grab=0;const c=$('#inCap'),src=rd.domElement;c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.hidden=false;c.style.opacity='1';cabin.visible=false;
+ IN.tm.push(setTimeout(()=>{c.style.opacity='0';$('#intro').classList.add('gone');document.body.classList.add('inout')},60));
+ IN.tm.push(setTimeout(()=>{IN.on=false;document.body.classList.remove('intro','inwin','inout');act=-1;onScroll();run([{...homePose(homeTarget(innerWidth,innerHeight)),dur:1.6,e:EZ.io}])},820));
+ IN.tm.push(setTimeout(inDone,1700))};
+const inKey=e=>{if(!IN.ph)return;if(['Escape','Enter',' ','ArrowDown','PageDown','End'].includes(e.key)){if(e.key===' '||e.key.startsWith('Page')||e.key==='ArrowDown'||e.key==='End')e.preventDefault();inEnd(true)}};
+const inAny=()=>{if(IN.ph&&IN.ph<3)inEnd(true)};
+const inOff=()=>{removeEventListener('keydown',inKey,true);removeEventListener('wheel',inAny);removeEventListener('touchmove',inAny)};
+const inDone=()=>{IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=0;IN.on=false;IN.th=0;IN.grab=0;IN.win=0;inUni();inPane(1);inOff();document.body.classList.remove('intro','inwin','inout');
+ const ov=$('#intro'),c=$('#inCap');ov.hidden=true;ov.classList.remove('out','gone','dip');c.hidden=true;$('#inC').classList.remove('on');$('#inQ').textContent=''};
+/* skip: a quick dip to the night sky, everything reset behind it, then the home page fades up */
+const inEnd=()=>{if(!IN.ph||IN.ph===9)return;IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=9;const ov=$('#intro');ov.classList.add('dip');
+ IN.tm.push(setTimeout(()=>{IN.on=false;IN.th=0;IN.grab=0;inUni();inPane(1);cabin.visible=false;$('#inCap').hidden=true;document.body.classList.remove('intro','inwin','inout');act=-1;onScroll();snap(homePose(homeTarget(innerWidth,innerHeight)));ov.classList.add('gone')},280));
+ IN.tm.push(setTimeout(inDone,820))};
+const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home'||RM)return;try{sessionStorage.setItem('wwpIntro','1')}catch(e){}
+ if(scrollY)scrollTo(0,0);IN.ph=1;IN.on=true;IN.t0=tNow;IN.cOn=0;IN.win=0;IN.th=inTh0();IN.fov=inFovN();tw=null;seq=[];seqEnd=null;cabin.visible=true;
+ let d=.7,h='';INL.forEach(ln=>{h+='<span class="ln">';ln.split(' ').forEach((w,k)=>{h+=(k?' ':'')+'<span class="w">'+[...w].map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=.019+(ch===','?.2:/[.!]/.test(ch)?.46:0);return x}).join('')+'</span>';d+=.028});h+='</span> '});
+ const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
+ $('#inC').classList.remove('on');$('#inCap').hidden=true;ov.classList.remove('out','gone','dip');ov.hidden=false;document.body.classList.add('intro');
+ addEventListener('keydown',inKey,true);addEventListener('wheel',inAny,{passive:true});addEventListener('touchmove',inAny,{passive:true})};
+$('#inSkip').addEventListener('click',e=>{e.stopPropagation();inEnd(true)});
+$('#intro').addEventListener('pointerdown',e=>{if(e.target.closest('#inSkip'))return;inAny()});
+$('#inRe').addEventListener('click',()=>{scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(inStart))});
+window.__in={start:inStart,end:inEnd,at:()=>({ph:IN.ph,e:tNow-IN.t0,qe:IN.qe}),hold:(th,fov)=>{IN.ph=4;IN.on=true;IN.th=th;IN.fov=fov||cabFov();cabin.visible=true;document.body.classList.add('intro');$('#intro').hidden=true}};
 const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;earthG.position.z=ecZ();measure();unsettle();layout();tkW=0;
  if(mode==='cabin'){setView(view);showAccess();snap(viewPose(view==='access'?under:view));settle()}onScroll();coPlace()};
 addEventListener('resize',size);
@@ -4949,11 +5059,12 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
  spin.rotation.y=ry;earthG.rotation.x=.38+rx;clouds.rotation.y=ry+t*.004;
  if(tw){tw.t=Math.min(1,tw.t+dt/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
+ else if(mode==='home'&&IN.on){inTick(t);inCam()}
  else if(mode==='home'){const st=homeTarget(innerWidth,innerHeight),P=homePose(st),a=1-Math.exp(-dt*9);cam.position.lerp(P.p,a);cam.quaternion.slerp(P.q,a);vo.x=lerp(vo.x,P.ox,a);vo.y=lerp(vo.y,P.oy,a);camFov=lerp(camFov,40,a)}
  if(mode==='cabin'&&view==='window'&&!tw){wz+=(wzT-wz)*Math.min(1,dt*10);camFov=Math.atan(Math.tan(cabFov()*Math.PI/360)/wz)*360/Math.PI}
  U.dim.value=lerp(U.dim.value,mode==='home'?homeTarget(innerWidth,innerHeight).dim:1,1-Math.exp(-dt*6));
  applyCam();earthG.updateMatrixWorld(true);
- U.sun.value.copy(SUNW);
+ U.sun.value.copy(SUNW);if(IN.th)U.sun.value.applyQuaternion(inQt);
  updStates(t);
  if(mode==='home'&&act===2)$$('#homeRcp .rw').forEach((r,j)=>{if(!r.classList.contains('in')&&t-rcpT0>.35+j*.32){r.classList.add('in');if(j<4)ripple(KY)}});
  const ef=1-Math.exp(-dt*6);
@@ -4961,9 +5072,10 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
- drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);rd.render(sc,cam);if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}});
+ drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
+{let seen=false;try{seen=sessionStorage.getItem('wwpIntro')==='1'}catch(e){}const h0=location.hash.slice(1);if(!seen&&(!h0||h0==='home')&&mode==='home')inStart()}
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);

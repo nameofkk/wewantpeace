@@ -8,6 +8,7 @@
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
 // 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 보고, 웹 결제 구독자의 삭제 1단계도 봅니다.
 // 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
+// 인트로(intro)는 가가린 인용문과 출처가 다 나온 순간을 보고, 줄 끝에 짧은 낱말(I, a, the …)이 혼자 남거나 줄 첫머리에 is. it! 같은 꼬리가 오거나 마지막 줄에 낱말 하나만 남으면 badbreak 로 잡습니다.
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -18,6 +19,7 @@
 //   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
 //   leafcut         (pages) 장 경계에 걸려 글이 반쯤 잘리거나 어느 장에도 안 나옴
 //   linecut         장 경계(clip-path)가 글줄 한가운데를 지나감. 장 밖으로 넘어간 나머지 글은 다음 장에 있으니 문제가 아님
+//   badbreak        (intro) 인용문 줄이 짧은 낱말 하나에서 끊기거나 마지막 줄이 낱말 하나
 //   stage           (home) 무대 물건(기기 목업·편지)이 그 단계 글과 겹침
 //   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
@@ -28,7 +30,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
@@ -85,6 +87,30 @@ fs.mkdirSync(OUT, { recursive: true });
           }
         }
         await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400);
+        continue;
+      }
+      if (v === 'intro') {
+        await p.evaluate(() => { location.hash = 'home' }); await p.waitForTimeout(1500);
+        await p.evaluate(() => { scrollTo(0, 0); window.__in.start() });
+        for (let i = 0; i < 400; i++) { const a = await p.evaluate(() => window.__in.at()); if (a.ph !== 1 || a.e > a.qe + .45) break; await p.waitForTimeout(50) }
+        const r = (await p.evaluate(() => window.__fit('#intro'))).filter(x => x.kind !== 'ellipsis');
+        const bb = await p.evaluate(() => {
+          const out = [], lines = [];
+          for (const w of document.querySelectorAll('#inQ .w')) { const t = w.getClientRects()[0].top, L = lines.find(l => Math.abs(l.t - t) < 4); L ? L.w.push(w.textContent) : lines.push({ t, w: [w.textContent] }) }
+          lines.sort((a, b) => a.t - b.t);
+          const bare = x => x.replace(/[\u201C\u201D.,!?;:]/g, '').replace(/\u00A0/g, ' ');
+          lines.forEach((l, k) => {
+            const last = bare(l.w[l.w.length - 1]), first = l.w[0];
+            if (k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
+            if (k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
+          });
+          if (lines.length > 1 && lines[lines.length - 1].w.length < 2) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'one word: ' + lines[lines.length - 1].w[0] });
+          const ir = document.querySelector('#intro .iq').getBoundingClientRect();
+          if (ir.top < 0 || ir.bottom > innerHeight) out.push({ kind: 'offscreen', el: '#intro .iq', text: Math.round(ir.top) + '..' + Math.round(ir.bottom) + ' of ' + innerHeight });
+          return out });
+        rep[sz + ' intro'] = r.concat(bb);
+        await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-intro.png`) });
+        await p.evaluate(() => window.__in.end()); await p.waitForTimeout(1300);
         continue;
       }
       await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);

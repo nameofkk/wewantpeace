@@ -75,6 +75,49 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 #skel{position:fixed;text-align:center;padding:20px;left:50%;top:50%;width:min(56vh,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(233,238,245,.04);border:1px solid var(--line);z-index:0;display:grid;place-items:center;color:var(--faint);font-size:13px}
 #skel.fail{top:calc(70px + env(safe-area-inset-top,0px));width:auto;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:12px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:10px 12px 10px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #skel.fail span{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+/* opening, once per visit: Gagarin's words over the stars seen through the glass, then the window, then the earth rising in it */
+body.intro{overflow:hidden}
+.top,#home{transition:opacity .9s ease}
+body.intro .top,body.intro #home,body.intro #labels,body.intro #wf,body.intro #lf{opacity:0!important;pointer-events:none!important}
+body.intro #skel{visibility:hidden}
+/* the phone and landscape text shade over the globe waits for the home page text */
+body.home::after{transition:opacity .9s ease}
+body.intro::after{opacity:0!important}
+/* the window is the real cabin window: the console under it (a 3D page panel) stays in view, then fades with the frame.
+   The control strip that sits over it in the cabin is an app control, so it waits for the cabin */
+body.intro #css3d{display:block!important;z-index:2}
+body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!important}
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(6vw,20px) max(84px,calc(env(safe-area-inset-bottom,0px) + 76px));background:rgba(4,7,12,0);transition:background-color .26s ease,opacity .5s ease;cursor:default}
+#intro[hidden]{display:none}
+#intro.dip{background:rgba(4,7,12,1)}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .iq{margin:0;width:fit-content;max-width:min(19.5em,100%);font:400 clamp(23px,min(3.4vw,4.4vh),50px)/1.3 var(--head);letter-spacing:-.012em;color:#eef2f8;text-shadow:0 1px 2px rgba(4,7,12,.7);transition:opacity 1s ease,transform 1.4s cubic-bezier(.3,.6,.2,1)}
+#intro.out .iq{opacity:0;transform:translateY(-14px)}
+#intro blockquote{margin:0}
+#intro blockquote p{margin:0;text-wrap:balance}
+#intro .ln{display:block}
+#intro .ln:first-child{text-indent:-.4em}
+#intro .w{white-space:nowrap}
+#intro .c{opacity:0;filter:blur(6px);animation:inC .55s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+@keyframes inC{to{opacity:1;filter:blur(0)}}
+#intro .nw{white-space:nowrap}
+#intro figcaption{width:0;min-width:100%;text-wrap:balance;margin-top:1.15em;font:400 max(14px,.39em)/1.5 var(--ui);color:var(--dim);opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform 1.1s ease}
+#intro figcaption.on{opacity:1;transform:none}
+#intro figcaption b{display:block;font:500 max(15px,1.1em)/1.35 var(--ui);color:var(--ink);letter-spacing:.005em}
+#intro figcaption b::before{content:"";display:inline-block;width:22px;height:1px;margin:0 10px .3em 0;vertical-align:middle;background:var(--line2)}
+#intro .iru{display:block;margin-top:.85em;max-width:34em;text-wrap:balance;font:italic 400 max(14px,.98em)/1.5 "PT Serif",Georgia,serif;color:rgba(233,238,245,.6)}
+#inSkip{position:fixed;z-index:31;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 9px 0 15px;border-radius:20px;border:1px solid var(--line2);background:rgba(8,12,19,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:500 13px/1 var(--ui);cursor:pointer;overflow:hidden;white-space:nowrap}
+#inSkip:hover{background:rgba(20,26,36,.75);border-color:rgba(233,238,245,.4)}
+#inSkip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#inSkip kbd{font:500 11px/1 var(--mono,monospace);padding:4px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;color:var(--dim)}
+#inSkip i{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(233,238,245,.45)}
+@media (hover:none){#inSkip kbd{display:none}#inSkip{padding-right:15px}}
+#inCap{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}
+#inCap[hidden]{display:none}
+.st .hrep{margin:6px 0 0;text-align:center;font-size:13px}
+.st .hrep button{appearance:none;background:none;border:0;padding:0;min-height:28px;color:var(--dim);font:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;cursor:pointer;pointer-events:auto}
+.st .hrep button:hover{color:var(--ink)}
+@media (max-width:600px){#intro .iq{font-size:clamp(22px,6.3vw,28px)}#intro figcaption{font-size:13px}#intro figcaption b{font-size:15px}#intro .iru{font-size:13px}}
 
 /* top bar */
 .top{position:fixed;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));pointer-events:none}
@@ -145,7 +188,7 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
 .st h2{font:400 clamp(28px,2.5vw,38px)/1.08 var(--head);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-.st p{color:var(--dim);font-size:16px;margin:0 0 18px}
+.st p{color:var(--dim);font-size:16px;margin:0 0 18px;text-wrap:pretty}
 .st .row{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
 .st.c .row{justify-content:center}
 .hint{font-size:13px;color:var(--faint)}
