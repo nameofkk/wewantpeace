@@ -1854,13 +1854,53 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
    keeps the width of its bottom row, so it only grows upward, and its screws move out to the four corners. */
 #hudT .tier{order:-1;flex:0 0 100%;contain:inline-size;display:flex;flex-direction:column;white-space:normal}
 #hudT .tier[hidden]{display:none!important}
-#hudT.xp{flex-wrap:wrap;justify-content:center;row-gap:9px;padding-top:13px;padding-bottom:7px}
+#hudT.xp{flex-wrap:wrap;justify-content:center;row-gap:9px;padding-top:21px;padding-bottom:7px}
 #hudT.xp::before,#hudT.xp::after{top:5px;margin-top:0}
 #hudT .scr{display:none;position:absolute;bottom:5px;width:7px;height:7px;border-radius:50%;pointer-events:none;
  background:linear-gradient(135deg,transparent 0 44%,rgba(0,0,0,.75) 44% 58%,transparent 58%),radial-gradient(circle at 35% 30%,#b9c0c7,#6d747b 55%,#3b4046);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.08)}
 #hudT.xp .scr{display:block}
 #hudT .scr.c{left:5px;transform:rotate(23deg)}
 #hudT .scr.d{right:5px;transform:rotate(-38deg)}
+/* Plate detail, after a MIL-DTL-7788 information panel on a Dzus rail, lit from the ceiling at the top left: a machined chamfer round the
+   edge (bright top and left, dark bottom and right); the finish rubbed through to bare metal on the front lip where palms rest and chipped
+   along the edges; Dzus quarter-turn fasteners sitting in recessed cups, with tool marks round them and slots left at random angles; a palm
+   print on the lip, specks of dust; lit keys spill a little of their light onto the plate. Wear stays at about a quarter. */
+#hudT{background:radial-gradient(70% 140% at 12% -30%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),radial-gradient(46% 70% at 46% 128%,rgba(210,218,227,.17),rgba(210,218,227,0) 70%),linear-gradient(0deg,rgba(220,228,236,.07),rgba(220,228,236,0) 3px),var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-tool) -6px 50%/32px no-repeat,var(--tx-tool) calc(100% + 6px) 50%/32px no-repeat,var(--tx-print) 34% 135%/130px 46px no-repeat,var(--tx-dusts) 0 0/420px,var(--tx-scratch) 0 0/320px,var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#2c3238,#1e2328 58%,#181c21);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(0,0,0,.6),inset 2px 2px 0 rgba(255,255,255,.04),inset -2px -2px 0 rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.035),0 2px 3px rgba(0,0,0,.6),0 10px 22px rgba(0,0,0,.5)}
+#hudT.xp{background:radial-gradient(70% 140% at 12% -30%,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),radial-gradient(46% 70% at 46% 128%,rgba(210,218,227,.17),rgba(210,218,227,0) 70%),linear-gradient(0deg,rgba(220,228,236,.07),rgba(220,228,236,0) 3px),var(--tx-cht) 0 0/600px 10px repeat-x,var(--tx-chb) 0 100%/600px 10px repeat-x,var(--tx-tool) -6px -7px/32px no-repeat,var(--tx-tool) calc(100% + 6px) -7px/32px no-repeat,var(--tx-tool) -6px calc(100% + 7px)/32px no-repeat,var(--tx-tool) calc(100% + 6px) calc(100% + 7px)/32px no-repeat,var(--tx-print) 34% 135%/130px 46px no-repeat,var(--tx-dusts) 0 0/420px,var(--tx-scratch) 0 0/320px,var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#2c3238,#1e2328 58%,#181c21)}
+#hudT::before,#hudT::after,#hudT .scr{width:10px;height:10px;margin-top:-5px;border-radius:50%;
+ background:linear-gradient(90deg,transparent 0 40%,rgba(0,0,0,.85) 40% 60%,transparent 60%) 50% 50%/6px 6px no-repeat,
+  radial-gradient(circle at 40% 35%,#e2e7ec 0,#9da4ab 1.5px,#60676e 2.8px,#363b41 3.5px,rgba(0,0,0,0) 3.6px),
+  radial-gradient(circle,rgba(0,0,0,0) 0 3.5px,#07090b 3.8px,#14181c 4.5px,rgba(0,0,0,0) 5px);
+ box-shadow:.6px .9px 0 rgba(255,255,255,.1),-.5px -.7px 0 rgba(0,0,0,.65)}
+#hudT::before{left:4px}
+#hudT::after{right:4px}
+#hudT.xp::before,#hudT.xp::after{top:4px;margin-top:0}
+#hudT .scr{bottom:4px;margin-top:0}
+#hudT .scr.c{left:4px}
+#hudT .scr.d{right:4px}
+/* key bezels sit in a cut in the plate: a dark gap round each, then the cut's lit lower edge; the bezel itself is turned metal, brighter where
+   the light falls on its top left */
+#hudT .pbi,.lpb{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 2px 0 #040506,0 3px 6px rgba(0,0,0,.6)}
+#hudT .pbi[aria-pressed=true],#hudT .pbi.lyb[aria-expanded=true],.lpb[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6)}
+.lpb[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6),0 0 16px -3px color-mix(in srgb,var(--lc) 45%,transparent)}
+#hudT #warBtn[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 1px 0 #040506,0 1px 2px rgba(0,0,0,.6),0 0 16px -3px rgba(255,107,87,.4)}
+#hudT .pbi.lyb[data-on=true]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.7),.5px 1.5px 0 1px rgba(255,255,255,.05),0 2px 0 #040506,0 3px 6px rgba(0,0,0,.6),0 0 16px -4px rgba(150,190,255,.35)}
+.lpb[aria-pressed=true] .lamp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,rgba(255,255,255,0) 1px 2px),var(--lc)}
+.lpb .lamp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(255,255,255,0) 1px 2px),color-mix(in srgb,var(--lc) 22%,#0b0d10)}
+/* dust settles along the bottom of every recess: the readouts and the conflict display */
+.lyro,#warP{background-image:linear-gradient(0deg,rgba(150,142,126,.12),rgba(150,142,126,0) 4px),var(--tx-dustg),linear-gradient(118deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%),radial-gradient(120% 100% at 50% 30%,#0c1116,#05070a);background-size:auto,280px,auto,auto}
+/* the groove between the two tiers: cut into the plate, dark floor, lit lower lip, a little dust caught in it */
+#layD{position:relative;border-bottom:2px solid rgba(0,0,0,.72);box-shadow:0 1px 0 rgba(255,255,255,.075)}
+#layD::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--tx-dusts) 0 0/220px;opacity:.7;pointer-events:none}
+/* engraved legends, cut through the finish and lit from inside like the legends of an integrally lit panel: the cut's upper wall in shadow,
+   its lower lip catching the ceiling light */
+#hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+ color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
+#hudT .tier{position:relative}
+#layD::before{content:"Map layers"}
+#warP::before{content:"Conflict replay"}
+@media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
 /* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
 #layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .lybk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
@@ -1934,7 +1974,10 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   background:radial-gradient(80% 120% at 30% 0,rgba(255,255,255,.12),rgba(255,255,255,0) 70%),var(--tx-brushed) 0 0/300px 10px,linear-gradient(180deg,#363d44,#2c3238);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.3),0 -2px 5px rgba(0,0,0,.35)}
  .hpull::before{content:"";position:absolute;inset:-14px -12px -6px}
- .hpull::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.45) 20% 80%,transparent)}
+ .hpull::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(40% 50% at 50% 0,rgba(255,255,255,.16),rgba(255,255,255,0) 80%),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.1) 1px 2px,rgba(255,255,255,0) 2px 3px) 7px 6px/12px 8px no-repeat,
+   repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.1) 1px 2px,rgba(255,255,255,0) 2px 3px) calc(100% - 7px) 6px/12px 8px no-repeat}
  .hpull svg{transition:transform .46s cubic-bezier(.32,.72,.2,1);filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
  .hpull:hover,.hpull:focus-visible{color:var(--ink)}
  .hpull:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -1945,6 +1988,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 #card .lynum{font:400 34px/1 var(--head);color:var(--ink);margin:8px 0 2px}
 #card .wfoot a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
 #card .wfoot a:hover{color:var(--ink)}
+#card .wfoot a.nw{white-space:nowrap}
 #card .lyk{display:inline-block;margin-top:10px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:899.98px){
  .lybk{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1956,7 +2000,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  #hudT .key2{padding:0 9px}
  #hudT .pbi.lyb{min-width:76px}
  /* phones: the tiers shrink to a strip so the globe keeps the screen */
- #hudT.xp{row-gap:7px;padding-top:11px}
+ #hudT.xp{row-gap:7px;padding-top:18px}
  #layD{gap:6px;padding-bottom:8px}
  .lybk{gap:6px}
  .lpb{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 4px}
@@ -4223,7 +4267,7 @@ $('#layBk').addEventListener('click',e=>{const b=e.target.closest('.lpb');if(!b)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&tierL&&!$('#card.on')){setLayP(false);$('#layBtn').focus()}});
 laySync();
 /* a card for one item on a layer: the fields the app needs from the API, and the credit its terms ask for */
-const openLay=o=>{closePaper();cardI=-1;evI=-1;layI=o;focusLL(o.lat,o.lon,.8);if(innerWidth<900)setLayP(false);let h='';const L=LY[o.k];
+const openLay=o=>{closePaper();if(typeof credOpen==='function')credOpen(false);cardI=-1;evI=-1;layI=o;focusLL(o.lat,o.lon,.8);if(innerWidth<900)setLayP(false);let h='';const L=LY[o.k];
  if(o.k==='damage'){const[code,name,cat,cs,ev,ac,closed,,,na,np]=o.d;
   h=`<div class="pl">Damage map ${code} · ${CATN[cat]||esc(cat)}</div><h3 id="cardH">${esc(name)}</h3><div class="cmeta"><span class="lbl${closed?' u':''}">${closed?'Closed':'Still mapping'}</span><span>${esc(cs)}</span></div>
   <dl class="wdl"><dt>Event</dt><dd>${fDT(ev)}</dd><dt>Mapping began</dt><dd>${fDT(ac)}</dd><dt>Areas mapped</dt><dd>${na}</dd><dt>Maps delivered</dt><dd>${np}</dd></dl>
@@ -4233,7 +4277,7 @@ const openLay=o=>{closePaper();cardI=-1;evI=-1;layI=o;focusLL(o.lat,o.lon,.8);if
   h=`<div class="pl">Displaced people · ${o.v==='origin'?'fled from':'hosted in'} · ${LAYD.displaced.year}</div><h3 id="cardH">${esc(name)}</h3><div class="lynum">${nM(tot)}</div>
   <dl class="wdl"><dt>Refugees</dt><dd>${ref.toLocaleString('en-GB')}</dd><dt>Asylum-seekers</dt><dd>${asy.toLocaleString('en-GB')}</dd><dt>Internally displaced</dt><dd>${idp.toLocaleString('en-GB')}</dd><dt>Other in need of protection</dt><dd>${oip.toLocaleString('en-GB')}</dd></dl>
   <p class="lyc">${o.v==='origin'?'People from here who left their homes, in this country or abroad.':'People living here after fleeing, including people displaced inside the country.'} Returnees and stateless people are not in the total.</p>${(()=>{const rt=LAYD.flows.filter(f=>f[o.v==='origin'?0:1]===iso).slice(0,3),on=c=>(LAYD.displaced.origin.find(r=>r[0]===c)||[,c])[1];return rt.length?`<p class="lyc">${o.v==='origin'?'Largest routes out':'Largest routes in'}: ${rt.map(f=>`${esc(o.v==='origin'?f[2]:on(f[0]))} ${nM(f[5])}`).join(', ')}.</p>`:''})()}
-  <div class="wfoot"><a href="${L.u}" target="_blank" rel="noopener">${L.cr}</a> · <a href="${L.terms}" target="_blank" rel="noopener">Terms of use</a></div>`}
+  <div class="wfoot"><a href="${L.u}" target="_blank" rel="noopener">${L.cr}</a> · <a class="nw" href="${L.terms}" target="_blank" rel="noopener">Terms of use</a></div>`}
  else if(o.k==='airspace'){const[id,name,cs,,,iss,vu,upd,est]=o.a;
   h=`<div class="pl">Airspace warning · EASA bulletin</div><h3 id="cardH">${esc(name)}</h3><div class="cmeta"><span class="lbl u">Active</span><span>${esc(cs)}</span></div>
   <dl class="wdl"><dt>First issued</dt><dd>${fD(iss)}</dd><dt>Valid until</dt><dd>${fD(vu)}, unless reviewed earlier</dd><dt>Last updated</dt><dd>${upd?fD(upd):'Not given'}</dd><dt>Marker</dt><dd>${est?'Country reference point (EASA gave no position)':'Position given by EASA'}</dd></dl>
@@ -4274,7 +4318,7 @@ $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)
 const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
  e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
 $('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
-HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};
+HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
 drawBars();playIc();
 
 /* size and loop */
