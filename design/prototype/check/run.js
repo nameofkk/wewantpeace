@@ -1,0 +1,132 @@
+// 모든 폼팩터 줄바뀜·넘침·겹침 검사
+// 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
+//   예) node design/prototype/check/run.js before
+//       node design/prototype/check/run.js after t1024,l1280 console,board
+// 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
+// 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
+// 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
+// 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
+// 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 봅니다.
+// 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
+// 문제 종류:
+//   cut / ellipsis  글자가 자기 칸에서 잘림        clipped   부모 칸 밖으로 나가 가려짐
+//   wrap            짧은 라벨·버튼·제목이 두 줄로    narrow    칸이 좁아 한 줄에 단어 한두 개씩 쌓임
+//   hscroll         옆으로 스크롤이 생김           offscreen 화면 밖으로 나감
+//   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
+// 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
+// 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), os = require('os');
+const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
+const tag = process.argv[2] || 'fit';
+const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
+const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
+const views = (process.argv[4] || 'window,layers,board,console,shelf,list,plans,method,signup,account').split(',');
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
+const OUT = path.join(__dirname, 'out');
+const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
+fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
+fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  // 크기 하나 끝날 때마다 결과를 저장합니다. 끊겼으면 RESUME=1 로 같은 이름을 다시 돌리면 끝난 크기는 건너뛰고 이어서 합칩니다
+  const JSONP = path.join(OUT, `${tag}.json`);
+  const rep = process.env.RESUME && fs.existsSync(JSONP) ? JSON.parse(fs.readFileSync(JSONP, 'utf8')) : {};
+  rep._done = rep._done || [];
+  for (const sz of sizes) {
+    if (rep._done.includes(sz)) { console.log(sz, '이미 끝남, 건너뜀'); continue }
+    const [w, h, mob] = SIZES[sz];
+    const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
+    if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
+    await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
+    await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
+    for (const v of views) {
+      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);
+      const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
+      rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
+      rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
+      await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}.png`) });
+      // 요금제는 연간·평생 탭에서 문구와 버튼이 바뀌므로 그것도 봅니다
+      if (v === 'plans') {
+        for (const bb of ['y', 'l']) {
+          await p.evaluate(bb => { const k = document.querySelector('#ovPlans .bill button[data-b="' + bb + '"]'); k && k.click() }, bb); await p.waitForTimeout(900);
+          rep[sz + ' plans-' + bb] = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-plans${bb}.png`) });
+        }
+        await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
+      }
+      // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      // 지도 레이어: 조작판 서랍을 열고 6개 층을 모두 켠 상태, 거기에 Conflict 를 켠 상태, (휴대폰·태블릿) 조작판을 내려 넣은 상태
+      if (v === 'layers') {
+        const shot = async (name, sel, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), sel)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(2300);
+        await p.evaluate(() => { document.querySelector('#layBtn').click(); document.querySelectorAll('#layBk .lpb').forEach(b => b.click()) });
+        await shot('layers', '#hudT,#tabs,.top,#layCred', 1500);
+        await p.evaluate(() => document.querySelector('#warBtn').click());
+        await shot('layers-war', '#hudT,#tabs,.top,#layCred', 1200);
+        await p.evaluate(() => { document.querySelector('#warBtn').click(); const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click() });
+        await shot('layers-stow', '#tabs,.top,#layCred,#hudPull', 1200);
+        await p.evaluate(() => { const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click(); document.querySelectorAll('#layBk .lpb[aria-pressed=true]').forEach(b => b.click()) });
+        await p.waitForTimeout(600);
+      }
+      if (v === 'signup') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.signup)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        const act = (fn, arg) => p.evaluate(fn, arg);
+        await act(() => { const q = s => document.querySelector('#wAuth ' + s); q('#tEmail').value = 'mina.park@example.com'; q('#tPw').value = 'correct horse'; q('#tForm [type=submit]').click() });
+        await p.waitForTimeout(1500);
+        await act(() => { const n = document.querySelector('#tNick'); n.value = 'mina_park'; n.dispatchEvent(new Event('input', { bubbles: true })) });
+        await snap('signup-profile', 1200);
+        await act(() => { document.querySelector('#tYear').value = '1994'; const all = document.querySelector('#wAuth [data-all]'); all.click(); document.querySelector('#tProf [type=submit]').click() });
+        await snap('signup-countries', 1500);
+        await act(() => document.querySelector('#wAuth [data-next]').click());
+        await snap('signup-alerts', 1200);
+        await act(() => { location.hash = 'login' });
+        await snap('login', 3000);
+        await act(() => document.querySelector('#wAuth [data-forgot]').click());
+        await snap('login-reset', 1000);
+        await act(() => { document.querySelector('#tEmail').value = 'mina.park@example.com'; document.querySelector('#tReset [type=submit]').click() });
+        await snap('login-sent', 1500);
+      }
+      // 계정: 삭제 1단계(지워지는 것·남는 것·스토어 구독 안내) → 2단계(비밀번호 다시 확인) → 삭제 완료
+      if (v === 'account') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.account)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => document.querySelector('#wAuth [data-adel]').click());
+        await snap('account-del1', 900);
+        await p.evaluate(() => document.querySelector('#wAuth [data-anext]').click());
+        await snap('account-del2', 900);
+        await p.evaluate(() => { document.querySelector('#dPw').value = 'correct horse'; document.querySelector('#dOk').checked = true; document.querySelector('#tDel [type=submit]').click() });
+        await snap('account-gone', 1800);
+      }
+    }
+    if (errs.length) rep[sz + ' errors'] = errs;
+    await p.close();
+    rep._done.push(sz); fs.writeFileSync(JSONP, JSON.stringify(rep, null, 1));
+    console.log(sz, 'done');
+  }
+  fs.writeFileSync(JSONP, JSON.stringify(rep, null, 1));
+  let n = 0;
+  for (const k in rep) if (k[0] !== '_' && rep[k].length) { n += rep[k].length; console.log(k, rep[k].length) }
+  console.log(n ? `문제 ${n}건: ${path.join(OUT, tag + '.json')}` : '문제 없음');
+  await b.close();
+  fs.rmSync(site, { recursive: true, force: true });
+  process.exitCode = n ? 1 : 0;
+})();
