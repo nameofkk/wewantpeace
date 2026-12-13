@@ -14,6 +14,7 @@ from backend.app.core.sentry import init_sentry
 from backend.app.core.firebase_init import init_firebase
 from backend.app.routers import issues, trending, tension, me
 from backend.app.routers import tension_rank as tension_rank_router
+from backend.app.routers import history as history_router
 from backend.app.routers import auth as auth_router, community, admin as admin_router, subscriptions, terms as terms_router
 from backend.app.routers import store_subscriptions
 from backend.app.routers import changes as changes_router
@@ -325,6 +326,7 @@ app.include_router(widget_router.router)  # 위젯: /widget/snapshot, /widget/me
 app.include_router(verification_router.router)  # 검증 커뮤니티: 출처 추가·오류 신고·검토
 app.include_router(success_metrics_router.router)
 app.include_router(daily_edition_router.router)
+app.include_router(history_router.router)  # 지난 이야기 다시 보기 (요금제별 7/30/90일)
 
 
 @app.get("/livez")

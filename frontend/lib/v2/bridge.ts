@@ -594,6 +594,10 @@ function markSeen(now: string) {
 }
 const corrections = (lang: "ko" | "en", country?: string) => maybe<unknown>("/corrections", { query: { lang, country, limit: 20 }, auth: false });
 const rank = () => maybe<unknown>("/tension/rank", { query: { limit: 20 }, auth: false });
+/** 지난 이야기 다시 보기 (Time machine). 7일은 무료, 30일 Pro, 90일 Pro+. 요금제가 모자라면 403(code PLAN_REQUIRED).
+ *  지난 24시간은 빠져 있다(오늘 화면이 보여 줌). 다음 쪽은 받은 next_before 를 before 로 넘긴다. */
+const history = (days: 7 | 30 | 90, opts: { country?: string; before?: string } = {}) =>
+  maybe<unknown>("/history/stories", { query: { days, country: opts.country, before: opts.before, limit: 100 } });
 const supporters = () => maybe<unknown>("/supporters", { auth: false });
 const supporterPerks = (lang: "ko" | "en") => maybe<unknown>("/supporters/perks", { query: { lang }, auth: false });
 const supporterMe = () => maybe<unknown>("/supporters/me", { auth: true });
@@ -629,6 +633,7 @@ export const WWP_API = {
   markSeen,
   corrections,
   rank,
+  history,
   supporters,
   supporterPerks,
   supporterMe,
