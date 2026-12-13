@@ -71,7 +71,7 @@ WWPL10N.add("fr", {
   "Also verified today": "Aussi vérifié aujourd’hui",
   "Anything new on Riyadh?": "Du nouveau sur Riyad ?",
   "Anything we should know?": "Quelque chose à nous signaler ?",
-  "API and database": "API et base de données",
+  "API and database": "API et BDD",
   "App": "Appli",
   "Apple": "Apple",
   "Applies to alerts and the brief": "S’applique aux alertes et au brief",
@@ -600,7 +600,7 @@ WWPL10N.add("fr", {
   "Start 7-day free trial": "Commencer l’essai gratuit de 7 jours",
   "stories checked": "actualités vérifiées",
   "stories checked, updated": "actualités vérifiées, mis à jour",
-  "Stories grouped": "Actualités regroupées",
+  "Stories grouped": "Actus groupées",
   "Stories placed by the hour of their latest report": "Actualités placées à l’heure de leur article le plus récent",
   "Story": "Actualité",
   "Strike confirmed": "Frappe confirmée",
@@ -1368,5 +1368,5 @@ WWPL10N.add("fr", {
    "Impossible d’enregistrer cette modification. $t1"
   ]
  ],
- "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}"
+ "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(fr) body #proTag{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}"
 });

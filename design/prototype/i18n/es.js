@@ -124,7 +124,7 @@ WWPL10N.add("es", {
   "Close": "Cerrar",
   "Close the cover": "Cerrar la tapa",
   "Collection": "Recopilación",
-  "Collector heartbeat": "Estado del recopilador",
+  "Collector heartbeat": "Estado del colector",
   "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Los ataques con explosivos en Colombia mostraban 12 fuentes. Solo 1 medio informó de la cifra de 13 ataques. Pasado a sin confirmar.",
   "Compare plans": "Comparar planes",
   "Compiled from": "Recopilado de",
@@ -583,7 +583,7 @@ WWPL10N.add("es", {
   "shown.": "mostrados.",
   "Shows the globe and the countries you follow.": "Muestra el globo y los países que sigues.",
   "Sign up": "Registrarse",
-  "Sign up free": "Regístrate gratis",
+  "Sign up free": "Regístrate",
   "Signed in": "Sesión iniciada",
   "Simulate a new report": "Simular un informe nuevo",
   "Site": "Sitio",
@@ -666,7 +666,7 @@ WWPL10N.add("es", {
   "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "Recorrido terminado. Pulsa 1 a 5, o las teclas, para moverte por la cabina.",
   "Town-level location": "Ubicación a nivel de localidad",
   "Trend line per country": "Línea de tendencia por país",
-  "Try 7 days free": "Prueba 7 días gratis",
+  "Try 7 days free": "Probar gratis",
   "Tue": "mar",
   "Tuesday": "martes",
   "Type": "Tipo",
@@ -718,12 +718,12 @@ WWPL10N.add("es", {
   "Wednesday": "miércoles",
   "Week": "Semana",
   "Weekly brief": "Resumen semanal",
-  "Weekly brief by email": "Resumen semanal por correo",
+  "Weekly brief by email": "Resumen semanal",
   "Weekly brief off. You can turn it back on here any time.": "Resumen semanal desactivado. Puedes volver a activarlo aquí cuando quieras.",
   "Weekly brief on. It arrives on Mondays, in English.": "Resumen semanal activado. Llega los lunes.",
   "Weekly briefs read:": "Resúmenes semanales leídos:",
   "Weekly email": "Correo semanal",
-  "Weekly English brief": "Resumen semanal por correo",
+  "Weekly English brief": "Resumen semanal",
   "Weekly English email": "Correo semanal",
   "Weekly report": "Informe semanal",
   "Welcome back": "Bienvenido de nuevo",
@@ -1372,5 +1372,5 @@ WWPL10N.add("es", {
    "No se pudo guardar el cambio. $t1"
   ]
  ],
- "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}"
+ "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}"
 });

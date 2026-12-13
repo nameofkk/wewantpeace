@@ -192,7 +192,7 @@ WWPL10N.add("ja", {
   "drone strike": "ドローン攻撃",
   "Drone strike on Odesa port": "オデーサ港へのドローン攻撃",
   "drone strike on the port, 4 outlets": "港へのドローン攻撃、メディア4社",
-  "Dynamic Island and lock screen": "Dynamic Islandとロック画面",
+  "Dynamic Island and lock screen": "アイランドとロック画面",
   "Each bulletin": "警報の原文",
   "Each dot is a story, at the hour of its latest report": "点1つがニュース1件で、最新の報道時刻に置かれます",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "出来事は種類ごとに描きます。嵐は雲の渦、攻撃は閃光、ミサイルはその軌道、封鎖は海上の線です。これらの形は報じられた場所に置いた記号で、衛星写真ではありません。",
@@ -1336,5 +1336,5 @@ WWPL10N.add("ja", {
    "変更を保存できませんでした。$t1"
   ]
  ],
- "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"
 });

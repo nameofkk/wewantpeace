@@ -106,7 +106,7 @@ WWPL10N.add("ru", {
   "Birth year": "Год рождения",
   "Board": "Доска",
   "Bombing": "Бомбардировка",
-  "Buy for life": "Купить навсегда",
+  "Buy for life": "Купить",
   "Buy Pro for life": "Купить Pro навсегда",
   "Buy Pro+ for life": "Купить Pro+ навсегда",
   "by": "|, СМИ:",
@@ -600,7 +600,7 @@ WWPL10N.add("ru", {
   "Start 7-day free trial": "Начать 7 бесплатных дней",
   "stories checked": "событий проверено",
   "stories checked, updated": "событий проверено, обновлено",
-  "Stories grouped": "Сгруппированные события",
+  "Stories grouped": "Группы событий",
   "Stories placed by the hour of their latest report": "События расставлены по часу последнего сообщения",
   "Story": "Событие",
   "Strike confirmed": "Удар подтверждён",
@@ -1340,5 +1340,5 @@ WWPL10N.add("ru", {
    "Не удалось сохранить изменение. $t1"
   ]
  ],
- "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}"
+ "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}"
 });

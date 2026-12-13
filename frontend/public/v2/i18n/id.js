@@ -71,7 +71,7 @@ WWPL10N.add("id", {
   "Also verified today": "Juga terverifikasi hari ini",
   "Anything new on Riyadh?": "Ada kabar baru soal Riyadh?",
   "Anything we should know?": "Ada yang perlu kami ketahui?",
-  "API and database": "API dan basis data",
+  "API and database": "API & basis data",
   "App": "Aplikasi",
   "Apple": "Apple",
   "Applies to alerts and the brief": "Berlaku untuk peringatan dan ringkasan",
@@ -124,7 +124,7 @@ WWPL10N.add("id", {
   "Close": "Tutup",
   "Close the cover": "Tutup penutupnya",
   "Collection": "Pengumpulan",
-  "Collector heartbeat": "Status pengumpul",
+  "Collector heartbeat": "Status kolektor",
   "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Serangan bahan peledak di Kolombia menunjukkan 12 sumber. Hanya 1 media yang melaporkan angka 13 serangan. Dipindahkan ke belum dikonfirmasi.",
   "Compare plans": "Bandingkan paket",
   "Compiled from": "Dihimpun dari",
@@ -600,7 +600,7 @@ WWPL10N.add("id", {
   "Start 7-day free trial": "Mulai uji coba gratis 7 hari",
   "stories checked": "berita diperiksa",
   "stories checked, updated": "berita diperiksa, diperbarui",
-  "Stories grouped": "Berita yang dikelompokkan",
+  "Stories grouped": "Grup berita",
   "Stories placed by the hour of their latest report": "Berita ditempatkan menurut jam laporan terbarunya",
   "Story": "Berita",
   "Strike confirmed": "Serangan dikonfirmasi",
@@ -1336,5 +1336,5 @@ WWPL10N.add("id", {
    "Perubahan tidak dapat disimpan. $t1"
   ]
  ],
- "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}"
+ "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}"
 });
