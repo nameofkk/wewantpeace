@@ -156,6 +156,21 @@ export function detectClientLang(): AppLang {
 }
 
 /**
+ * 새 화면(/v2)에 보여 줄 언어. detectClientLang 과 같은 순서에, 쿠키가 생기기 전에
+ * 옛 설정 화면에서 기기와 다르게 골라 둔 한국어·영어(storeLang)를 "직접 고른 언어"로 더한다.
+ */
+export function screenLang(storeLang?: string | null): AppLang {
+  if (typeof window === "undefined") return DEFAULT_LANG;
+  let urlLang: string | null = null;
+  try {
+    urlLang = new URLSearchParams(window.location.search).get("lang");
+  } catch {}
+  const stored = matchLang(storeLang);
+  const oldChoice = stored && stored !== legacyLang(detectDeviceLang()) ? stored : null;
+  return resolveLang({ chosen: getLangChoice() ?? oldChoice, urlLang, browser: browserLanguages() });
+}
+
+/**
  * 계정(user_preferences)에 저장할 언어와 근거. 메일·푸시가 이 값을 쓴다.
  * - 직접 고른 언어(쿠키)가 있으면 chosen
  * - 옛 설정 화면에서 기기와 다르게 골라 둔 한국어·영어(storeLang)도 chosen

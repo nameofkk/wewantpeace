@@ -1,0 +1,1276 @@
+/* 새 화면(/v2) 일본어 사전. 영어 원문 → 일본어. 형식과 규칙은 i18n/l10n.js 맨 위 설명을 보세요.
+ * 키(영어 원문)와 순서는 ko.js 와 같습니다. ko.js 에 문장을 더하면 여기에도 더합니다.
+ * 심각도: Watch 注視 · Serious 注意 · Severe 警戒 · Critical 重大. 0~100 점수는 쓰지 않습니다.
+ * 낱말: outlet 社(숫자에 붙임), source 情報源, brief ブリーフィング, follow フォロー, Free 無料, 지구본 地球儀.
+ * 이 파일은 WWPL10N.add("ja", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
+WWPL10N.add("ja", {
+ "text": {
+  "\"Only what three outlets confirm.\"": "「3社のメディアが確認したことだけ。」",
+  ", a link to set a new password is on its way. It can take a minute; look in spam too.": "|で登録されたアカウントがあれば、新しいパスワードを設定するリンクを送りました。1分ほどかかることがあります。迷惑メールフォルダも確認してください。",
+  ", latest": "|、最新",
+  ". The globe also shows": "|。地球儀にはほかに",
+  "1 like": "いいね 1",
+  "1 of 5 today": "今日 1/5",
+  "1 outlet": "1社",
+  "1 upvote": "賛成 1",
+  "10 or more deaths, or a country-wide emergency": "死者10人以上、または全国的な非常事態",
+  "100 alerts a day and quiet hours": "1日100件の通知とおやすみ時間",
+  "2 outlets": "2社",
+  "2 to 20 letters, numbers or _": "半角英数字と _ で2〜20文字",
+  "20 alerts a day and quiet hours": "1日20件の通知とおやすみ時間",
+  "23:00 to 07:00, Pro": "23:00〜07:00、Pro",
+  "3 independent outlets, and above that country's 30-day range": "独立したメディア3社、かつその国の30日間の範囲を上回るとき",
+  "3 independent outlets, at most 5 a day": "独立したメディア3社、1日5件まで",
+  "30 days in the time machine": "タイムマシン30日",
+  "30 days of history is part of Pro.": "30日分の履歴はProの機能です。",
+  "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5か国、1日20件の通知、30日分の履歴。7日間無料",
+  "7 days free": "7日間無料",
+  "7 days of history": "7日分の履歴",
+  "8 or more characters": "8文字以上",
+  "90 days in the time machine": "タイムマシン90日",
+  "90 days of history is part of Pro+.": "90日分の履歴はPro+の機能です。",
+  "a budget decision, no one hurt": "予算の決定、負傷者なし",
+  "a day": "|件/日",
+  "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "デスクトップウィジェットは地球儀を表示します。フォローしている国に変化があると、iPhoneのDynamic Islandに最大8時間表示され、ロック画面ウィジェットに最新情報が残ります。Androidはホーム画面ウィジェットを使います。",
+  "A is the highest.": "Aが最も高い評価です。",
+  "a month": "|/月",
+  "A new code is on its way.": "新しいコードを送りました。",
+  "A news globe that only shows changes three outlets agree on": "メディア3社の報道が一致した変化だけを表示するニュース地球儀",
+  "a phone opens its own share sheet, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "スマートフォンでは端末の共有画面が開くので、どのアプリにも送れます。パソコンでは、X、Reddit、Telegram、WhatsAppがこの文とリンクを入力済みの投稿画面を開きます。連携は不要です。画像はリンクから表示され、スマートフォンで見るカードと同じです。",
+  "A pin appears when three outlets agree": "メディア3社の報道が一致するとピンが立ちます",
+  "a policy step, no one hurt": "政策上の措置、負傷者なし",
+  "A weekly report": "週間レポート",
+  "a year": "|/年",
+  "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "約230のニュースフィードを約20分ごとに一巡して読み、GDELTとUCDPも使います。メディア名は文字だけで示し、ロゴは使わず、提携関係を示すものでもありません。",
+  "About WeWantPeace": "WeWantPeaceについて",
+  "Access": "アクセス",
+  "Account": "アカウント",
+  "Account created. Follow a country from any card to get alerts.": "アカウントを作成しました。カードから国をフォローすると通知が届きます。",
+  "Add a link": "リンクを追加",
+  "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "別のメディアの報道リンクを追加するか、場所やトピックの誤りを報告してください。確認されたリンクは貢献者バッジにつながります。",
+  "Add a source": "情報源を追加",
+  "Add a widget": "ウィジェットを追加",
+  "ago": "|前",
+  "Agree to all": "すべてに同意",
+  "Agreements": "同意事項",
+  "Air strike": "空爆",
+  "air strike": "空爆",
+  "Al Hudaydah": "ホデイダ",
+  "Alerts": "通知",
+  "Alerts a day": "1日の通知数",
+  "Alerts come through the app or the browser. You can change all of this on the console.": "通知はアプリまたはブラウザに届きます。すべてコンソールで変更できます。",
+  "Alerts off": "通知オフ",
+  "Alerts on": "通知オン",
+  "Alerts only for verified changes": "確認された変化だけを通知",
+  "Alerts, history and email": "通知、履歴、メール",
+  "All": "すべて",
+  "Already have an account?": "すでにアカウントをお持ちですか？",
+  "Already paying?": "すでにお支払い済みですか？",
+  "Also verified today": "今日確認されたほかのニュース",
+  "Anything new on Riyadh?": "リヤドで何か新しい動きある？",
+  "Anything we should know?": "ほかに伝えたいことはありますか？",
+  "API and database": "APIとデータベース",
+  "App": "アプリ",
+  "Apple": "Apple",
+  "Applies to alerts and the brief": "通知とブリーフィングに適用",
+  "Apr": "4月",
+  "April": "4月",
+  "Are you seeing the news from Kyiv?": "キーウのニュース見た？",
+  "Armed clash": "武力衝突",
+  "armed clash": "武力衝突",
+  "at": "|",
+  "At least 2 characters.": "2文字以上で入力してください。",
+  "At most": "最大",
+  "Aug": "8月",
+  "August": "8月",
+  "Available": "利用可能",
+  "Back": "戻る",
+  "Back to log in": "ログインに戻る",
+  "Back to the board": "掲示板に戻る",
+  "Back to the cabin": "キャビンに戻る",
+  "Back to the console": "コンソールに戻る",
+  "Back to the globe": "地球儀に戻る",
+  "Back to the share sheet": "共有画面に戻る",
+  "Back to the shelf": "棚に戻る",
+  "Back to today: the globe shows the last 24 hours.": "今日に戻りました。地球儀は直近24時間を表示しています。",
+  "Basis": "根拠",
+  "Before a third outlet confirms, so they can be wrong": "3社目のメディアが確認する前に届くため、誤りの可能性があります",
+  "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "3社目のメディアが確認する前に届くため、誤りの可能性があります。カバーを開けるとオンにできます",
+  "Belgorod": "ベルゴロド",
+  "Belgorod oblast": "ベルゴロド州",
+  "Billed monthly. Cancel any time.": "毎月請求。いつでも解約できます。",
+  "Billing period": "請求期間",
+  "Birth year": "生まれた年",
+  "Board": "掲示板",
+  "Buy for life": "買い切りで購入",
+  "Buy Pro for life": "Proを買い切りで購入",
+  "Buy Pro+ for life": "Pro+を買い切りで購入",
+  "by": "|、メディア：",
+  "Cabin": "キャビン",
+  "CABIN TAB 02": "CABIN TAB 02",
+  "Cancel": "キャンセル",
+  "Cancel any time": "いつでも解約可能",
+  "Cancelled.": "解約しました。",
+  "Check the details and try again.": "内容を確認して、もう一度お試しください。",
+  "Check your email": "メールを確認してください",
+  "Checking": "確認中",
+  "Choose how you appear": "表示名を決める",
+  "Choose Pro+": "Pro+を選ぶ",
+  "City-level location": "都市レベルの位置",
+  "Close": "閉じる",
+  "Close the cover": "カバーを閉じる",
+  "Collection": "収集状況",
+  "Collector heartbeat": "収集システムの状態",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "コロンビアの爆発攻撃のニュースで情報源が12件と表示されていました。攻撃が13件と報じたのは1社だけでした。未確認に移しました。",
+  "Compare plans": "プランを比較",
+  "Compiled from": "集約元",
+  "Confirmed": "確認済み",
+  "Confirmed by an official statement. Outlet reports are still coming in.": "公式発表で確認されました。メディアの報道はまだ入ってきています。",
+  "Confirmed changes": "確認された変化",
+  "Confirming with your account": "アカウントで確認中",
+  "Conflict": "紛争",
+  "Conflict layer": "紛争レイヤー",
+  "Console": "コンソール",
+  "Continue": "続ける",
+  "Continue to payment": "支払いに進む",
+  "Continue with Apple": "Appleで続ける",
+  "Continue with Google": "Googleで続ける",
+  "Copy link": "リンクをコピー",
+  "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "ここではコピーできません。リンクを選択済みです。Ctrl+C（MacはCmd+C）を押してください。",
+  "Correction": "訂正",
+  "Corrections": "訂正履歴",
+  "Countries": "国",
+  "Countries you follow": "フォロー中の国",
+  "Country": "国",
+  "Cover closed, so fast alerts are off. Only verified changes reach you.": "カバーを閉じたので速報通知はオフです。確認された変化だけが届きます。",
+  "Create a free account": "無料アカウントを作成",
+  "Create a free account first. Your plan attaches to it, on the web and in the app.": "先に無料アカウントを作成してください。プランはアカウントに紐づき、ウェブでもアプリでも同じです。",
+  "Create account": "アカウントを作成",
+  "Create an account": "アカウントを作成",
+  "Create your account": "アカウントを作成",
+  "Create your free account": "無料アカウントを作成",
+  "Creating your account": "アカウントを作成中",
+  "Critical": "重大",
+  "critical": "重大",
+  "Daily edition": "毎朝のメール",
+  "Daily edition off.": "毎朝のメールをオフにしました。",
+  "Daily edition on. It arrives every morning.": "毎朝のメールをオンにしました。毎朝届きます。",
+  "Daily email": "毎朝のメール",
+  "Daily email edition": "毎朝のメール版",
+  "Daily email editions are part of Pro.": "毎朝のメールはProの機能です。",
+  "Daily limit 5": "1日の上限5件",
+  "Daily limit 5, raise it with Pro": "1日の上限5件、Proで増やせます",
+  "damage reports coming in": "被害の報道が入ってきています",
+  "Damage, disruption or injuries": "被害、混乱、または負傷",
+  "Death tolls come only from UCDP records, weeks after an event": "死者数は、事件の数週間後にUCDPの記録からのみ取得します",
+  "Deaths": "死者",
+  "Deaths confirmed": "死亡確認",
+  "deaths confirmed by the mayor": "市長が死亡を確認",
+  "Dec": "12月",
+  "December": "12月",
+  "Delivered": "配信済み",
+  "Desktop": "デスクトップ",
+  "Desktop widget": "デスクトップウィジェット",
+  "Devices and extras": "デバイスと追加機能",
+  "Did the EU agree anything today?": "EUは今日何か合意した？",
+  "Disaster": "災害",
+  "Dismiss": "閉じる",
+  "Done": "完了",
+  "Donetsk oblast": "ドネツク州",
+  "Dots: stories by hour": "点：時間ごとのニュース",
+  "Down": "停止",
+  "Drone strike": "ドローン攻撃",
+  "drone strike": "ドローン攻撃",
+  "Drone strike on Odesa port": "オデーサ港へのドローン攻撃",
+  "drone strike on the port, 4 outlets": "港へのドローン攻撃、メディア4社",
+  "Dynamic Island and lock screen": "Dynamic Islandとロック画面",
+  "Each dot is a story, at the hour of its latest report": "点1つがニュース1件で、最新の報道時刻に置かれます",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "出来事は種類ごとに描きます。嵐は雲の渦、攻撃は閃光、ミサイルはその軌道、封鎖は海上の線です。これらの形は報じられた場所に置いた記号で、衛星写真ではありません。",
+  "Each friend who joins counts toward a free month of Pro.": "参加した友だち1人ごとに、Pro無料1か月に近づきます。",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "報じたメディアごとに、報道時刻と記事リンクがあります。場所や件数を直したときは、その記録を公開します。",
+  "Easing": "緩和",
+  "Edition of": "発行日",
+  "Eilat": "エイラート",
+  "El Fasher": "エルファシャー",
+  "Email": "メール",
+  "Email address": "メールアドレス",
+  "English": "日本語",
+  "Enter": "Enter",
+  "Enter an email address like name@example.com.": "name@example.com のようなメールアドレスを入力してください。",
+  "Enter the cabin": "キャビンに入る",
+  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "ログインに使うメールアドレスを入力してください。新しいパスワードを設定するリンクを送ります。リンクは1時間有効です。",
+  "Enter the year you were born, like 1990.": "生まれた年を1990のように入力してください。",
+  "Enter your password.": "パスワードを入力してください。",
+  "Escape": "Esc",
+  "Estimated": "推定",
+  "Events over time": "時間ごとの出来事",
+  "Every morning at": "毎朝",
+  "Every pin lists its sources": "すべてのピンに情報源が付いています",
+  "Every source count, label and correction": "すべての情報源数、表示、訂正履歴",
+  "Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.": "情報源数、表示、訂正履歴は誰でも無料です。有料プランでは、より多くの国、より多くの通知、地球儀の履歴が使えます。",
+  "Every summary sentence comes from the linked reports.": "要約の文はすべてリンク先の報道に基づいています。",
+  "Facts are wrong": "事実が間違っている",
+  "Family": "ファミリー",
+  "Fast alerts": "速報通知",
+  "Fast alerts off. Only verified changes reach you.": "速報通知をオフにしました。確認された変化だけが届きます。",
+  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "速報通知をオンにしました。3社目のメディアが確認する前に届くため、すべて未確認と表示されます。",
+  "Feb": "2月",
+  "February": "2月",
+  "File": "ファイル",
+  "Filter": "絞り込み",
+  "Finish your account first.": "先にアカウント作成を完了してください。",
+  "First report": "最初の報道",
+  "Flag a mistake": "誤りを報告",
+  "Follow": "フォロー",
+  "Follow 2 countries": "2か国をフォロー",
+  "Follow 5 countries": "5か国をフォロー",
+  "Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.": "国をフォローすると、その国の確認された変化がここに届きます。1日5件まで、同じ出来事は二度送りません。",
+  "Follow as many countries as you like": "好きなだけ国をフォロー",
+  "Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.": "無料プランでは2か国までフォローできます。確認された変化があればお知らせします。同じ出来事は二度送らず、1日5件までです。",
+  "Following": "フォロー中",
+  "Following and alerts": "フォローと通知",
+  "For everyone, no card needed": "誰でも、カード不要",
+  "for life": "買い切り",
+  "Forgot your password?": "パスワードをお忘れですか？",
+  "Four outlets reported damage to port buildings. The Air Force named the area the drones came from.": "メディア4社が港の建物の被害を報じました。空軍はドローンが飛来した地域を明らかにしました。",
+  "Free": "無料",
+  "free": "無料",
+  "Free follows 2 countries. Pro follows 5, Pro+ as many as you like.": "無料プランは2か国をフォローできます。Proは5か国、Pro+は無制限です。",
+  "Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.": "無料プランは2か国をフォローできます。掲示板で1か国のフォローを外すか、Proで5か国までフォローしてください。",
+  "Free for everyone": "誰でも無料",
+  "Free includes": "無料プランの内容",
+  "Free plan": "無料プラン",
+  "Free, no ads": "無料、広告なし",
+  "Fri": "金",
+  "Friday": "金曜日",
+  "Gaza City": "ガザ市",
+  "Gaza Civil Defence": "ガザ民間防衛隊",
+  "Gaza Strip": "ガザ地区",
+  "Getting worse": "悪化",
+  "Globe shows today": "地球儀：今日",
+  "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "このアプリ内ブラウザではGoogleログインが使えません。ChromeかSafariで開くか、メールを使ってください。",
+  "Heard anything about Colombia?": "コロンビアのこと何か聞いた？",
+  "Held for review": "審査待ち",
+  "Help verify": "確認に協力",
+  "Hide": "隠す",
+  "Hide password": "パスワードを隠す",
+  "Hide topics": "トピックを隠す",
+  "History and depth": "履歴と詳しさ",
+  "History range": "期間",
+  "Hodeidah": "ホデイダ",
+  "Hollow": "中抜き",
+  "How it works": "仕組み",
+  "How it's ranked": "順位の決め方",
+  "How should we reach you?": "どの方法でお知らせしますか？",
+  "How we count": "数え方",
+  "How we count and rank": "数え方と順位の決め方",
+  "https://": "https://",
+  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "WeWantPeaceで世界の紛争を追っています。メディア3社の報道が一致した変化だけを、情報源付きで、広告なしで。私のリンクから参加してください。",
+  "If an account uses": "|",
+  "in a row": "|週連続",
+  "In the real service": "本番のサービスでは",
+  "In this edition": "今号の内容",
+  "in today's brief": "|件、今日のブリーフィング",
+  "Included": "含まれる",
+  "Incoming": "届いた報道",
+  "independent outlets": "|社の独立メディア",
+  "Invite 3 friends, get a month of Pro": "友だちを3人招待するとProが1か月",
+  "Invite friends": "友だちを招待",
+  "Is the cyclone bad?": "サイクロンはひどいの？",
+  "Israeli military statement and 6 outlets": "イスラエル軍の発表とメディア6社",
+  "Jan": "1月",
+  "January": "1月",
+  "Jenin": "ジェニン",
+  "Join me on WeWantPeace": "WeWantPeaceで一緒に見よう",
+  "joined": "参加",
+  "Jul": "7月",
+  "July": "7月",
+  "Jun": "6月",
+  "June": "6月",
+  "Keys 1 to 5": "数字キー1〜5",
+  "Khan Yunis": "ハンユニス",
+  "Kharkiv": "ハルキウ",
+  "Kharkiv oblast": "ハルキウ州",
+  "Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.": "ハルキウ：メディア3社の報道が一致しました。印が塗りつぶしになり、上の帯に載ります。",
+  "Khartoum state": "ハルツーム州",
+  "Kherson": "ヘルソン",
+  "Kherson oblast": "ヘルソン州",
+  "Kostiantynivka": "コスチャンティニウカ",
+  "Kursk": "クルスク",
+  "Kursk oblast": "クルスク州",
+  "Kyiv": "キーウ",
+  "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "キーウ南橋のニュースで情報源が36件と表示されていました。橋そのものを報じたのは3社だけで、残りの33件は同じまとまりに入った無関係のニュースでした。件数を3に訂正しました。",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "キーウ南橋への攻撃がロシアに分類されていました。ウクライナに移しました。ロシア軍がキーウの橋を攻撃した出来事です。",
+  "Laptop": "ノートパソコン",
+  "Last 7 days": "直近7日間",
+  "Last full pass": "最後の全体収集",
+  "Last story": "最新のニュース",
+  "Latest report": "最新の報道",
+  "Launch area": "発射地域",
+  "Launch area (est.)": "発射地域（推定）",
+  "Launch area, est.": "発射地域、推定",
+  "Leave the terminal": "端末を離れる",
+  "Lebanese Health Ministry": "レバノン保健省",
+  "Lifetime": "買い切り",
+  "Lift the cover": "カバーを開ける",
+  "Lines show 7 days; 30-day lines come with Pro.": "線は7日間を表示します。30日間の線はProで見られます。",
+  "Lines show the last 7 days.": "線は直近7日間を表示します。",
+  "Link": "リンク",
+  "Link copied": "リンクをコピーしました",
+  "Link copied. Paste it anywhere; the preview card comes with it.": "リンクをコピーしました。どこに貼り付けてもプレビューカードが表示されます。",
+  "Link preview": "リンクのプレビュー",
+  "Link sent for checking.": "リンクを送りました。確認後に反映します。",
+  "Link to the report": "報道へのリンク",
+  "List": "リスト",
+  "List view": "リスト表示",
+  "Live": "ライブ",
+  "Live now": "ライブ中",
+  "Live now. Updated": "ライブ中。更新",
+  "Live status": "ライブの状態",
+  "Loading satellite imagery": "衛星画像を読み込み中",
+  "Loading the brief": "ブリーフィングを読み込み中",
+  "Local authorities": "地元当局",
+  "Location": "場所",
+  "Locations": "場所",
+  "Log in": "ログイン",
+  "Log in first, then restore. Purchases belong to your account.": "先にログインしてから復元してください。購入はアカウントに紐づいています。",
+  "Log in first.": "先にログインしてください。",
+  "Log in to get your countries and alerts back.": "ログインすると、国と通知が元に戻ります。",
+  "Log in to manage your plan.": "プランを管理するにはログインしてください。",
+  "Log in to send this; it keeps spam out.": "送信するにはログインしてください。スパム対策のためです。",
+  "Log out": "ログアウト",
+  "Logged out. Your countries stay on this device until you log in again.": "ログアウトしました。再びログインするまで、国の設定はこの端末に残ります。",
+  "Logging in": "ログイン中",
+  "Manage or cancel": "管理または解約",
+  "Mar": "3月",
+  "March": "3月",
+  "Maritime": "海上",
+  "May": "5月",
+  "Message": "メッセージ",
+  "Messages": "メッセージ",
+  "Method": "方法",
+  "mina.park@example.com": "mina.park@example.com",
+  "Missile fired at Eilat, intercepted": "エイラートに向けたミサイル、迎撃",
+  "missile from Yemen intercepted, Israeli military": "イエメンからのミサイルを迎撃、イスラエル軍",
+  "Missile strike": "ミサイル攻撃",
+  "missile strike": "ミサイル攻撃",
+  "Missile strike on Kyiv's Southern Bridge": "キーウ南橋へのミサイル攻撃",
+  "missile strike, Ukrainian Air Force and 3 outlets": "ミサイル攻撃、ウクライナ空軍とメディア3社",
+  "Missing": "応答なし",
+  "Mon": "月",
+  "Monday": "月曜日",
+  "Mondays. Stop it from any email": "毎週月曜日。どのメールからでも停止できます",
+  "Mondays: what got worse or eased, and your countries. Free": "毎週月曜日：悪化した所と緩和した所、そしてフォロー中の国。無料",
+  "Monthly": "月額",
+  "monthly": "月額",
+  "More apps": "ほかのアプリ",
+  "more outlets.": "|社。",
+  "Most verified": "確認が多い順",
+  "Most verified reporting": "最も確認の多い報道",
+  "Most verified, last 7 days": "確認が多い順、直近7日間",
+  "Nabatieh": "ナバティエ",
+  "NASA Blue Marble": "NASA ブルーマーブル",
+  "Never the same event twice. Pro 20, Pro+ 100": "同じ出来事は二度送りません。Pro 20件、Pro+ 100件",
+  "New here?": "はじめてですか？",
+  "new in Following": "フォロー中の新着",
+  "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "新しい報道：ハルキウでドローン攻撃があった可能性があります。まだ1社だけの報道なので、推定として表示します。",
+  "News feeds read": "読み込んだニュースフィード",
+  "Next": "次へ",
+  "Next alert": "次の通知",
+  "Next alert, preview": "次の通知のプレビュー",
+  "Next brief at": "次のブリーフィング",
+  "Next brief in": "次のブリーフィングまで",
+  "Next edition at": "次号の時刻",
+  "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "次にニックネームを決め、利用規約とプライバシーポリシーに同意します。データを売ることは決してありません。",
+  "Nickname": "ニックネーム",
+  "No ads": "広告なし",
+  "No ads, no betting": "広告なし、賭けなし",
+  "No ads.": "広告なし。",
+  "No betting": "戦争の賭けなし",
+  "No betting on wars.": "戦争の賭けなし。",
+  "No clear trend": "はっきりした傾向なし",
+  "No connection. Check it and try again.": "インターネットに接続されていません。確認して、もう一度お試しください。",
+  "No country yet": "まだ国がありません",
+  "No endless feed. Read today's brief, close it, come back tomorrow.": "終わりのないフィードはありません。今日のブリーフィングを読んだら閉じて、また明日来てください。",
+  "no one hurt": "負傷者なし",
+  "No one hurt, nothing damaged": "負傷者なし、被害なし",
+  "No renewals": "自動更新なし",
+  "No renewals.": "自動更新なし。",
+  "No stories": "ニュースなし",
+  "No verified change today": "今日確認された変化はありません",
+  "North Darfur": "北ダルフール",
+  "northern Yemen": "イエメン北部",
+  "Not included": "含まれない",
+  "Nothing is waiting.": "待っているものはありません。",
+  "Notice": "お知らせ",
+  "Nov": "11月",
+  "November": "11月",
+  "now": "たった今",
+  "Oct": "10月",
+  "October": "10月",
+  "Odesa": "オデーサ",
+  "Odesa oblast": "オデーサ州",
+  "of": "/",
+  "of 3 outlets so far.": "|社が報道、3社中。",
+  "of 5": "/ 5",
+  "Off": "オフ",
+  "Official statement": "公式発表",
+  "oil exports halted": "石油輸出が停止",
+  "OK": "正常",
+  "Omdurman": "オムドゥルマン",
+  "On": "オン",
+  "On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.": "Androidでは、Google Playの定期購入からも解約できます。復元と解約はウェブでもアプリでも同じように使えます。",
+  "on any plan.": "|。すべてのプラン共通。",
+  "on every plan.": "|です。",
+  "on wars.": "|。",
+  "once": "1回",
+  "One missed week does not reset the count.": "1週抜けても記録は途切れません。",
+  "One payment, no renewals": "1回払い、自動更新なし",
+  "One widget for now, and it is already on your desktop.": "今はウィジェットが1つだけで、すでにデスクトップにあります。",
+  "Only letters, numbers and _ work.": "半角英数字と _ だけが使えます。",
+  "Open the console": "コンソールを開く",
+  "Open the first report": "最初の報道を開く",
+  "Open the list view": "リスト表示を開く",
+  "Optional": "任意",
+  "or scroll to see how it works": "または下にスクロールして仕組みを見る",
+  "or with email": "またはメールで",
+  "outlet": "|社",
+  "Outlets": "メディア",
+  "outlets": "|社",
+  "outlets agree.": "|社の報道が一致しました。",
+  "outlets today": "|社、今日",
+  "outlets verified": "|社が確認",
+  "outlets.": "|社。",
+  "Page A1": "A1面",
+  "Paid in Pro time and a badge, never cash.": "報酬はProの利用期間とバッジで、現金ではありません。",
+  "Paid once": "1回払い",
+  "Password": "パスワード",
+  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it counts toward verification and toward your contributor badge.": "この出来事を報じた別のメディアのリンクを貼り付けてください。同じ出来事を報じているか確認し、確かなら確認数と貢献者バッジに加算されます。",
+  "Path, 24 h": "経路、24時間",
+  "Pause the replay": "再生を一時停止",
+  "Pay with Google Play, in the app": "アプリでGoogle Playで支払う",
+  "Phone": "スマートフォン",
+  "Pick what is wrong.": "間違っている部分を選んでください。",
+  "Pins sit at city or region level. Military positions are shown only as a region, and only after a delay.": "ピンは都市または地域単位で置きます。軍の位置は地域単位で、時間をおいてからだけ表示します。",
+  "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "直近7日間にその国の変化を確認した独立メディアの数で順位を決めます。横の線は、その7日間をその国自身の30日間の範囲と比べて表示します。",
+  "Places are ranked by verified reporting. We do not give countries a score.": "順位は確認された報道で決めます。国に点数は付けません。",
+  "Plans": "プラン",
+  "Pokrovsk": "ポクロウシク",
+  "Post": "投稿",
+  "Post on X": "Xに投稿",
+  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "1〜5のキーか、これらのボタンで移動します。リストは今日のブリーフィングを、地球儀なしで読める新聞として開きます。",
+  "Primorsko-Akhtarsk area, Russia": "ロシア、プリモルスコ・アフタルスク周辺",
+  "Privacy Policy": "プライバシーポリシー",
+  "Pro": "Pro",
+  "Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.": "Proは5か国をフォローできます。掲示板で1か国のフォローを外すか、Pro+に切り替えて好きなだけフォローしてください。",
+  "Pro raises the limit to 20 a day, Pro+ to 100.": "Proは1日の上限を20件に、Pro+は100件に増やします。",
+  "Pro+": "Pro+",
+  "Pro+,": "Pro+、",
+  "Pro,": "Pro、",
+  "Profile": "プロフィール",
+  "Prototype: no payment is taken and no card is asked for. In the real service the web opens the payment page and the app opens Google Play.": "試作版のため、支払いは発生せず、カードも求めません。本番のサービスでは、ウェブは支払いページを、アプリはGoogle Playを開きます。",
+  "Provisional, can still change": "暫定、変わる可能性あり",
+  "Public log": "公開記録",
+  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "地球儀をデスクトップとロック画面に置くか、情報源の数がいつも付いたカードを共有しましょう。",
+  "Quiet hours": "おやすみ時間",
+  "Quiet hours are part of Pro.": "おやすみ時間はProの機能です。",
+  "Quiet hours off": "おやすみ時間オフ",
+  "Quiet hours on": "おやすみ時間オン",
+  "Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00.": "おやすみ時間をオンにしました。23:00から07:00までは通知が鳴らず、07:00にまとめを1回お送りします。",
+  "Quiet today": "今日は静か",
+  "Range": "期間",
+  "Rank": "順位",
+  "Ranking": "順位",
+  "Read": "読む",
+  "Read from api.wewantpeace.live/health at": "api.wewantpeace.live/health の取得時刻",
+  "Read the whole brief in today's paper": "今日の新聞でブリーフィング全文を読む",
+  "Red and green": "赤と緑",
+  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "赤はその国の最近の通常範囲より報道が増えたこと、緑は減ったことを示します。報道量を表すもので、どちらが正しいかを示すものではありません。",
+  "Reddit": "Reddit",
+  "Region only": "地域単位のみ",
+  "Replay this range": "この期間を再生",
+  "Replaying": "再生中",
+  "Replaying,": "再生中、",
+  "Report a mistake": "誤りを報告",
+  "Report sent. A person reviews it.": "報告を送りました。担当者が確認します。",
+  "Reports in the last 24 h": "直近24時間の報道",
+  "Required": "必須",
+  "Reset your password": "パスワードを再設定",
+  "Restore a purchase": "購入を復元",
+  "Running": "稼働中",
+  "Russian regional governor": "ロシアの州知事",
+  "Same story twice": "同じニュースが2回",
+  "Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.": "この試作版のために描いた例の出来事です。実際の出来事はGDELTの信号、メディア数、UCDPの記録から取得します。",
+  "Sample events for review.": "確認用の例の出来事です。",
+  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "確認用の例の出来事です。死者数は数週間後にUCDPの記録からのみ表示されます。",
+  "Sanctions": "制裁",
+  "Saratov region, Russia": "ロシア、サラトフ州",
+  "Sat": "土",
+  "Satellite view": "衛星写真",
+  "Saturday": "土曜日",
+  "Save 25%": "25%お得",
+  "Saving": "保存中",
+  "Saw something about Japan's budget": "日本の予算の話を見たよ",
+  "Scope": "レーダー",
+  "Search places or topics": "場所やトピックを検索",
+  "Search the brief": "ブリーフィングを検索",
+  "Search this edition": "今号を検索",
+  "See all plans": "すべてのプランを見る",
+  "See plans": "プランを見る",
+  "See the globe": "地球儀を見る",
+  "See your list": "リストを見る",
+  "Select the link to copy": "コピーするリンクを選択",
+  "Send": "送信",
+  "Send for checking": "確認を依頼",
+  "Send it again": "もう一度送る",
+  "Send report": "報告を送信",
+  "Send the link": "リンクを送る",
+  "Send with": "送信先アプリ",
+  "Sending": "送信中",
+  "sent today": "|件を今日送信",
+  "Sep": "9月",
+  "Sept": "9月",
+  "September": "9月",
+  "Serious": "注意",
+  "serious": "注意",
+  "Severe": "警戒",
+  "severe": "警戒",
+  "Severity": "深刻度",
+  "Share": "共有",
+  "Share again": "もう一度共有",
+  "Share card": "共有カード",
+  "Share this story": "このニュースを共有",
+  "Shelf": "棚",
+  "Shelling": "砲撃",
+  "shelling": "砲撃",
+  "Show": "表示",
+  "Show password": "パスワードを表示",
+  "Show the globe anyway": "それでも地球儀を表示",
+  "Showing the list view.": "リスト表示にしています。",
+  "Shown at city level.": "都市単位で表示しています。",
+  "Shows the globe and the countries you follow.": "地球儀とフォロー中の国を表示します。",
+  "Sign up": "登録",
+  "Sign up free": "無料で登録",
+  "Signed in": "ログイン済み",
+  "Simulate a new report": "新しい報道を試しに出す",
+  "Site": "サイト",
+  "Skip for now": "あとで",
+  "Skip tour": "案内をスキップ",
+  "Something else": "その他",
+  "Something went wrong on our side. Try again in a minute.": "こちらで問題が発生しました。1分後にもう一度お試しください。",
+  "Source counts, labels and corrections are": "情報源数、表示、訂正履歴はすべてのプランで|",
+  "South Lebanon": "レバノン南部",
+  "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "南橋への攻撃をロシアからウクライナへ移動、現在メディア3社",
+  "Southern District": "南部地区",
+  "Start 7-day free trial": "7日間の無料体験を始める",
+  "stories checked": "|件を確認",
+  "stories checked, updated": "|件を確認、更新",
+  "Stories grouped": "まとめたニュース",
+  "Stories placed by the hour of their latest report": "最新の報道時刻に合わせて並べたニュース",
+  "Story": "ニュース",
+  "Strike confirmed": "攻撃を確認",
+  "Strike path (24 h)": "攻撃の経路（24時間）",
+  "Sudanese army": "スーダン軍",
+  "Summaries": "要約",
+  "Sumy": "スームィ",
+  "Sumy oblast": "スームィ州",
+  "Sun": "日",
+  "Sunday": "日曜日",
+  "Supporter list, monthly notes, new features first": "支援者リスト、毎月のお便り、新機能を先行利用",
+  "Switch": "切り替え",
+  "Switch to Pro": "Proに切り替え",
+  "Taken. Try another.": "すでに使われています。別のものを入力してください。",
+  "Telegram": "Telegram",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "おかしく見える点を教えてください。報告はすべて担当者が確認し、直した点は時刻とともに訂正履歴に載せます。",
+  "Terms of Service": "利用規約",
+  "Thanks. I will wait for a third outlet.": "ありがとう。3社目のメディアを待つよ。",
+  "That email already has an account. Log in instead.": "このメールアドレスはすでに登録されています。ログインしてください。",
+  "That email and password do not match. Check both, or reset your password.": "メールアドレスとパスワードが一致しません。両方を確認するか、パスワードを再設定してください。",
+  "That is our own page. Paste the outlet's report instead.": "これは当サイトのページです。メディアの報道リンクを貼り付けてください。",
+  "That is the limit on your plan.": "今のプランの上限です。",
+  "That nickname is taken or not allowed. Try another.": "そのニックネームはすでに使われているか、使えません。別のものを入力してください。",
+  "That nickname is taken. Try another.": "そのニックネームはすでに使われています。別のものを入力してください。",
+  "That one is taken or not allowed. Try another.": "すでに使われているか、使えません。別のものを入力してください。",
+  "that outlet": "そのメディア",
+  "The": "|",
+  "The 3D globe, today": "今日の3D地球儀",
+  "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "空軍は、爆撃機がサラトフ州上空から巡航ミサイルを発射したと発表しました。同じ攻撃は今日のニュースにもあります。",
+  "The board": "掲示板",
+  "The brief": "ブリーフィング",
+  "The console": "コンソール",
+  "The globe is taking a while.": "地球儀の表示に時間がかかっています。",
+  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "地球儀は直近24時間を表示します。7日前までは無料、30日はPro、90日はPro+です。",
+  "the Houthi claim and the Israeli military": "フーシ派の主張とイスラエル軍",
+  "the invite card": "招待カード",
+  "The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.": "変化があると、アイランドに最大8時間表示されます。ロック画面ウィジェットは1日を通して更新されます。Androidはホーム画面ウィジェットを使います。",
+  "The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.": "イスラエル軍はイエメンからのミサイルを迎撃したと発表しました。フーシ派は発射を主張しました。",
+  "the last": "直近",
+  "The same 1200 by 630 image a shared link shows. Every card carries its source count.": "リンクを共有したときに表示される1200×630の画像と同じです。すべてのカードに情報源の数が入ります。",
+  "The same brief and the same sources, printed": "同じブリーフィング、同じ情報源を新聞で",
+  "The same sources for everyone.": "誰にでも同じ情報源。",
+  "The satellite imagery did not load.": "衛星写真を読み込めませんでした。",
+  "The shelf": "棚",
+  "the Ukrainian Air Force statement": "ウクライナ空軍の発表",
+  "The weekly brief and news by email": "週間ブリーフィングとお知らせをメールで",
+  "This is the window": "ここは窓です",
+  "Thu": "木",
+  "Thursday": "木曜日",
+  "Time machine": "タイムマシン",
+  "Times in UTC, and": "時刻はUTC、ほかに",
+  "Today": "今日",
+  "Today's brief and every source": "今日のブリーフィングとすべての情報源",
+  "Today's brief, 3 to 5 verified changes": "今日のブリーフィング、確認された変化3〜5件",
+  "Today's brief, every source, 2 countries and 5 alerts a day, free. No card.": "今日のブリーフィング、すべての情報源、2か国、1日5件の通知。無料でカード不要です。",
+  "Today's brief, every source, 2 countries, 7 days of history": "今日のブリーフィング、すべての情報源、2か国、7日分の履歴",
+  "Today's brief, list view": "今日のブリーフィング、リスト表示",
+  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "今日のブリーフィング：変化は最大5件で、読めば終わりです。それぞれに報じたメディアを示し、赤と緑で報道が増えているか落ち着いているかを表します。",
+  "Today's paper": "今日の新聞",
+  "Today's verified changes, each with its sources.": "今日確認された変化、情報源付き。",
+  "Today,": "今日、",
+  "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "案内が終わりました。1〜5のキーかボタンでキャビン内を移動できます。",
+  "Town-level location": "町単位の位置",
+  "Trend line per country": "国ごとの推移線",
+  "Try 7 days free": "7日間無料で試す",
+  "Tue": "火",
+  "Tuesday": "火曜日",
+  "Type": "種類",
+  "UCDP confirmed record": "UCDPの確認記録",
+  "Ukrainian Air Force statement and 3 outlets": "ウクライナ空軍の発表とメディア3社",
+  "Ukrainian regional administration": "ウクライナの地方行政当局",
+  "Unconfirmed": "未確認",
+  "Unconfirmed today": "今日は未確認",
+  "Undo": "元に戻す",
+  "Unfollow": "フォローを外す",
+  "Unfollowed": "フォローを外しました",
+  "Unlimited": "無制限",
+  "Unlimited countries, 100 alerts a day, 90 days, weekly report": "国は無制限、1日100件の通知、90日、週間レポート",
+  "Unlocked just now:": "今使えるようになった機能：",
+  "Up to 5 alerts a day": "1日5件まで通知",
+  "Up to five changes, then you're done": "変化は最大5件、読めば終わり",
+  "Updated": "更新",
+  "Upgrade": "アップグレード",
+  "Upgrade to Pro+": "Pro+にアップグレード",
+  "Use 2 to 20 letters, numbers or _ for your nickname.": "ニックネームは半角英数字と _ で2〜20文字にしてください。",
+  "Use 8 or more characters for your password.": "パスワードは8文字以上にしてください。",
+  "Use 8 or more characters.": "8文字以上にしてください。",
+  "UTC": "UTC",
+  "UTC,": "UTC、",
+  "UTC.": "UTC。",
+  "Verified": "確認済み",
+  "verified": "確認済み",
+  "Verified alerts": "確認済みの通知",
+  "Verified alerts off. The brief and the globe still update.": "確認済みの通知をオフにしました。ブリーフィングと地球儀は引き続き更新されます。",
+  "Verified alerts on. At most 5 a day, never the same event twice.": "確認済みの通知をオンにしました。1日5件まで、同じ出来事は二度送りません。",
+  "Verified at 3": "3社で確認済み",
+  "Verified by three outlets or more. Free.": "メディア3社以上が確認。無料。",
+  "verified changes": "|件の確認された変化",
+  "Verified changes": "確認された変化",
+  "Verified changes in countries I follow": "フォロー中の国の確認された変化",
+  "Verified changes in my countries": "自分の国の確認された変化",
+  "Verified means three independent outlets": "確認済みとは、独立したメディア3社が報じたという意味です",
+  "View": "表示",
+  "Waiting for a third": "3社目を待っています",
+  "Waiting for a third outlet": "3社目のメディアを待っています",
+  "Watch": "注視",
+  "watch": "注視",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "キーウを見てください。最初の報道は薄い点線の輪を残し、2つ目の報道がそれに重なります。3社目の独立したメディアが確認すると、ピンが塗りつぶしになります。通知が出るのはそのときだけです。",
+  "We could not find that.": "見つかりませんでした。",
+  "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "その国に関する記事をすべて数えるのではなく、同じ出来事を報じたメディアを数えます。3社に満たない場合は未確認のままで、通知も送りません。",
+  "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "地球儀に広告や掲載枠は売らず、紛争に賭ける機能もありません。",
+  "WE WANT PEACE": "WE WANT PEACE",
+  "Wed": "水",
+  "Wednesday": "水曜日",
+  "Week": "週間",
+  "Weekly brief": "週間ブリーフィング",
+  "Weekly brief by email": "メールで届く週間ブリーフィング",
+  "Weekly brief off. You can turn it back on here any time.": "週間ブリーフィングをオフにしました。ここからいつでもオンに戻せます。",
+  "Weekly brief on. It arrives on Mondays, in English.": "週間ブリーフィングをオンにしました。毎週月曜日に届きます。",
+  "Weekly briefs read:": "読んだ週間ブリーフィング：",
+  "Weekly email": "週間メール",
+  "Weekly English brief": "週間ブリーフィングメール",
+  "Weekly English email": "週間ブリーフィングメール",
+  "Weekly report": "週間レポート",
+  "Welcome back": "おかえりなさい",
+  "West Bank": "ヨルダン川西岸",
+  "WeWantPeace": "WeWantPeace",
+  "WeWantPeace home": "WeWantPeace ホーム",
+  "What changed in the world today, and who reported it": "今日、世界で何が変わり、誰が報じたか",
+  "What changed today": "今日変わったこと",
+  "What happened in Burkina Faso?": "ブルキナファソで何があったの？",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "何が起きたかを4段階で示し、いつも理由を横に添えます。赤と緑とは別のものです。中抜きの印は、メディア3社が確認するまで変わる可能性があることを示します。",
+  "What is free and what you pay for": "無料のものと有料のもの",
+  "What is going on with the oil tankers?": "タンカーはどうなってるの？",
+  "What is wrong": "何が間違っていますか",
+  "What should it say?": "どう直すべきですか？",
+  "What the globe draws": "地球儀が描くもの",
+  "What this means": "これの意味",
+  "WhatsApp": "WhatsApp",
+  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "場所、件数、表示を直したときは、直した時刻とともに記録します。黙って変えることはありません。",
+  "Where the data comes from": "データの出どころ",
+  "Who reported it, in order": "報じたメディア、順番に",
+  "Widgets for your desktop and phone": "デスクトップとスマートフォンのウィジェット",
+  "Widgets, sharing and invites": "ウィジェット、共有、招待",
+  "Window": "窓",
+  "Wrong country": "国が違う",
+  "Wrong place": "場所が違う",
+  "Wrong topic": "トピックが違う",
+  "Yearly": "年額",
+  "yearly": "年額",
+  "You": "自分",
+  "You are on Free. There is nothing to cancel, and Free never runs out.": "現在は無料プランです。解約するものはなく、無料プランに期限はありません。",
+  "You can follow 5 countries now.": "これで5か国をフォローできます。",
+  "You chose the list view: the same brief and the same sources, without the globe.": "リスト表示を選びました。地球儀なしで、同じブリーフィングと同じ情報源を見られます。",
+  "You hear about a verified change there, at most 5 times a day. Change them any time.": "その国で確認された変化があれば、1日5回までお知らせします。いつでも変更できます。",
+  "You opened yesterday's alert. Pro raises the limit to 20 a day.": "昨日の通知を開きましたね。Proなら1日の上限が20件に増えます。",
+  "You pay for more countries, more alerts and the globe's history.": "有料プランでは、より多くの国、より多くの通知、地球儀の履歴が使えます。",
+  "You're caught up": "すべて読みました",
+  "You're caught up.": "すべて読みました。",
+  "You're signed in": "ログインしました",
+  "you@example.com": "you@example.com",
+  "Your 7 free days start today.": "今日から7日間無料です。",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "このブラウザでは3D地球儀を描けないため、同じブリーフィングを新聞で表示します。",
+  "Your countries": "自分の国",
+  "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "端末で「視差効果を減らす」がオンになっているため、地球儀をオフにしてブリーフィングを新聞で表示します。",
+  "Your list is full again. Unfollow another country first.": "リストがまたいっぱいです。先に別の国のフォローを外してください。",
+  "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "自分だけのルール：地域、トピック、一致が必要なメディア数を選びます。本番のサービスでは、ここで編集画面が開きます。",
+  "Your plan": "自分のプラン",
+  "Your post is live": "投稿しました",
+  "your time": "|（現地時間）",
+  "your time, in": "|（現地時間）、あと",
+  "your time. Pro": "|（現地時間）。Pro",
+  "Zaporizhzhia": "ザポリージャ",
+  "Zaporizhzhia oblast": "ザポリージャ州",
+  "Zoom in": "拡大",
+  "Zoom in (+)": "拡大 (+)",
+  "Zoom out": "縮小",
+  "Zoom out (−)": "縮小 (−)",
+  "Zoom the globe": "地球儀の拡大・縮小"
+ },
+ "patterns": [
+  [
+   "^Pick up to (\\d+) countries to follow$",
+   "フォローする国を$1か国まで選んでください"
+  ],
+  [
+   "^(Watch|Serious|Severe|Critical): (.+)$",
+   "$t1：$t2"
+  ],
+  [
+   "^smaller verified changes? and$",
+   "|件の小さな確認された変化と"
+  ],
+  [
+   "^stor(?:y|ies) waiting for a third outlet\\.$",
+   "|件のニュースが3社目の報道を待っています。"
+  ],
+  [
+   "^(.+) on (Telegram|WhatsApp|Messages)$",
+   "$t2の$t1"
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (\\d+) outlets?\\.$",
+   "$1に投稿しました。リンクのプレビューに$2社が表示されます。"
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows the invite card\\.$",
+   "$1に投稿しました。リンクのプレビューに招待カードが表示されます。"
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "$t1に招待を送りました。"
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "$t1に送りました。カードには$2社という数が表示されます。"
+  ],
+  [
+   "^(.+)\\. Shown at city level\\.$",
+   "$1。都市単位で表示しています。"
+  ],
+  [
+   "^(.+) and (\\d+) outlets$",
+   "$t1と$2社"
+  ],
+  [
+   "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$t3$2日（$t1）"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t3$2日 $t1"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{1,2}), (\\d{4})$",
+   "$4年$t2$3日 $t1"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t2$1日"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{4})$",
+   "$3年$t2$1日"
+  ],
+  [
+   "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$t1$2日"
+  ],
+  [
+   "^(\\d{1,2}) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t3$1日〜$2日"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t2$1日〜$t4$3日"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$t3$2日 $1 UTC"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$t2$3日 $1 UTC"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec), (\\d\\d:\\d\\d) UTC$",
+   "$t2$1日 $3 UTC"
+  ],
+  [
+   "^Paused at (.+)$",
+   "$t1で一時停止"
+  ],
+  [
+   "^Replaying, (.+)$",
+   "再生中、$t1"
+  ],
+  [
+   "^(\\d+) h (\\d+) min$",
+   "$1時間$2分"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1分"
+  ],
+  [
+   "^(\\d+) h$",
+   "$1時間"
+  ],
+  [
+   "^(\\d+) d$",
+   "$1日"
+  ],
+  [
+   "^(\\d+) min ago$",
+   "$1分前"
+  ],
+  [
+   "^(\\d+) h ago$",
+   "$1時間前"
+  ],
+  [
+   "^(\\d+) days? ago$",
+   "$1日前"
+  ],
+  [
+   "^\\((.+) ago\\)$",
+   "（$t1前）"
+  ],
+  [
+   "^(\\d+) days$",
+   "$1日"
+  ],
+  [
+   "^(\\d+) hours:$",
+   "$1時間："
+  ],
+  [
+   "^(\\d+) h$",
+   "$1時間"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$",
+   "$1〜$2"
+  ],
+  [
+   "^Last (\\d+) days$",
+   "過去$1日"
+  ],
+  [
+   "^Globe shows (\\d+) days$",
+   "地球儀：$1日"
+  ],
+  [
+   "^The globe shows (.+): (\\d+) older stor(?:y|ies) came back \\((.*)\\)\\.$",
+   "地球儀に$t1を表示しています。以前のニュース$2件が戻りました（$3）。"
+  ],
+  [
+   "^The globe now shows (\\d+) days: (\\d+) older stor(?:y|ies) came back\\.$",
+   "地球儀に$1日分を表示しています。以前のニュース$2件が戻りました。"
+  ],
+  [
+   "^Events per hour, (\\d+) in all$",
+   "1時間ごとの出来事、計$1件"
+  ],
+  [
+   "^Events per 6 hours, (\\d+) in all$",
+   "6時間ごとの出来事、計$1件"
+  ],
+  [
+   "^Events per day, (\\d+) in all$",
+   "1日ごとの出来事、計$1件"
+  ],
+  [
+   "^(\\d+) events · (\\d+) confirmed$",
+   "出来事$1件 · 確認$2件"
+  ],
+  [
+   "^Stories by day of their latest report: (.+)$",
+   "最新の報道日ごとのニュース：$1"
+  ],
+  [
+   "^(\\d+) outlets?$",
+   "$1社"
+  ],
+  [
+   "^(\\d+) stor(?:y|ies)$",
+   "ニュース$1件"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1/$2"
+  ],
+  [
+   "^(\\d+) of (\\d+) on (Free|Pro\\+?)$",
+   "$t3プラン $1/$2"
+  ],
+  [
+   "^(\\d+) followed, (Free|Pro\\+?)$",
+   "$1か国フォロー、$t2"
+  ],
+  [
+   "^(\\d+) independent outlets?$",
+   "独立系メディア$1社"
+  ],
+  [
+   "^and (\\d+) more outlets$",
+   "ほかに$1社"
+  ],
+  [
+   "^and (\\d+) more$",
+   "ほかに$1件"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min$",
+   "変化$1件、約$2分"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min, (\\d+) topics? hidden$",
+   "変化$1件、約$2分、トピック$3件を非表示"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) minutes? to read\\.$",
+   "変化$1件、読むのに約$2分。"
+  ],
+  [
+   "^changes?, about (\\d+) minutes? to read\\.$",
+   "|件の変化、読むのに約$1分。"
+  ],
+  [
+   "^(\\d+) waiting for a third outlet$",
+   "$1件が3社目の報道待ち"
+  ],
+  [
+   "^Daily limit (\\d+)$",
+   "1日の上限 $1件"
+  ],
+  [
+   "^About \\$([\\d.]+) a month$",
+   "月額約$$1"
+  ],
+  [
+   "^About \\$([\\d.]+) a month, 25% less than monthly$",
+   "月額約$$1、月払いより25%お得"
+  ],
+  [
+   "^Outlet grades, (\\d+) listed:$",
+   "メディアの評価、$1社："
+  ],
+  [
+   "^\\+ (.+)$",
+   "+ $1"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets$",
+   "$1：$2社が確認"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets\\. (.+)$",
+   "$1：$2社が確認。$3"
+  ],
+  [
+   "^verified by (\\d+) outlets · (.+)$",
+   "$1社が確認 · $2"
+  ],
+  [
+   "^(.+?), verified by (\\d+) outlets$",
+   "$t1、$2社が確認"
+  ],
+  [
+   "^All (\\d+) sources, each with its link: on the globe, (.+)\\.$",
+   "情報源$1件すべてとそのリンク：地球儀の$2にあります。"
+  ],
+  [
+   "^Full details: all (\\d+) outlets, earliest first$",
+   "詳細：全$1社、早い順"
+  ],
+  [
+   "^First reported by (.+), (\\d\\d:\\d\\d) UTC\\.$",
+   "最初の報道：$1、$2 UTC。"
+  ],
+  [
+   "^(.+) was first to report it, at (\\d\\d:\\d\\d) UTC\\. Since then$",
+   "最初に報じたのは$1（$2 UTC）です。その後"
+  ],
+  [
+   "^independent outlets have reported it; the latest was (.+), at (\\d\\d:\\d\\d) UTC\\.$",
+   "|社の独立系メディアが報じました。最新は$1（$2 UTC）です。"
+  ],
+  [
+   "^independent outlets have reported it\\.$",
+   "|社の独立系メディアが報じました。"
+  ],
+  [
+   "^We rate it (\\w+), level$",
+   "深刻度は「$t1」、レベル"
+  ],
+  [
+   "^: (.+)\\. It sits inside the country's usual 30-day range\\.$",
+   "：$t1。この国のいつもの30日間の範囲内です。"
+  ],
+  [
+   "^: (.+)\\. It is getting worse against the country's 30-day range\\.$",
+   "：$t1。この国の30日間の範囲と比べて悪化しています。"
+  ],
+  [
+   "^: (.+)\\. It is easing against the country's 30-day range\\.$",
+   "：$t1。この国の30日間の範囲と比べて落ち着いてきています。"
+  ],
+  [
+   "^Satellite view around (.+), with a ring on the place of the first report$",
+   "$1周辺の衛星写真、最初の報道の位置に円"
+  ],
+  [
+   "^(.+) from orbit\\. The ring marks where the first report placed it\\.$",
+   "軌道から見た$1。円は最初の報道が示した位置です。"
+  ],
+  [
+   "^Link preview: (.+), (\\d+) sources?$",
+   "リンクのプレビュー：$1、情報源$2件"
+  ],
+  [
+   "^Open the first report, (.+)$",
+   "最初の報道を開く：$1"
+  ],
+  [
+   "^(.+): (.+)\\. Verified by (\\d+) independent outlets\\.$",
+   "$1：$2。独立系メディア$3社が確認しました。"
+  ],
+  [
+   "^(.+): (.+)\\. Unconfirmed so far, (\\d+) outlets?\\.$",
+   "$1：$2。まだ未確認、$3社。"
+  ],
+  [
+   "^Verified by (\\d+) independent outlets$",
+   "独立系メディア$1社が確認"
+  ],
+  [
+   "^Unconfirmed, (\\d+) outlets? so far$",
+   "未確認、今のところ$1社"
+  ],
+  [
+   "^Confirmed by (\\d+) independent outlets\\.$",
+   "独立系メディア$1社が確認しました。"
+  ],
+  [
+   "^(One outlet|\\d+ outlets) so far\\. It stays estimated until 3 independent outlets or an official statement agree\\.$",
+   "今のところ$t1。独立系メディア3社か公式発表が一致するまで推定のままです。"
+  ],
+  [
+   "^One outlet$",
+   "1社"
+  ],
+  [
+   "^(\\d+) outlets$",
+   "$1社"
+  ],
+  [
+   "^UCDP confirmed this event weeks later, with a best estimate of (\\d+) deaths?\\.$",
+   "UCDPが数週間後にこの出来事を確認しました。死者数の最良推定は$1人です。"
+  ],
+  [
+   "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
+   "ピンは今日の確認された変化です。$1をタップすると、報じた$2社とそれぞれのリンクが見られます。"
+  ],
+  [
+   "^Nothing in this edition matches (.+)\\. Try a country or a topic such as sanctions\\.$",
+   "この号には$1に合うものがありません。国名や「制裁」のようなトピックで探してみてください。"
+  ],
+  [
+   "^We read about 230 news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
+   "約230のニュースフィードを24時間読んでいます。今日は確認したニュース$2件のうち、確認された変化$1件がブリーフィングに載り、それぞれ報じたメディアを明記しています。"
+  ],
+  [
+   "^(\\d+) changes, about (\\d+) minutes to read\\.$",
+   "変化$1件、読むのに約$2分。"
+  ],
+  [
+   "^Following ([^.,:;]{1,40})$",
+   "$1をフォロー中"
+  ],
+  [
+   "^Unfollow ([^.,:;]{1,40})$",
+   "$1のフォローを解除"
+  ],
+  [
+   "^Follow ([^.,:;0-9]{1,40})$",
+   "$1をフォロー"
+  ],
+  [
+   "^You're on (Free|Pro\\+?)$",
+   "現在のプラン：$t1"
+  ],
+  [
+   "^Cancel (Pro\\+?)\\?$",
+   "$1を解約しますか？"
+  ],
+  [
+   "^Cancel (Pro\\+?)$",
+   "$1を解約"
+  ],
+  [
+   "^Keep (Pro\\+?)$",
+   "$1を続ける"
+  ],
+  [
+   "^Ends on (.+)$",
+   "$t1に終了"
+  ],
+  [
+   "^Cancelled\\. You keep (Pro\\+?) until then\\.$",
+   "解約しました。それまでは$1を使えます。"
+  ],
+  [
+   "^(Pro\\+?) cancelled\\. It stays on until (.+), and nothing more is charged\\.$",
+   "$1を解約しました。$t2まで使えて、これ以上の請求はありません。"
+  ],
+  [
+   "^(Pro\\+?) continues\\. Nothing changes\\.$",
+   "$1はそのまま続きます。変更はありません。"
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
+   "$t2まで$1を使えます。その後は無料プラン（2か国、1日5件の通知、7日間の履歴）に戻ります。リストは残り、最初の2か国を超える国は一時停止し、戻れば再開します。"
+  ],
+  [
+   "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
+   "$2のアカウントで$1はすでに有効です。復元するものはありません。"
+  ],
+  [
+   "^No purchases found for (.+)\\. Bought in the app\\? Open the app on that phone and log in to this same account\\.$",
+   "$1のアカウントで購入が見つかりません。アプリで購入しましたか？そのスマートフォンでアプリを開き、同じアカウントでログインしてください。"
+  ],
+  [
+   "^Welcome to (Pro\\+?)\\. (.+)$",
+   "$1へようこそ。$t2"
+  ],
+  [
+   "^Daily limit is (\\d+) on (Free|Pro\\+?)\\. Turn the dial on the real console to set it lower\\.$",
+   "$t2プランの1日の上限は$1件です。実際のコンソールのダイヤルを回すと低く設定できます。"
+  ],
+  [
+   "^That is the most your plan follows(?:, (\\d+) countries)?\\. Unfollow one first, or see plans\\.$",
+   "今のプランでフォローできる上限です。先に1つフォローを解除するか、プランを見てください。"
+  ],
+  [
+   "^You're not following any country\\. Follow up to (\\d+|as many as you like) on (Free|Pro\\+?)\\.$",
+   "フォロー中の国はありません。$t2プランでフォローできる国：$t1。"
+  ],
+  [
+   "^as many as you like$",
+   "無制限"
+  ],
+  [
+   "^Following (.+) on this device\\. Create a free account to get alerts\\.$",
+   "この端末で$1をフォローしています。通知を受け取るには無料アカウントを作成してください。"
+  ],
+  [
+   "^Following (.+)\\. Verified changes there reach you, at most (\\d+) a day\\.$",
+   "$1をフォローしました。確認された変化を1日最大$2件お知らせします。"
+  ],
+  [
+   "^Unfollowed (.+)\\. No more alerts from there\\.$",
+   "$1のフォローを解除しました。今後その国の通知は届きません。"
+  ],
+  [
+   "^Could not follow (.+)\\. (.+)$",
+   "$1をフォローできませんでした。$t2"
+  ],
+  [
+   "^Could not unfollow (.+)\\. (.+)$",
+   "$1のフォローを解除できませんでした。$t2"
+  ],
+  [
+   "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
+   "$1の通知をオンにしました。1日最大5件、同じ出来事は2回送りません。タイムマシンは7日前までさかのぼれます。"
+  ],
+  [
+   "^Account created\\. Following (.+); alerts are on\\.$",
+   "アカウントを作成しました。$1をフォローし、通知をオンにしました。"
+  ],
+  [
+   "^Logged in as (.+)\\.$",
+   "$1でログインしました。"
+  ],
+  [
+   "^You need to be (\\d+) or older to create an account\\.$",
+   "アカウントを作成するには$1歳以上である必要があります。"
+  ],
+  [
+   "^Your nickname shows only on what you add, like a source or a correction\\. You need to be (\\d+) or older\\.$",
+   "ニックネームは、情報源や訂正など自分が追加したものにだけ表示されます。$1歳以上である必要があります。"
+  ],
+  [
+   "^Connecting to (.+)$",
+   "$1に接続中"
+  ],
+  [
+   "^(.+) hidden: (\\d+) stor(?:y|ies) left your alerts, the brief and the globe\\.$",
+   "$1を非表示：ニュース$2件が通知、ブリーフィング、地球儀から外れました。"
+  ],
+  [
+   "^(.+) is back in your alerts, the brief and on the globe\\.$",
+   "$1が通知、ブリーフィング、地球儀に戻りました。"
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "$1に招待を送りました。"
+  ],
+  [
+   "^(.+) joined\\. (\\d) of 3: (\\d) more for a free month of Pro\\.$",
+   "$1さんが参加しました。3人中$2人：あと$3人でProが1か月無料。"
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "$1に送りました。カードには$2社という数が表示されます。"
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (.+)\\.$",
+   "$1に投稿しました。リンクのプレビューに$2が表示されます。"
+  ],
+  [
+   "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
+   "ウィジェット$1を追加しました。$2を表示します。ウィジェットから直接変更できます。"
+  ]
+ ],
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}"
+});

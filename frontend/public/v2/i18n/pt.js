@@ -1,0 +1,1308 @@
+/* 새 화면(/v2) 포르투갈어(브라질) 사전. 영어 원문 → 포르투갈어(브라질). 형식과 규칙은 i18n/l10n.js 맨 위 설명을 보세요.
+ * 키(영어 원문)와 순서는 ko.js 와 같습니다. ko.js 에 문장을 더하면 여기에도 더합니다.
+ * 심각도: Watch Observação · Serious Importante · Severe Grave · Critical Crítico. 0~100 점수는 쓰지 않습니다.
+ * 낱말: outlet veículo, source fonte, brief resumo, follow seguir, Free Grátis, você.
+ * 이 파일은 WWPL10N.add("pt", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
+WWPL10N.add("pt", {
+ "text": {
+  "\"Only what three outlets confirm.\"": "\"Só o que três veículos confirmam.\"",
+  ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", um link para criar uma nova senha está a caminho. Pode levar um minuto; veja também o spam.",
+  ", latest": ", mais recente",
+  ". The globe also shows": ". O globo também mostra",
+  "1 like": "1 curtida",
+  "1 of 5 today": "1 de 5 hoje",
+  "1 outlet": "1 veículo",
+  "1 upvote": "1 voto a favor",
+  "10 or more deaths, or a country-wide emergency": "10 ou mais mortes, ou uma emergência nacional",
+  "100 alerts a day and quiet hours": "100 alertas por dia e horário silencioso",
+  "2 outlets": "2 veículos",
+  "2 to 20 letters, numbers or _": "De 2 a 20 letras, números ou _",
+  "20 alerts a day and quiet hours": "20 alertas por dia e horário silencioso",
+  "23:00 to 07:00, Pro": "Das 23:00 às 07:00, Pro",
+  "3 independent outlets, and above that country's 30-day range": "3 veículos independentes, e acima da faixa de 30 dias daquele país",
+  "3 independent outlets, at most 5 a day": "3 veículos independentes, no máximo 5 por dia",
+  "30 days in the time machine": "30 dias na máquina do tempo",
+  "30 days of history is part of Pro.": "O histórico de 30 dias faz parte do Pro.",
+  "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 países, 20 alertas por dia, 30 dias de histórico. 7 dias grátis",
+  "7 days free": "7 dias grátis",
+  "7 days of history": "7 dias de histórico",
+  "8 or more characters": "8 caracteres ou mais",
+  "90 days in the time machine": "90 dias na máquina do tempo",
+  "90 days of history is part of Pro+.": "O histórico de 90 dias faz parte do Pro+.",
+  "a budget decision, no one hurt": "uma decisão de orçamento, ninguém ferido",
+  "a day": "por dia",
+  "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Um widget de desktop mostra o globo. Quando um país que você segue muda, seu iPhone mostra isso na Dynamic Island por até 8 horas, e um widget da tela de bloqueio guarda a novidade mais recente. No Android há um widget para a tela inicial.",
+  "A is the highest.": "A é a mais alta.",
+  "a month": "por mês",
+  "A new code is on its way.": "Um novo código está a caminho.",
+  "A news globe that only shows changes three outlets agree on": "Um globo de notícias que só mostra mudanças em que três veículos concordam",
+  "a phone opens its own share sheet, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "no celular, abre o menu de compartilhamento do próprio aparelho, então qualquer app que você tem funciona. No computador, X, Reddit, Telegram e WhatsApp abrem a própria página de publicação com este texto e o link preenchidos. Nada para conectar: a imagem vem do próprio link, o mesmo cartão que você vê no celular.",
+  "A pin appears when three outlets agree": "Um pino aparece quando três veículos concordam",
+  "a policy step, no one hurt": "uma medida política, ninguém ferido",
+  "A weekly report": "Um relatório semanal",
+  "a year": "por ano",
+  "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "Cerca de 230 fontes de notícias, lidas por inteiro mais ou menos a cada 20 minutos, além de GDELT e UCDP. Os veículos aparecem só pelo nome; não mostramos logotipos nem sugerimos parceria.",
+  "About WeWantPeace": "Sobre o WeWantPeace",
+  "Access": "Acesso",
+  "Account": "Conta",
+  "Account created. Follow a country from any card to get alerts.": "Conta criada. Siga um país em qualquer cartão para receber alertas.",
+  "Add a link": "Adicionar um link",
+  "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "Adicione um link para a reportagem de outro veículo, ou aponte um lugar ou tema errado. Links confirmados rendem um selo de colaborador.",
+  "Add a source": "Adicionar uma fonte",
+  "Add a widget": "Adicionar um widget",
+  "ago": "atrás",
+  "Agree to all": "Aceitar tudo",
+  "Agreements": "Termos",
+  "Air strike": "Ataque aéreo",
+  "air strike": "ataque aéreo",
+  "Al Hudaydah": "Hodeida",
+  "Alerts": "Alertas",
+  "Alerts a day": "Alertas por dia",
+  "Alerts come through the app or the browser. You can change all of this on the console.": "Os alertas chegam pelo app ou pelo navegador. Você pode mudar tudo isso no console.",
+  "Alerts off": "Alertas desligados",
+  "Alerts on": "Alertas ligados",
+  "Alerts only for verified changes": "Alertas só para mudanças verificadas",
+  "Alerts, history and email": "Alertas, histórico e e-mail",
+  "All": "Tudo",
+  "Already have an account?": "Já tem uma conta?",
+  "Already paying?": "Já é assinante?",
+  "Also verified today": "Também verificado hoje",
+  "Anything new on Riyadh?": "Alguma novidade sobre Riad?",
+  "Anything we should know?": "Algo que devemos saber?",
+  "API and database": "API e banco de dados",
+  "App": "App",
+  "Apple": "Apple",
+  "Applies to alerts and the brief": "Vale para alertas e para o resumo",
+  "Apr": "abr",
+  "April": "abril",
+  "Are you seeing the news from Kyiv?": "Você está vendo as notícias de Kiev?",
+  "Armed clash": "Confronto armado",
+  "armed clash": "confronto armado",
+  "at": "às",
+  "At least 2 characters.": "No mínimo 2 caracteres.",
+  "At most": "No máximo",
+  "Aug": "ago",
+  "August": "agosto",
+  "Available": "Disponível",
+  "Back": "Voltar",
+  "Back to log in": "Voltar ao login",
+  "Back to the board": "Voltar ao mural",
+  "Back to the cabin": "Voltar à cabine",
+  "Back to the console": "Voltar ao console",
+  "Back to the globe": "Voltar ao globo",
+  "Back to the share sheet": "Voltar ao menu de compartilhamento",
+  "Back to the shelf": "Voltar à prateleira",
+  "Back to today: the globe shows the last 24 hours.": "De volta a hoje: o globo mostra as últimas 24 horas.",
+  "Basis": "Base",
+  "Before a third outlet confirms, so they can be wrong": "Antes de um terceiro veículo confirmar, então podem estar errados",
+  "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "Antes de um terceiro veículo confirmar, então podem estar errados. Levante a tampa para ligar",
+  "Belgorod": "Belgorod",
+  "Belgorod oblast": "Oblast de Belgorod",
+  "Billed monthly. Cancel any time.": "Cobrança mensal. Cancele quando quiser.",
+  "Billing period": "Período de cobrança",
+  "Birth year": "Ano de nascimento",
+  "Board": "Mural",
+  "Buy for life": "Comprar vitalício",
+  "Buy Pro for life": "Comprar Pro vitalício",
+  "Buy Pro+ for life": "Comprar Pro+ vitalício",
+  "by": "por",
+  "Cabin": "Cabine",
+  "CABIN TAB 02": "CABIN TAB 02",
+  "Cancel": "Cancelar",
+  "Cancel any time": "Cancele quando quiser",
+  "Cancelled.": "Cancelado.",
+  "Check the details and try again.": "Confira os dados e tente de novo.",
+  "Check your email": "Confira seu e-mail",
+  "Checking": "Verificando",
+  "Choose how you appear": "Escolha como você aparece",
+  "Choose Pro+": "Escolher Pro+",
+  "City-level location": "Localização no nível da cidade",
+  "Close": "Fechar",
+  "Close the cover": "Fechar a tampa",
+  "Collection": "Coleta",
+  "Collector heartbeat": "Status do coletor",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Os ataques com explosivos na Colômbia mostravam 12 fontes. Só 1 veículo informou o número de 13 ataques. Movido para não confirmado.",
+  "Compare plans": "Comparar planos",
+  "Compiled from": "Reunido de",
+  "Confirmed": "Confirmado",
+  "Confirmed by an official statement. Outlet reports are still coming in.": "Confirmado por um comunicado oficial. Reportagens dos veículos ainda estão chegando.",
+  "Confirmed changes": "Mudanças confirmadas",
+  "Confirming with your account": "Confirmando com sua conta",
+  "Conflict": "Conflito",
+  "Conflict layer": "Camada de conflitos",
+  "Console": "Console",
+  "Continue": "Continuar",
+  "Continue to payment": "Continuar para o pagamento",
+  "Continue with Apple": "Continuar com Apple",
+  "Continue with Google": "Continuar com Google",
+  "Copy link": "Copiar link",
+  "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Não é possível copiar aqui. O link está selecionado: pressione Ctrl+C, ou Cmd+C no Mac.",
+  "Correction": "Correção",
+  "Corrections": "Correções",
+  "Countries": "Países",
+  "Countries you follow": "Países que você segue",
+  "Country": "País",
+  "Cover closed, so fast alerts are off. Only verified changes reach you.": "Tampa fechada, então os alertas rápidos estão desligados. Só mudanças verificadas chegam até você.",
+  "Create a free account": "Criar uma conta grátis",
+  "Create a free account first. Your plan attaches to it, on the web and in the app.": "Primeiro crie uma conta grátis. Seu plano fica ligado a ela, na web e no app.",
+  "Create account": "Criar conta",
+  "Create an account": "Criar uma conta",
+  "Create your account": "Crie sua conta",
+  "Create your free account": "Crie sua conta grátis",
+  "Creating your account": "Criando sua conta",
+  "Critical": "Crítico",
+  "critical": "crítico",
+  "Daily edition": "Edição diária",
+  "Daily edition off.": "Edição diária desligada.",
+  "Daily edition on. It arrives every morning.": "Edição diária ligada. Ela chega toda manhã.",
+  "Daily email": "E-mail diário",
+  "Daily email edition": "Edição diária por e-mail",
+  "Daily email editions are part of Pro.": "As edições diárias por e-mail fazem parte do Pro.",
+  "Daily limit 5": "Limite diário 5",
+  "Daily limit 5, raise it with Pro": "Limite diário 5, aumente com o Pro",
+  "damage reports coming in": "relatos de danos chegando",
+  "Damage, disruption or injuries": "Danos, interrupções ou feridos",
+  "Death tolls come only from UCDP records, weeks after an event": "O número de mortos vem só dos registros do UCDP, semanas depois do evento",
+  "Deaths": "Mortes",
+  "Deaths confirmed": "Mortes confirmadas",
+  "deaths confirmed by the mayor": "mortes confirmadas pelo prefeito",
+  "Dec": "dez",
+  "December": "dezembro",
+  "Delivered": "Entregue",
+  "Desktop": "Desktop",
+  "Desktop widget": "Widget de desktop",
+  "Devices and extras": "Dispositivos e extras",
+  "Did the EU agree anything today?": "A UE fechou algum acordo hoje?",
+  "Disaster": "Desastre",
+  "Dismiss": "Dispensar",
+  "Done": "Concluído",
+  "Donetsk oblast": "Oblast de Donetsk",
+  "Dots: stories by hour": "Pontos: notícias por hora",
+  "Down": "Fora do ar",
+  "Drone strike": "Ataque de drone",
+  "drone strike": "ataque de drone",
+  "Drone strike on Odesa port": "Ataque de drone ao porto de Odessa",
+  "drone strike on the port, 4 outlets": "ataque de drone ao porto, 4 veículos",
+  "Dynamic Island and lock screen": "Dynamic Island e tela de bloqueio",
+  "Each dot is a story, at the hour of its latest report": "Cada ponto é uma notícia, na hora da reportagem mais recente",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada evento é desenhado pelo tipo: uma tempestade como uma espiral de nuvens, um ataque como um clarão, um míssil como sua trajetória, um bloqueio como uma linha no mar. As formas são símbolos colocados no local informado, não imagens de satélite.",
+  "Each friend who joins counts toward a free month of Pro.": "Cada amigo que entra conta para um mês grátis de Pro.",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Cada veículo que noticiou, quando, e um link para a reportagem. Quando corrigimos um lugar ou um número, a correção fica registrada publicamente.",
+  "Easing": "Alívio",
+  "Edition of": "Edição de",
+  "Eilat": "Eilat",
+  "El Fasher": "El Fasher",
+  "Email": "E-mail",
+  "Email address": "Endereço de e-mail",
+  "English": "Português",
+  "Enter": "Enter",
+  "Enter an email address like name@example.com.": "Digite um e-mail como nome@exemplo.com.",
+  "Enter the cabin": "Entrar na cabine",
+  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "Digite o e-mail que você usa para entrar. Enviamos um link para criar uma nova senha; ele vale por uma hora.",
+  "Enter the year you were born, like 1990.": "Digite o ano em que você nasceu, por exemplo 1990.",
+  "Enter your password.": "Digite sua senha.",
+  "Escape": "Esc",
+  "Estimated": "Estimado",
+  "Events over time": "Eventos ao longo do tempo",
+  "Every morning at": "Toda manhã às",
+  "Every pin lists its sources": "Cada pino lista suas fontes",
+  "Every source count, label and correction": "Cada contagem de fontes, rótulo e correção",
+  "Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.": "Cada contagem de fontes, rótulo e correção é grátis para todos. Você paga por mais países, mais alertas e o histórico do globo.",
+  "Every summary sentence comes from the linked reports.": "Cada frase do resumo vem das reportagens linkadas.",
+  "Facts are wrong": "Os fatos estão errados",
+  "Family": "Família",
+  "Fast alerts": "Alertas rápidos",
+  "Fast alerts off. Only verified changes reach you.": "Alertas rápidos desligados. Só mudanças verificadas chegam até você.",
+  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "Alertas rápidos ligados. Eles chegam antes de um terceiro veículo confirmar, então cada um é marcado como Não confirmado.",
+  "Feb": "fev",
+  "February": "fevereiro",
+  "File": "Arquivo",
+  "Filter": "Filtrar",
+  "Finish your account first.": "Primeiro termine sua conta.",
+  "First report": "Primeira reportagem",
+  "Flag a mistake": "Apontar um erro",
+  "Follow": "Seguir",
+  "Follow 2 countries": "Seguir 2 países",
+  "Follow 5 countries": "Seguir 5 países",
+  "Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.": "Siga um país e as mudanças verificadas dele chegam aqui: no máximo 5 por dia, nunca o mesmo evento duas vezes.",
+  "Follow as many countries as you like": "Siga quantos países quiser",
+  "Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.": "No Grátis você segue até 2 países. Você fica sabendo de cada mudança verificada lá, nunca do mesmo evento duas vezes, e no máximo 5 por dia.",
+  "Following": "Seguindo",
+  "Following and alerts": "Seguindo e alertas",
+  "For everyone, no card needed": "Para todos, sem cartão",
+  "for life": "vitalício",
+  "Forgot your password?": "Esqueceu a senha?",
+  "Four outlets reported damage to port buildings. The Air Force named the area the drones came from.": "Quatro veículos noticiaram danos a prédios do porto. A Força Aérea indicou a área de onde vieram os drones.",
+  "Free": "Grátis",
+  "free": "grátis",
+  "Free follows 2 countries. Pro follows 5, Pro+ as many as you like.": "O Grátis segue 2 países. O Pro segue 5, o Pro+ quantos você quiser.",
+  "Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.": "O Grátis segue 2 países. Deixe de seguir um no mural, ou siga 5 com o Pro.",
+  "Free for everyone": "Grátis para todos",
+  "Free includes": "O Grátis inclui",
+  "Free plan": "Plano grátis",
+  "Free, no ads": "Grátis, sem anúncios",
+  "Fri": "sex",
+  "Friday": "sexta-feira",
+  "Gaza City": "Cidade de Gaza",
+  "Gaza Civil Defence": "Defesa Civil de Gaza",
+  "Gaza Strip": "Faixa de Gaza",
+  "Getting worse": "Piorando",
+  "Globe shows today": "O globo mostra hoje",
+  "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "O login com Google não funciona neste navegador dentro do app. Abra a página no Chrome ou no Safari, ou use o e-mail.",
+  "Heard anything about Colombia?": "Ouviu algo sobre a Colômbia?",
+  "Held for review": "Em revisão",
+  "Help verify": "Ajudar a verificar",
+  "Hide": "Ocultar",
+  "Hide password": "Ocultar senha",
+  "Hide topics": "Ocultar temas",
+  "History and depth": "Histórico e profundidade",
+  "History range": "Período",
+  "Hodeidah": "Hodeida",
+  "Hollow": "Vazado",
+  "How it works": "Como funciona",
+  "How it's ranked": "Como é a classificação",
+  "How should we reach you?": "Como devemos avisar você?",
+  "How we count": "Como contamos",
+  "How we count and rank": "Como contamos e classificamos",
+  "https://": "https://",
+  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "Acompanho os conflitos do mundo no WeWantPeace: só mudanças em que três veículos concordam, cada uma com suas fontes, e sem anúncios. Entre pelo meu link.",
+  "If an account uses": "Se houver uma conta com",
+  "in a row": "semanas seguidas",
+  "In the real service": "No serviço real",
+  "In this edition": "Nesta edição",
+  "in today's brief": "no resumo de hoje",
+  "Included": "Incluído",
+  "Incoming": "Chegando",
+  "independent outlets": "veículos independentes",
+  "Invite 3 friends, get a month of Pro": "Convide 3 amigos e ganhe um mês de Pro",
+  "Invite friends": "Convidar amigos",
+  "Is the cyclone bad?": "O ciclone está forte?",
+  "Israeli military statement and 6 outlets": "Comunicado do exército israelense e 6 veículos",
+  "Jan": "jan",
+  "January": "janeiro",
+  "Jenin": "Jenin",
+  "Join me on WeWantPeace": "Venha para o WeWantPeace comigo",
+  "joined": "entrou",
+  "Jul": "jul",
+  "July": "julho",
+  "Jun": "jun",
+  "June": "junho",
+  "Keys 1 to 5": "Teclas 1 a 5",
+  "Khan Yunis": "Khan Younis",
+  "Kharkiv": "Kharkiv",
+  "Kharkiv oblast": "Oblast de Kharkiv",
+  "Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.": "Kharkiv: agora 3 veículos concordam. A marca fica sólida e vai para a faixa superior.",
+  "Khartoum state": "Estado de Cartum",
+  "Kherson": "Kherson",
+  "Kherson oblast": "Oblast de Kherson",
+  "Kostiantynivka": "Kostiantynivka",
+  "Kursk": "Kursk",
+  "Kursk oblast": "Oblast de Kursk",
+  "Kyiv": "Kiev",
+  "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "A Ponte Sul de Kiev mostrava 36 fontes. Só 3 veículos noticiaram a ponte em si; os outros 33 tratavam de notícias sem relação no mesmo grupo. Número corrigido para 3.",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "O ataque à Ponte Sul de Kiev estava arquivado em Rússia. Movido para Ucrânia: forças russas atacaram a ponte em Kiev.",
+  "Laptop": "Notebook",
+  "Last 7 days": "Últimos 7 dias",
+  "Last full pass": "Última leitura completa",
+  "Last story": "Última notícia",
+  "Latest report": "Reportagem mais recente",
+  "Launch area": "Área de lançamento",
+  "Launch area (est.)": "Área de lançamento (est.)",
+  "Launch area, est.": "Área de lançamento, est.",
+  "Leave the terminal": "Sair do terminal",
+  "Lebanese Health Ministry": "Ministério da Saúde do Líbano",
+  "Lifetime": "Vitalício",
+  "Lift the cover": "Levante a tampa",
+  "Lines show 7 days; 30-day lines come with Pro.": "As linhas mostram 7 dias; as de 30 dias vêm com o Pro.",
+  "Lines show the last 7 days.": "As linhas mostram os últimos 7 dias.",
+  "Link": "Link",
+  "Link copied": "Link copiado",
+  "Link copied. Paste it anywhere; the preview card comes with it.": "Link copiado. Cole onde quiser; o cartão de prévia vai junto.",
+  "Link preview": "Prévia do link",
+  "Link sent for checking.": "Link enviado para verificação.",
+  "Link to the report": "Link para a reportagem",
+  "List": "Lista",
+  "List view": "Visualização em lista",
+  "Live": "Ao vivo",
+  "Live now": "Ao vivo agora",
+  "Live now. Updated": "Ao vivo agora. Atualizado",
+  "Live status": "Status ao vivo",
+  "Loading satellite imagery": "Carregando imagens de satélite",
+  "Loading the brief": "Carregando o resumo",
+  "Local authorities": "Autoridades locais",
+  "Location": "Local",
+  "Locations": "Locais",
+  "Log in": "Entrar",
+  "Log in first, then restore. Purchases belong to your account.": "Entre primeiro e depois restaure. As compras pertencem à sua conta.",
+  "Log in first.": "Entre primeiro.",
+  "Log in to get your countries and alerts back.": "Entre para ter de volta seus países e alertas.",
+  "Log in to manage your plan.": "Entre para gerenciar seu plano.",
+  "Log in to send this; it keeps spam out.": "Entre para enviar; isso evita spam.",
+  "Log out": "Sair",
+  "Logged out. Your countries stay on this device until you log in again.": "Você saiu. Seus países ficam neste aparelho até você entrar de novo.",
+  "Logging in": "Entrando",
+  "Manage or cancel": "Gerenciar ou cancelar",
+  "Mar": "mar",
+  "March": "março",
+  "Maritime": "Marítimo",
+  "May": "mai",
+  "Message": "Mensagem",
+  "Messages": "Mensagens",
+  "Method": "Método",
+  "mina.park@example.com": "mina.park@example.com",
+  "Missile fired at Eilat, intercepted": "Míssil lançado contra Eilat, interceptado",
+  "missile from Yemen intercepted, Israeli military": "míssil do Iêmen interceptado, exército israelense",
+  "Missile strike": "Ataque com míssil",
+  "missile strike": "ataque com míssil",
+  "Missile strike on Kyiv's Southern Bridge": "Ataque com míssil à Ponte Sul de Kiev",
+  "missile strike, Ukrainian Air Force and 3 outlets": "ataque com míssil, Força Aérea da Ucrânia e 3 veículos",
+  "Missing": "Sem resposta",
+  "Mon": "seg",
+  "Monday": "segunda-feira",
+  "Mondays. Stop it from any email": "Às segundas. Pare a partir de qualquer e-mail",
+  "Mondays: what got worse or eased, and your countries. Free": "Às segundas: o que piorou ou aliviou, e seus países. Grátis",
+  "Monthly": "Mensal",
+  "monthly": "mensal",
+  "More apps": "Mais apps",
+  "more outlets.": "veículos a mais.",
+  "Most verified": "Mais verificado",
+  "Most verified reporting": "Reportagens mais verificadas",
+  "Most verified, last 7 days": "Mais verificado, últimos 7 dias",
+  "Nabatieh": "Nabatieh",
+  "NASA Blue Marble": "NASA Blue Marble",
+  "Never the same event twice. Pro 20, Pro+ 100": "Nunca o mesmo evento duas vezes. Pro 20, Pro+ 100",
+  "New here?": "Primeira vez aqui?",
+  "new in Following": "novo em Seguindo",
+  "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Nova reportagem: um possível ataque de drone em Kharkiv. Só um veículo até agora, então aparece como estimado.",
+  "News feeds read": "Fontes de notícias lidas",
+  "Next": "Próximo",
+  "Next alert": "Próximo alerta",
+  "Next alert, preview": "Próximo alerta, prévia",
+  "Next brief at": "Próximo resumo às",
+  "Next brief in": "Próximo resumo em",
+  "Next edition at": "Próxima edição às",
+  "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Em seguida você escolhe um apelido e aceita os Termos e a Política de Privacidade. Nunca vendemos seus dados.",
+  "Nickname": "Apelido",
+  "No ads": "Sem anúncios",
+  "No ads, no betting": "Sem anúncios, sem apostas",
+  "No ads.": "Sem anúncios.",
+  "No betting": "Sem apostas em guerras",
+  "No betting on wars.": "Sem apostas em guerras.",
+  "No clear trend": "Sem tendência clara",
+  "No connection. Check it and try again.": "Sem conexão. Verifique e tente de novo.",
+  "No country yet": "Nenhum país ainda",
+  "No endless feed. Read today's brief, close it, come back tomorrow.": "Sem feed infinito. Leia o resumo de hoje, feche e volte amanhã.",
+  "no one hurt": "ninguém ferido",
+  "No one hurt, nothing damaged": "Ninguém ferido, nada danificado",
+  "No renewals": "Sem renovações",
+  "No renewals.": "Sem renovações.",
+  "No stories": "Nenhuma notícia",
+  "No verified change today": "Nenhuma mudança verificada hoje",
+  "North Darfur": "Darfur do Norte",
+  "northern Yemen": "norte do Iêmen",
+  "Not included": "Não incluído",
+  "Nothing is waiting.": "Nada aguardando.",
+  "Notice": "Aviso",
+  "Nov": "nov",
+  "November": "novembro",
+  "now": "agora",
+  "Oct": "out",
+  "October": "outubro",
+  "Odesa": "Odessa",
+  "Odesa oblast": "Oblast de Odessa",
+  "of": "de",
+  "of 3 outlets so far.": "de 3 veículos até agora.",
+  "of 5": "de 5",
+  "Off": "Desligado",
+  "Official statement": "Comunicado oficial",
+  "oil exports halted": "exportações de petróleo paradas",
+  "OK": "OK",
+  "Omdurman": "Omdurman",
+  "On": "Ligado",
+  "On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.": "No Android você também pode cancelar nas assinaturas do Google Play. Restaurar e cancelar funcionam igual na web e no app.",
+  "on any plan.": "em qualquer plano.",
+  "on every plan.": "em todos os planos.",
+  "on wars.": "|.",
+  "once": "uma vez",
+  "One missed week does not reset the count.": "Perder uma semana não zera a contagem.",
+  "One payment, no renewals": "Um pagamento, sem renovações",
+  "One widget for now, and it is already on your desktop.": "Por enquanto há um widget, e ele já está no seu desktop.",
+  "Only letters, numbers and _ work.": "Só letras, números e _ funcionam.",
+  "Open the console": "Abrir o console",
+  "Open the first report": "Abrir a primeira reportagem",
+  "Open the list view": "Abrir a visualização em lista",
+  "Optional": "Opcional",
+  "or scroll to see how it works": "ou role para ver como funciona",
+  "or with email": "ou com e-mail",
+  "outlet": "veículo",
+  "Outlets": "Veículos",
+  "outlets": "veículos",
+  "outlets agree.": "veículos concordam.",
+  "outlets today": "veículos hoje",
+  "outlets verified": "veículos verificados",
+  "outlets.": "veículos.",
+  "Page A1": "Página A1",
+  "Paid in Pro time and a badge, never cash.": "Pago em tempo de Pro e um selo, nunca em dinheiro.",
+  "Paid once": "Pago uma vez",
+  "Password": "Senha",
+  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it counts toward verification and toward your contributor badge.": "Cole um link para a reportagem de outro veículo sobre este evento. Verificamos se é o mesmo evento; se for, conta para a verificação e para o seu selo de colaborador.",
+  "Path, 24 h": "Trajetória, 24 h",
+  "Pause the replay": "Pausar a reprodução",
+  "Pay with Google Play, in the app": "Pague com o Google Play, no app",
+  "Phone": "Celular",
+  "Pick what is wrong.": "Escolha o que está errado.",
+  "Pins sit at city or region level. Military positions are shown only as a region, and only after a delay.": "Os pinos ficam no nível de cidade ou região. Posições militares aparecem só como região, e só depois de um atraso.",
+  "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "Os lugares são classificados por quantos veículos independentes confirmaram suas mudanças nos últimos 7 dias. A linha ao lado mostra esses 7 dias em relação à faixa de 30 dias do próprio país.",
+  "Places are ranked by verified reporting. We do not give countries a score.": "Os lugares são classificados por reportagens verificadas. Não damos nota aos países.",
+  "Plans": "Planos",
+  "Pokrovsk": "Pokrovsk",
+  "Post": "Publicar",
+  "Post on X": "Publicar no X",
+  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "Pressione 1 a 5, ou use estas teclas, para navegar. Lista abre o resumo de hoje como um jornal que dá para ler sem o globo.",
+  "Primorsko-Akhtarsk area, Russia": "Região de Primorsko-Akhtarsk, Rússia",
+  "Privacy Policy": "Política de Privacidade",
+  "Pro": "Pro",
+  "Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.": "O Pro segue 5 países. Deixe de seguir um no mural, ou passe para o Pro+ para seguir quantos quiser.",
+  "Pro raises the limit to 20 a day, Pro+ to 100.": "O Pro aumenta o limite para 20 por dia, o Pro+ para 100.",
+  "Pro+": "Pro+",
+  "Pro+,": "Pro+,",
+  "Pro,": "Pro,",
+  "Profile": "Perfil",
+  "Prototype: no payment is taken and no card is asked for. In the real service the web opens the payment page and the app opens Google Play.": "Protótipo: nenhum pagamento é cobrado e nenhum cartão é pedido. No serviço real, a web abre a página de pagamento e o app abre o Google Play.",
+  "Provisional, can still change": "Provisório, ainda pode mudar",
+  "Public log": "Registro público",
+  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "Coloque o globo no seu desktop e na tela de bloqueio, ou compartilhe um cartão que sempre traz a contagem de fontes.",
+  "Quiet hours": "Horário silencioso",
+  "Quiet hours are part of Pro.": "O horário silencioso faz parte do Pro.",
+  "Quiet hours off": "Horário silencioso desligado",
+  "Quiet hours on": "Horário silencioso ligado",
+  "Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00.": "Horário silencioso ligado. Nada toca das 23:00 às 07:00; você recebe um resumo às 07:00.",
+  "Quiet today": "Calmo hoje",
+  "Range": "Período",
+  "Rank": "Posição",
+  "Ranking": "Classificação",
+  "Read": "Ler",
+  "Read from api.wewantpeace.live/health at": "Lido de api.wewantpeace.live/health às",
+  "Read the whole brief in today's paper": "Leia o resumo completo no jornal de hoje",
+  "Red and green": "Vermelho e verde",
+  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "Vermelho significa que a cobertura subiu acima da faixa recente do próprio país; verde, que caiu. Descreve a cobertura, não quem está certo.",
+  "Reddit": "Reddit",
+  "Region only": "Só região",
+  "Replay this range": "Reproduzir este período",
+  "Replaying": "Reproduzindo",
+  "Replaying,": "Reproduzindo,",
+  "Report a mistake": "Informar um erro",
+  "Report sent. A person reviews it.": "Informe enviado. Uma pessoa vai revisar.",
+  "Reports in the last 24 h": "Reportagens nas últimas 24 h",
+  "Required": "Obrigatório",
+  "Reset your password": "Redefina sua senha",
+  "Restore a purchase": "Restaurar uma compra",
+  "Running": "Funcionando",
+  "Russian regional governor": "Governador regional russo",
+  "Same story twice": "A mesma notícia duas vezes",
+  "Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.": "Evento de exemplo desenhado para este protótipo. Os eventos reais virão de sinais do GDELT, contagens de veículos e registros do UCDP.",
+  "Sample events for review.": "Eventos de exemplo para revisão.",
+  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "Eventos de exemplo para revisão. As mortes só aparecem a partir dos registros do UCDP, semanas depois.",
+  "Sanctions": "Sanções",
+  "Saratov region, Russia": "Região de Saratov, Rússia",
+  "Sat": "sáb",
+  "Satellite view": "Vista de satélite",
+  "Saturday": "sábado",
+  "Save 25%": "Economize 25%",
+  "Saving": "Salvando",
+  "Saw something about Japan's budget": "Vi algo sobre o orçamento do Japão",
+  "Scope": "Radar",
+  "Search places or topics": "Buscar lugares ou temas",
+  "Search the brief": "Buscar no resumo",
+  "Search this edition": "Buscar nesta edição",
+  "See all plans": "Ver todos os planos",
+  "See plans": "Ver planos",
+  "See the globe": "Ver o globo",
+  "See your list": "Ver sua lista",
+  "Select the link to copy": "Selecione o link para copiar",
+  "Send": "Enviar",
+  "Send for checking": "Enviar para verificação",
+  "Send it again": "Enviar de novo",
+  "Send report": "Enviar informe",
+  "Send the link": "Enviar o link",
+  "Send with": "Enviar com",
+  "Sending": "Enviando",
+  "sent today": "enviados hoje",
+  "Sep": "set",
+  "Sept": "set",
+  "September": "setembro",
+  "Serious": "Importante",
+  "serious": "importante",
+  "Severe": "Grave",
+  "severe": "grave",
+  "Severity": "Gravidade",
+  "Share": "Compartilhar",
+  "Share again": "Compartilhar de novo",
+  "Share card": "Cartão de compartilhamento",
+  "Share this story": "Compartilhar esta notícia",
+  "Shelf": "Prateleira",
+  "Shelling": "Bombardeio",
+  "shelling": "bombardeio",
+  "Show": "Mostrar",
+  "Show password": "Mostrar senha",
+  "Show the globe anyway": "Mostrar o globo mesmo assim",
+  "Showing the list view.": "Mostrando a visualização em lista.",
+  "Shown at city level.": "Mostrado no nível da cidade.",
+  "Shows the globe and the countries you follow.": "Mostra o globo e os países que você segue.",
+  "Sign up": "Cadastrar",
+  "Sign up free": "Cadastre-se grátis",
+  "Signed in": "Conectado",
+  "Simulate a new report": "Simular uma nova reportagem",
+  "Site": "Site",
+  "Skip for now": "Agora não",
+  "Skip tour": "Pular o tour",
+  "Something else": "Outra coisa",
+  "Something went wrong on our side. Try again in a minute.": "Algo deu errado do nosso lado. Tente de novo em um minuto.",
+  "Source counts, labels and corrections are": "Contagens de fontes, rótulos e correções são",
+  "South Lebanon": "Sul do Líbano",
+  "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque à Ponte Sul movido de Rússia para Ucrânia, agora 3 veículos",
+  "Southern District": "Distrito Sul",
+  "Start 7-day free trial": "Começar teste grátis de 7 dias",
+  "stories checked": "notícias verificadas",
+  "stories checked, updated": "notícias verificadas, atualizado",
+  "Stories grouped": "Notícias agrupadas",
+  "Stories placed by the hour of their latest report": "Notícias posicionadas pela hora da reportagem mais recente",
+  "Story": "Notícia",
+  "Strike confirmed": "Ataque confirmado",
+  "Strike path (24 h)": "Trajetória do ataque (24 h)",
+  "Sudanese army": "Exército sudanês",
+  "Summaries": "Resumos",
+  "Sumy": "Sumy",
+  "Sumy oblast": "Oblast de Sumy",
+  "Sun": "dom",
+  "Sunday": "domingo",
+  "Supporter list, monthly notes, new features first": "Lista de apoiadores, notas mensais, recursos novos primeiro",
+  "Switch": "Trocar",
+  "Switch to Pro": "Mudar para o Pro",
+  "Taken. Try another.": "Já está em uso. Tente outro.",
+  "Telegram": "Telegram",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Conte o que parece errado. Uma pessoa revisa cada informe, e cada correção aparece em Correções com o horário.",
+  "Terms of Service": "Termos de Serviço",
+  "Thanks. I will wait for a third outlet.": "Obrigado. Vou esperar um terceiro veículo.",
+  "That email already has an account. Log in instead.": "Esse e-mail já tem uma conta. Entre em vez disso.",
+  "That email and password do not match. Check both, or reset your password.": "O e-mail e a senha não combinam. Confira os dois ou redefina sua senha.",
+  "That is our own page. Paste the outlet's report instead.": "Essa é a nossa própria página. Cole a reportagem do veículo.",
+  "That is the limit on your plan.": "Esse é o limite do seu plano.",
+  "That nickname is taken or not allowed. Try another.": "Esse apelido já está em uso ou não é permitido. Tente outro.",
+  "That nickname is taken. Try another.": "Esse apelido já está em uso. Tente outro.",
+  "That one is taken or not allowed. Try another.": "Já está em uso ou não é permitido. Tente outro.",
+  "that outlet": "esse veículo",
+  "The": "|",
+  "The 3D globe, today": "O globo 3D, hoje",
+  "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "A Força Aérea disse que bombardeiros lançaram mísseis de cruzeiro sobre a região de Saratov. O mesmo ataque está nas notícias de hoje.",
+  "The board": "O mural",
+  "The brief": "O resumo",
+  "The console": "O console",
+  "The globe is taking a while.": "O globo está demorando.",
+  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "O globo mostra as últimas 24 horas. Voltar 7 dias é grátis; 30 dias é Pro e 90 dias é Pro+.",
+  "the Houthi claim and the Israeli military": "a alegação dos houthis e o exército israelense",
+  "the invite card": "o cartão de convite",
+  "The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.": "A ilha fica até 8 horas depois de uma mudança. O widget da tela de bloqueio se atualiza ao longo do dia. No Android há um widget para a tela inicial.",
+  "The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.": "O exército israelense disse que interceptou um míssil do Iêmen. Os houthis assumiram o lançamento.",
+  "the last": "as últimas",
+  "The same 1200 by 630 image a shared link shows. Every card carries its source count.": "A mesma imagem de 1200 por 630 que um link compartilhado mostra. Cada cartão traz sua contagem de fontes.",
+  "The same brief and the same sources, printed": "O mesmo resumo e as mesmas fontes, impressos",
+  "The same sources for everyone.": "As mesmas fontes para todos.",
+  "The satellite imagery did not load.": "As imagens de satélite não carregaram.",
+  "The shelf": "A prateleira",
+  "the Ukrainian Air Force statement": "o comunicado da Força Aérea da Ucrânia",
+  "The weekly brief and news by email": "O resumo semanal e notícias por e-mail",
+  "This is the window": "Esta é a janela",
+  "Thu": "qui",
+  "Thursday": "quinta-feira",
+  "Time machine": "Máquina do tempo",
+  "Times in UTC, and": "Horários em UTC, e",
+  "Today": "Hoje",
+  "Today's brief and every source": "O resumo de hoje e todas as fontes",
+  "Today's brief, 3 to 5 verified changes": "O resumo de hoje, de 3 a 5 mudanças verificadas",
+  "Today's brief, every source, 2 countries and 5 alerts a day, free. No card.": "O resumo de hoje, todas as fontes, 2 países e 5 alertas por dia, grátis. Sem cartão.",
+  "Today's brief, every source, 2 countries, 7 days of history": "O resumo de hoje, todas as fontes, 2 países, 7 dias de histórico",
+  "Today's brief, list view": "O resumo de hoje, visualização em lista",
+  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "O resumo de hoje: até cinco mudanças, e pronto. Cada uma cita seus veículos, e vermelho ou verde mostra se a cobertura está subindo ou diminuindo.",
+  "Today's paper": "O jornal de hoje",
+  "Today's verified changes, each with its sources.": "As mudanças verificadas de hoje, cada uma com suas fontes.",
+  "Today,": "Hoje,",
+  "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "Tour concluído. Pressione 1 a 5, ou as teclas, para andar pela cabine.",
+  "Town-level location": "Localização no nível da cidade pequena",
+  "Trend line per country": "Linha de tendência por país",
+  "Try 7 days free": "Experimente 7 dias grátis",
+  "Tue": "ter",
+  "Tuesday": "terça-feira",
+  "Type": "Tipo",
+  "UCDP confirmed record": "Registro confirmado do UCDP",
+  "Ukrainian Air Force statement and 3 outlets": "Comunicado da Força Aérea da Ucrânia e 3 veículos",
+  "Ukrainian regional administration": "Administração regional ucraniana",
+  "Unconfirmed": "Não confirmado",
+  "Unconfirmed today": "Não confirmado hoje",
+  "Undo": "Desfazer",
+  "Unfollow": "Deixar de seguir",
+  "Unfollowed": "Deixou de seguir",
+  "Unlimited": "Ilimitado",
+  "Unlimited countries, 100 alerts a day, 90 days, weekly report": "Países ilimitados, 100 alertas por dia, 90 dias, relatório semanal",
+  "Unlocked just now:": "Liberado agora:",
+  "Up to 5 alerts a day": "Até 5 alertas por dia",
+  "Up to five changes, then you're done": "Até cinco mudanças, e pronto",
+  "Updated": "Atualizado",
+  "Upgrade": "Fazer upgrade",
+  "Upgrade to Pro+": "Fazer upgrade para Pro+",
+  "Use 2 to 20 letters, numbers or _ for your nickname.": "Use de 2 a 20 letras, números ou _ no seu apelido.",
+  "Use 8 or more characters for your password.": "Use 8 caracteres ou mais na sua senha.",
+  "Use 8 or more characters.": "Use 8 caracteres ou mais.",
+  "UTC": "UTC",
+  "UTC,": "UTC,",
+  "UTC.": "UTC.",
+  "Verified": "Verificado",
+  "verified": "verificado",
+  "Verified alerts": "Alertas verificados",
+  "Verified alerts off. The brief and the globe still update.": "Alertas verificados desligados. O resumo e o globo continuam atualizando.",
+  "Verified alerts on. At most 5 a day, never the same event twice.": "Alertas verificados ligados. No máximo 5 por dia, nunca o mesmo evento duas vezes.",
+  "Verified at 3": "Verificado com 3",
+  "Verified by three outlets or more. Free.": "Verificado por três veículos ou mais. Grátis.",
+  "verified changes": "mudanças verificadas",
+  "Verified changes": "Mudanças verificadas",
+  "Verified changes in countries I follow": "Mudanças verificadas nos países que sigo",
+  "Verified changes in my countries": "Mudanças verificadas nos meus países",
+  "Verified means three independent outlets": "Verificado significa três veículos independentes",
+  "View": "Ver",
+  "Waiting for a third": "Aguardando um terceiro",
+  "Waiting for a third outlet": "Aguardando um terceiro veículo",
+  "Watch": "Observação",
+  "watch": "observação",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "Veja Kiev. A primeira reportagem deixa um anel tracejado fraco e a segunda soma a ele. Quando um terceiro veículo independente confirma, o pino fica sólido. Só então um alerta pode sair.",
+  "We could not find that.": "Não encontramos isso.",
+  "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "Contamos os veículos que noticiam o mesmo evento, não cada matéria sobre o país. Com menos de três, o item fica não confirmado e não envia alertas.",
+  "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "Não vendemos anúncios nem posições no globo, e não oferecemos apostas em conflitos.",
+  "WE WANT PEACE": "WE WANT PEACE",
+  "Wed": "qua",
+  "Wednesday": "quarta-feira",
+  "Week": "Semana",
+  "Weekly brief": "Resumo semanal",
+  "Weekly brief by email": "Resumo semanal por e-mail",
+  "Weekly brief off. You can turn it back on here any time.": "Resumo semanal desligado. Você pode ligá-lo de novo aqui quando quiser.",
+  "Weekly brief on. It arrives on Mondays, in English.": "Resumo semanal ligado. Ele chega às segundas.",
+  "Weekly briefs read:": "Resumos semanais lidos:",
+  "Weekly email": "E-mail semanal",
+  "Weekly English brief": "Resumo semanal por e-mail",
+  "Weekly English email": "E-mail semanal",
+  "Weekly report": "Relatório semanal",
+  "Welcome back": "Que bom ver você de volta",
+  "West Bank": "Cisjordânia",
+  "WeWantPeace": "WeWantPeace",
+  "WeWantPeace home": "Início do WeWantPeace",
+  "What changed in the world today, and who reported it": "O que mudou no mundo hoje, e quem noticiou",
+  "What changed today": "O que mudou hoje",
+  "What happened in Burkina Faso?": "O que aconteceu em Burkina Faso?",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "O que aconteceu, em quatro níveis, sempre com o motivo ao lado. É separado do vermelho e do verde. Uma marca vazada significa que ainda pode mudar até três veículos confirmarem.",
+  "What is free and what you pay for": "O que é grátis e pelo que você paga",
+  "What is going on with the oil tankers?": "O que está acontecendo com os petroleiros?",
+  "What is wrong": "O que está errado",
+  "What should it say?": "O que deveria dizer?",
+  "What the globe draws": "O que o globo desenha",
+  "What this means": "O que isso significa",
+  "WhatsApp": "WhatsApp",
+  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "Quando corrigimos um lugar, um número ou um rótulo, a correção aparece com o horário. Nada muda em silêncio.",
+  "Where the data comes from": "De onde vêm os dados",
+  "Who reported it, in order": "Quem noticiou, em ordem",
+  "Widgets for your desktop and phone": "Widgets para seu desktop e celular",
+  "Widgets, sharing and invites": "Widgets, compartilhamento e convites",
+  "Window": "Janela",
+  "Wrong country": "País errado",
+  "Wrong place": "Lugar errado",
+  "Wrong topic": "Tema errado",
+  "Yearly": "Anual",
+  "yearly": "anual",
+  "You": "Você",
+  "You are on Free. There is nothing to cancel, and Free never runs out.": "Você está no Grátis. Não há nada para cancelar, e o Grátis nunca acaba.",
+  "You can follow 5 countries now.": "Agora você pode seguir 5 países.",
+  "You chose the list view: the same brief and the same sources, without the globe.": "Você escolheu a visualização em lista: o mesmo resumo e as mesmas fontes, sem o globo.",
+  "You hear about a verified change there, at most 5 times a day. Change them any time.": "Você fica sabendo de cada mudança verificada lá, no máximo 5 vezes por dia. Mude quando quiser.",
+  "You opened yesterday's alert. Pro raises the limit to 20 a day.": "Você abriu o alerta de ontem. O Pro aumenta o limite para 20 por dia.",
+  "You pay for more countries, more alerts and the globe's history.": "Você paga por mais países, mais alertas e o histórico do globo.",
+  "You're caught up": "Você está em dia",
+  "You're caught up.": "Você está em dia.",
+  "You're signed in": "Você entrou",
+  "you@example.com": "you@example.com",
+  "Your 7 free days start today.": "Seus 7 dias grátis começam hoje.",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "Seu navegador não consegue desenhar o globo 3D, então aqui está o mesmo resumo como jornal.",
+  "Your countries": "Seus países",
+  "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Seu aparelho pede menos movimento, então o globo está desligado e o resumo aparece como jornal.",
+  "Your list is full again. Unfollow another country first.": "Sua lista está cheia de novo. Deixe de seguir outro país primeiro.",
+  "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "Suas próprias regras: escolha regiões, temas e quantos veículos precisam concordar. No serviço real, o editor abre aqui.",
+  "Your plan": "Seu plano",
+  "Your post is live": "Sua publicação está no ar",
+  "your time": "(seu horário)",
+  "your time, in": "(seu horário), em",
+  "your time. Pro": "(seu horário). Pro",
+  "Zaporizhzhia": "Zaporíjia",
+  "Zaporizhzhia oblast": "Oblast de Zaporíjia",
+  "Zoom in": "Aproximar",
+  "Zoom in (+)": "Aproximar (+)",
+  "Zoom out": "Afastar",
+  "Zoom out (−)": "Afastar (−)",
+  "Zoom the globe": "Zoom do globo"
+ },
+ "patterns": [
+  [
+   "^Pick up to (\\d+) countries to follow$",
+   "Escolha até $1 países para seguir"
+  ],
+  [
+   "^(Watch|Serious|Severe|Critical): (.+)$",
+   "$t1: $t2"
+  ],
+  [
+   "^smaller verified changes? and$",
+   "mudanças verificadas menores e"
+  ],
+  [
+   "^stor(?:y|ies) waiting for a third outlet\\.$",
+   "notícias aguardando um terceiro veículo."
+  ],
+  [
+   "^(.+) on (Telegram|WhatsApp|Messages)$",
+   "$t1 no $t2"
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (\\d+) outlets?\\.$",
+   "Publicado no $1. A prévia do link mostra $2 veículos."
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows the invite card\\.$",
+   "Publicado no $1. A prévia do link mostra o cartão de convite."
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "Convite enviado para $t1."
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "Enviado para $t1. O cartão mostra seus $2 veículos."
+  ],
+  [
+   "^(.+)\\. Shown at city level\\.$",
+   "$1. Exibido em nível de cidade."
+  ],
+  [
+   "^(.+) and (\\d+) outlets$",
+   "$t1 e $2 veículos"
+  ],
+  [
+   "^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$t1, $2 de $t3"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$t1, $2 de $t3"
+  ],
+  [
+   "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{1,2}), (\\d{4})$",
+   "$t1, $3 de $t2 de $4"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "$1 de $t2"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\\d{4})$",
+   "$1 de $t2 de $3"
+  ],
+  [
+   "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$2 de $t1"
+  ],
+  [
+   "^(\\d{1,2}) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "De $1 a $2 de $t3"
+  ],
+  [
+   "^(\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) to (\\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December)$",
+   "De $1 de $t2 a $3 de $t4"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)$",
+   "$2 de $t3, $1 UTC"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) UTC, (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\. (\\d{1,2})$",
+   "$3 de $t2, $1 UTC"
+  ],
+  [
+   "^(\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec), (\\d\\d:\\d\\d) UTC$",
+   "$1 de $t2, $3 UTC"
+  ],
+  [
+   "^Paused at (.+)$",
+   "Pausado em $t1"
+  ],
+  [
+   "^Replaying, (.+)$",
+   "Reproduzindo, $t1"
+  ],
+  [
+   "^(\\d+) h (\\d+) min$",
+   "$1 h $2 min"
+  ],
+  [
+   "^(\\d+) min$",
+   "$1 min"
+  ],
+  [
+   "^(\\d+) h$",
+   "$1 h"
+  ],
+  [
+   "^(\\d+) d$",
+   "$1 d"
+  ],
+  [
+   "^(\\d+) min ago$",
+   "há $1 min"
+  ],
+  [
+   "^(\\d+) h ago$",
+   "há $1 h"
+  ],
+  [
+   "^1 day ago$",
+   "há 1 dia"
+  ],
+  [
+   "^(\\d+) days? ago$",
+   "há $1 dias"
+  ],
+  [
+   "^\\((.+) ago\\)$",
+   "(há $t1)"
+  ],
+  [
+   "^(\\d+) days$",
+   "$1 dias"
+  ],
+  [
+   "^(\\d+) hours:$",
+   "$1 horas:"
+  ],
+  [
+   "^(\\d+) h$",
+   "$1 h"
+  ],
+  [
+   "^(\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$",
+   "$1–$2"
+  ],
+  [
+   "^Last (\\d+) days$",
+   "Últimos $1 dias"
+  ],
+  [
+   "^Globe shows (\\d+) days$",
+   "O globo mostra $1 dias"
+  ],
+  [
+   "^The globe shows (.+): (\\d+) older stor(?:y|ies) came back \\((.*)\\)\\.$",
+   "O globo mostra $t1: $2 notícias anteriores voltaram ($3)."
+  ],
+  [
+   "^The globe now shows (\\d+) days: (\\d+) older stor(?:y|ies) came back\\.$",
+   "O globo agora mostra $1 dias: $2 notícias anteriores voltaram."
+  ],
+  [
+   "^Events per hour, (\\d+) in all$",
+   "Eventos por hora, $1 no total"
+  ],
+  [
+   "^Events per 6 hours, (\\d+) in all$",
+   "Eventos a cada 6 horas, $1 no total"
+  ],
+  [
+   "^Events per day, (\\d+) in all$",
+   "Eventos por dia, $1 no total"
+  ],
+  [
+   "^(\\d+) events · (\\d+) confirmed$",
+   "$1 eventos · $2 confirmados"
+  ],
+  [
+   "^Stories by day of their latest report: (.+)$",
+   "Notícias por dia do relato mais recente: $1"
+  ],
+  [
+   "^1 outlet$",
+   "1 veículo"
+  ],
+  [
+   "^(\\d+) outlets?$",
+   "$1 veículos"
+  ],
+  [
+   "^1 story$",
+   "1 notícia"
+  ],
+  [
+   "^(\\d+) stor(?:y|ies)$",
+   "$1 notícias"
+  ],
+  [
+   "^(\\d+) of (\\d+)$",
+   "$1 de $2"
+  ],
+  [
+   "^(\\d+) of (\\d+) on (Free|Pro\\+?)$",
+   "$1 de $2 no $t3"
+  ],
+  [
+   "^(\\d+) followed, (Free|Pro\\+?)$",
+   "$1 seguidos, $t2"
+  ],
+  [
+   "^1 independent outlet$",
+   "1 veículo independente"
+  ],
+  [
+   "^(\\d+) independent outlets?$",
+   "$1 veículos independentes"
+  ],
+  [
+   "^and (\\d+) more outlets$",
+   "e mais $1 veículos"
+  ],
+  [
+   "^and (\\d+) more$",
+   "e mais $1"
+  ],
+  [
+   "^1 change, about (\\d+) min$",
+   "1 mudança, cerca de $1 min"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min$",
+   "$1 mudanças, cerca de $2 min"
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) min, (\\d+) topics? hidden$",
+   "$1 mudanças, cerca de $2 min, $3 temas ocultos"
+  ],
+  [
+   "^1 change, about (\\d+) minutes? to read\\.$",
+   "1 mudança, cerca de $1 minutos de leitura."
+  ],
+  [
+   "^(\\d+) changes?, about (\\d+) minutes? to read\\.$",
+   "$1 mudanças, cerca de $2 minutos de leitura."
+  ],
+  [
+   "^changes?, about (\\d+) minutes? to read\\.$",
+   "mudanças, cerca de $1 minutos de leitura."
+  ],
+  [
+   "^(\\d+) waiting for a third outlet$",
+   "$1 aguardando um terceiro veículo"
+  ],
+  [
+   "^Daily limit (\\d+)$",
+   "Limite diário: $1"
+  ],
+  [
+   "^About \\$([\\d.]+) a month$",
+   "Cerca de $$1 por mês"
+  ],
+  [
+   "^About \\$([\\d.]+) a month, 25% less than monthly$",
+   "Cerca de $$1 por mês, 25% a menos que o mensal"
+  ],
+  [
+   "^Outlet grades, (\\d+) listed:$",
+   "Notas dos veículos, $1 na lista:"
+  ],
+  [
+   "^\\+ (.+)$",
+   "+ $1"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets$",
+   "$1: verificado por $2 veículos"
+  ],
+  [
+   "^(.+): verified by (\\d+) outlets\\. (.+)$",
+   "$1: verificado por $2 veículos. $3"
+  ],
+  [
+   "^verified by (\\d+) outlets · (.+)$",
+   "verificado por $1 veículos · $2"
+  ],
+  [
+   "^(.+?), verified by (\\d+) outlets$",
+   "$t1, verificado por $2 veículos"
+  ],
+  [
+   "^All (\\d+) sources, each with its link: on the globe, (.+)\\.$",
+   "Todas as $1 fontes, cada uma com seu link: no globo, $2."
+  ],
+  [
+   "^Full details: all (\\d+) outlets, earliest first$",
+   "Detalhes completos: todos os $1 veículos, do primeiro ao último"
+  ],
+  [
+   "^First reported by (.+), (\\d\\d:\\d\\d) UTC\\.$",
+   "Relatado primeiro por $1, $2 UTC."
+  ],
+  [
+   "^(.+) was first to report it, at (\\d\\d:\\d\\d) UTC\\. Since then$",
+   "$1 foi o primeiro a relatar, às $2 UTC. Desde então"
+  ],
+  [
+   "^independent outlets have reported it; the latest was (.+), at (\\d\\d:\\d\\d) UTC\\.$",
+   "veículos independentes relataram; o mais recente foi $1, às $2 UTC."
+  ],
+  [
+   "^independent outlets have reported it\\.$",
+   "veículos independentes relataram."
+  ],
+  [
+   "^We rate it (\\w+), level$",
+   "Classificamos como $t1, nível"
+  ],
+  [
+   "^: (.+)\\. It sits inside the country's usual 30-day range\\.$",
+   ": $t1. Está dentro da faixa habitual de 30 dias do país."
+  ],
+  [
+   "^: (.+)\\. It is getting worse against the country's 30-day range\\.$",
+   ": $t1. Está piorando em relação à faixa de 30 dias do país."
+  ],
+  [
+   "^: (.+)\\. It is easing against the country's 30-day range\\.$",
+   ": $t1. Está melhorando em relação à faixa de 30 dias do país."
+  ],
+  [
+   "^Satellite view around (.+), with a ring on the place of the first report$",
+   "Vista de satélite em torno de $1, com um anel no local do primeiro relato"
+  ],
+  [
+   "^(.+) from orbit\\. The ring marks where the first report placed it\\.$",
+   "$1 visto da órbita. O anel marca onde o primeiro relato o situou."
+  ],
+  [
+   "^Link preview: (.+), (\\d+) sources?$",
+   "Prévia do link: $1, $2 fontes"
+  ],
+  [
+   "^Open the first report, (.+)$",
+   "Abrir o primeiro relato, $1"
+  ],
+  [
+   "^(.+): (.+)\\. Verified by (\\d+) independent outlets\\.$",
+   "$1: $2. Verificado por $3 veículos independentes."
+  ],
+  [
+   "^(.+): (.+)\\. Unconfirmed so far, (\\d+) outlets?\\.$",
+   "$1: $2. Ainda não confirmado, $3 veículos."
+  ],
+  [
+   "^Verified by (\\d+) independent outlets$",
+   "Verificado por $1 veículos independentes"
+  ],
+  [
+   "^Unconfirmed, 1 outlet so far$",
+   "Não confirmado, 1 veículo até agora"
+  ],
+  [
+   "^Unconfirmed, (\\d+) outlets? so far$",
+   "Não confirmado, $1 veículos até agora"
+  ],
+  [
+   "^Confirmed by (\\d+) independent outlets\\.$",
+   "Confirmado por $1 veículos independentes."
+  ],
+  [
+   "^(One outlet|\\d+ outlets) so far\\. It stays estimated until 3 independent outlets or an official statement agree\\.$",
+   "$t1 até agora. Continua estimado até que 3 veículos independentes ou uma declaração oficial concordem."
+  ],
+  [
+   "^One outlet$",
+   "Um veículo"
+  ],
+  [
+   "^(\\d+) outlets$",
+   "$1 veículos"
+  ],
+  [
+   "^UCDP confirmed this event weeks later, with a best estimate of 1 death\\.$",
+   "O UCDP confirmou este evento semanas depois, com estimativa central de 1 morte."
+  ],
+  [
+   "^UCDP confirmed this event weeks later, with a best estimate of (\\d+) deaths?\\.$",
+   "O UCDP confirmou este evento semanas depois, com estimativa central de $1 mortes."
+  ],
+  [
+   "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
+   "Os alfinetes são as mudanças verificadas de hoje. Toque em $1 para ver quem relatou: $2 veículos, cada um com link."
+  ],
+  [
+   "^Nothing in this edition matches (.+)\\. Try a country or a topic such as sanctions\\.$",
+   "Nada nesta edição corresponde a $1. Tente um país ou um tema como sanções."
+  ],
+  [
+   "^We read about 230 news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
+   "Lemos cerca de 230 feeds de notícias o tempo todo. Hoje $1 mudanças verificadas entraram no resumo, de $2 notícias que checamos, e cada uma cita os veículos que a relataram."
+  ],
+  [
+   "^(\\d+) changes, about (\\d+) minutes to read\\.$",
+   "$1 mudanças, cerca de $2 minutos de leitura."
+  ],
+  [
+   "^Following ([^.,:;]{1,40})$",
+   "Seguindo $1"
+  ],
+  [
+   "^Unfollow ([^.,:;]{1,40})$",
+   "Deixar de seguir $1"
+  ],
+  [
+   "^Follow ([^.,:;0-9]{1,40})$",
+   "Seguir $1"
+  ],
+  [
+   "^You're on (Free|Pro\\+?)$",
+   "Seu plano: $t1"
+  ],
+  [
+   "^Cancel (Pro\\+?)\\?$",
+   "Cancelar o $1?"
+  ],
+  [
+   "^Cancel (Pro\\+?)$",
+   "Cancelar o $1"
+  ],
+  [
+   "^Keep (Pro\\+?)$",
+   "Manter o $1"
+  ],
+  [
+   "^Ends on (.+)$",
+   "Termina em $t1"
+  ],
+  [
+   "^Cancelled\\. You keep (Pro\\+?) until then\\.$",
+   "Cancelado. Você continua com o $1 até lá."
+  ],
+  [
+   "^(Pro\\+?) cancelled\\. It stays on until (.+), and nothing more is charged\\.$",
+   "$1 cancelado. Ele continua ativo até $t2, e nada mais será cobrado."
+  ],
+  [
+   "^(Pro\\+?) continues\\. Nothing changes\\.$",
+   "O $1 continua. Nada muda."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
+   "Você mantém o $1 até $t2. Depois volta ao Grátis: 2 países, 5 alertas por dia e 7 dias de histórico. Sua lista fica; os países além dos 2 primeiros ficam pausados e voltam se você voltar."
+  ],
+  [
+   "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
+   "O $1 está ativo em $2. Não há nada para restaurar."
+  ],
+  [
+   "^No purchases found for (.+)\\. Bought in the app\\? Open the app on that phone and log in to this same account\\.$",
+   "Nenhuma compra encontrada para $1. Comprou no app? Abra o app nesse celular e entre nesta mesma conta."
+  ],
+  [
+   "^Welcome to (Pro\\+?)\\. (.+)$",
+   "Boas-vindas ao $1. $t2"
+  ],
+  [
+   "^Daily limit is (\\d+) on (Free|Pro\\+?)\\. Turn the dial on the real console to set it lower\\.$",
+   "O limite diário é $1 no $t2. Gire o botão no console real para diminuir."
+  ],
+  [
+   "^That is the most your plan follows(?:, (\\d+) countries)?\\. Unfollow one first, or see plans\\.$",
+   "Esse é o máximo que seu plano permite. Deixe de seguir um primeiro ou veja os planos."
+  ],
+  [
+   "^You're not following any country\\. Follow up to (\\d+|as many as you like) on (Free|Pro\\+?)\\.$",
+   "Você não segue nenhum país. No plano $t2 você pode seguir $t1."
+  ],
+  [
+   "^as many as you like$",
+   "quantos quiser"
+  ],
+  [
+   "^Following (.+) on this device\\. Create a free account to get alerts\\.$",
+   "Seguindo $1 neste dispositivo. Crie uma conta grátis para receber alertas."
+  ],
+  [
+   "^Following (.+)\\. Verified changes there reach you, at most (\\d+) a day\\.$",
+   "Seguindo $1. As mudanças verificadas de lá chegam a você, no máximo $2 por dia."
+  ],
+  [
+   "^Unfollowed (.+)\\. No more alerts from there\\.$",
+   "Você deixou de seguir $1. Sem mais alertas de lá."
+  ],
+  [
+   "^Could not follow (.+)\\. (.+)$",
+   "Não foi possível seguir $1. $t2"
+  ],
+  [
+   "^Could not unfollow (.+)\\. (.+)$",
+   "Não foi possível deixar de seguir $1. $t2"
+  ],
+  [
+   "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
+   "Alertas de $1 ativados: no máximo 5 por dia, nunca o mesmo evento duas vezes. A máquina do tempo volta 7 dias."
+  ],
+  [
+   "^Account created\\. Following (.+); alerts are on\\.$",
+   "Conta criada. Seguindo $1; os alertas estão ativados."
+  ],
+  [
+   "^Logged in as (.+)\\.$",
+   "Conectado como $1."
+  ],
+  [
+   "^You need to be (\\d+) or older to create an account\\.$",
+   "Você precisa ter $1 anos ou mais para criar uma conta."
+  ],
+  [
+   "^Your nickname shows only on what you add, like a source or a correction\\. You need to be (\\d+) or older\\.$",
+   "Seu apelido aparece só no que você adiciona, como uma fonte ou uma correção. Você precisa ter $1 anos ou mais."
+  ],
+  [
+   "^Connecting to (.+)$",
+   "Conectando a $1"
+  ],
+  [
+   "^(.+) hidden: (\\d+) stor(?:y|ies) left your alerts, the brief and the globe\\.$",
+   "$1 oculto: $2 notícias saíram dos seus alertas, do resumo e do globo."
+  ],
+  [
+   "^(.+) is back in your alerts, the brief and on the globe\\.$",
+   "$1 voltou aos seus alertas, ao resumo e ao globo."
+  ],
+  [
+   "^Invite sent to (.+)\\.$",
+   "Convite enviado para $1."
+  ],
+  [
+   "^(.+) joined\\. (\\d) of 3: (\\d) more for a free month of Pro\\.$",
+   "$1 entrou. $2 de 3: mais $3 para um mês grátis de Pro."
+  ],
+  [
+   "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
+   "Enviado para $1. O cartão mostra seus $2 veículos."
+  ],
+  [
+   "^Posted on (.+)\\. The link preview shows (.+)\\.$",
+   "Publicado no $1. A prévia do link mostra $2."
+  ],
+  [
+   "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
+   "Widget $1 adicionado. Ele mostra $2; mude pelo próprio widget."
+  ]
+ ],
+ "css": "/* 포르투갈어: 긴 낱말은 하이픈으로 나눕니다 */\nhtml:lang(pt) #v2root{hyphens:auto}"
+});

@@ -14,6 +14,7 @@ import { attachTeamFeatures } from "@/lib/v2/team/features";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
+import { applyDocumentLang, isRtl, legacyLang, screenLang, type AppLang } from "@/lib/languages";
 
 declare global {
   interface Window {
@@ -54,6 +55,20 @@ function loadScript(src: string): Promise<void> {
 
 type Phase = "loading" | "ready" | "error";
 
+// 화면이 뜨기 전 잠깐 보이는 안내 (사전보다 먼저라 여기 둔다): 불러오는 중, 실패, 다시 시도
+const WAIT_TXT: Record<AppLang, [string, string, string]> = {
+  en: ["Loading today's verified reports", "We could not load today's reports. ", "Try again"],
+  ko: ["오늘 확인된 소식을 불러오는 중", "소식을 불러오지 못했습니다. ", "다시 시도"],
+  zh: ["正在加载今天已确认的报道", "无法加载今天的报道。", "重试"],
+  ja: ["今日の確認されたニュースを読み込み中", "今日のニュースを読み込めませんでした。", "もう一度"],
+  es: ["Cargando las noticias verificadas de hoy", "No pudimos cargar las noticias de hoy. ", "Reintentar"],
+  pt: ["Carregando as notícias verificadas de hoje", "Não foi possível carregar as notícias de hoje. ", "Tentar de novo"],
+  fr: ["Chargement des actualités vérifiées du jour", "Impossible de charger les actualités du jour. ", "Réessayer"],
+  ru: ["Загружаем проверенные события за сегодня", "Не удалось загрузить события за сегодня. ", "Повторить"],
+  ar: ["جارٍ تحميل الأخبار المؤكدة اليوم", "تعذر تحميل أخبار اليوم. ", "أعد المحاولة"],
+  id: ["Memuat berita terverifikasi hari ini", "Tidak dapat memuat berita hari ini. ", "Coba lagi"],
+};
+
 // 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다 (개편 화면은 자체 로딩 표시가 있다)
 const WAIT_CSS = `html:has(#v2root) #__splash,html:has(#v2root) #react-splash{display:none!important}
 .v2-wait{position:fixed;inset:0;display:grid;place-items:center;background:#05070b;color:#c9d3df;font:15px/1.5 Inter,system-ui,sans-serif;z-index:50;padding:0 max(5vw,16px)}
@@ -62,22 +77,25 @@ const WAIT_CSS = `html:has(#v2root) #__splash,html:has(#v2root) #react-splash{di
 export function V2App() {
   const root = useRef<HTMLDivElement>(null);
   const storeLang = useAppStore((s) => s.lang);
-  // 언어: 루트 레이아웃의 인라인 스크립트가 html 에 미리 적어 둔 값이 가장 정확하다 (저장소 복원 전에도)
-  const lang: "ko" | "en" =
-    (typeof document !== "undefined" ? document.documentElement.dataset.lang : storeLang) === "ko" ? "ko" : "en";
+  // 언어 10개 중 하나 (lib/languages.ts): 직접 고른 언어 > 주소의 ?lang= > 기기·브라우저 언어 > 영어.
+  // 서버 렌더와 첫 그림이 어긋나지 않게 브라우저에서 정한다 (정하기 전에는 영어 안내)
+  const [lang, setLang] = useState<AppLang | null>(null);
+  useEffect(() => setLang(screenLang(storeLang)), [storeLang]);
+  const wait = WAIT_TXT[lang ?? "en"];
   const [phase, setPhase] = useState<Phase>("loading");
   const [fonts, setFonts] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     // 시안 스크립트는 페이지당 한 번만 시작할 수 있다 (전역 이벤트·렌더 루프를 붙인다)
-    if (window.__wwpStarted) return;
+    if (!lang || window.__wwpStarted) return;
     let cancelled = false;
     (async () => {
       try {
         setPhase("loading");
         // 시안 원문은 영어. 다른 언어는 사전 엔진 + 그 언어 사전을 먼저 읽어 두면, 시안이 그린 화면을 바로 바꾼다.
         // 사전 파일이 없거나 못 읽으면 영어로 보인다 (대체 언어 = 영어)
+        applyDocumentLang(lang);
         window.WWP_LANG = lang;
         const libs = (async () => {
           await loadScript(`/v2/i18n/l10n.js?v=${V}`);
@@ -89,7 +107,8 @@ export function V2App() {
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
-        const [img, team] = await Promise.all([earth, enrichBrief(data, lang)]);
+        // 이 기능들의 문구는 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다 (lib/v2/team/strings.ts)
+        const [img, team] = await Promise.all([earth, enrichBrief(data, legacyLang(lang))]);
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
@@ -127,14 +146,14 @@ export function V2App() {
       <style>{WAIT_CSS}</style>
       <div ref={root} id="v2root" />
       {phase !== "ready" && (
-        <div className="v2-wait" role="status" aria-live="polite">
+        <div className="v2-wait" role="status" aria-live="polite" dir={lang && isRtl(lang) ? "rtl" : undefined}>
           {phase === "loading" ? (
-            <span>{lang === "ko" ? "오늘 확인된 소식을 불러오는 중" : "Loading today's verified reports"}</span>
+            <span>{wait[0]}</span>
           ) : (
             <span>
-              {lang === "ko" ? "소식을 불러오지 못했습니다. " : "We could not load today's reports. "}
+              {wait[1]}
               <button type="button" onClick={() => setAttempt((a) => a + 1)}>
-                {lang === "ko" ? "다시 시도" : "Try again"}
+                {wait[2]}
               </button>
             </span>
           )}
