@@ -434,6 +434,10 @@ def _bullets(items: list[str], ty: dict) -> str:
         f'</tr></table>' for it in items)
 
 
+# 팔로우한 나라 칸에 넣는 최대 수. 팔로우 한도(무료 2·Pro 5·Pro+ 제한 없음)를 넘지 않게 하되, 메일이 너무 길지 않게 10곳까지 (12/13)
+MAX_FOLLOW = 10
+
+
 def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
                  unsubscribe_url: str | None = None, switch_url: str | None = None,
                  feedback_token: str = "", subscriber: bool = False) -> dict:
@@ -500,7 +504,7 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
     yours = ""
     if follow:
         rows = []
-        for cc in follow[:3]:
+        for cc in follow[:MAX_FOLLOW]:
             entry = (data.get("countries") or {}).get(cc)
             lv = (data.get("advisories") or {}).get(cc)
             adv = ADVISORY[lv][1 if lang == "ko" else 0] if lv in ADVISORY else ""

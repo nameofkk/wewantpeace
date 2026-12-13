@@ -29,6 +29,8 @@ from hashlib import sha256
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from worker.weekly.render import MAX_FOLLOW
+
 logger = logging.getLogger(__name__)
 
 
@@ -116,7 +118,7 @@ async def collect_recipients(db: AsyncSession) -> list[Recipient]:
         out[email] = Recipient(
             email=email, kind="user", token=user_token(user.id),
             lang=decide_user_lang(user.nickname, user.display_name, plang, explicit=str(user.id) in chosen, source=src),
-            follow=areas.get(user.id, [])[:3],
+            follow=areas.get(user.id, [])[:MAX_FOLLOW],
             name=user.nickname or user.display_name or "", since=user.marketing_agreed_at,
             lang_reason=user_lang_reason(user.nickname, user.display_name, plang, explicit=str(user.id) in chosen, source=src),
         )
@@ -125,10 +127,10 @@ async def collect_recipients(db: AsyncSession) -> list[Recipient]:
         if email in out:
             # 회원이면서 브리프도 신청 — 고른 나라를 앞에 두고 한 통만
             r = out[email]
-            r.follow = list(dict.fromkeys((sub.countries or []) + r.follow))[:3]
+            r.follow = list(dict.fromkeys((sub.countries or []) + r.follow))[:MAX_FOLLOW]
             continue
         out[email] = Recipient(email=email, kind="subscriber", token=sub.token,
-                               lang=norm_lang(sub.lang) or "en", follow=(sub.countries or [])[:3],
+                               lang=norm_lang(sub.lang) or "en", follow=(sub.countries or [])[:MAX_FOLLOW],
                                since=sub.confirmed_at or sub.created_at, lang_reason="subscriber")
     return list(out.values())
 
