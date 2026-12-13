@@ -9,6 +9,7 @@ import { setupForegroundListener, refreshTokenIfNeeded } from "@/lib/fcm";
 import { isTossMiniApp } from "@/lib/platform";
 import { useAuth } from "@/lib/auth";
 import { trackEvent } from "@/lib/analytics";
+import NativeWidgetSync from "@/components/NativeWidgetSync";
 
 function ThemeSync() {
   const theme = useAppStore((s) => s.theme);
@@ -146,6 +147,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <DailyActiveBootstrap />
       <VisitBeacon />
       <NativePushClickHandler />
+      <NativeWidgetSync />
       {children}
       {process.env.NODE_ENV === "development" && (
         <ReactQueryDevtools initialIsOpen={false} />
