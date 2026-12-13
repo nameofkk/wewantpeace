@@ -6,6 +6,7 @@ import hmac
 import html as html_lib
 import logging
 import os
+import re
 import uuid
 from hashlib import sha256
 from datetime import datetime, timezone, timedelta
@@ -19,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.auth import get_current_user, get_db, require_admin
 from backend.app.core.redis import get_redis
+from backend.app.services.change_log import change_log, verification_change_log
 from backend.app.models.user import User, UserPushToken
 from backend.app.models.community import Post, Report, AdminLog, Feedback
 from backend.app.models.subscription import Subscription, PaymentHistory
@@ -1038,6 +1040,12 @@ class ClusterPatch(BaseModel):
     is_active: Optional[bool] = None
     title: Optional[str] = None
     title_ko: Optional[str] = None
+    # 방법 화면 약속("장소·숫자·표시를 고치면 시각과 함께 남긴다")에 맞춰 고칠 수 있는 칸 (12/13)
+    country_code: Optional[str] = None          # 나라를 잘못 짚었을 때 (두 글자 ISO)
+    lat: Optional[float] = None                 # 핀 위치 (lat·lon 같이)
+    lon: Optional[float] = None
+    independent_sources: Optional[int] = None   # 독립 매체 수를 잘못 셌을 때 (다음 보도가 붙으면 다시 센다)
+    is_verified: Optional[bool] = None          # 확인됨 ↔ 확인 중 (사람이 검토해서)
 
 
 @router.get("/clusters")
@@ -1204,6 +1212,49 @@ async def update_cluster(
         ))
         cluster.title = body.title
         changes["title"] = body.title
+
+    # 장소·숫자·확인 상태. 모두 정정 기록 공개 목록(/corrections)에 남는다
+    who = admin.email or "admin"
+    if body.country_code is not None:
+        cc = body.country_code.strip().upper()
+        if not re.fullmatch(r"[A-Z]{2}", cc):
+            raise HTTPException(status_code=422, detail="country_code 는 두 글자 나라 코드예요 (예: UA)")
+        if cc != cluster.country_code:
+            change_logs.append(change_log(cluster, "country_code", cluster.country_code, cc,
+                                          reason="admin_edit", updated_by=who))
+            cluster.country_code = cc
+            changes["country_code"] = cc
+    if body.lat is not None or body.lon is not None:
+        if body.lat is None or body.lon is None:
+            raise HTTPException(status_code=422, detail="lat 과 lon 은 같이 보내 주세요")
+        if not (-90 <= body.lat <= 90 and -180 <= body.lon <= 180):
+            raise HTTPException(status_code=422, detail="좌표 범위를 벗어났어요")
+        if (cluster.lat, cluster.lon) != (body.lat, body.lon):
+            # 좌표 값은 공개 목록에 보이지 않는다(군사 위치 흐리기와 같은 이유). "위치를 고침"으로만 알린다
+            change_logs.append(change_log(
+                cluster, "location",
+                None if cluster.lat is None else f"{cluster.lat:.3f},{cluster.lon:.3f}",
+                f"{body.lat:.3f},{body.lon:.3f}", reason="admin_edit", updated_by=who))
+            cluster.lat, cluster.lon = body.lat, body.lon
+            changes["location"] = [body.lat, body.lon]
+    if body.independent_sources is not None:
+        if body.independent_sources < 1:
+            raise HTTPException(status_code=422, detail="independent_sources 는 1 이상이에요")
+        if body.independent_sources != cluster.independent_sources:
+            change_logs.append(change_log(cluster, "independent_sources", str(cluster.independent_sources),
+                                          str(body.independent_sources), reason="admin_edit", updated_by=who))
+            cluster.independent_sources = body.independent_sources
+            changes["independent_sources"] = body.independent_sources
+    want_verified = body.is_verified
+    if want_verified is None and "independent_sources" in changes:
+        # 숫자를 고치면 확인 조건(독립 매체 3곳 등)을 다시 본다
+        from backend.app.services.verification import verification_ok
+        want_verified = verification_ok(cluster.confidence, cluster.source_tiers, cluster.independent_sources)
+    if want_verified is not None and bool(want_verified) != bool(cluster.is_verified):
+        change_logs.append(verification_change_log(cluster, bool(want_verified),
+                                                   reason="admin_edit", updated_by=who))
+        cluster.is_verified = bool(want_verified)
+        changes["is_verified"] = bool(want_verified)
 
     if change_logs:
         # 묶음이 나중에 정리돼도 정정 공개 목록(/corrections)에 남도록 고친 뒤 제목·나라를 같이 적는다

@@ -18,6 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.issue_cluster import IssueCluster, ClusterEvent
 from worker.processor.trending_engine import _calc_kscore
+from backend.app.services.verification import verification_ok
+from backend.app.services.change_log import verification_change_log
 from worker.processor.ai_title import generate_ai_title
 
 logger = logging.getLogger(__name__)
@@ -1373,11 +1375,9 @@ async def assign_cluster(
 
     # is_verified 양방향 자동 판별: confidence 하락 시 해제
     # confidence >= 0.70 AND "A" 티어 소스 포함
-    # v5 (소스 확장): 모든 severity에서 independent_sources >= 2 필요
-    # 단일 매체 보도로 verified 되면 안 됨
+    # AND 독립 매체 3곳 이상 (화면·PRD·#20 의 "확인됨 = 독립 매체 3곳" 약속과 같은 숫자, 12/13)
     tiers = cluster.source_tiers or []
-    sources_ok = (cluster.independent_sources or 1) >= 2
-    should_verify = cluster.confidence >= 0.70 and "A" in tiers and sources_ok
+    should_verify = verification_ok(cluster.confidence, tiers, cluster.independent_sources)
 
     just_verified = False
     if should_verify and not cluster.is_verified:
@@ -1395,6 +1395,8 @@ async def assign_cluster(
             cluster.id, cluster.confidence, tiers,
             cluster.independent_sources or 1,
         )
+        # "몰래 바꾸지 않는다"(방법 화면 약속): 자동 해제도 정정 기록에 남긴다
+        db.add(verification_change_log(cluster, False))
 
     return cluster, just_verified
 

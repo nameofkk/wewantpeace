@@ -32,6 +32,7 @@ from backend.app.core.limiter import limiter
 from backend.app.core.live import LiveBroker, get_broker
 from backend.app.core.redis import get_redis
 from backend.app.models.cluster_change_log import ClusterChangeLog
+from backend.app.services.change_log import PUBLIC_CORRECTION_FIELDS
 from backend.app.models.community import Post
 from backend.app.models.issue_cluster import IssueCluster
 
@@ -116,7 +117,7 @@ CORRECTION_WINDOW = timedelta(hours=48)
 NOTICE_WINDOW = timedelta(days=14)
 MAX_VERIFIED, MAX_CORRECTIONS, MAX_NOTICES = 8, 3, 2
 NOTICE_SLOT = 2  # 공지는 세 번째 자리에 끼운다 — 맨 앞은 늘 가장 새로운 확인 소식
-_CORRECTION_FIELDS = {"ko": ("title", "title_ko", "topic", "severity"), "en": ("title", "topic", "severity")}
+_CORRECTION_FIELDS = PUBLIC_CORRECTION_FIELDS  # 장소·숫자·확인 상태 정정도 띠에 (12/13)
 
 
 def _iso(dt: datetime) -> str:

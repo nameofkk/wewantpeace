@@ -64,6 +64,11 @@ const S = {
   fix_title: { ko: "제목", en: "headline" },
   fix_topic: { ko: "주제", en: "topic" },
   fix_severity: { ko: "심각도", en: "severity" },
+  fix_place: { ko: "장소", en: "place" },
+  fix_count: { ko: "매체 수", en: "outlet count" },
+  // 확인 상태가 바뀐 정정 (자동으로 풀린 것도 남긴다: 방법 화면 "몰래 바꾸지 않는다")
+  fix_unv_line: { ko: "{place}: {title}. 확인 중으로 되돌렸습니다.", en: "{place}: {title}. Moved back to unconfirmed." },
+  fix_ver_line: { ko: "{place}: {title}. 검토 후 확인됨으로 바꿨습니다.", en: "{place}: {title}. Marked verified after review." },
   fix_all: { ko: "전체 기록 보기", en: "See the full log" },
   fix_all_h: { ko: "정정 기록", en: "Corrections log" },
   fix_all_p: {

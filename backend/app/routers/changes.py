@@ -24,6 +24,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.core.auth import get_db, get_optional_user
 from backend.app.core.limiter import limiter
 from backend.app.models.cluster_change_log import ClusterChangeLog
+from backend.app.services.change_log import PUBLIC_CORRECTION_FIELDS, PUBLIC_REASONS, SHOW_VALUE_FIELDS
 from backend.app.models.issue_cluster import IssueCluster
 from backend.app.models.user import User, UserArea
 
@@ -37,9 +38,11 @@ MAX_COUNTRIES = 30
 MAX_SINCE_CORRECTIONS = 10
 
 # 화면에 보여 줄 정정 칸. 영어 화면은 한국어 제목 수정을 뺀다(live.py 티커와 같은 기준)
-CORRECTION_FIELDS = {"ko": ("title", "title_ko", "topic", "severity"), "en": ("title", "topic", "severity")}
-# 고치기 전·후 값을 보여 줄 칸. severity 는 0~100 점수라 값은 숨기고 "중요도 조정"으로만 알린다
-SHOW_VALUES_FIELDS = {"title", "title_ko", "topic"}
+# 12/13: 장소(country_code·location)·숫자(independent_sources)·확인 상태(is_verified)도 공개한다
+CORRECTION_FIELDS = PUBLIC_CORRECTION_FIELDS
+# 고치기 전·후 값을 보여 줄 칸. severity 는 0~100 점수라 값은 숨기고 "중요도 조정"으로만 알린다.
+# location 은 좌표라 값은 숨기고 "위치를 고침"으로만 알린다
+SHOW_VALUES_FIELDS = SHOW_VALUE_FIELDS
 
 _CC_RE = re.compile(r"^[A-Z]{2,4}$")
 
@@ -134,7 +137,8 @@ def _corrections_query(lang: str):
         select(ClusterChangeLog, IssueCluster)
         .outerjoin(IssueCluster, IssueCluster.id == ClusterChangeLog.cluster_id)
         .where(
-            ClusterChangeLog.reason == "admin_edit",
+            # 사람이 검토해서 고친 것 + 자동 판정으로 '확인됨'이 풀린 것(몰래 바꾸지 않는다)
+            ClusterChangeLog.reason.in_(PUBLIC_REASONS),
             ClusterChangeLog.field.in_(CORRECTION_FIELDS[lang]),
             # 신고로 보류된 묶음의 정정은 공개하지 않는다
             or_(IssueCluster.id.is_(None), IssueCluster.is_flagged == False),  # noqa: E712

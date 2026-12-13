@@ -25,6 +25,8 @@ T = {
         "rank": "Tension rank #{rank}", "rank_was": "#{was} 30 days ago",
         "dir": {"worse": "tensions rising", "ease": "easing", "flat": "little change"},
         "f_title": "Headline corrected", "f_topic": "Category changed", "f_severity": "Importance adjusted",
+        "f_country_code": "Country corrected", "f_location": "Location corrected",
+        "f_independent_sources": "Outlet count corrected", "f_is_verified": "Verification changed",
         "done": "You're caught up.", "next": "Next edition tomorrow morning.",
         "how": "How we choose:",
         "how_body": "Stories here were reported by at least three independent outlets in the last 24 hours, one per country. "
@@ -44,6 +46,8 @@ T = {
         "rank": "긴장도 {rank}위", "rank_was": "30일 전 {was}위",
         "dir": {"worse": "긴장 높아짐", "ease": "누그러짐", "flat": "큰 변화 없음"},
         "f_title": "제목 정정", "f_topic": "분류 변경", "f_severity": "중요도 조정",
+        "f_country_code": "나라 정정", "f_location": "위치 정정",
+        "f_independent_sources": "매체 수 정정", "f_is_verified": "확인 상태 변경",
         "done": "오늘 소식은 여기까지예요.", "next": "내일 아침에 또 보내드려요.",
         "how": "고르는 방법.",
         "how_body": "지난 24시간 동안 서로 다른 매체 3곳 이상이 보도한 사건만, 나라마다 1건씩 실어요. "
@@ -89,6 +93,17 @@ def rank_line(r: dict | None, lang: str, *, direction: bool = True) -> str:
     return f'{line} · {t["dir"].get(r.get("direction") or "flat", t["dir"]["flat"])}'
 
 
+def _corr_value(c: dict, key: str, lang: str) -> str:
+    """정정 전·후 값. 확인 상태는 화면 단어로, 나라는 나라 이름으로 바꾼다."""
+    v = c.get(key) or ""
+    field = c.get("field")
+    if field == "is_verified":
+        return T[lang]["verified"] if v == "verified" else T[lang]["unverified"]
+    if field == "country_code":
+        return country(v, lang) or v
+    return v
+
+
 def correction_line(c: dict, lang: str) -> str:
     """정정 한 줄 (HTML). 제목·분류는 고치기 전→후, 중요도(0~100 점수)는 값 없이 '조정'만."""
     t = T[lang]
@@ -97,7 +112,7 @@ def correction_line(c: dict, lang: str) -> str:
     where = country(c.get("country_code"), lang)
     head = f'<b style="color:{INK};">{esc(label)}{" · " + esc(where) if where else ""}:</b> '
     if c.get("before") and c.get("after"):
-        body = f'{esc(c["before"])} → {esc(c["after"])}'
+        body = f'{esc(_corr_value(c, "before", lang))} → {esc(_corr_value(c, "after", lang))}'
     else:
         body = esc(c.get("title") or "")
     if c.get("issue_id"):
@@ -109,7 +124,7 @@ def correction_text(c: dict, lang: str) -> str:
     t = T[lang]
     label = t.get(f"f_{c.get('field') or ''}", t["f_title"])
     if c.get("before") and c.get("after"):
-        return f"{label}: {c['before']} → {c['after']}"
+        return f"{label}: {_corr_value(c, 'before', lang)} → {_corr_value(c, 'after', lang)}"
     return f"{label}: {c.get('title') or ''}"
 
 
