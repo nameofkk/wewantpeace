@@ -417,7 +417,7 @@ export const translations = {
     tension_percentile_avg: "← 30일 평균 →",
     tension_percentile_high: "높음",
     tension_surge_label: "급등",
-    tension_surge_tooltip: "오늘 긴장점수가 최근 30일 중 상위 {pct}%에 해당합니다. 평소엔 평온한 나라지만 현재 이례적인 수준으로 상승 중입니다.",
+    tension_surge_tooltip: "오늘 긴장도가 최근 30일 중 상위 {pct}%에 해당합니다. 평소엔 평온한 나라지만 현재 이례적인 수준으로 상승 중입니다.",
     tension_crisis_badge: "극심",
     tension_updated_at: "{time} 갱신",
     tension_cause_issues: "주요 원인 이슈 ({n}개)",
