@@ -9,6 +9,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { enrichBrief } from "@/lib/v2/team/enrich";
+import { attachTeamFeatures } from "@/lib/v2/team/features";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
@@ -97,7 +99,8 @@ export function V2App() {
         const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
         const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
         const [data] = await Promise.all([loadBrief(lang), libs]);
-        const img = await earth;
+        // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
+        const [img, team] = await Promise.all([earth, enrichBrief(data, lang)]);
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
@@ -113,6 +116,8 @@ export function V2App() {
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
+        // 팀원 서버 기능을 시안이 그린 화면에 붙인다 (lib/v2/team/features.ts)
+        attachTeamFeatures(data, team);
         setPhase("ready");
         stopLive = startLive(lang); // 실시간 반영 (lib/v2/live.ts)
       } catch (e) {
