@@ -449,10 +449,27 @@ function dodo() {
 }
 
 /**
+ * 카드 없는 7일 Pro 체험 (서버 /subscriptions/start-trial). 끝나면 자동 결제 없이 무료로 돌아간다.
+ * 가격표의 "Start 7-day free trial"·"7 days free" 약속을 지키려고 결제 창 대신 이것부터 연다(12/13 전수 검토 B1).
+ * 카드를 받는 체험(자동 결제)은 한국 전자상거래법(2025-02-14 시행)상 유료 전환 전 30일 안에 따로 동의를 받아야 해서 쓰지 않는다.
+ * 돌려주는 값: 시작함 → ok(true), 이미 체험·무료 혜택을 썼음 → ok(false), 그 밖의 실패 → 실패 그대로.
+ */
+async function startTrial(): Promise<V2Result<boolean>> {
+  const r = await call<{ trial_end: string }>("/subscriptions/start-trial", { method: "POST", auth: true });
+  if (r.ok) {
+    trackEvent("trial_start", { source: "v2" });
+    return ok(true);
+  }
+  if (r.code === "taken") return ok(false); // 409: 이미 썼음 → 결제로
+  return r;
+}
+
+/**
  * 결제 열기. 웹은 이 화면 위에 결제 창(Dodo)을 바로 띄운다.
  * 앱·토스는 스토어 결제·검증이 이미 갖춰진 /upgrade 로 보낸다 (data.redirect 참).
+ * Pro 월·연 결제를 누른 무료 사용자가 아직 체험을 안 썼으면 결제 창 대신 카드 없는 7일 체험을 시작한다.
  */
-async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<{ redirect: boolean }>> {
+async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<{ redirect: boolean; trial?: boolean }>> {
   const s = await session();
   if (!s.ok) return s;
   if (!s.data.user) return fail("auth");
@@ -461,6 +478,15 @@ async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<
   if (s.data.platform !== "web") {
     location.href = `/upgrade?plan=${PLAN_OUT[plan]}&cycle=${CYCLE_OUT[cycle]}&source=v2`;
     return ok({ redirect: true });
+  }
+  if (plan === "pro" && cycle !== "l" && !s.data.plan && !s.data.trialEnd) {
+    const t = await startTrial();
+    if (!t.ok) return t;
+    if (t.data) {
+      // 요금제 표시·팔로우 한도가 Pro 로 바뀌도록 화면을 새로 읽는다
+      location.reload();
+      return ok({ redirect: true, trial: true });
+    }
   }
   const r = await call<{ checkout_url: string }>("/payments/dodo/create-checkout", {
     method: "POST",
@@ -594,6 +620,7 @@ export const WWP_API = {
   unfollow,
   setMarketing,
   checkout,
+  startTrial,
   restore,
   manage,
   report,
