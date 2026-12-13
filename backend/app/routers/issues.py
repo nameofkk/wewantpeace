@@ -23,6 +23,7 @@ from backend.app.models.raw_event import RawEvent
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.cluster_change_log import ClusterChangeLog
 from backend.app.services.geo_safety import blur_point
+from backend.app.services.cause_relevance import assess_cluster
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -39,6 +40,8 @@ class ClusterOut(BaseModel):
     lon: Optional[float]
     # 군사 사건은 좌표를 흐려서 내보냄. 값이 있으면 "약 N km 범위" (None = 원래 위치)
     location_precision_km: Optional[float] = None
+    # 원인 기사 관련성 검사 (나라 지정 없이): "show" / "unverified"(확인 중) / "hide"(브리프·띠에서 뺄 것)
+    cause_status: Optional[str] = None
     country_code: Optional[str]
     severity: int
     confidence: float
@@ -119,6 +122,7 @@ def _cluster_to_out(c: IssueCluster) -> ClusterOut:
         lat=point.lat,
         lon=point.lon,
         location_precision_km=point.precision_km,
+        cause_status=assess_cluster(c).status,
         country_code=c.country_code,
         severity=c.severity,
         confidence=round(c.confidence, 3),
