@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <application>
+    <!-- 지구본 위젯 -->
+    <receiver
+      android:name="expo.modules.wwpwidgets.widget.GlobeWidgetProvider"
+      android:exported="false"
+      android:label="@string/wwp_widget_globe_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/wwp_globe_widget_info" />
+    </receiver>
+
+    <!-- 정보형 위젯 -->
+    <receiver
+      android:name="expo.modules.wwpwidgets.widget.BriefWidgetProvider"
+      android:exported="false"
+      android:label="@string/wwp_widget_brief_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/wwp_brief_widget_info" />
+    </receiver>
+  </application>
+</manifest>

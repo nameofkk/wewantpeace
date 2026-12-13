@@ -28,6 +28,8 @@ import {
   ErrorCode,
 } from "./src/services/iap";
 import type { WebToNativeMessage } from "./src/services/bridge";
+import { handleWidgetSync, pathFromDeepLink } from "./src/services/widgets";
+import { onLiveActivityToken } from "./modules/wwp-widgets";
 
 // 백그라운드 메시지 핸들러 (앱 외부)
 try {
@@ -76,6 +78,16 @@ export default function App() {
         }
       } catch (e) {
         console.warn("[App] 초기 알림 URL 확인 실패:", e);
+      }
+
+      try {
+        // 4. 홈 화면 위젯·다이내믹 아일랜드를 눌러 열림 → wewantpeace://open?path=/issues/…
+        const widgetPath = pathFromDeepLink(await Linking.getInitialURL());
+        if (widgetPath) {
+          setInitialPath(widgetPath);
+        }
+      } catch (e) {
+        console.warn("[App] 위젯 링크 확인 실패:", e);
       }
 
       setReady(true);
@@ -133,6 +145,28 @@ export default function App() {
       }
     });
     return () => sub.remove();
+  }, []);
+
+  // ── 위젯·다이내믹 아일랜드 ──
+  useEffect(() => {
+    // 앱이 열려 있을 때 위젯·아일랜드를 누름 → 그 이슈 화면으로
+    const linkSub = Linking.addEventListener("url", ({ url }) => {
+      const path = pathFromDeepLink(url);
+      if (path) sendMessageToWeb({ type: "PUSH_NOTIFICATION_CLICK", payload: { url: path } });
+    });
+    // 새 라이브 액티비티 토큰 → 웹에 로그인 토큰을 다시 달라고 해서 서버에 맡긴다
+    const unsubToken = onLiveActivityToken(() => {
+      sendMessageToWeb({ type: "REQUEST_WIDGET_SYNC", payload: {} });
+    });
+    // 앱으로 돌아올 때마다 위젯 설정·쌓인 토큰을 맞춘다
+    const appSub = AppState.addEventListener("change", (state) => {
+      if (state === "active") sendMessageToWeb({ type: "REQUEST_WIDGET_SYNC", payload: {} });
+    });
+    return () => {
+      linkSub.remove();
+      unsubToken();
+      appSub.remove();
+    };
   }, []);
 
   // ── IAP 리스너 ──
@@ -242,6 +276,12 @@ export default function App() {
           authTokenRef.current = msg.payload.authToken;
           // react-native-iap의 getAvailablePurchases()로 복원
           // 현재는 미구현 (필요시 추가)
+          break;
+        }
+
+        case "WIDGET_SYNC": {
+          if (msg.payload.authToken) authTokenRef.current = msg.payload.authToken;
+          await handleWidgetSync(msg.payload);
           break;
         }
 

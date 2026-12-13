@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 정보형 위젯(작은 크기): 소식 하나 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/wwp_small_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/wwp_widget_bg"
+  android:orientation="vertical"
+  android:padding="@dimen/wwp_widget_pad">
+
+  <TextView
+    android:id="@+id/wwp_small_place"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_meta" />
+
+  <TextView
+    android:id="@+id/wwp_small_title"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginTop="4dp"
+    android:layout_weight="1"
+    android:ellipsize="end"
+    android:fontFamily="serif"
+    android:maxLines="4"
+    android:textColor="@color/wwp_widget_ink"
+    android:textSize="@dimen/wwp_widget_text_title" />
+
+  <TextView
+    android:id="@+id/wwp_small_meta"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_meta" />
+</LinearLayout>

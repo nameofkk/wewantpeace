@@ -16,14 +16,21 @@ export type WebToNativeMessage =
   | { type: "GET_FCM_TOKEN"; payload: Record<string, never> }
   | { type: "RESTORE_PURCHASES"; payload: { authToken: string } }
   | { type: "REGISTER_FCM_TOKEN"; payload: { token: string; authToken: string } }
-  | { type: "OPEN_URL"; payload: { url: string } };
+  | { type: "OPEN_URL"; payload: { url: string } }
+  // 홈 화면 위젯·다이내믹 아일랜드: 팔로우 나라, 언어, (로그인했으면) 방금 받은 토큰
+  | {
+      type: "WIDGET_SYNC";
+      payload: { countries: string[]; lang: "ko" | "en"; authToken?: string; liveActivity?: boolean };
+    };
 
 // ── Native → Web 메시지 타입 ──
 export type NativeToWebMessage =
   | { type: "PURCHASE_RESULT"; payload: { success: boolean; cancelled?: boolean; error?: string; productId?: string; purchaseToken?: string; transactionId?: string } }
   | { type: "PRODUCTS_RESULT"; payload: { products: Array<{ productId: string; title: string; price: string }> } }
   | { type: "FCM_TOKEN"; payload: { token: string } }
-  | { type: "PUSH_NOTIFICATION_CLICK"; payload: { url: string } };
+  | { type: "PUSH_NOTIFICATION_CLICK"; payload: { url: string } }
+  // 네이티브가 새 토큰을 서버에 맡겨야 할 때 웹에 WIDGET_SYNC 를 다시 보내 달라고 한다(로그인 토큰은 1시간이면 만료)
+  | { type: "REQUEST_WIDGET_SYNC"; payload: Record<string, never> };
 
 /**
  * WebView에 주입할 JavaScript (로드 전).

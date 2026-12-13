@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/wwp_widget_bg"
+  android:padding="@dimen/wwp_widget_pad">
+  <TextView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:text="@string/wwp_widget_error"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_body" />
+</FrameLayout>
