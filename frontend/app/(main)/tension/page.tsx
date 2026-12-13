@@ -4,9 +4,9 @@ import TensionClient from "./client";
 const SITE_URL = "https://www.wewantpeace.live";
 
 export const metadata: Metadata = {
-  title: "Country Tension Index (0–100)",
+  title: "Country Tension Ranking",
   description:
-    "Real-time Tension Index across 195 countries. Updated every 15 minutes — combining event severity, activity volume, and spillover analysis.",
+    "Countries ranked by tension, updated every 15 minutes from event severity, activity volume and spillover.",
   alternates: {
     canonical: `${SITE_URL}/tension`,
     languages: {
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Country Tension Index (0–100) | WeWantPeace",
-    description: "Real-time tension scores for 195 countries. Updated every 15 minutes based on conflict events, activity, and spillover.",
+    title: "Country Tension Ranking | WeWantPeace",
+    description: "Countries ranked by tension, updated every 15 minutes from conflict events, activity, and spillover.",
     type: "website",
     url: `${SITE_URL}/tension`,
     siteName: "WeWantPeace",

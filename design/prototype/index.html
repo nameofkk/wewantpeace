@@ -1903,30 +1903,30 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
   <div class="legend"><span><i style="background:var(--worse)"></i>Getting worse</span><span><i style="background:var(--ease)"></i>Easing</span><span><i style="background:var(--ink)"></i>No clear trend</span><span><i style="border:1.5px dashed var(--dim)"></i>Waiting for a third</span></div>
  </section>
  <section class="st l" data-k="2">
-  <h2>Every pin carries its receipt</h2>
+  <h2>Every pin lists its sources</h2>
   <p>Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.</p>
   <div class="rcp" id="homeRcp"></div>
   <a class="tlink" href="#method">How we count</a>
  </section>
  <section class="st r" data-k="3">
-  <h2>Five changes, then you're done</h2>
+  <h2>Up to five changes, then you're done</h2>
   <p>No endless feed. Read today's brief, close it, come back tomorrow.</p>
   <ol class="tour" id="tour"></ol>
-  <div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num" id="cdH">--</span></span></div>
+  <div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at <span class="num brf">--:--</span> your time, in <span class="num" id="cdH">--</span></span></div>
  </section>
  <section class="st l" data-k="4">
-  <h2>It speaks up only when it matters</h2>
+  <h2>Alerts only for verified changes</h2>
   <p>Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.</p>
   <div class="notif hn" id="hNotif"></div>
   <div class="cap4"><span>Today</span><i class="u"></i><i></i><i></i><i></i><i></i><span class="num">1 of 5</span></div>
  </section>
  <section class="st r" data-k="5">
-  <h2>It waits on your desktop and lock screen</h2>
-  <p>The globe becomes a widget on your desktop. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.</p>
+  <h2>Widgets for your desktop and phone</h2>
+  <p>A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.</p>
  </section>
  <section class="st c" data-k="6">
-  <h2>Trust is free. Depth is paid.</h2>
-  <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, your own alert rules, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>
+  <h2>What is free and what you pay for</h2>
+  <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, 20 alerts a day, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 100 alerts a day, 90 days, weekly report</div></div>
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
  </section>
@@ -1957,7 +1957,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 <div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back to the globe</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div></div>
 
 <div class="ov" id="ovPlans" role="dialog" aria-labelledby="plH"><div class="ovb plansb"><button class="x" data-close aria-label="Close">×</button>
- <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, your own alert rules and the globe's history.</p></div>
+ <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.</p></div>
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
  <table class="ptab">
   <thead><tr><th scope="col">Compare plans</th>
@@ -1973,24 +1973,22 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <tr class="grp"><th colspan="4" scope="colgroup">Following and alerts</th></tr>
    <tr><th scope="row">Countries you follow</th><td class="num">2</td><td class="pro num">5</td><td>Unlimited</td></tr>
    <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro num">20</td><td class="num">100</td></tr>
-   <tr><th scope="row">Your own alert rules and quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="grp"><th colspan="4" scope="colgroup">History and depth</th></tr>
    <tr><th scope="row">Time machine</th><td>7 days</td><td class="pro">30 days</td><td>90 days</td></tr>
    <tr><th scope="row">Trend line per country</th><td>7 days</td><td class="pro">30 days</td><td>30 days</td></tr>
-   <tr><th scope="row">Industry risk per issue</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Weekly report</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="grp"><th colspan="4" scope="colgroup">Devices and extras</th></tr>
-   <tr><th scope="row">Widgets on desktop and phone</th><td class="num">1</td><td class="pro">More, pick their countries</td><td>More, pick their countries</td></tr>
-   <tr><th scope="row">Daily email and small CSV exports</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Daily email</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Supporter list, monthly notes, new features first</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
   </tbody>
  </table>
  <div class="acct"><span>Already paying?</span><button class="btn sm" data-acct="restore">Restore a purchase</button><button class="btn sm" data-acct="manage">Manage or cancel</button></div>
- <div class="notes"><span><b>No ads</b>, on any plan.</span><span><b>No betting</b> on wars, ever.</span><span>Trust signals are <b>never</b> behind a paywall.</span></div>
+ <div class="notes"><span><b>No ads</b> on any plan.</span><span><b>No betting</b> on wars.</span><span>Source counts, labels and corrections are <b>free</b> on every plan.</span></div>
 </div></div>
 
 <div class="ov" id="ovMethod" role="dialog" aria-labelledby="mtH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
- <h2 id="mtH">How we count and rank</h2><p>We stopped showing a 0 to 100 tension score: on 11 December every major country, and even the United Kingdom and Spain, sat at 100, so it told you nothing.</p>
+ <h2 id="mtH">How we count and rank</h2><p>Places are ranked by verified reporting. We do not give countries a score.</p>
  <div class="mth">
   <div><b>Verified means three independent outlets</b><p>We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.</p></div>
   <div><b>Severity</b><p>What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.</p><div class="sevk" id="sevKey"></div></div>
@@ -1999,9 +1997,9 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
   <div><b>Corrections</b><p>When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.</p></div>
   <div><b>Locations</b><p>Pins sit at city or region level. Military positions are shown only as a region, and only after a delay.</p></div>
   <div><b>What the globe draws</b><p>Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.</p></div>
-  <div><b>Summaries</b><p>Every summary sentence comes from the linked reports. No source, no sentence.</p></div>
+  <div><b>Summaries</b><p>Every summary sentence comes from the linked reports.</p></div>
   <div><b>Where the data comes from</b><p>About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.</p></div>
-  <div><b>No ads, no betting</b><p>Nothing on the globe is for sale, and we will not turn wars into odds.</p></div>
+  <div><b>No ads, no betting</b><p>We sell no ads or placement on the globe, and we offer no betting on conflicts.</p></div>
  </div>
 </div></div>
 
@@ -2041,20 +2039,20 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
    <div class="tmsl" id="tm" role="group" aria-label="History range" style="--i:0"><span class="th" aria-hidden="true"></span><button aria-pressed="true" data-r="0" data-n="0">Today</button><button aria-pressed="false" data-r="7" data-n="1">7 days</button><button aria-pressed="false" data-r="30" data-n="2">30 days <span class="lockic"></span></button><button aria-pressed="false" data-r="90" data-n="3">90 days <span class="lockic"></span></button></div>
    <div id="tmNote" class="empty" style="padding:2px 0 8px"></div>
    <div id="tmDays"></div></div></div>
-  <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
+  <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at <span class="brf">--:--</span> your time</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
   <div class="pn"><div class="ph"><b>Email</b><span>English</span></div><div class="pb">
-   <div class="sw"><span>Weekly English brief<small>Sundays: what got worse or eased, and your countries. Free</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Sundays, in English." data-off="Weekly brief off. You can turn it back on here any time."></button><i class="tgl" aria-hidden="true"></i></span></div>
-   <div class="sw"><span>Daily edition<small>Every morning at 07:00 UTC. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 UTC." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
-  <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro lets you set your own rules.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
+   <div class="sw"><span>Weekly English brief<small>Mondays: what got worse or eased, and your countries. Free</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Mondays, in English." data-off="Weekly brief off. You can turn it back on here any time."></button><i class="tgl" aria-hidden="true"></i></span></div>
+   <div class="sw"><span>Daily edition<small>Every morning at <span class="brf">--:--</span> your time. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives every morning." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
+  <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro raises the limit to 20 a day.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
-  <div class="whead"><h2>Shelf</h2><div class="m"><span>Where the globe goes with you</span></div></div>
+  <div class="whead"><h2>Shelf</h2><div class="m"><span>Widgets, sharing and invites</span></div></div>
   <div class="dv" id="dvLap"></div>
   <div class="dv" id="dvPh"></div>
   <div class="dv"><div class="scard" id="scard"></div></div>
   <div class="plank" aria-hidden="true"><span>Laptop</span><span>Phone</span><span>Link preview</span><i class="br l"></i><i class="br r"></i><i class="cord"></i></div>
-  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button></div>
-   <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Shows the globe and the countries you follow.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button></div>
+   <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>One missed week does not reset the count.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
   <div class="plc"><i class="straps" aria-hidden="true"></i><b>Dynamic Island and lock screen</b><span>The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.</span></div>
   <div class="plc"><i class="straps" aria-hidden="true"></i><b>Share card</b><div class="acts"><button class="btn sm" data-share-app="x">Post on X</button><button class="btn sm" data-share-app="rd">Reddit</button><button class="btn sm" data-share-app="tg">Telegram</button><button class="btn sm" data-share-app="sheet">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>
    <div class="pn sp"><b>Invite 3 friends, get a month of Pro</b>Paid in Pro time and a badge, never cash.<div class="prog" id="invP"><i class="f"></i><i></i><i></i></div><div class="acts"><span id="invN"><span class="num">1 of 3</span> joined</span><button class="btn sm solid" data-invite>Invite friends</button></div></div>
@@ -2070,10 +2068,15 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS3DRenderer.js"></script>
+<script src="i18n/l10n.js"></script>
 <script src="data.js"></script>
 <script>
 {
 const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* the daily brief goes out at a fixed UTC time for the reader's language (D.briefUTC = [hour, minute]); it is shown in the reader's own time zone */
+const BRF=D.briefUTC||[11,0];
+const brfNext=()=>{const n=new Date();let t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),BRF[0],BRF[1]);if(t<=n)t+=864e5;return t};
+const brfAt=()=>new Date(brfNext()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 /* MATERIALS. Every surface gets a material, a light and an age (README, design rule).
    Small textures are painted once and handed to CSS as --tx-*; the cabin's 3D panels use the same painters.
    Wear always has a cause: hands at switch tips and card edges, tools around fasteners, lint along seams and vents,
@@ -2169,6 +2172,8 @@ glue(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='ch
 S.forEach(s=>s.outlets.sort((a,b)=>new Date(a.t)-new Date(b.t)));
 /* globe labels name the place; the card names the country */
 S.forEach(s=>{s.lb=s.lb||s.region.replace(/ region$/,'');s.loc=s.loc||'Shown at city level.'});
+/* other languages: i18n/l10n.js swaps the English on screen for the reader's language; TR gives the same text a comparison needs */
+const TR=v=>window.WWPL10N?WWPL10N.t(v):v;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CAP=new Date(D.captured),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0=Date.now();
@@ -2222,7 +2227,7 @@ let flt='all',qv='';
 const drawBrief=()=>{const B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
  $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
  $('#brief').innerHTML=(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
- +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
+ +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at <span class="num brf">${brfAt()}</span> your time, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
 drawBrief();
 $('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();drawBrief();tickAll()});
 $('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawBrief();tickAll()});
@@ -2239,7 +2244,7 @@ $('#fixes').innerHTML=D.fixes.map(f=>`<div class="fx"><time class="num">${utc(f.
 const HL=D.health||{feeds:230,pass:'19 min',api:true,beat:false};$('#hlT').textContent=D_HM;
 $('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><dt>Last full pass</dt><dd class="num">${esc(HL.pass)}</dd><dt>Reports in the last 24 h</dt><dd class="num">${D.events24.toLocaleString('en-US')}</dd><dt>Stories grouped</dt><dd class="num">${D.checked}</dd><dt>API and database</dt>${HL.api?'<dd><span class="dot" aria-hidden="true"></span>OK</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Down</dd>'}<dt>Collector heartbeat</dt>${HL.beat?'<dd><span class="dot" aria-hidden="true"></span>Running</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Missing</dd>'}<dt>Last story</dt><dd class="num ago" data-t="cap">3 min</dd>`;
 /* console: switches, a guarded switch, a locked dial, a slider and a scope */
-$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets, and above that country's 30-day range</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 20, Pro+ 100</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 20 a day, Pro+ to 100." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Your own rules<small>Region, topic and outlet count, Pro</small></span><button class="btn sm" data-pro="Setting your own alert rules is part of Pro.">Set rules <span class="lockic"></span></button></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
+$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets, and above that country's 30-day range</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 20, Pro+ 100</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 20 a day, Pro+ to 100." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
 const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
 $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
@@ -2272,7 +2277,7 @@ const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateStrin
  const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`<span class="lp">${esc(L.place)}</span><span class="lo">${esc(lo.n)} · <span class="num">${utc(lo.t)}</span></span>`}
 const blips=$$('.blip');
 /* shelf */
-let wN=1;$('#addW').onclick=e=>{if(!AU.plan){lockT('Free includes one widget, and it is already on your desktop. Pro adds more and lets you pick their countries.');shake(e.currentTarget);return}wN++;const c=fol[wN%Math.max(1,fol.length)]||'IR';toast(`Widget ${wN} added. It follows ${NM[c]}; change it from the widget itself.`,{ic:'ok'});pulse($('#dvLap'))};
+let wN=1;$('#addW').onclick=e=>{if(!AU.plan){lockT('One widget for now, and it is already on your desktop.');shake(e.currentTarget);return}wN++;const c=fol[wN%Math.max(1,fol.length)]||'IR';toast(`Widget ${wN} added. It follows ${NM[c]}; change it from the widget itself.`,{ic:'ok'});pulse($('#dvLap'))};
 /* the share card is the production link preview (frontend/lib/server/og-card.tsx), rendered for each story */
 let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="tex/og-${S.indexOf(s)}.jpg" width="1200" height="630" alt="Link preview: ${esc(s.h)}, ${s.n} sources" loading="lazy">`};drawShare(BRIEF[0]);
 /* plans: one table; the period switch slides and the prices roll */
@@ -2318,7 +2323,7 @@ ${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside'
 ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p></div>
 <div class="nband"><section class="ncorr"><h4>Corrections</h4><div class="nfxs">${D.fixes.map(f=>`<div class="nfx"><time class="num">${utc(f.t)}, ${D_US}</time>${esc(f.what)}</div>`).join('')}</div></section>
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
-<footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
+<footer class="nfoot"><span><b>You're caught up.</b> Next edition at <span class="brf">${brfAt()}</span> your time, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
 const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`});
  const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>HK.openCard&&HK.openCard(i),700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
  root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
@@ -2373,7 +2378,7 @@ const drawAuth=(boot=true)=>{clearInterval(AU.timer);const m=AU.mode,st=AU.step,
  else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 countries and 5 alerts a day, free. No card.':'Log in to get your countries and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld2" id="tForm" novalidate><div class="fi"><label for="tEmail">Email</label><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" value="${esc(AU.email)}"></div><div class="fi"><label for="tPw">Password${m==='signup'?'<small>8 or more characters</small>':''}</label><span class="pw"><input id="tPw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div><button class="tbtn solid" type="submit">${m==='signup'?'Create account':'Log in'}</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span><button type="button" class="tlink" data-forgot>Forgot your password?</button>'}</div>${m==='signup'?'<p class="legal">Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.</p>':''}`;
  else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="/terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>The weekly brief and news by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
  else if(st===2)h=`<h3>Pick&nbsp;up&nbsp;to&nbsp;2 countries to follow</h3><p>You hear about a verified change there, at most 5 times a day. Change them any time.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'<span class="lbl-l">Unconfirmed today</span><span class="lbl-s">Unconfirmed</span>':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
- else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Weekly brief by email<small>Sundays. Stop it from any email</small></span><button class="tg" role="switch" aria-checked="${!!AU.mkt}" aria-label="Weekly email" data-k="wk"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
+ else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my countries<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Weekly brief by email<small>Mondays. Stop it from any email</small></span><button class="tg" role="switch" aria-checked="${!!AU.mkt}" aria-label="Weekly email" data-k="wk"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
  else if(st==='reset')h=`<h3>Reset your password</h3><p>Enter the email you log in with. We send a link to set a new password; it works for one hour.</p><form class="fld" id="tReset" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" spellcheck="false" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send the link</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot"><button type="button" class="tlink" data-back>Back to log in</button></div>`;
  else if(st==='sent')h=`<h3>Check your email</h3><p>If an account uses <b>${esc(AU.email)}</b>, a link to set a new password is on its way. It can take a minute; look in spam too.</p><div class="tact"><button type="button" class="tlink" data-forgot>Send it again</button><button type="button" class="tbtn solid" data-back>Back to log in</button></div>`;
  else h=`<div class="grant"><span class="gk" aria-hidden="true"></span><h3>${m==='signup'?'Welcome aboard':'Welcome back'}</h3><p>${m==='signup'?'Your account is ready. Opening the cabin; a short tour starts at the window.':'Opening the cabin.'}</p><div class="gbar"><i></i></div></div>`;
@@ -2983,7 +2988,7 @@ const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';
  setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(c=>NM[c]).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.nick||AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
 /* onboarding: five notes that point at the real controls, never a modal */
 const TOUR=[{v:'window',k:'window',h:'This is the window',p:()=>`Pins are today's verified changes. Tap ${esc(S[KY].lb)} to see who reported it: ${S[KY].n} outlets, each with a link.`},
- {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
+ {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: up to five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
  {v:'console',k:'console',h:'The console',p:()=>fol.length?`Alerts for ${fol.map(c=>NM[c]).join(' and ')} are on: at most 5 a day, never the same event twice. The time machine goes back 7 days.`:'Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.'},
  {v:'shelf',k:'shelf',h:'The shelf',p:()=>'Put the globe on your desktop and lock screen, or share a card that always carries its source count.'},
  {v:'window',k:'list',h:'Keys 1 to 5',p:()=>'Press 1 to 5, or use these keys, to move around. List opens today\'s brief as a paper you can read without the globe.'}];
@@ -3173,7 +3178,7 @@ $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr')
 
 /* checkout and plan management; no card is ever asked for in the prototype */
 const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},plus:{m:'9.99',y:'89.99',l:'199.99'}};
-const GETS={pro:['Follow 5 countries','20 alerts a day, your own rules and quiet hours','30 days in the time machine','Daily email edition and small CSV exports'],plus:['Follow as many countries as you like','100 alerts a day, rules and quiet hours','90 days in the time machine','Industry risk per issue and a weekly report']};
+const GETS={pro:['Follow 5 countries','20 alerts a day and quiet hours','30 days in the time machine','Daily email edition'],plus:['Follow as many countries as you like','100 alerts a day and quiet hours','90 days in the time machine','A weekly report']};
 let byK='pro',byC='m';
 const trial=()=>byK==='pro'&&byC!=='l'&&!AU.trialUsed;
 const byKnob=()=>{const k=$('#byC .bill'),b=k&&k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
@@ -3212,7 +3217,7 @@ const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refr
  $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
  $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));
  set('#fNote',p?'Lines show the last 7 days.':'Lines show 7 days; 30-day lines come with Pro.');
- set('#wNote',p?`${PLN()} adds more widgets and lets you pick their countries.`:'Free includes one widget; more come with Pro.');
+ set('#wNote','Shows the globe and the countries you follow.');
  const bu=$('#backUp');if(bu)bu.hidden=!!p;
  const ap=$('#accP');if(ap){ap.textContent=p?PLN():'';ap.hidden=!p}
  if(AU.user){const fc=$('#freeCta');if(fc)fc.textContent=p?'Included':'Your plan'}
@@ -3220,9 +3225,9 @@ const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refr
 HK.planUI=planUI;planUI();
 addEventListener('hashchange',()=>{if(/^#(signup|login)$/.test(location.hash))[...TS.children].forEach(x=>x._kill&&x._kill())});
 /* clocks and the live tick */
-const cdSec=()=>{const n=new Date();let t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),7);if(t<=n)t+=864e5;return Math.floor((t-n)/1000)};
+const cdSec=()=>Math.floor((brfNext()-Date.now())/1000);
 const cdTxt=()=>{const s=cdSec();return`${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} min`};
-const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==v){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt())};
+const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==TR(v)){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt());$$('.brf').forEach(e=>e.textContent=brfAt())};
 tickAll();setInterval(tickAll,30000);
 const clk=()=>{const t=new Date().toISOString().slice(11,19)+' UTC',s=cdSec();$('#utc').textContent=t;$('#tClk').textContent=t;$('#cdS').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');devTick()};clk();setInterval(clk,1000);
 
@@ -3755,7 +3760,7 @@ let evI=-1,warOn=false;
 /* issue card */
 let cardI=-1,cardR=null;
 const GR={A:1,B:.62,C:.36,D:.18};
-const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest. Political lean comes once we have lean ratings.</span></div></div>`};
+const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest.</span></div></div>`};
 const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
 const openCard=i=>{evI=-1;closePaper();cardI=i;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
  $('#cardC').innerHTML=`<div class="pl">${esc(s.place)}, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${esc(o.n)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;

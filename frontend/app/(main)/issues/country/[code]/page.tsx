@@ -51,7 +51,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const titleEn = `${nameEn}: live conflict tracker and weekly brief`;
   const descEn = `What is happening in ${nameEn} right now, checked against multiple independent sources. Free weekly email brief.`;
   const title = isKo ? `${nameKo} 긴장도` : titleEn;
-  const desc = isKo ? "195개국 분쟁·안보 실시간 모니터링 플랫폼" : descEn;
+  const desc = isKo ? "전 세계 분쟁·안보 실시간 모니터링 플랫폼" : descEn;
   const canonicalUrl = `https://www.wewantpeace.live/issues/country/${code.toLowerCase()}`;
   const ogImage = `${canonicalUrl}/og`;
 

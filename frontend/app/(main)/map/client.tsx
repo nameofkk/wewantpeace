@@ -307,7 +307,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
             className="w-full rounded-lg py-2.5 text-xs font-bold text-center"
             style={{ background: "var(--lock-btn-bg, rgba(255,255,255,0.05))", border: "1px solid var(--lock-btn-border, rgba(255,255,255,0.1))", color: "var(--lock-btn-text, rgba(255,255,255,0.3))", cursor: "default" }}
           >
-            {lang === "ko" ? "🔒 상세보기 · Pro 플랜 전용" : "🔒 Details · Pro plan only"}
+            {lang === "ko" ? "상세보기 · Pro 플랜 전용" : "Details · Pro plan only"}
           </div>
         ) : (
           <>
@@ -1974,7 +1974,7 @@ export default function MapPage() {
                 cursor: "pointer",
               }}
             >
-              {lang === "ko" ? "👀 미리보기" : "👀 Preview"}
+              {lang === "ko" ? "미리보기" : "Preview"}
             </button>
 
             {/* 구독 버튼 */}
