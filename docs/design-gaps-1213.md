@@ -38,3 +38,19 @@
 | D13 | 설정, 소리 | 캐빈 소리를 켜고 끄는 곳은 있지만 소리 출처 표기 자리가 없다. | 소리 PR #41은 CC BY 소리를 쓴다. 출처 표기가 꼭 필요하다. | 소리 설정 옆이나 정보 화면에 "Sounds" 출처 목록 자리를 만든다(목록은 #41이 준다). | CC BY 4.0은 저작자 표시가 이용 조건이다(https://creativecommons.org/licenses/by/4.0/). | 디자인 |
 
 ---
+
+## 3. 서버를 고친 뒤 화면이 이어서 손볼 곳 (D14, 12/13 서버 S1~S14 반영 뒤)
+
+서버 쪽 14건은 브랜치 `claude/project-thread-oze81l`에서 고쳤다. 아래는 서버가 이제 값을 주니 화면(시안과 /v2)이 그 값을 받아 써야 하는 곳이다. 앱 연결 코드(`frontend/lib/v2/*`)는 이미 값을 받아 두었고, 시안의 고정 글자와 그리는 방법만 남았다.
+
+| # | 화면 위치 | 지금 | 서버가 주는 값 | 화면이 할 일 |
+|---|---|---|---|---|
+| D14-1 | 수집 상태 칸 "Last story" (2478) | `data-t="cap"`에 "3 min" 고정 | `/health`의 `last_story_at` → `HL.last` | "Last story" 칸을 `HL.last`로 그린다(몇 분 전). |
+| D14-2 | 수집 상태 칸 피드 수·한 바퀴, 방법 화면 (2234, 2431, 2477) | `feeds:230`, `pass:'19 min'`, "About 230 news feeds ... every 20 minutes" 고정 | `/health`의 `collection.feeds`, `collection.last_pass_seconds`, `stories_24h` → `HL.feeds`, `HL.pass`, `D.checked` (값이 없으면 "--") | 고정 숫자 230·19 min·20 minutes를 빼고 서버 값을 쓴다. 방법 화면 문장도 "About {feeds} news feeds, read in a full pass about every {n} minutes"처럼 값을 끼운다. |
+| D14-3 | 순위 줄의 작은 선 그래프 (2474, 2469) | `spk()`가 7개 값의 최소·최대에 맞춰 자동으로 눈금을 정한다 | 순위 항목마다 `week`(7일 값), `range_30d`([최소, 최대]), `usual_7d`, `direction` | 방법 화면(2228)이 말한 대로 "그 나라의 30일 범위"에 맞춰 눈금을 정한다(`range_30d`). 방향 표시는 `direction`(worse·ease·flat)을 그대로 쓴다. |
+| D14-4 | 타임머신 (2183, 2211, 2271) | 시안의 S 목록(오늘 데이터)만 넘긴다 | `WWP_API.history(days, {country, before})` → `/history/stories?days=7|30|90`. 무료 7일, Pro 30일, Pro+ 90일. 플랜이 모자라면 403 `PLAN_REQUIRED`(required, current) | 타임머신을 열면 `history(7)`부터 부르고, 30·90일 칸은 403이면 요금제 안내를 띄운다. 지난 24시간은 빠져 있다(오늘 화면과 겹치지 않게). 다음 쪽은 `next_before`. |
+| D14-5 | 기사 출처 이름 옆 | 이름만 | 기사마다 `terms`(credit, excerpt, translated_from, link_required) → `V2Outlet.x`(발췌만 가능), `V2Outlet.tl`(번역 원문 언어), `termsNote()` 문장 | 출처 이름 옆에 작은 글자로 "Excerpt only", "Translated from Russian" 같은 표시를 단다(10개 언어 문구는 `brief.ts`의 TXT.excerpt·TXT.translated). |
+| D14-6 | 피해 단계 표시 (2540의 sevH·SVW) | 점수(severity)를 잘라 4단계를 만들던 값 | 이야기마다 `level`(1~4, AI가 화면 정의대로 따로 매김) | `level`을 그대로 쓴다. 1~4 단계 이름과 설명은 지금 시안 문장 그대로 두면 된다(서버 분류 지침이 그 문장을 따른다). |
+| D14-7 | 매일판 스위치 (2278) | "Every morning at --:-- your time" | `/me/daily-edition`의 `timezone`, `local_hour`, `timezone_known`. 켤 때 앱이 기기 시간대를 보낸다 | 시각 자리에 "07:00"을 넣는다. `timezone_known`이 false면 "11:00 UTC"로 쓴다. 매일판은 이제 10개 언어로 나간다. |
+| D14-8 | 순위 이름 | "Most verified reporting"(2264) | 순위 기준 = 지난 7일 확인된 독립 매체 수(`basis: verified_independent_outlets`) | 지금 문장이 맞다. 다른 곳에 "tension"이라는 말이 남아 있으면 같은 말로 바꾼다. |
+| D14-9 | 빠른 알림·푸시 미리보기 | "each is marked Unconfirmed"(2480) | 확인 전 푸시 제목 앞에 "Unconfirmed ·"(언어별)를 붙인다. 조용한 시간이 끝나면 요약 1건 | 지금 문장과 같다. 푸시 미리보기 그림이 있으면 같은 표시를 넣는다. |
