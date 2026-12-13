@@ -523,6 +523,58 @@ body.reading .hud{display:none!important}
 .grant{display:grid;justify-items:start;gap:4px}
 .gk{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 0 0 8px rgba(233,238,245,.06)}
 .gk::after{content:"";width:20px;height:11px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(-45deg)}
+/* account page on the tablet: an ID block on the side, the settings in one recessed tray (like the agreements panel),
+   legal links, then deletion set apart below a dashed red line. Deletion takes two steps: what goes and what stays
+   (Play and App Store ask for both, and that a store subscription be cancelled in the store), then a fresh password */
+.tfree.acs{border-top:0;padding-top:0}
+.tid{display:grid;justify-items:start;gap:2px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tid .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;font:600 18px var(--ui);color:var(--bg);background:radial-gradient(circle at 34% 28%,#fff,var(--ink) 55%,#aeb7c1);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.6),0 0 0 3px rgba(233,238,245,.06)}
+.tid b{color:var(--ink);font-weight:500;font-size:15px;margin:0}
+.tid span:not(.av){font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.tpl b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+.tpl ul{margin:0;padding-left:1.05em;display:grid;gap:4px;list-style:disc}
+.tfree a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.arows{padding:2px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(233,238,245,.035),rgba(233,238,245,0) 40%),rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06)}
+.arow,.adel,.dsub{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.arow{min-height:60px;padding:9px 0}
+.arow+.arow{border-top:1px solid rgba(233,238,245,.07)}
+.arow>span,.adel>span,.dsub>span{display:grid;gap:2px;min-width:0}
+.arow b,.adel b{font-weight:500;font-size:15px}
+.arow small,.adel small{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.tbtn.sm{height:36px;padding:0 13px;font-size:13.5px;border-radius:8px;flex:none}
+.aleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 2px 0;font-size:13px}
+.aleg a{display:inline-flex;align-items:center;min-height:28px;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.aleg a:hover{color:var(--ink)}
+.adel{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,107,87,.3)}
+.tbtn.danger:hover{border-color:var(--worse)}
+.tbtn.danger.solid{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 55%),#c23b27;border-color:#c23b27;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 #3a0d07}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dbox{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.dbox b{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.dbox ul{margin:0;padding-left:1.05em;display:grid;gap:3px;list-style:disc;font-size:13.5px;color:var(--dim)}
+.dbox.kp ul{list-style:none;padding:0}
+.dbox.kp li{display:flex;justify-content:space-between;gap:10px}
+.dbox.kp .num{color:var(--ink);white-space:nowrap}
+.dsub{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:var(--dim)}
+.dsub b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.dsub.warn{border-color:rgba(242,177,52,.45);background:linear-gradient(rgba(242,177,52,.08),rgba(242,177,52,.03))}
+.dsub.warn b{color:#f6c768}
+.dform{display:grid;gap:10px;max-width:460px}
+.dform>.tbtn{justify-self:start}
+.dform .tact{margin-top:2px}
+.grant .tact{align-self:stretch}
+.hleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:28px;font-size:13px}
+.hleg a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
+.hleg a:hover{color:var(--ink)}
+.term.m .tfree.acs{display:block;width:100%}
+.term.m .tid{grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;padding:0;margin:0;border:0}
+.term.m .tid .av{grid-row:span 2;width:38px;height:38px;margin:0;font-size:16px}
+.term.m .tpl{display:none}
+.term.m .dgrid{grid-template-columns:1fr}
+.term.m .dsub,.term.m .adel,.term.m .arow{flex-wrap:wrap;row-gap:8px}
+.term.m .arow>span{flex:1 1 auto}
+.term.m .arow .lbl-l{display:none}.term.m .arow .lbl-s{display:inline}
+#tab .term.n .dgrid{grid-template-columns:1fr}
 .gbar{width:100%;max-width:360px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:6px 0 6px}
 .gbar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.4,0,.2,1)}
 .gbar.go i{transform:none}
