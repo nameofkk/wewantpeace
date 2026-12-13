@@ -126,6 +126,12 @@ export interface V2Data {
   briefUTC: [number, number];
   /** 보드의 "수집 상태" 칸: 공개 /health 응답. feeds·pass 는 워커가 지난 RSS 회차에 실제로 돈 값, last 는 가장 최근 이야기의 마지막 기사 시각(ISO) */
   health: { feeds: number | string; pass: string; api: boolean; beat: boolean; last: string | null };
+  /**
+   * 로그인한 사람의 매일판 상태(GET /me/daily-edition). 켜 둔 사람만 채우고, 그 밖에는 null.
+   * timezone_known 이 false 면 시간대를 몰라 11:00 UTC 에 보낸다. 켜지 않은 사람은 켤 때 기기 시간대를 저장하므로
+   * 화면 기본값(내 시간 07:00)이 맞다. V2App 이 loadBrief 뒤에 채운다.
+   */
+  daily?: { enabled: boolean; timezone?: string; local_hour?: number; timezone_known?: boolean } | null;
 }
 
 interface HealthOut {
