@@ -1,0 +1,93 @@
+// 모든 폼팩터 줄바뀜·넘침·겹침 검사
+// 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
+//   예) node design/prototype/check/run.js before
+//       node design/prototype/check/run.js after t1024,l1280 console,board
+// 결과: design/prototype/check/out/<이름>.json (문제 목록) + 크기·화면별 캡처 png
+// 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
+// 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
+// 문제 종류:
+//   cut / ellipsis  글자가 자기 칸에서 잘림        clipped   부모 칸 밖으로 나가 가려짐
+//   wrap            짧은 라벨·버튼·제목이 두 줄로    narrow    칸이 좁아 한 줄에 단어 한두 개씩 쌓임
+//   hscroll         옆으로 스크롤이 생김           offscreen 화면 밖으로 나감
+//   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
+// 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
+// 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), os = require('os');
+const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
+const tag = process.argv[2] || 'fit';
+const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
+const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
+const views = (process.argv[4] || 'window,board,console,shelf,list,plans,method,signup').split(',');
+const ROOT = { window: '#hudT,#tabs,.top', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth' };
+const OUT = path.join(__dirname, 'out');
+const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
+fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
+fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  const rep = {};
+  for (const sz of sizes) {
+    const [w, h, mob] = SIZES[sz];
+    const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
+    if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
+    await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
+    await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR,#feet .fl,#feet .fr{animation:none!important}' });
+    for (const v of views) {
+      await p.evaluate(v => { location.hash = v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
+      const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
+      rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
+      rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
+      await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}.png`) });
+      // 요금제는 연간·평생 탭에서 문구와 버튼이 바뀌므로 그것도 봅니다
+      if (v === 'plans') {
+        for (const bb of ['y', 'l']) {
+          await p.evaluate(bb => { const k = document.querySelector('#ovPlans .bill button[data-b="' + bb + '"]'); k && k.click() }, bb); await p.waitForTimeout(900);
+          rep[sz + ' plans-' + bb] = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-plans${bb}.png`) });
+        }
+        await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
+      }
+      // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      if (v === 'signup') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.signup)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        const act = (fn, arg) => p.evaluate(fn, arg);
+        await act(() => { const q = s => document.querySelector('#wAuth ' + s); q('#tEmail').value = 'mina.park@example.com'; q('#tPw').value = 'correct horse'; q('#tForm [type=submit]').click() });
+        await p.waitForTimeout(1500);
+        await act(() => { const n = document.querySelector('#tNick'); n.value = 'mina_park'; n.dispatchEvent(new Event('input', { bubbles: true })) });
+        await snap('signup-profile', 1200);
+        await act(() => { document.querySelector('#tYear').value = '1994'; const all = document.querySelector('#wAuth [data-all]'); all.click(); document.querySelector('#tProf [type=submit]').click() });
+        await snap('signup-countries', 1500);
+        await act(() => document.querySelector('#wAuth [data-next]').click());
+        await snap('signup-alerts', 1200);
+        await act(() => { location.hash = 'login' });
+        await snap('login', 3000);
+        await act(() => document.querySelector('#wAuth [data-forgot]').click());
+        await snap('login-reset', 1000);
+        await act(() => { document.querySelector('#tEmail').value = 'mina.park@example.com'; document.querySelector('#tReset [type=submit]').click() });
+        await snap('login-sent', 1500);
+      }
+    }
+    if (errs.length) rep[sz + ' errors'] = errs;
+    await p.close();
+    console.log(sz, 'done');
+  }
+  fs.writeFileSync(path.join(OUT, `${tag}.json`), JSON.stringify(rep, null, 1));
+  let n = 0;
+  for (const k in rep) if (rep[k].length) { n += rep[k].length; console.log(k, rep[k].length) }
+  console.log(n ? `문제 ${n}건: ${path.join(OUT, tag + '.json')}` : '문제 없음');
+  await b.close();
+  fs.rmSync(site, { recursive: true, force: true });
+  process.exitCode = n ? 1 : 0;
+})();

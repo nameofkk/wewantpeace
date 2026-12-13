@@ -5,12 +5,13 @@
  *
  * 화면 자체는 개편 시안을 그대로 옮긴 public/v2/app.js·app.css 가 그린다
  * (scripts/sync_v2.py 가 design/prototype/index.html 에서 만든다 — 디자인 수정은 시안에서).
- * 여기서는 순서만 맡는다: 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 신문 사진 → 시안 시작.
+ * 여기서는 순서만 맡는다: 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 신문 사진 → 실제 기능(lib/v2/bridge.ts) → 시안 시작.
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
+import { WWP_API, type V2Api } from "@/lib/v2/bridge";
 
 declare global {
   interface Window {
@@ -19,6 +20,7 @@ declare global {
     __wwpBoot?: (root: HTMLElement) => void;
     __WWP_FONTS?: string[];
     __wwpStarted?: boolean;
+    WWP_API?: V2Api;
   }
 }
 
@@ -86,6 +88,8 @@ export function V2App() {
           og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
           ph: (s) => photos.get(s.id) || "",
         };
+        // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
+        window.WWP_API = WWP_API;
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
