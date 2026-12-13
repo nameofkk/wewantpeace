@@ -262,6 +262,7 @@ WWPL10N.add("ru", {
   "Getting worse": "Ухудшается",
   "Globe shows today": "Глобус: сегодня",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "Вход через Google не работает во встроенном браузере. Откройте страницу в Chrome или Safari или войдите по почте.",
+  "Headline machine translated by AI. Original:": "Заголовок переведён ИИ автоматически. Оригинал:",
   "Heard anything about Colombia?": "Слышал что-нибудь о Колумбии?",
   "Held for review": "На проверке",
   "Help verify": "Помочь проверить",

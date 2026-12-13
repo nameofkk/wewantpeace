@@ -262,6 +262,7 @@ WWPL10N.add("ja", {
   "Getting worse": "悪化",
   "Globe shows today": "地球儀：今日",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "このアプリ内ブラウザではGoogleログインが使えません。ChromeかSafariで開くか、メールを使ってください。",
+  "Headline machine translated by AI. Original:": "見出しはAIによる機械翻訳です。原文：|",
   "Heard anything about Colombia?": "コロンビアのこと何か聞いた？",
   "Held for review": "審査待ち",
   "Help verify": "確認に協力",

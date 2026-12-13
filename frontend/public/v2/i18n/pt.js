@@ -262,6 +262,7 @@ WWPL10N.add("pt", {
   "Getting worse": "Piorando",
   "Globe shows today": "O globo mostra hoje",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "O login com Google não funciona neste navegador dentro do app. Abra a página no Chrome ou no Safari, ou use o e-mail.",
+  "Headline machine translated by AI. Original:": "Manchete traduzida automaticamente por IA. Original:",
   "Heard anything about Colombia?": "Ouviu algo sobre a Colômbia?",
   "Held for review": "Em revisão",
   "Help verify": "Ajudar a verificar",

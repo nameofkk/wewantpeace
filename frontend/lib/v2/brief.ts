@@ -13,8 +13,9 @@ import { API_BASE } from "@/lib/api";
 import { ALL_COUNTRIES, getCountryName } from "@/lib/countries";
 import { communityPostPath } from "@/lib/toss-nav";
 import type { AppLang } from "@/lib/languages";
+import { clusterTitles } from "./translations";
 
-/** 화면 언어 10개 (lib/languages.ts). 기사 제목은 한국어·영어만 있어 그 밖의 언어는 영어 제목을 쓴다. */
+/** 화면 언어 10개 (lib/languages.ts). 이슈 제목은 한국어·영어는 서버 글, 그 밖의 언어는 서버의 기계 번역(lib/v2/translations.ts)이 있으면 그것, 없으면 영어. */
 type Lang = AppLang;
 
 /** 서버 데이터에 붙는 짧은 문구. 없는 언어는 영어. 화면의 나머지 글자는 /v2/i18n/<언어>.js 사전이 바꾼다. */
@@ -105,6 +106,8 @@ export interface V2Story {
   fix?: string; fixTk?: string; fixT?: string;
   /** 위치 흐림 범위(km), lib/v2/team/enrich.ts 가 위치 설명(loc)을 바꿀 때 쓴다 */
   prec?: number | null;
+  /** 제목(h)이 AI 기계 번역일 때만: 영어 원문. 시안 카드가 "AI 기계 번역" 표시와 원문을 보여 준다(EU AI법 50조) */
+  h0?: string;
 }
 
 export interface V2Data {
@@ -263,7 +266,10 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
 
   const picked = choose(clusters, now);
   if (!picked.length) throw new Error("no stories");
-  const details = await Promise.all(picked.map((c) => tryJSON<ClusterDetailOut | null>(`/issues/${c.id}`, null)));
+  const [details, machine] = await Promise.all([
+    Promise.all(picked.map((c) => tryJSON<ClusterDetailOut | null>(`/issues/${c.id}`, null))),
+    clusterTitles(picked.map((c) => c.id), lang), // 8개 언어: 서버 기계 번역 제목(없으면 빈 결과 → 영어)
+  ]);
   const zOf = new Map(tension.map((t) => [t.country_code, t.anomaly_z ?? 0]));
   const name = (cc: string) => getCountryName(cc, lang) || cc;
 
@@ -271,7 +277,9 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const stories: V2Story[] = picked.map((c, i) => {
     const d = details[i];
     const cc = c.country_code as string;
-    const h = titleOf(c, lang);
+    const h0 = titleOf(c, lang);
+    const mt = machine.get(c.id);
+    const h = mt || h0;
     const all = d ? outletsOf(d.events, lang) : [];
     const outlets = all.slice(0, MAX_OUTLETS);
     const n = Math.max(c.independent_sources || 0, outlets.length);
@@ -279,7 +287,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
     const s: V2Story = {
       id: c.id, cc, place: name(cc), region: name(cc), lb: name(cc),
       loc: pick(TXT.loc, lang),
-      h, why: whyOf(h, outlets, lang), short: shorten(h, 44),
+      h, why: whyOf(h0, outlets, lang), short: shorten(h, 44),
       lat: c.lat as number, lon: c.lon as number, topic: c.topic,
       n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
       outlets, more: Math.max(0, n - outlets.length),
@@ -287,6 +295,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
       k: c.kscore, sev: sevOf(c, lang),
       prec: c.location_precision_km ?? null,
+      ...(mt ? { h0 } : {}),
     };
     // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
     const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);

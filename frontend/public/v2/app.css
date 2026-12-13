@@ -534,6 +534,9 @@ body.reading .hud{display:none!important}
 #card .pl{font-size:12.5px;color:var(--dim);padding-right:40px}
 #card h3{font:400 23px/1.15 var(--head);margin:6px 30px 8px 0}
 #card p{margin:0 0 10px;color:var(--dim);font-size:14px}
+/* 제목이 AI 기계 번역일 때(운영 데이터 h0 = 영어 원문): 번역 표시와 원문 (EU AI법 50조) */
+#card p.mtn{margin:-4px 0 10px;font-size:12px;color:var(--faint)}
+#card p.mtn span{color:var(--dim)}
 .cmeta{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim)}
 .outs{margin:10px 0 0;border-top:1px solid var(--line)}
 .outs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}

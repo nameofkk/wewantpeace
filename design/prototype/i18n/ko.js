@@ -261,6 +261,7 @@ WWPL10N.add("ko", {
   "Getting worse": "악화",
   "Globe shows today": "지구본: 오늘",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "이 앱 안 브라우저에서는 Google 로그인이 되지 않습니다. 크롬이나 사파리에서 열거나 이메일을 쓰세요.",
+  "Headline machine translated by AI. Original:": "AI가 기계 번역한 제목입니다. 원문:",
   "Heard anything about Colombia?": "콜롬비아 소식 들었어?",
   "Held for review": "검토 대기",
   "Help verify": "확인 돕기",

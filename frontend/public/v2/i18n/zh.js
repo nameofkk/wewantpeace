@@ -262,6 +262,7 @@ WWPL10N.add("zh", {
   "Getting worse": "正在恶化",
   "Globe shows today": "地球仪显示今天",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "此应用内浏览器无法使用 Google 登录。请在 Chrome 或 Safari 中打开此页面，或使用邮箱。",
+  "Headline machine translated by AI. Original:": "标题由 AI 机器翻译。原文：|",
   "Heard anything about Colombia?": "听说哥伦比亚的事了吗？",
   "Held for review": "待审核",
   "Help verify": "帮助核实",

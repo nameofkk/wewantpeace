@@ -262,6 +262,7 @@ WWPL10N.add("ar", {
   "Getting worse": "يزداد سوءًا",
   "Globe shows today": "الكرة الأرضية تعرض اليوم",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "تسجيل الدخول عبر Google لا يعمل في هذا المتصفح داخل التطبيق. افتح الصفحة في Chrome أو Safari، أو استخدم البريد.",
+  "Headline machine translated by AI. Original:": "العنوان مترجم آليًا بالذكاء الاصطناعي. الأصل:",
   "Heard anything about Colombia?": "هل سمعت شيئًا عن كولومبيا؟",
   "Held for review": "بانتظار المراجعة",
   "Help verify": "ساعد في التحقق",

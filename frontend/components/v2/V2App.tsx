@@ -93,12 +93,14 @@ export function V2App() {
   useEffect(() => {
     // 시안 스크립트는 페이지당 한 번만 시작할 수 있다 (전역 이벤트·렌더 루프를 붙인다)
     if (!lang) return;
-    // 교전·지도 레이어·실시간 반영(lib/v2/war·layers·live)은 서버 글과 자체 문구가 아직 한국어·영어뿐이라
+    // 브리프·교전·실시간 반영(lib/v2/brief·war·live)은 10개 언어를 그대로 받는다
+    // (이슈 제목은 서버 기계 번역이 있으면 그것, 없으면 영어: lib/v2/translations.ts).
+    // 지도 레이어·팀원 기능(lib/v2/layers·team)은 서버 글과 자체 문구가 아직 한국어·영어뿐이라
     // 그 밖의 언어는 영어로 넘긴다. 화면에 고정된 영어 문구는 언어 사전이 바꿔 준다.
     const lg = legacyLang(lang);
     if (window.__wwpStarted) {
       // 다른 화면에 갔다 돌아온 경우: 실시간 반영만 다시 켠다
-      if (window.__live) return startLive(lg);
+      if (window.__live) return startLive(lang);
       return;
     }
     let stopLive: (() => void) | null = null;
@@ -118,7 +120,7 @@ export function V2App() {
           await loadScript(`/v2/app.js?v=${V}`);
         })();
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
-        const war = loadWar(lg); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
+        const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
         const [data] = await Promise.all([loadBrief(lang), libs]);
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
         // 이 기능들의 문구는 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다 (lib/v2/team/strings.ts)
@@ -140,7 +142,7 @@ export function V2App() {
         // 팀원 서버 기능을 시안이 그린 화면에 붙인다 (lib/v2/team/features.ts)
         attachTeamFeatures(data, team);
         setPhase("ready");
-        stopLive = startLive(lg); // 실시간 반영 (lib/v2/live.ts)
+        stopLive = startLive(lang); // 실시간 반영 (lib/v2/live.ts)
       } catch (e) {
         console.error("[v2]", e);
         if (!cancelled) setPhase("error");

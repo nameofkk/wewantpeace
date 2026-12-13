@@ -262,6 +262,7 @@ WWPL10N.add("id", {
   "Getting worse": "Memburuk",
   "Globe shows today": "Globe menampilkan hari ini",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "Masuk dengan Google tidak berfungsi di browser dalam aplikasi ini. Buka halaman di Chrome atau Safari, atau gunakan email.",
+  "Headline machine translated by AI. Original:": "Judul diterjemahkan mesin oleh AI. Asli:",
   "Heard anything about Colombia?": "Ada kabar soal Kolombia?",
   "Held for review": "Menunggu tinjauan",
   "Help verify": "Bantu verifikasi",
