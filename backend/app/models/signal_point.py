@@ -6,6 +6,12 @@ import uuid
 from backend.app.core.database import Base
 
 
+# 지금 수집해서 보여 주는 시그널 유형. API·교차검증은 이 목록에 있는 것만 쓴다.
+# 2026-12-13 뺀 것: cf_anomaly(Cloudflare Radar, CC BY-NC 4.0), gps_jam(OpenSky, 비영리 연구·교육만).
+# 둘 다 약관상 비상업 전용이라 수집을 멈췄고, DB에 남은 행도 만료될 때까지 내보내지 않는다.
+ACTIVE_SIGNAL_TYPES: tuple[str, ...] = ("firms_hotspot", "ioda_outage")
+
+
 class SignalPoint(Base):
     __tablename__ = "signal_points"
     __table_args__ = (

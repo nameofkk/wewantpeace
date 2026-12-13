@@ -1590,9 +1590,6 @@ export const translations = {
     layer_firms_tooltip: "NASA 위성이 감지한 열점(화재/폭발). FRP 10MW 이상만 표시",
     layer_outage: "인터넷 단절",
     layer_outage_tooltip: "분쟁 지역의 인터넷 트래픽 50% 이상 감소 감지",
-    layer_gps_jam: "GPS 교란",
-    layer_gps_jam_tooltip: "분쟁 지역 상공 항공기의 GPS 신호 교란 감지",
-    layer_cf_anomaly: "트래픽 이상",
     layer_count: "{count}건",
     layer_countries: "{count}개국",
     layer_updated: "{time} 전",
@@ -1605,8 +1602,6 @@ export const translations = {
     cross_validation_title: "교차검증 증거",
     cross_validation_firms_match: "위성 열점 {count}건 매칭 ({distance}km, {time})",
     cross_validation_outage_match: "인터넷 단절 감지 ({country}, {impact}% 영향)",
-    cross_validation_gps_match: "GPS 교란 감지 ({region})",
-    cross_validation_cf_match: "트래픽 이상 감지 ({country})",
     cross_validation_boost: "교차검증으로 신뢰도 +{boost}% 상승",
     cross_validation_none: "아직 매칭된 시그널이 없습니다",
 
@@ -1618,14 +1613,14 @@ export const translations = {
     ucdp_source: "UCDP GED · CC-BY 4.0",
 
     // 시그널 넛지 배너
-    signal_nudge: "지금 이 지역에 위성 열점 {firms}건, GPS 교란 {gps}건이 감지되었습니다",
+    signal_nudge: "지금 이 지역에 위성 열점 {firms}건, 인터넷 단절 {outage}건이 감지되었습니다",
     signal_nudge_cta: "Pro로 확인하기",
 
     // 기준국가 글로벌
     settings_home_country_global: "글로벌",
 
     // 온보딩 Trust Signals
-    ob_hero_signal_3_v2: "위성 · 인터넷 장애 · GPS 재밍 감지",
+    ob_hero_signal_3_v2: "위성 열점 · 인터넷 장애 감지",
     ob_hero_signal_4: "관심 국가 맞춤 알림",
     ob_hero_desc: "전 세계 뉴스·OSINT 소스를 실시간 수집하고\n위험도를 분석하여 알려드립니다",
     ob_hero_stat_countries: "실시간 감시",
@@ -1658,7 +1653,7 @@ export const translations = {
 
     // 투어 새 스텝
     tour_map_markers_toggle: "마커 버튼으로 이슈 마커를 표시/숨김할 수 있습니다.",
-    tour_map_intel_panel: "인텔리전스 패널에서 위성 열점, 인터넷 단절, GPS 교란 레이어를 켤 수 있습니다. (Pro 전용)",
+    tour_map_intel_panel: "인텔리전스 패널에서 위성 열점, 인터넷 단절 레이어를 켤 수 있습니다. (Pro 전용)",
     tour_settings_intel_alerts: "인텔리전스 시그널 감지 시 알림을 받을 수 있습니다. (Pro 전용)",
 
     // 용어사전 인텔리전스
@@ -1667,10 +1662,8 @@ export const translations = {
     glossary_firms_desc: "NASA FIRMS 위성이 감지한 열점. 대규모 화재, 폭격, 시설 파괴 탐지에 사용.",
     glossary_ioda: "IODA 인터넷 단절",
     glossary_ioda_desc: "분쟁 지역의 인터넷 트래픽 급감 감지. 높은 단절률은 심각한 인프라 피해를 의미.",
-    glossary_gps_jam: "GPS 교란",
-    glossary_gps_jam_desc: "항공기 ADS-B 데이터 분석으로 GPS 신호 교란 지역 탐지. 전자전 관련 가능성.",
     glossary_cross_verify: "교차검증",
-    glossary_cross_verify_desc: "뉴스 이슈와 시그널(FIRMS/IODA/GPS)을 지리·시간적으로 매칭하여 신뢰도를 높이는 과정.",
+    glossary_cross_verify_desc: "뉴스 이슈와 시그널(FIRMS/IODA)을 지리·시간적으로 매칭하여 신뢰도를 높이는 과정.",
 
     // 시그널 교차확인
     verified_with_signals: "시그널 {count}건 교차확인됨",
@@ -3304,9 +3297,6 @@ export const translations = {
     layer_firms_tooltip: "Hotspots detected by NASA satellites (fires/explosions). Showing FRP 10MW+",
     layer_outage: "Internet Outage",
     layer_outage_tooltip: "Internet traffic drop over 50% detected in conflict zones",
-    layer_gps_jam: "GPS Jamming",
-    layer_gps_jam_tooltip: "GPS signal interference detected from aircraft in conflict airspace",
-    layer_cf_anomaly: "Traffic Anomaly",
     layer_count: "{count}",
     layer_countries: "{count} countries",
     layer_updated: "{time} ago",
@@ -3319,8 +3309,6 @@ export const translations = {
     cross_validation_title: "Cross-validation Evidence",
     cross_validation_firms_match: "{count} satellite hotspot(s) matched ({distance}km, {time})",
     cross_validation_outage_match: "Internet outage detected ({country}, {impact}% affected)",
-    cross_validation_gps_match: "GPS jamming detected ({region})",
-    cross_validation_cf_match: "Traffic anomaly detected ({country})",
     cross_validation_boost: "Confidence increased by +{boost}% via cross-validation",
     cross_validation_none: "No matched signals yet",
 
@@ -3332,14 +3320,14 @@ export const translations = {
     ucdp_source: "UCDP GED · CC-BY 4.0",
 
     // Signal nudge banner
-    signal_nudge: "{firms} satellite hotspots and {gps} GPS jamming zones detected in this area",
+    signal_nudge: "{firms} satellite hotspots and {outage} internet outages detected in this area",
     signal_nudge_cta: "View with Pro",
 
     // Home country global
     settings_home_country_global: "Global",
 
     // Onboarding Trust Signals
-    ob_hero_signal_3_v2: "Satellite · Internet outage · GPS jamming detection",
+    ob_hero_signal_3_v2: "Satellite hotspot · Internet outage detection",
     ob_hero_signal_4: "Custom alerts for your countries",
     ob_hero_desc: "Collecting global news & OSINT sources in real-time\nand analyzing risk levels for you",
     ob_hero_stat_countries: "Real-time",
@@ -3372,7 +3360,7 @@ export const translations = {
 
     // Tour new steps
     tour_map_markers_toggle: "Toggle issue markers on/off with the marker button.",
-    tour_map_intel_panel: "Enable satellite, outage, and GPS jamming layers in the Intelligence panel. (Pro only)",
+    tour_map_intel_panel: "Enable satellite and outage layers in the Intelligence panel. (Pro only)",
     tour_settings_intel_alerts: "Get notified when intelligence signals are detected. (Pro only)",
 
     // Glossary Intelligence
@@ -3381,8 +3369,6 @@ export const translations = {
     glossary_firms_desc: "Thermal hotspots from NASA FIRMS satellites. Detects fires, bombardments, facility destruction.",
     glossary_ioda: "IODA Internet Outages",
     glossary_ioda_desc: "Internet traffic drops in conflict zones. High outage rates indicate infrastructure damage.",
-    glossary_gps_jam: "GPS Jamming",
-    glossary_gps_jam_desc: "GPS interference zones from aircraft ADS-B analysis. May indicate electronic warfare.",
     glossary_cross_verify: "Cross-Verification",
     glossary_cross_verify_desc: "Matching news with signals geographically and temporally to increase reliability.",
 

@@ -4611,66 +4611,35 @@ def collect_outage(self):
         raise self.retry(exc=exc)
 
 
-@app.task(
-    name="worker.tasks.collect_cloudflare_radar",
-    queue="collect",
-    bind=True,
-    max_retries=3,
-    default_retry_delay=120,
-)
-def collect_cloudflare_radar(self):
-    """Cloudflare Radar 트래픽 이상 수집 (30분마다)."""
-    _record_heartbeat("collect_cloudflare_radar")
-
-    async def _run():
-        from worker.collector.cloudflare_radar_collector import CloudflareRadarCollector
-        async with AsyncSessionLocal() as db:
-            collector = CloudflareRadarCollector()
-            results = await collector.collect_all(db)
-            total = sum(r.collected for r in results)
-            if total > 0:
-                await db.commit()
-                logger.info("Cloudflare Radar 수집 완료: 총 %d개 저장", total)
-            else:
-                logger.info("Cloudflare Radar 수집 완료: 새 이상 없음")
-            return {"total_collected": total}
-
-    try:
-        return run_async(_run())
-    except Exception as exc:
-        logger.error("Cloudflare Radar 수집 오류: %s", exc)
-        raise self.retry(exc=exc)
+# Cloudflare Radar(트래픽 이상)·OpenSky(GPS 교란) 수집은 2026-12-13 중지했다.
+# 약관상 비상업 전용이라 Pro 구독을 파는 이 서비스에선 쓸 수 없다.
+#   - Cloudflare Radar API 데이터: CC BY-NC 4.0 (https://radar.cloudflare.com/about)
+#   - OpenSky Network: 비영리 연구·교육·정부 목적만 (https://openskynetwork.github.io/opensky-api)
+# 예약(celery_app.py)에서 뺐고 수집기 코드도 지웠다. 태스크 이름만 남겨 두는 건
+# 배포 직전에 큐에 들어가 있던 메시지가 "등록 안 된 태스크" 오류를 내지 않게 하려는 것.
+# 아무것도 가져오지 않고, 수집 heartbeat 도 찍지 않는다(상태 화면에서 자연히 사라짐).
+_LICENSE_DISABLED_COLLECTORS = {
+    "collect_cloudflare_radar": "Cloudflare Radar API 데이터는 CC BY-NC 4.0 (비상업 전용)",
+    "collect_gps_jam": "OpenSky Network 데이터는 비영리 연구·교육 전용",
+}
 
 
-@app.task(
-    name="worker.tasks.collect_gps_jam",
-    queue="collect",
-    bind=True,
-    max_retries=3,
-    default_retry_delay=120,
-)
-def collect_gps_jam(self):
-    """GPS 교란 탐지 수집 (15분마다)."""
-    _record_heartbeat("collect_gps_jam")
+def _skip_license_disabled(task_name: str) -> dict:
+    reason = _LICENSE_DISABLED_COLLECTORS[task_name]
+    logger.info("%s: 약관상 상업 이용 불가로 중지된 수집기, 건너뜀 (%s)", task_name, reason)
+    return {"disabled": True, "reason": reason}
 
-    async def _run():
-        from worker.collector.gps_jam_collector import GpsJamCollector
-        async with AsyncSessionLocal() as db:
-            collector = GpsJamCollector()
-            results = await collector.collect_all(db)
-            total = sum(r.collected for r in results)
-            if total > 0:
-                await db.commit()
-                logger.info("GPS 교란 수집 완료: 총 %d개 저장", total)
-            else:
-                logger.info("GPS 교란 수집 완료: 감지 없음")
-            return {"total_collected": total}
 
-    try:
-        return run_async(_run())
-    except Exception as exc:
-        logger.error("GPS 교란 수집 오류: %s", exc)
-        raise self.retry(exc=exc)
+@app.task(name="worker.tasks.collect_cloudflare_radar", queue="collect")
+def collect_cloudflare_radar():
+    """중지됨: Cloudflare Radar 트래픽 이상 (약관상 비상업 전용)."""
+    return _skip_license_disabled("collect_cloudflare_radar")
+
+
+@app.task(name="worker.tasks.collect_gps_jam", queue="collect")
+def collect_gps_jam():
+    """중지됨: OpenSky 기반 GPS 교란 (약관상 비상업 전용)."""
+    return _skip_license_disabled("collect_gps_jam")
 
 
 @app.task(

@@ -699,6 +699,9 @@ class RSSCollector:
         )
         channels_result = await db.execute(stmt)
         channels: list[SourceChannel] = list(channels_result.scalars().all())
+        # 약관상 비상업 전용 피드(Radio Free Asia 등)는 활성 상태여도 가져오지 않는다.
+        from worker.collector.feed_license import is_non_commercial_feed
+        channels = [ch for ch in channels if not is_non_commercial_feed(ch.feed_url)]
 
         if not channels:
             logger.info("활성 RSS 채널 없음")

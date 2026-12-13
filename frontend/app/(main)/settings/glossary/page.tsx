@@ -86,7 +86,6 @@ function getCategories(lang: Lang): GlossaryCategory[] {
       items: [
         { key: "firms", label: t(lang, "glossary_firms"), desc: t(lang, "glossary_firms_desc") },
         { key: "ioda", label: t(lang, "glossary_ioda"), desc: t(lang, "glossary_ioda_desc") },
-        { key: "gps_jam", label: t(lang, "glossary_gps_jam"), desc: t(lang, "glossary_gps_jam_desc") },
         { key: "cross_verify", label: t(lang, "glossary_cross_verify"), desc: t(lang, "glossary_cross_verify_desc") },
       ],
     },

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Bell, X, ExternalLink, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { cn, TOPIC_LABELS } from "@/lib/utils";
+import { cn, TOPIC_LABELS, TOPIC_LABELS_EN } from "@/lib/utils";
 import { COUNTRY_MAP, getFlag, getCountryName } from "@/lib/countries";
 import { API_BASE, useMyPreferences } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
@@ -288,7 +288,8 @@ export function NewEventBanner() {
   const item = banner?.type === "event" ? banner.data : null;
   const clusterId = item?.cluster_ids[0];
   const topic = item?.topic ?? "unknown";
-  const topicLabel = TOPIC_LABELS[topic] ?? topic;
+  // 주제 이름은 화면 언어를 따른다 (TOPIC_LABELS 는 한국어 전용이라 영어 화면에 "기타"가 보였음)
+  const topicLabel = (lang === "ko" ? TOPIC_LABELS : TOPIC_LABELS_EN)[topic] ?? topic;
   const accent = TOPIC_ACCENT[topic] ?? "bg-slate-500";
   const dot = TOPIC_DOT[topic] ?? "bg-slate-400";
 
