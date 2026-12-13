@@ -9,6 +9,7 @@ import { API_BASE, useMyPreferences } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { t, getTensionLevelLabel } from "@/lib/i18n";
 import { issueDetailPath } from "@/lib/toss-nav";
+import { LIVE_EVENT } from "@/lib/hooks/useLiveEvents";
 const POLL_INTERVAL = 60_000;
 const AUTO_DISMISS_MS = 9_000;
 
@@ -187,6 +188,20 @@ export function NewEventBanner() {
     const initial = setTimeout(poll, 5_000);
     const interval = setInterval(poll, POLL_INTERVAL);
     return () => { clearTimeout(initial); clearInterval(interval); };
+  }, [poll]);
+
+  // 실시간 신호가 오면 60초를 기다리지 않고 바로 확인 (신호가 몰리면 1.5초 모아서 한 번)
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const onLive = () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(poll, 1_500);
+    };
+    window.addEventListener(LIVE_EVENT, onLive);
+    return () => {
+      window.removeEventListener(LIVE_EVENT, onLive);
+      if (t) clearTimeout(t);
+    };
   }, [poll]);
 
   useEffect(() => {

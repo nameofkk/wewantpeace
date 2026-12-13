@@ -9,6 +9,7 @@ import { useAppStore } from "@/lib/store";
 import { useSearchIssues, type SearchResult } from "@/lib/api";
 import { useDebounce } from "@/lib/hooks/useDebounce";
 import { issueDetailPath } from "@/lib/toss-nav";
+import { photoAllowed } from "@/lib/media-policy";
 
 function getSeverityColor(severity: number): string {
   if (severity >= 80) return "#991b1b";
@@ -168,9 +169,9 @@ function SearchResultCard({ item, lang }: { item: SearchResult; lang: "ko" | "en
             <span>{timeAgo}</span>
           </div>
         </div>
-        {item.image_url && (
+        {photoAllowed(item.image_url) && (
           <img
-            src={item.image_url}
+            src={item.image_url ?? ""}
             alt=""
             className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
           />

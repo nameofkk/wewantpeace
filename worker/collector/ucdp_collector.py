@@ -1,13 +1,21 @@
 """
 UCDP (Uppsala Conflict Data Program) 역사적 분쟁 데이터 수집기.
-매일 1회(06:00 UTC) 실행. 검증된 학술 데이터.
+매일 1회(06:00 UTC) 실행. 검증된 학술 데이터 (CC BY 4.0, 출처 표시 필요).
 raw_events 파이프라인으로 투입 (signal_points 아님).
+
+버전 (https://ucdp.uu.se/apidocs/):
+- 확정판(예: 26.1)은 1년에 한 번, 전년도까지만 담긴다 → 최근 사건이 없다.
+- 후보판(Candidate)은 매달 나온다(예: 26.0.10). 최근 사건은 여기에 있다 (약 한 달 늦게).
+예전 코드는 25.1(2024년까지)에 2025-10-01 이후를 요청해서 매일 0건이었다 (2026-12 운영 로그).
+지금은 가장 최근 월간 후보판을 스스로 찾아 쓰고(UCDP_GED_VERSION 으로 고정 가능),
+최근 6개월 창을 하루 최대 MAX_PAGES 페이지씩 이어서 받는다.
 """
 import asyncio
+import json
 import logging
 import os
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import aiohttp
 from sqlalchemy import select, text
@@ -18,11 +26,16 @@ from backend.app.models.raw_event import RawEvent
 logger = logging.getLogger(__name__)
 
 UCDP_ACCESS_TOKEN = os.environ.get("UCDP_ACCESS_TOKEN", "")
-UCDP_API_URL = "https://ucdpapi.pcr.uu.se/api/gedevents/25.1"
+UCDP_API_BASE = "https://ucdpapi.pcr.uu.se/api/gedevents"
+# 비워 두면 가장 최근 월간 후보판을 자동으로 찾는다. 특정 버전을 쓰려면 "26.0.10" 처럼 지정.
+UCDP_GED_VERSION = os.environ.get("UCDP_GED_VERSION", "").strip()
 
 # 최근 6개월 데이터만 수집 (DB 부하 방지 — 2026-03-30 Disk IO 사고)
-START_DATE = "2025-10-01"
-MAX_PAGES = 5  # 안전 캡 (pagesize=1000 × 5 = 최대 5k)
+WINDOW_DAYS = 180
+MAX_PAGES = 5  # 하루 안전 캡 (pagesize=1000 × 5 = 최대 5k). 남은 페이지는 다음 날 이어서.
+_VERSION_CACHE_KEY = "ucdp:version"
+_SEEN_KEY = "ucdp:seen"
+_STATE_TTL = 60 * 86400
 
 # UCDP type_of_violence → topic 매핑
 _VIOLENCE_TOPIC = {
@@ -113,6 +126,8 @@ class UCDPCollectResult:
     skipped: int = 0
     errors: list[str] = field(default_factory=list)
     raw_event_ids: list = field(default_factory=list)
+    version: str = ""
+    state: dict = field(default_factory=dict)  # 다음에 이어 받을 위치 (커밋 후 저장)
 
 
 class UCDPCollector:
@@ -155,31 +170,44 @@ class UCDPCollector:
         logger.info("UCDP 기존 이벤트: %d건", len(existing_ids))
 
         headers = {"x-ucdp-access-token": UCDP_ACCESS_TOKEN}
-        page = 1
-        total_pages = 1
+        version = ""
+        state: dict = {}
 
         try:
             async with aiohttp.ClientSession(
                 timeout=aiohttp.ClientTimeout(total=self.TIMEOUT)
             ) as session:
-                while page <= total_pages and page <= MAX_PAGES:
+                version = await self._resolve_version(session, headers, redis)
+                if not version:
+                    result.errors.append("UCDP 후보판 버전을 찾지 못함")
+                    return result
+                result.version = version
+                api_url = f"{UCDP_API_BASE}/{version}"
+                state = await self._load_state(redis, version)
+                page = state["page"]
+                total_pages = state.get("total") or page
+                if state.get("total") and page > state["total"]:
+                    logger.info("UCDP %s: 이미 끝까지 받음 (총 %d페이지)", version, state["total"])
+                    return result
+                last_page = page + MAX_PAGES - 1
+                seen_ext = await self._seen_external_ids(redis)
+
+                while page <= total_pages and page <= last_page:
                     params = {
                         "pagesize": self.PAGE_SIZE,
                         "page": page,
-                        "StartDate": START_DATE,
+                        "StartDate": state["start"],
                     }
-                    async with session.get(
-                        UCDP_API_URL, headers=headers, params=params
-                    ) as resp:
-                        if resp.status != 200:
-                            body = await resp.text()
-                            result.errors.append(f"HTTP {resp.status}: {body[:200]}")
-                            break
-                        data = await resp.json(content_type=None)
+                    status, data = await self._get_json(session, api_url, headers, params)
+                    if status != 200 or not isinstance(data, dict):
+                        result.errors.append(f"HTTP {status}: {str(data)[:200]}")
+                        break
 
                     total_pages = data.get("TotalPages", 1)
+                    state["total"] = total_pages
                     events = data.get("Result", [])
                     if not events:
+                        page = total_pages + 1  # 빈 페이지 = 끝
                         break
 
                     batch = []
@@ -191,7 +219,7 @@ class UCDPCollector:
                                 continue
 
                             external_id = f"ucdp:{event_id}"
-                            if external_id in existing_ids:
+                            if external_id in existing_ids or external_id in seen_ext:
                                 result.skipped += 1
                                 continue
 
@@ -266,19 +294,116 @@ class UCDPCollector:
                             logger.info("UCDP 중간 커밋 완료 (누적 %d건)", result.collected)
 
                     logger.info(
-                        "UCDP 페이지 %d/%d 처리: +%d건 (누적 %d)",
-                        page, min(total_pages, MAX_PAGES), len(batch), result.collected,
+                        "UCDP %s 페이지 %d/%d 처리: +%d건 (누적 %d)",
+                        version, page, total_pages, len(batch), result.collected,
                     )
                     page += 1
-                    if page <= total_pages:
+                    if page <= total_pages and page <= last_page:
                         await asyncio.sleep(0.5)
+                state["page"] = page
 
         except asyncio.TimeoutError:
             result.errors.append("API 타임아웃")
         except Exception as e:
             result.errors.append(f"API 오류: {e}")
 
+        # 어디까지 받았는지는 태스크가 DB 커밋에 성공한 뒤 save_progress 로 기억한다
+        # (커밋 전에 진행 페이지를 올리면 커밋 실패 시 그 페이지들을 영영 건너뛴다)
+        if version and state:
+            result.state = dict(state)
         return result
+
+    @classmethod
+    async def save_progress(cls, redis, results: list) -> None:
+        """커밋이 끝난 뒤 호출. 오류가 난 페이지는 다음 날 그 페이지부터 다시 받는다."""
+        for r in results:
+            if getattr(r, "version", "") and getattr(r, "state", None):
+                await cls._save_state(redis, r.version, r.state)
+
+    async def _get_json(self, session, url: str, headers: dict, params: dict):
+        """(status, json 또는 본문 텍스트). 테스트에서 이 메서드만 바꿔 끼운다."""
+        async with session.get(url, headers=headers, params=params) as resp:
+            if resp.status != 200:
+                return resp.status, await resp.text()
+            return 200, await resp.json(content_type=None)
+
+    async def _resolve_version(self, session, headers: dict, redis=None, today=None) -> str:
+        """쓸 GED 버전. UCDP_GED_VERSION 이 있으면 그것, 없으면 가장 최근 월간 후보판(yy.0.m)을 찾는다."""
+        if UCDP_GED_VERSION:
+            return UCDP_GED_VERSION
+        if redis is not None:
+            try:
+                cached = await redis.get(_VERSION_CACHE_KEY)
+                if cached:
+                    return cached
+            except Exception:
+                pass
+        today = today or datetime.now(timezone.utc).date()
+        yy = today.year % 100
+        for y in (yy, yy - 1):
+            for m in range(12, 0, -1):
+                v = f"{y}.0.{m}"
+                try:
+                    status, data = await self._get_json(
+                        session, f"{UCDP_API_BASE}/{v}", headers, {"pagesize": 1, "page": 1},
+                    )
+                except Exception as e:
+                    logger.debug("UCDP 버전 %s 확인 실패: %s", v, e)
+                    continue
+                if status == 200 and isinstance(data, dict) and data.get("Result"):
+                    logger.info("UCDP 최신 월간 후보판: %s", v)
+                    if redis is not None:
+                        try:
+                            await redis.set(_VERSION_CACHE_KEY, v, ex=86400)
+                        except Exception:
+                            pass
+                    return v
+        return ""
+
+    @staticmethod
+    async def _load_state(redis, version: str, today=None) -> dict:
+        """버전별 진행 상태: 시작일(처음 본 날 기준 최근 WINDOW_DAYS일), 다음 페이지, 총 페이지."""
+        today = today or datetime.now(timezone.utc).date()
+        default = {"start": (today - timedelta(days=WINDOW_DAYS)).isoformat(), "page": 1, "total": 0}
+        if redis is None:
+            return default
+        try:
+            raw = await redis.get(f"ucdp:state:{version}")
+            if raw:
+                st = json.loads(raw)
+                return {**default, **st}
+        except Exception:
+            pass
+        return default
+
+    @staticmethod
+    async def _save_state(redis, version: str, state: dict) -> None:
+        if redis is None:
+            return
+        try:
+            await redis.set(f"ucdp:state:{version}", json.dumps(state), ex=_STATE_TTL)
+        except Exception as e:
+            logger.warning("UCDP 진행 상태 저장 실패: %s", e)
+
+    @staticmethod
+    async def _seen_external_ids(redis) -> set[str]:
+        """예전 버전에서 이미 넣은 UCDP 사건 (raw_events 는 7일 뒤 지워져 DB 로는 못 거른다)."""
+        if redis is None:
+            return set()
+        try:
+            return set(await redis.smembers(_SEEN_KEY))
+        except Exception:
+            return set()
+
+    @staticmethod
+    async def remember_external_ids(redis, external_ids: list[str]) -> None:
+        if redis is None or not external_ids:
+            return
+        try:
+            await redis.sadd(_SEEN_KEY, *external_ids)
+            await redis.expire(_SEEN_KEY, 400 * 86400)
+        except Exception as e:
+            logger.warning("UCDP 수집 기록 저장 실패: %s", e)
 
     async def collect_all(self, db: AsyncSession, redis=None) -> list[UCDPCollectResult]:
         results = []
