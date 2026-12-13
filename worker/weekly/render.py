@@ -524,7 +524,7 @@ def render_email(data: dict, lang: str, *, follow: list[str] | None = None,
             rows.append(line)
         yours = _label(t["yours"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(rows, ty)
 
-    # 30일 동안 크게 움직인 나라 (긴장도 순위, 점수 숫자 없음) · 이번 주 정정 — worker/daily/render.py 와 같은 줄
+    # 30일 동안 크게 움직인 나라 (확인 보도 순위, 점수 숫자 없음) · 이번 주 정정 — worker/daily/render.py 와 같은 줄
     moves_items = moves_lines(data.get("moves"), lang)
     moves_html = (_label(t["moves"], ty, lang) + '<div style="height:10px;"></div>' + _bullets(moves_items, ty)) if moves_items else ""
     corr_items = [correction_line(c, lang) for c in ((data.get("corrections") or {}).get(lang) or [])]

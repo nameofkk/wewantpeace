@@ -1264,6 +1264,9 @@ async def update_cluster(
             log.country_code = cluster.country_code
         db.add_all(change_logs)
 
+    if changes:
+        # 지난 이야기 보관함(worker.tasks.archive_stories)이 바뀐 묶음을 updated_at 으로 찾는다
+        cluster.updated_at = datetime.now(timezone.utc)
     await db.flush()
 
     # 제목 변경 시 trending_keywords 행도 동기화 + Redis 캐시 무효화

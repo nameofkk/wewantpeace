@@ -28,6 +28,8 @@ class NormalizedEvent(Base):
     geohash5: Mapped[str | None] = mapped_column(String(8), nullable=True)
     country_code: Mapped[str | None] = mapped_column(String(4), nullable=True)
     severity: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, index=True)
+    # 피해 단계 1~4 (AI 분류가 화면 정의대로 따로 매김). 0~100 점수를 잘라 만들지 않는다. 예전 기사는 NULL.
+    harm_level: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     source_tier: Mapped[str] = mapped_column(String(1), nullable=False)
     confidence: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     dedup_key: Mapped[str] = mapped_column(String(64), nullable=False)

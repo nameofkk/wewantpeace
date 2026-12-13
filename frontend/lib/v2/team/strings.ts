@@ -28,7 +28,7 @@ const S = {
     ko: "나라마다 최근 7일 긴장도 평균으로 줄을 세웁니다. 평균이 같으면 같은 7일 동안 묶인 사건의 무게로 가릅니다. 옆의 선은 지난 30일 동안의 순위이고, 숫자는 30일 전보다 몇 계단 올라갔는지(+) 내려갔는지(-)입니다. 점수 숫자는 보여 주지 않습니다.",
     en: "Countries are ranked by their 7-day average. Ties are broken by the weight of the stories grouped in those 7 days. The line beside each shows its rank over the last 30 days, and the number is how many places it moved since then: + means up, toward more tension. We do not show the score itself.",
   },
-  card_rank: { ko: "긴장도 순위 {r}위 / {t}개국", en: "Tension rank {r} of {t}" },
+  card_rank: { ko: "확인 보도 순위 {r}위 / {t}개국", en: "Verified reporting rank {r} of {t}" },
   card_rank_up: { ko: "30일 전보다 {n}계단 위", en: "up {n} in 30 days" },
   card_rank_down: { ko: "30일 전보다 {n}계단 아래", en: "down {n} in 30 days" },
   card_rank_same: { ko: "30일 전과 같음", en: "same as 30 days ago" },

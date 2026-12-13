@@ -187,7 +187,7 @@ def test_render_daily_en_has_sources_labels_follow_and_caught_up():
     h = m["html"]
     assert m["subject"] == "Drone strike hits Odesa port"
     assert "TODAY&#x27;S CHANGES" in h and "8 independent sources · verified" in h and "3 independent sources · not yet verified" in h
-    assert "Tension rank #2 (#5 30 days ago) · tensions rising" in h
+    assert "#2 in verified reporting (#5 30 days ago) · more reporting than usual" in h
     assert "No new reports in the last 24 hours." in h          # 팔로우했지만 오늘 소식 없는 나라
     assert "Strike on Kyiv kills 40 → Strike on Kyiv kills 4" in h
     assert "Importance adjusted" in h
@@ -201,13 +201,13 @@ def test_render_daily_never_shows_scores():
         m = DR.render_daily(DATA, lang, follow=["UA"])
         body = re.sub(r"<[^>]+>", " ", m["html"]) + m["text"]
         assert not re.search(r"\b\d{1,3}\s*/\s*100\b", body)
-        assert "kscore" not in body.lower() and "score" not in body.lower().replace("0–100 score", "")
+        assert "kscore" not in body.lower() and "score" not in body.lower().replace("give countries a score", "")
 
 
 def test_render_daily_ko():
     m = DR.render_daily(DATA, "ko", follow=["UA"])
     assert "오늘 바뀐 것" in m["html"] and "독립 출처 8곳 · 확인됨" in m["html"] and "미확인" in m["html"]
-    assert "긴장도 2위 (30일 전 5위) · 긴장 높아짐" in m["html"]
+    assert "확인 보도 2위 (30일 전 5위) · 평소보다 보도 많음" in m["html"]
     assert "키이우 공습 40명 사망 → 키이우 공습 4명 사망" in m["html"]
     assert "오늘 소식은 여기까지예요." in m["html"]
 
@@ -231,16 +231,16 @@ def _weekly_data(**extra):
 def test_weekly_shows_moves_corrections_and_follow_rank():
     data = _weekly_data(ranks=RANKS, moves=X.biggest_moves(RANKS), corrections=CORR)
     h = WR.render_email(data, "en", follow=["UA"])["html"]
-    assert "BIGGEST MOVES IN 30 DAYS" in h and "Rising · Sudan:</b> Tension rank #6 (#12 30 days ago)<" in h and "Easing · " in h
+    assert "BIGGEST MOVES IN 30 DAYS" in h and "Rising · Sudan:</b> #6 in verified reporting (#12 30 days ago)<" in h and "Easing · " in h
     assert "CORRECTIONS THIS WEEK" in h and "Strike on Kyiv kills 4" in h
-    assert "Tension rank #2" in h
+    assert "#2 in verified reporting" in h
     k = WR.render_email(data, "ko", follow=["UA"])["html"]
-    assert "30일 동안 크게 움직인 나라" in k and "이번 주 정정" in k and "긴장도 2위" in k
+    assert "30일 동안 크게 움직인 나라" in k and "이번 주 정정" in k and "확인 보도 2위" in k
 
 
 def test_weekly_without_new_data_has_no_new_sections():
     h = WR.render_email(_weekly_data(), "en", follow=["UA"])["html"]
-    assert "BIGGEST MOVES" not in h and "CORRECTIONS THIS WEEK" not in h and "Tension rank" not in h
+    assert "BIGGEST MOVES" not in h and "CORRECTIONS THIS WEEK" not in h and "in verified reporting" not in h
 
 
 # ── 받는 사람 ────────────────────────────────────────────────────────────────
@@ -296,7 +296,7 @@ async def test_run_daily_sends_once_per_day(db, redis):
     r1 = await DS.run_daily(db, "en", now=NOW, sender=fake, redis=redis, build=_build_ok, gap=0)
     assert r1["status"] == "sent" and r1["sent"] == 1 and r1["targets"] == 1
     mail = fake.calls[0]
-    assert mail["to"] == "a@example.com" and "Tension rank #2" in mail["html"]
+    assert mail["to"] == "a@example.com" and "#2 in verified reporting" in mail["html"]
     assert mail["headers"]["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     assert "/newsletter/daily/unsubscribe?u=" in mail["headers"]["List-Unsubscribe"]
     r2 = await DS.run_daily(db, "en", now=NOW, sender=fake, redis=redis, build=_build_ok, gap=0)
@@ -420,8 +420,8 @@ async def test_extras_with_real_rank_api(db, monkeypatch):
 
     async def fake_build(db_, now=None):
         return tr.TensionRankOut(updated_at=NOW.isoformat(), total=1, items=[
-            tr.TensionRankItem(country_code="UA", rank=2, rank_30d_ago=5, rank_change=3, direction="worse",
-                               rank_history=[5] * 31)])
+            tr.TensionRankItem(country_code="UA", rank=2, outlets_7d=40, week=[5] * 7, rank_30d_ago=5,
+                               rank_change=3, direction="worse", rank_history=[5] * 31)])
 
     monkeypatch.setattr(tr, "build_rank", fake_build)
     got = await X.rank_table(db, NOW)

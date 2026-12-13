@@ -17,19 +17,27 @@ import { getOrNull, req } from "./http";
 type Lang = "ko" | "en";
 
 /* ── #21 ── */
+/** 순위 기준: 지난 7일 확인된 이야기의 독립 매체 수 합 (점수 아님, 12/13 전수 검토 S5) */
 export interface RankItem {
   country_code: string;
   rank: number;
+  outlets_7d: number;
+  week: number[]; // 6일 전 → 오늘, 하루 값 7개 (순위 옆 선)
+  range_30d: [number, number] | null; // 그 나라 최근 30일 하루 값의 최솟값·최댓값
+  usual_7d: number | null;
+  change_vs_usual: number | null; // outlets_7d − 평소 7일
   rank_30d_ago: number | null;
-  rank_change: number | null; // 양수 = 위로(더 긴장)
+  rank_change: number | null; // 양수 = 위로
   direction: "worse" | "ease" | "flat";
   rank_history: (number | null)[]; // 30일 전 → 오늘, 31개
 }
 export interface RankOut {
   updated_at: string | null;
   total: number;
+  basis?: string;
   window_days: number;
   compare_days: number;
+  coverage_days?: number;
   items: RankItem[];
 }
 /** limit 최대값은 서버의 모니터링 국가 수(2026-12 기준 196). 넘으면 422 라서 한 번 줄여 다시 묻는다. */

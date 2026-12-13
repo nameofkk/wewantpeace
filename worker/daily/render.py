@@ -16,42 +16,42 @@ from worker.weekly.render import (
 T = {
     "en": {
         "title": "The Daily Brief", "today": "TODAY'S CHANGES", "yours": "COUNTRIES YOU FOLLOW",
-        "corr": "CORRECTIONS", "moves": "TENSION RANK: BIGGEST MOVES IN 30 DAYS",
+        "corr": "CORRECTIONS", "moves": "VERIFIED REPORTING: BIGGEST MOVES IN 30 DAYS",
         "worse": "Rising", "ease": "Easing",
         "verified": "verified", "unverified": "not yet verified",
         "sources": "{n} independent sources", "source1": "1 source",
         "n_today": "{n} reports in the last 24 hours", "n_today1": "1 report in the last 24 hours",
         "quiet": "No new reports in the last 24 hours.",
-        "rank": "Tension rank #{rank}", "rank_was": "#{was} 30 days ago",
-        "dir": {"worse": "tensions rising", "ease": "easing", "flat": "little change"},
+        "rank": "#{rank} in verified reporting", "rank_was": "#{was} 30 days ago",
+        "dir": {"worse": "more reporting than usual", "ease": "less reporting than usual", "flat": "about usual"},
         "f_title": "Headline corrected", "f_topic": "Category changed", "f_severity": "Importance adjusted",
         "f_country_code": "Country corrected", "f_location": "Location corrected",
         "f_independent_sources": "Outlet count corrected", "f_is_verified": "Verification changed",
         "done": "You're caught up.", "next": "Next edition tomorrow morning.",
         "how": "How we choose:",
         "how_body": "Stories here were reported by at least three independent outlets in the last 24 hours, one per country. "
-                    "We don't show a 0–100 score; ranks compare countries over seven days.",
+                    "We don't give countries a score; they are ranked by how many independent outlets confirmed their changes in the last seven days.",
         "why_get": "You get this because you turned on the daily edition (WeWantPeace Pro).",
         "settings": "Email settings", "unsub": "Turn off the daily edition",
         "intro": "Here's what changed in the last 24 hours.",
     },
     "ko": {
         "title": "매일판", "today": "오늘 바뀐 것", "yours": "내가 팔로우한 나라",
-        "corr": "정정", "moves": "긴장도 순위: 30일 동안 크게 움직인 나라",
+        "corr": "정정", "moves": "확인 보도 순위: 30일 동안 크게 움직인 나라",
         "worse": "높아짐", "ease": "누그러짐",
         "verified": "확인됨", "unverified": "미확인",
         "sources": "독립 출처 {n}곳", "source1": "출처 1곳",
         "n_today": "24시간 동안 {n}건", "n_today1": "24시간 동안 1건",
         "quiet": "24시간 동안 새 소식이 없어요.",
-        "rank": "긴장도 {rank}위", "rank_was": "30일 전 {was}위",
-        "dir": {"worse": "긴장 높아짐", "ease": "누그러짐", "flat": "큰 변화 없음"},
+        "rank": "확인 보도 {rank}위", "rank_was": "30일 전 {was}위",
+        "dir": {"worse": "평소보다 보도 많음", "ease": "평소보다 보도 적음", "flat": "평소 수준"},
         "f_title": "제목 정정", "f_topic": "분류 변경", "f_severity": "중요도 조정",
         "f_country_code": "나라 정정", "f_location": "위치 정정",
         "f_independent_sources": "매체 수 정정", "f_is_verified": "확인 상태 변경",
         "done": "오늘 소식은 여기까지예요.", "next": "내일 아침에 또 보내드려요.",
         "how": "고르는 방법.",
         "how_body": "지난 24시간 동안 서로 다른 매체 3곳 이상이 보도한 사건만, 나라마다 1건씩 실어요. "
-                    "0~100 점수는 보여 주지 않고, 순위는 7일 평균으로 나라끼리 비교해요.",
+                    "나라에 점수를 매기지 않고, 지난 7일 동안 그 나라 소식을 확인한 독립 매체 수로 순위를 정해요.",
         "why_get": "매일판 받기를 켜셔서 보내드려요 (WeWantPeace Pro).",
         "settings": "메일 설정", "unsub": "매일판 끄기",
         "intro": "지난 24시간 동안 바뀐 것을 모았어요.",
@@ -81,7 +81,7 @@ def source_label(it: dict, lang: str) -> str:
 
 
 def rank_line(r: dict | None, lang: str, *, direction: bool = True) -> str:
-    """'긴장도 3위 (30일 전 7위) · 긴장 높아짐' — 점수 숫자는 없다. 순위가 없으면 빈 문자열."""
+    """'확인 보도 3위 (30일 전 7위) · 평소보다 보도 많음' — 점수 숫자는 없다. 순위가 없으면 빈 문자열."""
     if not r or not r.get("rank"):
         return ""
     t = T[lang]

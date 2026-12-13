@@ -83,11 +83,6 @@ interface TensionAllItem {
   anomaly_z?: number | null;
 }
 
-interface TensionPoint {
-  time: string;
-  raw_score: number;
-}
-
 interface NoticeOut {
   id: string;
   title: string;
@@ -327,19 +322,18 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const altS = lead.find((s) => s !== keyS) || stories.find((s) => s !== keyS);
   if (altS) altS.alt = true;
 
-  // 순위: 오늘(24시간) 확인된 이슈의 독립 출처 수를 나라별로 더한 값
+  // 순위 칸의 임시 값: 받아 온 묶음 중 지난 7일 확인된 이야기의 독립 매체 수를 나라별로 더한 값.
+  // 서버 순위(/tension/rank, 같은 기준으로 7일 하루 값·30일 범위까지 줌)가 오면 team/enrich.ts 가 덮어쓴다.
+  // 점수(0~100) 선은 그리지 않는다: 화면이 "나라에 점수를 매기지 않는다"고 약속한다.
   const recent = clusters.filter((c) => c.country_code && now - +new Date(c.last_event_at) < H24);
   const tally = new Map<string, number>();
-  for (const c of recent) if (verifiedOf(c) && c.cause_status !== "hide") tally.set(c.country_code as string, (tally.get(c.country_code as string) || 0) + (c.independent_sources || 0));
-  const top = [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const hist = await Promise.all(top.map(([cc]) => tryJSON<TensionPoint[]>(`/tension/country/${cc}/history?range=7d`, [])));
-  const rank = top.map(([cc, n], i) => {
-    const pts = hist[i];
-    const step = Math.max(1, Math.floor(pts.length / 42));
-    const spark = pts.filter((_, j) => j % step === 0).slice(-42).map((p) => Math.round(p.raw_score * 10) / 10);
-    const chg = spark.length > 1 ? Math.round((spark[spark.length - 1] - spark[0]) * 10) / 10 : 0;
-    return { cc, place: name(cc), n, spark, chg };
-  });
+  for (const c of clusters)
+    if (c.country_code && now - +new Date(c.last_event_at) < 7 * H24 && verifiedOf(c) && c.cause_status !== "hide")
+      tally.set(c.country_code, (tally.get(c.country_code) || 0) + (c.independent_sources || 0));
+  const rank = [...tally.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([cc, n]) => ({ cc, place: name(cc), n, spark: [] as number[], chg: 0 }));
 
   const names: Record<string, string> = {};
   for (const c of ALL_COUNTRIES) names[c.code] = getCountryName(c.code, lang);

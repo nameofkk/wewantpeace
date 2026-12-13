@@ -69,7 +69,7 @@ async def rank_table(db: AsyncSession, now: datetime | None = None) -> dict[str,
 def biggest_moves(ranks: dict[str, dict], n: int = MAX_MOVES) -> dict[str, list[dict]]:
     """악화(worse)·완화(ease) 나라를 순위가 많이 움직인 순으로 n 개씩.
 
-    방향은 7일 평균이 30일 전보다 크게 움직였을 때만 붙는다(tension_rank.DIRECTION_THRESHOLD).
+    방향은 지난 7일 확인 보도가 평소 7일보다 크게 늘거나 줄었을 때만 붙는다(tension_rank.RISE_RATIO·MIN_DIFF).
     같은 방향 안에서는 순위 변화 폭이 큰 순, 같으면 지금 순위가 높은(숫자가 작은) 순.
     """
     def pick(direction: str) -> list[dict]:

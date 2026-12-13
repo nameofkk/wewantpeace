@@ -4869,6 +4869,32 @@ def beat_heartbeat():
 # ── 오래된 데이터 하드 삭제 ───────────────────────────────────────────────────
 
 @app.task(
+    name="worker.tasks.archive_stories",
+    queue="process",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=120,
+)
+def archive_stories(self):
+    """지난 이야기 보관함(story_archive)에 최근 바뀐 묶음을 옮긴다 (15분마다). worker/archive.py 참고."""
+    _record_heartbeat("archive_stories")
+
+    async def _run():
+        from worker.archive import archive_recent
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                n = await archive_recent(db)
+        logger.info("archive_stories: %d개 보관", n)
+        return {"status": "ok", "archived": n}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("archive_stories 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
     name="worker.tasks.cleanup_old_data",
     queue="process",
     bind=True,
@@ -4942,6 +4968,14 @@ def cleanup_old_data(self):
                     if r.rowcount == 0:
                         break
                     results["tension_index"] += r.rowcount
+
+            # 4. 지난 이야기 보관함: 90일(Pro+ 약속) 지난 줄
+            try:
+                from worker.archive import prune_archive
+                async with db.begin():
+                    results["story_archive"] = await prune_archive(db)
+            except Exception as e:
+                logger.warning("story_archive 정리 실패: %s", e)
 
             logger.info(
                 "cleanup_old_data: raw_events=%d, noise_norm=%d, tension=%d 삭제",

@@ -138,6 +138,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute=0, hour=3),  # 매일 새벽 3시 UTC
         "options": {"queue": "process"},
     },
+    "archive-stories": {
+        "task": "worker.tasks.archive_stories",
+        "schedule": crontab(minute="7,22,37,52"),  # 15분마다: 지난 이야기 보관함(story_archive)
+        "options": {"queue": "process"},
+    },
     "cleanup-old-data": {
         "task": "worker.tasks.cleanup_old_data",
         "schedule": crontab(minute=30, hour=3),  # 매일 새벽 3시 30분 UTC
