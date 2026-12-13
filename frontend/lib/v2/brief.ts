@@ -33,7 +33,7 @@ const TXT = {
   fix: { en: "Corrected {hm} UTC: the {what} was fixed after review.", ko: "{hm} UTC 정정: 검토 후 {what}을(를) 고쳤습니다.", zh: "{hm} UTC 更正：经核查后修改了{what}。", ja: "{hm} UTC 訂正：確認のうえ{what}を修正しました。", es: "Corregido a las {hm} UTC tras revisión: {what}.", pt: "Corrigido às {hm} UTC após revisão: {what}.", fr: "Corrigé à {hm} UTC après vérification\u00a0: {what}.", ru: "Исправлено в {hm} UTC после проверки: {what}.", ar: "تصحيح {hm} UTC: صُحّح {what} بعد المراجعة.", id: "Dikoreksi {hm} UTC: {what} diperbaiki setelah ditinjau." },
   fixTk: { en: "{what} corrected", ko: "{what} 정정", zh: "{what}已更正", ja: "{what}を訂正", es: "{What}: corregido", pt: "{What}: corrigido", fr: "{What}\u00a0: corrigé", ru: "{What}: исправлено", ar: "تصحيح {what}", id: "{What} dikoreksi" },
   fixLine: { en: "{place}: {title}. The {what} was corrected after review.", ko: "{place}: {title}. {what} 정정.", zh: "{place}：{title}。经核查后更正了{what}。", ja: "{place}：{title}。確認のうえ{what}を訂正しました。", es: "{place}: {title}. Corregido tras revisión: {what}.", pt: "{place}: {title}. Corrigido após revisão: {what}.", fr: "{place}\u00a0: {title}. Corrigé après vérification\u00a0: {what}.", ru: "{place}: {title}. Исправлено после проверки: {what}.", ar: "{place}: {title}. صُحّح {what} بعد المراجعة.", id: "{place}: {title}. {What} dikoreksi setelah ditinjau." },
-  pass: { en: "about 20 min", ko: "약 20분", zh: "约 20 分钟", ja: "約20分", es: "unos 20 min", pt: "cerca de 20 min", fr: "environ 20 min", ru: "около 20 мин", ar: "نحو 20 دقيقة", id: "sekitar 20 mnt" },
+  pass: { en: "about {n} min", ko: "약 {n}분", zh: "约 {n} 分钟", ja: "約{n}分", es: "unos {n} min", pt: "cerca de {n} min", fr: "environ {n} min", ru: "около {n} мин", ar: "نحو {n} دقيقة", id: "sekitar {n} mnt" },
 } satisfies Record<string, L10n>;
 
 interface ClusterOut {
@@ -122,8 +122,8 @@ export interface V2Data {
   names: Record<string, string>;
   /** 매일 브리프(매일판 메일) 발송 시각 [시, 분] UTC. 화면은 이 값을 보는 사람의 현지 시각으로 바꿔 보여 준다. */
   briefUTC: [number, number];
-  /** 보드의 "수집 상태" 칸: 공개 /health 응답 */
-  health: { feeds: number; pass: string; api: boolean; beat: boolean };
+  /** 보드의 "수집 상태" 칸: 공개 /health 응답. feeds·pass 는 워커가 지난 RSS 회차에 실제로 돈 값, last 는 가장 최근 이야기의 마지막 기사 시각(ISO) */
+  health: { feeds: number | string; pass: string; api: boolean; beat: boolean; last: string | null };
 }
 
 interface HealthOut {
@@ -132,6 +132,9 @@ interface HealthOut {
   redis?: string;
   worker_heartbeat?: string;
   events_24h?: number;
+  stories_24h?: number;
+  last_story_at?: string | null;
+  collection?: { feeds: number; feeds_ok?: number; last_pass_at?: string | null; last_pass_seconds?: number; interval_seconds?: number | null } | null;
 }
 
 const H24 = 24 * 3600e3;
@@ -254,6 +257,13 @@ function choose(clusters: ClusterOut[], now: number): ClusterOut[] {
   return picked;
 }
 
+/** 지난 RSS 회차가 걸린 시간 → "약 N분". 기록이 없으면 "--" */
+function passText(seconds: number | undefined, lang: Lang): string {
+  if (!seconds || seconds <= 0) return "--";
+  const n = Math.max(1, Math.round(seconds / 60));
+  return pick(TXT.pass, lang).replace("{n}", String(n));
+}
+
 export async function loadBrief(lang: Lang): Promise<V2Data> {
   const now = Date.now();
   const nowIso = new Date(now).toISOString();
@@ -336,7 +346,8 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
 
   return {
     captured: nowIso,
-    checked: recent.length,
+    // 서버가 센 지난 24시간 묶음 수(목록 API 는 400개까지만 주므로 그 수로 세면 모자랄 수 있다)
+    checked: health.stories_24h != null && health.stories_24h >= 0 ? health.stories_24h : recent.length,
     events24: health.events_24h ?? recent.reduce((a, c) => a + (c.event_count || 0), 0),
     stories,
     fixes,
@@ -350,8 +361,10 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
     // 매일판 발송 시각(PR #29 worker/daily): 한국어 22:00 UTC(한국 07:00), 영어 11:00 UTC
     briefUTC: lang === "ko" ? [22, 0] : [11, 0],
     health: {
-      feeds: 230, // 운영 DB source_channels 의 활성 RSS 수 (2026-12 기준 약 230). 공개 API 가 없어 고정값 — 크게 바뀌면 함께 고친다.
-      pass: pick(TXT.pass, lang),
+      // 워커가 지난 RSS 회차에 실제로 읽은 피드 수. 기록이 아직 없으면(배포 직후 첫 회차 전) 지어낸 숫자 대신 "--"
+      feeds: health.collection?.feeds || "--",
+      pass: passText(health.collection?.last_pass_seconds, lang),
+      last: health.last_story_at || null,
       api: health.api === "ok" && health.db === "ok",
       beat: health.worker_heartbeat === "alive" || health.worker_heartbeat === "ok",
     },

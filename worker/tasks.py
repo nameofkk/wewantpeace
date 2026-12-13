@@ -274,6 +274,41 @@ def collect_telegram(self):
 
 RSS_LOCK_TTL = 300  # 5분, 도는 동안 1분마다 연장
 
+# 수집 상태 패널(/health 의 collection)이 읽는 키. 화면에 "피드 몇 곳을 몇 분마다 한 바퀴" 를
+# 고정 숫자가 아니라 실제로 돈 값으로 보여 주려고 회차가 끝날 때마다 남긴다.
+RSS_PASS_KEY = "health:rss_pass"
+RSS_PASS_TTL = 7 * 86400
+
+
+async def _record_rss_pass(redis, results, started, total) -> None:
+    """RSS 한 바퀴의 피드 수·걸린 시간·끝난 시각을 Redis 에 남긴다. 실패해도 수집은 계속."""
+    import json
+    finished = datetime.now(UTC)
+    ok = sum(1 for r in results if not getattr(r, "errors", None))
+    payload = {
+        "feeds": len(results),
+        "feeds_ok": ok,
+        "collected": int(total),
+        "started_at": started.isoformat(),
+        "finished_at": finished.isoformat(),
+        "seconds": int((finished - started).total_seconds()),
+    }
+    # 같은 피드를 다시 보기까지 걸리는 실제 간격 = 지난 회차가 끝난 뒤 이번 회차가 끝날 때까지.
+    # 회차가 10분을 넘기면 다음 예약이 건너뛰어지므로 예약 주기(10분)보다 길어질 수 있다.
+    try:
+        prev = await redis.get(RSS_PASS_KEY)
+        if prev:
+            prev_end = datetime.fromisoformat(json.loads(prev)["finished_at"])
+            gap = int((finished - prev_end).total_seconds())
+            if 0 < gap <= 6 * 3600:  # 워커가 오래 멈췄던 뒤의 첫 회차는 간격으로 치지 않는다
+                payload["interval_seconds"] = gap
+    except Exception:
+        pass
+    try:
+        await redis.set(RSS_PASS_KEY, json.dumps(payload), ex=RSS_PASS_TTL)
+    except Exception as e:  # 상태 기록은 부가 기능
+        logger.warning("RSS 회차 기록 실패: %s", e)
+
 
 @app.task(
     name="worker.tasks.drain_ai_prefetch",
@@ -335,9 +370,11 @@ def collect_rss(self):
         try:
             async with AsyncSessionLocal() as db:
                 collector = RSSCollector()
+                started = datetime.now(UTC)
                 # collect_all 내부에서 피드별 flush+commit 처리 완료
                 results = await collector.collect_all(db, redis=redis)
                 total = sum(r.collected for r in results)
+                await _record_rss_pass(redis, results, started, total)
                 # 처리 파이프라인 체이닝 (이미 commit 완료된 이벤트만)
                 all_evs = [raw_ev for r in results for raw_ev in r.raw_event_ids if raw_ev.id]
                 if all_evs:

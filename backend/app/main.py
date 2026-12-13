@@ -374,6 +374,44 @@ async def health_check(request: Request):
         logger.error("health: events_24h 집계 실패 (%s): %s", type(e).__name__, e)
         status["events_24h"] = -1
 
+    # 화면 "수집 상태" 칸에 고정 숫자 대신 실제 값을 주려고 넣는다.
+    # stories_24h: 지난 24시간 안에 새 기사가 붙은 묶음(이야기) 수. last_story_at: 가장 최근 묶음의 마지막 기사 시각.
+    try:
+        from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+        cutoff = _dt.now(_tz.utc) - _td(hours=24)
+        async with AsyncSessionLocal() as s:
+            row = (await s.execute(text(
+                "SELECT COUNT(*) FILTER (WHERE last_event_at >= :cut), MAX(last_event_at) "
+                "FROM issue_clusters WHERE is_active"
+            ), {"cut": cutoff})).first()
+        status["stories_24h"] = int(row[0] or 0) if row else 0
+        last = row[1] if row else None
+        if isinstance(last, str):  # SQLite 는 문자열로 돌려준다
+            last = _dt.fromisoformat(last)
+        if last is not None and last.tzinfo is None:
+            last = last.replace(tzinfo=_tz.utc)
+        status["last_story_at"] = last.isoformat() if last else None
+    except Exception as e:
+        logger.error("health: 묶음 집계 실패 (%s): %s", type(e).__name__, e)
+        status["stories_24h"] = -1
+        status["last_story_at"] = None
+
+    # RSS 한 바퀴 기록 (worker.tasks._record_rss_pass 가 회차마다 남김). 없으면 null.
+    try:
+        import json as _json
+        raw = await get_redis().get("health:rss_pass")
+        p = _json.loads(raw) if raw else None
+        status["collection"] = {
+            "feeds": int(p["feeds"]),
+            "feeds_ok": int(p.get("feeds_ok", p["feeds"])),
+            "last_pass_at": p.get("finished_at"),
+            "last_pass_seconds": int(p.get("seconds", 0)),
+            "interval_seconds": p.get("interval_seconds"),
+        } if p else None
+    except Exception as e:
+        logger.warning("health: RSS 회차 기록 읽기 실패 (%s)", type(e).__name__)
+        status["collection"] = None
+
     # Celery beat/worker 생존 확인 (beat_heartbeat 태스크가 5분마다 TTL 600s로 갱신)
     try:
         r = get_redis()
