@@ -15,9 +15,10 @@ GET/POST /newsletter/lang?t=&k=&lang=    -- 메일의 언어 바꾸기 (GET 은 
 import hmac
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -107,7 +108,11 @@ async def unsubscribe_execute(
     db: AsyncSession = Depends(get_db),
 ):
     """수신거부 실행: marketing_agreed_at = None + UserConsent 기록."""
-    user = await _find_user_by_token(body.token, db)
+    return await _revoke_marketing(body.token, request, db)
+
+
+async def _revoke_marketing(token: str, request: Request, db: AsyncSession) -> dict:
+    user = await _find_user_by_token(token, db)
     if not user:
         raise HTTPException(404, detail="Invalid or expired token")
 
@@ -129,6 +134,23 @@ async def unsubscribe_execute(
     await db.flush()
 
     return {"status": "ok", "masked_email": _mask_email(user.email)}
+
+
+# ── 원클릭 수신거부 (List-Unsubscribe 헤더 주소) ──────────────────────────────
+# 메일 앱(Gmail 등)이 "List-Unsubscribe=One-Click" 을 이 주소로 POST 하면 바로 수신거부한다 (RFC 8058).
+# 사람이 브라우저로 열면(GET) 확인 화면으로 보낸다. 메일 서버들이 한꺼번에 보내므로 제한을 넉넉히 둔다.
+
+@router.get("/unsubscribe/one-click")
+@limiter.limit("60/minute")
+async def unsubscribe_one_click_page(request: Request, response: Response, token: str = Query(..., min_length=1, max_length=64)):
+    return RedirectResponse(f"https://www.wewantpeace.live/unsubscribe?token={quote(token)}", status_code=303)
+
+
+@router.post("/unsubscribe/one-click")
+@limiter.limit("120/minute")
+async def unsubscribe_one_click(request: Request, response: Response, token: str = Query(..., min_length=1, max_length=64),
+                                db: AsyncSession = Depends(get_db)):
+    return await _revoke_marketing(token, request, db)
 
 
 # ── GET /newsletter/stats ───────────────────────────────────────────────────

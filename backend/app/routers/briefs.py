@@ -10,9 +10,11 @@ POST /briefs/unsubscribe   수신거부
 import html
 import re
 import secrets
+from urllib.parse import quote
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -146,6 +148,25 @@ async def unsubscribe_info(request: Request, response: Response, token: str = Qu
 @limiter.limit("20/minute")
 async def unsubscribe(request: Request, response: Response, body: TokenBody, db: AsyncSession = Depends(get_db)):
     sub = await _by_token(db, body.token)
+    if sub.status != "unsubscribed":
+        sub.status = "unsubscribed"
+        sub.unsubscribed_at = datetime.now(timezone.utc)
+        await db.flush()
+    return {"status": "unsubscribed"}
+
+
+# 원클릭 수신거부 (List-Unsubscribe 헤더 주소, RFC 8058). GET 은 확인 화면으로 보낸다.
+@router.get("/unsubscribe/one-click")
+@limiter.limit("60/minute")
+async def unsubscribe_one_click_page(request: Request, response: Response, token: str = Query(..., min_length=10, max_length=64)):
+    return RedirectResponse(f"{SITE}/brief/unsubscribe?token={quote(token)}", status_code=303)
+
+
+@router.post("/unsubscribe/one-click")
+@limiter.limit("120/minute")
+async def unsubscribe_one_click(request: Request, response: Response, token: str = Query(..., min_length=10, max_length=64),
+                                db: AsyncSession = Depends(get_db)):
+    sub = await _by_token(db, token)
     if sub.status != "unsubscribed":
         sub.status = "unsubscribed"
         sub.unsubscribed_at = datetime.now(timezone.utc)
