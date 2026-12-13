@@ -201,8 +201,44 @@ async def test_notify_verified_default_true(client_with_user):
 
 
 @pytest.mark.asyncio
-async def test_notify_fast_default_true(client_with_user):
-    """v7: notify_fast(신속 알림)는 모든 플랜에서 기본 활성화(True)."""
+async def test_notify_fast_default_false(client_with_user):
+    """피벗: 신속 알림(확인 전, 틀릴 수 있음)은 직접 켠 사람만. 기본은 꺼짐."""
     async with client_with_user as c:
         resp = await c.post("/me/areas", json={"country_code": "KR"})
-    assert resp.json()["notify_fast"] is True
+    assert resp.json()["notify_fast"] is False
+
+
+@pytest.mark.asyncio
+async def test_patch_area_changes_only_sent_fields(client_with_user):
+    """수정은 보낸 값만 바꾼다. 신속 알림만 켜도 신뢰 알림 값은 그대로."""
+    async with client_with_user as c:
+        created = await c.post("/me/areas", json={"country_code": "KR", "notify_verified": False})
+        area_id = created.json()["id"]
+        r1 = await c.patch(f"/me/areas/{area_id}", json={"notify_fast": True})
+        r2 = await c.patch(f"/me/areas/{area_id}", json={"notify_verified": True})
+    assert r1.status_code == 200
+    assert r1.json()["notify_fast"] is True
+    assert r1.json()["notify_verified"] is False
+    assert r2.json()["notify_fast"] is True
+    assert r2.json()["notify_verified"] is True
+
+
+# ── 주제 숨기기 (/me/preferences topics) ───────────────────────────────────────
+
+@pytest.mark.asyncio
+async def test_free_user_can_hide_topics(client_with_user):
+    """피벗: 주제 숨기기는 Free 도 된다 (/v2 콘솔 Hide topics)."""
+    keep = ["conflict", "terror", "coup", "cyber", "protest", "diplomacy", "health"]
+    async with client_with_user as c:
+        r = await c.patch("/me/preferences", json={"topics": keep})
+        got = await c.get("/me/preferences")
+    assert r.status_code == 200
+    assert got.json()["topics"] == keep
+
+
+@pytest.mark.asyncio
+async def test_free_user_quiet_hours_still_pro(client_with_user):
+    """조용한 시간은 여전히 Pro 이상."""
+    async with client_with_user as c:
+        r = await c.patch("/me/preferences", json={"quiet_hours_start": "23:00", "quiet_hours_end": "07:00"})
+    assert r.status_code == 403
