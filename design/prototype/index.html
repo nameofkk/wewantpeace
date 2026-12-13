@@ -831,6 +831,13 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .no{display:inline-block;width:12px;height:1.5px;background:var(--faint);vertical-align:middle}
 .acct{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
 .notes{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13.5px;margin-top:16px}
+/* under the table: the one-off travel pass and the Business plan, a line each with its own button */
+.pway{margin-top:6px;border-top:1px solid var(--line2)}
+.pway>div{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line)}
+.pway>div[hidden]{display:none}
+.pway p{margin:0;flex:1 1 280px;font-size:14px;color:var(--dim);line-height:1.45}
+.pway b{color:var(--ink);font-weight:500}
+.pway .btn{flex:none}
 .notes b{color:var(--ink);font-weight:500}
 .mth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
 .mth div{border-top:1px solid var(--line2);padding-top:12px}
@@ -1723,7 +1730,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .plhead{padding-right:40px}
  .bill button{padding:0 11px;font-size:13px}
  .ptab,.ptab thead,.ptab tbody{display:block}
- .ptab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ptab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .ptab th,.ptab td{display:block;padding:8px 6px}
  .ptab thead th{top:-24px;padding:10px 6px 12px}
  .ptab thead th:first-child{display:none}
@@ -2475,7 +2482,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  </section>
  <section class="st c" data-k="8">
   <h2>What is free and what you pay for</h2>
-  <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 countries, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>5 countries, 20 alerts a day, 30 days of history. 7 days free</div><div><b>Pro+, <span class="num">$9.99</span> a month</b>Unlimited countries, 90 days, industry risk, weekly report</div></div>
+  <div class="plansum"><div><b>Free</b>Today's brief, every source, 2 places, 7 days of history</div><div><b>Pro, <span class="num">$6.99</span> a month</b>10 places, 50 alerts a day, daily or weekly summaries, 30 days of history. 7 days free, no card</div><div><b>Business, from <span class="num">$49</span> a month</b>3 people, industry impact, team alerts to Slack or Teams, CSV and API</div></div>
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
   <nav class="hleg" aria-label="Legal"><a href="pages.html#terms">Terms</a><a href="pages.html#privacy">Privacy</a><a href="pages.html#refund">Refunds</a><a href="pages.html#deletion">Delete your account</a></nav>
@@ -2509,34 +2516,39 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back to the globe</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div><div class="pgw ppg" id="ppg" role="group" aria-label="Pages" hidden><button type="button" class="pk" data-np="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-np="1"><span>Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
 
 <div class="ov" id="ovPlans" role="dialog" aria-labelledby="plH"><div class="ovb plansb"><button class="x" data-close aria-label="Close">×</button>
- <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.</p></div>
+ <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.</p></div>
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
  <table class="ptab">
   <thead><tr><th scope="col">Compare plans</th>
    <th scope="col"><div class="pnm">Free</div><div class="pr2"><span class="roll"><span>$0</span></span></div><span class="per">For everyone, no card needed</span><a class="btn" id="freeCta" href="#signup"><span class="lbl-l">Create a free account</span><span class="lbl-s">Sign up free</span></a></th>
-   <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup"><span class="lbl-l">Start 7-day free trial</span><span class="lbl-s">Try 7 days free</span></a></th>
-   <th scope="col"><div class="pnm">Pro+</div><div class="pr2"><span class="roll" data-pk="9.99|89.99|199.99"><span>$9.99</span></span><span class="pu">a month</span></div><span class="per" data-per="7.50"></span><a class="btn" id="plusCta" href="#signup">Choose Pro+</a></th></tr></thead>
+   <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup"><span class="lbl-l">Try Pro for 7 days</span><span class="lbl-s">Try 7 days</span></a></th></tr></thead>
   <tbody>
-   <tr class="grp"><th colspan="4" scope="colgroup">Free for everyone</th></tr>
-   <tr><th scope="row">Today's brief, 3 to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Every source count, label and correction</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">The 3D globe, today</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Weekly email</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr class="grp"><th colspan="4" scope="colgroup">Following and alerts</th></tr>
-   <tr><th scope="row">Countries you follow</th><td class="num">2</td><td class="pro num">5</td><td>Unlimited</td></tr>
-   <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro num">20</td><td class="num">100</td></tr>
-   <tr><th scope="row">Quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr class="grp"><th colspan="4" scope="colgroup">History and depth</th></tr>
-   <tr><th scope="row">Time machine</th><td>7 days</td><td class="pro">30 days</td><td>90 days</td></tr>
-   <tr><th scope="row">Trend line per country</th><td>7 days</td><td class="pro">30 days</td><td>30 days</td></tr>
-   <tr><th scope="row">Industry risk per issue</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Weekly report</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr class="grp"><th colspan="4" scope="colgroup">Devices and extras</th></tr>
-   <tr><th scope="row">Widgets on desktop and phone</th><td class="num">1</td><td class="pro">More, pick their countries</td><td>More, pick their countries</td></tr>
-   <tr><th scope="row">Daily email and small CSV exports</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Supporter list, monthly notes, new features first</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="no" role="img" aria-label="Not included"></i></td><td><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="grp"><th colspan="3" scope="colgroup">Free for everyone</th></tr>
+   <tr><th scope="row">Today's brief, 3 to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Every source count, label and correction</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">The 3D globe, today</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Weekly email</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="grp"><th colspan="3" scope="colgroup">Places and alerts</th></tr>
+   <tr><th scope="row">Places you follow, a country or a city with a radius</th><td class="num">2</td><td class="pro class="num"">10</td></tr>
+   <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro class="num"">50</td></tr>
+   <tr><th scope="row">How alerts arrive</th><td>As they happen</td><td class="pro">As they happen, or a daily or weekly summary</td></tr>
+   <tr><th scope="row">Critical events arrive right away, past the limit and the summary</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="grp"><th colspan="3" scope="colgroup">History and trips</th></tr>
+   <tr><th scope="row">Time machine</th><td>7 days</td><td class="pro">30 days</td></tr>
+   <tr><th scope="row">Share a moment from the time machine</th><td>Open shared links</td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Trip dates on a place, and a trip card to share</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr><th scope="row">Trips imported from a calendar</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro">3 calendars</td></tr>
+   <tr><th scope="row">Contacts for a safety check-in</th><td class="num">1</td><td class="pro class="num"">5</td></tr>
+   <tr class="grp"><th colspan="3" scope="colgroup">Devices and email</th></tr>
+   <tr><th scope="row">Widgets on desktop and phone</th><td class="num">1</td><td class="pro">More, pick their places</td></tr>
+   <tr><th scope="row">Daily email edition</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
   </tbody>
  </table>
+ <div class="pway">
+  <div id="passRow"><p><b>Travel pass</b>: Pro for 30 days, <span class="num">$5.99</span> once. It does not renew.</p><button type="button" class="btn sm" id="passCta">Buy a travel pass</button></div>
+  <div><p>Using it for a team or company? <b>Business plan</b> from <span class="num">$49</span> a month for 3 people.</p><a class="btn sm" id="bizCta" href="pages.html#business/plans">Talk to us</a></div>
+ </div>
  <div class="acct"><span>Already paying?</span><button class="btn sm" data-acct="restore">Restore a purchase</button><button class="btn sm" data-acct="manage">Manage or cancel</button></div>
  <div class="notes"><span><b>No ads</b> on any plan.</span><span><b>No betting</b> on wars.</span><span>Source counts, labels and corrections are <b>free</b> on every plan.</span></div>
 </div></div>
@@ -2730,7 +2742,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CAP=new Date(D.captured),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0=Date.now();
 /* dates in the copy follow the capture time of the data */
-const DFMT=(d,o,l)=>d.toLocaleDateString(l||'en-GB',Object.assign({timeZone:'UTC'},o)),D_SHORT=DFMT(CAP,{weekday:'short',day:'numeric',month:'short'}),D_LONG=DFMT(CAP,{weekday:'long',day:'numeric',month:'long'}),D_DM=DFMT(CAP,{day:'numeric',month:'short'}),D_DML=DFMT(CAP,{day:'numeric',month:'long'}),D_MON=DFMT(CAP,{month:'long'}),D_US=DFMT(CAP,{month:'short',day:'numeric'},'en-US').replace(' ','. '),D_HM=CAP.toISOString().slice(11,16),D_T7=DFMT(new Date(+CAP+7*864e5),{day:'numeric',month:'long'}),D_M1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear(),CAP.getUTCMonth()+1,CAP.getUTCDate())),{day:'numeric',month:'long'}),D_Y1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear()+1,CAP.getUTCMonth(),CAP.getUTCDate())),{day:'numeric',month:'long',year:'numeric'});
+const DFMT=(d,o,l)=>d.toLocaleDateString(l||'en-GB',Object.assign({timeZone:'UTC'},o)),D_SHORT=DFMT(CAP,{weekday:'short',day:'numeric',month:'short'}),D_LONG=DFMT(CAP,{weekday:'long',day:'numeric',month:'long'}),D_DM=DFMT(CAP,{day:'numeric',month:'short'}),D_DML=DFMT(CAP,{day:'numeric',month:'long'}),D_MON=DFMT(CAP,{month:'long'}),D_US=DFMT(CAP,{month:'short',day:'numeric'},'en-US').replace(' ','. '),D_HM=CAP.toISOString().slice(11,16),D_T7=DFMT(new Date(+CAP+7*864e5),{day:'numeric',month:'long'}),D_T30=DFMT(new Date(+CAP+30*864e5),{day:'numeric',month:'long'}),D_M1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear(),CAP.getUTCMonth()+1,CAP.getUTCDate())),{day:'numeric',month:'long'}),D_Y1=DFMT(new Date(Date.UTC(CAP.getUTCFullYear()+1,CAP.getUTCMonth(),CAP.getUTCDate())),{day:'numeric',month:'long',year:'numeric'});
 const agoTxt=t=>{const m=Math.max(1,Math.round((CAP-new Date(t))/6e4)+Math.floor((Date.now()-T0)/6e4));return m<60?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' d'};
 const utc=t=>new Date(t).toISOString().slice(11,16)+' UTC';
 const pl=(n,a,b)=>`<span class="num">${n}</span> ${n===1?a:b}`;
@@ -2755,7 +2767,7 @@ $('#heroP').textContent=`We read about 230\u00A0news feeds around the clock. Tod
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
-const LIM=()=>AU.plan==='plus'?99:AU.plan==='pro'?5:2,PLN=()=>AU.plan==='plus'?'Pro+':AU.plan==='pro'?'Pro':'Free';let fNew=null;
+const LIM=()=>AU.tier==='business'?50:AU.plan?10:2,PLN=()=>AU.tier==='business'?'Business':AU.plan?'Pro':'Free',ALIM=()=>AU.tier==='business'?200:AU.plan?50:5;let fNew=null;
 /* severity: what happened, in four steps, kept apart from red and green */
 const SVW=['','Watch','Serious','Severe','Critical'],SVD=['','No one hurt, nothing damaged','Damage, disruption or injuries','Deaths confirmed','10 or more deaths, or a country-wide emergency'];
 const SEV=S.map(s=>s.sev||{l:1,r:'no one hurt'});
@@ -2802,18 +2814,18 @@ $('#fixes').innerHTML=D.fixes.map(f=>`<div class="fx"><time class="num">${utc(f.
 const HL=Object.assign({feeds:'--',pass:'--',last:null,api:null,beat:null},D.health||{});{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');if(f&&m)$('#mFeeds').textContent=`About ${f} news feeds, read in a full pass about every ${m[0]} minutes`}$('#hlT').textContent=D_HM;
 $('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><dt>Last full pass</dt><dd class="num">${esc(HL.pass)}</dd><dt>Reports in the last 24 h</dt><dd class="num">${D.events24.toLocaleString('en-US')}</dd><dt>Stories grouped</dt><dd class="num">${D.checked}</dd><dt>API and database</dt>${HL.api==null?'<dd class="num">--</dd>':HL.api?'<dd><span class="dot" aria-hidden="true"></span>OK</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Down</dd>'}<dt>Collector heartbeat</dt>${HL.beat==null?'<dd class="num">--</dd>':HL.beat?'<dd><span class="dot" aria-hidden="true"></span>Running</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Missing</dd>'}<dt>Last story</dt>${HL.last?'<dd class="num ago" data-t="last">--</dd>':'<dd class="num">--</dd>'}`;
 /* console: switches, a guarded switch, a locked dial, a slider and a scope */
-$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 20, Pro+ 100</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 20 a day, Pro+ to 100." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
+$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
 const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
 $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
- if(p&&p.classList.contains('knob')){toast(`Your limit is ${AU.plan==='plus'?100:20} alerts a day on ${PLN()}.`,{ic:'ok'});return}
+ if(p&&p.classList.contains('knob')){toast(`Your limit is ${ALIM()} alerts a day on ${PLN()}. Critical events still arrive past it.`,{ic:'ok'});return}
  const cv=e.target.closest('.cover');if(cv){guardT(cv.parentNode);return}
  const t=e.target.closest('[data-topic]');if(t){topicT(t);return}
  const g=e.target.closest('.tg');if(g){const on=g.getAttribute('aria-checked')!=='true';g.setAttribute('aria-checked',on);if(g.hasAttribute('data-lamp')){$('#lpA').classList.toggle('on',on);$('#lpAt').textContent=on?'Alerts on':'Alerts off'}if(g.hasAttribute('data-quiet')){$('#lpQ').classList.toggle('on',on);$('#lpQt').textContent=on?'Quiet hours on':'Quiet hours off'}const m=on?g.dataset.on:g.dataset.off;if(m)toast(m,{ic:on?'ok':'info'});return}
- const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r,lk=()=>{lockT(d===30?'30 days of history is part of Pro.':'90 days of history is part of Pro+.');shake(r)};if(d>maxDays()){lk();return}if(r.getAttribute('aria-pressed')==='true')return;
+ const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r,lk=()=>{if(d===30)lockT('30 days of history is part of Pro.');else toast('90 days of history is part of the Business plan.',{ic:'lock',link:['Business plan','pages.html#business/history'],ms:6500});shake(r)};if(d>maxDays()){lk();return}if(r.getAttribute('aria-pressed')==='true')return;
   const a=API();if(a&&a.history&&d&&!r.dataset.got){r.classList.add('busy');a.history(d).then(h=>{r.classList.remove('busy');if(!h.ok){if(h.code==='limit'||h.code==='auth'&&AU.user)lk();else toast(aErr(h),{ic:'info'});return}HIST=h.data;window.dispatchEvent(new CustomEvent('wwp-history',{detail:{days:d,data:h.data}}));r.dataset.got=1;r.click();delete r.dataset.got});return}
   $('#tm').style.setProperty('--i',r.dataset.n);$$('#tm button').forEach(b=>b.setAttribute('aria-pressed',b===r));if(!d)HIST=null;setRange(d);toast(d?`The globe now shows ${d} days: ${oldN()} older ${oldN()===1?'story':'stories'} came back.`:'Back to today: the globe shows the last 24 hours.',{ic:'ok',link:HK.cabin?['See the globe','#window']:null})}});
-const maxDays=()=>AU.plan==='plus'?90:AU.plan==='pro'?30:7;
+const maxDays=()=>AU.tier==='business'?90:AU.plan?30:7;
 /* the guard lifts and closes; like a real guarded switch, closing it pushes the switch back to off */
 const guardT=gd=>{const up=!gd.classList.contains('up'),cv=gd.querySelector('.cover'),g=gd.querySelector('.tg');gd.classList.toggle('up',up);lidT(gd,up);cv.setAttribute('aria-expanded',up);cv.setAttribute('aria-label',up?'Close the cover':'Lift the cover');
  if(!up&&g.getAttribute('aria-checked')==='true'){g.setAttribute('aria-checked','false');toast('Cover closed, so fast alerts are off. Only verified changes reach you.',{ic:'info'})}};
@@ -2827,13 +2839,13 @@ const lidT=(gd,up)=>{const cv=gd.querySelector('.cover');cancelAnimationFrame(gd
  if(RM){put(a1);return}
  const step=now=>{const t=Math.min(1,(now-t0)/D);put(a0+(a1-a0)*(up?eo(t):ei(t)));if(t<1)gd._raf=requestAnimationFrame(step)};gd._raf=requestAnimationFrame(step)};
 const OLD=S.filter(s=>!recent(s));
-/* the server's own history (WWP_API.history): stories from before the last 24 hours, 7 days free, 30 Pro, 90 Pro+ */
+/* the server's own history (WWP_API.history): stories from before the last 24 hours, 7 days free, 30 Pro, 90 Business */
 let HIST=null;const hItems=()=>HIST?(Array.isArray(HIST)?HIST:HIST.items||HIST.stories||[]):null;
 const oldN=()=>{const h=hItems();return h?h.length:OLD.length};
 const oldPl=()=>{const h=hItems();return h?[...new Set(h.map(x=>NM[x.country_code||x.cc]||x.place||'').filter(Boolean))].slice(0,6):OLD.map(s=>s.place)};
 {const days=[];for(let k=6;k>=0;k--){const d=new Date(CAP-k*864e5),key=d.toISOString().slice(0,10);days.push({d,L:S.filter(s=>s.t.slice(0,10)===key)})}const mx=Math.max(1,...days.map(x=>x.L.length));
  $('#tmDays').innerHTML=`<div class="dbar" role="img" aria-label="Stories by day of their latest report: ${days.map(x=>x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+x.L.length).join(', ')}">${days.map((x,i)=>`<div title="${esc(x.L.map(s=>s.place).join(', ')||'No stories')}"><span class="num">${x.L.length}</span><i style="height:max(2px,calc(var(--bh,72px) * ${(x.L.length/mx).toFixed(3)}));opacity:${i===6?1:.5}"></i><small>${x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small></div>`).join('')}</div>`}
-const TMN='The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.';$('#tmNote').textContent=TMN;
+const TMN='The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.';$('#tmNote').textContent=TMN;
 const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),span=d?`${from.replace(new RegExp(' '+D_MON+'$'),'')} to ${D_DML}`:'';$('#tmNote').innerHTML=d?`The globe shows ${span}: ${pl(oldN(),'older story','older stories')} came back${oldPl().length?` (${oldPl().map(esc).join(', ')})`:''}.`:TMN;$('#tmR').textContent=d?`Globe shows ${d} days`:'Globe shows today';$('#dateL').textContent=d?span:CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#hudW').textContent=d?`Last ${d} days`:'Today';window.dispatchEvent(new Event('wwp-range'))};
 {const s=BRIEF[0],o=s.outlets[0];$('#nPrev').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${s.ver?`${esc(s.place)}: verified by ${s.n} outlets`:`Unconfirmed · ${esc(s.place)}`}</b><br>${esc(s.h)}<br><a href="${esc(o.u)}" rel="noopener" style="color:var(--dim);display:inline-block;padding:6px 0">Open the first report, ${esc(o.n)}</a>`}
 {const RS2=S.map((s,i)=>i).filter(i=>recent(S[i]));$('#radar').insertAdjacentHTML('beforeend',RS2.map(i=>{const s=S[i],d=new Date(s.t),a=(d.getUTCHours()+d.getUTCMinutes()/60)*15,r=.86-.66*Math.min(s.n,20)/20,x=50+Math.sin(a*Math.PI/180)*r*50,y=50-Math.cos(a*Math.PI/180)*r*50,z=s.ver?5+Math.min(s.n,20)/4:7;return`<i class="blip ${s.ver?(s.dir==='worse'?'w':s.dir==='ease'?'e':''):'u'}" data-a="${a.toFixed(1)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px"></i>`}).join(''));
@@ -2850,19 +2862,24 @@ const PER={m:()=>'Billed monthly. Cancel any time.',y:v=>`About $${v} a month, 2
 const PERS={m:()=>'Cancel any time',y:v=>`About $${v} a month`,l:()=>'No renewals'};
 const rollTo=(el,txt)=>{const cur=el.querySelector('span:not(.out)');if(cur&&cur.textContent===txt)return;if(RM||!cur){el.innerHTML='';const n=document.createElement('span');n.textContent=txt;el.append(n);return}const n=document.createElement('span');n.textContent=txt;n.className='in0';el.append(n);cur.classList.add('out');void n.offsetWidth;n.className='';setTimeout(()=>cur.remove(),300)};
 const knob=()=>{const k=$('.bill'),b=k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
+/* the 7 free days are for someone who has never had Pro */
+const trial0=()=>!AU.trialUsed&&!AU.plan;
 const drawPrice=()=>{$$('[data-pk]').forEach(e=>{const [m,y,l]=e.dataset.pk.split('|');rollTo(e,'$'+(bill==='m'?m:bill==='y'?y:l))});$$('.pu').forEach(e=>e.textContent=bill==='m'?'a month':bill==='y'?'a year':'once');$$('[data-per]').forEach(e=>e.innerHTML=L2(PER[bill](e.dataset.per),PERS[bill](e.dataset.per)));
- const life=bill==='l';$('#proCta').innerHTML=AU.plan==='pro'?'Your plan':AU.plan==='plus'?L2('Switch to Pro','Switch'):life?L2('Buy Pro for life','Buy for life'):L2('Start 7-day free trial','Try 7 days free');$('#plusCta').innerHTML=AU.plan==='plus'?'Your plan':AU.plan==='pro'?L2('Upgrade to Pro+','Upgrade'):life?L2('Buy Pro+ for life','Buy for life'):'Choose Pro+';$('#proTag').hidden=life||!!AU.plan;knob()};drawPrice();
+ const life=bill==='l';$('#proCta').innerHTML=AU.plan==='pro'?'Your plan':life?L2('Buy Pro for life','Buy for life'):trial0()?L2('Try Pro for 7 days','Try 7 days'):L2('Choose Pro','Choose Pro');$('#proTag').hidden=life||!!AU.plan||!trial0();knob()};drawPrice();
 $('.bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bill=b.dataset.b;$$('.bill button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPrice()});
 /* account: restore and cancel work the same on the web and in the app */
 $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='restore')restore(b);else manage();return}
- const c=e.target.closest('#proCta,#plusCta');if(c&&AU.user){e.preventDefault();buy(c.id==='proCta'?'pro':'plus')}});
+ if(e.target.closest('#passCta')){buyPass();return}
+ const c=e.target.closest('#proCta');if(c&&AU.user){e.preventDefault();buy('pro')}});
 /* which key is lit */
 let view='window',paperOn=false;
 const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
 const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
-const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);$('#accBtn').hidden=!u;if(u)$('#accI').textContent=(u.email||'Y')[0].toUpperCase();const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=$('#plusCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI()};
+const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);$('#accBtn').hidden=!u;if(u)$('#accI').textContent=(u.email||'Y')[0].toUpperCase();const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
+ /* P10: a plan picked before logging in opens right after it, with a short note */
+ if(u&&AU.pend){const k=AU.pend;AU.pend=null;setTimeout(()=>{toast(k==='pass'?'Opening checkout for the travel pass':'Opening checkout for Pro',{ic:'info',ms:2600});k==='pass'?buyPass():buy('pro')},500)}};
 /* the paper: today's brief, printed, unfolded in place */
 const paperHTML=()=>{const PB=BRIEF.filter(s=>!hid.has(s.topic)),lead=PB[0],rest=PB.slice(1),side=rest.slice(0,1),low=rest.slice(1,4);
  const ord=s=>[...s.outlets].sort((a,b)=>new Date(a.t)-new Date(b.t));
@@ -3099,7 +3116,7 @@ sndSync();
 const NICK=/^[\uAC00-\uD7A3a-zA-Z0-9_]{2,20}$/,MINAGE=14,YR=new Date().getFullYear();
 const AERR={auth:'Log in first.',profile:'Finish your account first.',taken:'That one is taken or not allowed. Try another.',password:'That email and password do not match. Check both, or reset your password.',weak:'Use 8 or more characters.',browser:'Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.',network:'No connection. Check it and try again.',server:'Something went wrong on our side. Try again in a minute.',invalid:'Check the details and try again.',age:`You need to be ${MINAGE} or older to create an account.`,consent:'Agree to the Terms and the Privacy Policy to continue.',limit:'That is the limit on your plan.',notfound:'We could not find that.',cancelled:''};
 const aErr=r=>r&&AERR[r.code]!=null?AERR[r.code]:AERR.server;
-const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.cycle=d.cycle||'m';AU.cancel=d.ends?1:0;AU.mkt=!!d.marketing;AU.store={google:'play',apple:'apple'}[d.store]||null;AU.renew=d.renews||d.ends?fmtD(d.renews||d.ends):null;AU.prov={google:'Google',apple:'Apple',kakao:'Kakao',toss:'Toss'}[d.user&&d.user.provider]||null;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
+const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.tier=d.tier||(d.plan?'pro':'free');AU.pass=d.pass?1:0;AU.cycle=d.cycle||'m';AU.cancel=d.ends&&!d.pass?1:0;AU.mkt=!!d.marketing;AU.store={google:'play',apple:'apple'}[d.store]||null;AU.renew=d.renews||d.ends?fmtD(d.renews||d.ends):null;AU.prov={google:'Google',apple:'Apple',kakao:'Kakao',toss:'Toss'}[d.user&&d.user.provider]||null;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
 const afterSign=d=>{applySess(d);if(d.needsProfile){AU.mode='signup';AU.step=1}else{AU.mode='login';AU.step='done'}drawAuth()};
 const stg=()=>$('#tStage');
 const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU.user&&m!=='account'&&AU.step===0)m='account';if(AU.mode!==m||AU.step==='done'||(m==='account'&&AU.step==='gone'&&AU.user)){AU.mode=m;AU.step=0}drawAuth()};
@@ -3107,12 +3124,12 @@ const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account
    (Google Play and App Store ask that deletion be easy to find in the app, say what is kept, and say a store subscription keeps billing until it is cancelled there) */
 const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
-const PNM={pro:'Pro',plus:'Pro+'},STO={play:['Google Play','Google Play','https://play.google.com/store/account/subscriptions'],apple:['the App Store','App Store','https://apps.apple.com/account/subscriptions']};
+const PNM={pro:'Pro'},STO={play:['Google Play','Google Play','https://play.google.com/store/account/subscriptions'],apple:['the App Store','App Store','https://apps.apple.com/account/subscriptions']};
 const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const acRen=()=>AU.renew||fmtD(Date.now()+32*864e5);
-const PERK={free:['Follow 2 countries','Up to 5 alerts a day','7 days of history'],pro:['Follow 5 countries','Up to 20 alerts a day','30 days of history','Quiet hours'],plus:['Follow any number of countries','Up to 100 alerts a day','90 days of history','The weekly report']};
+const PERK={free:['Follow 2 places','Up to 5 alerts a day','7 days of history'],pro:['Follow 10 places','Up to 50 alerts a day','30 days of history'],business:['Follow 50 places','Up to 200 alerts a day','90 days of history','Industry impact and team alerts']};
 const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
- if(st===0)return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.plan?PNM[AU.plan]+' plan':'Free plan'}</b><ul>${PERK[AU.plan||'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ if(st===0)return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.tier==='business'?'Business plan':AU.pass?'Travel pass':AU.plan?'Pro plan':'Free plan'}</b><ul>${PERK[AU.tier==='business'?'business':AU.plan?'pro':'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  if(st==='gone')return`<b>Changed your mind later?</b>You can make a new account with the same email at any time.`;
  return`<b>Other ways</b><ul><li><a href="#console">Turn alerts off</a> and keep the account</li><li><a href="pages.html#deletion" target="_blank" rel="noopener">Ask us by email</a> to delete it</li></ul>`};
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
@@ -3125,7 +3142,9 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   return`<h3>${pw?'Confirm it\'s you':'Delete for good?'}</h3><p>${pw?'Enter your password once more to delete':'This is the last step. It deletes'} <b>${em}</b>.</p><form class="dform" id="tDel" novalidate>${pw?`<div class="fi"><label for="dPw">Password</label><span class="pw"><input id="dPw" type="password" autocomplete="current-password" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div>`:''}<label class="ck"><input type="checkbox" id="dOk"><span>I understand my account can't be brought back</span></label><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn danger solid" type="submit">Delete my account</button></div></form>`}
  if(st==='gone'){const t=AU.goneAt||Date.now(),d=new Date(t);
   return`<div class="grant gone"><span class="gk" aria-hidden="true"></span><h3>Your account is deleted</h3><p>We removed your sign-in, countries and alerts. Payment records stay for 5 years, as Korean law requires.${AU.goneSto?` Check that ${AU.goneSto} no longer bills you.`:AU.goneWeb?` Your ${AU.goneWeb} plan is cancelled too, so nothing more is charged.`:''}</p><p class="legal">Deleted ${fmtD(t)}, <span class="num">${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</span> UTC</p><div class="tact"><a class="tbtn solid" href="#home">Back to the start</a></div></div>`}
- const plan=!p?['Free. 2 countries, 5 alerts a day',`<a class="tbtn sm" href="#plans">See plans</a>`]
+ const plan=!p?['Free. 2 places, 5 alerts a day',`<a class="tbtn sm" href="#plans">See plans</a>`]
+  :AU.tier==='business'?['Business plan. To change seats or billing, write to hello@wewantpeace.live','']
+  :AU.pass?[`Travel pass, ends on ${ren}. It does not renew`,'']
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
@@ -3736,7 +3755,7 @@ wA.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-forgot]')){const em=$('#tEmail');if(em&&em.value.trim())AU.email=em.value.trim();AU.mode='login';AU.step='reset';drawAuth();return}
  if(t.closest('[data-back]')){const s0=AU.step;if(s0==='del2'){AU.step='del1';drawAuth();return}if(s0===1&&AU.need){const a=API();if(a)a.signOut();AU.need=false}if(s0==='reset'||s0==='sent')AU.mode='login';AU.step=s0===3?2:0;drawAuth();return}
  const rs=t.closest('[data-resend]');if(rs){$('#tErr').textContent='A new code is on its way.';rs.disabled=true;return}
- const c=t.closest('[data-cc]');if(c){const k=c.dataset.cc,i=AU.sel.indexOf(k);if(i>=0)AU.sel.splice(i,1);else if(AU.sel.length>=2){$('#tErr').textContent='Free follows 2 countries. Pro follows 5, Pro+ as many as you like.';return}else AU.sel.push(k);$('#tErr').textContent='';wA.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',AU.sel.includes(b.dataset.cc)));return}
+ const c=t.closest('[data-cc]');if(c){const k=c.dataset.cc,i=AU.sel.indexOf(k);if(i>=0)AU.sel.splice(i,1);else if(AU.sel.length>=2){$('#tErr').textContent='Free follows 2 places. Pro follows 10.';return}else AU.sel.push(k);$('#tErr').textContent='';wA.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',AU.sel.includes(b.dataset.cc)));return}
  if(t.closest('[data-skip]')){AU.sel=[];AU.step=3;drawAuth();return}
  if(t.closest('[data-next]')){AU.step=3;drawAuth();return}
  const g=t.closest('.tg');if(g){g.setAttribute('aria-checked',g.getAttribute('aria-checked')!=='true');return}
@@ -3804,12 +3823,14 @@ const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.
 /* following */
 /* the real follow list: changes on screen at once, then on the server; put back if the server says no */
 const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();HK.refreshCard&&HK.refreshCard();
- toast(r.code==='limit'?`That is the most your plan follows${r.limit?`, ${r.limit} countries`:''}. Unfollow one first, or see plans.`:`Could not ${add?'follow':'unfollow'} ${NM[cc]}. ${aErr(r)}`,{ic:r.code==='limit'?'lock':'info',link:r.code==='limit'?['See plans','#plans']:null})})};
+ if(r.code==='limit'){limitSay();return}toast(`Could not ${add?'follow':'unfollow'} ${NM[cc]}. ${aErr(r)}`,{ic:'info'})})};
+/* the place limit says what the next step is: Pro for Free, the Business plan for Pro */
+const limitSay=()=>AU.plan?toast('Pro follows 10 places. Unfollow one, or ask about the Business plan for teams.',{ic:'lock',link:['Business plan','pages.html#business/place_limit'],ms:7000}):toast('Free follows 2 places. Unfollow one, or follow 10 with Pro.',{ic:'lock',link:['See plans','#plans'],ms:7000});
 const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
- if(fol.length>=lim){shake(from);toast(AU.plan==='pro'?`Pro follows 5 countries. Unfollow one on the board, or move to Pro+ to follow as many as you like.`:`Free follows 2 countries. Unfollow one on the board, or follow 5 with Pro.`,{ic:'lock',link:['See plans','#plans'],ms:7000});return}
+ if(fol.length>=lim){shake(from);limitSay();return}
  fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
  const onB=cabinMode()==='cabin'&&view==='board';
- toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${AU.plan==='plus'?100:AU.plan?20:5} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
+ toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${ALIM()} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
 const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;syncFol(cc,false);const row=$(`#follow .row3[data-cc="${cc}"]`);
  const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();HK.refreshCard&&HK.refreshCard()};
  if(row&&!RM&&vis(row)){row.classList.add('gone');setTimeout(done,220)}else done();
@@ -3919,30 +3940,36 @@ $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr')
  (fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
 
 /* checkout and plan management; no card is ever asked for in the prototype */
-const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},plus:{m:'9.99',y:'89.99',l:'199.99'}};
-const GETS={pro:['Follow 5 countries','20 alerts a day and quiet hours','30 days in the time machine','Daily email edition and small CSV exports'],plus:['Follow as many countries as you like','100 alerts a day and quiet hours','90 days in the time machine','Industry risk per issue and a weekly report']};
+const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},pass:{m:'5.99',y:'5.99',l:'5.99'}};
+const GETS={pro:['Follow 10 places, countries or cities with a radius','50 alerts a day, or a daily or weekly summary','30 days in the time machine and share links','Daily email edition'],pass:['Pro for 30 days: 10 places and 50 alerts a day','30 days in the time machine and share links','Trip dates and a trip card to share','It ends by itself. Nothing renews']};
 let byK='pro',byC='m',byNow=0;
-const trial=()=>byK==='pro'&&byC!=='l'&&!byNow&&!AU.trialUsed&&!AU.plan;
+const trial=()=>byK==='pro'&&byC!=='l'&&!byNow&&trial0();
 const byKnob=()=>{const k=$('#byC .bill'),b=k&&k.querySelector('[aria-pressed=true]');if(!b||!b.offsetWidth)return;k.style.setProperty('--kx',b.offsetLeft+'px');k.style.setProperty('--kw',b.offsetWidth+'px')};
-const drawBuy=()=>{const nm=byK==='pro'?'Pro':'Pro+',p=PRC[byK][byC],per=byC==='m'?'a month':byC==='y'?'a year':'once',tr=trial();
+const drawBuy=()=>{if(byK==='pass'){drawPass();return}const nm='Pro',p=PRC[byK][byC],per=byC==='m'?'a month':byC==='y'?'a year':'once',tr=trial();
  $('#byC').innerHTML=`<h2 id="byH">${tr?'Try Pro for 7 days':'Choose '+nm}</h2>${tr?'':`<div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span>${[['m','Monthly'],['y','Yearly'],['l','Lifetime']].map(([c,n])=>`<button data-c="${c}" aria-pressed="${c===byC}">${n}</button>`).join('')}</div>`}
 <div class="byr"><div class="byp"><b class="num roll"><span>${tr?'$0':'$'+p}</span></b><span>${tr?'for 7 days':per}</span></div><div class="byt">${tr?`<b>No card needed</b><span>When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.</span>`:byC==='l'?`<b>Today: $${p}</b><span>One payment, no renewals.</span>`:`<b>Today: $${p}</b><span>Renews on ${byC==='m'?D_M1:D_Y1}. Cancel any time.</span>`}</div></div>
 <ul class="byg">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col">${tr?`<button class="tbtn solid" data-pay="trial">Start 7 free days</button><button class="tbtn" data-now>Pay for Pro now instead</button>`:`<button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-pay="play">Pay with Google Play, in the app</button>`}</div>`;requestAnimationFrame(byKnob)};
-const buy=k=>{if(!AU.user){location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}
- const a=API();if(a){a.checkout(k,bill).then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
+/* the travel pass: one payment for 30 days of Pro, sold on the web only */
+const drawPass=()=>{$('#byC').innerHTML=`<h2 id="byH">Travel pass</h2><div class="byr"><div class="byp"><b class="num roll"><span>$${PRC.pass.m}</span></b><span>once</span></div><div class="byt"><b>Pro until ${D_T30}</b><span>One payment. It does not renew, and there is nothing to cancel.</span></div></div><ul class="byg">${GETS.pass.map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col"><button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-x>Not now</button></div>`};
+const buyPass=()=>{if(!AU.user){AU.pend='pass';location.hash='signup';toast('Create a free account first. The pass attaches to it.',{ic:'info'});return}if(AU.plan){toast(AU.pass?`Your travel pass runs until ${AU.renew||D_T30}.`:'You already have Pro, so a travel pass adds nothing.',{ic:'info'});return}
+ const a=API();if(a&&a.buyPass){a.buyPass('plans').then(r=>{if(r&&!r.ok&&r.code!=='cancelled')toast(aErr(r),{ic:'info'})});return}
+ byK='pass';byC='l';byNow=0;drawBuy();sheetOpen('#buyOv')};
+const buy=k=>{if(!AU.user){AU.pend=k;location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}
+ const a=API();if(a){a.checkout(k,bill,'plans').then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
  byK=k;byC=bill;byNow=0;drawBuy();sheetOpen('#buyOv')};
-const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}const a=API();if(a){a.manage();return}drawManage();sheetOpen('#buyOv')};
-const drawManage=conf=>{const nm=PLN(),p=PRC[AU.plan][AU.cycle],per=AU.cycle==='m'?'a month':'a year';
+const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}const a=API();if(a&&!AU.pass&&AU.tier!=='business'){a.manage();return}drawManage();sheetOpen('#buyOv')};
+const drawManage=conf=>{if(AU.tier==='business'||AU.pass){$('#byC').innerHTML=`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${AU.pass?'Travel pass':'Business'}</b><span>${AU.pass?'30 days of Pro':'for your team'}</span></div><div class="byt">${AU.pass?`<b>Ends on ${AU.renew||D_T30}</b><span>It does not renew, so there is nothing to cancel.</span>`:'<b>Set up with us</b><span>To change seats or billing, write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a>.</span>'}</div></div><div class="fba col"><button class="tbtn" data-x>Close</button></div>`;return}
+ const nm=PLN(),p=PRC.pro[AU.cycle]||PRC.pro.m,per=AU.cycle==='m'?'a month':'a year';
  $('#byC').innerHTML=conf?`<h2 id="byH">Cancel ${nm}?</h2><p class="fbp">You keep ${nm} until ${D_T7}. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history. Your list stays; countries past the first 2 pause, and come back if you return.</p><div class="fba"><button class="tbtn" data-m="keep">Keep ${nm}</button><button class="tbtn danger" data-m="cancel">Cancel ${nm}</button></div>`
  :`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${nm}</b><span>${AU.cycle==='l'?'for life':AU.cycle==='y'?'yearly':'monthly'}</span></div><div class="byt">${AU.cycle==='l'?'<b>Paid once</b><span>No renewals.</span>':AU.cancel?`<b>Ends on ${D_T7}</b><span>Cancelled. You keep ${nm} until then.</span>`:AU.trialUsed&&AU.plan==='pro'?`<b>Free until ${D_T7}</b><span>Then back to Free. Nothing is charged.</span>`:`<b>Renews on 11 January</b><span>$${p} ${per}.</span>`}</div></div><div class="fba col">${AU.cycle==='l'?'':AU.cancel?`<button class="tbtn solid" data-m="restart">Keep ${nm} after all</button>`:`<button class="tbtn" data-m="ask">Cancel ${nm}</button>`}<button class="tbtn" data-x>Close</button></div><p class="fbp sm">On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.</p>`};
 $('#buyOv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){byC=c.dataset.c;const old=$('#byC .roll span').textContent;drawBuy();const r=$('#byC .roll');r.innerHTML=`<span>${old}</span>`;rollTo(r,'$'+PRC[byK][byC]);return}
  if(e.target.closest('[data-now]')){byNow=1;drawBuy();return}
- const p=e.target.closest('[data-pay]');if(p){const play=p.dataset.pay==='play',tri=p.dataset.pay==='trial',nm=byK==='pro'?'Pro':'Pro+';
+ const p=e.target.closest('[data-pay]');if(p){const play=p.dataset.pay==='play',tri=p.dataset.pay==='trial',nm=byK==='pass'?'the travel pass':'Pro';
   $('#byC').innerHTML=`<div class="paying"><span class="spin" aria-hidden="true"></span><h2 id="byH">${tri?'Starting your 7 days':play?'Opening Google Play':'Opening the payment page'}</h2><p class="fbp" id="byS">${tri?'No card and no payment page.':play?'In the app, Google Play shows its own sheet here.':'A secure page from our payment provider opens here.'}</p><div class="gbar"><i></i></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#byC .gbar');if(g)g.classList.add('go')}));setTimeout(()=>{const s=$('#byS');if(s)s.textContent='Confirming with your account'},750);
-  setTimeout(()=>{const tr=trial();AU.plan=byK;AU.cycle=byC;if(tr)AU.trialUsed=1;AU.cancel=0;planUI();
+  setTimeout(()=>{const tr=trial();AU.plan='pro';AU.tier='pro';AU.pass=byK==='pass'?1:0;AU.cycle=byK==='pass'?'p':byC;if(AU.pass)AU.renew=D_T30;if(tr)AU.trialUsed=1;AU.cancel=0;planUI();
    $('#byC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="byH">You're on ${nm}</h2><p class="fbp">${tr?'Your 7 free days start today. No card is on file; when they end you go back to Free. ':''}Unlocked just now:</p><ul class="byg on">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba"><button class="tbtn" data-x>Done</button><a class="tbtn solid" href="${HK.cabin?'#console':'#list'}" data-x>Open the console</a></div></div>`;
-   toast(`Welcome to ${nm}. ${byK==='pro'?'You can follow 5 countries now.':'Follow as many countries as you like.'}`,{ic:'ok'})},1600);return}
+   toast(byK==='pass'?`Your travel pass is on until ${D_T30}. You can follow 10 places now.`:`Welcome to ${nm}. You can follow 10 places now.`,{ic:'ok'})},1600);return}
  const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m,nm=PLN();
  if(k==='ask')drawManage(1);else if(k==='keep')drawManage();else if(k==='cancel'){AU.cancel=1;drawManage();toast(`${nm} cancelled. It stays on until ${D_T7}, and nothing more is charged.`,{ic:'info'})}else if(k==='restart'){AU.cancel=0;drawManage();toast(`${nm} continues. Nothing changes.`,{ic:'ok'})}});
 const restore=b=>{if(b.disabled)return;const t=b.textContent,a=API();busy(b,'Checking');
@@ -3953,10 +3980,10 @@ const restoreSay=(b,t)=>{{b.disabled=false;b.textContent=t;
  else if(AU.plan)toast(`${PLN()} is active on ${AU.user.email}. Nothing to restore.`,{ic:'ok'});
  else toast(`No purchases found for ${AU.user.email}. Bought in the app? Open the app on that phone and log in to this same account.`,{ic:'info',ms:7500})}};
 /* what a plan unlocks shows up everywhere at once */
-const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refreshCard&&HK.refreshCard();
+const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();HK.refreshCard&&HK.refreshCard();
  const set=(q,v)=>{const e=$(q);if(e)e.textContent=v};
  set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`1 of ${lim}`);
- const kn=$('.knob');if(kn){kn.style.setProperty('--kr',p==='plus'?'120deg':p?'-78deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
+ const kn=$('.knob');if(kn){kn.style.setProperty('--kr',AU.tier==='business'?'120deg':p?'-30deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
  $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
  $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));
  set('#fNote',p?'Lines show the last 7 days.':'Lines show 7 days; 30-day lines come with Pro.');
@@ -3964,7 +3991,11 @@ const planUI=()=>{const p=AU.plan,lim=p==='plus'?100:p?20:5;drawFollow();HK.refr
  const bu=$('#backUp');if(bu)bu.hidden=!!p;
  const ap=$('#accP');if(ap){ap.textContent=p?PLN():'';ap.hidden=!p}
  if(AU.user){const fc=$('#freeCta');if(fc)fc.textContent=p?'Included':'Your plan'}
- drawPrice();[['#proCta','pro'],['#plusCta','plus']].forEach(([q,k])=>{const el=$(q);if(!el)return;if(p===k){el.setAttribute('aria-disabled','true');el.textContent='Your plan'}else el.removeAttribute('aria-disabled')})};
+ drawPrice();{const el=$('#proCta');if(p){el.setAttribute('aria-disabled','true');el.textContent=AU.tier==='business'?'Included':AU.pass?'On with your pass':'Your plan'}else el.removeAttribute('aria-disabled')}
+ /* the travel pass line shows on the web, while it is on sale and only to someone without Pro */
+ {const pr=$('#passRow');if(pr)pr.hidden=!!p||!PASS_ON}};
+/* sale of the travel pass: the prototype shows it; on the site it follows WWP_API.pricing.plans().passes[0].available */
+let PASS_ON=!API();{const a=API();if(a&&a.pricing&&a.pricing.plans)a.pricing.plans().then(r=>{const d=r&&(r.data||r);PASS_ON=!!(d&&d.passes&&d.passes[0]&&d.passes[0].available);HK.planUI&&HK.planUI()}).catch(()=>{})}
 HK.planUI=planUI;planUI();
 addEventListener('hashchange',()=>{if(/^#(signup|login)$/.test(location.hash))[...TS.children].forEach(x=>x._kill&&x._kill())});
 /* clocks and the live tick */

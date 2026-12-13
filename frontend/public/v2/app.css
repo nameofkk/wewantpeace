@@ -826,6 +826,13 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .no{display:inline-block;width:12px;height:1.5px;background:var(--faint);vertical-align:middle}
 .acct{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
 .notes{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13.5px;margin-top:16px}
+/* under the table: the one-off travel pass and the Business plan, a line each with its own button */
+.pway{margin-top:6px;border-top:1px solid var(--line2)}
+.pway>div{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line)}
+.pway>div[hidden]{display:none}
+.pway p{margin:0;flex:1 1 280px;font-size:14px;color:var(--dim);line-height:1.45}
+.pway b{color:var(--ink);font-weight:500}
+.pway .btn{flex:none}
 .notes b{color:var(--ink);font-weight:500}
 .mth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
 .mth div{border-top:1px solid var(--line2);padding-top:12px}
@@ -1718,7 +1725,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .plhead{padding-right:40px}
  .bill button{padding:0 11px;font-size:13px}
  .ptab,.ptab thead,.ptab tbody{display:block}
- .ptab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ptab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .ptab th,.ptab td{display:block;padding:8px 6px}
  .ptab thead th{top:-24px;padding:10px 6px 12px}
  .ptab thead th:first-child{display:none}

@@ -76,6 +76,8 @@ def main() -> None:
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
     # 캐빈 밖 페이지(이슈·나라·설정·알림함·약관): 시안은 옆의 pages.html, 운영 미리보기는 /v2/pages.html
+    # 업무용 안내는 운영에 이미 있는 /business 로 (어디서 왔는지 from 에 남긴다)
+    js = must_sub(r"pages\.html#business/(\w+)", r"/business?from=\1", js, 2, "업무용 안내 링크(스크립트)")
     js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 12, "페이지 시안 링크(스크립트)")
 
     # ── 화면 뼈대: 본문에서 title·meta·link·style·script 를 뺀 나머지 ────────
@@ -88,6 +90,7 @@ def main() -> None:
     markup = markup.strip()
     if "tex/" in markup:
         sys.exit("[sync_v2] 화면 뼈대에 tex/ 경로가 남아 있습니다.")
+    markup = must_sub(r'href="pages\.html#business/(\w+)"', r'href="/business?from=\1"', markup, 1, "업무용 안내 링크(화면 뼈대)")
     markup = must_sub(r'href="pages\.html#', 'href="/v2/pages.html#', markup, 5, "페이지 시안 링크(화면 뼈대)")
 
     fonts = re.findall(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)"', html)
