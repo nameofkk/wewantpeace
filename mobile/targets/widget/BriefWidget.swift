@@ -124,7 +124,7 @@ struct BriefWidgetView: View {
     ZStack {
       AccessoryWidgetBackground()
       VStack(spacing: 0) {
-        Text(first?.item?.countryCode ?? "—").font(.system(size: 16, weight: .semibold, design: .rounded))
+        Text(first?.item?.countryCode ?? "·").font(.system(size: 16, weight: .semibold, design: .rounded))
         Text(first?.item.map { t.level($0.level) } ?? "").font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.7)
       }
     }

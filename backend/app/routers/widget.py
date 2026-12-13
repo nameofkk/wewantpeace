@@ -3,8 +3,8 @@
 
 GET /widget/snapshot?countries=UA,IR&lang=en  — 로그인 없이. 앱이 기억하는 팔로우 나라를 넘긴다.
 GET /widget/me?lang=en                         — 로그인한 사용자의 팔로우 나라(user_areas)로.
-GET /widget/globe?countries=UA,IR&lang=en      — 지구본 위젯용: 지금 소식이 있는 나라마다 핀 하나.
-POST/DELETE /widget/live-activity/token        — iOS 다이내믹 아일랜드(라이브 액티비티) 푸시 토큰.
+GET /widget/globe?countries=UA,IR&lang=en      - 지구본 위젯용: 지금 소식이 있는 나라마다 핀 하나.
+POST/DELETE /widget/live-activity/token        - iOS 다이내믹 아일랜드(라이브 액티비티) 푸시 토큰.
 
 PRD "데스크톱 위젯·Dynamic Island: 팔로우한 나라 변화와 갱신 시각".
 - 나라마다: 최근 24시간 확인된 변화 수, 가장 최근 변화 한 건(제목·출처 수·확인 여부·시각·링크), 마지막 변화 시각.

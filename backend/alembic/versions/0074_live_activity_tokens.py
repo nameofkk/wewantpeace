@@ -1,4 +1,4 @@
-"""live_activity_tokens — iOS 다이내믹 아일랜드(라이브 액티비티) 푸시 토큰
+"""live_activity_tokens: iOS 다이내믹 아일랜드(라이브 액티비티) 푸시 토큰
 
 user_push_tokens 와 따로 둔다. 기존 푸시가 '사용자당 최신 토큰 하나'를 고르기 때문에
 섞이면 일반 알림이 끊긴다. 자세한 설명은 backend/app/models/live_activity.py.
