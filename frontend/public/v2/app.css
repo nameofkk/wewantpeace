@@ -566,6 +566,12 @@ body.reading .hud{display:none!important}
 .hleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:28px;font-size:13px}
 .hleg a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
 .hleg a:hover{color:var(--ink)}
+.hbiz{margin:10px auto 0;max-width:720px;text-align:center;font-size:12.5px;color:var(--faint)}.hbiz summary{display:inline-flex;align-items:center;min-height:28px;cursor:pointer;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.hbiz p{margin:6px auto 0!important;font-size:12.5px!important;line-height:1.7!important;color:var(--faint)!important;max-width:720px!important}.hbiz .bl{border-bottom:1px dashed var(--line2);color:var(--dim);font-style:italic;white-space:nowrap}
+/* cookie consent for visitors in the EU, UK and Switzerland only: Google Analytics stays off until a yes. Both answers look the same. */
+#ckb{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;width:min(480px,calc(100vw - 24px));padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(8,11,16,.96);box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:14px;line-height:1.45;color:var(--ink)}
+#ckb b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}#ckb p{margin:0;color:var(--dim)}#ckb a{color:var(--ink)}
+#ckb .ckr{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#ckb button{flex:1 1 150px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:rgba(233,238,245,.06);color:var(--ink);font:600 14px var(--ui,inherit);cursor:pointer;white-space:nowrap}#ckb button:hover{background:rgba(233,238,245,.14)}
 .term.m .tfree.acs{display:block;width:100%}
 .term.m .tid{grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;padding:0;margin:0;border:0}
 .term.m .tid .av{grid-row:span 2;width:38px;height:38px;margin:0;font-size:16px}
@@ -594,6 +600,7 @@ body.reading .hud{display:none!important}
 .outs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}
 .outs a span:first-child{min-width:0}
 .outs a span:last-child{color:var(--faint)}
+.tn{display:inline-block;margin-left:6px;font-size:11px;font-weight:400;font-style:normal;letter-spacing:0;color:var(--faint);white-space:nowrap}
 .outs a:hover span:first-child{text-decoration:underline}
 details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .mix{margin:12px 0 0}
@@ -830,6 +837,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .nwho li>span:first-child{flex:0 1 auto}
 .nwho li i{flex:1 1 8px;min-width:8px;border-bottom:1px dotted var(--nr);transform:translateY(-3px)}
 .nwho li .num{flex:none;color:var(--nm)}
+.nwho .tn{color:var(--nm)}
 .nwho p{margin:4px 0 0;font:12.5px/1.35 var(--nsans);color:var(--nm);text-align:left}
 .ncols .njump{font:italic 400 14px/1.35 var(--nhead);color:var(--nd);text-align:left}
 .nside{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--nh)}
@@ -943,6 +951,55 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .shelf.m .iph{font-size:min(8px,calc((100vw - 64px) / 24))}
 .shelf.m .plc{width:100%}
 .shelf.m .dv{width:100%}
+/* the paper rule: pages instead of scrolling inside panels and walls. Keys are small moulded pushbuttons lit from the top left,
+   their faces a little shinier in the middle where thumbs land */
+.pgx{display:none!important}
+.pb.pgd{overflow:hidden!important}
+.wall.m.pgd{overflow:hidden}
+.pn.pgc .flt{display:none}
+.pn.pgnf>.pf:not(.pgf){display:none}
+.pn.pgc>.ph b::after{content:", continued";font-weight:400;color:var(--faint)}
+.pgin{animation:pgIn .24s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
+/* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
+.pgfx>.pf{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px}
+.pgfx>.pf>.pft{flex:1 1 0;min-width:auto}
+.pgfx>.pf>.pgr{order:2;margin:-4px 0 -4px auto}
+.pgr{display:inline-flex;align-items:center;gap:6px;flex:none}
+.pgl{font:500 12px/1 var(--num);color:var(--dim);white-space:nowrap;letter-spacing:0}
+.pgr .pgl{margin-right:3px}
+.pk{position:relative;display:inline-grid;place-items:center;width:30px;height:26px;padding:0;border-radius:5px;border:1px solid rgba(0,0,0,.55);color:var(--ink);cursor:pointer;
+ background:radial-gradient(60% 55% at 52% 48%,rgba(255,255,255,.07),transparent 70%),linear-gradient(180deg,#4a5057,#363b41);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(0,0,0,.25),0 2px 0 rgba(0,0,0,.45),0 3px 4px rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+.pk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pk:not(:disabled):hover{filter:brightness(1.08)}
+.pk:not(:disabled):active{transform:translateY(2px);box-shadow:inset 1px 1px 2px rgba(0,0,0,.45),0 0 0 rgba(0,0,0,0)}
+.pk:disabled{cursor:default;opacity:.38}
+.pk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.board.hw .pk{border-color:rgba(28,33,39,.32);color:#1c2127;
+ background:radial-gradient(55% 50% at 52% 46%,rgba(255,255,255,.9),transparent 72%),linear-gradient(180deg,#fdfcf9,#e4e0d6);
+ box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(28,33,39,.1),0 2px 0 rgba(28,33,39,.22),0 3px 4px rgba(30,24,14,.14)}
+.board.hw .pk:not(:disabled):active{box-shadow:inset 1px 1px 3px rgba(28,33,39,.3),0 0 0 rgba(0,0,0,0)}
+.cons.hw .pk{border-radius:3px;border-color:#16181b;color:#f2f5f8;background:radial-gradient(55% 50% at 52% 46%,rgba(255,255,255,.08),transparent 70%),linear-gradient(180deg,#4c5259,#3a3f45);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 0 #17191c}
+.cons.hw .pgl{color:rgba(242,245,248,.84)}
+.pgw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:2px}
+.pgw[hidden]{display:none}
+.pgw .pk{width:auto;height:42px;min-width:44px;padding:0 13px;display:inline-flex;gap:5px;font:500 13.5px/1 var(--ui)}
+.pgw .pgl{font-size:13px}
+.board.hw .pgw .pgl{color:rgba(28,33,39,.82)}
+.board.m .whead{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 12px}
+.board.m .whead .lamp{grid-column:2;grid-row:1;justify-self:end}
+.board.m .whead .m{grid-column:1/-1;gap:2px 14px;font-size:13px}
+.board.m .whead .m>span:nth-child(3){display:none}
+.shelf.m .plank{display:none}
+/* corrections: the time runs in at the start of its entry, so two entries share a page instead of one */
+.fx{line-height:1.45}.fx time{display:inline;margin-right:7px}
+.ovb.pgd{overflow:hidden!important;display:flex;flex-direction:column}
+.ovb.pgd>.pgw{margin-top:auto;padding-top:14px}
+@media (max-width:899.98px){.ovb.pgd{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+/* method notes flow down newspaper columns instead of a two-cell grid, so the tall severity note leaves no hole beside it and the sheet fits one laptop screen */
+.mth{display:block;columns:3 270px;column-gap:28px}
+.mth>div{break-inside:avoid;margin:0 0 16px}
 /* ===== three walls, three real objects (references: ISS Destiny soft stowage walls and blue handrails,
    Shuttle flight deck gray panels with white legends, bat-handle toggles and red guards, ISS Nomex cargo transfer bags in a rack bay) ===== */
 
