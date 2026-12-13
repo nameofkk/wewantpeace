@@ -205,7 +205,12 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
             "delivered_at": "2026-12-12T08:00:00+00:00",
             "image_time": "2026-12-11T16:06:00+00:00",
             "features": [
-              {"name": "builtUp", "geometry": "point", "url": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR939/AOI01/GRA_PRODUCT/EMSR939_AOI01_GRA_PRODUCT_builtUpP_v1.json"},
+              {
+                "name": "builtUp",
+                "geometry": "point",
+                "url": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR939/AOI01/GRA_PRODUCT/EMSR939_AOI01_GRA_PRODUCT_builtUpP_v1.json",
+                "api": "/layers/damage-maps/EMSR939/features?aoi=1&product=GRA&name=builtUp"
+              },
               {"name": "transportation", "geometry": "line", "url": "..._transportationL_v1.json"},
               {"name": "observedEvent", "geometry": "polygon", "url": "..._observedEventA_v1.json"},
               {"name": "notAnalysed", "geometry": "polygon", "url": "..._notAnalysedA_v1.json"}
@@ -221,10 +226,53 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 
 - `extent` 는 구역 경계(GeoJSON). 확대했을 때 테두리를 그리는 용도.
 - `products[].type`: `FEP` 첫 추정(빠른 대략), `DEL` 피해 범위(물에 잠긴 곳·불탄 곳 등), `GRA` 피해 등급(건물·도로마다 파괴/손상/손상 가능).
-- `features[].url` 은 GeoJSON 파일(경위도, CRS84). Copernicus 저장소가 `Access-Control-Allow-Origin: *` 를 보내서 화면에서 바로 받아도 된다. 크기가 크다(예: 홍수 범위 383개 면, 약 0.8MB). 확대했을 때만 받는 걸 권장.
+- `features[].url` 은 Copernicus 저장소의 원본 GeoJSON 파일(경위도, CRS84)이다. **화면에서는 `features[].api` 를 쓴다.** 우리 사이트의 보안 설정(`frontend/next.config.js` 의 CSP `connect-src`)이 Copernicus 주소로 직접 요청하는 걸 막기 때문이다. `api` 는 우리 서버가 대신 받아서 가볍게 줄여 주는 주소다(아래).
+- 파일이 클 수 있다(예: 홍수 범위 383개 면, 원본 약 0.8MB). 확대했을 때만 받는 걸 권장.
 - 피해 등급 값은 각 Feature의 `properties.damage_gra`: `Destroyed`, `Damaged`, `Possibly damaged`, `No visible damage`, `Not Analysed`.
 - 위성 사진 원본(상용 위성 WorldView, PlanetScope 등)은 넣지 않았다. 벤더 사진이라 Copernicus 약관 밖일 수 있어서다. 벡터 데이터만 준다.
 - 보안상 공개 제한된 활성화(`sensitive`)는 서버에서 뺀다.
+
+### GET /layers/damage-maps/{code}/features
+
+피해 데이터 GeoJSON 하나를 우리 서버가 대신 받아서 준다. 주소는 위 상세 응답의 `features[].api` 를 그대로 쓰면 된다.
+
+| 파라미터 | 뜻 |
+|---|---|
+| `aoi` | 구역 번호(`aois[].number`) |
+| `product` | `FEP`, `DEL`, `GRA` |
+| `name` | `features[].name` (예: `builtUp`, `observedEvent`) |
+
+```json
+{
+  "layer": "damage-maps",
+  "fetched_at": "2026-12-13T02:40:00+00:00",
+  "stale": false,
+  "attribution": { },
+  "data": {
+    "code": "EMSR939",
+    "aoi": 1,
+    "product": "GRA",
+    "name": "builtUp",
+    "geometry": "point",
+    "source_url": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR939/AOI01/GRA_PRODUCT/EMSR939_AOI01_GRA_PRODUCT_builtUpP_v1.json",
+    "credit": "Copernicus Emergency Management Service (© 2026 European Union), EMSR939",
+    "geojson": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {"type": "Point", "coordinates": [-80.40803, -0.60364]},
+          "properties": {"damage_gra": "Damaged", "obj_type": "Residential Buildings"}
+        }
+      ]
+    }
+  }
+}
+```
+
+- 상세 응답에 있는 조합만 받는다(아무 주소나 대신 받아 주는 통로가 되지 않게). 없는 조합이면 `404`.
+- 좌표는 소수 5자리(약 1m)로 줄이고, 속성은 `damage_gra`, `obj_type`, `info`, `event_type`, `obj_desc`, `notation`, `area` 만 남긴다. EMSR939 건물 78개 기준 약 19KB.
+- 원본이 8MB를 넘으면 받지 않는다. 6시간 캐시. 1분에 30번까지.
 
 ---
 
@@ -316,6 +364,72 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 
 ---
 
+## 뉴스 출처 표시 규칙 (GET /sources/terms)
+
+이번에 수집기에 넣은 뉴스 출처 3곳(라디오 파르다, Current Time, Eurasianet)은 레이어가 아니라 기사 목록에 섞여 나온다. 출처마다 "어떻게 보여 줘도 되는지"가 달라서, 서버가 그 표를 내려 준다. 화면과 수집기가 같은 표(`backend/app/services/source_terms.py`)를 본다.
+
+- `GET /sources/terms`: 전체 표
+- `GET /sources/terms/lookup?url=https://www.radiofarda.com/a/...`: 기사 주소 하나에 맞는 규칙. 표에 없으면 `"terms": null`
+
+```json
+{
+  "checked_at": "2026-12-13",
+  "default": {"ko": "표에 없는 출처도 제목, 짧은 발췌, 원문 링크만 보여 준다. ...", "en": "..."},
+  "labels": {
+    "excerpt": {"ko": "발췌", "en": "Excerpt"},
+    "translation": {"ko": "번역 · 원문 {lang}", "en": "Translated from {lang}"}
+  },
+  "sources": [
+    {
+      "id": "rferl",
+      "name": "Radio Free Europe/Radio Liberty",
+      "hosts": ["rferl.org", "radiofarda.com", "currenttime.tv", "svoboda.org", "..."],
+      "terms_url": "https://about.rferl.org/use-our-content/",
+      "credit": "RFE/RL",
+      "label_excerpt": true,
+      "label_translation": true,
+      "link_required": true,
+      "credit_author": false,
+      "photos_allowed": false,
+      "free_text_required": true,
+      "edit_allowed": false,
+      "ads_allowed": false,
+      "ai_training_allowed": false,
+      "max_text_chars": 1200
+    },
+    {
+      "id": "eurasianet",
+      "name": "Eurasianet",
+      "terms_url": "https://eurasianet.org/about/republishing",
+      "license": "CC BY-ND 4.0",
+      "credit": "Eurasianet",
+      "label_excerpt": false,
+      "credit_author": true,
+      "photos_allowed": false,
+      "free_text_required": true,
+      "edit_allowed": false,
+      "max_text_chars": 600
+    }
+  ]
+}
+```
+
+화면에서 지킬 것:
+
+| 규칙 | RFE/RL (파르다·Current Time 등) | Eurasianet |
+|---|---|---|
+| 출처 표기 | `RFE/RL` 또는 채널 이름 | `저자 이름, Eurasianet` (RSS 저자가 있으면 앞에 붙임) |
+| 원문 링크 | 같은 자리에 반드시 | 같은 자리에 반드시 |
+| "발췌" 표시 | 제목·요약 옆에 `발췌` | 필요 없음 |
+| 번역 표시 | 번역해서 보여 주면 `번역 · 원문 페르시아어` 처럼 | 같음 |
+| 기사 사진·영상 | 쓰지 않음 | 쓰지 않음 |
+| 유료 전용 화면 | 제목·요약을 유료 전용 자리에만 두지 않음. 유료 자리에선 출처 이름과 링크만 | 같음 |
+| 원문 문장 고치기 | 안 됨. 우리 요약은 우리 글이라고 따로 표시 | 안 됨 |
+| 광고·홍보물 | 스토어 화면, 마케팅 메일, 광고에 쓰지 않음 | 광고 붙은 페이지에 싣는 건 허용 |
+
+- 기사 사진 허용 목록(`MEDIA_ALLOWED_HOSTS`, PR #16)에는 이 출처들의 주소를 절대 넣지 않는다.
+- 독립 출처 수를 셀 때 RFE/RL 채널 여러 개(Radio Svoboda, Current Time, 파르다 등)는 한 곳으로 센다. 같은 회사라서 서로 다른 출처가 확인해 준 것이 아니기 때문이다.
+
 ## 화면 표시 요구사항 (약관 조건)
 
 | 레이어 | 반드시 지킬 것 |
@@ -336,6 +450,8 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 - Copernicus EMS 인용 방법: https://mapping.emergency.copernicus.eu/about/citation-guidelines/ ("Copernicus Emergency Management Service (© activation_year European Union), Activation ID")
 - UNHCR 데이터 이용 약관: https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets (CC BY 4.0, 표기 "UNHCR Refugee Population Statistics Database", 공유 시 약관 주소 같이)
 - EASA 저작권 안내: https://www.easa.europa.eu/en/copyright-disclaimer ("Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.")
+- RFE/RL 콘텐츠 이용 안내: https://about.rferl.org/use-our-content/ (판매·광고·보증 사용 금지, AI 학습 금지, 발췌·번역 표시와 원문 링크, 사진·영상·음성은 서면 허락 필요)
+- Eurasianet 재게시 안내: https://eurasianet.org/about/republishing (CC BY-ND 4.0, "Author Name, Eurasianet" 표기와 원문 링크, 수정 금지, 사진·영상 금지, 판매 금지지만 광고 붙은 페이지는 허용)
 
 ## 원본 주소 (서버가 부르는 곳, 모두 무료·키 없음)
 

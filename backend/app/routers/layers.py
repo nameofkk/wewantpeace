@@ -1,5 +1,5 @@
 """
-지도 레이어 데이터 API — 야간 조명, 피해 지도, 난민 통계, 분쟁 공역 경고.
+지도 레이어 데이터 API: 야간 조명, 피해 지도, 난민 통계, 분쟁 공역 경고.
 
 명세·표시 요구사항: docs/layers-api.md
 데이터는 원본 공개 API 를 Redis 에 캐시해서 준다(backend/app/services/map_layers.py).
