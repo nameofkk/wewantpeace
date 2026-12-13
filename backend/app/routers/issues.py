@@ -437,7 +437,8 @@ async def get_cluster(
                 old_value=log.old_value,
                 new_value=log.new_value,
                 reason=log.reason,
-                updated_by=log.updated_by,
+                # 공개 응답에 관리자 이메일을 내보내지 않는다 (예전엔 updated_by 에 이메일이 그대로 나갔음)
+                updated_by="admin" if log.reason == "admin_edit" else "system",
                 created_at=log.created_at.isoformat(),
             )
             for log in logs
