@@ -844,7 +844,7 @@ function UpgradeContent() {
                 {[
                   lang === "ko" ? "관심 국가 5개 · 신뢰 알림 · 토픽 필터" : "5 countries · Verified alerts · Topic filter",
                   lang === "ko" ? "AI 영향 분석 · 산업별 리스크 개요" : "AI impact analysis · Sector risk overview",
-                  lang === "ko" ? "Intel 레이어 (위성·GPS·교역)" : "Intel layers (FIRMS·GPS·Trade)",
+                  lang === "ko" ? "Intel 레이어 (위성·인터넷 단절·교역)" : "Intel layers (FIRMS·Outage·Trade)",
                   lang === "ko" ? "KScore 3.0~ · 30일 히스토리" : "KScore 3.0+ · 30-day history",
                 ].map((text, i) => (
                   <div key={i} className="flex items-center gap-2.5">
