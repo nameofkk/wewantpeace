@@ -473,11 +473,15 @@ async def get_cluster_signals(
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid cluster_id")
 
-    from backend.app.models.signal_point import SignalPoint
+    from backend.app.models.signal_point import SignalPoint, ACTIVE_SIGNAL_TYPES
 
+    # GPS 교란·트래픽 이상(약관상 비상업 전용, 2026-12-13 중지)으로 예전에 매칭된 행은 내보내지 않는다
     result = await db.execute(
         select(SignalPoint)
-        .where(SignalPoint.matched_cluster_id == uid)
+        .where(
+            SignalPoint.matched_cluster_id == uid,
+            SignalPoint.signal_type.in_(ACTIVE_SIGNAL_TYPES),
+        )
         .order_by(SignalPoint.observed_at.desc())
         .limit(50)
     )

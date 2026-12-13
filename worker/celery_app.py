@@ -285,16 +285,9 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="*/30"),  # 30분마다 (IODA)
         "options": {"queue": "collect"},
     },
-    "collect-cloudflare-radar": {
-        "task": "worker.tasks.collect_cloudflare_radar",
-        "schedule": crontab(minute="*/30"),  # 30분마다
-        "options": {"queue": "collect"},
-    },
-    "collect-gps-jam": {
-        "task": "worker.tasks.collect_gps_jam",
-        "schedule": crontab(minute="*/30"),  # 30분마다 (실행 8분 소요)
-        "options": {"queue": "collect"},
-    },
+    # Cloudflare Radar(트래픽 이상)·OpenSky(GPS 교란) 수집은 2026-12-13 중지.
+    # 둘 다 약관상 비상업 전용(Cloudflare Radar API 데이터 CC BY-NC 4.0, OpenSky 비영리 연구·교육만)이라
+    # Pro 구독을 파는 이 서비스에선 쓸 수 없다. 상업 이용 계약 없이 다시 넣지 말 것.
     "collect-ucdp": {
         "task": "worker.tasks.collect_ucdp",
         "schedule": crontab(minute=0, hour=6),  # 매일 06:00 UTC
