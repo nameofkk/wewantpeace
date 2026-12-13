@@ -12,6 +12,10 @@ import { useAppStore } from "@/lib/store";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
+import { withAlerts } from "@/lib/v2/alerts";
+import { loadWar } from "@/lib/v2/war";
+import { emptyLayers, loadLayers } from "@/lib/v2/layers";
+import { startLive } from "@/lib/v2/live";
 
 declare global {
   interface Window {
@@ -69,7 +73,12 @@ export function V2App() {
 
   useEffect(() => {
     // 시안 스크립트는 페이지당 한 번만 시작할 수 있다 (전역 이벤트·렌더 루프를 붙인다)
-    if (window.__wwpStarted) return;
+    if (window.__wwpStarted) {
+      // 다른 화면에 갔다 돌아온 경우: 실시간 반영만 다시 켠다
+      if (window.__live) return startLive(lang);
+      return;
+    }
+    let stopLive: (() => void) | null = null;
     let cancelled = false;
     (async () => {
       try {
@@ -85,22 +94,27 @@ export function V2App() {
           await loadScript(`/v2/app.js?v=${V}`);
         })();
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
+        const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
+        const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
         const [data] = await Promise.all([loadBrief(lang), libs]);
         const img = await earth;
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
-        window.WWP = data;
+        // 레이어는 브리핑이 다 온 뒤 4초까지만 더 기다린다. 늦으면 빈 레이어로 시작(견본 숫자를 오늘 것처럼 보이지 않게)
+        const lay = await Promise.race([layers, new Promise<ReturnType<typeof emptyLayers>>((r) => setTimeout(() => r(emptyLayers()), 4000))]);
+        window.WWP = Object.assign(data, { war: await war, layers: lay });
         window.WWPH = {
           og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
           ph: (s) => photos.get(s.id) || "",
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
-        window.WWP_API = WWP_API;
+        window.WWP_API = withAlerts(WWP_API); // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts)
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
         setPhase("ready");
+        stopLive = startLive(lang); // 실시간 반영 (lib/v2/live.ts)
       } catch (e) {
         console.error("[v2]", e);
         if (!cancelled) setPhase("error");
@@ -108,6 +122,7 @@ export function V2App() {
     })();
     return () => {
       cancelled = true;
+      stopLive?.();
     };
   }, [lang, attempt]);
 

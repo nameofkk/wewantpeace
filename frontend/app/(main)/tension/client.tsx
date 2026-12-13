@@ -88,7 +88,6 @@ function scoreArcColor(score: number): string {
 }
 
 function TensionGauge({ score, level, lang }: { score: number; level: 0 | 1 | 2 | 3 | 4; lang: Lang }) {
-  const info = TENSION_LEVELS[level];
   const radius = 60;
   const circumference = Math.PI * radius;
   const targetOffset = circumference - (score / 100) * circumference;
@@ -99,22 +98,6 @@ function TensionGauge({ score, level, lang }: { score: number; level: 0 | 1 | 2 
     const timer = setTimeout(() => setAnimOffset(targetOffset), 120);
     return () => clearTimeout(timer);
   }, [targetOffset]);
-
-  const [displayScore, setDisplayScore] = useState(0);
-  useEffect(() => {
-    const end = Math.round(score);
-    const duration = 900;
-    let raf: number;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - (1 - p) ** 3;
-      setDisplayScore(Math.round(eased * end));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    const timer = setTimeout(() => { raf = requestAnimationFrame(tick); }, 180);
-    return () => { clearTimeout(timer); cancelAnimationFrame(raf); };
-  }, [score]);
 
   return (
     <div className="relative flex items-center justify-center">
@@ -138,12 +121,8 @@ function TensionGauge({ score, level, lang }: { score: number; level: 0 | 1 | 2 
         />
       </svg>
       <div className="absolute bottom-1 flex flex-col items-center">
-        <span className="text-2xl font-bold tabular-nums" style={{ color: arcColor }}>
-          {displayScore}
-        </span>
-        <span className="text-[9px] text-muted-foreground -mt-0.5">{t(lang, "tension_score_label")}</span>
-        <span className="flex items-center gap-1 mt-0.5">
-          <span className={cn("text-xs font-medium badge-pop", info.color)}>{getTensionLevelLabel(level, lang)}</span>
+        <span className="flex items-center gap-1">
+          <span className="text-xl font-bold badge-pop" style={{ color: arcColor }}>{getTensionLevelLabel(level, lang)}</span>
           <InfoTooltip
             direction="up"
             text={t(lang, "tension_gauge_tooltip")}
@@ -194,7 +173,6 @@ function ScoreBreakdown({ event_score, accel_score, spillover_score, lang }: {
               style={{ width: filled ? `${Math.min(value, 100)}%` : '0%' }}
             />
           </div>
-          <span className="text-[10px] text-muted-foreground w-8 text-right">{value.toFixed(0)}</span>
           <span className="text-[10px] text-muted-foreground w-6">{weight}</span>
         </div>
       ))}
@@ -373,7 +351,9 @@ const TensionCard = memo(function TensionCard({ data, userPlan, index, lang }: {
                   ? "bg-red-500/15 text-red-400"
                   : "bg-emerald-500/15 text-emerald-400"
               )}>
-                {data.delta_24h > 0 ? "▲" : "▼"}{Math.abs(data.delta_24h).toFixed(1)}
+                {data.delta_24h > 0
+                  ? (lang === "ko" ? "▲ 오름" : "▲ Rising")
+                  : (lang === "ko" ? "▼ 내림" : "▼ Easing")}
               </span>
             )}
             {isCritical && (
@@ -789,9 +769,6 @@ export default function TensionPage() {
                         <span key={`${rep}-${item.country_code}`} className="inline-flex items-center gap-1 text-[10px] tabular-nums whitespace-nowrap leading-none">
                           <span className="leading-none">{getFlag(item.country_code)}</span>
                           <span className="font-medium text-muted-foreground leading-none">{item.country_code}</span>
-                          <span className={cn("font-bold leading-none", isUp ? "text-red-400" : "text-emerald-400")}>
-                            {isUp ? "+" : ""}{delta.toFixed(1)}
-                          </span>
                           <span className={cn("text-[9px] leading-none", isUp ? "text-red-400" : "text-emerald-400")}>
                             {isUp ? "▲" : "▼"}
                           </span>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search, ArrowLeft, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { useAppStore } from "@/lib/store";
 import { useSearchIssues, type SearchResult } from "@/lib/api";
 import { useDebounce } from "@/lib/hooks/useDebounce";
@@ -155,7 +156,7 @@ function SearchResultCard({ item, lang }: { item: SearchResult; lang: "ko" | "en
             <span className="text-sm">{emoji}</span>
             {flag && <span className="text-sm">{flag}</span>}
             <span className={cn("px-1.5 py-0.5 text-[10px] font-medium rounded-md", sevBg)}>
-              {item.severity}
+              {severityWord(item.severity, lang, item.topic)}
             </span>
           </div>
           <p className="text-sm font-medium leading-snug line-clamp-2">{title}</p>

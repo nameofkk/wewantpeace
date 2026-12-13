@@ -172,16 +172,17 @@ async def test_fast_lane_queues_to_subscribers(db, redis_mock):
 
 
 @pytest.mark.asyncio
-async def test_v7_fast_alert_all_active_subscribers(db, redis_mock):
-    """v7: Fast alert는 notify_fast 필드 무관하게 관심국가 모든 활성 구독자 대상."""
-    await _make_user_with_area(db, "UA", notify_fast=False)
+async def test_fast_alert_only_opted_in_subscribers(db, redis_mock):
+    """피벗: Fast alert 는 신속 알림을 직접 켠(notify_fast=True) 구독자만 받는다."""
+    _, _, off_token = await _make_user_with_area(db, "MD", notify_fast=False)
+    _, _, on_token = await _make_user_with_area(db, "MD", notify_fast=True)
 
-    # alert_kind="fast"로 조회하면 notify_fast=False도 포함됨 (v7 정책)
     target = await _get_target_tokens_by_platform(
-        "UA", notify_fast=False, kscore=10.0, cluster_topic=None, db=db, alert_kind="fast",
+        "MD", notify_fast=True, kscore=10.0, cluster_topic=None, db=db, alert_kind="fast",
     )
-    assert isinstance(target.tokens, list)
-    assert len(target.tokens) >= 1
+    got = {t.fcm_token for t in target.tokens}
+    assert on_token.fcm_token in got
+    assert off_token.fcm_token not in got
 
 
 @pytest.mark.asyncio
@@ -294,16 +295,16 @@ class TestV7AlertKinds:
 
 
 @pytest.mark.asyncio
-async def test_v7_fast_alert_all_plans(db, redis_mock):
-    """v7: Fast alert → 모든 플랜의 관심국가 구독자 대상."""
-    # Free 유저도 Fast alert 대상
-    _, _, token = await _make_user_with_area(db, "UA", notify_fast=False, notify_verified=False)
+async def test_fast_alert_all_plans_when_opted_in(db, redis_mock):
+    """Fast alert 는 플랜과 상관없이, 직접 켰다면 Free 도 받는다."""
+    user, _, token = await _make_user_with_area(db, "MK", notify_fast=True, notify_verified=False)
+    user.plan = "free"
+    await db.flush()
 
     target = await _get_target_tokens_by_platform(
-        "UA", notify_fast=True, kscore=10.0, cluster_topic=None, db=db, alert_kind="fast",
+        "MK", notify_fast=True, kscore=10.0, cluster_topic=None, db=db, alert_kind="fast",
     )
-    # Free 유저도 fast alert에는 포함됨 (notify_fast 무관)
-    assert len(target.tokens) >= 0  # DB fixture에 따라 다름
+    assert token.fcm_token in {t.fcm_token for t in target.tokens}
 
 
 @pytest.mark.asyncio

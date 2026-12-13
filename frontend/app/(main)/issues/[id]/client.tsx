@@ -23,6 +23,7 @@ import { KScoreBar } from "@/components/issue/KScoreBar";
 import { ShareButton } from "@/components/issue/ShareButton";
 import { useAppStore } from "@/lib/store";
 import { t, type Lang } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { getCountryName } from "@/lib/countries";
 
 function isNew(isoString: string): boolean {
@@ -407,7 +408,7 @@ export default function IssueDetailClient({ initialData, id: propId }: Props) {
 
           <div className="grid grid-cols-3 text-center mb-4" style={{ gap: "var(--gap-card)" }}>
             <div className="rounded-lg bg-secondary p-1.5 sm:p-2">
-              <p className="font-bold" style={{ fontSize: "var(--text-score-md)" }}>{issue.severity}</p>
+              <p className="font-bold whitespace-nowrap" style={{ fontSize: "var(--text-score-md)" }}>{severityWord(issue.severity, lang, issue.topic)}</p>
               <p className="text-[10px] text-muted-foreground">{t(lang, "issue_stat_severity")}</p>
             </div>
             <div className="rounded-lg bg-secondary p-1.5 sm:p-2">
@@ -581,7 +582,7 @@ export default function IssueDetailClient({ initialData, id: propId }: Props) {
                           event.severity >= 20 ? "bg-amber-500/20 text-amber-600 dark:text-amber-300" :
                           "bg-green-600/20 text-green-700 dark:text-green-400"
                         )}>
-                          {t(lang, "issue_severity_badge", { n: event.severity })}
+                          {severityWord(event.severity, lang, event.topic)}
                         </span>
                         <span className="text-[10px] text-muted-foreground/60">·</span>
                         <span className="text-[10px] text-muted-foreground">

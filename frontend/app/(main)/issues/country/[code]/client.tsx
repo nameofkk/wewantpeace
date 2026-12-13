@@ -8,6 +8,7 @@ import { COUNTRY_MAP, getCountryName } from "@/lib/countries";
 import { cn, stripTitlePrefix, isJunkTitle, buildSmartTitle } from "@/lib/utils";
 import { useAppStore } from "@/lib/store";
 import { t, getTensionLevelLabel } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { API_BASE, useCountryUcdpContext } from "@/lib/api";
 import { TensionHistoryChart } from "@/components/tension/TensionHistoryChart";
 import { ShareButton } from "@/components/issue/ShareButton";
@@ -135,7 +136,6 @@ export default function CountryIssuesPage() {
               </h2>
             </div>
             <div className="flex items-baseline gap-3 mb-3">
-              <span className="text-3xl font-bold tabular-nums">{tensionData.raw_score.toFixed(1)}</span>
               <span className={cn(
                 "rounded-full px-2.5 py-1 text-xs font-medium",
                 TENSION_BG[tensionData.tension_level] ?? TENSION_BG[0],
@@ -266,7 +266,7 @@ export default function CountryIssuesPage() {
                     {clusterTitle}
                   </h3>
                   <div className="flex items-center gap-3 mt-2 text-[11px] text-muted-foreground">
-                    <span>{t(lang, "country_stat_severity")} <span className="font-medium" style={{ color }}>{cluster.severity}</span></span>
+                    <span>{t(lang, "country_stat_severity")} <span className="font-medium" style={{ color }}>{severityWord(cluster.severity, lang, cluster.topic)}</span></span>
                     <span>{t(lang, "country_stat_events")} {cluster.event_count}</span>
                     <span>KScore {cluster.kscore.toFixed(1)}</span>
                     <span className="ml-auto">{formatTime(cluster.last_event_at)}</span>

@@ -38,7 +38,15 @@ class AreaCreate(BaseModel):
     country_code: Optional[str] = None
     label: Optional[str] = None
     notify_verified: bool = True
-    notify_fast: bool = True  # v7: 모든 플랜에서 기본 활성화
+    # 신속 알림(독립 매체 3곳 확인 전)은 틀릴 수 있어 직접 켠 사람에게만 (피벗 /v2 콘솔: 덮개를 올려야 켜짐)
+    notify_fast: bool = False
+
+
+class AreaPatch(BaseModel):
+    """관심 지역 수정: 보낸 값만 바꾼다 (예전에는 AreaCreate 를 써서 빠진 값이 기본값으로 덮였다)."""
+    notify_verified: Optional[bool] = None
+    notify_fast: Optional[bool] = None
+    label: Optional[str] = None
 
 
 class AreaOut(BaseModel):
@@ -316,7 +324,7 @@ async def create_area(
 @router.patch("/areas/{area_id}", response_model=AreaOut)
 async def update_area(
     area_id: int,
-    body: AreaCreate,
+    body: AreaPatch,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -424,12 +432,8 @@ async def update_preferences(
         min_allowed = 4.0 if plan_lower == "free" else (1.5 if plan_lower == "pro_plus" else 3.0)
         pref.min_kscore = max(min_allowed, min(body.min_kscore, 10.0))
     if body.topics is not None:
-        # 토픽 필터는 Pro 이상만 허용
-        if body.topics and _PLAN_ORDER.get(current_user.plan.lower(), 0) < _PLAN_ORDER.get("pro", 1):
-            raise HTTPException(
-                status_code=403,
-                detail="토픽 필터 기능은 Pro 이상 플랜에서 사용할 수 있습니다.",
-            )
+        # 주제 숨기기는 모든 플랜 (피벗 PRD "특정 주제 한 번에 숨기기", /v2 콘솔 Hide topics 는 Free 포함).
+        # 지역·주제·출처 수를 함께 거는 "내 알림 규칙"이 Pro 기능이다.
         pref.topics = body.topics
     if body.timezone is not None:
         from zoneinfo import available_timezones
