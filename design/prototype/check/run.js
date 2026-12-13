@@ -5,13 +5,19 @@
 //       L10N=ko node design/prototype/check/run.js ko-after     (한국어 사전으로 열어 검사)
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
+// 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
+// 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 보고, 웹 결제 구독자의 삭제 1단계도 봅니다.
+// 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
+//   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
 // 문제 종류:
 //   cut / ellipsis  글자가 자기 칸에서 잘림        clipped   부모 칸 밖으로 나가 가려짐
 //   wrap            짧은 라벨·버튼·제목이 두 줄로    narrow    칸이 좁아 한 줄에 단어 한두 개씩 쌓임
 //   hscroll         옆으로 스크롤이 생김           offscreen 화면 밖으로 나감
 //   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
+//   leafcut         (pages) 장 경계에 걸려 글이 반쯤 잘리거나 어느 장에도 안 나옴
+//   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
 // 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
 const { chromium } = require('playwright');
@@ -20,12 +26,14 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'window,board,console,shelf,list,plans,method,signup').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth' };
+const views = (process.argv[4] || 'window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
+const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api').split(',');
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 // 언어 사전: L10N=ko 로 돌리면 그 언어로 열어 검사합니다 (기본은 영어 원문)
 fs.cpSync(path.join(ROOT_DIR, 'design/prototype/i18n'), path.join(site, 'i18n'), { recursive: true });
@@ -43,14 +51,16 @@ fs.mkdirSync(OUT, { recursive: true });
     const [w, h, mob] = SIZES[sz];
     const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
+    const iv = views.filter(v => v !== 'pages');
+    if (iv.length) {
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
     await p.goto('file://' + site + '/index.html' + Q + '#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
-    for (const v of views) {
-      await p.evaluate(v => { location.hash = v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
+    for (const v of iv) {
+      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
@@ -65,6 +75,23 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
       }
       // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      // 지도 레이어: 조작판 서랍을 열고 6개 층을 모두 켠 상태, 거기에 Conflict 를 켠 상태, (휴대폰·태블릿) 조작판을 내려 넣은 상태
+      if (v === 'layers') {
+        const shot = async (name, sel, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), sel)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(2300);
+        await p.evaluate(() => { document.querySelector('#layBtn').click(); document.querySelectorAll('#layBk .lpb').forEach(b => b.click()) });
+        await shot('layers', '#hudT,#tabs,.top,#layCred', 1500);
+        await p.evaluate(() => document.querySelector('#warBtn').click());
+        await shot('layers-war', '#hudT,#tabs,.top,#layCred', 1200);
+        await p.evaluate(() => { document.querySelector('#warBtn').click(); const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click() });
+        await shot('layers-stow', '#tabs,.top,#layCred,#hudPull', 1200);
+        await p.evaluate(() => { const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click(); document.querySelectorAll('#layBk .lpb[aria-pressed=true]').forEach(b => b.click()) });
+        await p.waitForTimeout(600);
+      }
       if (v === 'signup') {
         const snap = async (name, ms) => {
           await p.waitForTimeout(ms);
@@ -86,6 +113,47 @@ fs.mkdirSync(OUT, { recursive: true });
         await snap('login-reset', 1000);
         await act(() => { document.querySelector('#tEmail').value = 'mina.park@example.com'; document.querySelector('#tReset [type=submit]').click() });
         await snap('login-sent', 1500);
+      }
+      // 계정: 삭제 1단계(지워지는 것·남는 것·스토어 구독 안내) → 2단계(비밀번호 다시 확인) → 삭제 완료
+      if (v === 'account') {
+        const snap = async (name, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), ROOT.account)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => document.querySelector('#wAuth [data-adel]').click());
+        await snap('account-del1', 900);
+        await p.evaluate(() => document.querySelector('#wAuth [data-anext]').click());
+        await snap('account-del2', 900);
+        await p.evaluate(() => { document.querySelector('#dPw').value = 'correct horse'; document.querySelector('#dOk').checked = true; document.querySelector('#tDel [type=submit]').click() });
+        await snap('account-gone', 1800);
+        // 웹 결제(Dodo) 구독자: 계정과 함께 플랜이 해지된다는 안내가 나오는 1단계
+        await p.evaluate(() => { window.__au.sign('pro', 'web'); location.hash = 'window' }); await p.waitForTimeout(1500);
+        await p.evaluate(() => { location.hash = 'account' }); await p.waitForTimeout(3000);
+        await p.evaluate(() => document.querySelector('#wAuth [data-adel]').click());
+        await snap('account-del1-web', 900);
+      }
+    }
+    }
+    // 남는 페이지: 화면마다, 장이 여러 장이면 장마다
+    if (views.includes('pages')) {
+      if (!iv.length) await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+      await p.goto('file://' + site + '/pages.html#' + PAGES[0]); await p.waitForTimeout(1500);
+      // 넘김 애니메이션 겹·손, 시안 검토용 상태 버튼(배포 안 함)은 빼고 봅니다
+      await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
+      for (const r of PAGES) {
+        await p.evaluate(r => { location.hash = r }, r); await p.waitForTimeout(600);
+        const n = await p.evaluate(() => { const i = window.__pg.leaves(); return i.on ? i.n : 1 });
+        for (let k = 0; k < n; k++) {
+          if (n > 1) { await p.evaluate(k => window.__pg.go(k), k); await p.waitForTimeout(250) }
+          const key = sz + ' pages:' + (r || 'index') + (n > 1 ? ' ' + (k + 1) + '/' + n : '');
+          const res = await p.evaluate(() => window.__fit('.bar,#pg,.pnav'));
+          const lc = k ? [] : await p.evaluate(() => (window.__pg.audit() || []).map(x => ({ kind: 'leafcut', el: 'leaf ' + x.k, text: x.text })));
+          const vs = await p.evaluate(() => { const o = document.documentElement.scrollHeight - innerHeight; return o > 2 ? [{ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + o + 'px' }] : [] });
+          rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(lc, vs);
+          rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
+          if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
+        }
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;
