@@ -126,6 +126,15 @@ IMPORTANT: Severity reflects DIRECT REAL-WORLD IMPACT of the specific event desc
 - "Analysis: Will the war escalate?" → conflict, 35
 - "BTS concert boosts tourism" → unknown, 0
 
+## Harm (1-4), separate from severity:
+Report what physically happened in THIS event, using only facts stated in the article. Do not raise it for the
+region's general danger, for threats, or for the media environment.
+- 1: No one hurt, nothing damaged (statements, threats, sanctions, talks, drills, peaceful protests, warnings, analysis)
+- 2: Damage, disruption or injuries, but no confirmed deaths (property destroyed, people injured, services cut, evacuations)
+- 3: Deaths confirmed (1 to 9 people killed)
+- 4: 10 or more deaths, or a country-wide emergency (nationwide state of emergency, nationwide blackout, full-scale invasion)
+Unknown topic articles: 1.
+
 ## Sub-topic (optional refinement):
 For "conflict": nk_provocation | military_exercise | geopolitical_response | active_combat | arms_transfer | general
 For "sanctions": oil_energy | trade_tariff | general
@@ -154,7 +163,7 @@ For all other topics: general
 - Never leave this field empty.
 
 CRITICAL: Respond with ONLY a valid JSON object. No explanation, no markdown, no extra text.
-Format: {"topic": "...", "sub_topic": "...", "severity": N, "country_code": "XX" or null, "title_ko": "...", "body_ko": "..."}"""
+Format: {"topic": "...", "sub_topic": "...", "severity": N, "harm": N, "country_code": "XX" or null, "title_ko": "...", "body_ko": "..."}"""
 
 
 _VALID_SUB_TOPICS: dict[str, frozenset[str]] = {
@@ -176,7 +185,7 @@ let one article's content influence another's classification.
 CRITICAL: Respond with ONLY a valid JSON object (no explanation, no markdown, no
 extra text) containing a "results" array with EXACTLY one entry per input article,
 in the SAME ORDER as the input.
-Format: {"results": [{"topic": "...", "sub_topic": "...", "severity": N, "country_code": "XX" or null, "title_ko": "...", "body_ko": "..."}, ...]}"""
+Format: {"results": [{"topic": "...", "sub_topic": "...", "severity": N, "harm": N, "country_code": "XX" or null, "title_ko": "...", "body_ko": "..."}, ...]}"""
 
 
 _MALFORMED_UNICODE_ESCAPE_RE = re.compile(r"\\u([0-9a-fA-F]{1,3})(?![0-9a-fA-F])")
@@ -194,10 +203,10 @@ def _has_malformed_unicode_escape(raw: str) -> bool:
     return bool(_MALFORMED_UNICODE_ESCAPE_RE.search(raw))
 
 
-def _parse_classify_entry(data: object) -> Optional[tuple[str, str, int, Optional[str], Optional[str], Optional[str]]]:
+def _parse_classify_entry(data: object) -> Optional[tuple[str, str, int, Optional[str], Optional[str], Optional[str], Optional[int]]]:
     """AI 분류 응답 1건을 검증·정규화. 단건/배치 호출이 공유.
 
-    Returns: (topic, sub_topic, severity, country_code, title_ko, body_ko) 또는
+    Returns: (topic, sub_topic, severity, country_code, title_ko, body_ko, harm) 또는
     유효성 검증 실패 시 None.
     """
     if not isinstance(data, dict):
@@ -240,10 +249,16 @@ def _parse_classify_entry(data: object) -> Optional[tuple[str, str, int, Optiona
     else:
         ai_body_ko = None
 
-    return topic, sub_topic, severity, ai_country, ai_title_ko, ai_body_ko
+    # 피해 단계 1~4 (화면 정의). 빠지거나 이상하면 None → 화면은 severity 로 어림한다(services/severity_level.py)
+    harm = data.get("harm")
+    harm = int(harm) if isinstance(harm, (int, float)) and not isinstance(harm, bool) and 1 <= harm <= 4 else None
+    if topic == "unknown":
+        harm = 1
+
+    return topic, sub_topic, severity, ai_country, ai_title_ko, ai_body_ko, harm
 
 
-def _classify_with_ai(title: str, body: str) -> Optional[tuple[str, str, int, Optional[str], Optional[str], Optional[str]]]:
+def _classify_with_ai(title: str, body: str) -> Optional[tuple]:
     """
     Groq/Gemini/OpenAI로 토픽 + sub_topic + severity + country_code + title_ko
     + body_ko 분류.
@@ -257,8 +272,8 @@ def _classify_with_ai(title: str, body: str) -> Optional[tuple[str, str, int, Op
     이유로 추가(2026-09-16) — 구글 번역은 실패 시에만 쓰는 최후 폴백으로 격하.
 
     Returns:
-        (topic, sub_topic, severity, country_code, title_ko, body_ko) 또는
-        실패 시 None
+        (topic, sub_topic, severity, country_code, title_ko, body_ko, harm) 또는
+        실패 시 None. 배포 전에 캐시된 값은 harm 없이 6개일 수 있다.
     """
     # 빈 입력 방어
     if not title and not body:
@@ -2024,6 +2039,8 @@ class NormalizeResult:
     geo_method: str  # keyword | none
     event_time: datetime
     image_url: Optional[str] = None
+    # 피해 단계 1~4 (AI 가 화면 정의대로 매김). 규칙 폴백·옛 캐시면 None
+    harm_level: Optional[int] = None
 
 
 # ── 내부 함수들 ──────────────────────────────────────────────────────────────
@@ -3100,17 +3117,20 @@ def normalize(
         logger.info("엔터테인먼트 노이즈 감지(AI 호출 스킵) → unknown/sev=0 (제목: %s)", title[:60])
         topic, sub_topic, severity = "unknown", "general", 0
         ai_country_code, ai_title_ko, ai_body_ko = None, None, None
+        harm_level = 1
     else:
         # AI 우선 분류 (토픽 + severity + 한국어 제목/본문요약 동시), 실패 시 기존 규칙 폴백
         ai_result = _classify_with_ai(title, text_for_analysis)
 
         if ai_result is not None:
-            topic, sub_topic, severity, ai_country_code, ai_title_ko, ai_body_ko = ai_result
+            topic, sub_topic, severity, ai_country_code, ai_title_ko, ai_body_ko, *_rest = ai_result
+            harm_level = _rest[0] if _rest else None  # 배포 전 캐시(6개짜리)면 없음
             logger.debug("AI 분류: topic=%s, sub=%s, severity=%d, country=%s (제목: %s)", topic, sub_topic, severity, ai_country_code, title[:60])
         else:
             ai_country_code = None
             ai_title_ko = None
             ai_body_ko = None
+            harm_level = None  # 규칙 폴백은 피해 단계를 모른다 → 화면이 severity 로 어림
             # 폴백: 기존 키워드 기반 분류
             topic = _classify_topic(text_for_analysis)
             if topic == "unknown" and lang not in ("en", "unknown"):
@@ -3192,4 +3212,5 @@ def normalize(
         geo_method=geo_method,
         event_time=published_at if published_at is not None else collected_at,
         image_url=image_url,
+        harm_level=harm_level,
     )

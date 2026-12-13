@@ -45,6 +45,8 @@ interface ClusterOut {
   lon: number | null;
   country_code: string | null;
   severity: number;
+  /** 피해 단계 1~4 (서버 services/severity_level.py) */
+  level?: number;
   is_verified: boolean;
   /** PR #20 판정. hide = 사건이 아닌 기사(개인 비극·정책 논평·오락), unverified = 근거가 약함. #20 배포 전엔 없음 */
   cause_status?: "show" | "unverified" | "hide" | null;
@@ -173,8 +175,10 @@ const TOPIC_REASON: Record<string, L10n> = {
 };
 
 function sevOf(c: ClusterOut, lang: Lang): { l: number; r: string } {
+  // 서버가 준 피해 단계(AI 가 화면 정의대로 매김). 예전 서버면 점수로 어림.
   const calm = c.topic === "sanctions" || c.topic === "diplomacy";
-  const l = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
+  const guess = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
+  const l = c.level && c.level >= 1 && c.level <= 4 ? c.level : guess;
   const r = pick(TOPIC_REASON[c.topic] ?? TXT.reason, lang);
   return { l, r };
 }

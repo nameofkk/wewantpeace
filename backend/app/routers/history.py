@@ -85,7 +85,7 @@ def story_out(a: StoryArchive) -> HistoryStory:
         lat=point.lat,
         lon=point.lon,
         location_precision_km=point.precision_km,
-        level=a.harm_level or level_of(a),
+        level=level_of(a),
         is_verified=bool(a.is_verified),
         independent_sources=a.independent_sources or 0,
         outlets=[OutletOut(**o) for o in (a.outlets or []) if isinstance(o, dict) and o.get("name")],

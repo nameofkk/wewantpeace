@@ -1153,6 +1153,7 @@ def process_raw_event(self, raw_event_id: str):
                     geohash5=norm.geohash5,
                     country_code=norm.country_code,
                     severity=norm.severity,
+                    harm_level=getattr(norm, "harm_level", None),
                     source_tier=norm.source_tier,
                     confidence=norm.confidence,
                     dedup_key=norm.dedup_key,

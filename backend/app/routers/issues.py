@@ -24,6 +24,7 @@ from backend.app.models.source_channel import SourceChannel
 from backend.app.models.cluster_change_log import ClusterChangeLog
 from backend.app.services.geo_safety import blur_point
 from backend.app.services.cause_relevance import assess_cluster
+from backend.app.services.severity_level import level_of
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -44,6 +45,8 @@ class ClusterOut(BaseModel):
     cause_status: Optional[str] = None
     country_code: Optional[str]
     severity: int
+    # 피해 단계 1~4 (화면 정의). AI 가 매긴 harm_level, 없으면 severity 로 어림 (services/severity_level.py)
+    level: int = 1
     confidence: float
     event_count: int
     is_spike: bool = False  # v7: deprecated, always False
@@ -125,6 +128,7 @@ def _cluster_to_out(c: IssueCluster) -> ClusterOut:
         cause_status=assess_cluster(c).status,
         country_code=c.country_code,
         severity=c.severity,
+        level=level_of(c),
         confidence=round(c.confidence, 3),
         event_count=c.event_count,
         is_spike=False,  # v7: deprecated
