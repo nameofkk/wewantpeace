@@ -21,6 +21,7 @@ declare global {
     __WWP_FONTS?: string[];
     __wwpStarted?: boolean;
     WWP_API?: V2Api;
+    WWPSound?: { bindCabin: (root?: Document | HTMLElement) => void };
   }
 }
 
@@ -94,6 +95,10 @@ export function V2App() {
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
         setPhase("ready");
+        // 캐빈 소리(효과음·배경음·기계음): 기본은 꺼짐, 사용자가 켜야 난다. 못 불러와도 화면에는 영향 없음
+        loadScript(`/v2/sound/sound.js?v=${V}`)
+          .then(() => window.WWPSound?.bindCabin())
+          .catch(() => {});
       } catch (e) {
         console.error("[v2]", e);
         if (!cancelled) setPhase("error");

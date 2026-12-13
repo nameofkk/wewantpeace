@@ -1,0 +1,282 @@
+[
+ {
+  "id": "91512",
+  "title": "switch_01.aif",
+  "author": "tim.kahn",
+  "url": "https://freesound.org/people/tim.kahn/sounds/91512/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "desc": "Toggling on and off a small metal switch. Recorded with AT4021s into a Modified Marantz PMD661.",
+  "used": [
+   "toggle_on: at 1.92 s, at 4.30 s, at 5.88 s",
+   "toggle_off: at 4.83 s, at 7.04 s, at 9.41 s"
+  ]
+ },
+ {
+  "id": "418329",
+  "title": "detonator switching",
+  "author": "cambrianman",
+  "url": "https://freesound.org/people/cambrianman/sounds/418329/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Recording of one of those toggle switches with the red safety covers. First the cover clicks open, then the switch is flipped.",
+  "used": [
+   "guard_lift: at 3.23 s"
+  ]
+ },
+ {
+  "id": "278205",
+  "title": "Switch Flip #1",
+  "author": "IanStarGem",
+  "url": "https://freesound.org/people/IanStarGem/sounds/278205/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Switch Flip #1. Modify/use however you want. Recorded with a ZOOM H4n using built-in stereo mics. Edited & processed with FL Studio 11 & Edison. Recorded at an inactive Ski-Lift. Technically the original sound was not a switch, it was a rain-proof cover on a power outlet. If you use this in anything",
+  "used": [
+   "guard_close: at 0.00 s"
+  ]
+ },
+ {
+  "id": "348239",
+  "title": "MECH-KEYBOARD-01.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/people/newagesoup/sounds/348239/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "06.22.16: A keystroke from my Razer Blackwidow (2013)",
+  "used": [
+   "key: 0.00-0.26 s"
+  ]
+ },
+ {
+  "id": "348238",
+  "title": "MECH-KEYBOARD-02.wav",
+  "author": "newagesoup",
+  "url": "https://freesound.org/people/newagesoup/sounds/348238/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "06.22.16: A keystroke from my Razer Blackwidow (2013)",
+  "used": [
+   "key: 0.00-0.26 s"
+  ]
+ },
+ {
+  "id": "403247",
+  "title": "Tape Deck Buttons and Switches",
+  "author": "Nekkowe",
+  "url": "https://freesound.org/people/Nekkowe/sounds/403247/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Soft and hard button presses and switch flicks. Recorded from a Sony CFD-9 Radio/Cassette Player.",
+  "used": [
+   "pushbtn: at 2.83 s, at 13.15 s, at 4.14 s"
+  ]
+ },
+ {
+  "id": "275958",
+  "title": "4-position-rotating-switch.flac",
+  "author": "copyc4t",
+  "url": "https://freesound.org/people/copyc4t/sounds/275958/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "desc": "Switching a knob back and forth across its 4 positions, dry recording, close mic. The metallic box hosting the knob provides the body of the timbre.",
+  "used": [
+   "detent: at 2.52 s, at 9.04 s, at 10.06 s"
+  ]
+ },
+ {
+  "id": "194882",
+  "title": "Mechanism Stuck.flac",
+  "author": "qubodup",
+  "url": "https://freesound.org/people/qubodup/sounds/194882/",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "desc": "A mechanism is stuck in a film or game. You just have to crank it harder! Recorded with Zoom H2. Edited with Audacity. This is not a public domain sound! This sound requires attribution! If you can not give attribution, Contact me ! You are required to give attribution in the form of: [insert sound ",
+  "used": [
+   "thunk: at 3.54 s, at 1.01 s, at 5.83 s"
+  ]
+ },
+ {
+  "id": "724283",
+  "title": "FADERS MIX",
+  "author": "byronabadia",
+  "url": "https://freesound.org/people/byronabadia/sounds/724283/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "desc": "Sony PCM D100 Editado en RX 10 Izotope Grabado en España en el año 2023.",
+  "used": [
+   "fader_slide: 2.93-3.36 s, 3.59-4.00 s, 9.50-9.95 s"
+  ]
+ },
+ {
+  "id": "151177",
+  "title": "Plastic Cards (credit, debit, etc).wav",
+  "author": "afleetingspeck",
+  "url": "https://freesound.org/people/afleetingspeck/sounds/151177/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "I took a bunch of plastic cards, you know, the ones you find in your wallet or purse, and tried to slam them on a wooden table to make different \"hit\" type sounds. Recorded using Behringer C1-U and then eq was done in Adobe Audition.",
+  "used": [
+   "card: at 0.17 s, at 4.40 s, at 6.11 s"
+  ]
+ },
+ {
+  "id": "151913",
+  "title": "Unfolding a newspaper.aif",
+  "author": "carroll27",
+  "url": "https://freesound.org/people/carroll27/sounds/151913/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Turning a page of a newspaper.",
+  "used": [
+   "paper_slide: 0.02-0.30 s",
+   "paper_flap1: 0.24-0.72 s",
+   "paper_flap2: 0.86-1.32 s"
+  ]
+ },
+ {
+  "id": "536231",
+  "title": "Velcro Pull 01",
+  "author": "Rudmer_Rotteveel",
+  "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/536231/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Velcro being pulled. This is one of 4 velcro pulls in the same sound pack. CC0, so no need to give credit. If you want, let me know what you used the sounds for as I really like hearing about other people's projects :)",
+  "used": [
+   "strap: 0.02-0.64 s"
+  ]
+ },
+ {
+  "id": "637747",
+  "title": "phone cordless plastic put down on table.flac",
+  "author": "kyles",
+  "url": "https://freesound.org/people/kyles/sounds/637747/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "phone cordless plastic put down on table recorded with Sony PCM-D50, Tascam DAP1 DAT with AT835 stereo mic, or Zoom H2",
+  "used": [
+   "setdown: 0.08-0.80 s"
+  ]
+ },
+ {
+  "id": "585734",
+  "title": "Foley_Object_Metal_Oven_Creaks_Mono.wav",
+  "author": "Nox_Sound",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/585734/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Old Oven Metal Creaks (x20). You can edit it with Reaper/Audacity/etc. Gear: AKG C411 (x10) // Geofón (x10) File: 48khz, 24 bit, Mono, Wav.",
+  "used": [
+   "creak (background): 12.58-15.00 s, 30.99-32.41 s, 32.90-35.29 s",
+   "creak (background): 66.08-68.38 s, 68.87-70.19 s, 70.68-72.95 s"
+  ]
+ },
+ {
+  "id": "238289",
+  "title": "Long Metal Creak",
+  "author": "LoafDV",
+  "url": "https://freesound.org/people/LoafDV/sounds/238289/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A deep metal creaking sound.",
+  "used": [
+   "creak (background): 0.00-3.10 s"
+  ]
+ },
+ {
+  "id": "185515",
+  "title": "Air compressor valve",
+  "author": "soneproject",
+  "url": "https://freesound.org/people/soneproject/sounds/185515/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "This the valve releasing extra pressure when turning off an airbrush air compressor.",
+  "used": [
+   "valve (background): 0.00-0.56 s"
+  ]
+ },
+ {
+  "id": "475427",
+  "title": "Valve_1(air, release).wav",
+  "author": "o_ciz",
+  "url": "https://freesound.org/people/o_ciz/sounds/475427/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Releasing an air valve on a bycicle.",
+  "used": [
+   "valve (background): 0.30-2.00 s"
+  ]
+ },
+ {
+  "id": "221551",
+  "title": "Industrial Water Machine Noise with Switch-Off",
+  "author": "unfa",
+  "url": "https://freesound.org/people/unfa/sounds/221551/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "It's some water machinery working in a house basement. Captured with a Zoom H2.",
+  "used": [
+   "pump (background): 83.40-88.20 s"
+  ]
+ },
+ {
+  "id": "807384",
+  "title": "Contactor/motor overload relay noises",
+  "author": "tt_runscript",
+  "url": "https://freesound.org/people/tt_runscript/sounds/807384/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A Siemens SXL-EO 90 A 600 VAC contactor opening and closing. These are intended for use with reasonably powerful motors, and are designed to work in concert with an overload relay that detects if the internal temperature of the motor has reached dangerous levels. The overload relay has manual trip a",
+  "used": [
+   "relay (background): at 21.90 s, at 34.60 s, at 49.90 s, at 66.50 s"
+  ]
+ },
+ {
+  "id": "520514",
+  "title": "Small servo (arduino)",
+  "author": "gpag1",
+  "url": "https://freesound.org/people/gpag1/sounds/520514/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "This is the SG90 Micro Servo, hooked up to an Arduino circuit I made so I can control the position of the servo with a potentiometer. Recorded very close with KSM141 in Omni.",
+  "used": [
+   "motor (background): 2.38-3.10 s, 4.60-5.42 s, 18.04-19.12 s"
+  ]
+ },
+ {
+  "id": "150112",
+  "title": "MOTOR BLU RAY PLAYER HI TECH MOTOR SERVO ELECTRIC H4N NTG3 20120318",
+  "author": "samueljustice00",
+  "url": "https://freesound.org/people/samueljustice00/sounds/150112/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A recording of a Blu Ray player starting up and shutting down - for blog post at -",
+  "used": [
+   "motor (background): 0.00-3.00 s, 48.60-51.60 s"
+  ]
+ },
+ {
+  "id": "170658",
+  "title": "CPU fan startup and shutdown",
+  "author": "Fewes",
+  "url": "https://freesound.org/people/Fewes/sounds/170658/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Recorded the sound of my CPU fan starting and shutting off. Recorded with a Zoom H1",
+  "used": [
+   "fan (background): 12.50-19.00 s"
+  ]
+ },
+ {
+  "id": "179355",
+  "title": "Noisy Hotel Bathroom Fan (starts + stops).wav",
+  "author": "lolamadeus",
+  "url": "https://freesound.org/people/lolamadeus/sounds/179355/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A noisy fan in a old hotel bathroom, comes on when you hit the light switch. A recording of it starting and stopping a few times, could be good for some kind of engine.",
+  "used": [
+   "fan (background): 9.60-13.60 s"
+  ]
+ }
+]
