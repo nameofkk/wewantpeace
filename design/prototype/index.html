@@ -374,6 +374,7 @@ body.reading .hud{display:none!important}
 .sw:first-child{border-top:0}
 .sw small{display:block;color:var(--faint);font-size:12.5px}
 .mth p a{white-space:nowrap}
+#dEdT{white-space:nowrap}
 .sw.col{flex-direction:column;align-items:stretch;gap:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .tg{position:relative;flex:none;width:50px;height:28px;border-radius:999px;border:1px solid rgba(233,238,245,.16);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.3));box-shadow:inset 0 2px 4px rgba(0,0,0,.75),0 1px 0 rgba(233,238,245,.07);transition:background var(--t)}
@@ -757,6 +758,24 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .pfr.flat.settle>.paper{animation:settle .9s cubic-bezier(.3,.6,.3,1)}
 @keyframes settle{0%{transform:rotateX(8deg)}26%{transform:rotateX(-3.4deg) skewX(.3deg)}50%{transform:rotateX(1.5deg)}72%{transform:rotateX(-.55deg)}100%{transform:none}}
 .pfr.rd>.paper{animation:none!important}
+/* the paper is read a page at a time (NP in the script): nothing scrolls inside it */
+.paper.npd{overflow:hidden}
+.prh{position:absolute;z-index:2;left:var(--npl,16px);right:var(--npr,16px);top:var(--npt,12px);height:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:1px solid var(--ni);font:500 12px/1 var(--nsans);color:var(--nm);white-space:nowrap;overflow:hidden}
+.prh b{color:var(--ni);font-weight:700;margin-right:8px}
+.pjmp{position:absolute;z-index:2;right:var(--npr,16px);bottom:var(--npb,10px);font:italic 13px/1.2 var(--nbody);color:var(--nm);white-space:nowrap}
+#paper .ppg{width:min(1200px,100%);margin:10px 0 0;padding:0}
+#paper .ppg .pk{height:40px}
+/* the leaf being turned: a copy of the page, lifted at its right edge and swung over its left edge; its back is bare newsprint with the print showing through */
+.pturn{position:absolute;inset:0;z-index:4;transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none}
+.pturn>.ptf,.pturn>.ptb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pturn .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
+.pturn>.ptb{transform:rotateY(180deg)}
+.pturn .ptgh{position:absolute;inset:0;transform:scaleX(-1);opacity:.075;filter:blur(.35px) grayscale(1);pointer-events:none}
+.pturn .ptsh{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}
+.ptf .ptsh{background:linear-gradient(90deg,rgba(30,24,16,.10),rgba(30,24,16,.42) 82%,rgba(255,250,240,.10) 97%,rgba(30,24,16,.28))}
+.ptb .ptsh{background:linear-gradient(270deg,rgba(30,24,16,.06),rgba(30,24,16,.34))}
+.npcs{position:absolute;top:0;bottom:0;left:0;z-index:3;width:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,16,10,.38),rgba(20,16,10,.16) 45%,rgba(20,16,10,0));opacity:0}
+
 /* folded in four: the top-left quarter shows, then the right half and the bottom half swing out from behind */
 .pfr.q0{transform:translate(25%,25%) translateY(100vh) rotate(-8deg) scale(.9)}
 .pfr.q1{transform:translate(25%,25%) rotate(-3deg);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
@@ -835,6 +854,10 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .nphf{overflow:hidden;aspect-ratio:16/9;background:rgba(26,26,24,.05)}
 .nph.big .nphf{aspect-ratio:21/10}
 .nphf img{display:block;width:100%;height:100%;object-fit:cover}
+.paper.npm .nph{container-type:inline-size}
+.paper.npm .nphf{aspect-ratio:auto;height:min(var(--npfh),56.25cqw)}
+.paper.npm .nph.big .nphf{height:min(var(--npfh),47.6cqw)}
+.paper.npm .c-side .nphf{height:min(var(--npfh),75cqw)}
 .nph figcaption{margin-top:5px;font:12.5px/1.4 var(--nsans);color:var(--nd)}
 .ncr{display:block;margin-top:1px;text-align:right;font:600 13px/1.2 var(--nsans);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--nm)}
 .ncols{columns:3 170px;column-gap:26px;column-rule:1px solid var(--nh)}
@@ -875,11 +898,21 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .nfxs{columns:2 220px;column-gap:26px;column-rule:1px solid var(--nh)}
 .nfx{break-inside:avoid}
 .nfx time{display:block;font:600 12.5px/1.4 var(--nsans);color:var(--nm)}
-.nband{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:16px;padding-top:12px;border-top:4px double var(--ni)}
+.nband{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:16px}
+.nband>section{position:relative;padding-top:12px!important}
+.nband>section::before{content:"";position:absolute;left:-1px;right:0;top:0;border-top:4px double var(--ni)}
+.nband>section:first-child::before{left:0}
 .nband>section{min-width:0;padding:0 13px;border-left:1px solid var(--nh)}
 .nband>section:first-child{padding-left:0;border-left:0}
 .nband>section:last-child{padding-right:0}
 .nband .h2nd{margin-top:16px}
+/* the colophon, as on a paper's back page: how the paper is made */
+.ncolo{margin-top:16px;padding-top:12px;border-top:4px double var(--ni)}
+.ncolo h4{margin:0 0 8px;padding:0 0 5px;border-bottom:2px solid var(--ni);font:700 14.5px/1.2 var(--nsans)}
+.ncg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px}
+.ncg p{margin:0;padding:0 0 4px;font:14px/1.45 var(--nbody);color:var(--nd)}
+.ncg p+p{border-left:1px solid var(--nh);padding-left:13px;margin-left:-13px}
+.ncg b{font-family:var(--nsans);font-weight:700;color:var(--ni)}
 .nwt{padding:6px 0;border-bottom:1px solid var(--nh);font:14px/1.42 var(--nbody);color:var(--nd)}
 .nwt b{font:700 13.5px/1.3 var(--nsans);color:var(--ni)}
 .ntab{width:100%;border-collapse:collapse;font:13.5px/1.3 var(--nsans);font-variant-numeric:tabular-nums}
@@ -908,11 +941,16 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
  .ncols{columns:2 170px}
  .nband{grid-template-columns:minmax(0,1fr)}
  .nband>section,.nband>section:first-child{padding:0 0 14px;border-left:0}
+ .nband>section+section::before{left:0;border-top:1px solid var(--ni)}
+ .ncg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+ .ncg p:nth-child(odd){border-left:0;padding-left:0;margin-left:0}
  .nhead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
  .nname{grid-column:1/-1;grid-row:1}
  .near{max-width:none}
 }
 @media(max-width:600px){
+ .ncg{grid-template-columns:minmax(0,1fr);gap:6px}
+ .ncg p,.ncg p:nth-child(odd){border-left:0;padding-left:0;margin-left:0}
  .paper{padding:14px 14px 24px;font-size:16px}
  .nname{font-size:clamp(38px,12.4vw,60px)}
  .near.l{display:none}
@@ -926,6 +964,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
  .ndeck{font-size:18px}
  .ncols{columns:1}
  .c-side .nphf{aspect-ratio:16/9}
+ .paper.npm .c-side .nphf{height:min(var(--npfh),56.25cqw)}
 }
 
 /* onboarding: a few notes that point at the real controls, never a modal */
@@ -2260,7 +2299,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 
 <aside id="card" role="dialog" aria-labelledby="cardH"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardC"></div></aside>
 
-<div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back to the globe</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div></div>
+<div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back to the globe</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div><div class="pgw ppg" id="ppg" role="group" aria-label="Pages" hidden><button type="button" class="pk" data-np="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-np="1"><span>Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
 
 <div class="ov" id="ovPlans" role="dialog" aria-labelledby="plH"><div class="ovb plansb"><button class="x" data-close aria-label="Close">×</button>
  <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more countries, more alerts and the globe's history.</p></div>
@@ -2634,14 +2673,14 @@ ${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside'
 ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p></div>
 <div class="nband"><section class="ncorr"><h4>Corrections</h4><div class="nfxs">${D.fixes.map(f=>`<div class="nfx"><time class="num">${utc(f.t)}, ${D_US}</time>${esc(f.what)}</div>`).join('')}</div></section>
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
-<footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
-const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`});
+<section class="ncolo"><h4>About this paper</h4><div class="ncg"><p><b>What gets in.</b> A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.</p><p><b>Where it comes from.</b> ${(()=>{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');return f&&m?`About ${f} news feeds, read in a full pass about every ${m[0]} minutes.`:'News feeds from outlets around the world, read in full passes through the day.'})()} Each story names its outlets and their times.</p><p><b>What we print.</b> Headlines, outlet names and links. The full story is at the outlet.</p><p><b>Mistakes.</b> Report one from any story. Every correction is printed here, with its time.</p></div></section><footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span><a class="btn sm" href="#method">How we count</a></footer>`};
+const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`;if(!inList&&window.npFit)npFit('reset')});
  const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>HK.openCard&&HK.openCard(i),700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
  root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);
@@ -2649,7 +2688,7 @@ const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&
  requestAnimationFrame(()=>{F.classList.add('q1');
   F._t1=setTimeout(()=>F.classList.add('q2'),300);
   F._t2=setTimeout(()=>F.classList.add('q3'),300+330);
-  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle'},300+330+360);
+  F._t3=setTimeout(()=>{F.querySelectorAll('.flap').forEach(x=>x.remove());F.className='pfr flat settle';if(NP.want)npFit(NP.want)},300+330+360);
   F._t4=setTimeout(()=>F.classList.remove('settle'),300+330+360+900)})};
 $('#ppr').addEventListener('scroll',()=>{const F=$('#pfr');F.classList.add('rd');clearTimeout(F._rd);F._rd=setTimeout(()=>F.classList.remove('rd'),1800)},{passive:true});
 const closePaper=()=>{if(!paperOn)return;paperOn=false;document.body.classList.remove('reading');$('#paper').classList.remove('on');markKeys()};
@@ -2668,6 +2707,112 @@ let lastHash=null,papFrom='window',papBack=false;addEventListener('hashchange',e
 const PBACK={window:'Back to the globe',board:'Back to the board',console:'Back to the console',shelf:'Back to the shelf',home:'Back'};
 const paperBack=()=>{location.hash=papFrom};
 $('#pBack').addEventListener('click',e=>{e.preventDefault();if(paperOn)paperBack()});
+/* the paper is read a page at a time, the way a newspaper is: nothing scrolls inside it. Each block (masthead, every story column, every box) is cut only
+   between two of its own lines; a page takes the next part of every column in a row side by side, an inside page carries a running head (page, title, date),
+   and a story cut at the foot of a page says where it goes on. Turning follows the reference footage (Mixkit 41192, a reader turning a broadsheet):
+   the page is held at its right edge, thumb in front and fingers behind, pulled over so it stands on edge, then it drops past the left edge. */
+const NP={on:false,k:0,n:1,L:[],it:[],RH:34,JH:22,anim:null};
+const NKEEP='h1,h2,h3,h4,h5,tr,figure,img,svg,input,button,li,.nmeta,.nfolio,.nidx,.nhead,.wn,.nwt,.nfx,.njump,.nby,.nkick,.npg,.btn,.ndl';
+const npScan=(el,y0)=>{const out=[],heads=[],rg=document.createRange();
+ const visit=n=>{if(n.nodeType===3){if(!n.data.trim())return;rg.selectNodeContents(n);for(const r of rg.getClientRects())if(r.height>0&&r.width>0)out.push([r.top-y0,r.bottom-y0]);return}
+  if(n.nodeType!==1||n.hidden)return;const cs=getComputedStyle(n),d=cs.display;if(d==='none'||cs.position==='absolute'||cs.position==='fixed')return;
+  if(d==='contents'||(d==='inline'&&!/^(IMG|svg|BUTTON|INPUT)$/.test(n.tagName))){for(const c of n.childNodes)visit(c);return}
+  const r=n.getBoundingClientRect();if(!r.height)return;const t=r.top-y0,b=r.bottom-y0;if(/^H[1-5]$/.test(n.tagName)||n.matches('.nkick'))heads.push([t,b]);
+  if(n!==el&&(n.matches(NKEEP)||d.startsWith('inline'))){out.push([t,b]);return}
+  for(const c of n.childNodes)visit(c)};
+ visit(el);out.sort((a,b)=>a[0]-b[0]);const iv=[];for(const a of out){const l=iv[iv.length-1];if(l&&a[0]<l[1]-.5){if(a[1]>l[1])l[1]=a[1]}else iv.push([a[0],a[1]])}
+ const gaps=[];for(let i=0;i+1<iv.length;i++)gaps.push([iv[i][1],iv[i+1][0]]);return{gaps,heads}};
+/* where to cut one block so it ends above `top`: a wide gap low on the page first, never straight after a heading, then any gap.
+   A short story (about a third of a page) is never cut, a cut never leaves only a few lines to run on,
+   and never falls straight after a heading or a kicker. */
+const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(110,(I.b-s)*.4);let pick=null;
+ for(const [f,min,h] of [[.7,6,1],[.35,0,1],[0,0,0]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
+ if(!pick)return null;const g=pick[1]-pick[0];return{e:pick[0]+Math.min(2,g/2),ns:pick[1]-Math.min(3,g/2)}};
+const npPlan=(B,hc0,hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
+ while(bi<B.length&&guard++<60){const hc=L.length?hcN:hc0,pl=[];let y=0,cont=false;
+  while(bi<B.length){const b=B[bi],fresh=b.items.every((i,j)=>st[bi][j]<=i.t+.5),gap=pl.length&&fresh?Math.max(0,b.t-B[bi-1].b):0;
+   const rem=b.items.map((i,j)=>Math.max(0,i.b-st[bi][j])),need=Math.max(...rem),room=hc-y-gap;
+   if(need<=room+6){b.items.forEach((i,j)=>{if(rem[j]>0)pl.push({i,s:st[bi][j],e:i.b,y:y+gap})});y+=gap+need;bi++;continue}
+   if(pl.length&&room<Math.min(hc*.22,need*.5))break;
+   let placed=false;b.items.forEach((i,j)=>{if(rem[j]<=0)return;const s0=st[bi][j],c=rem[j]<=room+.5?{e:i.b,ns:i.b}:npCut(i,s0,room,hc);if(!c)return;pl.push({i,s:s0,e:c.e,y:y+gap});st[bi][j]=c.ns;placed=true});
+   if(!placed&&!pl.length)b.items.forEach((i,j)=>{if(rem[j]<=0)return;const s0=st[bi][j],e=Math.min(i.b,s0+room);pl.push({i,s:s0,e,y:y+gap});st[bi][j]=e});
+   if(b.items.every((i,j)=>st[bi][j]>=i.b-.5))bi++;else if(placed||!pl.length)cont=true;if(placed)y=hc;break}
+  L.push({pl,cont,used:y})}
+ return L};
+const npReset=pr=>{NP.it.forEach(I=>{const e=I.e;e.style.transform=e.style.clipPath=e.style.visibility=''});NP.it=[];pr.querySelectorAll(':scope>.prh,:scope>.pjmp').forEach(x=>x.remove());pr.classList.remove('npd','npm')};
+const npDate=()=>CAP.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const npShow=k=>{const pr=$('#ppr'),L=NP.L[k];if(!L)return;NP.k=k;const off=k?NP.RH:0,on=new Map();L.pl.forEach(p=>on.set(p.i.e,p));
+ NP.it.forEach(I=>{const p=on.get(I.e),e=I.e;if(!p){e.style.visibility='hidden';e.style.transform='';e.style.clipPath='';return}
+  e.style.visibility='';e.style.transform=`translateY(${(off+p.y-p.s).toFixed(1)}px)`;e.style.clipPath=`inset(${Math.max(0,p.s-I.t).toFixed(1)}px -60px ${Math.max(0,I.b-p.e).toFixed(1)}px -60px)`});
+ const rh=pr.querySelector(':scope>.prh'),jm=pr.querySelector(':scope>.pjmp');
+ rh.hidden=!k;if(k)rh.innerHTML=`<span><b>A${k+1}</b>WeWantPeace</span><span>${npDate()}</span>`;
+ jm.hidden=!L.cont;jm.textContent=`Continued on A${k+2}`;
+ const pg=$('#ppg');pg.querySelector('.pgl').textContent=`Page ${k+1} of ${NP.n}`;pg.querySelector('[data-np="-1"]').disabled=k<=0;pg.querySelector('[data-np="1"]').disabled=k>=NP.n-1};
+const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)return;if(NP.anim)NP.anim.finish();
+ /* measured only while the sheet lies flat and still: during the unfold it is tilted and scaled, and the folded flaps already show page 1 */
+ if(!F.classList.contains('flat')){NP.want=NP.want==='reset'?'reset':mode;return}NP.want=null;
+ const keep=(mode==='resize'||mode==='keep')&&NP.on?NP.k/Math.max(1,NP.n-1):0;npReset(pr);NP.on=false;pg.hidden=true;
+ const hadRd=F.classList.contains('rd');F.classList.add('rd');const sv=[F.style.transform,F.style.transition,pr.style.animation];F.style.transition='none';F.style.transform='none';pr.style.animation='none';void pr.offsetWidth;
+ const cs=getComputedStyle(pr),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),avail=pr.clientHeight-pt-pb;
+ pr.style.setProperty('--npl',cs.paddingLeft);pr.style.setProperty('--npr',cs.paddingRight);pr.style.setProperty('--npt',Math.round(pt*.55)+'px');pr.style.setProperty('--npb',Math.round(pb*.35)+'px');
+ const done=()=>{F.style.transform=sv[0];void F.offsetWidth;F.style.transition=sv[1];pr.style.animation=sv[2];if(!hadRd)F.classList.remove('rd')};
+ if(!pr.clientHeight||pr.scrollHeight<=pr.clientHeight+2||avail<200){done();return}
+ /* the page keys take their row first, so the paper is measured at the height it will have */
+ pg.hidden=false;let avail2=pr.clientHeight-pt-pb;
+ /* a picture is never cut, so on a page it is cropped to a wide strip, under a quarter of the page (the ring stays in the middle); otherwise a tall one leaves a hole the height of itself under the headline */
+ pr.style.setProperty('--npfh',Math.round(avail2*.22)+'px');pr.classList.add('npm');avail2=pr.clientHeight-pt-pb;pr.scrollTop=0;
+ const R0=pr.getBoundingClientRect(),y0=R0.top+parseFloat(cs.borderTopWidth)+pt,items=[];
+ [...pr.children].forEach(e=>{if(getComputedStyle(e).display==='none'||!e.offsetHeight)return;if(e.matches('.ng,.nband'))[...e.children].forEach(c=>{if(!c.hidden&&getComputedStyle(c).display!=='none'&&c.offsetHeight)items.push(c)});else items.push(e)});
+ const I=items.map(e=>{const r=e.getBoundingClientRect();return{e,t:r.top-y0,b:r.bottom-y0,l:r.left,r:r.right}});
+ I.forEach(i=>i.sc=npScan(i.e,y0));
+ const S2=I.slice().sort((a,b)=>a.t-b.t||a.l-b.l),B=[];
+ for(const i of S2){const l=B[B.length-1];if(l&&i.t<l.b-4&&l.items.every(o=>i.l>=o.r-2||i.r<=o.l+2)){l.items.push(i);l.b=Math.max(l.b,i.b)}else B.push({t:i.t,b:i.b,items:[i]})}
+ const hc0=avail2-NP.JH,hcN=avail2-NP.RH-NP.JH;let L=npPlan(B,hc0,hcN);
+ /* pages may give up the same share of their room so the last one isn't left nearly empty, but never at the price of a hole:
+    where stories side by side run on to the next page, their columns should stop at about the same line */
+ const rag=P=>P.reduce((a,Q)=>{const c=Q.pl.filter(p=>p.e<p.i.b-.5);if(c.length<2)return a;const bt=c.map(p=>p.y+p.e-p.s),m=Math.max(...bt);return a+bt.reduce((x,v)=>x+m-v,0)},0);
+ /* a page in the middle left a quarter empty looks like a mistake; the last page may run short, but not under half */
+ const score=P=>rag(P)+P.slice(0,-1).reduce((a,Q,k)=>a+Math.max(0,(k?hcN:hc0)*.75-Q.used),0)+Math.max(0,hcN*.5-P[P.length-1].used);
+ if(L.length>1){const n=L.length;let best=score(L);NP.bal=1;for(let m=.97;m>.54;m-=.03){const P=npPlan(B,hc0-(1-m)*hcN,hcN*m);if(P.length>n)break;const sc=score(P);if(sc<best-1){best=sc;L=P;NP.bal=m}}}NP.hc=[hc0,hcN]
+ done();
+ if(L.length<2){pg.hidden=true;pr.classList.remove('npm');return}
+ NP.L=L;NP.n=L.length;NP.it=I;NP.on=true;pr.classList.add('npd');
+ const rh=document.createElement('div');rh.className='prh';rh.setAttribute('aria-hidden','true');const jm=document.createElement('div');jm.className='pjmp';pr.append(rh,jm);
+ const np=pr.querySelector('.npg');if(np)np.textContent=`Page A${NP.n}`;
+ npShow(Math.round(keep*(NP.n-1)))};
+window.npFit=npFit;
+if(document.fonts)['16px "PT Serif"','italic 16px "PT Serif"','700 16px "PT Serif"','400 30px "Old Standard TT"','700 30px "Old Standard TT"','italic 16px "Old Standard TT"','60px "UnifrakturMaguntia"','500 13px "Libre Franklin"','700 13px "Libre Franklin"'].forEach(f=>document.fonts.load(f).catch(()=>{}));
+/* turning: the page lifts at its right edge and swings over its left edge toward the reader, as the sheet in the footage does; the eye sits at the page's middle, 55 cm away */
+const npEye=()=>55*Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48));
+const npCopy=src=>{const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.inert=true;return c};
+const npRun=(ms,f,done)=>{const a={},t0=performance.now();const fin=()=>{if(a.done)return;a.done=1;cancelAnimationFrame(a.raf);if(NP.anim===a)NP.anim=null;done&&done()};
+ const step=n=>{if(a.done)return;const t=Math.min(1,(n-t0)/ms);f(t);if(t<1)a.raf=requestAnimationFrame(step);else fin()};a.finish=()=>{if(a.done)return;f(1);fin()};NP.anim=a;a.raf=requestAnimationFrame(step);return a};
+const npTurn=d=>{if(!NP.on)return;if(NP.anim)NP.anim.finish();const k2=NP.k+d;if(k2<0||k2>=NP.n)return;
+ if(RM){npShow(k2);return}
+ const pr=$('#ppr'),F=$('#pfr');F.classList.add('rd');
+ let src;if(d>0){src=npCopy(pr);npShow(k2)}else{npShow(k2);src=npCopy(pr);npShow(k2+1)}
+ const ov=document.createElement('div');ov.className='pturn';ov.setAttribute('aria-hidden','true');
+ ov.innerHTML='<div class="ptf"><i class="ptsh"></i></div><div class="ptb"><div class="paper"></div><i class="ptsh"></i></div>';
+ ov.firstChild.prepend(src);const gh=src.cloneNode(true);gh.className='ptgh';ov.querySelector('.ptb>.paper').append(gh);
+ const cs=document.createElement('i');cs.className='npcs';F.append(cs,ov);F.style.perspective=npEye().toFixed(0)+'px';
+ const W=pr.offsetWidth,shF=ov.querySelector('.ptf .ptsh'),shB=ov.querySelector('.ptb .ptsh');
+ const ang=t=>d>0?180*(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2):180*(1-(1-Math.pow(1-t,3)));
+ const draw=t=>{const a=ang(t),r=a*Math.PI/180,sn=Math.sin(r);ov.style.transform=`rotateY(${(-a).toFixed(2)}deg)`;
+  shF.style.opacity=(a<90?sn:0).toFixed(3);shB.style.opacity=(a>90?sn:0).toFixed(3);
+  cs.style.width=(W*.55*Math.max(0,Math.cos(r)>0?sn:sn*.5)).toFixed(1)+'px';cs.style.opacity=(sn*(a<90?1:.6)).toFixed(3);
+  ov.style.opacity=a>120?(1-(a-120)/60).toFixed(3):'1'};
+ draw(0);npRun(d>0?950:820,draw,()=>{ov.remove();cs.remove();F.style.perspective='';F.classList.remove('rd');if(d<0)npShow(k2)})};
+window.npTurn=npTurn;
+$('#ppg').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(b&&!b.disabled)npTurn(+b.dataset.np)});
+addEventListener('keydown',e=>{if(!paperOn||!NP.on||e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();npTurn(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();npTurn(-1)}});
+/* a swipe across the paper turns it: to the left for the next page, to the right for the previous one */
+{let sw=null;const pr=$('#ppr');
+ pr.addEventListener('pointerdown',e=>{if(!NP.on||e.button||e.target.closest('input,a'))return;sw={x:e.clientX,y:e.clientY,id:e.pointerId}});
+ pr.addEventListener('pointerup',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){NP.noClick=performance.now();npTurn(dx<0?1:-1)}});
+ pr.addEventListener('click',e=>{if(NP.noClick&&performance.now()-NP.noClick<400){e.stopPropagation();e.preventDefault()}},true);
+ let due=0;new ResizeObserver(()=>{if(!paperOn||due)return;due=requestAnimationFrame(()=>{due=0;const F=$('#pfr');if(paperOn&&F.classList.contains('flat')&&!NP.anim)npFit('resize')})}).observe(pr)}
+
 /* sign up and log in, on the access terminal */
 const STEPS={signup:['Account','Profile','Countries','Alerts'],login:['Account'],account:['Review','Confirm','Deleted']};
 const CTY=['UA','IR','RU','SA','JP','MV','CO','BF'];
