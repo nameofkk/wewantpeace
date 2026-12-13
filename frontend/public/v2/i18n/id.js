@@ -486,7 +486,7 @@ WWPL10N.add("id", {
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Laporan baru: kemungkinan serangan drone di Kharkiv. Baru satu media sejauh ini, jadi ditampilkan sebagai perkiraan.",
   "News feeds from outlets around the world, read in full passes through the day": "Sumber berita dari media di seluruh dunia, dibaca penuh beberapa kali sehari",
   "News feeds read": "Sumber dibaca",
-  "Next": "Berikutnya",
+  "Next": "Lanjut",
   "Next alert": "Peringatan berikutnya",
   "Next alert, preview": "Peringatan berikutnya, pratinjau",
   "Next brief at": "Ringkasan berikutnya pukul",
@@ -596,7 +596,7 @@ WWPL10N.add("id", {
   "Post": "Kirim",
   "Post on X": "Kirim ke X",
   "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "Tekan 1 sampai 5, atau gunakan tombol ini, untuk berpindah. Daftar membuka ringkasan hari ini sebagai koran yang bisa dibaca tanpa globe.",
-  "Previous": "Sebelumnya",
+  "Previous": "Kembali",
   "Previous page": "Halaman sebelumnya",
   "Primorsko-Akhtarsk area, Russia": "Area Primorsko-Akhtarsk, Rusia",
   "Privacy": "Privasi",
@@ -1708,7 +1708,7 @@ WWPL10N.add("id", {
   ],
   [
    "^Page (\\d+) of (\\d+)$",
-   "Halaman $1 dari $2"
+   "Hlm. $1 dari $2"
   ],
   [
    "^Your (Pro\\+?) plan ends with your account$",
@@ -1723,5 +1723,5 @@ WWPL10N.add("id", {
    "Kami menghapus info masuk, negara, dan peringatan Anda. Catatan pembayaran disimpan 5 tahun sesuai hukum Korea. Paket $1 Anda juga dibatalkan, jadi tidak ada tagihan lagi."
   ]
  ],
- "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
+ "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
 });
