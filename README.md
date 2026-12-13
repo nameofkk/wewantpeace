@@ -213,6 +213,6 @@ We welcome contributions! Please see our data dictionary and methodology docs fo
 
 ## License
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — Creative Commons Attribution-NonCommercial 4.0 International
+Proprietary — All rights reserved. No use, copying, modification, or distribution without prior written permission. See [LICENSE](./LICENSE).
 
 Copyright (c) 2026 WeWantPeace

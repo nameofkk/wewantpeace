@@ -142,4 +142,4 @@ RSS/Telegram 수집 → 정규화(topic/severity/geo) → 중복제거 → 클�
 
 ## 라이선스
 
-Private — All rights reserved.
+Private — All rights reserved. 사전 서면 허락 없는 사용·복제·수정·배포 금지(무단 사용 금지). 자세한 내용은 [LICENSE](./LICENSE).
