@@ -374,12 +374,12 @@ WWPL10N.add("ja", {
   "New here?": "はじめてですか？",
   "new in Following": "フォロー中の新着",
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "新しい報道：ハルキウでドローン攻撃があった可能性があります。まだ1社だけの報道なので、推定として表示します。",
-  "News feeds read": "読み込んだニュースフィード",
+  "News feeds read": "読んだフィード",
   "Next": "次へ",
   "Next alert": "次の通知",
   "Next alert, preview": "次の通知のプレビュー",
   "Next brief at": "次のブリーフィング",
-  "Next brief in": "次のブリーフィングまで",
+  "Next brief in": "次の配信まで",
   "Next edition at": "次号の時刻",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "次にニックネームを決め、利用規約とプライバシーポリシーに同意します。データを売ることは決してありません。",
   "Nickname": "ニックネーム",
@@ -405,7 +405,7 @@ WWPL10N.add("ja", {
   "Notice": "お知らせ",
   "Nov": "11月",
   "November": "11月",
-  "now": "たった今",
+  "now": "今",
   "Oct": "10月",
   "October": "10月",
   "Odesa": "オデーサ",
@@ -735,7 +735,7 @@ WWPL10N.add("ja", {
   "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "自分だけのルール：地域、トピック、一致が必要なメディア数を選びます。本番のサービスでは、ここで編集画面が開きます。",
   "Your plan": "自分のプラン",
   "Your post is live": "投稿しました",
-  "your time": "|（現地時間）",
+  "your time": "|（現地）",
   "your time, in": "|（現地時間）、あと",
   "your time. Pro": "|（現地時間）。Pro",
   "Zaporizhzhia": "ザポリージャ",
@@ -1272,5 +1272,5 @@ WWPL10N.add("ja", {
    "ウィジェット$1を追加しました。$2を表示します。ウィジェットから直接変更できます。"
   ]
  ],
- "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}"
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"
 });

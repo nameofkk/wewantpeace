@@ -21,13 +21,13 @@ WWPL10N.add("fr", {
   "23:00 to 07:00, Pro": "De 23:00 à 07:00, Pro",
   "3 independent outlets, and above that country's 30-day range": "3 médias indépendants, et au-dessus de la fourchette sur 30 jours de ce pays",
   "3 independent outlets, at most 5 a day": "3 médias indépendants, 5 par jour au maximum",
-  "30 days in the time machine": "30 jours dans la machine à remonter le temps",
+  "30 days in the time machine": "30 jours d’historique",
   "30 days of history is part of Pro.": "L’historique de 30 jours fait partie de Pro.",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 pays, 20 alertes par jour, 30 jours d’historique. 7 jours gratuits",
-  "7 days free": "7 jours gratuits",
+  "7 days free": "7 j offerts",
   "7 days of history": "7 jours d’historique",
   "8 or more characters": "8 caractères ou plus",
-  "90 days in the time machine": "90 jours dans la machine à remonter le temps",
+  "90 days in the time machine": "90 jours d’historique",
   "90 days of history is part of Pro+.": "L’historique de 90 jours fait partie de Pro+.",
   "a budget decision, no one hurt": "une décision budgétaire, aucun blessé",
   "a day": "par jour",
@@ -100,7 +100,7 @@ WWPL10N.add("fr", {
   "Belgorod oblast": "Oblast de Belgorod",
   "Billed monthly. Cancel any time.": "Facturé chaque mois. Résiliable à tout moment.",
   "Billing period": "Période de facturation",
-  "Birth year": "Année de naissance",
+  "Birth year": "Naissance",
   "Board": "Tableau",
   "Buy for life": "Acheter à vie",
   "Buy Pro for life": "Acheter Pro à vie",
@@ -303,7 +303,7 @@ WWPL10N.add("fr", {
   "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "La frappe sur le pont Sud de Kyiv était classée sous Russie. Déplacée vers Ukraine : les forces russes ont frappé le pont à Kyiv.",
   "Laptop": "Ordinateur portable",
   "Last 7 days": "7 derniers jours",
-  "Last full pass": "Dernière lecture complète",
+  "Last full pass": "Dernière lecture",
   "Last story": "Dernière actualité",
   "Latest report": "Dernier article",
   "Launch area": "Zone de lancement",
@@ -374,12 +374,12 @@ WWPL10N.add("fr", {
   "New here?": "Nouveau ici ?",
   "new in Following": "nouveau dans Suivis",
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Nouvel article : une possible frappe de drone à Kharkiv. Un seul média pour l’instant, elle apparaît donc comme estimée.",
-  "News feeds read": "Flux d’actualités lus",
+  "News feeds read": "Flux lus",
   "Next": "Suivant",
   "Next alert": "Prochaine alerte",
   "Next alert, preview": "Prochaine alerte, aperçu",
   "Next brief at": "Prochain brief à",
-  "Next brief in": "Prochain brief dans",
+  "Next brief in": "Brief dans",
   "Next edition at": "Prochaine édition à",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Ensuite, vous choisissez un pseudo et acceptez les Conditions et la Politique de confidentialité. Nous ne vendons jamais vos données.",
   "Nickname": "Pseudo",
@@ -438,7 +438,7 @@ WWPL10N.add("fr", {
   "Outlets": "Médias",
   "outlets": "médias",
   "outlets agree.": "médias s’accordent.",
-  "outlets today": "médias aujourd’hui",
+  "outlets today": "médias ce jour",
   "outlets verified": "médias vérifiés",
   "outlets.": "médias.",
   "Page A1": "Page A1",
@@ -493,9 +493,9 @@ WWPL10N.add("fr", {
   "Replaying,": "Relecture,",
   "Report a mistake": "Signaler une erreur",
   "Report sent. A person reviews it.": "Signalement envoyé. Une personne l’examine.",
-  "Reports in the last 24 h": "Articles des dernières 24 h",
+  "Reports in the last 24 h": "Articles en 24 h",
   "Required": "Obligatoire",
-  "Reset your password": "Réinitialiser votre mot de passe",
+  "Reset your password": "Nouveau mot de passe",
   "Restore a purchase": "Restaurer un achat",
   "Running": "En marche",
   "Russian regional governor": "Gouverneur régional russe",
@@ -508,7 +508,7 @@ WWPL10N.add("fr", {
   "Sat": "sam.",
   "Satellite view": "Vue satellite",
   "Saturday": "samedi",
-  "Save 25%": "Économisez 25 %",
+  "Save 25%": "−25 %",
   "Saving": "Enregistrement",
   "Saw something about Japan's budget": "J’ai vu un truc sur le budget du Japon",
   "Scope": "Radar",
@@ -550,7 +550,7 @@ WWPL10N.add("fr", {
   "Shown at city level.": "Affiché à l’échelle de la ville.",
   "Shows the globe and the countries you follow.": "Affiche le globe et les pays que vous suivez.",
   "Sign up": "S’inscrire",
-  "Sign up free": "Inscription gratuite",
+  "Sign up free": "S’inscrire",
   "Signed in": "Connecté",
   "Simulate a new report": "Simuler un nouvel article",
   "Site": "Site",
@@ -615,7 +615,7 @@ WWPL10N.add("fr", {
   "This is the window": "Voici le hublot",
   "Thu": "jeu.",
   "Thursday": "jeudi",
-  "Time machine": "Machine à remonter le temps",
+  "Time machine": "Historique",
   "Times in UTC, and": "Heures en UTC, et",
   "Today": "Aujourd’hui",
   "Today's brief and every source": "Le brief du jour et toutes les sources",
@@ -630,7 +630,7 @@ WWPL10N.add("fr", {
   "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "Visite terminée. Appuyez sur 1 à 5, ou sur les touches, pour vous déplacer dans la cabine.",
   "Town-level location": "Localisation à l’échelle de la localité",
   "Trend line per country": "Courbe de tendance par pays",
-  "Try 7 days free": "Essayer 7 jours gratuitement",
+  "Try 7 days free": "Essai gratuit",
   "Tue": "mar.",
   "Tuesday": "mardi",
   "Type": "Type",
@@ -845,7 +845,7 @@ WWPL10N.add("fr", {
   ],
   [
    "^(\\d+) h (\\d+) min$",
-   "$1 h $2 min"
+   "$1 h $2 min"
   ],
   [
    "^(\\d+) min$",
@@ -1025,7 +1025,7 @@ WWPL10N.add("fr", {
   ],
   [
    "^(.+): verified by (\\d+) outlets$",
-   "$1 : vérifié par $2 médias"
+   "$1 : $2 médias attestent"
   ],
   [
    "^(.+): verified by (\\d+) outlets\\. (.+)$",
@@ -1253,7 +1253,7 @@ WWPL10N.add("fr", {
   ],
   [
    "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
-   "Alertes pour $1 activées : 5 par jour au maximum, jamais deux fois le même événement. La machine à remonter le temps remonte 7 jours."
+   "Alertes pour $1 activées : 5 par jour au maximum, jamais deux fois le même événement. L’historique remonte à 7 jours."
   ],
   [
    "^Account created\\. Following (.+); alerts are on\\.$",
@@ -1304,5 +1304,5 @@ WWPL10N.add("fr", {
    "Widget $1 ajouté. Il affiche $2 ; modifiez-le depuis le widget lui-même."
   ]
  ],
- "css": "/* 프랑스어: 긴 낱말은 하이픈으로 나눕니다 */\nhtml:lang(fr) #v2root{hyphens:auto}"
+ "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}"
 });

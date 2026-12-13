@@ -735,7 +735,7 @@ WWPL10N.add("zh", {
   "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "你自己的规则：选择地区、主题，以及需要多少家媒体一致。在正式服务中，编辑器会在这里打开。",
   "Your plan": "你的方案",
   "Your post is live": "你的帖子已发布",
-  "your time": "|（你的时间）",
+  "your time": "|（本地）",
   "your time, in": "|（你的时间），还有",
   "your time. Pro": "|（你的时间）。Pro",
   "Zaporizhzhia": "扎波罗热",
@@ -845,7 +845,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(\\d+) h (\\d+) min$",
-   "$1 小时 $2 分钟"
+   "$1 小时 $2 分钟"
   ],
   [
    "^(\\d+) min$",
@@ -941,7 +941,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(\\d+) of (\\d+) on (Free|Pro\\+?)$",
-   "$t3 方案 $1/$2"
+   "$t3方案 $1/$2"
   ],
   [
    "^(\\d+) followed, (Free|Pro\\+?)$",
@@ -1185,7 +1185,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Daily limit is (\\d+) on (Free|Pro\\+?)\\. Turn the dial on the real console to set it lower\\.$",
-   "$t2 方案的每日上限是 $1 条。在实际控制台上转动旋钮可以调低。"
+   "$t2方案的每日上限是 $1 条。在实际控制台上转动旋钮可以调低。"
   ],
   [
    "^That is the most your plan follows(?:, (\\d+) countries)?\\. Unfollow one first, or see plans\\.$",
@@ -1193,7 +1193,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^You're not following any country\\. Follow up to (\\d+|as many as you like) on (Free|Pro\\+?)\\.$",
-   "你还没有关注任何国家。$t2 方案可关注的国家数：$t1。"
+   "你还没有关注任何国家。$t2方案可关注的国家数：$t1。"
   ],
   [
    "^as many as you like$",
@@ -1272,5 +1272,5 @@ WWPL10N.add("zh", {
    "已添加小组件 $1。它显示 $2；可直接在小组件上更改。"
   ]
  ],
- "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}"
+ "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}"
 });

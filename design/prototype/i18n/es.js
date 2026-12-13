@@ -21,13 +21,13 @@ WWPL10N.add("es", {
   "23:00 to 07:00, Pro": "De 23:00 a 07:00, Pro",
   "3 independent outlets, and above that country's 30-day range": "3 medios independientes, y por encima del rango de 30 días de ese país",
   "3 independent outlets, at most 5 a day": "3 medios independientes, como máximo 5 al día",
-  "30 days in the time machine": "30 días en la máquina del tiempo",
+  "30 days in the time machine": "30 días de historial",
   "30 days of history is part of Pro.": "El historial de 30 días es parte de Pro.",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 países, 20 alertas al día, 30 días de historial. 7 días gratis",
   "7 days free": "7 días gratis",
   "7 days of history": "7 días de historial",
   "8 or more characters": "8 caracteres o más",
-  "90 days in the time machine": "90 días en la máquina del tiempo",
+  "90 days in the time machine": "90 días de historial",
   "90 days of history is part of Pro+.": "El historial de 90 días es parte de Pro+.",
   "a budget decision, no one hurt": "una decisión presupuestaria, sin heridos",
   "a day": "al día",
@@ -100,9 +100,9 @@ WWPL10N.add("es", {
   "Belgorod oblast": "Óblast de Bélgorod",
   "Billed monthly. Cancel any time.": "Facturación mensual. Cancela cuando quieras.",
   "Billing period": "Periodo de facturación",
-  "Birth year": "Año de nacimiento",
+  "Birth year": "Nacimiento",
   "Board": "Tablón",
-  "Buy for life": "Comprar de por vida",
+  "Buy for life": "Comprar",
   "Buy Pro for life": "Comprar Pro de por vida",
   "Buy Pro+ for life": "Comprar Pro+ de por vida",
   "by": "por",
@@ -303,7 +303,7 @@ WWPL10N.add("es", {
   "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "El ataque al Puente Sur de Kiev estaba archivado en Rusia. Pasado a Ucrania: fuerzas rusas atacaron el puente en Kiev.",
   "Laptop": "Portátil",
   "Last 7 days": "Últimos 7 días",
-  "Last full pass": "Última lectura completa",
+  "Last full pass": "Última lectura",
   "Last story": "Última noticia",
   "Latest report": "Último informe",
   "Launch area": "Zona de lanzamiento",
@@ -374,12 +374,12 @@ WWPL10N.add("es", {
   "New here?": "¿Eres nuevo?",
   "new in Following": "nuevo en Siguiendo",
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Nuevo informe: un posible ataque con drones en Járkov. Por ahora solo un medio, así que aparece como estimado.",
-  "News feeds read": "Fuentes de noticias leídas",
+  "News feeds read": "Fuentes leídas",
   "Next": "Siguiente",
   "Next alert": "Próxima alerta",
   "Next alert, preview": "Próxima alerta, vista previa",
   "Next brief at": "Próximo resumen a las",
-  "Next brief in": "Próximo resumen en",
+  "Next brief in": "Resumen en",
   "Next edition at": "Próxima edición a las",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Después eliges un apodo y aceptas los Términos y la Política de privacidad. Nunca vendemos tus datos.",
   "Nickname": "Apodo",
@@ -493,7 +493,7 @@ WWPL10N.add("es", {
   "Replaying,": "Repitiendo,",
   "Report a mistake": "Informar de un error",
   "Report sent. A person reviews it.": "Informe enviado. Lo revisa una persona.",
-  "Reports in the last 24 h": "Noticias en las últimas 24 h",
+  "Reports in the last 24 h": "Noticias en 24 h",
   "Required": "Obligatorio",
   "Reset your password": "Restablece tu contraseña",
   "Restore a purchase": "Restaurar una compra",
@@ -508,7 +508,7 @@ WWPL10N.add("es", {
   "Sat": "sáb",
   "Satellite view": "Vista satélite",
   "Saturday": "sábado",
-  "Save 25%": "Ahorra un 25%",
+  "Save 25%": "−25%",
   "Saving": "Guardando",
   "Saw something about Japan's budget": "Vi algo sobre el presupuesto de Japón",
   "Scope": "Radar",
@@ -522,7 +522,7 @@ WWPL10N.add("es", {
   "Select the link to copy": "Selecciona el enlace para copiarlo",
   "Send": "Enviar",
   "Send for checking": "Enviar para revisión",
-  "Send it again": "Enviar de nuevo",
+  "Send it again": "Reenviar",
   "Send report": "Enviar informe",
   "Send the link": "Enviar el enlace",
   "Send with": "Enviar con",
@@ -615,7 +615,7 @@ WWPL10N.add("es", {
   "This is the window": "Esta es la ventana",
   "Thu": "jue",
   "Thursday": "jueves",
-  "Time machine": "Máquina del tiempo",
+  "Time machine": "Historial",
   "Times in UTC, and": "Horas en UTC, y",
   "Today": "Hoy",
   "Today's brief and every source": "El resumen de hoy y todas las fuentes",
@@ -735,7 +735,7 @@ WWPL10N.add("es", {
   "Your own rules: pick regions, topics and how many outlets must agree. The editor opens here in the real service.": "Tus propias reglas: elige regiones, temas y cuántos medios deben coincidir. En el servicio real, el editor se abre aquí.",
   "Your plan": "Tu plan",
   "Your post is live": "Tu publicación está en línea",
-  "your time": "(tu hora)",
+  "your time": "(local)",
   "your time, in": "(tu hora), dentro de",
   "your time. Pro": "(tu hora). Pro",
   "Zaporizhzhia": "Zaporiyia",
@@ -849,7 +849,7 @@ WWPL10N.add("es", {
   ],
   [
    "^(\\d+) h (\\d+) min$",
-   "$1 h $2 min"
+   "$1 h $2 min"
   ],
   [
    "^(\\d+) min$",
@@ -1257,7 +1257,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
-   "Alertas de $1 activadas: como máximo 5 al día, nunca el mismo evento dos veces. La máquina del tiempo retrocede 7 días."
+   "Alertas de $1 activadas: como máximo 5 al día, nunca el mismo evento dos veces. El historial llega a 7 días."
   ],
   [
    "^Account created\\. Following (.+); alerts are on\\.$",
@@ -1308,5 +1308,5 @@ WWPL10N.add("es", {
    "Widget $1 añadido. Muestra $2; cámbialo desde el propio widget."
   ]
  ],
- "css": "/* 스페인어: 긴 낱말은 하이픈으로 나눕니다 */\nhtml:lang(es) #v2root{hyphens:auto}"
+ "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}"
 });

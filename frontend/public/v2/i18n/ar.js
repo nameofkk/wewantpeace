@@ -85,7 +85,7 @@ WWPL10N.add("ar", {
   "August": "أغسطس",
   "Available": "متاح",
   "Back": "رجوع",
-  "Back to log in": "العودة إلى تسجيل الدخول",
+  "Back to log in": "العودة للدخول",
   "Back to the board": "العودة إلى اللوحة",
   "Back to the cabin": "العودة إلى المقصورة",
   "Back to the console": "العودة إلى لوحة التحكم",
@@ -183,7 +183,7 @@ WWPL10N.add("ar", {
   "drone strike": "ضربة بطائرة مسيّرة",
   "Drone strike on Odesa port": "ضربة بطائرة مسيّرة على ميناء أوديسا",
   "drone strike on the port, 4 outlets": "ضربة بطائرة مسيّرة على الميناء، 4 وسائل إعلام",
-  "Dynamic Island and lock screen": "Dynamic Island وشاشة القفل",
+  "Dynamic Island and lock screen": "الجزيرة وشاشة القفل",
   "Each dot is a story, at the hour of its latest report": "كل نقطة خبر، في ساعة أحدث تقرير عنه",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "يُرسم كل حدث حسب نوعه: العاصفة دوامة سحب، والضربة وميض، والصاروخ مساره، والحصار خط في البحر. هذه الأشكال رموز موضوعة في المكان المذكور في التقارير، وليست صورًا من الأقمار الصناعية.",
   "Each friend who joins counts toward a free month of Pro.": "كل صديق ينضم يُحتسب نحو شهر مجاني من Pro.",
@@ -227,7 +227,7 @@ WWPL10N.add("ar", {
   "Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.": "تابع بلدًا وستصلك تغييراته المؤكدة هنا: 5 يوميًا كحد أقصى، ولا يتكرر الحدث نفسه مرتين.",
   "Follow as many countries as you like": "تابع ما شئت من الدول",
   "Follow up to 2 countries on Free. You hear about a verified change there, never the same event twice, and at most 5 a day.": "في الخطة المجانية تتابع حتى دولتين. نبلغك بأي تغيير مؤكد فيهما، ولا يتكرر الحدث نفسه مرتين، و5 يوميًا كحد أقصى.",
-  "Following": "تتابعه",
+  "Following": "تتابعها",
   "Following and alerts": "المتابعة والتنبيهات",
   "For everyone, no card needed": "للجميع، دون بطاقة",
   "for life": "مدى الحياة",
@@ -845,7 +845,7 @@ WWPL10N.add("ar", {
   ],
   [
    "^(\\d+) h (\\d+) min$",
-   "$1 ساعة و$2 دقيقة"
+   "$1 ساعة و$2 دقيقة"
   ],
   [
    "^(\\d+) min$",
@@ -1288,5 +1288,5 @@ WWPL10N.add("ar", {
    "تمت إضافة الأداة $1. تعرض $2؛ غيّرها من الأداة نفسها."
   ]
  ],
- "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) #v2root :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) #v2root, html:lang(ar) #v2root *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}"
+ "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}"
 });

@@ -21,13 +21,13 @@ WWPL10N.add("pt", {
   "23:00 to 07:00, Pro": "Das 23:00 às 07:00, Pro",
   "3 independent outlets, and above that country's 30-day range": "3 veículos independentes, e acima da faixa de 30 dias daquele país",
   "3 independent outlets, at most 5 a day": "3 veículos independentes, no máximo 5 por dia",
-  "30 days in the time machine": "30 dias na máquina do tempo",
+  "30 days in the time machine": "30 dias de histórico",
   "30 days of history is part of Pro.": "O histórico de 30 dias faz parte do Pro.",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 países, 20 alertas por dia, 30 dias de histórico. 7 dias grátis",
   "7 days free": "7 dias grátis",
   "7 days of history": "7 dias de histórico",
   "8 or more characters": "8 caracteres ou mais",
-  "90 days in the time machine": "90 dias na máquina do tempo",
+  "90 days in the time machine": "90 dias de histórico",
   "90 days of history is part of Pro+.": "O histórico de 90 dias faz parte do Pro+.",
   "a budget decision, no one hurt": "uma decisão de orçamento, ninguém ferido",
   "a day": "por dia",
@@ -100,7 +100,7 @@ WWPL10N.add("pt", {
   "Belgorod oblast": "Oblast de Belgorod",
   "Billed monthly. Cancel any time.": "Cobrança mensal. Cancele quando quiser.",
   "Billing period": "Período de cobrança",
-  "Birth year": "Ano de nascimento",
+  "Birth year": "Nascimento",
   "Board": "Mural",
   "Buy for life": "Comprar vitalício",
   "Buy Pro for life": "Comprar Pro vitalício",
@@ -303,9 +303,9 @@ WWPL10N.add("pt", {
   "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "O ataque à Ponte Sul de Kiev estava arquivado em Rússia. Movido para Ucrânia: forças russas atacaram a ponte em Kiev.",
   "Laptop": "Notebook",
   "Last 7 days": "Últimos 7 dias",
-  "Last full pass": "Última leitura completa",
+  "Last full pass": "Última leitura",
   "Last story": "Última notícia",
-  "Latest report": "Reportagem mais recente",
+  "Latest report": "Mais recente",
   "Launch area": "Área de lançamento",
   "Launch area (est.)": "Área de lançamento (est.)",
   "Launch area, est.": "Área de lançamento, est.",
@@ -374,12 +374,12 @@ WWPL10N.add("pt", {
   "New here?": "Primeira vez aqui?",
   "new in Following": "novo em Seguindo",
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Nova reportagem: um possível ataque de drone em Kharkiv. Só um veículo até agora, então aparece como estimado.",
-  "News feeds read": "Fontes de notícias lidas",
+  "News feeds read": "Fontes lidas",
   "Next": "Próximo",
   "Next alert": "Próximo alerta",
   "Next alert, preview": "Próximo alerta, prévia",
   "Next brief at": "Próximo resumo às",
-  "Next brief in": "Próximo resumo em",
+  "Next brief in": "Resumo em",
   "Next edition at": "Próxima edição às",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Em seguida você escolhe um apelido e aceita os Termos e a Política de Privacidade. Nunca vendemos seus dados.",
   "Nickname": "Apelido",
@@ -493,7 +493,7 @@ WWPL10N.add("pt", {
   "Replaying,": "Reproduzindo,",
   "Report a mistake": "Informar um erro",
   "Report sent. A person reviews it.": "Informe enviado. Uma pessoa vai revisar.",
-  "Reports in the last 24 h": "Reportagens nas últimas 24 h",
+  "Reports in the last 24 h": "Reportagens em 24 h",
   "Required": "Obrigatório",
   "Reset your password": "Redefina sua senha",
   "Restore a purchase": "Restaurar uma compra",
@@ -550,7 +550,7 @@ WWPL10N.add("pt", {
   "Shown at city level.": "Mostrado no nível da cidade.",
   "Shows the globe and the countries you follow.": "Mostra o globo e os países que você segue.",
   "Sign up": "Cadastrar",
-  "Sign up free": "Cadastre-se grátis",
+  "Sign up free": "Cadastre-⁠se",
   "Signed in": "Conectado",
   "Simulate a new report": "Simular uma nova reportagem",
   "Site": "Site",
@@ -615,7 +615,7 @@ WWPL10N.add("pt", {
   "This is the window": "Esta é a janela",
   "Thu": "qui",
   "Thursday": "quinta-feira",
-  "Time machine": "Máquina do tempo",
+  "Time machine": "Histórico",
   "Times in UTC, and": "Horários em UTC, e",
   "Today": "Hoje",
   "Today's brief and every source": "O resumo de hoje e todas as fontes",
@@ -845,7 +845,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^(\\d+) h (\\d+) min$",
-   "$1 h $2 min"
+   "$1 h $2 min"
   ],
   [
    "^(\\d+) min$",
@@ -1253,7 +1253,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^Alerts for (.+) are on: at most 5 a day, never the same event twice\\. The time machine goes back 7 days\\.$",
-   "Alertas de $1 ativados: no máximo 5 por dia, nunca o mesmo evento duas vezes. A máquina do tempo volta 7 dias."
+   "Alertas de $1 ativados: no máximo 5 por dia, nunca o mesmo evento duas vezes. O histórico vai até 7 dias."
   ],
   [
    "^Account created\\. Following (.+); alerts are on\\.$",
@@ -1304,5 +1304,5 @@ WWPL10N.add("pt", {
    "Widget $1 adicionado. Ele mostra $2; mude pelo próprio widget."
   ]
  ],
- "css": "/* 포르투갈어: 긴 낱말은 하이픈으로 나눕니다 */\nhtml:lang(pt) #v2root{hyphens:auto}"
+ "css": "/* 포르투갈어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(pt) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(pt) body .lnt .t span, html:lang(pt) body .ck a{white-space:nowrap}html:lang(pt) body .ck em{display:inline-block}"
 });
