@@ -12,6 +12,7 @@ import { useAppStore } from "@/lib/store";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
+import { withAlerts } from "@/lib/v2/alerts";
 
 declare global {
   interface Window {
@@ -89,7 +90,7 @@ export function V2App() {
           ph: (s) => photos.get(s.id) || "",
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
-        window.WWP_API = WWP_API;
+        window.WWP_API = withAlerts(WWP_API); // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts)
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);

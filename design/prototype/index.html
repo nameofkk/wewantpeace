@@ -2618,6 +2618,36 @@ const topicT=t=>{const k=t.dataset.topic,on=!hid.has(k),nm=t.textContent.trim();
  const n=S.filter(s=>s.topic===k&&recent(s)).length;
  toast(on?`${nm} hidden: ${n} ${n===1?'story':'stories'} left your alerts, the brief and the globe.`:`${nm} is back in your alerts, the brief and on the globe.`,{ic:on?'info':'ok',act:on?'Undo':null,fn:()=>topicT(t)})};
 
+/* alert and email switches belong to the account (window.WWP_API): after login the console is set from the server,
+   each change is saved at once and put back if the server says no. Logged out, a switch asks for an account first;
+   hiding a topic still works on this device */
+const ALS={};let alBusy=0;
+const alEls=()=>({verified:$('#alerts [data-lamp]'),fast:$('#alerts .guard .tg'),quiet:$('#alerts [data-quiet]'),weekly:[...$$('#wCons .tg:not([data-pro])')].find(g=>!g.closest('#alerts'))});
+const alHid=()=>[...$$('#alerts [data-topic]')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.topic);
+const alRead=()=>{const o={hidden:alHid()};for(const[k,g]of Object.entries(alEls()))if(g)o[k]=g.getAttribute('aria-checked')==='true';return o};
+const alApply=p=>{if(!p)return;alBusy=1;try{const E=alEls();
+ for(const k of['verified','fast','quiet','weekly']){const g=E[k],on=p[k];if(!g||typeof on!=='boolean')continue;g.setAttribute('aria-checked',on);
+  if(k==='verified'){$('#lpA').classList.toggle('on',on);$('#lpAt').textContent=on?'Alerts on':'Alerts off'}
+  if(k==='quiet'){$('#lpQ').classList.toggle('on',on);$('#lpQt').textContent=on?'Quiet hours on':'Quiet hours off'}
+  if(k==='fast'&&on){const gd=g.closest('.guard');if(gd&&!gd.classList.contains('up'))guardT(gd)}}
+ if(typeof p.weekly==='boolean')AU.mkt=p.weekly;
+ if(Array.isArray(p.hidden)){$$('#alerts [data-topic]').forEach(b=>{const k=b.dataset.topic;if(p.hidden.includes(k))hid.add(k);else hid.delete(k)});$$('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',hid.has(b.dataset.topic)));drawBrief();if(typeof tickAll==='function')tickAll();window.dispatchEvent(new Event('wwp-range'))}
+ Object.assign(ALS,alRead())}finally{alBusy=0}};
+Object.assign(ALS,alRead());
+const alSave=()=>{const a=API();if(alBusy||!AU.user||!a||!a.setAlerts)return;const now=alRead(),d={};
+ for(const k of['verified','fast','quiet','weekly'])if(k in now&&now[k]!==ALS[k])d[k]=now[k];
+ if(now.hidden.join()!==(ALS.hidden||[]).join()){d.hide={};$$('#alerts [data-topic]').forEach(b=>d.hide[b.dataset.topic]=b.getAttribute('aria-pressed')==='true')}
+ if(!Object.keys(d).length)return;const prev={...ALS};Object.assign(ALS,now);if('weekly' in d)AU.mkt=d.weekly;
+ a.setAlerts(d).then(r=>{if(!r.ok){alApply(prev);toast(`Could not save that change. ${aErr(r)}`,{ic:'info'});return}
+  const ps=r.data&&r.data.push;
+  if(ps==='blocked')toast('Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.',{ic:'info'});
+  else if(ps==='unsupported')toast('Saved. This browser cannot show notifications. The app can.',{ic:'info'})})};
+/* logged out, a switch here would change nothing real, so it asks for an account (a locked Pro switch keeps its own message) */
+$('#wCons').addEventListener('click',e=>{const g=e.target.closest('.tg');if(!g||AU.user||!API())return;if(g.hasAttribute('data-pro')&&!AU.plan)return;
+ e.stopPropagation();shake(g);toast('Log in to set alerts and email. They follow your account to every device.',{ic:'info',link:['Log in','#login']})},true);
+$('#wCons').addEventListener('click',alSave);addEventListener('wwp-range',alSave);
+{const a=API();if(a&&a.onAlerts)a.onAlerts(alApply)}
+
 /* sheets: share, feedback, checkout; Esc or the backdrop closes the top one */
 let lastF=null;
 const sheetOpen=id=>{const o=$(id);if(!o.classList.contains('on'))lastF=document.activeElement;o.classList.add('on');document.body.classList.add('sheet');setTimeout(()=>{const f=o.querySelector('input:not([readonly]),textarea,select');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})},80)};
