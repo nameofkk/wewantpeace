@@ -119,9 +119,14 @@ async function fires(): Promise<V2Layers["fires"]> {
   return { n: f.length, pts };
 }
 
+// 인터넷 끊김(IODA)은 상업 이용 약관을 확인하기 전까지 시안에서 숨김(시안의 IODA_OK=false).
+// 시안에서 켤 때 이 값도 같이 true 로 바꾼다. 꺼져 있으면 서버에 묻지 않는다.
+const IODA_ON = false;
+
 async function outage(lang: Lang): Promise<OutageRow[]> {
-  // 수집기가 48시간 뒤 지우므로 96시간을 달라고 해도 실제로는 약 이틀치다
-  const g = await get<GeoPoints>("/signals/outage", { hours: 96 }, true);
+  if (!IODA_ON) return [];
+  // 수집기가 48시간 뒤 지우고, 시안도 "48 h" 로 보여 준다
+  const g = await get<GeoPoints>("/signals/outage", { hours: 48 }, true);
   const by = new Map<string, { lat: number; lon: number; n: number; top: number; sig: Set<string> }>();
   for (const x of g?.features || []) {
     const cc = x.properties?.country_code;
