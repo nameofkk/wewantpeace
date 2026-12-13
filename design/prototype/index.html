@@ -1767,6 +1767,16 @@ body.cabin.v-window #wLab{display:block}
 }
 @media(min-width:601px){#warP .ws{display:none}}
 @media(max-width:600px){#warP .ws{display:inline}}
+/* map layers: wiring only, drawn plainly until the design pass. Restyle here and in LYS (script), nothing else depends on the look */
+.wlyr{gap:4px 8px}
+.wlyr .lyk{font-size:11.5px;color:var(--faint)}
+.lyb{display:flex;flex-wrap:wrap;gap:2px}
+.lyb button{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:999px;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.lyb button[aria-pressed=true]{background:rgba(233,238,245,.13);color:var(--ink)}
+.lyb button[aria-busy=true]{opacity:.55}
+.wlyA{font-size:11px;line-height:1.45;color:var(--faint)}
+.wlyA a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){.lyb button{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}}
 body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300px)}
 @media(max-width:600px){body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:62svh}}
@@ -1935,6 +1945,8 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
   <div class="wbars" id="wBars" role="img" aria-label="Events over time"></div>
   <div class="wmeta"><span class="wseg" role="group" aria-label="Range"><button type="button" data-r="0" aria-pressed="true">24 h</button><button type="button" data-r="7" aria-pressed="false">7 d</button><button type="button" data-r="30" aria-pressed="false">30 d</button><button type="button" data-r="90" aria-pressed="false">90 d</button></span><span id="wCnt"></span></div>
  </div>
+ <div class="wrow wlyr" id="lyrRow" role="group" aria-label="Map layers"><span class="lyk">Layers</span><span class="lyb"><button type="button" data-ly="night" aria-pressed="false"><span class="wl">Night lights</span><span class="ws">Night</span></button><button type="button" data-ly="damage" aria-pressed="false"><span class="wl">Damage maps</span><span class="ws">Damage</span></button><button type="button" data-ly="displacement" aria-pressed="false"><span class="wl">Displaced people</span><span class="ws">Displaced</span></button><button type="button" data-ly="airspace" aria-pressed="false"><span class="wl">Airspace warnings</span><span class="ws">Airspace</span></button><button type="button" data-ly="fires" data-pro="" aria-pressed="false">Fires<span class="lockic"></span></button><button type="button" data-ly="outage" data-pro="" aria-pressed="false">Outages<span class="lockic"></span></button></span></div>
+ <div class="wlyA" id="lyrA" hidden></div>
  <div class="wnote"><span><span class="wl">Sample events for review. Deaths appear only from UCDP records, weeks later.</span><span class="ws">Sample events for review.</span></span><button type="button" id="wDemo">Simulate a new report</button></div>
 </div>
 
@@ -3845,11 +3857,13 @@ const drawRing=()=>{const r=$('#coRing');if(co!==0||mode!=='cabin'||view!=='wind
 const DAY=864e5,HR=36e5,CAPms=+CAP,kmU=d=>d/6371*ER;
 const areaT=radial([[0,'rgba(255,255,255,.08)'],[.8,'rgba(255,255,255,.2)'],[.97,'rgba(255,255,255,.32)'],[1,'rgba(255,255,255,0)']]);
 const discT=cvTex(64,g=>{const r=g.createRadialGradient(32,32,0,32,32,30);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.7,'rgba(255,255,255,1)');r.addColorStop(.86,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
-const WTY={shell:'Shelling',drone:'Drone strike',missile:'Missile strike',air:'Air strike',clash:'Armed clash'};
+const WTY={shell:'Shelling',drone:'Drone strike',missile:'Missile strike',air:'Air strike',clash:'Armed clash',bomb:'Bombing',civ:'Attack on civilians',other:'Other attack'};
 const WPREC={city:'City-level location',town:'Town-level location',region:'Region only'};
 const WOFF={UA:'Ukrainian regional administration',RU:'Russian regional governor',PS:'Gaza Civil Defence',LB:'Lebanese Health Ministry',YE:'Local authorities',SD:'Sudanese army'};
 const WE=[];
-{let sd=91127;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+/* live events (window.WWP.war, frontend lib/v2/war.ts) replace the samples; an empty list means the server had none to show */
+const LIVEW=Array.isArray(D.war);if(LIVEW)WE.push(...D.war);
+if(!LIVEW){let sd=91127;const r=()=>(sd=sd*16807%2147483647)/2147483647;
  const PL=[['Pokrovsk','UA',48.28,37.18,9,'Donetsk oblast','town'],['Kostiantynivka','UA',48.53,37.71,7,'Donetsk oblast','town'],['Kharkiv','UA',49.99,36.23,6,'Kharkiv oblast','city'],['Zaporizhzhia','UA',47.84,35.14,5,'Zaporizhzhia oblast','city'],['Kherson','UA',46.64,32.62,5,'Kherson oblast','city'],['Sumy','UA',50.91,34.8,4,'Sumy oblast','city'],['Odesa','UA',46.48,30.72,3,'Odesa oblast','city'],['Belgorod','RU',50.6,36.59,3,'Belgorod oblast','city'],['Kursk','RU',51.73,36.19,2,'Kursk oblast','region'],
   ['Gaza City','PS',31.52,34.45,7,'Gaza Strip','city'],['Khan Yunis','PS',31.35,34.31,5,'Gaza Strip','city'],['Jenin','PS',32.46,35.3,2,'West Bank','town'],['Nabatieh','LB',33.38,35.48,3,'South Lebanon','town'],['Hodeidah','YE',14.8,42.95,2,'Al Hudaydah','city'],['El Fasher','SD',13.63,25.35,6,'North Darfur','city'],['Omdurman','SD',15.65,32.48,3,'Khartoum state','city']];
  const TY={UA:['shell','shell','drone','drone','missile','clash'],RU:['drone','drone','shell'],PS:['air','air','clash'],LB:['air'],YE:['air'],SD:['clash','clash','shell','drone']};
@@ -3859,7 +3873,7 @@ const WE=[];
   else if(r()<.42){c=true;if(r()<.4)basis='official';else n=3+Math.floor(r()*6)}else{c=false;n=1+Math.floor(r()*2)}
   WE.push({place:p[0],cc:p[1],area:p[5],prec:p[6],lat:p[2]+(r()-.5)*.36,lon:p[3]+(r()-.5)*.5,t:CAPms-age,ty,c,basis,n,deaths,src:basis==='official'?WOFF[p[1]]+' statement':''})}}
 /* strikes in the last 24 hours that come with a stated launch area */
-WE.push({place:'Kyiv',cc:'UA',area:'Kyiv',prec:'city',lat:50.42,lon:30.56,t:CAPms-12.3*HR,ty:'missile',c:true,basis:'official',n:3,src:'Ukrainian Air Force statement and 3 outlets',title:'Missile strike on Kyiv\'s Southern Bridge',tk:'missile strike, Ukrainian Air Force and 3 outlets',why:'The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today\'s stories.',from:{lat:51.48,lon:46.21,r:120,name:'Saratov region, Russia',src:'the Ukrainian Air Force statement'}},
+if(!LIVEW)WE.push({place:'Kyiv',cc:'UA',area:'Kyiv',prec:'city',lat:50.42,lon:30.56,t:CAPms-12.3*HR,ty:'missile',c:true,basis:'official',n:3,src:'Ukrainian Air Force statement and 3 outlets',title:'Missile strike on Kyiv\'s Southern Bridge',tk:'missile strike, Ukrainian Air Force and 3 outlets',why:'The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today\'s stories.',from:{lat:51.48,lon:46.21,r:120,name:'Saratov region, Russia',src:'the Ukrainian Air Force statement'}},
  {place:'Odesa',cc:'UA',area:'Odesa oblast',prec:'city',lat:46.49,lon:30.74,t:CAPms-7*HR,ty:'drone',c:true,basis:'outlets',n:4,title:'Drone strike on Odesa port',tk:'drone strike on the port, 4 outlets',why:'Four outlets reported damage to port buildings. The Air Force named the area the drones came from.',from:{lat:46.05,lon:38.17,r:55,name:'Primorsko-Akhtarsk area, Russia',src:'the Ukrainian Air Force statement'}},
  {place:'Eilat',cc:'IL',area:'Southern District',prec:'city',lat:29.56,lon:34.95,t:CAPms-10.5*HR,ty:'missile',c:true,basis:'official',n:6,src:'Israeli military statement and 6 outlets',title:'Missile fired at Eilat, intercepted',tk:'missile from Yemen intercepted, Israeli military',why:'The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.',from:{lat:15.6,lon:44.0,r:160,name:'northern Yemen',src:'the Houthi claim and the Israeli military'}});
 const DEMO={place:'Kharkiv',cc:'UA',area:'Kharkiv oblast',prec:'city',lat:49.97,lon:36.27,t:CAPms-6e4,ty:'drone',c:false,basis:'outlets',n:1,live:false,demo:true};WE.push(DEMO);
@@ -3879,7 +3893,7 @@ WE.forEach(e=>{if(!e.from)return;const F=e.from,a=v3(F.lat,F.lon,1).normalize(),
  e.arc={lw:0,g,pts,N,fullM,trG,trM,hd,hm,fl,fm,cm,lab,c:v3(F.lat,F.lon,ER*1.003),cr:kmU(F.r),fire:-99,pq:0,k:WARC.length};WARC.push(e)});
 
 /* effect level fixed at B (standard): one pass per strike, a short flash and one ring */
-let warLv=1,wSpan=DAY,wFrom=CAPms-DAY,prevCur=CAPms,wBin=-1,demoDone=false;const rp={on:false,q:1,dur:9};
+let warLv=1,wSpan=DAY,wFrom=CAPms-DAY,prevCur=CAPms,wBin=-1,demoDone=LIVEW;const rp={on:false,q:1,dur:9};
 const wv=new T.Vector3(),wn=new T.Vector3(),wc=new T.Vector3();
 const facing=p=>{wv.copy(p).applyMatrix4(spin.matrixWorld);wn.copy(wv).sub(earthG.position).normalize();wc.copy(cam.position).sub(wv).normalize();return wn.dot(wc)};
 const scr=p=>{wv.copy(p).applyMatrix4(spin.matrixWorld).project(cam);return[(wv.x+1)/2*innerWidth,(1-wv.y)/2*innerHeight]};
@@ -3922,7 +3936,7 @@ const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;focusLL(
  const basis=e.basis==='ucdp'?'UCDP confirmed record':e.basis==='official'?(e.src||'Official statement'):`${e.n} independent outlet${e.n>1?'s':''}`;
  const why=e.why||(e.basis==='ucdp'?`UCDP confirmed this event weeks later, with a best estimate of ${e.deaths} ${e.deaths===1?'death':'deaths'}.`:e.c?(e.basis==='official'?'Confirmed by an official statement. Outlet reports are still coming in.':`Confirmed by ${e.n} independent outlets.`):`${e.n===1?'One outlet':e.n+' outlets'} so far. It stays estimated until 3 independent outlets or an official statement agree.`);
  $('#cardC').innerHTML=`<div class="pl">${esc(e.place)}, ${esc(e.area)}</div><h3 id="cardH">${esc(e.title||(WTY[e.ty]+(e.c?' in ':' reported in ')+e.place))}</h3><p>${esc(why)}</p><div class="cmeta">${e.c?'<span class="lbl wc">Confirmed</span>':'<span class="lbl u">Estimated</span>'}<span>${agoT(e.t)}, ${fmtT(e.t)}</span></div>
- <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?`${esc(F.name)}, estimated from ${esc(F.src)}`:'Not stated'}</dd><dt>Location</dt><dd>${WPREC[e.prec]}</dd></dl><div class="wfoot">Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.</div>`;
+ <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?`${esc(F.name)}, estimated from ${esc(F.src)}`:'Not stated'}</dd><dt>Location</dt><dd>${e.loc?esc(e.loc):WPREC[e.prec]}</dd></dl><div class="wfoot">${e.foot?esc(e.foot)+(e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''):'Sample event drawn for this prototype. Live events will come from GDELT signals, outlet counts and UCDP records.'}</div>`;
  $('#card').classList.add('on');placeEv()};
 const wPB=()=>warOn&&!$('#warP').hidden?innerHeight-$('#warP').getBoundingClientRect().top+12:96;
 const placeEv=()=>{if(evI<0)return;const c=$('#card');if(!c.classList.contains('on')){evI=-1;return}if(innerWidth<900||tw)return;const[px,py]=scr(WE[evI].g.position);let x=px+24,y=py-60;if(x+390>innerWidth)x=px-394;x=Math.max(railR+12,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-wPB(),y));c.style.left=x+'px';c.style.top=y+'px'};
@@ -3955,6 +3969,46 @@ const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;w
 $('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
 HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};
 drawBars();playIc();
+
+/* live updates (frontend lib/v2/live.ts calls window.__live): a story already on the globe takes its new outlet count and verified
+   state, and its pin follows on the next frame; new verified changes, corrections and notices go on the top strip */
+const tkKind=y=>y.k||({Verified:'verified',Correction:'correction',Notice:'notice'})[y.tg]||y.tg;
+window.__live={
+ story:(id,p)=>{const i=S.findIndex(s=>s.id===id);if(i<0)return null;const s=S[i],was={n:s.n,ver:s.ver};
+  if(p.n>s.n)s.n=p.n;if(p.ver&&!s.ver){s.ver=true;s.need=0}else if(p.need!=null&&!s.ver)s.need=Math.min(s.need,p.need);
+  if(p.t&&new Date(p.t)>new Date(s.t))s.t=p.t;return{i,was}},
+ tk:(x,quiet)=>{if(TK.some(y=>tkKind(y)===tkKind(x)&&(x.i!=null?y.i===x.i:y.u===x.u)))return false;
+  if(!quiet){tkAdd(x);return true}
+  const j=TK.findIndex(y=>y.t&&y.t<x.t);TK.splice(j<0?TK.length:j,0,x);tkRender();return true}};
+/* with live conflict events the panel drops the sample note and the demo */
+if(LIVEW){const has=WE.some(e=>!e.demo);$('#wDemo').style.display='none';
+ $('#warP .wnote .wl').textContent=has?'Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.':'No conflict events to show right now.';
+ $('#warP .wnote .ws').textContent=has?'Locations blurred to about 55 km.':'No conflict events right now.'}
+
+/* map layers, drawn plainly until the design pass. Data comes from window.WWP_API.layer(id) (frontend lib/v2/layers.ts) in one shape:
+   points [{lat,lon,v,label}] or a whole-Earth texture, plus the source line, which stays on screen while the layer is on.
+   Colours and sizes live only in LYS; the layers show with the conflict panel and hide with it. */
+const LYS={night:{op:.8},damage:{col:'#ffb84d',sz:.15},displacement:{col:'#7fb2ff',sz:.08,max:.42},airspace:{col:'#ff8a7a',sz:.15},fires:{col:'#ff7a2e',sz:.045},outage:{col:'#c08bff',sz:.12}};
+const LYN={night:'Night lights',damage:'Damage maps',displacement:'Displaced people',airspace:'Airspace warnings',fires:'Fires',outage:'Internet outages'};
+const LY={};
+const lyBuild=(id,d)=>{const st=LYS[id],g=new T.Group();g.visible=false;spin.add(g);
+ if(d.texture){const m=new T.MeshBasicMaterial({transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});g.add(new T.Mesh(new T.SphereGeometry(ER*1.002,96,64),m));
+  new T.TextureLoader().setCrossOrigin('anonymous').load(d.texture,tx=>{tx.encoding=T.sRGBEncoding;m.map=tx;m.opacity=st.op;m.needsUpdate=true},undefined,()=>toast(`Could not load ${LYN[id]}.`,{ic:'info'}));return g}
+ const B=new Map();(d.points||[]).forEach(p=>{const k=st.max&&p.v!=null?Math.min(3,Math.floor(p.v*4)):-1;if(!B.has(k))B.set(k,[]);B.get(k).push(v3(p.lat,p.lon,ER*1.004))});
+ B.forEach((ps,k)=>{const sz=k<0?st.sz:st.sz+(st.max-st.sz)*k/3;
+  g.add(new T.Points(new T.BufferGeometry().setFromPoints(ps),new T.PointsMaterial({map:dotT,color:lin(st.col),size:sz,sizeAttenuation:true,transparent:true,opacity:.9,depthWrite:false})))});return g};
+const lyVis=()=>{const on=warOn&&!$('#warP').hidden;for(const k in LY)if(LY[k].g)LY[k].g.visible=on&&LY[k].on};
+const lyAttr=()=>{const el=$('#lyrA'),L=Object.keys(LY).filter(k=>LY[k].on&&LY[k].d);el.hidden=!L.length;
+ el.innerHTML=L.map(k=>{const d=LY[k].d,a=d.attr||{};const src=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.text||'Source')}</a>`:esc(a.text||'');
+  return`<div>${esc(LYN[k])}${d.points?`, <span class="num">${d.count}</span> shown`:''}${d.stale?', update delayed':''}. ${src}</div>`}).join('')};
+new MutationObserver(lyVis).observe($('#warP'),{attributes:true,attributeFilter:['hidden']});
+$('#lyrRow').addEventListener('click',async e=>{const b=e.target.closest('[data-ly]');if(!b)return;const id=b.dataset.ly,L=LY[id]||(LY[id]={on:false});
+ if(L.on){L.on=false;b.setAttribute('aria-pressed','false');lyVis();lyAttr();return}
+ if(b.hasAttribute('data-pro')&&!AU.plan){shake(b);toast(AU.user?'Fires and internet outages are part of Pro.':'Fires and internet outages are part of Pro. Log in first.',{ic:'lock',link:AU.user?['See plans','#plans']:['Log in','#login']});return}
+ const a=API();if(!a||!a.layer){toast('Layer data comes from the live site. This prototype has none.',{ic:'info'});return}
+ if(L.busy)return;L.busy=1;b.setAttribute('aria-busy','true');const r=await a.layer(id);L.busy=0;b.removeAttribute('aria-busy');
+ if(!r.ok){toast(r.code==='notfound'?`${LYN[id]} is not available yet.`:r.code==='auth'?'Fires and internet outages are part of Pro.':`Could not load ${LYN[id]}. ${aErr(r)}`,{ic:'info'});return}
+ if(!L.g)L.g=lyBuild(id,r.data);L.d=r.data;L.on=true;b.setAttribute('aria-pressed','true');lyVis();lyAttr()});
 
 /* size and loop */
 const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;earthG.position.z=ecZ();measure();unsettle();layout();tkW=0;
