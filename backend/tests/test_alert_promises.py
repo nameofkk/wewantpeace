@@ -114,3 +114,22 @@ async def test_digest_marks_unconfirmed_lines(db, redis_mock):
     assert "· Verified story\n" in body + "\n"
     assert "· Early story (Unconfirmed)" in body
     assert "KScore" not in body
+
+
+@pytest.mark.asyncio
+async def test_digest_skips_story_already_in_dynamic_island(db, redis_mock):
+    user = await _user(db, lang="en")
+    key = f"{DIGEST_BUFFER_KEY_PREFIX}{user.id}"
+    for cid, title in (("c1", "Shown in the island"), ("c2", "Only by push")):
+        await redis_mock.rpush(key, json.dumps({
+            "cluster_id": cid, "title": title, "title_ko": title, "country_code": "", "severity": 50,
+            "kscore": 5.0, "lane": "verified", "verified": True, "ts": 1, "log_id": None,
+            "platform": "web", "language": "en", "tz_name": "", "home_country": "",
+        }))
+    await redis_mock.setex(f"la:u:{user.id}:c1", 3600, "1")
+    with patch("worker.push.push_service._split_and_send", return_value=(1, [], {})) as fcm:
+        await flush_alert_digests(db=db, redis=redis_mock)
+    body = fcm.call_args.kwargs["body"]
+    assert "Only by push" in body and "Shown in the island" not in body
+    # 푸시로 보낸 소식은 아일랜드가 다시 띄우지 않게 표시
+    assert await redis_mock.exists(f"push:u:{user.id}:c2")

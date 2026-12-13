@@ -13,6 +13,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 
   type Issue = {
     title: string; title_ko?: string | null; country_code?: string | null; image_url?: string | null;
+    independent_sources?: number | null;
     last_event_at?: string; events?: { title: string; image_url?: string | null; source_tier?: string | null;
       source_name?: string | null }[];
   };
@@ -44,7 +45,8 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     .sort((a, b) => (rank[a.source_tier || ""] ?? 3) - (rank[b.source_tier || ""] ?? 3))[0];
   const rawTitle = isTemplateTitle(issue.title) && bestEvent ? bestEvent.title : issue.title;
   const headline = cleanHeadline(rawTitle || issue.title_ko || "Conflict update");
-  const n = sourceCount(events);
+  // 화면 카드와 같은 숫자: 같은 회사 계열은 한 곳으로 센 독립 매체 수. 없을 때만 매체 이름 수로
+  const n = issue.independent_sources && issue.independent_sources > 0 ? issue.independent_sources : sourceCount(events);
   const date = issue.last_event_at
     ? new Date(issue.last_event_at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
     : "";

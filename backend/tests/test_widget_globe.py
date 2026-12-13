@@ -156,27 +156,36 @@ class FakeApns:
 
 @pytest.mark.asyncio
 async def test_push_rules(db, redis_mock):
+    """팔로우한 나라만, 푸시로 이미 받은 소식은 건너뜀, 펼쳐 알리기는 새로 띄울 때·경계 이상만 (12/13)."""
     now = datetime.now(timezone.utc)
-    fan, world, fresh_user = (User(firebase_uid=f"u-{uuid.uuid4()}", plan="free") for _ in range(3))
-    db.add_all([fan, world, fresh_user])
+    fan, world, fresh_user, ir_fan, pushed = (User(firebase_uid=f"u-{uuid.uuid4()}", plan="free") for _ in range(5))
+    db.add_all([fan, world, fresh_user, ir_fan, pushed])
     await db.flush()
+    ir = _cluster("IR", "Tanker seized in the Strait of Hormuz by navy", minutes_ago=3, severity=90)
     db.add_all([
         UserArea(user_id=fan.id, area_type="country", country_code="UA"),
         # fan: 떠 있는 아일랜드가 있다(update) + start 토큰
         LiveActivityToken(user_id=fan.id, kind="update", token="11" * 40, lang="en", last_seen_at=now),
         LiveActivityToken(user_id=fan.id, kind="start", token="12" * 40, lang="en", last_seen_at=now),
-        # world: 팔로우 없음, start 토큰만
+        # world: 팔로우 없음 → 심각 단계여도 띄우지 않는다
         LiveActivityToken(user_id=world.id, kind="start", token="21" * 40, lang="ko", last_seen_at=now),
         # fresh_user: update 토큰이 죽었다 → start 로 새로 띄운다
         UserArea(user_id=fresh_user.id, area_type="country", country_code="UA"),
         LiveActivityToken(user_id=fresh_user.id, kind="update", token="31" * 40, lang="en", last_seen_at=now),
         LiveActivityToken(user_id=fresh_user.id, kind="start", token="32" * 40, lang="en", last_seen_at=now),
+        # ir_fan: IR 팔로우, 한국어
+        UserArea(user_id=ir_fan.id, area_type="country", country_code="IR"),
+        LiveActivityToken(user_id=ir_fan.id, kind="start", token="41" * 40, lang="ko", last_seen_at=now),
+        # pushed: IR 팔로우, 같은 소식을 푸시로 이미 받음
+        UserArea(user_id=pushed.id, area_type="country", country_code="IR"),
+        LiveActivityToken(user_id=pushed.id, kind="start", token="51" * 40, lang="en", last_seen_at=now),
         _cluster("UA", "Drone strike hits Kharkiv power station overnight", minutes_ago=5, severity=40),
-        _cluster("IR", "Tanker seized in the Strait of Hormuz by navy", minutes_ago=3, severity=90),
+        ir,
         _cluster("JP", "Old verified story outside the twenty minute window", minutes_ago=90, severity=90),
         _cluster("SD", "Unverified claim that must not reach the island", minutes_ago=2, verified=False, severity=90),
     ])
     await db.flush()
+    await redis_mock.setex(f"push:u:{pushed.id}:{ir.id}", 3600, "1")
 
     fake = FakeApns(dead={"31" * 40})
     res = await la.push_live_activities(db, redis_mock, client=fake, now=now)
@@ -185,16 +194,22 @@ async def test_push_rules(db, redis_mock):
     by_tok = {}
     for tok, ev, alert in fake.sent:
         by_tok.setdefault(tok, []).append((ev, alert))
-    # fan: UA(팔로우, 2단계)와 IR(4단계) 둘 다 떠 있는 아일랜드 갱신. 둘 다 알림 펼침
-    assert [e for e, _ in by_tok["11" * 40]] == ["update", "update"]
+    # fan: UA(팔로우, 2단계)만 떠 있는 아일랜드 갱신. 2단계라 펼치지 않는다. IR 은 팔로우 안 해서 없음
+    assert by_tok["11" * 40] == [("update", None)]
     assert "12" * 40 not in by_tok
-    # world: UA(2단계, 팔로우 안 함)는 건너뛰고 IR(4단계)만 새로 띄움, 한국어 문구
-    assert by_tok["21" * 40] == [("start", {"title": "심각 · 매체 3곳 확인", "body": "Tanker seized in the Strait of Hormuz by navy"})]
-    # fresh_user: 죽은 update 토큰 → start 로 넘어감, 두 번째부터는 start 만
+    # world: 팔로우한 나라가 없으면 아무것도 안 띄운다
+    assert "21" * 40 not in by_tok
+    # fresh_user: 죽은 update 토큰 → start 로 넘어감
     assert [e for e, _ in by_tok["31" * 40]] == ["update"]
-    assert [e for e, _ in by_tok["32" * 40]] == ["start", "start"]
+    assert [e for e, _ in by_tok["32" * 40]] == ["start"]
     dead = (await db.execute(select(LiveActivityToken).where(LiveActivityToken.token == "31" * 40))).scalar_one()
     assert dead.status == "expired"
+    # ir_fan: IR(4단계)을 새로 띄움, 한국어 문구
+    assert by_tok["41" * 40] == [("start", {"title": "심각 · 매체 3곳 확인", "body": "Tanker seized in the Strait of Hormuz by navy"})]
+    # pushed: 푸시로 이미 받은 소식이라 건너뜀
+    assert "51" * 40 not in by_tok
+    # 아일랜드로 보낸 소식은 푸시에서 빼도록 표시가 남는다
+    assert await redis_mock.exists(f"la:u:{ir_fan.id}:{ir.id}")
 
     # 다시 돌려도 같은 소식은 두 번 안 보낸다
     fake2 = FakeApns()

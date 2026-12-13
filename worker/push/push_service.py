@@ -62,6 +62,9 @@ ALERT_DEDUP_TTL = 7 * 86400
 QUIET_MISSED_PREFIX = "quiet:missed:"
 QUIET_MISSED_TTL = 36 * 3600
 QUIET_SUMMARY_MAX_LINES = 3
+# 같은 소식을 푸시와 다이내믹 아일랜드로 겹쳐 보내지 않기 위한 표시 (사람·소식마다 48시간)
+LIVE_ACTIVITY_SHOWN_PREFIX = "la:u:"   # live_activity.py 가 아일랜드로 보낸 뒤 남긴다
+PUSH_SENT_PREFIX = "push:u:"           # 여기서 푸시로 보낸 뒤 남긴다
 DIGEST_MAX_DISPLAY = 3  # 요약에 표시할 최대 이벤트 건수
 
 # ── Spike Push Count: FREE 유저 spike 알림 횟수 추적 (Pro 전환 프롬프트) ──
@@ -956,6 +959,17 @@ async def _update_logs_failed(
         )
 
 
+async def _update_logs_suppressed(log_ids: list[_uuid.UUID], reason: str, db: AsyncSession):
+    """보내려던 기록을 '걸러짐'으로 바꾼다 (예: 다이내믹 아일랜드로 이미 보여 줌)."""
+    if not log_ids:
+        return
+    await db.execute(
+        update(AlertDeliveryLog)
+        .where(AlertDeliveryLog.id.in_(log_ids))
+        .values(decision="suppressed", suppression_reason=reason, updated_at=datetime.now(timezone.utc))
+    )
+
+
 async def _insert_suppressed_logs(
     suppressed: list[_SuppressedInfo],
     cluster_id: str,
@@ -1152,6 +1166,22 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
                 unique.append(it)
         items = unique
 
+        # 아이폰 다이내믹 아일랜드로 이미 보여 준 소식은 푸시로 또 보내지 않는다
+        # (Apple 지침: 같은 소식을 라이브 액티비티와 푸시로 겹쳐 보내지 말 것. worker/push/live_activity.py)
+        shown_in_island: list[_uuid.UUID] = []
+        kept: list[dict] = []
+        for it in items:
+            if await redis.exists(f"{LIVE_ACTIVITY_SHOWN_PREFIX}{user_id_str}:{it.get('cluster_id', '')}"):
+                if it.get("log_id"):
+                    shown_in_island.append(_uuid.UUID(it["log_id"]))
+                continue
+            kept.append(it)
+        if shown_in_island:
+            await _update_logs_suppressed(shown_in_island, "live_activity", db)
+        items = kept
+        if not items:
+            continue
+
         # 심각도 내림차순 정렬
         items.sort(key=lambda x: x.get("severity", 0), reverse=True)
 
@@ -1237,6 +1267,10 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
             )
             total_sent += sent
             flushed_users += 1
+            if sent:
+                # 다이내믹 아일랜드가 같은 소식을 다시 띄우지 않게 표시해 둔다
+                for it in items:
+                    await redis.setex(f"{PUSH_SENT_PREFIX}{user_id_str}:{it.get('cluster_id', '')}", 48 * 3600, "1")
 
             # 전달 로그 업데이트
             sent_log_ids: list[_uuid.UUID] = []

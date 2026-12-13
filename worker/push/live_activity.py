@@ -5,9 +5,12 @@
 
 누구에게 보내나 (5분마다, worker.tasks.push_live_activities)
 - 앱에서 다이내믹 아일랜드를 켜 두고 토큰을 맡긴 사용자(live_activity_tokens)
-- 팔로우한 나라의 확인된 변화: 단계와 상관없이
-- 팔로우하지 않은 나라: 경계(3)·심각(4) 단계만
+- 팔로우한 나라의 확인된 변화만 (화면 약속: "When a country you follow changes", 12/13)
 - 한 사람에게 하루 8건까지, 같은 소식은 한 번만
+- 같은 소식을 푸시로 이미 받은 사람에게는 띄우지 않는다. 아일랜드로 띄운 소식은 푸시에서 뺀다
+  (Apple 지침: "don't use push notifications alongside Live Activities for the same updates")
+- 아일랜드를 펼치며 알리는 것은 새로 띄울 때와 경계(3)·심각(4) 단계일 때만
+  (Apple 지침: "Alert people only for essential updates that require their attention")
 
 어떻게 보내나
 - 이미 떠 있는 아일랜드가 있으면(update 토큰, 8시간 안) 그 내용을 새 소식으로 바꾼다.
@@ -42,7 +45,7 @@ MAX_PER_RUN = 5           # 한 번에 다루는 소식 수
 DAILY_CAP = 8             # 한 사람에게 하루 최대
 UPDATE_TOKEN_TTL_H = 8    # 라이브 액티비티는 iOS 가 8시간 뒤 끝낸다
 STALE_AFTER_H = 3         # 이 뒤로는 화면에 '오래된 소식'으로 보인다
-WORLD_MIN_LEVEL = 3       # 팔로우하지 않은 나라는 경계 이상만
+ALERT_MIN_LEVEL = 3       # 떠 있는 아일랜드를 바꿀 때 펼쳐서 알리는 단계(경계 이상)
 TITLE_MAX = 90
 
 
@@ -274,11 +277,13 @@ async def push_live_activities(db: AsyncSession, redis, client: Optional[ApnsCli
             lvl = level_of(c)
             for uid in users:
                 followed = c.country_code in follows.get(uid, set())
-                if not followed and lvl < WORLD_MIN_LEVEL:
+                if not followed:
                     continue
                 dedup = f"la:u:{uid}:{c.id}"
                 if await redis.exists(dedup):
                     continue
+                if await redis.exists(f"push:u:{uid}:{c.id}"):
+                    continue  # 푸시로 이미 받았다
                 cnt_key = f"la:cnt:{uid}:{day}"
                 if int(await redis.get(cnt_key) or 0) >= DAILY_CAP:
                     continue
@@ -288,9 +293,9 @@ async def push_live_activities(db: AsyncSession, redis, client: Optional[ApnsCli
                     if tok is None:
                         continue
                     state = content_state(c, tok.lang, followed)
-                    # 떠 있는 것을 바꿀 때도 팔로우한 나라거나 심각 단계면 아일랜드를 잠깐 펼친다
+                    # 새로 띄울 때(알림 문구가 꼭 있어야 함)와 경계·심각 단계일 때만 펼쳐서 알린다
                     payload = build_payload(event, state, tok.lang, now=ts,
-                                            with_alert=(followed or lvl >= 4))
+                                            with_alert=(event == "start" or lvl >= ALERT_MIN_LEVEL))
                     status, reason = await client.send(tok.token, payload, sandbox=tok.sandbox,
                                                        priority=10 if event == "start" or followed else 5)
                     if status == 200:
