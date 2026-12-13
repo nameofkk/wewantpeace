@@ -4524,8 +4524,8 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const span=(it,i,j)=>{let t=1e9,b=-1e9;for(let k=i;k<=j;k++)for(const e of it[k]){const y=ab(e);if(y<t)t=y;if(y+e.offsetHeight>b)b=y+e.offsetHeight}return b-t};
  const greedy=(it,av,a1=av)=>{const P=[];let i=0;while(i<it.length){const m=P.length?av:a1;let j=i;while(j+1<it.length&&span(it,i,j+1)<=m)j++;P.push([i,j]);i=j+1}return P};
  const even=(it,av,a1=av)=>{const k=greedy(it,av,a1).length;if(k<2)return greedy(it,av,a1);let lo=0,hi=av;for(let n=0;n<14;n++){const m=(lo+hi)/2;if(greedy(it,m,a1-(av-m)).length<=k)hi=m;else lo=m}return greedy(it,hi,a1-(av-hi))};
- /* paging is worth it only when every page is well filled: at least two entries a page on average and no page under about half full; otherwise the panel scrolls as before */
- const worth=(it,P,av)=>P.length>1&&it.length/P.length>=2&&P.every(([a,b])=>span(it,a,b)>=av*.5);
+ /* a panel pages only when its list runs to two panels or more and every page comes out well filled (two entries a page on average, none under half full); a list that overflows by an entry or two just scrolls inside its panel */
+ const worth=(it,P,av)=>P.length>1&&span(it,0,it.length-1)>=av*2&&it.length/P.length>=2&&P.every(([a,b])=>span(it,a,b)>=av*.5);
  const label=(el,p,n)=>{const l=el.querySelector('.pgl');l.textContent=`Page ${p+1} of ${n}`;el.querySelector('[data-pg="-1"]').disabled=p<=0;el.querySelector('[data-pg="1"]').disabled=p>=n-1};
  const slide=(els,d)=>{if(RMq.matches||!d)return;els.forEach(e=>{e.classList.remove('pgin');e.style.setProperty('--pgd',(d>0?14:-14)+'px');void e.offsetWidth;e.classList.add('pgin')})};
  /* one panel on a large screen: its list is paged inside the box it already has */
