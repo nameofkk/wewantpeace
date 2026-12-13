@@ -464,6 +464,7 @@ export default function MapPage() {
   const { data: outageData } = useOutageSignals(outageEnabled && isPro);
   const { data: tradeFlowData } = useTradeFlow(tradeFlowEnabled && isPro && !!homeCountry);
   const { data: signalSummary } = useSignalSummary();
+  const outageAvailable = signalSummary?.available?.includes("ioda_outage") ?? false;
 
   // ── 데모 모드: 모든 Intel 레이어 OFF 시 자동 해제 ──
   useEffect(() => {
@@ -1682,16 +1683,19 @@ export default function MapPage() {
                     onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
                     lang={lang}
                   />
-                  <LayerToggleRow
-                    icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
-                    enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
-                    onToggle={() => {
-                      if (!isPro) { setIntelDemoMode(true); }
-                      setOutageEnabled((v) => !v);
-                    }}
-                    onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
-                    lang={lang}
-                  />
+                  {/* 인터넷 단절(IODA)은 이용 허락을 받아 서버가 켰을 때만 보인다 */}
+                  {outageAvailable && (
+                    <LayerToggleRow
+                      icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
+                      enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
+                      onToggle={() => {
+                        if (!isPro) { setIntelDemoMode(true); }
+                        setOutageEnabled((v) => !v);
+                      }}
+                      onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
+                      lang={lang}
+                    />
+                  )}
                   {homeCountry ? (
                     <LayerToggleRow
                       icon="🚢" label={`${lang === "ko" ? "교역 흐름" : "Trade Flow"} ${getFlag(homeCountry)}`}
@@ -2050,7 +2054,7 @@ export default function MapPage() {
 function SignalNudgeBanner({
   summary, lang, onUpgrade,
 }: {
-  summary: { firms_hotspot: number; ioda_outage: number; total: number };
+  summary: { firms_hotspot: number; ioda_outage: number; total: number; available?: string[] };
   lang: Lang; onUpgrade: () => void;
 }) {
   const [dismissed, setDismissed] = useState(false);
@@ -2072,7 +2076,9 @@ function SignalNudgeBanner({
     >
       <Shield className="h-4 w-4 text-cyan-400 shrink-0" />
       <p className="text-[11px] text-slate-300 flex-1">
-        {t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), outage: String(summary.ioda_outage) })}
+        {summary.available?.includes("ioda_outage")
+          ? t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), outage: String(summary.ioda_outage) })
+          : t(lang, "signal_nudge_firms", { firms: String(summary.firms_hotspot) })}
       </p>
       <button
         onClick={onUpgrade}
