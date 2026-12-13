@@ -597,6 +597,7 @@ body.reading .hud{display:none!important}
 .outs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}
 .outs a span:first-child{min-width:0}
 .outs a span:last-child{color:var(--faint)}
+.tn{display:inline-block;margin-left:6px;font-size:11px;font-weight:400;font-style:normal;letter-spacing:0;color:var(--faint);white-space:nowrap}
 .outs a:hover span:first-child{text-decoration:underline}
 details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .mix{margin:12px 0 0}
@@ -833,6 +834,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .nwho li>span:first-child{flex:0 1 auto}
 .nwho li i{flex:1 1 8px;min-width:8px;border-bottom:1px dotted var(--nr);transform:translateY(-3px)}
 .nwho li .num{flex:none;color:var(--nm)}
+.nwho .tn{color:var(--nm)}
 .nwho p{margin:4px 0 0;font:12.5px/1.35 var(--nsans);color:var(--nm);text-align:left}
 .ncols .njump{font:italic 400 14px/1.35 var(--nhead);color:var(--nd);text-align:left}
 .nside{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--nh)}
