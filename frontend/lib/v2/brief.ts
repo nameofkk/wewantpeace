@@ -174,10 +174,15 @@ function outletsOf(events: EventOut[], lang: Lang): V2Outlet[] {
   return [...seen.values()];
 }
 
+const HANGUL = /[\uac00-\ud7a3]/;
+
 /** 카드 둘째 줄: 다른 매체의 실제 제목 하나 (A급 우선). 본문은 쓰지 않는다. */
 function whyOf(h: string, outlets: V2Outlet[], lang: Lang): string {
-  const other = outlets.filter((o) => o.h && o.h !== h);
+  const named = outlets.filter((o) => o.h && o.h !== h);
+  // 영어 화면에는 한국어 매체의 한국어 제목을 쓰지 않는다
+  const other = lang === "ko" ? named : named.filter((o) => !HANGUL.test(o.h));
   const pick = other.find((o) => o.tier === "A") || other[other.length - 1];
+  if (!pick && named.length) return `${named.length} other ${named.length === 1 ? "outlet has" : "outlets have"} reported it.`;
   if (!pick) return lang === "ko" ? "다른 매체의 보도를 기다리는 중입니다." : "Waiting for a second outlet.";
   return `${pick.n}: “${shorten(pick.h, 140)}”`;
 }
@@ -256,7 +261,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       s.fixT = log.created_at;
       s.fix = lang === "ko" ? `${hm(log.created_at)} UTC 정정: 검토 후 ${what}을(를) 고쳤습니다.` : `Corrected ${hm(log.created_at)} UTC: the ${what} was fixed after review.`;
       s.fixTk = lang === "ko" ? `${what} 정정` : `${what} corrected`;
-      fixes.push({ t: log.created_at, what: lang === "ko" ? `${s.place}: ${shorten(h, 60)} — ${what} 정정.` : `${s.place}: ${shorten(h, 60)}. The ${what} was corrected after review.` });
+      fixes.push({ t: log.created_at, what: lang === "ko" ? `${s.place}: ${shorten(h, 60)}. ${what} 정정.` : `${s.place}: ${shorten(h, 60)}. The ${what} was corrected after review.` });
     }
     return s;
   });
