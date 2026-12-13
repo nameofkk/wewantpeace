@@ -13,6 +13,7 @@ from backend.app.core.redis import close_redis
 from backend.app.core.sentry import init_sentry
 from backend.app.core.firebase_init import init_firebase
 from backend.app.routers import issues, trending, tension, me
+from backend.app.routers import tension_rank as tension_rank_router
 from backend.app.routers import auth as auth_router, community, admin as admin_router, subscriptions, terms as terms_router
 from backend.app.routers import store_subscriptions
 from backend.app.routers import dodopayments as dodopayments_router
@@ -286,6 +287,7 @@ if _os.path.isdir("media"):
 app.include_router(issues.router)
 app.include_router(trending.router)
 app.include_router(tension.router)
+app.include_router(tension_rank_router.router)
 app.include_router(me.router)
 app.include_router(auth_router.router)
 app.include_router(community.router)
