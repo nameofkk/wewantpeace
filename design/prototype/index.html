@@ -571,6 +571,12 @@ body.reading .hud{display:none!important}
 .hleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:28px;font-size:13px}
 .hleg a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
 .hleg a:hover{color:var(--ink)}
+.hbiz{margin:10px auto 0;max-width:720px;text-align:center;font-size:12.5px;color:var(--faint)}.hbiz summary{display:inline-flex;align-items:center;min-height:28px;cursor:pointer;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.hbiz p{margin:6px auto 0!important;font-size:12.5px!important;line-height:1.7!important;color:var(--faint)!important;max-width:720px!important}.hbiz .bl{border-bottom:1px dashed var(--line2);color:var(--dim);font-style:italic;white-space:nowrap}
+/* cookie consent for visitors in the EU, UK and Switzerland only: Google Analytics stays off until a yes. Both answers look the same. */
+#ckb{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;width:min(480px,calc(100vw - 24px));padding:14px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(8,11,16,.96);box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:14px;line-height:1.45;color:var(--ink)}
+#ckb b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}#ckb p{margin:0;color:var(--dim)}#ckb a{color:var(--ink)}
+#ckb .ckr{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#ckb button{flex:1 1 150px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:rgba(233,238,245,.06);color:var(--ink);font:600 14px var(--ui,inherit);cursor:pointer;white-space:nowrap}#ckb button:hover{background:rgba(233,238,245,.14)}
 .term.m .tfree.acs{display:block;width:100%}
 .term.m .tid{grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;padding:0;margin:0;border:0}
 .term.m .tid .av{grid-row:span 2;width:38px;height:38px;margin:0;font-size:16px}
@@ -2159,6 +2165,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="prom"><span><b>No ads.</b></span><span><b>No betting on wars.</b></span><span><b>The same sources for everyone.</b></span></div>
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
   <nav class="hleg" aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refunds</a><a href="/account-deletion">Delete your account</a></nav>
+  <details class="hbiz"><summary>Business details</summary><p>도핑연구소 (Dopinglab) · Representative <span class="bl">to be added</span> · Business registration <span class="bl">to be added</span> · Mail-order sales report <span class="bl">number and office</span> · Address <span class="bl">to be added</span> · Phone <span class="bl">to be added</span> · Email <span class="bl">contact address</span> · Hosting: Railway Corporation</p></details>
  </section>
 </main>
 
@@ -2239,6 +2246,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div class="ov" id="fbOv" role="dialog" aria-labelledby="fbH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="fbC"></div></div></div>
 <div class="ov" id="buyOv" role="dialog" aria-labelledby="byH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="byC"></div></div></div>
 <div id="toast" aria-live="polite"></div>
+<div id="ckb" role="region" aria-label="Cookies" hidden><b>Cookies</b><p>We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p><div class="ckr"><button type="button" data-ck="no">Reject</button><button type="button" data-ck="yes">Accept</button></div></div>
 
 <div id="tab" role="dialog" aria-modal="true" aria-label="Account"><div class="tdim"></div><div id="tHold"><div class="tsc" id="tSc"><div class="tdev" id="tDev"><div id="tGlass"><i class="trefl"></i></div></div><svg class="tdeco" id="tDeco" aria-hidden="true"></svg><svg class="hand" id="hL" aria-hidden="true"></svg><svg class="hand" id="hR" aria-hidden="true"></svg></div></div></div>
 
@@ -2609,13 +2617,13 @@ const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
  if(st==='del1'){
   const sub=p&&so?`<div class="dsub warn"><span><b>Cancel ${pn} in ${so[0]} first</b>Deleting your account doesn't stop ${so[0]} from billing you. It renews on ${ren}.</span><a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Open ${so[1]}</a></div>`
-   :p&&!AU.cancel?`<div class="dsub warn"><span><b>Cancel your ${pn} plan first</b>It renews on ${ren}. Cancel it so you aren't charged again.</span><a class="tbtn sm" href="#plans">Cancel plan</a></div>`
+   :p&&!AU.cancel?`<div class="dsub"><span><b>Your ${pn} plan ends with your account</b>We cancel it for you, so the ${ren} renewal isn't charged. Paid in the last 7 days? You can still ask for a refund. <a href="/refund" target="_blank" rel="noopener">Refunds</a></span></div>`
    :`<div class="dsub"><span>${p?`Your ${pn} plan is already cancelled, so nothing more is charged.`:'You have no paid plan, so there is nothing else to cancel.'}</span></div>`;
-  return`<h3>Delete your account?</h3><p>This deletes <b>${em}</b> on the web and in the app. You can't undo it.</p><div class="dgrid"><div class="dbox"><b>Deleted right away</b><ul><li>Email, nickname and birth year</li><li>Your sign-in</li><li>Countries, alerts and device tokens</li><li>Consent records</li></ul></div><div class="dbox kp"><b>Kept, as the law requires</b><ul><li><span>Payment records</span><span class="num">5 years</span></li><li><span>Complaint records</span><span class="num">3 years</span></li><li><span>Abuse prevention</span><span class="num">1 year</span></li></ul></div></div>${sub}<div class="tact"><button type="button" class="tlink" data-akeep>Keep my account</button><button type="button" class="tbtn danger" data-anext>Continue</button></div>`}
+  return`<h3>Delete your account?</h3><p>This deletes <b>${em}</b> on the web and in the app. You can't undo it.</p><div class="dgrid"><div class="dbox"><b>Deleted right away</b><ul><li>Email, nickname and birth year</li><li>Your sign-in</li><li>Countries, alerts and device tokens</li><li>Consent records</li></ul></div><div class="dbox kp"><b>Kept, as the law requires</b><ul><li><span>Payment records</span><span class="num">5 years</span></li><li><span>Complaint records</span><span class="num">3 years</span></li><li><span>Abuse prevention</span><span class="num">1 year</span></li></ul></div></div><p class="legal">Sources you suggested and mistakes you reported stay on their stories, credited to "a deleted account" instead of your name.</p>${sub}<div class="tact"><button type="button" class="tlink" data-akeep>Keep my account</button><button type="button" class="tbtn danger" data-anext>Continue</button></div>`}
  if(st==='del2'){const pw=!AU.prov;
   return`<h3>${pw?'Confirm it\'s you':'Delete for good?'}</h3><p>${pw?'Enter your password once more to delete':'This is the last step. It deletes'} <b>${em}</b>.</p><form class="dform" id="tDel" novalidate>${pw?`<div class="fi"><label for="dPw">Password</label><span class="pw"><input id="dPw" type="password" autocomplete="current-password" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div>`:''}<label class="ck"><input type="checkbox" id="dOk"><span>I understand my account can't be brought back</span></label><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn danger solid" type="submit">Delete my account</button></div></form>`}
  if(st==='gone'){const t=AU.goneAt||Date.now(),d=new Date(t);
-  return`<div class="grant gone"><span class="gk" aria-hidden="true"></span><h3>Your account is deleted</h3><p>We removed your sign-in, countries and alerts. Payment records stay for 5 years, as Korean law requires.${AU.goneSto?` Check that ${AU.goneSto} no longer bills you.`:''}</p><p class="legal">Deleted ${fmtD(t)}, <span class="num">${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</span> UTC</p><div class="tact"><a class="tbtn solid" href="#home">Back to the start</a></div></div>`}
+  return`<div class="grant gone"><span class="gk" aria-hidden="true"></span><h3>Your account is deleted</h3><p>We removed your sign-in, countries and alerts. Payment records stay for 5 years, as Korean law requires.${AU.goneSto?` Check that ${AU.goneSto} no longer bills you.`:AU.goneWeb?` Your ${AU.goneWeb} plan is cancelled too, so nothing more is charged.`:''}</p><p class="legal">Deleted ${fmtD(t)}, <span class="num">${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</span> UTC</p><div class="tact"><a class="tbtn solid" href="#home">Back to the start</a></div></div>`}
  const plan=!p?['Free. 2 countries, 5 alerts a day',`<a class="tbtn sm" href="#plans">See plans</a>`]
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
@@ -3195,7 +3203,7 @@ wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr
  if(f.id==='tDel'){const pw=$('#dPw'),ok=$('#dOk');
   if(pw&&!pw.value){say('Enter your password.',pw);return}
   if(!ok.checked){say('Tick the box to confirm.',ok);return}
-  busy(sb,'Deleting');const a=API(),fin=()=>{AU.goneAt=Date.now();AU.goneSto=AU.plan&&STO[AU.store]?STO[AU.store][0]:'';AU.user=null;AU.need=false;AU.plan=null;AU.store=null;fol=[];planUI();markSigned();drawFollow();AU.step='gone';drawAuth()};
+  busy(sb,'Deleting');const a=API(),fin=()=>{AU.goneAt=Date.now();AU.goneSto=AU.plan&&STO[AU.store]?STO[AU.store][0]:'';AU.goneWeb=AU.plan&&!STO[AU.store]&&!AU.cancel?PNM[AU.plan]:'';AU.user=null;AU.need=false;AU.plan=null;AU.store=null;fol=[];planUI();markSigned();drawFollow();AU.step='gone';drawAuth()};
   if(!a||!a.deleteAccount){setTimeout(fin,900);return}
   a.deleteAccount({password:pw?pw.value:null}).then(r=>{if(!r.ok){undo();say(r.code==='password'?'That password does not match. Try again.':aErr(r),r.code==='password'?pw:null);return}if(a.signOut)a.signOut();fin()});return}
  if(f.id==='tForm'||f.id==='tReset'){if(f.id==='tForm')AU.prov=null;const inp=$('#tEmail'),v=inp.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say('Enter an email address like name@example.com.',inp);return}AU.email=v;
@@ -4454,6 +4462,10 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
    if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
+/* cookie consent: visitors in the EU, UK and Switzerland only (the real site uses the request country; the time zone is the fallback; ?region=eea previews it). Google Analytics loads only after a yes. */
+{const c=document.getElementById('ckb');let eea=/[?&]region=eea\b/.test(location.search),seen=null;try{eea=eea||/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+ try{seen=localStorage.getItem('wwp_ck')}catch(e){}if(c&&eea&&!seen)c.hidden=false;
+ c&&c.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;try{localStorage.setItem('wwp_ck',b.dataset.ck)}catch(e){}c.hidden=true;toast(b.dataset.ck==='yes'?'Cookies accepted':'Cookies rejected')})}
 }
 </script>
 

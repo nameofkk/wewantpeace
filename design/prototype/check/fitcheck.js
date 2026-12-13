@@ -3,7 +3,14 @@ window.__fit = (rootSel) => {
   const out = [], seen = new Set();
   const roots = [...document.querySelectorAll(rootSel)].filter(r => { const b = r.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(r).visibility !== 'hidden' });
   const name = e => { const p = []; for (let n = e, i = 0; n && n.nodeType === 1 && i < 4; n = n.parentElement, i++) p.unshift(n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.classList.length ? '.' + [...n.classList].slice(0, 2).join('.') : '')); return p.join('>') };
-  const vis = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; if (n.hasAttribute('hidden')) return false } return true };
+  const vis = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; if (n.hasAttribute('hidden')) return false } const d = e.closest('details:not([open])'); if (d && !(d.querySelector(':scope>summary') || { contains: () => 0 }).contains(e)) return false; return true };
+  // the part of the screen an element can show through clip-path insets on it and its ancestors (pages.html hides other leaves this way)
+  const cpBox = e => { let c = { left: -1e9, top: -1e9, right: 1e9, bottom: 1e9 };
+    for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cp = getComputedStyle(n).clipPath; const m = /^inset\(([^)]*)\)/.exec(cp || ''); if (!m) continue;
+      const v = m[1].trim().split(/\s+/).map(parseFloat); const [t, r, bo, l] = v.length === 1 ? [v[0], v[0], v[0], v[0]] : v.length === 2 ? [v[0], v[1], v[0], v[1]] : v.length === 3 ? [v[0], v[1], v[2], v[1]] : v;
+      const nb = n.getBoundingClientRect(); c = { left: Math.max(c.left, nb.left + l), top: Math.max(c.top, nb.top + t), right: Math.min(c.right, nb.right - r), bottom: Math.min(c.bottom, nb.bottom - bo) } }
+    return c };
+  const shown = (b, c) => Math.min(b.right, c.right) - Math.max(b.left, c.left) > 1 && Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top) > 1;
   const add = (e, kind, info) => { const k = kind + name(e); if (seen.has(k)) return; seen.add(k); out.push({ kind, el: name(e), text: (e.innerText || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), ...info }) };
   for (const root of roots) {
     const rb = root.getBoundingClientRect();
@@ -13,6 +20,7 @@ window.__fit = (rootSel) => {
       // marquees run past their edge on purpose; screen-reader-only text is never seen
       if (e.closest('.tkt,.tk,.tkw,.sr,[aria-hidden=true]')) continue;
       const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+      if (!shown(b, cpBox(e))) continue;
       const s = getComputedStyle(e), sc = b.width / (e.offsetWidth || b.width) || 1;
       // 1) text cut by its own box
       if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && /hidden|clip/.test(s.overflowX)) add(e, s.textOverflow === 'ellipsis' ? 'ellipsis' : 'cut', { w: e.clientWidth, need: e.scrollWidth });
@@ -31,6 +39,8 @@ window.__fit = (rootSel) => {
       // 3) clipped by an ancestor that hides overflow
       for (let a = e.parentElement; a && a !== root.parentElement; a = a.parentElement) {
         const as = getComputedStyle(a);
+        // pages.html: a leaf window shows one slice of a long page; text on the other leaves is hidden on purpose (cuts through text are caught by leafcut)
+        if (a.classList.contains('win') && document.documentElement.classList.contains('paged')) { const ab = a.getBoundingClientRect(); if (b.left >= ab.left - 2 && b.right <= ab.right + 2) break }
         if (/hidden|clip/.test(as.overflowX + as.overflowY)) { const ab = a.getBoundingClientRect(), t = 1.5 * sc;
           if ((/hidden|clip/.test(as.overflowX) && (b.left < ab.left - t || b.right > ab.right + t)) || (/hidden|clip/.test(as.overflowY) && (b.top < ab.top - t || b.bottom > ab.bottom + t))) {
             // a scrolled-away row inside a scroll box is fine; only flag boxes that do not scroll
@@ -54,7 +64,7 @@ window.__fit = (rootSel) => {
     if (icon) { const b = e.getBoundingClientRect(); if (b.width && b.height) rs.push(b) }
     for (const n of tn) { const r = document.createRange(); r.selectNodeContents(n); rs.push(...[...r.getClientRects()].filter(q => q.width > 1 && q.height > 1)) }
     // only the part you can actually see: rows scrolled out of a panel are hidden by it, not overlapping
-    let cl = { left: -1e9, top: -1e9, right: 1e9, bottom: 1e9 };
+    let cl = cpBox(e);
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const as = getComputedStyle(a); if (as.overflowX !== 'visible' || as.overflowY !== 'visible') { const ab = a.getBoundingClientRect(); cl = { left: Math.max(cl.left, ab.left), top: Math.max(cl.top, ab.top), right: Math.min(cl.right, ab.right), bottom: Math.min(cl.bottom, ab.bottom) } } }
     for (const q of rs) { const v = { left: Math.max(q.left, cl.left), top: Math.max(q.top, cl.top), right: Math.min(q.right, cl.right), bottom: Math.min(q.bottom, cl.bottom) }; if (v.right - v.left > 1 && v.bottom - v.top > 1) boxes.push({ e, q: v }) }
   }

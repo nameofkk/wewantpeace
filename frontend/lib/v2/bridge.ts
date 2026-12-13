@@ -386,6 +386,11 @@ async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Re
       return fail(firebaseCode(e));
     }
   }
+  // 웹 결제 구독은 계정을 지우면서 같이 해지한다 (Medium·Notion 처럼). 활성 구독이 없으면 404 라 그냥 넘어간다.
+  // 스토어(Google Play·App Store) 구독은 서버가 store_cancel_required 를 돌려주고 아무것도 바꾸지 않는다: 화면에서 스토어 해지를 먼저 안내한다.
+  // 주의: 지금 서버의 /subscriptions/cancel 은 DB 표시만 바꾸고 Dodo 쪽 구독은 해지하지 않는다(별도 작업으로 고칠 것).
+  const c = await call<{ status?: string }>("/subscriptions/cancel", { method: "POST", auth: true, body: { reason: "account_deleted" } });
+  if (!c.ok && c.code !== "notfound") return c;
   const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
   if (!r.ok) return r;
   try {
