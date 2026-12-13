@@ -40,6 +40,7 @@ WWPL10N.add("ko", {
   "a policy step, no one hurt": "정책 조치, 다친 사람 없음",
   "A weekly report": "주간 리포트",
   "a year": "|/년",
+  "A yearly composite.": "연간 합성 영상입니다.",
   "About 230 news feeds, read in a full pass roughly every 20 minutes, plus GDELT and UCDP. Outlets are named in text; we show no logos and imply no partnership.": "뉴스 피드 약 230개를 약 20분마다 한 바퀴씩 읽고, GDELT와 UCDP도 씁니다. 매체 이름은 글자로만 적고, 로고를 쓰지 않으며 제휴 관계가 있다는 뜻도 아닙니다.",
   "About WeWantPeace": "WeWantPeace 소개",
   "Access": "입장",
@@ -192,7 +193,6 @@ WWPL10N.add("ko", {
   "Drone strike on Odesa port": "오데사 항구 드론 공격",
   "drone strike on the port, 4 outlets": "항구 드론 공격, 매체 4곳",
   "Dynamic Island and lock screen": "아일랜드·잠금 화면",
-  "Each bulletin": "경고문 원문",
   "Each dot is a story, at the hour of its latest report": "점 하나가 소식 하나이고, 가장 최근 보도 시각에 놓입니다",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "사건은 종류대로 그립니다. 폭풍은 구름 소용돌이, 공격은 섬광, 미사일은 경로, 봉쇄는 바다 위 선입니다. 이 모양은 보도된 장소에 놓은 기호이고, 위성 사진이 아닙니다.",
   "Each friend who joins counts toward a free month of Pro.": "가입한 친구마다 Pro 무료 한 달에 한 명씩 더해집니다.",
@@ -322,7 +322,6 @@ WWPL10N.add("ko", {
   "Launch area": "발사 지역",
   "Launch area (est.)": "발사 지역 (추정)",
   "Launch area, est.": "발사 지역, 추정",
-  "Layer data comes from the live site. This prototype has none.": "레이어 자료는 실제 사이트에서 받습니다. 이 시안에는 없습니다.",
   "Layers": "레이어",
   "Leave the terminal": "단말기 나가기",
   "Lebanese Health Ministry": "레바논 보건부",
@@ -401,9 +400,7 @@ WWPL10N.add("ko", {
   "Next edition at": "다음 호",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "다음으로 닉네임을 정하고 이용약관과 개인정보 처리방침에 동의합니다. 개인정보는 절대 팔지 않습니다.",
   "Nickname": "닉네임",
-  "Night": "야간",
   "Night lights": "야간 조명",
-  "Night lights.": "야간 조명.",
   "No ads": "광고 없음",
   "No ads, no betting": "광고 없음, 베팅 없음",
   "No ads.": "광고 없음.",
@@ -577,8 +574,6 @@ WWPL10N.add("ko", {
   "Showing the list view.": "목록 보기를 보여 주는 중입니다.",
   "Shown at city level.": "도시 단위로 표시합니다.",
   "Shown only once UCDP confirms": "UCDP가 확인한 뒤에만 표시",
-  "shown, update delayed.": "|건 표시, 업데이트 지연.",
-  "shown.": "|건 표시.",
   "Shows the globe and the countries you follow.": "지구본과 팔로우한 나라를 보여 줍니다.",
   "Sign up": "가입",
   "Sign up free": "무료 가입",
@@ -1304,30 +1299,6 @@ WWPL10N.add("ko", {
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
    "$1 위젯을 추가했습니다. $2을(를) 보여 주고, 위젯에서 바로 바꿀 수 있습니다."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages),$",
-   "$t1,"
-  ],
-  [
-   "^Night lights, (.+), update delayed\\.$",
-   "야간 조명, $1, 업데이트 지연."
-  ],
-  [
-   "^Night lights, (.+)\\.$",
-   "야간 조명, $1."
-  ],
-  [
-   "^(Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages) is not available yet\\.$",
-   "$t1 레이어는 아직 준비 중입니다."
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\. (.+)$",
-   "$t1 레이어를 불러오지 못했습니다. $t2"
-  ],
-  [
-   "^Could not load (Night lights|Damage maps|Displaced people|Airspace warnings|Fires|Internet outages)\\.$",
-   "$t1 레이어를 불러오지 못했습니다."
   ],
   [
    "^Could not save that change\\. (.+)$",

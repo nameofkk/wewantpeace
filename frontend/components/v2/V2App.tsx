@@ -14,7 +14,7 @@ import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
 import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
-import { withLayers } from "@/lib/v2/layers";
+import { emptyLayers, loadLayers } from "@/lib/v2/layers";
 import { startLive } from "@/lib/v2/live";
 
 declare global {
@@ -95,19 +95,21 @@ export function V2App() {
         })();
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
         const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
+        const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
         const [data] = await Promise.all([loadBrief(lang), libs]);
         const img = await earth;
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
-        window.WWP = Object.assign(data, { war: await war });
+        // 레이어는 브리핑이 다 온 뒤 4초까지만 더 기다린다. 늦으면 빈 레이어로 시작(견본 숫자를 오늘 것처럼 보이지 않게)
+        const lay = await Promise.race([layers, new Promise<ReturnType<typeof emptyLayers>>((r) => setTimeout(() => r(emptyLayers()), 4000))]);
+        window.WWP = Object.assign(data, { war: await war, layers: lay });
         window.WWPH = {
           og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
           ph: (s) => photos.get(s.id) || "",
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
-        // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts), 지도 레이어 데이터 (lib/v2/layers.ts)
-        window.WWP_API = withLayers(withAlerts(WWP_API), lang);
+        window.WWP_API = withAlerts(WWP_API); // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts)
         setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
