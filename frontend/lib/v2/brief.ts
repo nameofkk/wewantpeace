@@ -91,6 +91,8 @@ export interface V2Data {
   rank: { cc: string; place: string; n: number; spark: number[]; chg: number }[];
   notices: { tx: string; u?: string; h?: string }[];
   names: Record<string, string>;
+  /** 매일 브리프(매일판 메일) 발송 시각 [시, 분] UTC. 화면은 이 값을 보는 사람의 현지 시각으로 바꿔 보여 준다. */
+  briefUTC: [number, number];
   /** 보드의 "수집 상태" 칸: 공개 /health 응답 */
   health: { feeds: number; pass: string; api: boolean; beat: boolean };
 }
@@ -303,6 +305,8 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       .slice(0, 2)
       .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), u: communityPostPath(x.id) })),
     names,
+    // 매일판 발송 시각(PR #29 worker/daily): 한국어 22:00 UTC(한국 07:00), 영어 11:00 UTC
+    briefUTC: lang === "ko" ? [22, 0] : [11, 0],
     health: {
       feeds: 230, // 운영 DB source_channels 의 활성 RSS 수 (2026-12 기준 약 230). 공개 API 가 없어 고정값 — 크게 바뀌면 함께 고친다.
       pass: lang === "ko" ? "약 20분" : "about 20 min",
