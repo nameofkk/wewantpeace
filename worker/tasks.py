@@ -2379,23 +2379,63 @@ async def _get_user_lang(user_id, db) -> str:
     return lang if lang in ("ko", "en") else "ko"
 
 
-async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict):
-    """Trial 관련 이메일 발송 (SMTP)."""
-    import smtplib
+async def _missed_since(db, user_id, since, lang: str, limit: int = 3) -> tuple[int, list[str]]:
+    """since 이후 이 유저가 놓친 알림 수와 최근 이슈 제목(최대 limit개, 중복 이슈 제외).
+
+    체험 만료 메일의 '놓친 위기 알림'·'최근 주요 이슈' 칸에 쓴다. 예전엔 기간 없이 전체를 세고
+    top_issues 는 늘 [] 로 넘겨서 '최근 주요 이슈' 칸이 한 번도 안 보였다.
+    """
+    from sqlalchemy import select, func
+    from backend.app.models.issue_cluster import IssueCluster
+    from backend.app.models.user_missed_spike import UserMissedAlertSummary
+
+    q = (select(func.count()).select_from(UserMissedAlertSummary)
+         .where(UserMissedAlertSummary.user_id == user_id))
+    if since is not None:
+        q = q.where(UserMissedAlertSummary.created_at >= since)
+    count = (await db.execute(q)).scalar() or 0
+
+    rows = await db.execute(
+        select(IssueCluster.id, IssueCluster.title, IssueCluster.title_ko, UserMissedAlertSummary.created_at)
+        .join(IssueCluster, IssueCluster.id == UserMissedAlertSummary.cluster_id)
+        .where(UserMissedAlertSummary.user_id == user_id,
+               *( [UserMissedAlertSummary.created_at >= since] if since is not None else [] ))
+        .order_by(UserMissedAlertSummary.created_at.desc())
+        .limit(limit * 5)
+    )
+    titles, seen = [], set()
+    for cid, title, title_ko, _ in rows.all():
+        if cid in seen:
+            continue
+        seen.add(cid)
+        t = (title_ko if lang == "ko" and title_ko else title) or ""
+        if t.strip():
+            titles.append(t.strip())
+        if len(titles) >= limit:
+            break
+    return count, titles
+
+
+def _offer_days_left(expires_at, now, window_days: int = 7) -> int:
+    """만료 다음 날부터 window_days 동안 유효한 할인의 남은 일수 (최소 1)."""
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    passed = (now.date() - expires_at.date()).days
+    return max(1, window_days - passed)
+
+
+async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict,
+                            user_id=None):
+    """Trial 관련 이메일 발송 (Resend, backend/app/core/mailer.py).
+
+    예전엔 SMTP_USER/SMTP_PASS 가 없으면 여기서 그냥 끝났다. 프로덕션 worker 에는 SMTP 변수가 없어서
+    (Railway 가 SMTP 포트를 막아 Resend 만 씀) 체험 메일이 한 통도 안 나가는 구조였다.
+    user_id 가 있으면 원클릭 수신거부 헤더와 본문 수신거부 링크를 붙인다.
+    """
     import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
     import jinja2
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("SMTP 미설정 — trial 이메일 발송 건너뜀")
-        return
+    from backend.app.core.mailer import (ad_subject, member_unsubscribe_urls, one_click_headers,
+                                         send_email, sender_info_line)
 
     tpl_dir = os.path.join(os.path.dirname(__file__), "..", "backend", "app", "templates")
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(tpl_dir), autoescape=True)
@@ -2403,20 +2443,23 @@ async def _send_trial_email(user_email: str, user_name: str, subject: str, templ
         template = env.get_template(template_name)
     except jinja2.TemplateNotFound:
         logger.warning("이메일 템플릿 없음: %s", template_name)
-        return
+        return False
 
-    html_body = template.render(**template_vars)
+    headers = None
+    unsubscribe_url = "https://www.wewantpeace.live/settings"
+    if user_id is not None:
+        urls = member_unsubscribe_urls(user_id)
+        unsubscribe_url = urls["page"]
+        headers = one_click_headers(urls["one_click"])
 
-    msg = MIMEMultipart("alternative")
-    msg["From"] = sender
-    msg["To"] = user_email
-    msg["Subject"] = subject
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
-
-    try:
-        _send_email(user_email, subject, html_body, sender)
-    except Exception as e:
-        logger.error("trial 이메일 발송 실패: %s → %s", user_email, e)
+    html_body = template.render(**{**template_vars, "unsubscribe_url": unsubscribe_url,
+                                   "sender_line": sender_info_line()})
+    # 체험 메일은 마케팅 동의자에게만 가는 결제 권유라 광고성 메일로 본다 → 한국어 제목 앞에 (광고)
+    subject = ad_subject(subject, template_vars.get("lang", "ko"))
+    ok = send_email(user_email, subject, html_body, headers=headers)
+    if not ok:
+        logger.error("trial 이메일 발송 실패: %s", subject)
+    return ok
 
 
 @app.task(
@@ -2563,6 +2606,7 @@ def send_trial_nudges(self):
                     # 이메일 발송 (마케팅 동의 사용자만)
                     if user and user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2834,13 +2878,8 @@ def send_expired_trial_offers(self):
                     if active_sub.scalar_one_or_none():
                         continue
 
-                    # missed alerts
-                    missed_result = await db.execute(
-                        select(func.count())
-                        .select_from(UserMissedAlertSummary)
-                        .where(UserMissedAlertSummary.user_id == sub.user_id)
-                    )
-                    missed_count = missed_result.scalar() or 0
+                    # 체험이 끝난 뒤 놓친 알림 + 그중 최근 이슈 제목
+                    missed_count, top_issues = await _missed_since(db, sub.user_id, sub.expires_at, lang)
 
                     if lang == "en":
                         title = "30% off your first month · Get Pro back"
@@ -2870,6 +2909,7 @@ def send_expired_trial_offers(self):
                     # 이메일
                     if user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2877,8 +2917,8 @@ def send_expired_trial_offers(self):
                             template_vars={
                                 "user_name": user.display_name or user.nickname or "",
                                 "missed_count": missed_count,
-                                "days_left": 7,
-                                "top_issues": [],
+                                "days_left": _offer_days_left(sub.expires_at, now),
+                                "top_issues": top_issues,
                                 "lang": lang,
                                 "upgrade_url": "https://www.wewantpeace.live/upgrade",
                             },
@@ -2921,12 +2961,7 @@ def send_expired_trial_offers(self):
 
                     lang = await _get_user_lang(sub.user_id, db)
 
-                    missed_result = await db.execute(
-                        select(func.count())
-                        .select_from(UserMissedAlertSummary)
-                        .where(UserMissedAlertSummary.user_id == sub.user_id)
-                    )
-                    missed_count = missed_result.scalar() or 0
+                    missed_count, top_issues = await _missed_since(db, sub.user_id, sub.expires_at, lang)
 
                     if lang == "en":
                         email_subject = f"You've missed {missed_count} crisis alerts since your trial ended"
@@ -2934,6 +2969,7 @@ def send_expired_trial_offers(self):
                         email_subject = f"체험 이후 {missed_count}건의 위기 알림을 놓치셨습니다"
 
                     await _send_trial_email(
+                        user_id=user.id,
                         user_email=user.email,
                         user_name=user.display_name or user.nickname or "",
                         subject=email_subject,
@@ -2941,8 +2977,8 @@ def send_expired_trial_offers(self):
                         template_vars={
                             "user_name": user.display_name or user.nickname or "",
                             "missed_count": missed_count,
-                            "days_left": 4,
-                            "top_issues": [],
+                            "days_left": _offer_days_left(sub.expires_at, now),
+                            "top_issues": top_issues,
                             "lang": lang,
                             "upgrade_url": "https://www.wewantpeace.live/upgrade",
                         },
@@ -2966,22 +3002,9 @@ def send_expired_trial_offers(self):
 
 async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     """KPI drop alert 이메일을 admin 유저들에게 발송."""
-    import smtplib
-    import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
+    # 예전엔 SMTP 변수가 없으면 멈췄다 (프로덕션엔 SMTP 가 없어 늘 멈춤). _send_email 은 Resend 를 쓴다.
     from sqlalchemy import select
     from backend.app.models.user import User
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("_send_kpi_alert_email: SMTP 설정 누락, 발송 중단")
-        return
 
     # admin 유저 조회
     async with AsyncSessionLocal() as db:
@@ -3020,7 +3043,7 @@ async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     try:
         for admin in admins:
             try:
-                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html, sender)
+                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html)
             except Exception as e:
                 logger.warning("KPI alert 이메일 발송 실패 [%s]: %s", admin.email, e)
 
@@ -4871,6 +4894,16 @@ def build_weekly_edition(self):
         # sync_playwright 는 이벤트 루프 안에서 못 돈다
         loop = asyncio.get_running_loop()
         data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+        # 주간 편지 "우주에서 온 편지": 사실 모으기 → 8개 언어 번역 → 부품 굽기. 실패하면 예전 메일로 보낸다
+        try:
+            from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+            async with AsyncSessionLocal() as db:
+                data["letter"] = await letter_compose.compose(db, data)
+            data["letter"]["i18n"] = await loop.run_in_executor(None, lambda: letter_tr.translate_issue(data))
+            data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+        except Exception:
+            logger.exception("주간 편지 만들기 실패 — 이번 호는 예전 메일로")
+            data.pop("letter", None)
         async with AsyncSessionLocal() as db:
             row = await edition.save_edition(db, data)
             await db.commit()
