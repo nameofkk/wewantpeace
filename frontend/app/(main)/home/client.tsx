@@ -22,7 +22,7 @@ import {
 } from "@/lib/kscore-utils";
 import { SUPPORTED_HOME_COUNTRIES } from "@/lib/impact-factors";
 import { useCountUp } from "@/hooks/useCountUp";
-import { NoticeTicker } from "@/components/dashboard/NoticeTicker";
+import { LiveStrip } from "@/components/ui/live-strip";
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Disclaimer } from "@/components/ui/Disclaimer";
 import { NewsletterCTA } from "@/components/NewsletterCTA";
@@ -398,7 +398,7 @@ function ReportContent() {
         )}
       </div>
 
-      <NoticeTicker />
+      <LiveStrip />
       <PushPromptBanner lang={lang} isLoggedIn={!!meObj} />
 
       <div className="flex-1 overflow-y-auto">

@@ -29,9 +29,9 @@ const BUSY_RETRY_MS = 60_000;
 
 // 신호 종류별로 다시 불러올 목록 (lib/api.ts 의 queryKey 앞부분)
 const KEYS: Record<LiveKind, string[][]> = {
-  cluster: [["issues"], ["trending"], ["impact", "summary"]],
+  cluster: [["issues"], ["trending"], ["impact", "summary"], ["live-ticker"]],
   tension: [["tension"]],
-  notice: [["pinned-notices"]],
+  notice: [["pinned-notices"], ["live-ticker"]],
 };
 
 export function liveEventsEnabled(): boolean {
