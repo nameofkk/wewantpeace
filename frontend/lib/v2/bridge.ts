@@ -1,0 +1,613 @@
+/**
+ * /v2 화면(시안 스크립트 public/v2/app.js)과 실제 기능을 잇는 다리.
+ *
+ * - 시안은 window.WWP_API 가 있으면 이것을 부르고, 없으면(시안 단독 실행) 예시 동작을 한다.
+ * - 모든 함수는 throw 하지 않고 { ok:true, data } 또는 { ok:false, code } 를 돌려준다.
+ *   화면 문구는 시안이 code 를 보고 고른다 (한국어·영어 문구를 한곳에서 관리하려고).
+ * - 결제·구매 복원은 앱(안드로이드·iOS·토스)마다 방식이 달라서, 웹 결제만 여기서 직접 열고
+ *   나머지는 이미 검증된 /upgrade 화면으로 보낸다.
+ */
+import { API_BASE } from "@/lib/api";
+import { trackEvent } from "@/lib/analytics";
+import { clearReferral, pendingReferral } from "@/lib/referral-capture";
+
+export type V2Plan = "pro" | "plus" | null;
+export type V2Cycle = "m" | "y" | "l";
+export type V2Code =
+  | "auth" // 로그인 필요
+  | "profile" // 로그인은 됐지만 닉네임·생년·약관 등록이 남음
+  | "limit" // 팔로우 한도
+  | "taken" // 닉네임·이메일 이미 사용 중
+  | "age" // 만 14세 미만
+  | "consent" // 필수 약관 미동의
+  | "password" // 이메일 또는 비밀번호가 틀림
+  | "weak" // 비밀번호가 너무 짧음
+  | "browser" // 이 브라우저(인앱 브라우저)는 구글 로그인 불가
+  | "cancelled" // 사용자가 창을 닫음
+  | "notfound" // 대상(소식·구독)이 없음
+  | "invalid" // 서버가 입력을 거절
+  | "network" // 연결 실패·시간 초과
+  | "server"; // 그 밖의 서버 오류
+export type V2Result<T = null> = { ok: true; data: T } | { ok: false; code: V2Code; detail?: string; limit?: number };
+
+export interface V2Session {
+  user: { email: string | null; nickname: string | null; provider?: string | null } | null; // provider: password · google · apple · other(카카오·토스)
+  needsProfile: boolean;
+  plan: V2Plan;
+  cycle: V2Cycle | null;
+  status: string | null; // active · trial · cancelled · grace_period
+  renews: string | null; // 다음 결제일 (ISO)
+  ends: string | null; // 해지 후 끝나는 날 (ISO)
+  trialEnd: string | null;
+  store: string | null; // 결제한 곳: dodopayments · google · apple · toss
+  follows: string[]; // 국가 코드
+  marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
+  platform: string; // web · android-twa · android-native · ios-native · ios-app · toss
+}
+
+export interface V2Profile {
+  nickname: string;
+  birthYear: number;
+  terms: boolean;
+  privacy: boolean;
+  marketing?: boolean;
+}
+
+export const MIN_AGE = 14;
+
+export const ok = <T>(data: T): V2Result<T> => ({ ok: true, data });
+export const fail = (code: V2Code, extra?: { detail?: string; limit?: number }): V2Result<never> => ({ ok: false, code, ...extra });
+
+const auth = () => import("@/lib/auth");
+
+async function idToken(force = false): Promise<string | null> {
+  try {
+    const a = await auth();
+    await a.waitForAuth();
+    return await a.getIdToken(force);
+  } catch {
+    return null;
+  }
+}
+
+/** 서버 오류 응답을 화면용 code 로 */
+function codeOf(status: number, body: unknown): V2Code {
+  if (status === 0) return "network";
+  if (status === 401) return "auth";
+  if (status === 404) return "notfound";
+  if (status === 409) return "taken";
+  if (status === 400 || status === 422) return "invalid";
+  if (status === 403) {
+    const d = (body as { detail?: { error?: string } | string })?.detail;
+    if (typeof d === "object" && d?.error && /limit/i.test(d.error)) return "limit";
+    return "auth";
+  }
+  return "server";
+}
+
+function detailText(body: unknown): string | undefined {
+  const d = (body as { detail?: unknown })?.detail;
+  if (typeof d === "string") return d;
+  if (Array.isArray(d)) return d.map((x: { msg?: string }) => x?.msg).filter(Boolean).join(", ");
+  if (d && typeof d === "object" && "message" in d) return String((d as { message: unknown }).message);
+  return undefined;
+}
+
+export interface CallOpts {
+  method?: string;
+  body?: unknown;
+  query?: Record<string, string | number | undefined>;
+  auth?: boolean; // 로그인 토큰을 붙일지 (기본: 있으면 붙임)
+  token?: string | null; // 이미 받은 토큰 (가입 직후 등)
+}
+
+export async function call<T>(path: string, o: CallOpts = {}): Promise<V2Result<T>> {
+  const url = new URL(`${API_BASE}${path}`);
+  for (const [k, v] of Object.entries(o.query || {})) if (v !== undefined && v !== "") url.searchParams.set(k, String(v));
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const devUid = typeof window !== "undefined" ? localStorage.getItem("dev_uid") : null;
+  const tok = o.token !== undefined ? o.token : o.auth === false ? null : await idToken();
+  if (devUid && o.auth !== false) headers["X-Dev-UID"] = devUid;
+  else if (tok) headers.Authorization = `Bearer ${tok}`;
+  if (o.auth === true && !headers.Authorization && !headers["X-Dev-UID"]) return fail("auth");
+
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    let res = await fetch(url.toString(), {
+      method: o.method || "GET",
+      headers,
+      body: o.body === undefined ? undefined : JSON.stringify(o.body),
+      signal: ctl.signal,
+    });
+    // 토큰이 막 만료된 경우 한 번만 새로 받아 다시 시도
+    if (res.status === 401 && headers.Authorization && o.token === undefined) {
+      const fresh = await idToken(true);
+      if (fresh) {
+        headers.Authorization = `Bearer ${fresh}`;
+        res = await fetch(url.toString(), {
+          method: o.method || "GET",
+          headers,
+          body: o.body === undefined ? undefined : JSON.stringify(o.body),
+          signal: ctl.signal,
+        });
+      }
+    }
+    const body = res.status === 204 ? null : await res.json().catch(() => null);
+    if (!res.ok) {
+      const d = (body as { detail?: { limit?: number } })?.detail;
+      return fail(codeOf(res.status, body), {
+        detail: detailText(body),
+        limit: typeof d === "object" && d && typeof d.limit === "number" ? d.limit : undefined,
+      });
+    }
+    return ok(body as T);
+  } catch {
+    return fail("network");
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** 서버에 그 길(엔드포인트)이 아직 없을 때 (새 기능이 배포 전) — FastAPI 기본 404 */
+const routeMissing = (r: V2Result<unknown>) => !r.ok && r.code === "notfound" && (!r.detail || r.detail === "Not Found");
+
+/* ── 플랫폼 ─────────────────────────────────────────────── */
+
+async function platform(): Promise<string> {
+  const [{ detectPlatform }, { isTossMiniApp }] = await Promise.all([
+    import("@/lib/platform-detect"),
+    import("@/lib/platform"),
+  ]);
+  return isTossMiniApp() ? "toss" : detectPlatform();
+}
+
+const PLAN_IN: Record<string, V2Plan> = { pro: "pro", pro_plus: "plus", plus: "plus" };
+const PLAN_OUT: Record<"pro" | "plus", string> = { pro: "pro", plus: "pro_plus" };
+const CYCLE_IN: Record<string, V2Cycle> = { monthly: "m", annual: "y", yearly: "y", lifetime: "l" };
+const CYCLE_OUT: Record<V2Cycle, string> = { m: "monthly", y: "annual", l: "lifetime" };
+
+/* ── 계정 ───────────────────────────────────────────────── */
+
+// 팔로우 국가 코드 → 서버 행 번호 (팔로우 끊을 때 필요)
+const areaIds = new Map<string, number>();
+
+interface MeOut {
+  email: string | null;
+  nickname: string | null;
+  plan: string;
+  agreed_terms_at?: string | null;
+  marketing_agreed_at?: string | null;
+}
+interface SubOut {
+  plan: string;
+  status: string;
+  billing_interval?: string;
+  platform?: string;
+  next_billing_at?: string | null;
+  expires_at?: string | null;
+  cancelled_at?: string | null;
+  trial_end?: string | null;
+}
+interface AreaOut {
+  id: number;
+  area_type: string;
+  country_code: string | null;
+  is_active: boolean;
+}
+
+async function session(): Promise<V2Result<V2Session>> {
+  const plat = await platform();
+  const empty: V2Session = {
+    user: null,
+    needsProfile: false,
+    plan: null,
+    cycle: null,
+    status: null,
+    renews: null,
+    ends: null,
+    trialEnd: null,
+    store: null,
+    follows: [],
+    marketing: false,
+    platform: plat,
+  };
+  const tok = await idToken();
+  if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
+
+  const me = await call<MeOut>("/me");
+  if (!me.ok) {
+    // 파이어베이스 로그인은 됐지만 우리 서버에 가입 전
+    if (me.code === "notfound" || me.code === "auth") {
+      const a = await auth();
+      const u = a.getFirebaseAuth()?.currentUser;
+      return ok({ ...empty, user: { email: u?.email ?? null, nickname: null }, needsProfile: true });
+    }
+    return me;
+  }
+  const fu = (await auth()).getFirebaseAuth()?.currentUser;
+  const pid = fu?.providerData[0]?.providerId || "";
+  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu ? "other" : null;
+  const user = { email: me.data.email, nickname: me.data.nickname, provider };
+  if (!me.data.nickname || !me.data.agreed_terms_at) return ok({ ...empty, user, needsProfile: true });
+
+  const [sub, areas] = await Promise.all([call<SubOut>("/subscriptions/my"), call<AreaOut[]>("/me/areas")]);
+  const s = sub.ok ? sub.data : null;
+  areaIds.clear();
+  const follows: string[] = [];
+  if (areas.ok)
+    for (const a of areas.data)
+      if (a.area_type === "country" && a.country_code && a.is_active) {
+        areaIds.set(a.country_code, a.id);
+        follows.push(a.country_code);
+      }
+  return ok({
+    ...empty,
+    user,
+    plan: PLAN_IN[s?.plan || me.data.plan] ?? null,
+    cycle: s?.billing_interval ? CYCLE_IN[s.billing_interval] ?? null : null,
+    status: s && s.status !== "free" ? s.status : null,
+    renews: s?.next_billing_at ?? null,
+    ends: s?.cancelled_at ? s.expires_at ?? null : null,
+    trialEnd: s?.trial_end ?? null,
+    store: s?.platform ?? null,
+    follows,
+    marketing: !!me.data.marketing_agreed_at,
+  });
+}
+
+function firebaseCode(e: unknown): V2Code {
+  const c = (e as { code?: string })?.code || "";
+  const m = (e as { message?: string })?.message || "";
+  if (/popup-closed|cancelled-popup|user-cancel/.test(c)) return "cancelled";
+  if (/email-already-in-use|account-exists/.test(c)) return "taken";
+  if (/wrong-password|user-not-found|invalid-credential|invalid-login/.test(c)) return "password";
+  if (/weak-password/.test(c)) return "weak";
+  if (/network/.test(c) || /network/i.test(m)) return "network";
+  return "server";
+}
+
+/** 구글·애플로 계속하기. 결과의 needsProfile 이 참이면 등록 단계(닉네임·생년·약관)로 */
+async function signIn(provider: "google" | "apple"): Promise<V2Result<V2Session>> {
+  try {
+    const a = await auth();
+    if (provider === "google") {
+      const { isGoogleOAuthBlocked } = await import("@/lib/browser-detect");
+      if (isGoogleOAuthBlocked()) return fail("browser");
+      await a.signInWithGoogle();
+    } else await a.signInWithApple();
+  } catch (e) {
+    // 앱(WebView)에서는 리다이렉트로 넘어가므로 여기서 멈춘다
+    if ((e as { message?: string })?.message === "redirect") return fail("cancelled");
+    return fail(firebaseCode(e));
+  }
+  const r = await session();
+  if (r.ok && !r.data.needsProfile) trackEvent("auth_success", { provider, source: "v2_login" });
+  return r;
+}
+
+async function emailSignIn(email: string, password: string): Promise<V2Result<V2Session>> {
+  try {
+    await (await auth()).signInWithEmail(email.trim(), password);
+  } catch (e) {
+    return fail(firebaseCode(e));
+  }
+  const r = await session();
+  if (r.ok && !r.data.needsProfile) trackEvent("auth_success", { provider: "email", source: "v2_login" });
+  return r;
+}
+
+/** 이메일로 새 계정. 만든 뒤 등록 단계(register)가 이어진다 */
+async function emailSignUp(email: string, password: string): Promise<V2Result<V2Session>> {
+  if (password.length < 8) return fail("weak");
+  try {
+    await (await auth()).createEmailUser(email.trim(), password);
+  } catch (e) {
+    return fail(firebaseCode(e));
+  }
+  return session();
+}
+
+async function resetPassword(email: string): Promise<V2Result> {
+  try {
+    await (await auth()).sendPasswordResetEmail(email.trim());
+    return ok(null);
+  } catch (e) {
+    // 없는 이메일이어도 같은 답을 준다 (가입 여부가 드러나지 않게)
+    const c = firebaseCode(e);
+    return c === "password" ? ok(null) : fail(c);
+  }
+}
+
+async function checkNickname(nickname: string): Promise<V2Result<{ available: boolean }>> {
+  const n = nickname.trim();
+  if (n.length < 2) return fail("invalid");
+  return call<{ available: boolean }>("/auth/check-nickname", { query: { nickname: n }, auth: false });
+}
+
+/** 가입 마무리: 닉네임·생년·약관 동의. 기기에서 고른 나라도 함께 올린다 */
+async function register(p: V2Profile, countries: string[] = []): Promise<V2Result<V2Session>> {
+  if (!p.terms || !p.privacy) return fail("consent");
+  const year = new Date().getFullYear();
+  if (!Number.isInteger(p.birthYear) || p.birthYear > year - MIN_AGE) return fail("age");
+  if (p.birthYear < year - 100) return fail("invalid");
+  const a = await auth();
+  const u = a.getFirebaseAuth()?.currentUser;
+  const tok = await idToken();
+  if (!u || !tok) return fail("auth");
+  const r = await call("/auth/register", {
+    method: "POST",
+    auth: false,
+    body: {
+      firebase_token: tok,
+      nickname: p.nickname.trim(),
+      birth_year: p.birthYear,
+      agreed_terms: p.terms,
+      agreed_privacy: p.privacy,
+      marketing_agreed: !!p.marketing,
+      display_name: u.displayName || undefined,
+      email: u.email || undefined,
+      referral_code: pendingReferral(), // 초대 링크(?ref=)로 들어왔으면 (lib/referral-capture.ts)
+    },
+  });
+  if (!r.ok) return r.detail && /nickname|닉네임/i.test(r.detail) ? fail("taken", { detail: r.detail }) : r;
+  trackEvent("auth_success", { provider: u.providerData[0]?.providerId || "email", source: "v2_register" });
+  clearReferral();
+  for (const cc of countries.slice(0, 2)) await follow(cc);
+  return session();
+}
+
+async function signOut(): Promise<V2Result> {
+  try {
+    await (await auth()).signOut();
+  } catch {
+    /* 이미 나가 있으면 그대로 */
+  }
+  areaIds.clear();
+  return ok(null);
+}
+
+/* ── 계정 삭제 ───────────────────────────────────────────── */
+
+/**
+ * 계정 삭제 (Google Play·App Store 정책: 앱 안에서 찾기 쉽게).
+ * 이메일 계정은 비밀번호로 한 번 더 확인한다(창이 뜨지 않아 앱 WebView 에서도 됨).
+ * 구글·애플·카카오·토스 계정은 다시 로그인 창을 띄우지 않는다 — 앱에서는 리다이렉트라 흐름이 끊기고,
+ * 서버가 관리자 권한으로 지우므로 최근 로그인이 필요 없다. 화면이 "되돌릴 수 없음" 확인을 받는다.
+ * 서버 DELETE /auth/account: 개인정보 익명화, 기기 토큰·관심 지역 삭제, Firebase 사용자 삭제.
+ * 스토어 구독은 이걸로 끝나지 않는다(화면이 먼저 안내).
+ */
+async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Result> {
+  if (o.password) {
+    try {
+      const a = await auth();
+      const u = a.getFirebaseAuth()?.currentUser;
+      if (!u?.email) return fail("auth");
+      const fb = await import("firebase/auth");
+      await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, o.password));
+    } catch (e) {
+      return fail(firebaseCode(e));
+    }
+  }
+  const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
+  if (!r.ok) return r;
+  try {
+    await (await auth()).getFirebaseAuth()?.currentUser?.delete();
+  } catch {
+    /* 서버가 이미 지웠으면 여기서 실패해도 된다 */
+  }
+  await signOut();
+  try {
+    localStorage.clear();
+  } catch {
+    /* 저장소를 못 쓰는 브라우저 */
+  }
+  return ok(null);
+}
+
+/* ── 팔로우 ─────────────────────────────────────────────── */
+
+/** fast: 세 번째 매체 확인 전 빠른 알림 (틀릴 수 있어서 가입 때 기본은 끔) */
+async function follow(cc: string, opts: { fast?: boolean; verified?: boolean } = {}): Promise<V2Result> {
+  if (areaIds.has(cc)) return ok(null);
+  const r = await call<AreaOut>("/me/areas", {
+    method: "POST",
+    auth: true,
+    body: { area_type: "country", country_code: cc, notify_verified: opts.verified ?? true, notify_fast: opts.fast ?? false },
+  });
+  if (!r.ok) return r;
+  areaIds.set(cc, r.data.id);
+  trackEvent("watch_country_add", { code: cc });
+  return ok(null);
+}
+
+async function unfollow(cc: string): Promise<V2Result> {
+  const id = areaIds.get(cc);
+  if (id == null) return ok(null);
+  const r = await call(`/me/areas/${id}`, { method: "DELETE", auth: true });
+  if (!r.ok && r.code !== "notfound") return r;
+  areaIds.delete(cc);
+  return ok(null);
+}
+
+/** 주간 브리핑·소식 메일 (마케팅 수신 동의와 같은 값) */
+async function setMarketing(on: boolean): Promise<V2Result> {
+  const r = await call("/me", { method: "PATCH", auth: true, body: { marketing_agreed_at: on ? "now" : "" } });
+  return r.ok ? ok(null) : r;
+}
+
+/* ── 요금제 ─────────────────────────────────────────────── */
+
+let dodoReady: Promise<typeof import("dodopayments-checkout").DodoPayments> | null = null;
+function dodo() {
+  if (!dodoReady)
+    dodoReady = import("dodopayments-checkout").then(({ DodoPayments }) => {
+      DodoPayments.Initialize({ mode: "live", displayType: "overlay", onEvent: () => {} });
+      return DodoPayments;
+    });
+  return dodoReady;
+}
+
+/**
+ * 결제 열기. 웹은 이 화면 위에 결제 창(Dodo)을 바로 띄운다.
+ * 앱·토스는 스토어 결제·검증이 이미 갖춰진 /upgrade 로 보낸다 (data.redirect 참).
+ */
+async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<{ redirect: boolean }>> {
+  const s = await session();
+  if (!s.ok) return s;
+  if (!s.data.user) return fail("auth");
+  if (s.data.needsProfile) return fail("profile");
+  trackEvent("paywall_cta_click", { plan, cycle, source: "v2" });
+  if (s.data.platform !== "web") {
+    location.href = `/upgrade?plan=${PLAN_OUT[plan]}&cycle=${CYCLE_OUT[cycle]}&source=v2`;
+    return ok({ redirect: true });
+  }
+  const r = await call<{ checkout_url: string }>("/payments/dodo/create-checkout", {
+    method: "POST",
+    auth: true,
+    body: { plan: PLAN_OUT[plan], billing_interval: CYCLE_OUT[cycle] },
+  });
+  if (!r.ok) return r;
+  if (!r.data.checkout_url) return fail("server");
+  try {
+    const D = await dodo();
+    await D.Checkout.open({ checkoutUrl: r.data.checkout_url });
+  } catch {
+    // 결제 창 스크립트를 못 불러오면 결제 페이지로 직접 이동
+    location.href = r.data.checkout_url;
+    return ok({ redirect: true });
+  }
+  return ok({ redirect: false });
+}
+
+/**
+ * 구매 복원. 구매는 계정에 붙어 있어서, 같은 계정으로 로그인하면 웹·앱 어디서나 그대로다.
+ * 앱(안드로이드·iOS 앱 껍데기, TWA, iOS StoreKit)은 기기 스토어의 구매 기록을 서버에 한 번 더 보내고
+ * (lib/restore-purchases.ts, 서버 PR #24), 그다음 구독 상태를 다시 읽는다. 웹은 상태만 다시 읽는다.
+ */
+async function restore(): Promise<V2Result<V2Session>> {
+  const before = await session();
+  if (!before.ok) return before;
+  if (!before.data.user) return fail("auth");
+  const tok = await idToken();
+  if (tok) {
+    const { restoreStorePurchases } = await import("@/lib/restore-purchases");
+    const out = await restoreStorePurchases(before.data.platform as Parameters<typeof restoreStorePurchases>[0], tok);
+    if (out.restored) trackEvent("purchase_restored", { platform: before.data.platform, count: out.restored, source: "v2" });
+    if (out.error === "owned_by_other") {
+      const [{ toast }, { tr }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings")]);
+      const lang = document.documentElement.dataset.lang === "ko" ? "ko" : "en";
+      toast(tr(lang, "restore_owned"), { ic: "info", ms: 8000 });
+    }
+  }
+  return session();
+}
+
+/** 요금제 관리·해지: 해지 화면이 이미 있는 설정으로 */
+function manage(): V2Result<{ redirect: true }> {
+  location.href = "/settings";
+  return ok({ redirect: true });
+}
+
+/* ── 오류 신고·출처 추가 ────────────────────────────────── */
+
+export type V2Mistake = "wrong_topic" | "wrong_country" | "wrong_place" | "wrong_facts" | "duplicate" | "other";
+
+async function feedbackFallback(category: string, lines: string[]): Promise<V2Result<{ queued: true }>> {
+  const r = await call("/auth/feedback", { method: "POST", auth: true, body: { category, message: lines.filter(Boolean).join("\n") } });
+  return r.ok ? ok({ queued: true }) : r;
+}
+
+async function report(storyId: string, type: V2Mistake, note?: string, url?: string): Promise<V2Result<{ queued: true }>> {
+  const r = await call(`/verification/clusters/${encodeURIComponent(storyId)}/reports`, {
+    method: "POST",
+    auth: true,
+    body: { mistake_type: type, note: note || undefined, url: url || undefined },
+  });
+  if (r.ok) return ok({ queued: true });
+  if (routeMissing(r)) return feedbackFallback("report", [`[v2 report] story ${storyId}`, `type: ${type}`, note || "", url || ""]);
+  return r;
+}
+
+async function addSource(storyId: string, url: string, note?: string): Promise<V2Result<{ queued: true }>> {
+  if (!/^https?:\/\/\S+\.\S+/.test(url.trim())) return fail("invalid");
+  const r = await call(`/verification/clusters/${encodeURIComponent(storyId)}/sources`, {
+    method: "POST",
+    auth: true,
+    body: { url: url.trim(), note: note || undefined },
+  });
+  if (r.ok) return ok({ queued: true });
+  if (routeMissing(r)) return feedbackFallback("source", [`[v2 source] story ${storyId}`, url.trim(), note || ""]);
+  return r;
+}
+
+/* ── 읽기 전용 (새 서버 기능이 배포 전이면 data 가 null, 시안은 예시 그대로) ── */
+
+const maybe = async <T>(path: string, o?: CallOpts): Promise<V2Result<T | null>> => {
+  const r = await call<T>(path, o);
+  return r.ok ? r : routeMissing(r) ? ok(null) : r;
+};
+
+const SEEN_KEY = "wwp_v2_seen";
+/** 지난 방문 뒤 바뀐 것. 보여 준 다음 markSeen(now) 을 불러 기준을 옮긴다 */
+async function changes(lang: "ko" | "en", countries: string[]) {
+  let since: string | undefined;
+  try {
+    since = localStorage.getItem(SEEN_KEY) || undefined;
+  } catch {
+    /* 저장소를 못 쓰면 처음 방문처럼 */
+  }
+  return maybe<unknown>("/changes/since", { query: { since, countries: countries.join(","), lang }, auth: false });
+}
+function markSeen(now: string) {
+  try {
+    localStorage.setItem(SEEN_KEY, now);
+  } catch {
+    /* 무시 */
+  }
+}
+const corrections = (lang: "ko" | "en", country?: string) => maybe<unknown>("/corrections", { query: { lang, country, limit: 20 }, auth: false });
+const rank = () => maybe<unknown>("/tension/rank", { query: { limit: 20 }, auth: false });
+const supporters = () => maybe<unknown>("/supporters", { auth: false });
+const supporterPerks = (lang: "ko" | "en") => maybe<unknown>("/supporters/perks", { query: { lang }, auth: false });
+const supporterMe = () => maybe<unknown>("/supporters/me", { auth: true });
+const setSupporterMe = (listed: boolean, name?: string, message?: string) =>
+  maybe<unknown>("/supporters/me", { method: "PUT", auth: true, body: { listed, name, message } });
+const badges = () => maybe<unknown>("/verification/me", { auth: true });
+const referral = () => maybe<unknown>("/me/referral", { auth: true });
+
+function track(name: string, props?: Record<string, unknown>) {
+  trackEvent(name, props);
+}
+
+export const WWP_API = {
+  session,
+  signIn,
+  emailSignIn,
+  emailSignUp,
+  resetPassword,
+  checkNickname,
+  register,
+  signOut,
+  deleteAccount,
+  follow,
+  unfollow,
+  setMarketing,
+  checkout,
+  restore,
+  manage,
+  report,
+  addSource,
+  changes,
+  markSeen,
+  corrections,
+  rank,
+  supporters,
+  supporterPerks,
+  supporterMe,
+  setSupporterMe,
+  badges,
+  referral,
+  track,
+};
+export type V2Api = typeof WWP_API;

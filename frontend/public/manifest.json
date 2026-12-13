@@ -1,8 +1,8 @@
 {
-  "name": "WeWantPeace — 실시간 글로벌 분쟁 모니터링",
+  "name": "WeWantPeace: 실시간 글로벌 분쟁 모니터링",
   "short_name": "WeWantPeace",
-  "description": "분쟁이 나에게 미치는 영향, 실시간으로 — 195개국 분쟁·안보 모니터링 & 개인화 영향 분석",
-  "description_en": "Real-time global conflict monitoring across 195 countries with AI-powered KScore impact analysis",
+  "description": "분쟁이 나에게 미치는 영향을 실시간으로 확인하는 전 세계 분쟁·안보 모니터링",
+  "description_en": "Real-time global conflict monitoring: see how conflicts affect you, with sources",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f1729",
@@ -29,14 +29,14 @@
     {
       "name": "실시간 이슈 지도",
       "short_name": "지도",
-      "description": "195개국 실시간 분쟁·안보 이슈 지도",
+      "description": "실시간 분쟁·안보 이슈 지도",
       "url": "/map",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "긴장도 지수",
+      "name": "긴장도 순위",
       "short_name": "긴장도",
-      "description": "국가별 실시간 긴장도 지수",
+      "description": "나라별 긴장도 순위",
       "url": "/tension",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },

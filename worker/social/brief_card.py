@@ -111,9 +111,15 @@ def fetch_photo(url: str) -> str | None:
 
 
 def load_photos(photos: list[tuple[str, str]], want: int) -> list[tuple[str, str]]:
-    """(url, 출처) 목록에서 받아지는 사진을 want 장까지. 모자라면 있는 사진을 돌려 쓴다."""
+    """(url, 출처) 목록에서 받아지는 사진을 want 장까지. 모자라면 있는 사진을 돌려 쓴다.
+
+    이용 허락이 확인된 사이트(MEDIA_ALLOWED_HOSTS)의 사진만 쓴다. 없으면 사진 없는 카드로 만든다.
+    """
+    from worker.media_policy import photo_allowed
     ok: list[tuple[str, str]] = []
     for url, credit in photos:
+        if not photo_allowed(url):
+            continue
         uri = fetch_photo(url)
         if uri:
             ok.append((uri, credit))

@@ -16,6 +16,7 @@ from backend.app.core.limiter import limiter
 from backend.app.models.issue_cluster import IssueCluster
 from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.tension_index import TensionIndex
+from backend.app.services.geo_safety import blur_point
 
 router = APIRouter(prefix="/public", tags=["public"])
 
@@ -309,13 +310,16 @@ async def trending_top(
                 "event_count": r.event_count,
                 "country_code": r.country_code,
                 "topic": r.topic,
-                "lat": r.lat,
-                "lon": r.lon,
+                "lat": p.lat,
+                "lon": p.lon,
+                "location_precision_km": p.precision_km,
                 "is_spike": False,  # v7: deprecated
                 "last_event_at": r.last_event_at.isoformat() if r.last_event_at else None,
                 "image_url": r.image_url,
             }
-            for r in rows
+            for r, p in (
+                (r, blur_point(r.lat, r.lon, r.topic, r.last_event_at)) for r in rows
+            )
         ],
     }
 

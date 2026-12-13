@@ -89,7 +89,7 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' https://js.dodo.dev https://*.firebaseio.com https://apis.google.com https://www.gstatic.com https://www.googletagmanager.com",
-              "style-src 'self' 'unsafe-inline' https://unpkg.com",
+              "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data: https://fonts.gstatic.com",
               "connect-src 'self' https://api.wewantpeace.live https://backend-production-3af7.up.railway.app https://*.firebaseio.com https://*.googleapis.com https://*.cartocdn.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://www.gstatic.com https://accounts.google.com https://appleid.apple.com https://kauth.kakao.com https://www.google-analytics.com https://www.googletagmanager.com",

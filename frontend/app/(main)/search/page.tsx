@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Search, ArrowLeft, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { useAppStore } from "@/lib/store";
 import { useSearchIssues, type SearchResult } from "@/lib/api";
 import { useDebounce } from "@/lib/hooks/useDebounce";
 import { issueDetailPath } from "@/lib/toss-nav";
+import { photoAllowed } from "@/lib/media-policy";
 
 function getSeverityColor(severity: number): string {
   if (severity >= 80) return "#991b1b";
@@ -154,7 +156,7 @@ function SearchResultCard({ item, lang }: { item: SearchResult; lang: "ko" | "en
             <span className="text-sm">{emoji}</span>
             {flag && <span className="text-sm">{flag}</span>}
             <span className={cn("px-1.5 py-0.5 text-[10px] font-medium rounded-md", sevBg)}>
-              {item.severity}
+              {severityWord(item.severity, lang, item.topic)}
             </span>
           </div>
           <p className="text-sm font-medium leading-snug line-clamp-2">{title}</p>
@@ -168,9 +170,9 @@ function SearchResultCard({ item, lang }: { item: SearchResult; lang: "ko" | "en
             <span>{timeAgo}</span>
           </div>
         </div>
-        {item.image_url && (
+        {photoAllowed(item.image_url) && (
           <img
-            src={item.image_url}
+            src={item.image_url ?? ""}
             alt=""
             className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
           />

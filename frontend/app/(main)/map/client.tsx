@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { Layers, AlertTriangle, RefreshCw, Radio, Lock, Map as MapIcon, Shield, ChevronDown, Info, X } from "lucide-react";
 import { cn, usePageTitle, stripTitlePrefix, isJunkTitle, buildSmartTitle } from "@/lib/utils";
 import { useAppStore } from "@/lib/store";
-import { useClusters, useMe, useTensionAll, useFirmsSignals, useOutageSignals, useGpsJamSignals, useSignalSummary, useMatchedSignals, useTradeFlow } from "@/lib/api";
+import { useClusters, useMe, useTensionAll, useFirmsSignals, useOutageSignals, useSignalSummary, useMatchedSignals, useTradeFlow } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { t, type Lang } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { getFlag, getCountryName, COUNTRY_CENTERS } from "@/lib/countries";
 import { PaywallModal, usePaywall } from "@/components/ui/PaywallModal";
 import { ShareButton } from "@/components/issue/ShareButton";
@@ -39,14 +40,6 @@ const DEMO_SIGNALS = {
       { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [34.78, 31.25] }, properties: { severity: 0.60, intensity: 0.60, signal_type: "ioda_outage" } },
       { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [32.53, 15.50] }, properties: { severity: 0.55, intensity: 0.55, signal_type: "ioda_outage" } },
       { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [96.20, 19.76] }, properties: { severity: 0.45, intensity: 0.45, signal_type: "ioda_outage" } },
-    ],
-  },
-  gps_jam: {
-    type: "FeatureCollection" as const,
-    features: [
-      { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [35.22, 48.52] }, properties: { strength: 0.80, intensity: 0.80, signal_type: "gps_jamming" } },
-      { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [34.89, 31.95] }, properties: { strength: 0.65, intensity: 0.65, signal_type: "gps_jamming" } },
-      { type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [44.37, 33.31] }, properties: { strength: 0.50, intensity: 0.50, signal_type: "gps_jamming" } },
     ],
   },
   trade_flow: {
@@ -273,7 +266,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
           </p>
         </div>
         <div className="rounded-lg bg-secondary p-2">
-          <p className="text-lg font-bold">{cluster.severity}</p>
+          <p className="text-base font-bold whitespace-nowrap">{severityWord(cluster.severity, lang, cluster.topic)}</p>
           <p className="flex items-center justify-center gap-0.5 text-[10px] text-muted-foreground">
             {t(lang, "map_popup_severity")}
             <InfoTooltip direction="up" text={t(lang, "map_popup_severity_tooltip")} />
@@ -306,7 +299,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
             className="w-full rounded-lg py-2.5 text-xs font-bold text-center"
             style={{ background: "var(--lock-btn-bg, rgba(255,255,255,0.05))", border: "1px solid var(--lock-btn-border, rgba(255,255,255,0.1))", color: "var(--lock-btn-text, rgba(255,255,255,0.3))", cursor: "default" }}
           >
-            {lang === "ko" ? "🔒 상세보기 · Pro 플랜 전용" : "🔒 Details · Pro plan only"}
+            {lang === "ko" ? "상세보기 · Pro 플랜 전용" : "Details · Pro plan only"}
           </div>
         ) : (
           <>
@@ -461,27 +454,25 @@ export default function MapPage() {
   const [intelTooltip, setIntelTooltip] = useState<string | null>(null);
   const [firmsEnabled, setFirmsEnabled] = useState(false);
   const [outageEnabled, setOutageEnabled] = useState(false);
-  const [gpsJamEnabled, setGpsJamEnabled] = useState(false);
   const [tradeFlowEnabled, setTradeFlowEnabled] = useState(false);
   const firmsAnimRef = useRef<number | null>(null);
   const outageAnimRef = useRef<number | null>(null);
-  const gpsJamAnimRef = useRef<number | null>(null);
   const tradeFlowAnimRef = useRef<number | null>(null);
   const tradeFlowPopupRef = useRef<any>(null);
   const isPro = !meLoading && !authLoading && (plan === "pro" || plan === "pro_plus");
   const [intelDemoMode, setIntelDemoMode] = useState(false);
   const { data: firmsData } = useFirmsSignals(firmsEnabled && isPro);
   const { data: outageData } = useOutageSignals(outageEnabled && isPro);
-  const { data: gpsJamData } = useGpsJamSignals(gpsJamEnabled && isPro);
   const { data: tradeFlowData } = useTradeFlow(tradeFlowEnabled && isPro && !!homeCountry);
   const { data: signalSummary } = useSignalSummary();
+  const outageAvailable = signalSummary?.available?.includes("ioda_outage") ?? false;
 
   // ── 데모 모드: 모든 Intel 레이어 OFF 시 자동 해제 ──
   useEffect(() => {
-    if (intelDemoMode && !firmsEnabled && !outageEnabled && !gpsJamEnabled && !tradeFlowEnabled) {
+    if (intelDemoMode && !firmsEnabled && !outageEnabled && !tradeFlowEnabled) {
       setIntelDemoMode(false);
     }
-  }, [intelDemoMode, firmsEnabled, outageEnabled, gpsJamEnabled, tradeFlowEnabled]);
+  }, [intelDemoMode, firmsEnabled, outageEnabled, tradeFlowEnabled]);
 
   // ── 매칭 연결선 (아크) ──
   const { data: matchedGeo } = useMatchedSignals(selectedCluster?.id);
@@ -885,86 +876,6 @@ export default function MapPage() {
     return cleanup;
   }, [outageEnabled, outageData, isMapReady, intelDemoMode]);
 
-  // ── GPS Jamming Zone WebGL 레이어 ───────────────────────────────────────
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !isMapReady) return;
-
-    const cleanup = () => {
-      if (gpsJamAnimRef.current) { cancelAnimationFrame(gpsJamAnimRef.current); gpsJamAnimRef.current = null; }
-      try { if (map.getLayer("gpsjam-fill")) map.removeLayer("gpsjam-fill"); } catch {}
-      try { if (map.getLayer("gpsjam-line")) map.removeLayer("gpsjam-line"); } catch {}
-      try { if (map.getSource("gpsjam-source")) map.removeSource("gpsjam-source"); } catch {}
-    };
-
-    const effectiveGpsJamData = intelDemoMode ? DEMO_SIGNALS.gps_jam : gpsJamData;
-    if (!gpsJamEnabled || !effectiveGpsJamData || effectiveGpsJamData.features.length === 0) {
-      cleanup();
-      return;
-    }
-
-    try {
-      cleanup();
-      // 포인트를 원형 폴리곤으로 변환 (반경 ~100km 근사)
-      const polygonFeatures = effectiveGpsJamData.features.map((f) => {
-        const [lon, lat] = f.geometry.coordinates;
-        const intensity = f.properties.intensity || 0.3;
-        const steps = 24;
-        const radius = 1.0; // ~100km in degrees
-        const coords: [number, number][] = [];
-        for (let i = 0; i <= steps; i++) {
-          const angle = (i / steps) * 2 * Math.PI;
-          coords.push([
-            lon + radius * Math.cos(angle) / Math.cos((lat * Math.PI) / 180),
-            lat + radius * Math.sin(angle),
-          ]);
-        }
-        return {
-          type: "Feature" as const,
-          geometry: { type: "Polygon" as const, coordinates: [coords] },
-          properties: { ...f.properties, intensity },
-        };
-      });
-
-      const polygonGeoJSON = { type: "FeatureCollection" as const, features: polygonFeatures };
-      map.addSource("gpsjam-source", { type: "geojson", data: polygonGeoJSON });
-
-      map.addLayer({
-        id: "gpsjam-fill",
-        type: "fill",
-        source: "gpsjam-source",
-        paint: {
-          "fill-color": "#06b6d4",
-          "fill-opacity": ["interpolate", ["linear"], ["get", "intensity"], 0, 0.08, 1, 0.35],
-        },
-      }, map.getLayer("outage-circle") ? "outage-circle" : undefined);
-
-      map.addLayer({
-        id: "gpsjam-line",
-        type: "line",
-        source: "gpsjam-source",
-        paint: {
-          "line-color": "#22d3ee",
-          "line-width": 1.5,
-          "line-dasharray": [4, 4],
-          "line-opacity": 0.7,
-        },
-      });
-
-      // 파동 애니메이션 (전자파 느낌)
-      let phase = 0;
-      const animate = () => {
-        phase += 0.015;
-        const opacity = 0.15 + 0.2 * Math.abs(Math.sin(phase));
-        try { map.setPaintProperty("gpsjam-fill", "fill-opacity", opacity); } catch {}
-        gpsJamAnimRef.current = requestAnimationFrame(animate);
-      };
-      gpsJamAnimRef.current = requestAnimationFrame(animate);
-    } catch {}
-
-    return cleanup;
-  }, [gpsJamEnabled, gpsJamData, isMapReady, intelDemoMode]);
-
   // ── Trade Flow Arc 레이어 (v2 — 파티클 애니메이션 + 끝점 마커) ─────────
   useEffect(() => {
     const map = mapRef.current;
@@ -1340,7 +1251,7 @@ export default function MapPage() {
         const scoreText = tensionLabel(score);
 
         const html = `<div style="font-size:12px;line-height:1.5;padding:6px 8px;background:#1f2937;color:#e5e7eb;border-radius:8px;white-space:nowrap;">
-          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${score}
+          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${scoreText}
         </div>`;
 
         if (maplibreRef.current) {
@@ -1424,7 +1335,7 @@ export default function MapPage() {
             <span>📤 ${fmtUsd(expUsd)}</span><span>📥 ${fmtUsd(impUsd)}</span><span style="color:${balanceColor};font-weight:600;">${balStr}</span>
           </div>
           <div style="margin-top:4px;padding-top:4px;border-top:1px solid #374151;">
-            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${score}</b> (${scoreText})
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${scoreText}</b>
           </div>
         </div>`;
 
@@ -1741,7 +1652,7 @@ export default function MapPage() {
                 onClick={() => { setShowIntelPanel((v) => !v); setIntelTooltip(null); }}
                 className={cn(
                   "flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors border whitespace-nowrap",
-                  (firmsEnabled || outageEnabled || gpsJamEnabled || tradeFlowEnabled)
+                  (firmsEnabled || outageEnabled || tradeFlowEnabled)
                     ? "bg-cyan-500/15 text-cyan-400 border-cyan-500/30"
                     : "text-muted-foreground border-border hover:text-foreground",
                 )}
@@ -1773,26 +1684,19 @@ export default function MapPage() {
                     onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
                     lang={lang}
                   />
-                  <LayerToggleRow
-                    icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
-                    enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
-                    onToggle={() => {
-                      if (!isPro) { setIntelDemoMode(true); }
-                      setOutageEnabled((v) => !v);
-                    }}
-                    onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
-                    lang={lang}
-                  />
-                  <LayerToggleRow
-                    icon="📡" label={t(lang, "layer_gps_jam")} tooltip={t(lang, "layer_gps_jam_tooltip")}
-                    enabled={gpsJamEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.gps_jam}
-                    onToggle={() => {
-                      if (!isPro) { setIntelDemoMode(true); }
-                      setGpsJamEnabled((v) => !v);
-                    }}
-                    onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
-                    lang={lang}
-                  />
+                  {/* 인터넷 단절(IODA)은 이용 허락을 받아 서버가 켰을 때만 보인다 */}
+                  {outageAvailable && (
+                    <LayerToggleRow
+                      icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
+                      enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
+                      onToggle={() => {
+                        if (!isPro) { setIntelDemoMode(true); }
+                        setOutageEnabled((v) => !v);
+                      }}
+                      onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
+                      lang={lang}
+                    />
+                  )}
                   {homeCountry ? (
                     <LayerToggleRow
                       icon="🚢" label={`${lang === "ko" ? "교역 흐름" : "Trade Flow"} ${getFlag(homeCountry)}`}
@@ -1973,7 +1877,7 @@ export default function MapPage() {
                 cursor: "pointer",
               }}
             >
-              {lang === "ko" ? "👀 미리보기" : "👀 Preview"}
+              {lang === "ko" ? "미리보기" : "Preview"}
             </button>
 
             {/* 구독 버튼 */}
@@ -2151,7 +2055,7 @@ export default function MapPage() {
 function SignalNudgeBanner({
   summary, lang, onUpgrade,
 }: {
-  summary: { firms_hotspot: number; gps_jam: number; total: number };
+  summary: { firms_hotspot: number; ioda_outage: number; total: number; available?: string[] };
   lang: Lang; onUpgrade: () => void;
 }) {
   const [dismissed, setDismissed] = useState(false);
@@ -2173,7 +2077,9 @@ function SignalNudgeBanner({
     >
       <Shield className="h-4 w-4 text-cyan-400 shrink-0" />
       <p className="text-[11px] text-slate-300 flex-1">
-        {t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), gps: String(summary.gps_jam) })}
+        {summary.available?.includes("ioda_outage")
+          ? t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), outage: String(summary.ioda_outage) })
+          : t(lang, "signal_nudge_firms", { firms: String(summary.firms_hotspot) })}
       </p>
       <button
         onClick={onUpgrade}

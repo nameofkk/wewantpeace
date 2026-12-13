@@ -25,6 +25,7 @@ import {
   setupPurchaseListeners,
   finishPurchase,
   verifyPurchaseWithBackend,
+  restorePurchases,
   ErrorCode,
 } from "./src/services/iap";
 import type { WebToNativeMessage } from "./src/services/bridge";
@@ -239,9 +240,17 @@ export default function App() {
         }
 
         case "RESTORE_PURCHASES": {
+          // 웹(frontend/lib/restore-purchases.ts)이 RESTORE_RESULT 를 기다린다
           authTokenRef.current = msg.payload.authToken;
-          // react-native-iap의 getAvailablePurchases()로 복원
-          // 현재는 미구현 (필요시 추가)
+          if (!msg.payload.authToken) {
+            sendMessageToWeb({
+              type: "RESTORE_RESULT",
+              payload: { success: false, found: 0, restored: 0, error: "Not logged in" },
+            });
+            break;
+          }
+          const result = await restorePurchases(msg.payload.authToken);
+          sendMessageToWeb({ type: "RESTORE_RESULT", payload: result });
           break;
         }
 

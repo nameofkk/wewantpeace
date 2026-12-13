@@ -5,6 +5,7 @@ import Link from "next/link";
 import { API_BASE } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { trackEvent } from "@/lib/analytics";
+import { legacyLang, screenLang, type AppLang } from "@/lib/languages";
 
 // 나라별 주간 브리프 구독 (로그인 없음, 이중 확인). 2026-09-30 검증 실험용.
 const COUNTRIES: { code: string; en: string; ko: string }[] = [
@@ -75,6 +76,8 @@ const TEXT = {
 export default function BriefSubscribePage() {
   const storeLang = useAppStore((s) => s.lang);
   const [lang, setLang] = useState<"en" | "ko">("en");
+  // 메일 언어: 이 페이지 글은 한국어·영어뿐이지만, 메일은 10개 언어로 보낸다 (기기 언어 기준, 없으면 영어)
+  const [mailLang, setMailLang] = useState<AppLang>("en");
   const [picked, setPicked] = useState<string[]>([]);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -82,7 +85,9 @@ export default function BriefSubscribePage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setLang(storeLang === "ko" ? "ko" : "en");
+    const l = screenLang(storeLang);
+    setMailLang(l);
+    setLang(legacyLang(l));
     // ?c=UA 로 들어오면 미리 골라 둔다 (나라 페이지·스레드 링크용)
     const cc = new URLSearchParams(window.location.search).get("c")?.toUpperCase();
     if (cc && COUNTRIES.some((c) => c.code === cc)) setPicked([cc]);
@@ -111,14 +116,14 @@ export default function BriefSubscribePage() {
         body: JSON.stringify({
           email: email.trim(),
           countries: picked,
-          lang,
+          lang: mailLang,
           consent,
           source: params.get("ref") || params.get("utm_source") || null,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setState("sent");
-      trackEvent("brief_subscribe", { countries: picked.join(","), lang });
+      trackEvent("brief_subscribe", { countries: picked.join(","), lang: mailLang });
     } catch {
       setState("idle");
       setError(T.err_generic);
@@ -135,7 +140,10 @@ export default function BriefSubscribePage() {
               <button
                 key={l}
                 type="button"
-                onClick={() => setLang(l)}
+                onClick={() => {
+                  setLang(l);
+                  setMailLang(l);
+                }}
                 className={`rounded px-2 py-1 ${lang === l ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
               >
                 {l === "en" ? "English" : "한국어"}

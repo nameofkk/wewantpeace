@@ -22,6 +22,8 @@ from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.raw_event import RawEvent
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.cluster_change_log import ClusterChangeLog
+from backend.app.services.geo_safety import blur_point
+from backend.app.services.cause_relevance import assess_cluster
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -36,6 +38,10 @@ class ClusterOut(BaseModel):
     title_ko: Optional[str] = None
     lat: Optional[float]
     lon: Optional[float]
+    # 군사 사건은 좌표를 흐려서 내보냄. 값이 있으면 "약 N km 범위" (None = 원래 위치)
+    location_precision_km: Optional[float] = None
+    # 원인 기사 관련성 검사 (나라 지정 없이): "show" / "unverified"(확인 중) / "hide"(브리프·띠에서 뺄 것)
+    cause_status: Optional[str] = None
     country_code: Optional[str]
     severity: int
     confidence: float
@@ -106,14 +112,17 @@ class ClusterDetailOut(ClusterOut):
 # ── 헬퍼 ─────────────────────────────────────────────────────────────────────
 
 def _cluster_to_out(c: IssueCluster) -> ClusterOut:
+    point = blur_point(c.lat, c.lon, c.topic, c.last_event_at)
     return ClusterOut(
         id=str(c.id),
         cluster_key=c.cluster_key,
         topic=c.topic,
         title=c.title,
         title_ko=c.title_ko,
-        lat=c.lat,
-        lon=c.lon,
+        lat=point.lat,
+        lon=point.lon,
+        location_precision_km=point.precision_km,
+        cause_status=assess_cluster(c).status,
         country_code=c.country_code,
         severity=c.severity,
         confidence=round(c.confidence, 3),
@@ -432,7 +441,8 @@ async def get_cluster(
                 old_value=log.old_value,
                 new_value=log.new_value,
                 reason=log.reason,
-                updated_by=log.updated_by,
+                # 공개 응답에 관리자 이메일을 내보내지 않는다 (예전엔 updated_by 에 이메일이 그대로 나갔음)
+                updated_by="admin" if log.reason == "admin_edit" else "system",
                 created_at=log.created_at.isoformat(),
             )
             for log in logs
@@ -468,10 +478,15 @@ async def get_cluster_signals(
         raise HTTPException(status_code=400, detail="Invalid cluster_id")
 
     from backend.app.models.signal_point import SignalPoint
+    from backend.app.core.data_licenses import active_signal_types
 
+    # 이용 허락이 없는 유형(IODA 허락 전, GPS 교란·트래픽 이상)으로 매칭된 행은 내보내지 않는다
     result = await db.execute(
         select(SignalPoint)
-        .where(SignalPoint.matched_cluster_id == uid)
+        .where(
+            SignalPoint.matched_cluster_id == uid,
+            SignalPoint.signal_type.in_(active_signal_types()),
+        )
         .order_by(SignalPoint.observed_at.desc())
         .limit(50)
     )

@@ -94,8 +94,9 @@ async def gather_context(db: AsyncSession, cluster, hours: int = 48) -> dict:
         sa_text(
             """
             SELECT ne.title, ne.body, ne.event_time, ne.source_tier, ne.image_url,
-                   sc.id AS channel_id, sc.display_name,
-                   re.raw_metadata->>'aggregator' AS aggregator, re.raw_metadata->>'domain' AS domain
+                   sc.id AS channel_id, sc.display_name, sc.feed_url,
+                   re.raw_metadata->>'aggregator' AS aggregator, re.raw_metadata->>'domain' AS domain,
+                   re.raw_metadata->>'link' AS link
             FROM cluster_events ce
             JOIN normalized_events ne ON ne.id = ce.event_id
             LEFT JOIN raw_events re ON re.id = ne.raw_event_id
@@ -125,8 +126,13 @@ async def gather_context(db: AsyncSession, cluster, hours: int = 48) -> dict:
     source_names = [name for _, name in sorted(channels.values())]
 
     reports = []
+    from backend.app.services.source_terms import ai_training_banned
     for r in rows[:10]:
         if (r["source_tier"] or "D") == "D":
+            continue
+        # 이 보도 목록은 무료 Gemini(브리프 전용 모델)로 간다. AI 학습 금지 출처(RFE/RL 등) 글은 넣지 않는다.
+        # 출처 이름(source_names)에는 그대로 남는다 (worker/ai_source_policy.py)
+        if ai_training_banned(r["link"], r["feed_url"]):
             continue
         body = re.sub(r"\s+", " ", r["body"] or "")[:280]
         reports.append(f"- [{r['display_name'] or 'unknown'}] {r['title']} — {body}")

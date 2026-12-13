@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timezone, time as dt_time
-from typing import Optional
+from typing import Literal, Optional
 
 import structlog
 from fastapi import APIRouter, Depends, HTTPException, Body, Request
@@ -38,7 +38,15 @@ class AreaCreate(BaseModel):
     country_code: Optional[str] = None
     label: Optional[str] = None
     notify_verified: bool = True
-    notify_fast: bool = True  # v7: 모든 플랜에서 기본 활성화
+    # 신속 알림(독립 매체 3곳 확인 전)은 틀릴 수 있어 직접 켠 사람에게만 (피벗 /v2 콘솔: 덮개를 올려야 켜짐)
+    notify_fast: bool = False
+
+
+class AreaPatch(BaseModel):
+    """관심 지역 수정: 보낸 값만 바꾼다 (예전에는 AreaCreate 를 써서 빠진 값이 기본값으로 덮였다)."""
+    notify_verified: Optional[bool] = None
+    notify_fast: Optional[bool] = None
+    label: Optional[str] = None
 
 
 class AreaOut(BaseModel):
@@ -62,6 +70,7 @@ class PreferencesOut(BaseModel):
     timezone: str
     home_country: str = ""
     notify_engagement: bool = True
+    language_source: Optional[str] = None
 
 
 class PreferencesPatch(BaseModel):
@@ -74,6 +83,8 @@ class PreferencesPatch(BaseModel):
     timezone: Optional[str] = None
     home_country: Optional[str] = None
     notify_engagement: Optional[bool] = None
+    # "chosen" = 설정에서 직접 고른 언어, "device" = 기기·브라우저 언어 자동 저장 (chosen 을 덮지 않음)
+    language_source: Optional[Literal["chosen", "device"]] = None
 
 
 class PushTokenCreate(BaseModel):
@@ -159,6 +170,7 @@ def _pref_to_out(p: UserPreference) -> PreferencesOut:
         timezone=p.timezone,
         home_country=getattr(p, "home_country", ""),
         notify_engagement=getattr(p, "notify_engagement", True),
+        language_source=getattr(p, "language_source", None),
     )
 
 
@@ -316,7 +328,7 @@ async def create_area(
 @router.patch("/areas/{area_id}", response_model=AreaOut)
 async def update_area(
     area_id: int,
-    body: AreaCreate,
+    body: AreaPatch,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -400,6 +412,14 @@ async def update_preferences(
         db.add(pref)
         await db.flush()
 
+    # 언어 출처: 기기 언어 자동 저장("device")은 사용자가 직접 고른 언어("chosen")를 덮지 않는다.
+    # 아래 language 처리(검증 실패 시 422 → 롤백)와 같이 묶여 저장된다.
+    if body.language_source is not None:
+        if body.language_source == "device" and getattr(pref, "language_source", None) == "chosen":
+            body.language = None
+        elif body.language is not None:
+            pref.language_source = body.language_source
+
     # v7: notify_fast는 모든 플랜에서 가능 (제한 제거)
     # notify_verified_global은 Pro 이상만 가능
     if getattr(body, "notify_verified_global", None) is True:
@@ -410,7 +430,12 @@ async def update_preferences(
             )
 
     if body.language is not None:
-        pref.language = body.language
+        # 아무 값이나 저장되던 것을 막는다 — 서버가 아는 언어만 받는다 (backend/app/core/languages.py)
+        from backend.app.core.languages import normalize_lang
+        lang = normalize_lang(body.language)
+        if lang is None:
+            raise HTTPException(status_code=422, detail="지원하지 않는 언어입니다.")
+        pref.language = lang
     if body.min_severity is not None:
         pref.min_severity = body.min_severity
     if body.min_kscore is not None:
@@ -419,12 +444,8 @@ async def update_preferences(
         min_allowed = 4.0 if plan_lower == "free" else (1.5 if plan_lower == "pro_plus" else 3.0)
         pref.min_kscore = max(min_allowed, min(body.min_kscore, 10.0))
     if body.topics is not None:
-        # 토픽 필터는 Pro 이상만 허용
-        if body.topics and _PLAN_ORDER.get(current_user.plan.lower(), 0) < _PLAN_ORDER.get("pro", 1):
-            raise HTTPException(
-                status_code=403,
-                detail="토픽 필터 기능은 Pro 이상 플랜에서 사용할 수 있습니다.",
-            )
+        # 주제 숨기기는 모든 플랜 (피벗 PRD "특정 주제 한 번에 숨기기", /v2 콘솔 Hide topics 는 Free 포함).
+        # 지역·주제·출처 수를 함께 거는 "내 알림 규칙"이 Pro 기능이다.
         pref.topics = body.topics
     if body.timezone is not None:
         from zoneinfo import available_timezones
@@ -879,6 +900,9 @@ import secrets
 import string
 
 
+from backend.app.services.referral import REWARD_TYPE as REFERRAL_REWARD_TYPE, progress as referral_progress
+
+
 def _generate_referral_code() -> str:
     """8자리 대문자+숫자 레퍼럴 코드 생성."""
     chars = string.ascii_uppercase + string.digits
@@ -932,4 +956,8 @@ async def get_referral(
         "total_invited": len(rewards),
         "total_activated": sum(1 for r in rewards if r["activated"]),
         "rewards": rewards,
+        # 3명마다 Pro 30일 — 다음 보상까지 남은 인원 (예전 규칙 'pro_7d' 줄은 세지 않는다)
+        "progress": referral_progress(sum(
+            1 for r in rewards if r["reward_type"] == REFERRAL_REWARD_TYPE and not r["rewarded"]
+        )),
     }

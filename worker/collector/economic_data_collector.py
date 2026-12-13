@@ -698,6 +698,25 @@ _FIPS_TO_ISO = {
     "ZI": "ZW", "AA": "AW", "AV": "AI", "BD": "BM", "BF": "BS",
     "CJ": "KY", "DO": "DM", "VI": "VG",
 }
+# 빠져 있던 코드 (2026-12-12, GDELT 공식 FIPS 목록 data/lookups/FIPS.country.txt 와 대조).
+# 없으면 FIPS 코드가 그대로 ISO 로 쓰여, 이스라엘(IS)이 아이슬란드, 스위스(SZ)가 에스와티니,
+# 오스트리아(AU)가 호주로 저장됐다. 예멘(YM)·팔레스타인(WE·GZ)·알제리(AG)는 아예 없는 코드가 됐다.
+_FIPS_TO_ISO.update({
+    "AG": "DZ", "BA": "BH", "IS": "IL", "PU": "GW", "SG": "SN", "YM": "YE", "WE": "PS", "GZ": "PS",
+    "WI": "EH", "SZ": "CH", "AU": "AT", "AN": "AD", "AC": "AG", "AQ": "AS", "AY": "AQ", "KT": "CX",
+    "CK": "CC", "CW": "CK", "FG": "GF", "FS": "TF", "GQ": "GU", "GK": "GG", "JN": "SJ", "SV": "SJ",
+    "LS": "LI", "MC": "MO", "MB": "MQ", "MF": "YT", "MN": "MC", "NE": "NU", "CQ": "MP", "PC": "PN",
+    "RQ": "PR", "RN": "MF", "SB": "PM", "TB": "BL", "SX": "GS", "TL": "TK", "VT": "VA", "VQ": "VI",
+    # 보츠와나, 그리고 GDELT 가 아직 쓰는 옛 코드: 세르비아 RB(2006~08)·YI(세르비아-몬테네그로),
+    # 몬테네그로 MW(2006~08, 그대로 두면 ISO 말라위가 된다)
+    "BC": "BW", "RB": "RS", "YI": "RS", "MW": "ME",
+})
+
+
+def fips_to_iso(code: str) -> str:
+    """FIPS 10-4 나라 코드(GDELT·미 국무부) → ISO 3166-1 alpha-2."""
+    code = (code or "").upper()
+    return _FIPS_TO_ISO.get(code, code)
 
 
 async def collect_travel_advisories_structured(db: AsyncSession) -> int:

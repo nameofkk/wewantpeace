@@ -21,7 +21,7 @@
                 <tr>
                   <td>
                     <span style="font-size:24px;font-weight:700;color:#e6edf3;letter-spacing:-0.5px;">
-                      &#9760;&nbsp;WeWantPeace
+                      WeWantPeace
                     </span>
                     <p style="margin:6px 0 0;font-size:13px;color:#8b949e;">
                       {% if lang == 'ko' %}
@@ -126,17 +126,16 @@
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!-- Footer: 정보통신망법 시행령 별표 6 (전송자 정보, 한/영 수신거부 안내) -->
           <tr>
             <td style="padding:20px 40px 28px;border-top:1px solid #30363d;">
-              <p style="margin:0;font-size:11px;color:#484f58;text-align:center;">
-                {% if lang == 'ko' %}
-                  이 메일은 WeWantPeace 마케팅 수신에 동의한 분께 발송됩니다.
-                  <br><a href="https://www.wewantpeace.live/settings" style="color:#484f58;">수신 설정 변경</a>
-                {% else %}
-                  This email was sent because you opted in to WeWantPeace marketing.
-                  <br><a href="https://www.wewantpeace.live/settings" style="color:#484f58;">Manage preferences</a>
-                {% endif %}
+              <p style="margin:0;font-size:11px;line-height:1.6;color:#8b949e;text-align:center;">
+                이 메일은 WeWantPeace 마케팅 수신에 동의한 분께 보내는 광고성 메일입니다.
+                더 받고 싶지 않으면 <a href="{{ unsubscribe_url }}" style="color:#8b949e;">수신거부</a>를 누르세요.
+                <br>This promotional email was sent because you opted in to WeWantPeace marketing.
+                <a href="{{ unsubscribe_url }}" style="color:#8b949e;">Unsubscribe</a> ·
+                <a href="https://www.wewantpeace.live/settings" style="color:#8b949e;">{% if lang == 'ko' %}수신 설정{% else %}Preferences{% endif %}</a>
+                {% if sender_line %}<br>{{ sender_line }}{% endif %}
               </p>
             </td>
           </tr>

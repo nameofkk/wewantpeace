@@ -1,8 +1,12 @@
 name: Deploy to Railway
 
+# 실제 배포는 Railway 의 GitHub 연동이 main 푸시 때 3개 서비스에 바로 한다.
+# 이 workflow 까지 push 로 돌면 같은 커밋을 두 번 배포하게 되고, 지금은 토큰이 만료돼
+# 매번 실패 알림만 보냈다 (Railway 응답 "Not Authorized", 2026-10-22 부터).
+# 그래서 자동 실행은 끄고, 필요할 때만 Actions 화면에서 손으로 돌린다
+# (그때는 RAILWAY_API_TOKEN 비밀값을 새 토큰으로 바꿔 둬야 한다).
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 env:
   RAILWAY_PROJECT_ID: 8c67cb03-6ad1-40ef-8cfc-47bf2954a1ed

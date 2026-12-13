@@ -13,16 +13,29 @@ from backend.app.core.redis import close_redis
 from backend.app.core.sentry import init_sentry
 from backend.app.core.firebase_init import init_firebase
 from backend.app.routers import issues, trending, tension, me
+from backend.app.routers import tension_rank as tension_rank_router
 from backend.app.routers import auth as auth_router, community, admin as admin_router, subscriptions, terms as terms_router
 from backend.app.routers import store_subscriptions
+from backend.app.routers import changes as changes_router
 from backend.app.routers import dodopayments as dodopayments_router
 from backend.app.routers import links as links_router
+from backend.app.routers import layers as layers_router
+from backend.app.routers import sources as sources_router
 from backend.app.routers import public as public_router
 from backend.app.routers import impact as impact_router
 from backend.app.routers import signals as signals_router
+from backend.app.routers import supporters as supporters_router
 from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
+from backend.app.routers import translations as translations_router
+from backend.app.routers import live as live_router
+from backend.app.routers import conflict as conflict_router
+from backend.app.routers import billing_report as billing_report_router
+from backend.app.routers import widget as widget_router
+from backend.app.routers import verification as verification_router
+from backend.app.routers import success_metrics as success_metrics_router
+from backend.app.routers import daily_edition as daily_edition_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -203,6 +216,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(_bg_tension())
 
     yield
+    from backend.app.core.live import close_broker
+    await close_broker()
     await close_redis()
     logger.info("WeWantPeace API shut down")
 
@@ -282,21 +297,34 @@ if _os.path.isdir("media"):
 app.include_router(issues.router)
 app.include_router(trending.router)
 app.include_router(tension.router)
+app.include_router(tension_rank_router.router)
 app.include_router(me.router)
 app.include_router(auth_router.router)
 app.include_router(community.router)
 app.include_router(admin_router.router)
 app.include_router(subscriptions.router)
 app.include_router(store_subscriptions.router)
+app.include_router(changes_router.router)  # 재방문: /changes/since, /corrections
 app.include_router(dodopayments_router.router)
 app.include_router(terms_router.router)
+app.include_router(layers_router.router)  # 지도 레이어 데이터: /layers/* (docs/layers-api.md)
+app.include_router(sources_router.router)  # 뉴스 출처별 재사용 조건: /sources/terms
 app.include_router(links_router.router)
 app.include_router(public_router.router)
 app.include_router(impact_router.router)
 app.include_router(signals_router.router)
+app.include_router(supporters_router.router)
 app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
+app.include_router(translations_router.router)
+app.include_router(live_router.router)
+app.include_router(conflict_router.router)
+app.include_router(billing_report_router.router)
+app.include_router(widget_router.router)  # 위젯: /widget/snapshot, /widget/me
+app.include_router(verification_router.router)  # 검증 커뮤니티: 출처 추가·오류 신고·검토
+app.include_router(success_metrics_router.router)
+app.include_router(daily_edition_router.router)
 
 
 @app.get("/livez")

@@ -424,7 +424,8 @@ def _classify_batch_with_ai(
             temperature=0,
             # 단건 max_tokens=1000 실측(reasoning 편차 200~730) 기준으로 넉넉히
             # 항목당 900 + 완충 500, 상한은 provider 컨텍스트 고려해 8000으로 캡.
-            max_tokens=min(900 * len(items) + 500, 8000),
+            max_tokens=(min(600 * len(items) + 500, 16000) if provider == "claude"
+                        else min(900 * len(items) + 500, 8000)),
             response_format={"type": "json_object"},
             **_extra_kwargs,
         )
@@ -2135,6 +2136,10 @@ def _google_translate(text: str, source: str, target: str) -> Optional[str]:
     원문으로 나갔다. 같은 서버에서 gtx 엔드포인트는 정상 응답해서 이걸 1순위로 쓴다.
     """
     import httpx
+    from worker.ai_config import paid_ai_only_active
+    if paid_ai_only_active():
+        # AI 학습 금지 출처(RFE/RL 등)의 글은 비공식 무료 번역으로 보내지 않는다 → 호출부가 Claude 로 넘긴다
+        return None
     try:
         _translate_pace()
         resp = httpx.get(_GTX_URL, params={"client": "gtx", "sl": source, "tl": target, "dt": "t", "q": text},
@@ -2154,6 +2159,29 @@ def _google_translate(text: str, source: str, target: str) -> Optional[str]:
         return None
 
 
+def _claude_translate(text: str, target: str) -> Optional[str]:
+    try:
+        from worker.claude_client import claude_translate
+        return claude_translate(text, target)
+    except Exception:
+        return None
+
+
+def translate_with_fallback(text: str, source: str, target: str) -> Optional[str]:
+    """무료 gtx 먼저, 막혔거나 실패하면 Claude. 둘 다 안 되면 None. (커뮤니티 글 번역 등에서 사용)"""
+    if not text:
+        return None
+    cached = _translate_cached(text, target)
+    if cached is not None:
+        return cached
+    out = None if _is_translate_blocked() else _google_translate(text, source, target)
+    if not out:
+        out = _claude_translate(text, target)
+    if out:
+        _translate_cache_store(text, target, out)
+    return out
+
+
 def _translate_to_english(text: str, lang: str) -> str:
     """비영어 텍스트를 영어로 번역. 실패(429 포함) 시 원문 반환."""
     if lang in ("en", "unknown"):
@@ -2162,9 +2190,10 @@ def _translate_to_english(text: str, lang: str) -> str:
     cached = _translate_cached(chunk, "en")
     if cached is not None:
         return cached
-    if _is_translate_blocked():
-        return text  # 최근 429 — 시도 자체를 안 해서 낭비/추가 차단 방지
-    translated = _google_translate(chunk, "auto", "en")
+    translated = None if _is_translate_blocked() else _google_translate(chunk, "auto", "en")
+    if not translated:
+        # 무료(비공식) 경로가 막혔거나 실패하면 Claude 로 (키가 없으면 None → 원문 그대로)
+        translated = _claude_translate(chunk, "en")
     if translated:
         _translate_cache_store(chunk, "en", translated)
         return translated
@@ -2177,9 +2206,9 @@ def _translate_to_korean(text: str) -> Optional[str]:
     cached = _translate_cached(chunk, "ko")
     if cached is not None:
         return cached
-    if _is_translate_blocked():
-        return None
-    result = _google_translate(chunk, "en", "ko")
+    result = None if _is_translate_blocked() else _google_translate(chunk, "en", "ko")
+    if not result:
+        result = _claude_translate(chunk, "ko")
     if result:
         _translate_cache_store(chunk, "ko", result)
         return result
@@ -2935,6 +2964,9 @@ def _prepare_ai_input(raw_text: str, source_title: Optional[str]) -> tuple[str, 
 _AI_CLS_CACHE_PREFIX = "ai:cls:"
 _AI_CLS_CACHE_TTL = 6 * 3600
 AI_PREFETCH_CHUNK = 10
+# Claude 는 분당 토큰 한도가 넉넉하고 안내문이 캐시되므로 한 번에 더 많이 묶는다
+# (묶을수록 기사당 안내문 몫이 줄어 비용이 내려간다)
+AI_PREFETCH_CHUNK_CLAUDE = 20
 
 
 def _ai_cls_cache_key(title: str, body: str) -> str:
@@ -2969,13 +3001,21 @@ def _ai_cls_cache_put(title: str, body: str, result) -> None:
         pass
 
 
-def prefetch_ai_classification(items: list[tuple[str, Optional[str]]]) -> int:
+def prefetch_ai_classification(items: list[tuple[str, Optional[str]]], ai_paid_only: bool = False) -> int:
     """[(raw_text, source_title), ...]를 AI_PREFETCH_CHUNK 건씩 묶어 분류해 캐시에 넣는다.
 
     노이즈·이미 캐시된 기사는 건너뛴다. 묶음 호출이 실패하면 아무것도 넣지 않고
     끝낸다 — 그 기사들은 process_raw_event 에서 예전처럼 단건 호출/키워드 폴백을 탄다.
+    ai_paid_only: AI 학습 금지 출처(RFE/RL 등) 기사 묶음. 번역·분류를 Claude 로만 한다(worker/ai_source_policy.py).
     Returns: 캐시에 넣은 건수.
     """
+    from worker.ai_config import paid_ai_only, paid_ai_only_active
+    if ai_paid_only and not paid_ai_only_active():
+        from worker.claude_client import claude_ready
+        if not items or not claude_ready():
+            return 0  # Claude 를 못 쓰면 미리 분류하지 않는다 (무료 Gemini 를 기다릴 이유도 없음)
+        with paid_ai_only(True):
+            return prefetch_ai_classification(items)
     if not items or not _ai_available():
         return 0
     todo: list[tuple[str, str]] = []
@@ -2997,17 +3037,21 @@ def prefetch_ai_classification(items: list[tuple[str, Optional[str]]]) -> int:
         todo.append((title, text_for_analysis))
 
     import time as _time
-    from worker.ai_config import is_gemini_unavailable, gemini_rate_block_remaining
+    from worker.ai_config import is_gemini_unavailable, gemini_rate_block_remaining, get_batch_provider
+    from worker.claude_client import claude_ready
     stored = 0
     waited = 0.0
-    for start in range(0, len(todo), AI_PREFETCH_CHUNK):
-        chunk = todo[start:start + AI_PREFETCH_CHUNK]
+    step = AI_PREFETCH_CHUNK_CLAUDE if get_batch_provider() == "claude" else AI_PREFETCH_CHUNK
+    for start in range(0, len(todo), step):
+        chunk = todo[start:start + step]
         results = None
         for _attempt in range(3):
-            if is_gemini_unavailable():
+            # 무료 Gemini 가 막혀도 Claude 키가 있으면 기다리지 않고 바로 Claude 로 넘긴다
+            paid_ok = claude_ready()
+            if is_gemini_unavailable() and not paid_ok:
                 break  # 하루 한도 소진 — 초기화까지 기다릴 수 없다
             # 다른 기능(이슈 묶기·제목)이 몰아 쓰면 Gemini 가 분당 한도로 1분 막힌다 — 풀릴 때까지 기다린다
-            rem = gemini_rate_block_remaining()
+            rem = 0.0 if paid_ok else gemini_rate_block_remaining()
             if rem > 0:
                 if waited + rem > 240:
                     break
@@ -3035,13 +3079,21 @@ def normalize(
     source_title: Optional[str] = None,
     published_at: Optional[datetime] = None,
     image_url: Optional[str] = None,
+    ai_paid_only: bool = False,
 ) -> NormalizeResult:
     """
     RawEvent 텍스트 → NormalizeResult (동기).
 
     source_title: RSS entry.title 등 원본 제목 (있으면 본문 추출 제목보다 우선).
     published_at: 실제 기사/메시지 발행 시간. 없으면 collected_at 사용.
+    ai_paid_only: AI 학습 금지 출처(RFE/RL 등) 기사. 번역·분류를 Claude 로만 하고,
+        Claude 를 못 쓰면 키워드 규칙·원문 그대로 처리한다(worker/ai_source_policy.py).
     """
+    from worker.ai_config import paid_ai_only, paid_ai_only_active
+    if ai_paid_only and not paid_ai_only_active():
+        with paid_ai_only(True):
+            return normalize(raw_text, source_tier, collected_at, source_title=source_title,
+                             published_at=published_at, image_url=image_url)
     lang, translation_status, text_for_analysis, title, _is_noise = _prepare_ai_input(raw_text, source_title)
 
     if _is_noise:

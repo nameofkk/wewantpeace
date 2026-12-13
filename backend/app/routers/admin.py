@@ -3,6 +3,7 @@
 """
 from __future__ import annotations
 import hmac
+import html as html_lib
 import logging
 import os
 import uuid
@@ -201,18 +202,22 @@ def _send_email(to: str, subject: str, html: str, from_addr: str | None = None):
         return _send_via_smtp(to, subject, html, from_addr)
 
 
-def _send_via_resend(api_key: str, to: str, subject: str, html: str, from_addr: str | None = None):
-    """Resend HTTP API로 발송 (Railway SMTP 차단 우회)."""
+def _send_via_resend(api_key: str, to: str, subject: str, html: str, from_addr: str | None = None,
+                     headers: dict | None = None):
+    """Resend HTTP API로 발송 (Railway SMTP 차단 우회). headers = 수신거부 헤더 등."""
     import json
     import urllib.request
 
     sender = from_addr or "WeWantPeace <noreply@wewantpeace.live>"
-    data = json.dumps({
+    payload = {
         "from": sender,
         "to": [to],
         "subject": subject,
         "html": html,
-    }).encode()
+    }
+    if headers:
+        payload["headers"] = headers
+    data = json.dumps(payload).encode()
 
     req = urllib.request.Request(
         "https://api.resend.com/emails",
@@ -249,8 +254,11 @@ def _send_via_smtp(to: str, subject: str, html: str, from_addr: str | None = Non
     smtp.quit()
 
 
-def _send_email_bulk(recipients: list[tuple[str, str, str]], from_addr: str | None = None):
-    """여러 수신자에게 발송. [(to, subject, html), ...]"""
+def _send_email_bulk(recipients: list[tuple], from_addr: str | None = None):
+    """여러 수신자에게 발송. [(to, subject, html), ...] 또는 [(to, subject, html, headers), ...]
+
+    headers 는 Resend 경로에서만 붙는다 (원클릭 수신거부 헤더).
+    """
     import os
     resend_key = os.environ.get("RESEND_API_KEY")
 
@@ -259,9 +267,9 @@ def _send_email_bulk(recipients: list[tuple[str, str, str]], from_addr: str | No
     errors = []
 
     if resend_key:
-        for to, subject, html in recipients:
+        for to, subject, html, *rest in recipients:
             try:
-                _send_via_resend(resend_key, to, subject, html, from_addr)
+                _send_via_resend(resend_key, to, subject, html, from_addr, rest[0] if rest else None)
                 sent += 1
             except Exception as e:
                 failed += 1
@@ -277,7 +285,7 @@ def _send_email_bulk(recipients: list[tuple[str, str, str]], from_addr: str | No
         smtp.starttls()
         smtp.login(settings.smtp_user, settings.smtp_password)
 
-        for to, subject, html in recipients:
+        for to, subject, html, *_ in recipients:
             try:
                 msg = MIMEMultipart("alternative")
                 msg["From"] = sender
@@ -1198,6 +1206,11 @@ async def update_cluster(
         changes["title"] = body.title
 
     if change_logs:
+        # 묶음이 나중에 정리돼도 정정 공개 목록(/corrections)에 남도록 고친 뒤 제목·나라를 같이 적는다
+        for log in change_logs:
+            log.cluster_title = cluster.title
+            log.cluster_title_ko = cluster.title_ko
+            log.country_code = cluster.country_code
         db.add_all(change_logs)
 
     await db.flush()
@@ -2149,6 +2162,20 @@ class SendEmailBody(BaseModel):
     plan_filter: Optional[str] = None
 
 
+def _unsubscribe_footer(page_url: str) -> str:
+    """관리자 자유 HTML 메일 바닥에 붙는 수신거부 안내 (정보통신망법 제50조 4항: 수신거부 방법 명시)."""
+    from backend.app.core.mailer import sender_info_line
+    u = html_lib.escape(page_url, quote=True)
+    sender = html_lib.escape(sender_info_line())
+    return (
+        '<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #ddd;font-size:12px;color:#888;">'
+        "WeWantPeace 마케팅 수신에 동의하셔서 보내 드린 광고성 메일입니다. "
+        f'<a href="{u}" style="color:#888;">수신거부</a><br>'
+        "You received this because you opted in to WeWantPeace emails. "
+        f'<a href="{u}" style="color:#888;">Unsubscribe</a><br>{sender}</p>'
+    )
+
+
 @router.post("/marketing/send-email")
 async def send_marketing_email(
     body: SendEmailBody,
@@ -2157,13 +2184,14 @@ async def send_marketing_email(
 ):
     """마케팅 이메일 발송."""
     # 대상 유저 조회
-    q = select(User.email).where(
+    q = select(User.id, User.email).where(
         User.marketing_agreed_at != None, User.status != "deleted", User.email != None
     )
     if body.plan_filter:
         q = q.where(User.plan == body.plan_filter)
     result = await db.execute(q)
-    emails = [row.email for row in result.all() if row.email]
+    rows = [row for row in result.all() if row.email]
+    emails = [row.email for row in rows]
 
     if not emails:
         raise HTTPException(400, detail="발송 대상이 없습니다.")
@@ -2182,7 +2210,14 @@ async def send_marketing_email(
 
     # 발송
     try:
-        recipients = [(email, body.subject, body.body) for email in emails]
+        # 광고성 메일이라 사람마다 수신거부 링크(본문 바닥)와 원클릭 수신거부 헤더를 붙인다.
+        from backend.app.core.mailer import ad_subject, member_unsubscribe_urls, one_click_headers
+        subject = ad_subject(body.subject, "ko")  # 마케팅 메일: 제목 앞 (광고) (시행령 별표 6)
+        recipients = []
+        for row in rows:
+            urls = member_unsubscribe_urls(row.id)
+            recipients.append((row.email, subject, body.body + _unsubscribe_footer(urls["page"]),
+                               one_click_headers(urls["one_click"])))
         result = _send_email_bulk(recipients)
         sent = result["sent"]
         failed = result["failed"]
@@ -4012,7 +4047,7 @@ async def send_weekly_report_test(
     """
     import asyncio as _asyncio
     from worker.weekly.edition import latest_edition
-    from worker.weekly.render import render_email
+    from worker.weekly.letter import render_mail as render_email
     from backend.app.core.mailer import send_email
 
     if not admin.email:
@@ -4419,15 +4454,15 @@ async def send_newsletter_all(
     await db.flush()
 
     # 유저별 렌더링 + 발송
-    from backend.app.core.config import settings as _cfg
     recipients = []
     for u in users:
         try:
-            token = hmac.new(_cfg.secret_key.encode(), str(u.id).encode(), sha256).hexdigest()[:32]
-            # apex(wewantpeace.live)는 DNS 레코드가 없어 열리지 않는다 — 반드시 www를 쓸 것.
-            user_data = {**body.data, "unsubscribe_url": f"https://www.wewantpeace.live/unsubscribe?token={token}"}
+            from backend.app.core.mailer import member_unsubscribe_urls, one_click_headers
+            # apex(wewantpeace.live)는 DNS 레코드가 없어 열리지 않는다 — 반드시 www를 쓸 것 (mailer.SITE).
+            urls = member_unsubscribe_urls(u.id)
+            user_data = {**body.data, "unsubscribe_url": urls["page"]}
             user_html = chevron.render(template, user_data)
-            recipients.append((u.email, subject_text, user_html))
+            recipients.append((u.email, subject_text, user_html, one_click_headers(urls["one_click"])))
         except Exception:
             pass
 

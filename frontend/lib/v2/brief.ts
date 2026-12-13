@@ -1,0 +1,359 @@
+/**
+ * 개편 화면(/v2)용 데이터 — 운영 공개 API를 개편 시안의 데이터 모양(design/prototype/data.sample.js)으로 바꾼다.
+ *
+ * 시안은 window.WWP 하나만 읽는다. 여기서 그 모양을 그대로 만들어 넣는다.
+ * - stories: 오늘 지구 위에 올라갈 이슈 (확인된 것 위주 + 확인 중인 것 몇 개 + 어제 것 조금)
+ * - rank: 오늘 확인된 보도가 많은 나라 순위 (+ 7일 긴장도 흐름 선)
+ * - fixes / 정정: 운영자가 고친 이슈. 누가 고쳤는지·이전 값은 절대 넣지 않는다.
+ * - notices: 고정 공지
+ *
+ * 기사 본문은 쓰지 않는다 (뉴스 출처 이용 범위: 제목·링크·출처만).
+ */
+import { API_BASE } from "@/lib/api";
+import { ALL_COUNTRIES, getCountryName } from "@/lib/countries";
+import { communityPostPath } from "@/lib/toss-nav";
+import type { AppLang } from "@/lib/languages";
+import { clusterTitles } from "./translations";
+
+/** 화면 언어 10개 (lib/languages.ts). 이슈 제목은 한국어·영어는 서버 글, 그 밖의 언어는 서버의 기계 번역(lib/v2/translations.ts)이 있으면 그것, 없으면 영어. */
+type Lang = AppLang;
+
+/** 서버 데이터에 붙는 짧은 문구. 없는 언어는 영어. 화면의 나머지 글자는 /v2/i18n/<언어>.js 사전이 바꾼다. */
+type L10n = Partial<Record<Lang, string>> & { en: string };
+const pick = (m: L10n, lang: Lang) => m[lang] ?? m.en;
+const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const TXT = {
+  reason: { en: "a change reported", ko: "변화 보도", zh: "有变化报道", ja: "変化の報道", es: "se informa un cambio", pt: "mudança relatada", fr: "changement signalé", ru: "сообщение об изменении", ar: "أنباء عن تغيير", id: "perubahan dilaporkan" },
+  loc: { en: "Shown for the country.", ko: "나라 단위로 표시합니다.", zh: "按国家显示。", ja: "国単位で表示しています。", es: "Se muestra a nivel de país.", pt: "Exibido em nível de país.", fr: "Affiché à l’échelle du pays.", ru: "Показано на уровне страны.", ar: "معروض على مستوى الدولة.", id: "Ditampilkan di tingkat negara." },
+  waiting: { en: "Waiting for a second outlet.", ko: "다른 매체의 보도를 기다리는 중입니다.", zh: "正在等待第二家媒体报道。", ja: "2社目の報道を待っています。", es: "Esperando a un segundo medio.", pt: "Aguardando um segundo veículo.", fr: "En attente d’un deuxième média.", ru: "Ждём второе СМИ.", ar: "في انتظار وسيلة إعلام ثانية.", id: "Menunggu media kedua." },
+  others1: { en: "1 other outlet has reported it.", ko: "다른 매체 1곳이 보도했습니다.", zh: "另有 1 家媒体报道了此事。", ja: "ほかに1社が報じています。", es: "Otro medio lo ha informado.", pt: "Outro veículo relatou.", fr: "Un autre média l’a signalé.", ru: "Об этом сообщило ещё одно СМИ.", ar: "نقلته وسيلة إعلام أخرى.", id: "1 media lain telah melaporkannya." },
+  othersN: { en: "{n} other outlets have reported it.", ko: "다른 매체 {n}곳이 보도했습니다.", zh: "另有 {n} 家媒体报道了此事。", ja: "ほかに{n}社が報じています。", es: "Otros {n} medios lo han informado.", pt: "Outros {n} veículos relataram.", fr: "{n} autres médias l’ont signalé.", ru: "Об этом сообщили ещё {n} СМИ.", ar: "نقلته {n} وسائل إعلام أخرى.", id: "{n} media lain telah melaporkannya." },
+  fix: { en: "Corrected {hm} UTC: the {what} was fixed after review.", ko: "{hm} UTC 정정: 검토 후 {what}을(를) 고쳤습니다.", zh: "{hm} UTC 更正：经核查后修改了{what}。", ja: "{hm} UTC 訂正：確認のうえ{what}を修正しました。", es: "Corregido a las {hm} UTC tras revisión: {what}.", pt: "Corrigido às {hm} UTC após revisão: {what}.", fr: "Corrigé à {hm} UTC après vérification\u00a0: {what}.", ru: "Исправлено в {hm} UTC после проверки: {what}.", ar: "تصحيح {hm} UTC: صُحّح {what} بعد المراجعة.", id: "Dikoreksi {hm} UTC: {what} diperbaiki setelah ditinjau." },
+  fixTk: { en: "{what} corrected", ko: "{what} 정정", zh: "{what}已更正", ja: "{what}を訂正", es: "{What}: corregido", pt: "{What}: corrigido", fr: "{What}\u00a0: corrigé", ru: "{What}: исправлено", ar: "تصحيح {what}", id: "{What} dikoreksi" },
+  fixLine: { en: "{place}: {title}. The {what} was corrected after review.", ko: "{place}: {title}. {what} 정정.", zh: "{place}：{title}。经核查后更正了{what}。", ja: "{place}：{title}。確認のうえ{what}を訂正しました。", es: "{place}: {title}. Corregido tras revisión: {what}.", pt: "{place}: {title}. Corrigido após revisão: {what}.", fr: "{place}\u00a0: {title}. Corrigé après vérification\u00a0: {what}.", ru: "{place}: {title}. Исправлено после проверки: {what}.", ar: "{place}: {title}. صُحّح {what} بعد المراجعة.", id: "{place}: {title}. {What} dikoreksi setelah ditinjau." },
+  pass: { en: "about 20 min", ko: "약 20분", zh: "约 20 分钟", ja: "約20分", es: "unos 20 min", pt: "cerca de 20 min", fr: "environ 20 min", ru: "около 20 мин", ar: "نحو 20 دقيقة", id: "sekitar 20 mnt" },
+} satisfies Record<string, L10n>;
+
+interface ClusterOut {
+  id: string;
+  topic: string;
+  title: string;
+  title_ko?: string | null;
+  lat: number | null;
+  lon: number | null;
+  country_code: string | null;
+  severity: number;
+  is_verified: boolean;
+  /** PR #20 판정. hide = 사건이 아닌 기사(개인 비극·정책 논평·오락), unverified = 근거가 약함. #20 배포 전엔 없음 */
+  cause_status?: "show" | "unverified" | "hide" | null;
+  kscore: number;
+  independent_sources: number;
+  event_count: number;
+  first_event_at: string;
+  last_event_at: string;
+  /** 군사 위치를 흐렸으면 그 범위(km). PR #20 배포 전·흐리지 않았으면 없음 */
+  location_precision_km?: number | null;
+}
+
+interface EventOut {
+  title: string;
+  title_ko?: string | null;
+  source_tier: string | null;
+  source_name: string | null;
+  source_url: string | null;
+  event_time: string;
+}
+
+interface ChangeLogOut {
+  field: string;
+  reason: string;
+  created_at: string;
+}
+
+interface ClusterDetailOut extends ClusterOut {
+  events: EventOut[];
+  change_logs: ChangeLogOut[];
+}
+
+interface TensionAllItem {
+  country_code: string;
+  raw_score: number;
+  anomaly_z?: number | null;
+}
+
+interface TensionPoint {
+  time: string;
+  raw_score: number;
+}
+
+interface NoticeOut {
+  id: string;
+  title: string;
+  title_en?: string | null;
+  created_at: string;
+}
+
+export interface V2Outlet { n: string; t: string; u: string; tier: string; h: string }
+
+export interface V2Story {
+  id: string; cc: string; place: string; region: string; lb: string; loc: string;
+  h: string; why: string; short: string; lat: number; lon: number; topic: string;
+  n: number; ver: boolean; need: number; outlets: V2Outlet[]; more: number;
+  t: string; first: string; dir: "worse" | "ease" | "flat"; k: number;
+  sev: { l: number; r: string }; key?: boolean; alt?: boolean;
+  fix?: string; fixTk?: string; fixT?: string;
+  /** 위치 흐림 범위(km), lib/v2/team/enrich.ts 가 위치 설명(loc)을 바꿀 때 쓴다 */
+  prec?: number | null;
+  /** 제목(h)이 AI 기계 번역일 때만: 영어 원문. 시안 카드가 "AI 기계 번역" 표시와 원문을 보여 준다(EU AI법 50조) */
+  h0?: string;
+}
+
+export interface V2Data {
+  captured: string;
+  checked: number;
+  events24: number;
+  stories: V2Story[];
+  fixes: { t: string; what: string }[];
+  held: { h: string; why: string }[];
+  rank: { cc: string; place: string; n: number; spark: number[]; chg: number }[];
+  notices: { tx: string; u?: string; h?: string }[];
+  names: Record<string, string>;
+  /** 매일 브리프(매일판 메일) 발송 시각 [시, 분] UTC. 화면은 이 값을 보는 사람의 현지 시각으로 바꿔 보여 준다. */
+  briefUTC: [number, number];
+  /** 보드의 "수집 상태" 칸: 공개 /health 응답 */
+  health: { feeds: number; pass: string; api: boolean; beat: boolean };
+}
+
+interface HealthOut {
+  api?: string;
+  db?: string;
+  redis?: string;
+  worker_heartbeat?: string;
+  events_24h?: number;
+}
+
+const H24 = 24 * 3600e3;
+const MAX_STORIES = 12;
+const MAX_PER_COUNTRY = 2;
+const MAX_OUTLETS = 12;
+
+async function getJSON<T>(path: string, timeoutMs = 12000): Promise<T> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, { signal: ctl.signal });
+    if (!res.ok) throw new Error(`${path} ${res.status}`);
+    return (await res.json()) as T;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** 실패해도 화면은 떠야 하는 보조 데이터용 */
+async function tryJSON<T>(path: string, fallback: T): Promise<T> {
+  try {
+    return await getJSON<T>(path);
+  } catch {
+    return fallback;
+  }
+}
+
+/** 심각도 4단계: 운영 심각도(0~100)를 시안의 Watch/Serious/Severe/Critical 로. 제재·외교는 사람이 다치지 않으니 1단계. */
+const TOPIC_REASON: Record<string, L10n> = {
+  conflict: { en: "armed clashes reported", ko: "무력 충돌 보도", zh: "有武装冲突报道", ja: "武力衝突の報道", es: "se informan enfrentamientos armados", pt: "confrontos armados relatados", fr: "affrontements armés signalés", ru: "сообщения о вооружённых столкновениях", ar: "أنباء عن اشتباكات مسلحة", id: "bentrokan bersenjata dilaporkan" },
+  terror: { en: "an attack reported", ko: "공격 보도", zh: "有袭击报道", ja: "攻撃の報道", es: "se informa de un ataque", pt: "ataque relatado", fr: "attaque signalée", ru: "сообщение о нападении", ar: "أنباء عن هجوم", id: "serangan dilaporkan" },
+  coup: { en: "a challenge to the government", ko: "정부를 겨냥한 움직임", zh: "针对政府的行动", ja: "政府に対する動き", es: "un desafío al gobierno", pt: "um desafio ao governo", fr: "une contestation du gouvernement", ru: "выступление против правительства", ar: "تحدٍّ للحكومة", id: "tantangan terhadap pemerintah" },
+  protest: { en: "protests reported", ko: "시위 보도", zh: "有抗议报道", ja: "抗議の報道", es: "se informan protestas", pt: "protestos relatados", fr: "manifestations signalées", ru: "сообщения о протестах", ar: "أنباء عن احتجاجات", id: "protes dilaporkan" },
+  disaster: { en: "a natural hazard", ko: "자연재해", zh: "自然灾害", ja: "自然災害", es: "un desastre natural", pt: "um desastre natural", fr: "un aléa naturel", ru: "стихийное бедствие", ar: "خطر طبيعي", id: "bencana alam" },
+  maritime: { en: "an incident at sea", ko: "해상 사건", zh: "海上事件", ja: "海上での事案", es: "un incidente en el mar", pt: "um incidente no mar", fr: "un incident en mer", ru: "инцидент на море", ar: "حادث في البحر", id: "insiden di laut" },
+  cyber: { en: "a cyber incident", ko: "사이버 사건", zh: "网络安全事件", ja: "サイバー事案", es: "un incidente cibernético", pt: "um incidente cibernético", fr: "un incident cyber", ru: "киберинцидент", ar: "حادث سيبراني", id: "insiden siber" },
+  health: { en: "a health emergency", ko: "보건 위기", zh: "卫生紧急事件", ja: "保健上の緊急事態", es: "una emergencia sanitaria", pt: "uma emergência de saúde", fr: "une urgence sanitaire", ru: "чрезвычайная ситуация в здравоохранении", ar: "طارئ صحي", id: "darurat kesehatan" },
+  sanctions: { en: "a sanctions step, no one hurt", ko: "제재 조치, 인명 피해 없음", zh: "制裁措施，无人员伤亡", ja: "制裁措置、人的被害なし", es: "una medida de sanciones, sin heridos", pt: "uma medida de sanções, ninguém ferido", fr: "une mesure de sanctions, aucun blessé", ru: "санкционная мера, без пострадавших", ar: "إجراء عقوبات، دون إصابات", id: "langkah sanksi, tidak ada korban" },
+  diplomacy: { en: "a diplomatic step, no one hurt", ko: "외교 조치, 인명 피해 없음", zh: "外交举措，无人员伤亡", ja: "外交上の動き、人的被害なし", es: "un paso diplomático, sin heridos", pt: "um passo diplomático, ninguém ferido", fr: "une démarche diplomatique, aucun blessé", ru: "дипломатический шаг, без пострадавших", ar: "خطوة دبلوماسية، دون إصابات", id: "langkah diplomatik, tidak ada korban" },
+};
+
+function sevOf(c: ClusterOut, lang: Lang): { l: number; r: string } {
+  const calm = c.topic === "sanctions" || c.topic === "diplomacy";
+  const l = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
+  const r = pick(TOPIC_REASON[c.topic] ?? TXT.reason, lang);
+  return { l, r };
+}
+
+const titleOf = (x: { title: string; title_ko?: string | null }, lang: Lang) =>
+  (lang === "ko" && x.title_ko ? x.title_ko : x.title).trim();
+
+const shorten = (s: string, max = 52) => {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > max * 0.6 ? cut.slice(0, sp) : cut) + "…";
+};
+
+const hm = (iso: string) => new Date(iso).toISOString().slice(11, 16);
+
+/** 출처별 첫 보도만 남긴다 (같은 매체의 후속 기사는 한 번으로) */
+function outletsOf(events: EventOut[], lang: Lang): V2Outlet[] {
+  const seen = new Map<string, V2Outlet>();
+  const asc = [...events].sort((a, b) => +new Date(a.event_time) - +new Date(b.event_time));
+  for (const e of asc) {
+    const name = (e.source_name || "").trim();
+    if (!name || !e.source_url || seen.has(name)) continue;
+    seen.set(name, { n: name, t: e.event_time, u: e.source_url, tier: e.source_tier || "C", h: titleOf(e, lang) });
+  }
+  return [...seen.values()];
+}
+
+const HANGUL = /[\uac00-\ud7a3]/;
+
+/** 카드 둘째 줄: 다른 매체의 실제 제목 하나 (A급 우선). 본문은 쓰지 않는다. */
+function whyOf(h: string, outlets: V2Outlet[], lang: Lang): string {
+  const named = outlets.filter((o) => o.h && o.h !== h);
+  // 영어 화면에는 한국어 매체의 한국어 제목을 쓰지 않는다
+  const other = lang === "ko" ? named : named.filter((o) => !HANGUL.test(o.h));
+  const best = other.find((o) => o.tier === "A") || other[other.length - 1];
+  if (!best && named.length) return named.length === 1 ? pick(TXT.others1, lang) : fill(pick(TXT.othersN, lang), { n: named.length });
+  if (!best) return pick(TXT.waiting, lang);
+  return `${best.n}: “${shorten(best.h, 140)}”`;
+}
+
+const HEADLINE: L10n = { en: "headline", ko: "제목", zh: "标题", ja: "見出し", es: "titular", pt: "manchete", fr: "titre", ru: "заголовок", ar: "العنوان", id: "judul" };
+const FIELD_LABEL: Record<string, L10n> = {
+  title: HEADLINE,
+  title_ko: HEADLINE,
+  topic: { en: "topic", ko: "주제", zh: "主题", ja: "トピック", es: "tema", pt: "tema", fr: "sujet", ru: "тема", ar: "الموضوع", id: "topik" },
+  severity: { en: "severity", ko: "심각도", zh: "严重程度", ja: "深刻度", es: "gravedad", pt: "gravidade", fr: "gravité", ru: "серьёзность", ar: "درجة الخطورة", id: "tingkat keparahan" },
+};
+
+/** 확인됨으로 보여도 되는지: 서버가 확인했고, #20 판정이 "미확인"이 아님. 미확인이면 화면에는 "확인 중"으로 나간다 */
+export const verifiedOf = (c: { is_verified: boolean; cause_status?: string | null }) => c.is_verified && c.cause_status !== "unverified";
+
+function choose(clusters: ClusterOut[], now: number): ClusterOut[] {
+  // #20 이 "hide"로 판정한 기사(사건이 아닌 것)는 브리프에 올리지 않는다
+  const placed = clusters.filter((c) => c.lat != null && c.lon != null && c.country_code && c.severity > 0 && c.topic !== "unknown" && c.cause_status !== "hide");
+  const recent = (c: ClusterOut) => now - +new Date(c.last_event_at) < H24;
+  const byN = (a: ClusterOut, b: ClusterOut) => b.independent_sources - a.independent_sources || b.kscore - a.kscore;
+  const picked: ClusterOut[] = [];
+  const perCc = new Map<string, number>();
+  const take = (list: ClusterOut[], max: number) => {
+    let k = 0;
+    for (const c of list) {
+      if (k >= max || picked.length >= MAX_STORIES) break;
+      const cc = c.country_code as string;
+      if (picked.includes(c) || (perCc.get(cc) || 0) >= MAX_PER_COUNTRY) continue;
+      picked.push(c);
+      perCc.set(cc, (perCc.get(cc) || 0) + 1);
+      k++;
+    }
+  };
+  take(placed.filter((c) => verifiedOf(c) && recent(c)).sort(byN), 7); // 오늘의 브리프
+  take(placed.filter((c) => !verifiedOf(c) && recent(c)).sort((a, b) => b.kscore - a.kscore), 3); // 확인 중
+  take(placed.filter((c) => verifiedOf(c) && !recent(c)).sort(byN), 2); // 어제 (타임머신에서만)
+  if (picked.length < 4) take(placed.filter(recent).sort(byN), MAX_STORIES); // 확인된 게 적은 날
+  return picked;
+}
+
+export async function loadBrief(lang: Lang): Promise<V2Data> {
+  const now = Date.now();
+  const nowIso = new Date(now).toISOString();
+  const [clusters, health, tension, notices] = await Promise.all([
+    getJSON<ClusterOut[]>("/issues?sort_by=kscore&limit=400"),
+    tryJSON<HealthOut>("/health", {}),
+    tryJSON<TensionAllItem[]>("/tension/all", []),
+    tryJSON<NoticeOut[]>("/community/pinned-notices", []),
+  ]);
+
+  const picked = choose(clusters, now);
+  if (!picked.length) throw new Error("no stories");
+  const [details, machine] = await Promise.all([
+    Promise.all(picked.map((c) => tryJSON<ClusterDetailOut | null>(`/issues/${c.id}`, null))),
+    clusterTitles(picked.map((c) => c.id), lang), // 8개 언어: 서버 기계 번역 제목(없으면 빈 결과 → 영어)
+  ]);
+  const zOf = new Map(tension.map((t) => [t.country_code, t.anomaly_z ?? 0]));
+  const name = (cc: string) => getCountryName(cc, lang) || cc;
+
+  const fixes: V2Data["fixes"] = [];
+  const stories: V2Story[] = picked.map((c, i) => {
+    const d = details[i];
+    const cc = c.country_code as string;
+    const h0 = titleOf(c, lang);
+    const mt = machine.get(c.id);
+    const h = mt || h0;
+    const all = d ? outletsOf(d.events, lang) : [];
+    const outlets = all.slice(0, MAX_OUTLETS);
+    const n = Math.max(c.independent_sources || 0, outlets.length);
+    const z = zOf.get(cc) ?? 0;
+    const s: V2Story = {
+      id: c.id, cc, place: name(cc), region: name(cc), lb: name(cc),
+      loc: pick(TXT.loc, lang),
+      h, why: whyOf(h0, outlets, lang), short: shorten(h, 44),
+      lat: c.lat as number, lon: c.lon as number, topic: c.topic,
+      n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
+      outlets, more: Math.max(0, n - outlets.length),
+      t: c.last_event_at, first: c.first_event_at,
+      dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
+      k: c.kscore, sev: sevOf(c, lang),
+      prec: c.location_precision_km ?? null,
+      ...(mt ? { h0 } : {}),
+    };
+    // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
+    const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
+    if (log) {
+      const what = pick(FIELD_LABEL[log.field], lang);
+      const v = { hm: hm(log.created_at), what, What: cap(what), place: s.place, title: shorten(h, 60) };
+      s.fixT = log.created_at;
+      s.fix = fill(pick(TXT.fix, lang), v);
+      s.fixTk = fill(pick(TXT.fixTk, lang), v);
+      fixes.push({ t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
+    }
+    return s;
+  });
+
+  // 홈 화면·기기 목업에 크게 쓰는 대표 이슈 둘: 오늘 확인된 것 중 보도가 가장 많은 것
+  const lead = [...stories].filter((s) => s.ver && now - +new Date(s.t) < H24).sort((a, b) => b.n - a.n);
+  const keyS = lead[0] || stories[0];
+  keyS.key = true;
+  const altS = lead.find((s) => s !== keyS) || stories.find((s) => s !== keyS);
+  if (altS) altS.alt = true;
+
+  // 순위: 오늘(24시간) 확인된 이슈의 독립 출처 수를 나라별로 더한 값
+  const recent = clusters.filter((c) => c.country_code && now - +new Date(c.last_event_at) < H24);
+  const tally = new Map<string, number>();
+  for (const c of recent) if (verifiedOf(c) && c.cause_status !== "hide") tally.set(c.country_code as string, (tally.get(c.country_code as string) || 0) + (c.independent_sources || 0));
+  const top = [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const hist = await Promise.all(top.map(([cc]) => tryJSON<TensionPoint[]>(`/tension/country/${cc}/history?range=7d`, [])));
+  const rank = top.map(([cc, n], i) => {
+    const pts = hist[i];
+    const step = Math.max(1, Math.floor(pts.length / 42));
+    const spark = pts.filter((_, j) => j % step === 0).slice(-42).map((p) => Math.round(p.raw_score * 10) / 10);
+    const chg = spark.length > 1 ? Math.round((spark[spark.length - 1] - spark[0]) * 10) / 10 : 0;
+    return { cc, place: name(cc), n, spark, chg };
+  });
+
+  const names: Record<string, string> = {};
+  for (const c of ALL_COUNTRIES) names[c.code] = getCountryName(c.code, lang);
+
+  return {
+    captured: nowIso,
+    checked: recent.length,
+    events24: health.events_24h ?? recent.reduce((a, c) => a + (c.event_count || 0), 0),
+    stories,
+    fixes,
+    held: [],
+    rank,
+    notices: notices
+      .filter((x) => lang === "ko" || x.title_en)
+      .slice(0, 2)
+      .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), u: communityPostPath(x.id) })),
+    names,
+    // 매일판 발송 시각(PR #29 worker/daily): 한국어 22:00 UTC(한국 07:00), 영어 11:00 UTC
+    briefUTC: lang === "ko" ? [22, 0] : [11, 0],
+    health: {
+      feeds: 230, // 운영 DB source_channels 의 활성 RSS 수 (2026-12 기준 약 230). 공개 API 가 없어 고정값 — 크게 바뀌면 함께 고친다.
+      pass: pick(TXT.pass, lang),
+      api: health.api === "ok" && health.db === "ok",
+      beat: health.worker_heartbeat === "alive" || health.worker_heartbeat === "ok",
+    },
+  };
+}

@@ -29,7 +29,7 @@ type Step = 0 | 1 | 2;
 
 // 수집처 목록 (마퀴 스크롤)
 const DATA_SOURCES = [
-  "Reuters", "AP", "BBC", "ACLED", "GDELT",
+  "Reuters", "AP", "BBC", "GDELT",
   "NASA", "UCDP", "OCHA", "Al Jazeera", "Telegram", "Bellingcat",
 ];
 
@@ -655,8 +655,6 @@ export default function OnboardingPage() {
                   <span className="ob-cta-shimmer" />{t(lang, "ob_hero_cta")} →
                 </button>
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_rank")}</span>
-                  <span className="w-[3px] h-[3px] rounded-full bg-border" />
                   <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_free")}</span>
                   <span className="w-[3px] h-[3px] rounded-full bg-border" />
                   <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_nologin")}</span>
@@ -897,7 +895,7 @@ export default function OnboardingPage() {
                 >
                   <Globe className="h-4 w-4" />
                   {urlCopied
-                    ? (lang === "en" ? "URL copied! Paste in your browser" : "URL 복사 완료! 브라우저에 붙여넣기 해주세요")
+                    ? (lang === "en" ? "URL copied. Paste it in your browser." : "URL을 복사했습니다. 브라우저에 붙여넣어 주세요.")
                     : (lang === "en" ? "Copy URL to open in browser" : "URL 복사하기 (브라우저에서 열기)")}
                 </button>
               )}
@@ -1014,8 +1012,6 @@ export default function OnboardingPage() {
             {/* 히어로 풋터 */}
             {step === 0 && (
               <div className="flex items-center justify-center gap-2 mt-2">
-                <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_rank")}</span>
-                <span className="w-[3px] h-[3px] rounded-full bg-border" />
                 <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_free")}</span>
                 <span className="w-[3px] h-[3px] rounded-full bg-border" />
                 <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_nologin")}</span>

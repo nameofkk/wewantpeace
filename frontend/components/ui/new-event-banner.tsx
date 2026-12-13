@@ -3,12 +3,13 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Bell, X, ExternalLink, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { cn, TOPIC_LABELS } from "@/lib/utils";
+import { cn, TOPIC_LABELS, TOPIC_LABELS_EN } from "@/lib/utils";
 import { COUNTRY_MAP, getFlag, getCountryName } from "@/lib/countries";
 import { API_BASE, useMyPreferences } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { t, getTensionLevelLabel } from "@/lib/i18n";
 import { issueDetailPath } from "@/lib/toss-nav";
+import { LIVE_EVENT } from "@/lib/hooks/useLiveEvents";
 const POLL_INTERVAL = 60_000;
 const AUTO_DISMISS_MS = 9_000;
 
@@ -189,6 +190,20 @@ export function NewEventBanner() {
     return () => { clearTimeout(initial); clearInterval(interval); };
   }, [poll]);
 
+  // 실시간 신호가 오면 60초를 기다리지 않고 바로 확인 (신호가 몰리면 1.5초 모아서 한 번)
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const onLive = () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(poll, 1_500);
+    };
+    window.addEventListener(LIVE_EVENT, onLive);
+    return () => {
+      window.removeEventListener(LIVE_EVENT, onLive);
+      if (t) clearTimeout(t);
+    };
+  }, [poll]);
+
   useEffect(() => {
     if (!visible || !banner) return;
     dismissTimer.current = setTimeout(dismiss, AUTO_DISMISS_MS);
@@ -227,9 +242,6 @@ export function NewEventBanner() {
               <div className="flex items-center gap-2 mb-0.5">
                 <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
                   {t(lang, "banner_tension_rise")}
-                </span>
-                <span className="text-[10px] text-muted-foreground/50 font-mono ml-auto">
-                  {td.raw_score.toFixed(1)}{t(lang, "banner_score_suffix")}
                 </span>
               </div>
               <p className="text-[13px] font-medium text-foreground whitespace-nowrap">
@@ -273,7 +285,8 @@ export function NewEventBanner() {
   const item = banner?.type === "event" ? banner.data : null;
   const clusterId = item?.cluster_ids[0];
   const topic = item?.topic ?? "unknown";
-  const topicLabel = TOPIC_LABELS[topic] ?? topic;
+  // 주제 이름은 화면 언어를 따른다 (TOPIC_LABELS 는 한국어 전용이라 영어 화면에 "기타"가 보였음)
+  const topicLabel = (lang === "ko" ? TOPIC_LABELS : TOPIC_LABELS_EN)[topic] ?? topic;
   const accent = TOPIC_ACCENT[topic] ?? "bg-slate-500";
   const dot = TOPIC_DOT[topic] ?? "bg-slate-400";
 

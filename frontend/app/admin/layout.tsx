@@ -8,7 +8,7 @@ import {
   Settings, ArrowLeft, Menu, X, Shield, Globe, LogOut, Radio,
   MessageSquare, TrendingUp, MessageCircleQuestion,
   Mail, ScrollText, Workflow, BarChart3, Newspaper,
-  Handshake, Link2, BookOpen, Share2, ShieldCheck,
+  Handshake, Link2, BookOpen, Share2, ShieldCheck, ClipboardCheck,
 } from "lucide-react";
 import { AdminToastProvider } from "@/components/ui/admin-toast";
 import { cn } from "@/lib/utils";
@@ -48,6 +48,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/admin/content", icon: ShieldCheck, labelKey: "admin_content_moderation" },
       { href: "/admin/comments", icon: ScrollText, labelKey: "admin_comments" },
       { href: "/admin/feedbacks", icon: MessageCircleQuestion, labelKey: "admin_feedbacks" },
+      { href: "/admin/verification", icon: ClipboardCheck, labelKey: "admin_verification" },
     ],
   },
   {

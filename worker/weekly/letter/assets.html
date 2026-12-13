@@ -1,0 +1,297 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<!-- 영어·한국어 밖의 언어: 손글씨·타자 글자를 그 문자를 가진 구글 폰트(OFL)로 대신한다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Yomogi&family=Aref+Ruqaa&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=block">
+<style>
+/* 편지 부품 굽는 판. 광원은 왼쪽 위 하나: 밝은 면은 왼쪽 위, 그림자는 오른쪽 아래로 */
+html,body{margin:0;background:transparent}
+body{padding:20px;display:flex;flex-direction:column;gap:30px;align-items:flex-start}
+.ab{position:relative;overflow:hidden;flex:none}
+:root{--ink:#1c2127;--pen:#22337a;--blue:#2b3f78;--red:#b0302a;--air-r:#b8322a;--air-b:#1f3b73}
+.hand{font-family:'Caveat','Nanum Pen Script',cursive;color:var(--pen)}
+[lang=ko] .hand{font-family:'Nanum Pen Script','Caveat',cursive}
+.type{font-family:'Courier Prime','Special Elite','Nanum Gothic Coding',monospace;color:#2a2620}
+[lang=ko] .type{font-family:'Courier Prime','Nanum Gothic Coding',monospace}
+[lang=zh] .hand{font-family:'Ma Shan Zheng','Caveat',cursive} [lang=zh] .type,[lang=zh] .lab small{font-family:'Courier Prime','Noto Sans SC',monospace}
+[lang=ja] .hand{font-family:'Yomogi','Caveat',cursive} [lang=ja] .type,[lang=ja] .lab small{font-family:'Courier Prime','Noto Sans JP',monospace}
+[lang=ar] .hand{font-family:'Aref Ruqaa','Caveat',cursive;direction:rtl} [lang=ar] .type,[lang=ar] .lab small{font-family:'Courier Prime','Noto Sans Arabic',monospace}
+[lang=zh] svg text{font-family:'Ma Shan Zheng','Noto Sans SC',sans-serif} [lang=ja] svg text{font-family:'Yomogi','Noto Sans JP',sans-serif} [lang=ar] svg text{font-family:'Noto Sans Arabic',sans-serif}
+
+/* ── 항공우편 띠 ── */
+#strip{width:600px;height:12px;background:url(img/envpaper.jpg)}
+#strip i{position:absolute;inset:2px 0;background:repeating-linear-gradient(-45deg,var(--air-r) 0 9px,transparent 9px 14px,var(--air-b) 14px 23px,transparent 23px 28px);opacity:.92;mix-blend-mode:multiply}
+
+/* ── 봉투 ── */
+#env{width:600px;height:292px}
+.envb{position:absolute;left:6px;top:4px;width:584px;height:272px;border-radius:2px;
+ background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(0,0,0,.05)),url(img/envpaper.jpg);
+ box-shadow:1px 2px 2px rgba(60,45,25,.22),3px 7px 14px rgba(60,45,25,.18)}
+.envb .bord{position:absolute;inset:0;border-radius:2px;
+ background:repeating-linear-gradient(-45deg,var(--air-r) 0 11px,transparent 11px 17px,var(--air-b) 17px 28px,transparent 28px 34px);
+ -webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);
+ padding:10px;opacity:.9;mix-blend-mode:multiply}
+/* 인쇄 테두리에 종이 질감이 비치게 */
+.envb .bord::after{content:"";position:absolute;inset:0;background:url(img/envpaper.jpg);mix-blend-mode:screen;opacity:.35}
+.crease{position:absolute;left:10px;right:10px;top:136px;height:2px;background:linear-gradient(rgba(255,255,255,.55),rgba(90,70,40,.10));opacity:.8}
+.smudge{position:absolute;left:22px;bottom:12px;width:70px;height:46px;border-radius:46% 54% 50% 50%;
+ background:radial-gradient(ellipse at 40% 45%,rgba(90,75,55,.035),rgba(90,75,55,.015) 55%,transparent 72%);transform:rotate(-24deg);filter:blur(1.2px)}
+.ret{position:absolute;left:30px;top:28px;font-size:12.5px;line-height:16px;letter-spacing:.02em}
+.ret b{font-weight:700}
+.lab{position:absolute;left:30px;top:96px;width:116px;padding:6px 0 5px;background:#1f3b73;color:#f3efe4;text-align:center;
+ font:700 13px/15px 'Oswald',sans-serif;letter-spacing:.14em;transform:rotate(-1.2deg);
+ box-shadow:.6px 1px 1px rgba(30,20,10,.3);border-radius:1px}
+.lab small{display:block;font:500 10px/13px 'Oswald','Nanum Gothic Coding',sans-serif;letter-spacing:.2em;opacity:.9}
+[lang=ko] .lab small{letter-spacing:.32em}
+.lab::after{content:"";position:absolute;inset:0;background:url(img/envpaper.jpg);mix-blend-mode:multiply;opacity:.5}
+/* 우표: 톱니 테두리는 둥근 구멍 마스크 */
+.stamp{position:absolute;right:30px;top:24px;width:92px;height:112px;transform:rotate(1.6deg);
+ filter:drop-shadow(.6px 1px .6px rgba(40,30,20,.35))}
+.stamp .perf{position:absolute;inset:0;background:#f8f6ef;
+ -webkit-mask:radial-gradient(circle at 4px 4px,transparent 2.2px,#000 2.6px) -4px -4px/8px 8px;mask:radial-gradient(circle at 4px 4px,transparent 2.2px,#000 2.6px) -4px -4px/8px 8px}
+.stamp .pic{position:absolute;left:7px;top:7px;right:7px;bottom:7px;background:#0a0f18 url(img/window.jpg) 50% 32%/260% auto;overflow:hidden}
+.stamp .pic::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 .6px,transparent .6px 1.6px);mix-blend-mode:multiply}
+.stamp .t1{position:absolute;left:0;right:0;top:3px;text-align:center;font:600 6.6px/8px 'Oswald',sans-serif;letter-spacing:.16em;color:#e8e2d2}
+.stamp .val{position:absolute;left:5px;bottom:2px;font:700 19px/20px 'Newsreader',serif;color:#f1ead8}
+.stamp .t2{position:absolute;right:5px;bottom:5px;font:500 6px/7px 'Oswald',sans-serif;letter-spacing:.14em;color:#d8d0bd;text-align:right}
+.pm{position:absolute;right:58px;top:14px;width:200px;height:120px}
+.seal{position:absolute;right:178px;top:118px;width:66px;height:66px;transform:rotate(9deg)}
+.to{position:absolute;left:300px;top:168px;font-size:40px;line-height:40px;transform:rotate(-2.5deg);transform-origin:left top}
+.to .l2{display:block;margin-left:34px;font-size:32px}
+[lang=ko] .to{font-size:44px;line-height:44px}
+[lang=ko] .to .l2{font-size:36px}
+.to .ul{position:absolute;left:-6px;top:80px;width:230px;height:10px}
+[lang=ko] .to .ul{top:92px}
+
+/* ── 손글씨 한 줄짜리들 ── */
+#dear{width:420px;height:58px}
+#dear .hand{position:absolute;left:4px;top:2px;font-size:40px;line-height:50px;transform:rotate(-1.2deg)}
+[lang=ko] #dear .hand{font-size:44px}
+#sign{width:360px;height:132px}
+#sign .a{position:absolute;left:4px;top:0;font-size:31px;line-height:40px;transform:rotate(-1.5deg)}
+#sign .b{position:absolute;left:40px;top:44px;font:600 50px/64px 'Caveat',cursive;color:var(--pen);transform:rotate(-4deg)}
+[lang=ko] #sign .a{font-size:34px}
+[lang=ko] #sign .b{font:400 52px/64px 'Nanum Pen Script',cursive}
+#sign svg{position:absolute;left:30px;top:96px}
+#ps{width:552px;height:96px}
+#ps .hand{position:absolute;left:6px;top:4px;right:10px;font-size:26px;line-height:31px;transform:rotate(-.8deg)}
+[lang=ko] #ps .hand{font-size:29px;line-height:32px}
+
+/* ── 사진 + 클립 + 설명지 ── */
+.print{position:absolute;left:30px;top:18px;width:470px;padding:9px 9px 9px;background:#fbfaf6;transform:rotate(-1.4deg);
+ box-shadow:1px 2px 2px rgba(50,40,25,.25),4px 9px 16px rgba(50,40,25,.22)}
+.print img{display:block;width:470px;height:312px;filter:contrast(1.06) saturate(.95)}
+.print::after{content:"";position:absolute;inset:9px;background:linear-gradient(118deg,rgba(255,255,255,.22),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06));pointer-events:none}
+.slip{position:absolute;left:84px;top:398px;width:410px;padding:12px 14px 12px;background:#efe7d2 url(img/paper.jpg);transform:rotate(.9deg);
+ box-shadow:1px 1.5px 1.5px rgba(50,40,25,.22),3px 6px 10px rgba(50,40,25,.14)}
+.slip .type{font-size:12.5px;line-height:16px;letter-spacing:.01em}
+.slip .type b{letter-spacing:.06em}
+.slip .hand{margin-top:6px;font-size:25px;line-height:26px;transform:rotate(-1deg)}
+[lang=ko] .slip .hand{font-size:25px}
+.tape{position:absolute;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%),rgba(236,226,196,.62);
+ box-shadow:0 .5px 1px rgba(60,45,20,.12);backdrop-filter:blur(.3px)}
+.tape.j{-webkit-mask:linear-gradient(90deg,transparent 0 1px,#000 1px calc(100% - 1px),transparent 0),repeating-linear-gradient(180deg,#000 0 2px,transparent 2px 3px);mask:conic-gradient(#000 0 0)}
+.clipb,.clipf{position:absolute;left:50px;top:-4px;width:40px;height:141px;transform:rotate(-4deg)}
+.clipb{filter:drop-shadow(1.2px 2px 1.2px rgba(30,25,20,.35))}
+.clipf{filter:drop-shadow(1px 1.6px .8px rgba(30,25,20,.4))}
+
+
+/* 구김 겹침(gen_crumple.py): 글자·도장 위에 얹어 종이째 구겨진 것처럼 */
+.crum{position:absolute;left:0;top:0;width:584px;height:272px;pointer-events:none;z-index:9}
+.envb{overflow:hidden}
+
+/* ── 사고 현장 사진(위키미디어 공용, CC BY 4.0) ── */
+#photo{width:552px;height:530px}
+#photo .print img{height:359px}
+
+/* ── 궤도 엽서: NASA 사진(앞면)과 뒷면 ── */
+#postcard{width:552px;height:338px}
+.pc-back{position:absolute;left:14px;top:18px;width:350px;height:232px;background:#f4efe2 url(img/envpaper.jpg);transform:rotate(-1.6deg);
+ box-shadow:1px 2px 2px rgba(50,40,25,.22),4px 8px 14px rgba(50,40,25,.18)}
+.pc-back .hdr{position:absolute;left:14px;top:10px;font:600 10px/12px Oswald,sans-serif;letter-spacing:.32em;color:#6b5f4c}
+.pc-back .rule{position:absolute;left:196px;top:30px;bottom:16px;width:1px;background:#a89c80}
+.pc-back .lines i{position:absolute;left:208px;right:14px;height:1px;background:#bdb29a}
+.pc-back .sbox{position:absolute;right:14px;top:12px;width:52px;height:62px;border:1px dashed #a89c80}
+.pc-back .msg{position:absolute;left:14px;top:32px;width:174px;font-size:22px;line-height:23px;transform:rotate(-1.2deg)}
+[lang=ko] .pc-back .msg{font-size:24px;line-height:25px}
+.pc-back .cap{position:absolute;left:14px;top:164px;width:176px;font-size:10px;line-height:12.5px}
+.pc-front{position:absolute;left:232px;top:96px;width:290px;padding:8px 8px 8px;background:#fbfaf6;transform:rotate(2.4deg);
+ box-shadow:1px 2px 2px rgba(50,40,25,.28),5px 10px 18px rgba(50,40,25,.24)}
+.pc-front img{display:block;width:290px;height:193px;filter:contrast(1.05)}
+.pc-front::after{content:"";position:absolute;inset:8px;background:linear-gradient(115deg,rgba(255,255,255,.28),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 72%,rgba(255,255,255,.08))}
+.pc-front .bend{position:absolute;right:0;bottom:0;width:60px;height:46px;background:linear-gradient(135deg,rgba(255,255,255,0) 48%,rgba(255,255,255,.55) 52%,rgba(120,100,70,.10) 70%);pointer-events:none}
+
+/* ── 작은 사진 두 장: 즉석 사진(테이프), 앨범 귀퉁이에 끼운 인화지 ── */
+#polaIL{width:186px;height:228px}
+.pola{position:absolute;left:14px;top:16px;width:150px;padding:9px 9px 34px;background:#fbfbf7;transform:rotate(-2.5deg);
+ box-shadow:1px 2px 2px rgba(50,40,25,.26),3px 7px 12px rgba(50,40,25,.2)}
+.pola img{display:block;width:150px;height:150px;filter:contrast(1.04) saturate(.92)}
+.pola .hand{position:absolute;left:10px;right:8px;bottom:5px;font-size:21px;line-height:22px}
+#printTX{width:236px;height:206px}
+.dk{position:absolute;left:18px;top:18px;width:196px;padding:8px;background:#f6f3ea;transform:rotate(1.6deg);
+ clip-path:polygon(0 1%,4% 0,8% 1%,12% 0,16% 1%,20% 0,24% 1%,28% 0,32% 1%,36% 0,40% 1%,44% 0,48% 1%,52% 0,56% 1%,60% 0,64% 1%,68% 0,72% 1%,76% 0,80% 1%,84% 0,88% 1%,92% 0,96% 1%,100% 0,100% 100%,0 100%);
+ filter:drop-shadow(1px 2px 1.5px rgba(50,40,25,.3)) drop-shadow(3px 6px 8px rgba(50,40,25,.16))}
+.dk img{display:block;width:196px;height:147px;filter:sepia(.12) contrast(1.03)}
+.dk .hand{font-size:20px;line-height:22px;margin-top:4px}
+.corner{position:absolute;width:26px;height:26px;background:linear-gradient(135deg,#2a2622 0 50%,transparent 50%);filter:drop-shadow(.5px 1px .6px rgba(0,0,0,.35))}
+
+/* ── 모눈종이 그래프 쪽지 ── */
+#graph{width:244px;height:280px}
+.gp{position:absolute;left:8px;top:14px;width:226px;height:252px;transform:rotate(1.8deg);
+ background:
+  linear-gradient(90deg,rgba(80,140,190,.30) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(rgba(80,140,190,.30) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(80,140,190,.14) 1px,transparent 1px) 0 0/8px 8px,
+  linear-gradient(rgba(80,140,190,.14) 1px,transparent 1px) 0 0/8px 8px,
+  #f6f4ec url(img/paper.jpg);
+ clip-path:polygon(0 3px,6% 0,11% 4px,17% 1px,24% 5px,30% 2px,37% 4px,44% 0,51% 3px,58% 1px,65% 5px,72% 2px,79% 4px,86% 0,93% 3px,100% 1px,100% 100%,0 100%);
+ filter:drop-shadow(1px 2px 2px rgba(50,40,25,.3))}
+.gwrap{position:absolute;left:8px;top:14px;width:226px;height:252px;transform:rotate(1.8deg);filter:drop-shadow(1px 2px 1.5px rgba(50,40,25,.28)) drop-shadow(3px 6px 8px rgba(50,40,25,.16))}
+.gwrap .gp{left:0;top:0;transform:none;filter:none}
+.gwrap svg{position:absolute;left:0;top:0}
+
+/* ── 고무도장 ── */
+#stampv{width:210px;height:112px}
+</style></head>
+<body>
+<script>
+// 원본: mail-revamp/시안/assets.html (디자인 세션, 커밋 023fabb). 모양·크기·필터는 그대로 두고,
+// 그 주 내용(글자·사진·그래프 숫자)만 window.draw(D) 로 받아서 그린다. D 모양은 bake.py 참고.
+const DEFS=`<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="inkS" x="-5%" y="-5%" width="110%" height="110%">
+ <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/>
+ <feDisplacementMap in="SourceGraphic" in2="t" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="11" result="t2"/>
+ <feColorMatrix in="t2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 0 0 0 1.95" result="m"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="t3"/>
+ <feColorMatrix in="t3" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 3.55" result="sp"/>
+ <feComposite in="m" in2="sp" operator="arithmetic" k1="1" result="mm"/>
+ <feComposite in="d" in2="mm" operator="in"/>
+</filter>
+<filter id="pen" x="-5%" y="-10%" width="110%" height="120%">
+ <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9" result="t"/>
+ <feDisplacementMap in="SourceGraphic" in2="t" scale=".9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="t2"/>
+ <feColorMatrix in="t2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 0 0 0 1.35" result="m"/>
+ <feComposite in="d" in2="m" operator="in"/>
+</filter>
+<linearGradient id="chrome" x1="0" x2="1" y1="0" y2=".15">
+ <stop offset="0" stop-color="#6c737a"/><stop offset=".35" stop-color="#e9edf0"/><stop offset=".55" stop-color="#9aa1a8"/><stop offset=".8" stop-color="#d7dce0"/><stop offset="1" stop-color="#5f666d"/>
+</linearGradient>
+</defs></svg>`;
+document.body.insertAdjacentHTML('beforeend',DEFS);
+const root=document.createElement('div');
+root.style.cssText='display:flex;flex-direction:column;gap:30px;align-items:flex-start';
+document.body.appendChild(root);
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const oct=r=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return (r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)}).join(' ');
+
+const PARTS={
+ strip:()=>`<div id="strip" class="ab"><i></i></div>`,
+
+ env:(L)=>{
+  const pm=`<svg class="pm" viewBox="0 0 200 120" style="filter:url(#inkS)">
+ <g fill="none" stroke="#2b3f78" stroke-width="1.5" opacity=".86">
+  ${[0,1,2,3,4,5].map(i=>`<path d="M74 ${30+i*12} c12 -6 20 6 32 0 s20 -6 32 0 s20 6 32 0 s14 -4 26 0"/>`).join('')}
+ </g>
+ <g transform="translate(46 60)" opacity=".9">
+  <circle r="40" fill="none" stroke="#2b3f78" stroke-width="2"/>
+  <circle r="27" fill="none" stroke="#2b3f78" stroke-width="1.2"/>
+  <path id="arcT" d="M-33 0 A33 33 0 0 1 33 0" fill="none"/>
+  <path id="arcB" d="M-33 0 A33 33 0 0 0 33 0" fill="none"/>
+  <text font-family="Oswald,sans-serif" font-size="8.2" font-weight="500" letter-spacing="1.6" fill="#2b3f78"><textPath href="#arcT" startOffset="50%" text-anchor="middle">WEWANTPEACE</textPath></text>
+  <text font-family="Oswald,sans-serif" font-size="8.2" font-weight="500" letter-spacing="1.6" fill="#2b3f78" dy="7"><textPath href="#arcB" startOffset="50%" text-anchor="middle">CABIN W1 · LEO</textPath></text>
+  <text y="-2" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="10" fill="#2b3f78">${esc(L.pmc[0])}</text>
+  <text y="11" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="9" fill="#2b3f78">${esc(L.pmc[1])}</text>
+ </g></svg>`;
+  const seal=`<svg class="seal" viewBox="-33 -33 66 66" style="filter:url(#inkS)"><g fill="none" stroke="#2b3f78" opacity=".8">
+ <polygon points="${oct(31)}" stroke-width="1.8"/><polygon points="${oct(25)}" stroke-width=".9"/>
+ <path d="M-14 6 Q0 -2 14 6" stroke-width="1.4"/><circle cx="7" cy="-8" r="2" fill="#2b3f78" stroke="none"/></g>
+ <text y="-12" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="8.4" letter-spacing="1" fill="#2b3f78" opacity=".8">${esc(L.seal[0])}</text>
+ <text y="17" text-anchor="middle" font-family="Oswald,'Nanum Gothic Coding',sans-serif" font-weight="500" font-size="6.6" letter-spacing=".8" fill="#2b3f78" opacity=".8">${esc(L.seal[1])}</text>
+ <text y="24" text-anchor="middle" font-family="Oswald,'Nanum Gothic Coding',sans-serif" font-weight="500" font-size="6.6" letter-spacing=".8" fill="#2b3f78" opacity=".8">${esc(L.seal[2])}</text></svg>`;
+  const ul=`<svg class="ul" viewBox="0 0 230 10" style="filter:url(#pen)"><path d="M2 6 C60 2 120 8 228 3" fill="none" stroke="#22337a" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  return `<div id="env" class="ab"><div class="envb"><div class="bord"></div><div class="crease"></div><div class="smudge"></div>
+ <div class="ret type">${L.ret.map((x,i)=>i?esc(x):'<b>'+esc(x)+'</b>').join('<br>')}</div>
+ <div class="lab">${esc(L.lab[0])}<small>${esc(L.lab[1])}</small></div>
+ <div class="stamp"><div class="perf"></div><div class="pic"></div><div class="t1">WEWANTPEACE</div><div class="val">${esc(L.no)}</div><div class="t2">CABIN W1 · LEO</div></div>
+ ${pm}${seal}
+ <div class="to hand" style="filter:url(#pen)">${esc(L.to[0])}<span class="l2">${esc(L.to[1])}</span>${ul}</div>
+ <img class="crum" src="img/env-crumple.png" alt="">
+</div></div>`},
+
+ dear:(L)=>`<div id="dear" class="ab"><div class="hand" style="filter:url(#pen)">${esc(L.dear)}</div></div>`,
+
+ photo:(L)=>`<div id="photo" class="ab">
+ <svg class="clipb" viewBox="0 0 34 120"><path d="M10 40 V100 A8 8 0 0 0 26 100 V16 A11 11 0 0 0 4 16 V92" fill="none" stroke="url(#chrome)" stroke-width="2.8" stroke-linecap="round"/></svg>
+ <div class="print"><img src="${esc(L.src)}" alt="" style="object-fit:cover"></div>
+ <svg class="clipf" viewBox="0 0 34 120" style="clip-path:inset(28px 0 0 0)"><path d="M10 40 V100 A8 8 0 0 0 26 100 V16" fill="none" stroke="url(#chrome)" stroke-width="2.8" stroke-linecap="round"/></svg>
+ <div class="slip"><div class="type">${L.slip.map((s,i)=>i?esc(s):'<b>'+esc(s)+'</b>').join('<br>')}</div>${L.hand?`<div class="hand" style="filter:url(#pen)">${esc(L.hand)}</div>`:''}</div>
+ <div class="tape" style="left:250px;top:384px;width:74px;height:22px;transform:rotate(-3deg)"></div>
+</div>`,
+
+ postcard:(L)=>`<div id="postcard" class="ab">
+ <div class="pc-back"><div class="hdr">${esc(L.hdr)}</div><div class="rule"></div><div class="sbox"></div>
+  <div class="lines"><i style="top:150px"></i><i style="top:172px"></i><i style="top:194px"></i></div>
+  <div class="msg hand" style="filter:url(#pen)">${esc(L.msg)}</div><div class="cap type">${L.cap.map((s,i)=>i?esc(s):'<b>'+esc(s)+'</b>').join('<br>')}</div></div>
+ <div class="pc-front"><img src="${esc(L.src)}" alt="" style="object-fit:cover"><div class="bend"></div></div>
+</div>`,
+
+ polaIL:(L)=>`<div id="polaIL" class="ab"><div class="pola"><img src="${esc(L.src)}" alt="" style="object-fit:cover"><div class="hand" style="filter:url(#pen)">${esc(L.hand)}</div></div>
+ <div class="tape" style="left:58px;top:4px;width:66px;height:20px;transform:rotate(-6deg)"></div></div>`,
+
+ printTX:(L)=>`<div id="printTX" class="ab"><div class="dk"><img src="${esc(L.src)}" alt="" style="object-fit:cover"><div class="hand" style="filter:url(#pen)">${esc(L.hand)}</div></div>
+ <div class="corner" style="left:14px;top:14px"></div><div class="corner" style="left:194px;top:17px;transform:rotate(90deg)"></div></div>`,
+
+ graph:(L,lang)=>`<div id="graph" class="ab"><div class="gwrap"><div class="gp"></div><svg id="gsvg" width="226" height="252">${graphSvg(L,lang)}</svg></div>
+ <div class="tape" style="left:82px;top:4px;width:78px;height:22px;transform:rotate(2.5deg)"></div></div>`,
+
+ stampv:(L,lang)=>`<div id="stampv" class="ab"><svg width="210" height="112" viewBox="0 0 210 112"><g transform="rotate(-5 105 56)" style="filter:url(#inkS)" fill="#b0302a">
+ <rect x="16" y="16" width="178" height="80" rx="7" fill="none" stroke="#b0302a" stroke-width="3.4"/>
+ <rect x="22" y="22" width="166" height="68" rx="4" fill="none" stroke="#b0302a" stroke-width="1.2"/>
+ <text x="105" y="58" text-anchor="middle" font-family="Oswald,'Nanum Gothic Coding',sans-serif" font-weight="700" font-size="${lang==='ko'?30:31}" letter-spacing="${lang==='ko'?6:4}">${esc(L.v[0])}</text>
+ <text x="105" y="75" text-anchor="middle" font-family="Oswald,'Nanum Gothic Coding',sans-serif" font-weight="500" font-size="12" letter-spacing="1.4">${esc(L.v[1])}</text>
+ <text x="105" y="87" text-anchor="middle" font-family="'Courier Prime',monospace" font-weight="700" font-size="8.6" letter-spacing="1">${esc(L.v[2])}</text>
+</g></svg></div>`,
+
+ sign:(L)=>`<div id="sign" class="ab"><div class="hand a" style="filter:url(#pen)">${esc(L.a)}</div><div class="b" style="filter:url(#pen)">${esc(L.b)}</div>
+ <svg width="250" height="22" style="filter:url(#pen)"><path d="M4 12 C50 4 90 18 140 9 S220 6 246 12" fill="none" stroke="#22337a" stroke-width="1.5" stroke-linecap="round"/></svg></div>`,
+
+ ps:(L)=>`<div id="ps" class="ab"><div class="hand" style="filter:url(#pen)">${esc(L.ps)}</div></div>`,
+};
+
+// 손으로 그린 그래프. 원본은 시각별 부상자 수였고, 운영판은 그 주 날마다 들어온 보도 수(센 값)를 같은 모양으로 그린다.
+// L = {t, s, note, pts:[[x0..1, 값, 점 라벨|null]], ymax, yt:[눈금 값], xt:[[x0..1, 라벨]]}
+function graphSvg(L,lang){
+ const X=f=>34+f*176, Y=v=>212-v/L.ymax*150;
+ let s=1;const rnd=()=>(s=s*16807%2147483647)/2147483647-.5;
+ const wob=(x1,y1,x2,y2)=>{const n=6;let d=`M${x1} ${y1}`;for(let i=1;i<=n;i++){const t=i/n;d+=` L${(x1+(x2-x1)*t+rnd()*.8).toFixed(1)} ${(y1+(y2-y1)*t+rnd()*.8).toFixed(1)}`}return d};
+ const pen='#22337a', pencil='#5b5f66', P=L.pts;
+ let g=`<g style="filter:url(#pen)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+ g+=`<path d="${wob(34,62,34,213)} ${wob(34,213,212,213).replace('M','L')}" stroke="${pencil}" stroke-width="1.2"/>`;
+ L.yt.forEach(v=>{g+=`<path d="${wob(30,Y(v),34,Y(v))}" stroke="${pencil}" stroke-width="1"/>`});
+ L.xt.forEach(([f])=>{g+=`<path d="${wob(X(f),213,X(f),217)}" stroke="${pencil}" stroke-width="1"/>`});
+ let d='';P.forEach((p,i)=>{if(i)d+=' '+wob(X(P[i-1][0]),Y(P[i-1][1]),X(p[0]),Y(p[1])).replace('M','L')});
+ g+=`<path d="M${X(P[0][0])} ${Y(P[0][1])} ${d}" stroke="${pen}" stroke-width="1.7"/>`;
+ P.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.6" fill="${pen}" stroke="none"/>`});
+ g+='</g>';
+ const lab=(x,y,t,sz,anc='start',c=pen,f="Caveat")=>`<text x="${x}" y="${y}" font-family="${lang==='ko'&&f==='Caveat'?"'Nanum Pen Script',Caveat":f}" font-size="${sz}" fill="${c}" text-anchor="${anc}" style="filter:url(#pen)">${esc(t)}</text>`;
+ let t='';
+ t+=lab(14,30,L.t,lang==='ko'?22:20.5);
+ t+=lab(14,47,L.s,lang==='ko'?17:15,'start',pencil);
+ L.yt.forEach(v=>{t+=lab(28,Y(v)+4,v.toLocaleString('en-US'),12,'end',pencil)});
+ L.xt.forEach(([f,l])=>{t+=lab(X(f),231,l,13,'middle',pencil)});
+ P.forEach(p=>{if(p[2]!=null){const right=p[0]>.8;t+=lab(X(p[0])+(right?-6:6),Y(p[1])-8,p[2],14.5,right?'end':'start')}});
+ t+=lab(14,248,L.note,lang==='ko'?17:14.5,'start',pen);
+ return g+t;
+}
+
+// D = {lang, id, L}: 부품 하나를 그리고, 사진이 다 받아질 때까지 기다린다(캡처는 bake.py 가 #id 로)
+window.draw=function(D){
+ document.documentElement.lang=D.lang;
+ root.innerHTML=PARTS[D.id](D.L,D.lang);
+ return Promise.all([...root.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+};
+</script>
+</body></html>

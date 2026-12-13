@@ -23,7 +23,9 @@ export type NativeToWebMessage =
   | { type: "PURCHASE_RESULT"; payload: { success: boolean; cancelled?: boolean; error?: string; productId?: string; purchaseToken?: string; transactionId?: string } }
   | { type: "PRODUCTS_RESULT"; payload: { products: Array<{ productId: string; title: string; price: string }> } }
   | { type: "FCM_TOKEN"; payload: { token: string } }
-  | { type: "PUSH_NOTIFICATION_CLICK"; payload: { url: string } };
+  | { type: "PUSH_NOTIFICATION_CLICK"; payload: { url: string } }
+  // 구매 복원 결과 (frontend/lib/restore-purchases.ts 가 기다림)
+  | { type: "RESTORE_RESULT"; payload: { success: boolean; found: number; restored: number; ownedByOther?: boolean; error?: string } };
 
 /**
  * WebView에 주입할 JavaScript (로드 전).
@@ -35,6 +37,8 @@ export function getInjectedJavaScript(): string {
     (function() {
       window.__REACT_NATIVE__ = true;
       window.__NATIVE_PLATFORM__ = "${platform}";
+      // 이 앱 빌드가 처리할 수 있는 웹 요청 (옛 빌드에는 없음 → 웹이 기다리지 않고 넘어감)
+      window.__NATIVE_CAPS__ = ["restore"];
       window.__nativeBridge = {
         postToNative: function(type, payload) {
           if (window.ReactNativeWebView) {
