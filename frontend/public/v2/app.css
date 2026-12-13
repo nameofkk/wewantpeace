@@ -1771,6 +1771,7 @@ body.cabin.v-window #wLab{display:block}
 .lyb button[aria-busy=true]{opacity:.55}
 .wlyA{font-size:11px;line-height:1.45;color:var(--faint)}
 .wlyA a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.wlyA summary{cursor:pointer;width:max-content}
 @media(max-width:600px){.lyb button{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}}
 body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300px)}

@@ -1776,6 +1776,7 @@ body.cabin.v-window #wLab{display:block}
 .lyb button[aria-busy=true]{opacity:.55}
 .wlyA{font-size:11px;line-height:1.45;color:var(--faint)}
 .wlyA a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.wlyA summary{cursor:pointer;width:max-content}
 @media(max-width:600px){.lyb button{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}}
 body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300px)}
@@ -3998,9 +3999,11 @@ const lyBuild=(id,d)=>{const st=LYS[id],g=new T.Group();g.visible=false;spin.add
  B.forEach((ps,k)=>{const sz=k<0?st.sz:st.sz+(st.max-st.sz)*k/3;
   g.add(new T.Points(new T.BufferGeometry().setFromPoints(ps),new T.PointsMaterial({map:dotT,color:lin(st.col),size:sz,sizeAttenuation:true,transparent:true,opacity:.9,depthWrite:false})))});return g};
 const lyVis=()=>{const on=warOn&&!$('#warP').hidden;for(const k in LY)if(LY[k].g)LY[k].g.visible=on&&LY[k].on};
+/* source line per layer: the wording stays in the source's own English (licence terms), with its terms link, the image date and per-item links where given */
+const lyLk=(u,t)=>/^https?:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`:esc(t);
 const lyAttr=()=>{const el=$('#lyrA'),L=Object.keys(LY).filter(k=>LY[k].on&&LY[k].d);el.hidden=!L.length;
- el.innerHTML=L.map(k=>{const d=LY[k].d,a=d.attr||{};const src=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.text||'Source')}</a>`:esc(a.text||'');
-  return`<div>${esc(LYN[k])}${d.points?`, <span class="num">${d.count}</span> shown`:''}${d.stale?', update delayed':''}. ${src}</div>`}).join('')};
+ el.innerHTML=L.map(k=>{const d=LY[k].d,a=d.attr||{};const src=a.url?lyLk(a.url,a.text||'Source'):esc(a.text||'');
+  return`<div>${esc(LYN[k])}${d.when?`, ${esc(d.when)}`:''}${d.points?`, <span class="num">${d.count}</span> shown`:''}${d.stale?', update delayed':''}. ${src}${a.terms?` · ${lyLk(a.terms,'Terms')}`:''}${d.links&&d.links.length?`<details><summary>Each bulletin</summary>${d.links.map(x=>lyLk(x.url,x.label)).join(', ')}</details>`:''}</div>`}).join('')};
 new MutationObserver(lyVis).observe($('#warP'),{attributes:true,attributeFilter:['hidden']});
 $('#lyrRow').addEventListener('click',async e=>{const b=e.target.closest('[data-ly]');if(!b)return;const id=b.dataset.ly,L=LY[id]||(LY[id]={on:false});
  if(L.on){L.on=false;b.setAttribute('aria-pressed','false');lyVis();lyAttr();return}
