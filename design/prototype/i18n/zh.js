@@ -32,11 +32,11 @@ WWPL10N.add("zh", {
   "30 days in the time machine": "时光机 30 天",
   "30 days of history": "30 天历史记录",
   "30 days of history is part of Pro.": "30 天历史记录是 Pro 功能。",
+  "48 h · Pro": "48 小时 · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 个国家，每天 20 条提醒，30 天历史记录。免费试用 7 天",
   "5 years": "5 年",
   "7 days free": "免费试用 7 天",
   "7 days of history": "7 天历史记录",
-  "7 days · Pro": "7 天 · Pro",
   "8 or more characters": "至少 8 个字符",
   "90 days in the time machine": "时光机 90 天",
   "90 days of history": "90 天历史记录",
@@ -234,6 +234,7 @@ WWPL10N.add("zh", {
   "Devices and extras": "设备和附加功能",
   "Did the EU agree anything today?": "欧盟今天达成什么协议了吗？",
   "Disaster": "灾害",
+  "Disclaimer": "免责声明",
   "Dismiss": "关闭",
   "Displaced": "流离失所",
   "Displaced people": "流离失所者",
@@ -286,7 +287,7 @@ WWPL10N.add("zh", {
   "File": "文件",
   "Filter": "筛选",
   "Finish your account first.": "请先完成账号创建。",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "火情",
   "Fires and internet outages are part of Pro.": "火情和断网图层属于 Pro 功能。",
   "Fires and internet outages are part of Pro. Log in first.": "火情和断网图层属于 Pro 功能。请先登录。",
@@ -355,7 +356,6 @@ WWPL10N.add("zh", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "周，未间断",
   "In the app, Google Play shows its own sheet here.": "在应用中，这里会显示 Google Play 自己的付款界面。",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "在应用中放大，会绘出已制图区域以及建筑和道路的损毁等级。",
   "In this edition": "本期内容",
   "in today's brief": "条，在今天的简报中",
   "In your language": "使用你的语言",
@@ -363,7 +363,7 @@ WWPL10N.add("zh", {
   "Incoming": "新到报道",
   "independent outlets": "家独立媒体",
   "Internally displaced": "境内流离失所者",
-  "Internet outage · last 7 days · Pro": "断网 · 最近 7 天 · Pro",
+  "Internet outage · last 48 hours · Pro": "断网 · 最近 48 小时 · Pro",
   "Internet outages": "断网",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "邀请 3 位朋友，获得一个月 Pro",
@@ -716,6 +716,7 @@ WWPL10N.add("zh", {
   "Source counts, labels and corrections are": "来源数、标记和更正在所有方案中都是|",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "来源",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "你建议的来源和报告的错误会留在相应的报道上，署名改为“已删除的账户”，不再显示你的名字。",
   "South Lebanon": "黎巴嫩南部",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "南桥遇袭从俄罗斯移到乌克兰，现在 3 家媒体",
   "Southern District": "南部区",
@@ -921,7 +922,6 @@ WWPL10N.add("zh", {
   "Your countries": "你的国家",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "你的设备开启了减少动态效果，所以地球仪已关闭，简报以报纸形式显示。",
   "Your list is full again. Unfollow another country first.": "你的列表又满了。请先取消关注另一个国家。",
-  "Your own alert rules": "自定义提醒规则",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "|会打开设备自带的分享面板，你装的任何应用都能用。在电脑上，X、Reddit、Telegram 和 WhatsApp 会打开各自的发帖页面，并填好这段文字和链接。无需连接任何账号：图片来自链接本身，和你在手机上看到的卡片相同。",
   "Your plan": "你的方案",
   "Your post is live": "你的帖子已发布",
@@ -1635,14 +1635,6 @@ WWPL10N.add("zh", {
    "我们已删除你的登录信息、国家和提醒。按照韩国法律要求，付款记录保留 5 年。请确认 $t1 不再向你收费。"
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "请先取消你的 $1 方案"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "它将于$t1续订。请取消，以免再次扣费。"
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "你的 $1 方案已取消，不会再扣费。"
   ],
@@ -1717,7 +1709,19 @@ WWPL10N.add("zh", {
   [
    "^Page (\\d+) of (\\d+)$",
    "第 $1/$2 页"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "你的 $1 方案将随账户一并终止"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "我们会替你取消，因此 $t1 的续订不会扣费。过去 7 天内付过款？你仍可申请退款。"
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "我们已删除你的登录信息、国家和提醒。按照韩国法律要求，付款记录保留 5 年。你的 $1 方案也已取消，不会再扣费。"
   ]
  ],
- "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(zh) body #proTag{white-space:nowrap}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명: 제목 뒤에서 글자 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(zh) body .lyro .lysh{display:inline-block}}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(zh) body .pn.pgc>.ph b::after{content:\"（续）\"}"
+ "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(zh) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(zh) body .lyro .lysh{display:inline-block}}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(zh) body .pn.pgc>.ph b::after{content:\"（续）\"}"
 });

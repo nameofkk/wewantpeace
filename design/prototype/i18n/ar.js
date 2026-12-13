@@ -32,11 +32,11 @@ WWPL10N.add("ar", {
   "30 days in the time machine": "30 يومًا في آلة الزمن",
   "30 days of history": "سجل 30 يومًا",
   "30 days of history is part of Pro.": "سجل 30 يومًا من مزايا Pro.",
+  "48 h · Pro": "48 ساعة · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 دول، 20 تنبيهًا يوميًا، سجل 30 يومًا. 7 أيام مجانًا",
   "5 years": "5 سنوات",
   "7 days free": "7 أيام مجانًا",
   "7 days of history": "سجل 7 أيام",
-  "7 days · Pro": "7 أيام · Pro",
   "8 or more characters": "8 أحرف أو أكثر",
   "90 days in the time machine": "90 يومًا في آلة الزمن",
   "90 days of history": "سجل 90 يومًا",
@@ -234,6 +234,7 @@ WWPL10N.add("ar", {
   "Devices and extras": "الأجهزة والإضافات",
   "Did the EU agree anything today?": "هل اتفق الاتحاد الأوروبي على شيء اليوم؟",
   "Disaster": "كارثة",
+  "Disclaimer": "إخلاء المسؤولية",
   "Dismiss": "تجاهل",
   "Displaced": "النازحون",
   "Displaced people": "النازحون",
@@ -286,7 +287,7 @@ WWPL10N.add("ar", {
   "File": "ملف",
   "Filter": "تصفية",
   "Finish your account first.": "أكمل حسابك أولًا.",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "الحرائق",
   "Fires and internet outages are part of Pro.": "طبقتا الحرائق وانقطاع الإنترنت ضمن Pro.",
   "Fires and internet outages are part of Pro. Log in first.": "طبقتا الحرائق وانقطاع الإنترنت ضمن Pro. سجّل الدخول أولًا.",
@@ -355,7 +356,6 @@ WWPL10N.add("ar", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "أسابيع متتالية",
   "In the app, Google Play shows its own sheet here.": "في التطبيق، تظهر هنا نافذة Google Play الخاصة به.",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "في التطبيق، يؤدي التكبير إلى رسم المناطق المرسومة ودرجات الضرر في المباني والطرق.",
   "In this edition": "في هذا العدد",
   "in today's brief": "في موجز اليوم",
   "In your language": "بلغتك",
@@ -363,7 +363,7 @@ WWPL10N.add("ar", {
   "Incoming": "تقارير واردة",
   "independent outlets": "وسائل إعلام مستقلة",
   "Internally displaced": "النازحون داخليًا",
-  "Internet outage · last 7 days · Pro": "انقطاع الإنترنت · آخر 7 أيام · Pro",
+  "Internet outage · last 48 hours · Pro": "انقطاع الإنترنت · آخر 48 ساعة · Pro",
   "Internet outages": "انقطاع الإنترنت",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "ادعُ 3 أصدقاء واحصل على شهر من Pro",
@@ -716,6 +716,7 @@ WWPL10N.add("ar", {
   "Source counts, labels and corrections are": "أعداد المصادر والتصنيفات والتصحيحات",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "المصادر",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "تبقى المصادر التي اقترحتها والأخطاء التي أبلغت عنها في قصصها، منسوبة إلى «حساب محذوف» بدلًا من اسمك.",
   "South Lebanon": "جنوب لبنان",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "نُقلت ضربة الجسر الجنوبي من روسيا إلى أوكرانيا، الآن 3 وسائل إعلام",
   "Southern District": "المنطقة الجنوبية",
@@ -921,7 +922,6 @@ WWPL10N.add("ar", {
   "Your countries": "دولك",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "جهازك يطلب تقليل الحركة، لذا أُطفئت الكرة الأرضية ويُعرض الموجز كصحيفة.",
   "Your list is full again. Unfollow another country first.": "قائمتك ممتلئة مجددًا. ألغِ متابعة بلد آخر أولًا.",
-  "Your own alert rules": "قواعد تنبيه خاصة بك",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "تُفتح قائمة المشاركة الخاصة به، فيعمل أي تطبيق لديك. على الكمبيوتر تفتح X وReddit وTelegram وWhatsApp صفحة النشر الخاصة بها وفيها هذا النص والرابط. لا حاجة إلى ربط أي حساب: الصورة تأتي من الرابط نفسه، وهي البطاقة نفسها التي تراها على الهاتف.",
   "Your plan": "خطتك",
   "Your post is live": "نُشر منشورك",
@@ -1651,14 +1651,6 @@ WWPL10N.add("ar", {
    "أزلنا بيانات تسجيل دخولك ودولك وتنبيهاتك. تبقى سجلات الدفع 5 سنوات كما يقتضي القانون الكوري. تأكد من أن $t1 لم يعد يحاسبك."
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "ألغِ خطة $1 أولًا"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "يتجدد في $t1. ألغِه حتى لا تُحاسَب مجددًا."
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "خطة $1 ملغاة بالفعل، فلن تُحاسَب على شيء آخر."
   ],
@@ -1733,7 +1725,19 @@ WWPL10N.add("ar", {
   [
    "^Page (\\d+) of (\\d+)$",
    "الصفحة $1 من $2"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "تنتهي خطة $1 مع حسابك"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "سنلغيها نيابةً عنك، فلن تُحاسَب على تجديد $t1. هل دفعت خلال آخر 7 أيام؟ ما زال بإمكانك طلب استرداد المبلغ."
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "أزلنا بيانات تسجيل دخولك ودولك وتنبيهاتك. تبقى سجلات الدفع 5 سنوات كما يقتضي القانون الكوري. كما أُلغيت خطة $1، فلن تُحاسَب على شيء آخر."
   ]
  ],
- "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"
+ "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ar) body .lyro .lysh{display:inline-block}}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"
 });

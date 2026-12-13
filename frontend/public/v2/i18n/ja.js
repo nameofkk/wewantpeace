@@ -32,11 +32,11 @@ WWPL10N.add("ja", {
   "30 days in the time machine": "タイムマシン30日",
   "30 days of history": "30日分の履歴",
   "30 days of history is part of Pro.": "30日分の履歴はProの機能です。",
+  "48 h · Pro": "48時間 · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5か国、1日20件の通知、30日分の履歴。7日間無料",
   "5 years": "5年",
   "7 days free": "7日間無料",
   "7 days of history": "7日分の履歴",
-  "7 days · Pro": "7日 · Pro",
   "8 or more characters": "8文字以上",
   "90 days in the time machine": "タイムマシン90日",
   "90 days of history": "90日分の履歴",
@@ -234,6 +234,7 @@ WWPL10N.add("ja", {
   "Devices and extras": "デバイスと追加機能",
   "Did the EU agree anything today?": "EUは今日何か合意した？",
   "Disaster": "災害",
+  "Disclaimer": "免責事項",
   "Dismiss": "閉じる",
   "Displaced": "避難民",
   "Displaced people": "避難民",
@@ -286,7 +287,7 @@ WWPL10N.add("ja", {
   "File": "ファイル",
   "Filter": "絞り込み",
   "Finish your account first.": "先にアカウント作成を完了してください。",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "火災",
   "Fires and internet outages are part of Pro.": "火災とネット遮断のレイヤーは Pro の機能です。",
   "Fires and internet outages are part of Pro. Log in first.": "火災とネット遮断のレイヤーは Pro の機能です。先にログインしてください。",
@@ -355,7 +356,6 @@ WWPL10N.add("ja", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "|週連続",
   "In the app, Google Play shows its own sheet here.": "アプリでは、ここにGoogle Playの支払い画面が表示されます。",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "アプリで拡大すると、作成範囲と建物・道路の被害等級が描かれます。",
   "In this edition": "今号の内容",
   "in today's brief": "|件、今日のブリーフィング",
   "In your language": "あなたの言語で",
@@ -363,7 +363,7 @@ WWPL10N.add("ja", {
   "Incoming": "届いた報道",
   "independent outlets": "|社の独立メディア",
   "Internally displaced": "国内避難民",
-  "Internet outage · last 7 days · Pro": "ネット遮断 · 直近7日 · Pro",
+  "Internet outage · last 48 hours · Pro": "ネット遮断 · 直近48時間 · Pro",
   "Internet outages": "ネット遮断",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "友だちを3人招待するとProが1か月",
@@ -716,6 +716,7 @@ WWPL10N.add("ja", {
   "Source counts, labels and corrections are": "情報源数、表示、訂正履歴はすべてのプランで|",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "出典",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "あなたが提案した出典や報告した誤りはその記事に残り、名前の代わりに「削除されたアカウント」と表示されます。",
   "South Lebanon": "レバノン南部",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "南橋への攻撃をロシアからウクライナへ移動、現在メディア3社",
   "Southern District": "南部地区",
@@ -921,7 +922,6 @@ WWPL10N.add("ja", {
   "Your countries": "自分の国",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "端末で「視差効果を減らす」がオンになっているため、地球儀をオフにしてブリーフィングを新聞で表示します。",
   "Your list is full again. Unfollow another country first.": "リストがまたいっぱいです。先に別の国のフォローを外してください。",
-  "Your own alert rules": "自分だけの通知ルール",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "|端末の共有画面が開くので、どのアプリにも送れます。パソコンでは、X、Reddit、Telegram、WhatsAppがこの文とリンクを入力済みの投稿画面を開きます。連携は不要です。画像はリンクから表示され、スマートフォンで見るカードと同じです。",
   "Your plan": "自分のプラン",
   "Your post is live": "投稿しました",
@@ -1635,14 +1635,6 @@ WWPL10N.add("ja", {
    "ログイン情報、国、通知を削除しました。支払いの記録は韓国の法律に従い5年間保管します。$t1からの請求が止まったか確認してください。"
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "先に$1プランを解約してください"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "$t1に更新されます。再び請求されないよう解約してください。"
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "$1プランはすでに解約済みのため、これ以上請求されません。"
   ],
@@ -1717,7 +1709,19 @@ WWPL10N.add("ja", {
   [
    "^Page (\\d+) of (\\d+)$",
    "$1/$2ページ"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "$1プランはアカウントと一緒に終了します"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "私たちが代わりに解約するため、$t1の更新分は請求されません。この7日以内に支払った場合は、返金を申し込めます。"
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "ログイン情報、国、通知を削除しました。支払いの記録は韓国の法律に従い5年間保管します。$1プランも解約したため、これ以上請求されません。"
   ]
  ],
- "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명: 제목 뒤에서 글자 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
 });

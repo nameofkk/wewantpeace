@@ -32,11 +32,11 @@ WWPL10N.add("es", {
   "30 days in the time machine": "30 días de historial",
   "30 days of history": "30 días de historial",
   "30 days of history is part of Pro.": "El historial de 30 días es parte de Pro.",
+  "48 h · Pro": "48 h · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 países, 20 alertas al día, 30 días de historial. 7 días gratis",
   "5 years": "5 años",
   "7 days free": "7 días gratis",
   "7 days of history": "7 días de historial",
-  "7 days · Pro": "7 días · Pro",
   "8 or more characters": "8 caracteres o más",
   "90 days in the time machine": "90 días de historial",
   "90 days of history": "90 días de historial",
@@ -234,6 +234,7 @@ WWPL10N.add("es", {
   "Devices and extras": "Dispositivos y extras",
   "Did the EU agree anything today?": "¿La UE acordó algo hoy?",
   "Disaster": "Desastre",
+  "Disclaimer": "Aviso legal",
   "Dismiss": "Descartar",
   "Displaced": "Desplazados",
   "Displaced people": "Personas desplazadas",
@@ -286,7 +287,7 @@ WWPL10N.add("es", {
   "File": "Archivo",
   "Filter": "Filtrar",
   "Finish your account first.": "Primero termina tu cuenta.",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "Incendios",
   "Fires and internet outages are part of Pro.": "Los incendios y los cortes de internet son parte de Pro.",
   "Fires and internet outages are part of Pro. Log in first.": "Los incendios y los cortes de internet son parte de Pro. Inicia sesión primero.",
@@ -355,7 +356,6 @@ WWPL10N.add("es", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "semanas seguidas",
   "In the app, Google Play shows its own sheet here.": "En la app, aquí aparece la ventana propia de Google Play.",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "En la app, al acercar se dibujan las zonas cartografiadas y el nivel de daños en edificios y carreteras.",
   "In this edition": "En esta edición",
   "in today's brief": "en el resumen de hoy",
   "In your language": "En tu idioma",
@@ -363,7 +363,7 @@ WWPL10N.add("es", {
   "Incoming": "Entrantes",
   "independent outlets": "medios independientes",
   "Internally displaced": "Desplazados internos",
-  "Internet outage · last 7 days · Pro": "Corte de internet · últimos 7 días · Pro",
+  "Internet outage · last 48 hours · Pro": "Corte de internet · últimas 48 horas · Pro",
   "Internet outages": "Cortes de internet",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "Invita a 3 amigos y consigue un mes de Pro",
@@ -716,6 +716,7 @@ WWPL10N.add("es", {
   "Source counts, labels and corrections are": "El recuento de fuentes, las etiquetas y las correcciones son",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Fuentes",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Las fuentes que sugeriste y los errores que reportaste se quedan en sus historias, atribuidos a «una cuenta eliminada» en lugar de a tu nombre.",
   "South Lebanon": "Sur del Líbano",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque al Puente Sur pasado de Rusia a Ucrania, ahora 3 medios",
   "Southern District": "Distrito Sur",
@@ -921,7 +922,6 @@ WWPL10N.add("es", {
   "Your countries": "Tus países",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Tu dispositivo pide menos movimiento, así que el globo está apagado y el resumen se muestra como periódico.",
   "Your list is full again. Unfollow another country first.": "Tu lista vuelve a estar llena. Primero deja de seguir otro país.",
-  "Your own alert rules": "Tus propias reglas de alerta",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "se abre su propio menú para compartir, así que sirve cualquier app que tengas. En el ordenador, X, Reddit, Telegram y WhatsApp abren su propia página de publicación con este texto y el enlace ya escritos. No hay nada que conectar: la imagen sale del propio enlace, la misma tarjeta que ves en el teléfono.",
   "Your plan": "Tu plan",
   "Your post is live": "Tu publicación está en línea",
@@ -1671,14 +1671,6 @@ WWPL10N.add("es", {
    "Borramos tu acceso, tus países y tus alertas. Los registros de pago se guardan 5 años, como exige la ley coreana. Comprueba que $t1 ya no te cobre."
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "Primero cancela tu plan $1"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "Se renueva el $t1. Cancélalo para que no te vuelvan a cobrar."
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "Tu plan $1 ya está cancelado, así que no se cobrará nada más."
   ],
@@ -1753,7 +1745,19 @@ WWPL10N.add("es", {
   [
    "^Page (\\d+) of (\\d+)$",
    "Página $1 de $2"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "Tu plan $1 termina con tu cuenta"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "Lo cancelamos por ti, así que la renovación del $t1 no se cobra. ¿Pagaste en los últimos 7 días? Aún puedes pedir un reembolso."
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "Borramos tu acceso, tus países y tus alertas. Los registros de pago se guardan 5 años, como exige la ley coreana. Tu plan $1 también quedó cancelado, así que no se cobrará nada más."
   ]
  ],
- "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"
+ "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(es) body .lyro .lysh{display:inline-block}}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"
 });

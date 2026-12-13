@@ -31,11 +31,11 @@ WWPL10N.add("ko", {
   "30 days in the time machine": "타임머신 30일",
   "30 days of history": "30일 기록",
   "30 days of history is part of Pro.": "30일 기록은 Pro 기능입니다.",
+  "48 h · Pro": "48시간 · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "나라 5곳, 하루 알림 20건, 30일 기록. 7일 무료",
   "5 years": "5년",
   "7 days free": "7일 무료",
   "7 days of history": "7일 기록",
-  "7 days · Pro": "7일 · Pro",
   "8 or more characters": "8자 이상",
   "90 days in the time machine": "타임머신 90일",
   "90 days of history": "90일 기록",
@@ -233,6 +233,7 @@ WWPL10N.add("ko", {
   "Devices and extras": "기기와 부가 기능",
   "Did the EU agree anything today?": "EU가 오늘 뭐 합의했어?",
   "Disaster": "재난",
+  "Disclaimer": "면책 고지",
   "Dismiss": "닫기",
   "Displaced": "피란민",
   "Displaced people": "피란민",
@@ -285,7 +286,7 @@ WWPL10N.add("ko", {
   "File": "파일",
   "Filter": "걸러 보기",
   "Finish your account first.": "먼저 계정 만들기를 마치세요.",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "화재",
   "Fires and internet outages are part of Pro.": "화재·인터넷 끊김 레이어는 Pro 기능입니다.",
   "Fires and internet outages are part of Pro. Log in first.": "화재·인터넷 끊김 레이어는 Pro 기능입니다. 먼저 로그인하세요.",
@@ -354,7 +355,6 @@ WWPL10N.add("ko", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "|주 연속",
   "In the app, Google Play shows its own sheet here.": "앱에서는 여기에 Google Play 결제 화면이 뜹니다.",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "앱에서 확대하면 작성 구역과 건물·도로의 피해 등급이 그려집니다.",
   "In this edition": "이번 호",
   "in today's brief": "|건, 오늘의 브리핑",
   "In your language": "내 언어로",
@@ -362,7 +362,7 @@ WWPL10N.add("ko", {
   "Incoming": "들어오는 보도",
   "independent outlets": "|곳",
   "Internally displaced": "국내 실향민",
-  "Internet outage · last 7 days · Pro": "인터넷 끊김 · 최근 7일 · Pro",
+  "Internet outage · last 48 hours · Pro": "인터넷 끊김 · 최근 48시간 · Pro",
   "Internet outages": "인터넷 끊김",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "친구 3명 초대, Pro 한 달",
@@ -715,6 +715,7 @@ WWPL10N.add("ko", {
   "Source counts, labels and corrections are": "모든 플랜에서 출처 수, 표시, 정정 기록은",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "출처",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "제안한 출처와 신고한 오류는 해당 소식에 그대로 남고, 이름 대신 \"탈퇴한 계정\"으로 표시됩니다.",
   "South Lebanon": "레바논 남부",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "남부 다리 공격을 러시아에서 우크라이나로 옮김, 이제 매체 3곳",
   "Southern District": "남부 지구",
@@ -920,7 +921,6 @@ WWPL10N.add("ko", {
   "Your countries": "내 나라",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "기기에 '동작 줄이기'가 켜져 있어 지구본을 끄고 브리핑을 신문으로 보여 드립니다.",
   "Your list is full again. Unfollow another country first.": "목록이 다시 꽉 찼습니다. 먼저 다른 나라를 팔로우 취소하세요.",
-  "Your own alert rules": "나만의 알림 규칙",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "기기의 공유 화면이 열려서 가진 앱 어디로든 보낼 수 있습니다. 컴퓨터에서는 X, 레딧, 텔레그램, 왓츠앱이 이 글과 링크를 채운 글쓰기 화면을 엽니다. 따로 연결할 것은 없습니다. 그림은 링크에서 나오고, 휴대폰에서 보는 카드와 같습니다.",
   "Your plan": "내 플랜",
   "Your post is live": "글이 올라갔습니다",
@@ -1634,14 +1634,6 @@ WWPL10N.add("ko", {
    "로그인 정보, 나라, 알림을 지웠습니다. 결제 기록은 한국 법에 따라 5년간 보관합니다. $t1에서 더 이상 결제되지 않는지 확인하세요."
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "먼저 $1 플랜을 해지하세요"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "$t1에 갱신됩니다. 다시 결제되지 않도록 해지하세요."
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "$1 플랜은 이미 해지되어 더 결제되지 않습니다."
   ],
@@ -1716,6 +1708,18 @@ WWPL10N.add("ko", {
   [
    "^Page (\\d+) of (\\d+)$",
    "$1/$2쪽"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "$1 플랜은 계정과 함께 끝납니다"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "저희가 대신 해지하므로 $t1 갱신 때 결제되지 않습니다. 최근 7일 안에 결제했다면 환불을 요청할 수 있습니다."
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "로그인 정보, 나라, 알림을 지웠습니다. 결제 기록은 한국 법에 따라 5년간 보관합니다. $1 플랜도 해지되어 더 결제되지 않습니다."
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}"

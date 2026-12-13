@@ -32,11 +32,11 @@ WWPL10N.add("id", {
   "30 days in the time machine": "30 hari di mesin waktu",
   "30 days of history": "Riwayat 30 hari",
   "30 days of history is part of Pro.": "Riwayat 30 hari termasuk dalam Pro.",
+  "48 h · Pro": "48 jam · Pro",
   "5 countries, 20 alerts a day, 30 days of history. 7 days free": "5 negara, 20 peringatan sehari, riwayat 30 hari. Gratis 7 hari",
   "5 years": "5 tahun",
   "7 days free": "Gratis 7 hari",
   "7 days of history": "Riwayat 7 hari",
-  "7 days · Pro": "7 hari · Pro",
   "8 or more characters": "8 karakter atau lebih",
   "90 days in the time machine": "90 hari di mesin waktu",
   "90 days of history": "Riwayat 90 hari",
@@ -234,6 +234,7 @@ WWPL10N.add("id", {
   "Devices and extras": "Perangkat dan tambahan",
   "Did the EU agree anything today?": "Apakah UE menyepakati sesuatu hari ini?",
   "Disaster": "Bencana",
+  "Disclaimer": "Penafian",
   "Dismiss": "Tutup",
   "Displaced": "Pengungsi",
   "Displaced people": "Pengungsi",
@@ -286,7 +287,7 @@ WWPL10N.add("id", {
   "File": "Berkas",
   "Filter": "Saring",
   "Finish your account first.": "Selesaikan akun Anda dulu.",
-  "Fire data: NASA FIRMS (MODIS)": "Fire data: NASA FIRMS (MODIS)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "Kebakaran",
   "Fires and internet outages are part of Pro.": "Kebakaran dan gangguan internet termasuk fitur Pro.",
   "Fires and internet outages are part of Pro. Log in first.": "Kebakaran dan gangguan internet termasuk fitur Pro. Masuk dulu.",
@@ -355,7 +356,6 @@ WWPL10N.add("id", {
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "in a row": "minggu berturut-turut",
   "In the app, Google Play shows its own sheet here.": "Di aplikasi, Google Play menampilkan lembarnya sendiri di sini.",
-  "In the app, zooming in draws the mapped areas and the graded damage to buildings and roads.": "Di aplikasi, memperbesar peta akan menggambar area yang dipetakan dan tingkat kerusakan bangunan serta jalan.",
   "In this edition": "Di edisi ini",
   "in today's brief": "di ringkasan hari ini",
   "In your language": "Dalam bahasa Anda",
@@ -363,7 +363,7 @@ WWPL10N.add("id", {
   "Incoming": "Masuk",
   "independent outlets": "media independen",
   "Internally displaced": "Pengungsi internal",
-  "Internet outage · last 7 days · Pro": "Gangguan internet · 7 hari terakhir · Pro",
+  "Internet outage · last 48 hours · Pro": "Gangguan internet · 48 jam terakhir · Pro",
   "Internet outages": "Gangguan internet",
   "Internet outages: IODA, Georgia Tech": "Internet outages: IODA, Georgia Tech",
   "Invite 3 friends, get a month of Pro": "Undang 3 teman, dapatkan sebulan Pro",
@@ -716,6 +716,7 @@ WWPL10N.add("id", {
   "Source counts, labels and corrections are": "Jumlah sumber, label, dan koreksi",
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Sumber",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Sumber yang Anda usulkan dan kesalahan yang Anda laporkan tetap ada di beritanya, atas nama \"akun yang dihapus\", bukan nama Anda.",
   "South Lebanon": "Lebanon Selatan",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Serangan Jembatan Selatan dipindahkan dari Rusia ke Ukraina, kini 3 media",
   "Southern District": "Distrik Selatan",
@@ -921,7 +922,6 @@ WWPL10N.add("id", {
   "Your countries": "Negara Anda",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Perangkat Anda meminta gerakan dikurangi, jadi globe dimatikan dan ringkasan ditampilkan sebagai koran.",
   "Your list is full again. Unfollow another country first.": "Daftar Anda penuh lagi. Berhenti ikuti negara lain dulu.",
-  "Your own alert rules": "Aturan peringatan sendiri",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "lembar bagikan bawaannya terbuka, jadi aplikasi apa pun yang Anda punya bisa dipakai. Di komputer, X, Reddit, Telegram, dan WhatsApp membuka halaman posting mereka dengan teks dan tautan ini sudah terisi. Tidak ada yang perlu dihubungkan: gambarnya berasal dari tautan itu sendiri, kartu yang sama dengan yang Anda lihat di ponsel.",
   "Your plan": "Paket Anda",
   "Your post is live": "Posting Anda sudah tayang",
@@ -1635,14 +1635,6 @@ WWPL10N.add("id", {
    "Kami menghapus info masuk, negara, dan peringatan Anda. Catatan pembayaran disimpan 5 tahun sesuai hukum Korea. Pastikan $t1 tidak lagi menagih Anda."
   ],
   [
-   "^Cancel your (Pro\\+?) plan first$",
-   "Batalkan paket $1 Anda dulu"
-  ],
-  [
-   "^It renews on (.+)\\. Cancel it so you aren't charged again\\.$",
-   "Diperpanjang pada $t1. Batalkan agar tidak ditagih lagi."
-  ],
-  [
    "^Your (Pro\\+?) plan is already cancelled, so nothing more is charged\\.$",
    "Paket $1 Anda sudah dibatalkan, jadi tidak ada tagihan lagi."
   ],
@@ -1717,7 +1709,19 @@ WWPL10N.add("id", {
   [
    "^Page (\\d+) of (\\d+)$",
    "Halaman $1 dari $2"
+  ],
+  [
+   "^Your (Pro\\+?) plan ends with your account$",
+   "Paket $1 Anda berakhir bersama akun"
+  ],
+  [
+   "^We cancel it for you, so the (.+) renewal isn't charged\\. Paid in the last 7 days\\? You can still ask for a refund\\.$",
+   "Kami membatalkannya untuk Anda, jadi perpanjangan $t1 tidak ditagih. Membayar dalam 7 hari terakhir? Anda masih bisa meminta pengembalian dana."
+  ],
+  [
+   "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
+   "Kami menghapus info masuk, negara, dan peringatan Anda. Catatan pembayaran disimpan 5 tahun sesuai hukum Korea. Paket $1 Anda juga dibatalkan, jadi tidak ada tagihan lagi."
   ]
  ],
- "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
+ "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
 });
