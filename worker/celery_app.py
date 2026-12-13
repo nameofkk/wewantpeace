@@ -159,6 +159,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="*/15"),  # 매 15분: 다이제스트 버퍼 플러시
         "options": {"queue": "process"},
     },
+    "send-quiet-summaries": {
+        "task": "worker.tasks.send_quiet_summaries",
+        "schedule": crontab(minute="2,17,32,47"),  # 15분마다: 조용한 시간이 끝난 사람에게 요약 1건
+        "options": {"queue": "process"},
+    },
     "push-live-activities": {
         "task": "worker.tasks.push_live_activities",
         "schedule": crontab(minute="2-59/5"),  # 5분마다(+2분): 다이내믹 아일랜드. APNS_* 없으면 바로 끝남

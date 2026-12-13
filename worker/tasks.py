@@ -1821,6 +1821,30 @@ def flush_alert_digests(self):
 
 
 @app.task(
+    name="worker.tasks.send_quiet_summaries",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def send_quiet_summaries(self):
+    """조용한 시간이 끝난 사람에게 그동안 걸러진 알림을 요약 1건으로 보낸다 (15분마다)."""
+
+    async def _run():
+        from worker.push.push_service import send_quiet_summaries as _send
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _send(db=db, redis=get_redis())
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("send_quiet_summaries 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
     name="worker.tasks.push_live_activities",
     queue="process",
     bind=True,

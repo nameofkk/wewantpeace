@@ -56,6 +56,12 @@ _COOLDOWN_KEY_PREFIX = "push:cooldown:"
 # ── Alert Digest Buffer: 개별 즉시 발송 → 유저별 요약 묶음 발송 ──────────────
 DIGEST_BUFFER_KEY_PREFIX = "alert:digest:"
 DIGEST_BUFFER_TTL = 7200  # 버퍼 최대 보존 2시간 (미수신 방지)
+# 같은 소식 두 번 금지(화면 약속 "never the same event twice"). 묶음은 7일 뒤 정리되므로 7일 동안 기억한다
+ALERT_DEDUP_TTL = 7 * 86400
+# 조용한 시간에 못 보낸 알림: 끝나는 시각에 요약 1건(화면 약속 "you get one summary at 07:00")
+QUIET_MISSED_PREFIX = "quiet:missed:"
+QUIET_MISSED_TTL = 36 * 3600
+QUIET_SUMMARY_MAX_LINES = 3
 DIGEST_MAX_DISPLAY = 3  # 요약에 표시할 최대 이벤트 건수
 
 # ── Spike Push Count: FREE 유저 spike 알림 횟수 추적 (Pro 전환 프롬프트) ──
@@ -1060,8 +1066,12 @@ async def _queue_digest_for_users(
     kscore: float,
     lane: str,
     redis,
+    verified: bool = False,
 ) -> int:
-    """각 사용자 다이제스트 버퍼에 알림 큐잉. 반환: 큐잉된 사용자 수."""
+    """각 사용자 다이제스트 버퍼에 알림 큐잉. 반환: 큐잉된 사용자 수.
+
+    verified: 확인된 소식인지. 아니면 알림 줄에 "미확인"을 붙인다(화면 약속: 빠른 알림은 Unconfirmed 표시).
+    """
     queued = 0
     for ti in token_infos:
         uid = str(ti.user_id)
@@ -1074,6 +1084,7 @@ async def _queue_digest_for_users(
             "severity": severity,
             "kscore": kscore,
             "lane": lane,
+            "verified": bool(verified),
             "ts": int(_time.time()),
             "log_id": str(log_id) if log_id else None,
             "platform": ti.platform,
@@ -1086,6 +1097,16 @@ async def _queue_digest_for_users(
         await redis.expire(key, DIGEST_BUFFER_TTL)
         queued += 1
     return queued
+
+
+def _unconfirmed_mark(it: dict, lang: str) -> str:
+    """확인되지 않은 소식 줄 끝에 붙이는 표시. 예전 버퍼 항목(verified 없음)은 레인으로 판단."""
+    verified = it.get("verified")
+    if verified is None:
+        verified = it.get("lane") == "verified"
+    if verified:
+        return ""
+    return " (미확인)" if lang == "ko" else " (Unconfirmed)"
 
 
 async def flush_alert_digests(db: AsyncSession, redis) -> dict:
@@ -1163,7 +1184,7 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
         # 요약 메시지 구성
         if lang == "ko":
             title = "🚨 위기 알림" if count == 1 else f"🚨 위기 알림 {count}건"
-            lines = [f"· {it['title_ko']}" for it in items[:DIGEST_MAX_DISPLAY]]
+            lines = [f"· {it['title_ko']}{_unconfirmed_mark(it, 'ko')}" for it in items[:DIGEST_MAX_DISPLAY]]
             if count > DIGEST_MAX_DISPLAY:
                 lines.append(f"외 {count - DIGEST_MAX_DISPLAY}건 더...")
             ctx_str = generate_alert_context(
@@ -1174,7 +1195,7 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
             ) if top.get("country_code") else "최근 위기 상황 요약"
         else:
             title = "🚨 Crisis Alert" if count == 1 else f"🚨 {count} Crisis Alerts"
-            lines = [f"· {it['title']}" for it in items[:DIGEST_MAX_DISPLAY]]
+            lines = [f"· {it['title']}{_unconfirmed_mark(it, 'en')}" for it in items[:DIGEST_MAX_DISPLAY]]
             if count > DIGEST_MAX_DISPLAY:
                 lines.append(f"+{count - DIGEST_MAX_DISPLAY} more...")
             ctx_str = generate_alert_context(
@@ -1247,6 +1268,119 @@ async def flush_alert_digests(db: AsyncSession, redis) -> dict:
     return {"status": "ok", "flushed_users": flushed_users, "sent": total_sent}
 
 
+# ── 조용한 시간 요약 (12/13) ─────────────────────────────────────────────
+# 화면 약속: "Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00."
+# 조용한 시간에 걸러진(dnd) 알림을 사람마다 Redis 에 모았다가, 그 사람의 조용한 시간이 끝나면 요약 1건으로 보낸다.
+# 아이폰 '예약 요약'과 같은 방식(급하지 않은 알림을 모아 두었다가 정한 시각에 한 번에).
+
+async def _queue_quiet_missed(suppressed: list["_SuppressedInfo"], cluster_id: str, title: str,
+                              title_ko: Optional[str], verified: bool, redis) -> int:
+    n = 0
+    for s in suppressed:
+        if s.reason != "dnd":
+            continue
+        key = f"{QUIET_MISSED_PREFIX}{s.user_id}"
+        await redis.rpush(key, json.dumps({
+            "cluster_id": cluster_id, "title": title, "title_ko": title_ko or title,
+            "verified": bool(verified), "ts": int(_time.time()),
+        }))
+        await redis.expire(key, QUIET_MISSED_TTL)
+        n += 1
+    return n
+
+
+def quiet_summary_text(items: list[dict], lang: str) -> tuple[str, str]:
+    """(제목, 본문). 같은 소식은 한 번, 최대 3줄 + 나머지 개수. 점수 없음."""
+    n = len(items)
+    if lang == "ko":
+        title = f"조용한 시간 동안 소식 {n}건"
+        lines = [f"· {it.get('title_ko') or it.get('title')}{_unconfirmed_mark(it, 'ko')}"
+                 for it in items[:QUIET_SUMMARY_MAX_LINES]]
+        if n > QUIET_SUMMARY_MAX_LINES:
+            lines.append(f"외 {n - QUIET_SUMMARY_MAX_LINES}건")
+    else:
+        title = "1 update during quiet hours" if n == 1 else f"{n} updates during quiet hours"
+        lines = [f"· {it.get('title')}{_unconfirmed_mark(it, 'en')}" for it in items[:QUIET_SUMMARY_MAX_LINES]]
+        if n > QUIET_SUMMARY_MAX_LINES:
+            lines.append(f"+{n - QUIET_SUMMARY_MAX_LINES} more")
+    return title, "\n".join(lines)
+
+
+async def send_quiet_summaries(db: AsyncSession, redis, now_utc: Optional[datetime] = None) -> dict:
+    """조용한 시간이 끝난 사람에게 모아 둔 알림을 요약 1건으로 보낸다. 15분마다(beat)."""
+    now_utc = now_utc or datetime.now(timezone.utc)
+    keys: list[str] = []
+    async for key in redis.scan_iter(f"{QUIET_MISSED_PREFIX}*"):
+        keys.append(key.decode() if isinstance(key, bytes) else key)
+    sent = waiting = 0
+    for key in keys:
+        try:
+            uid = _uuid.UUID(key.removeprefix(QUIET_MISSED_PREFIX))
+        except ValueError:
+            await redis.delete(key)
+            continue
+        pref = (await db.execute(
+            select(UserPreference.quiet_hours_start, UserPreference.quiet_hours_end,
+                   UserPreference.timezone, UserPreference.language).where(UserPreference.user_id == uid)
+        )).first()
+        if pref is None:
+            await redis.delete(key)
+            continue
+        qh_start, qh_end, tz_name, language = pref
+        if qh_start is not None and qh_end is not None:
+            try:
+                local = now_utc.astimezone(ZoneInfo(tz_name or "Asia/Seoul")).time()
+            except (ZoneInfoNotFoundError, ValueError):
+                local = now_utc.time()
+            if _is_in_quiet_hours(local, qh_start, qh_end):
+                waiting += 1
+                continue  # 아직 조용한 시간
+        raw = await redis.lrange(key, 0, -1)
+        await redis.delete(key)
+        items: list[dict] = []
+        seen: set[str] = set()
+        for r in raw:
+            try:
+                it = json.loads(r)
+            except Exception:
+                continue
+            cid = it.get("cluster_id") or ""
+            if cid in seen:
+                # 같은 소식이 확인 전·후로 두 번 걸렸으면 확인된 쪽으로 합친다
+                if it.get("verified"):
+                    for prev in items:
+                        if prev.get("cluster_id") == cid:
+                            prev["verified"] = True
+                continue
+            seen.add(cid)
+            items.append(it)
+        if not items:
+            continue
+        token = (await db.execute(
+            select(UserPushToken).where(UserPushToken.user_id == uid, UserPushToken.status == "active")
+            .order_by(UserPushToken.last_seen_at.desc()).limit(1)
+        )).scalar_one_or_none()
+        if token is None:
+            continue
+        lang = "ko" if (language or "ko") == "ko" else "en"
+        title, body = quiet_summary_text(items, lang)
+        info = _TokenInfo(token.fcm_token, token.platform or "web", uid, language=lang, tz_name=tz_name or "")
+        try:
+            n, invalid, _failures = _split_and_send(
+                token_infos=[info], title=title, body=body,
+                data={"type": "quiet_summary", "count": str(len(items)),
+                      "cluster_ids": ",".join(it.get("cluster_id", "") for it in items[:5])},
+                collapse_key=f"quiet:{uid}",
+            )
+            sent += n
+            if invalid:
+                await cleanup_invalid_tokens(invalid, db)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("조용한 시간 요약 발송 실패 user=%s: %s", uid, e)
+    logger.info("조용한 시간 요약: sent=%d, waiting=%d", sent, waiting)
+    return {"status": "ok", "sent": sent, "waiting": waiting}
+
+
 # ── 메인 발송 함수 (v7: KScore 기반 알림 모델) ────────────────────────────
 
 _VERIFIED_COOLDOWN_KEY_PREFIX = "push:verified_cooldown:"
@@ -1274,7 +1408,7 @@ async def send_alert(
       - verified: Pro/Pro+ 구독자에게 신뢰 알림
       - combined: fast+verified 동시 충족 → 1건만 발송
 
-    1. Redis 중복방지 (클러스터 단위, 72h TTL)
+    1. Redis 중복방지 (클러스터 단위, 7일 TTL: 묶음이 정리되는 7일보다 짧으면 같은 소식이 다시 갈 수 있다)
     2. Critical 바이패스 (sev>=80 AND Pro/Pro+)
     3. 놓친 알림 카운터 (Free 상한 초과 시)
     """
@@ -1352,19 +1486,9 @@ async def send_alert(
             target_v.tokens, cluster_id, spike_event_id, "verified", collapse_key, db,
         )
 
-        _title_en = f"⚠️ {cluster_title}"
-        _title_ko = f"⚠️ {cluster_title_ko or cluster_title}"
-        # combined 모드: 속보 + 신뢰 동시 충족 표시
-        if alert_kind == "combined":
-            _vbody_ko = f"심각도 {severity} · KScore {kscore:.1f} · 속보 + 신뢰 알림"
-            _vbody_en = f"Severity {severity} · KScore {kscore:.1f} · Fast + Verified"
-        else:
-            _vbody_ko = f"심각도 {severity} · KScore {kscore:.1f} · 신뢰 알림"
-            _vbody_en = f"Severity {severity} · KScore {kscore:.1f} · Verified Alert"
-        # 시그널 교차검증 정보 추가
-        if signal_corroboration_count > 0:
-            _vbody_ko += f"\n🛡️ 신뢰 확인 + 시그널 {signal_corroboration_count}건 교차검증"
-            _vbody_en += f"\n🛡️ Verified + {signal_corroboration_count} signal(s) corroborated"
+        # 알림 글자는 flush_alert_digests 가 만든다(제목 줄 + 관점 한 줄). 0~100 점수·KScore 는 넣지 않는다(12/13 점수 숨김).
+        # 조용한 시간이라 못 보낸 사람은 끝나는 시각에 요약 1건으로 받는다(send_quiet_summaries)
+        await _queue_quiet_missed(target_v.suppressed, cluster_id, cluster_title, cluster_title_ko, True, redis)
         # 즉시 FCM 발송 대신 다이제스트 버퍼에 큐잉 (15분 주기 flush)
         sent_verified = await _queue_digest_for_users(
             token_infos=target_v.tokens,
@@ -1377,13 +1501,14 @@ async def send_alert(
             kscore=kscore,
             lane="verified",
             redis=redis,
+            verified=True,
         )
         logger.info("digest 큐잉 (verified): %d명, cluster=%s", sent_verified, cluster_id)
         # 일일 카운터는 _check_and_increment_daily에서 이미 atomic하게 증가됨
         verified_user_ids = {t.user_id for t in target_v.tokens}
 
         # Redis 중복방지 설정
-        await redis.setex(f"alert:verified:{cluster_id}", 259200, "1")  # 72h
+        await redis.setex(f"alert:verified:{cluster_id}", ALERT_DEDUP_TTL, "1")
 
     # ── Fast 레인 (combined 또는 fast) ──
     if alert_kind in ("fast", "combined"):
@@ -1413,15 +1538,8 @@ async def send_alert(
             target_f.tokens, cluster_id, spike_event_id, "fast", collapse_key, db,
         )
 
-        _title_en_f = f"🚨 {cluster_title}"
-        _title_ko_f = f"🚨 {cluster_title_ko or cluster_title}"
-        if alert_kind == "fast" and not is_verified:
-            _body_ko_f = f"심각도 {severity} · 속보 알림\n⏳ 추후 신뢰 인증 가능"
-            _body_en_f = f"Severity {severity} · Fast Alert\n⏳ May be verified later"
-        else:
-            _body_ko_f = f"심각도 {severity} · 속보 알림"
-            _body_en_f = f"Severity {severity} · Fast Alert"
-
+        # 확인 전 소식은 알림 줄에 "미확인"이 붙는다(flush_alert_digests). 점수는 넣지 않는다.
+        await _queue_quiet_missed(target_f.suppressed, cluster_id, cluster_title, cluster_title_ko, is_verified, redis)
         # 즉시 FCM 발송 대신 다이제스트 버퍼에 큐잉 (15분 주기 flush)
         sent_fast = await _queue_digest_for_users(
             token_infos=target_f.tokens,
@@ -1434,12 +1552,13 @@ async def send_alert(
             kscore=kscore,
             lane="fast",
             redis=redis,
+            verified=is_verified,
         )
         logger.info("digest 큐잉 (fast): %d명, cluster=%s", sent_fast, cluster_id)
         # 일일 카운터는 _check_and_increment_daily에서 이미 atomic하게 증가됨
 
         # Redis 중복방지 설정
-        await redis.setex(f"alert:fast:{cluster_id}", 259200, "1")  # 72h
+        await redis.setex(f"alert:fast:{cluster_id}", ALERT_DEDUP_TTL, "1")
 
     return {
         "status": "queued",
