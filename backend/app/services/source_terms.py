@@ -192,6 +192,20 @@ def owner_key(url: str | None) -> str | None:
     return None
 
 
+def ai_training_banned(*urls: str | None) -> bool:
+    """주소 중 하나라도 'AI 학습 사용 금지' 출처(ai_training_allowed=False)면 True.
+
+    이런 출처의 글은 입력을 학습·제품 개선에 쓸 수 있는 무료 AI(Gemini 무료 등급 등)와
+    비공식 구글 번역에 보내지 않고, 유료 Claude API 로만 분류·번역한다(worker/ai_source_policy.py).
+    피드 주소와 기사 주소를 같이 넘기면 GDELT 처럼 다른 채널로 들어온 같은 출처 기사도 잡힌다.
+    """
+    for url in urls:
+        t = terms_for_url(url)
+        if t is not None and not t.ai_training_allowed:
+            return True
+    return False
+
+
 def apply_collect_rules(feed_url: str | None, title: str, text: str) -> str:
     """수집기가 raw_text 를 저장하기 전에 출처 조건을 적용한다.
 

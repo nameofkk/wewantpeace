@@ -38,14 +38,20 @@ async def _dispatch_with_ai_prefetch(raw_events) -> int:
     """
     from worker.processor.normalizer import prefetch_ai_classification, AI_PREFETCH_CHUNK
 
+    from worker.ai_source_policy import is_restricted
+
     evs = [e for e in raw_events if getattr(e, "id", None)]
     for start in range(0, len(evs), AI_PREFETCH_CHUNK):
         chunk = evs[start:start + AI_PREFETCH_CHUNK]
-        items = [(e.raw_text, _ai_source_title(e.source_type, e.raw_metadata))
-                 for e in chunk if _needs_ai(e.source_type, e.raw_metadata)]
-        if items:
+        # AI 학습 금지 출처(RFE/RL 등) 기사는 따로 묶어 Claude 로만 분류한다 (worker/ai_source_policy.py)
+        for paid_only in (False, True):
+            items = [(e.raw_text, _ai_source_title(e.source_type, e.raw_metadata))
+                     for e in chunk if _needs_ai(e.source_type, e.raw_metadata)
+                     and is_restricted(e.raw_metadata) == paid_only]
+            if not items:
+                continue
             try:
-                await asyncio.to_thread(prefetch_ai_classification, items)
+                await asyncio.to_thread(prefetch_ai_classification, items, ai_paid_only=paid_only)
             except Exception as e:
                 logger.warning("AI 묶음 분류 실패 — 단건 처리로 진행: %s", e)
         for e in chunk:
@@ -934,6 +940,7 @@ def process_raw_event(self, raw_event_id: str):
 
                 # 2. 소스 tier 조회
                 tier = "C"
+                feed_url = None
                 if raw_event.source_channel_id:
                     ch_res = await db.execute(
                         select(SourceChannel).where(
@@ -943,6 +950,7 @@ def process_raw_event(self, raw_event_id: str):
                     ch = ch_res.scalar_one_or_none()
                     if ch:
                         tier = ch.tier
+                        feed_url = ch.feed_url
                 elif (raw_event.source_type == "api"
                       and raw_event.raw_metadata
                       and raw_event.raw_metadata.get("source_tier")):
@@ -987,6 +995,10 @@ def process_raw_event(self, raw_event_id: str):
                                 published_at = None
 
                 image_url = (raw_event.raw_metadata or {}).get("image_url") if raw_event.raw_metadata else None
+                # AI 학습 금지 출처(RFE/RL 등)면 번역·분류·이슈 제목을 Claude 로만 (worker/ai_source_policy.py)
+                from worker.ai_source_policy import is_restricted
+                from worker.ai_config import paid_ai_only
+                ai_paid = is_restricted(raw_event.raw_metadata, feed_url)
 
                 # API 소스의 구조화 데이터: GDELT/ACLED는 이미 topic/severity/geo가 있으므로 GPT 스킵
                 structured_meta = raw_event.raw_metadata or {}
@@ -1022,9 +1034,9 @@ def process_raw_event(self, raw_event_id: str):
                     s_geohash = _make_geohash(s_lat, s_lon)
                     s_confidence = _calculate_confidence(tier, s_severity)
                     s_dedup = _make_dedup_key(raw_event.raw_text)
-                    s_title_ko = _translate_to_korean(s_title)
-
-                    s_body_ko = _translate_to_korean(raw_event.raw_text[:500])
+                    with paid_ai_only(ai_paid):
+                        s_title_ko = _translate_to_korean(s_title)
+                        s_body_ko = _translate_to_korean(raw_event.raw_text[:500])
                     from worker.processor.normalizer import _classify_sub_topic
                     s_sub_topic = _classify_sub_topic(
                         (s_title + " " + raw_event.raw_text[:500]), s_topic,
@@ -1061,6 +1073,7 @@ def process_raw_event(self, raw_event_id: str):
                         source_title=rss_title,
                         published_at=published_at,
                         image_url=image_url,
+                        ai_paid_only=ai_paid,
                     )
 
                 # 3-1. 관련성 필터: topic=unknown & 지리정보 없으면 버림
@@ -1123,7 +1136,8 @@ def process_raw_event(self, raw_event_id: str):
                 _is_verified = False
                 _live_cc = None
                 if not is_dup:
-                    cluster, just_verified = await assign_cluster(ne, db)
+                    with paid_ai_only(ai_paid):
+                        cluster, just_verified = await assign_cluster(ne, db)
                     if cluster is not None:
                         cluster_id = str(cluster.id)
 
@@ -1587,10 +1601,14 @@ def reprocess_orphans(self):
                         break
                     logger.info("오펀 이벤트 %d개 배치 처리 시작 (batch %d/%d)", len(orphans), batch_num + 1, MAX_BATCHES)
 
+                    from worker.ai_source_policy import restricted_raw_ids
+                    from worker.ai_config import paid_ai_only
+                    restricted = await restricted_raw_ids(db, [ev.raw_event_id for ev in orphans])
                     for ev in orphans:
                         seen_ids.add(ev.id)
                         try:
-                            cluster, _ = await assign_cluster(ev, db)
+                            with paid_ai_only(ev.raw_event_id in restricted):
+                                cluster, _ = await assign_cluster(ev, db)
                             if cluster:
                                 reassigned += 1
                             else:

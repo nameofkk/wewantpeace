@@ -2136,6 +2136,10 @@ def _google_translate(text: str, source: str, target: str) -> Optional[str]:
     원문으로 나갔다. 같은 서버에서 gtx 엔드포인트는 정상 응답해서 이걸 1순위로 쓴다.
     """
     import httpx
+    from worker.ai_config import paid_ai_only_active
+    if paid_ai_only_active():
+        # AI 학습 금지 출처(RFE/RL 등)의 글은 비공식 무료 번역으로 보내지 않는다 → 호출부가 Claude 로 넘긴다
+        return None
     try:
         _translate_pace()
         resp = httpx.get(_GTX_URL, params={"client": "gtx", "sl": source, "tl": target, "dt": "t", "q": text},
@@ -2997,13 +3001,21 @@ def _ai_cls_cache_put(title: str, body: str, result) -> None:
         pass
 
 
-def prefetch_ai_classification(items: list[tuple[str, Optional[str]]]) -> int:
+def prefetch_ai_classification(items: list[tuple[str, Optional[str]]], ai_paid_only: bool = False) -> int:
     """[(raw_text, source_title), ...]를 AI_PREFETCH_CHUNK 건씩 묶어 분류해 캐시에 넣는다.
 
     노이즈·이미 캐시된 기사는 건너뛴다. 묶음 호출이 실패하면 아무것도 넣지 않고
     끝낸다 — 그 기사들은 process_raw_event 에서 예전처럼 단건 호출/키워드 폴백을 탄다.
+    ai_paid_only: AI 학습 금지 출처(RFE/RL 등) 기사 묶음. 번역·분류를 Claude 로만 한다(worker/ai_source_policy.py).
     Returns: 캐시에 넣은 건수.
     """
+    from worker.ai_config import paid_ai_only, paid_ai_only_active
+    if ai_paid_only and not paid_ai_only_active():
+        from worker.claude_client import claude_ready
+        if not items or not claude_ready():
+            return 0  # Claude 를 못 쓰면 미리 분류하지 않는다 (무료 Gemini 를 기다릴 이유도 없음)
+        with paid_ai_only(True):
+            return prefetch_ai_classification(items)
     if not items or not _ai_available():
         return 0
     todo: list[tuple[str, str]] = []
@@ -3067,13 +3079,21 @@ def normalize(
     source_title: Optional[str] = None,
     published_at: Optional[datetime] = None,
     image_url: Optional[str] = None,
+    ai_paid_only: bool = False,
 ) -> NormalizeResult:
     """
     RawEvent 텍스트 → NormalizeResult (동기).
 
     source_title: RSS entry.title 등 원본 제목 (있으면 본문 추출 제목보다 우선).
     published_at: 실제 기사/메시지 발행 시간. 없으면 collected_at 사용.
+    ai_paid_only: AI 학습 금지 출처(RFE/RL 등) 기사. 번역·분류를 Claude 로만 하고,
+        Claude 를 못 쓰면 키워드 규칙·원문 그대로 처리한다(worker/ai_source_policy.py).
     """
+    from worker.ai_config import paid_ai_only, paid_ai_only_active
+    if ai_paid_only and not paid_ai_only_active():
+        with paid_ai_only(True):
+            return normalize(raw_text, source_tier, collected_at, source_title=source_title,
+                             published_at=published_at, image_url=image_url)
     lang, translation_status, text_for_analysis, title, _is_noise = _prepare_ai_input(raw_text, source_title)
 
     if _is_noise:

@@ -1646,11 +1646,14 @@ async def split_oversized_clusters(
             # 대표 이벤트 (severity 최고)
             rep = max(sub_events, key=lambda e: e.severity)
 
-            # 제목 생성
-            ai = generate_ai_title(
-                [{"title": rep.title, "body": rep.body or ""}],
-                rep.topic, rep.country_code,
-            )
+            # 제목 생성 (AI 학습 금지 출처 기사면 Claude 로만: worker/ai_source_policy.py)
+            from worker.ai_source_policy import restricted_raw_ids
+            from worker.ai_config import paid_ai_only
+            with paid_ai_only(bool(await restricted_raw_ids(db, [rep.raw_event_id]))):
+                ai = generate_ai_title(
+                    [{"title": rep.title, "body": rep.body or ""}],
+                    rep.topic, rep.country_code,
+                )
             if ai:
                 new_title, _ko = ai
                 new_title_ko = _fix_translation_style(_ko) if _ko else _ko

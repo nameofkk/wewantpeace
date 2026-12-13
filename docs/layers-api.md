@@ -428,6 +428,7 @@ EU Copernicus 긴급관리서비스(EMS)가 재난·분쟁 때 요청을 받아 
 | 광고·홍보물 | 스토어 화면, 마케팅 메일, 광고에 쓰지 않음 | 광고 붙은 페이지에 싣는 건 허용 |
 
 - 기사 사진 허용 목록(`MEDIA_ALLOWED_HOSTS`, PR #16)에는 이 출처들의 주소를 절대 넣지 않는다.
+- RFE/RL 기사(`ai_training_allowed: false`)는 서버가 분류·번역·이슈 제목을 유료 Claude API 로만 처리한다. 무료 Groq·Gemini와 비공식 구글 번역으로는 보내지 않고, SNS·주간 메일 요약을 만들 때 AI에게 주는 보도 목록에서도 뺀다(`worker/ai_source_policy.py`). Claude 를 못 쓰는 동안에는 키워드 규칙으로 분류하고 제목은 원문 그대로 둔다. 화면에서 따로 할 일은 없다.
 - 독립 출처 수를 셀 때 RFE/RL 채널 여러 개(Radio Svoboda, Current Time, 파르다 등)는 한 곳으로 센다. 같은 회사라서 서로 다른 출처가 확인해 준 것이 아니기 때문이다.
 
 ## 화면 표시 요구사항 (약관 조건)
