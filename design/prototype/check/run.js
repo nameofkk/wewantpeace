@@ -4,6 +4,7 @@
 //       node design/prototype/check/run.js after t1024,l1280 console,board
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
+// 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
 // 가입(signup)은 계정 → 프로필 → 나라 → 알림, 로그인 → 비밀번호 찾기 → 보낸 뒤까지 단계별로 봅니다.
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
 // 문제 종류:
@@ -19,8 +20,8 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'window,board,console,shelf,list,plans,method,signup').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth' };
+const views = (process.argv[4] || 'window,layers,board,console,shelf,list,plans,method,signup').split(',');
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -46,7 +47,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of views) {
-      await p.evaluate(v => { location.hash = v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
+      await p.evaluate(v => { location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
@@ -61,6 +62,23 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
       }
       // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
+      // 지도 레이어: 조작판 서랍을 열고 6개 층을 모두 켠 상태, 거기에 Conflict 를 켠 상태, (휴대폰·태블릿) 조작판을 내려 넣은 상태
+      if (v === 'layers') {
+        const shot = async (name, sel, ms) => {
+          await p.waitForTimeout(ms);
+          rep[sz + ' ' + name] = (await p.evaluate(sel => window.__fit(sel), sel)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${name}.png`) });
+        };
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(2300);
+        await p.evaluate(() => { document.querySelector('#layBtn').click(); document.querySelectorAll('#layBk .lpb').forEach(b => b.click()) });
+        await shot('layers', '#hudT,#tabs,.top,#layCred', 1500);
+        await p.evaluate(() => document.querySelector('#warBtn').click());
+        await shot('layers-war', '#hudT,#tabs,.top,#layCred', 1200);
+        await p.evaluate(() => { document.querySelector('#warBtn').click(); const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click() });
+        await shot('layers-stow', '#tabs,.top,#layCred,#hudPull', 1200);
+        await p.evaluate(() => { const k = document.querySelector('#hudPull'); if (k && k.offsetWidth) k.click(); document.querySelectorAll('#layBk .lpb[aria-pressed=true]').forEach(b => b.click()) });
+        await p.waitForTimeout(600);
+      }
       if (v === 'signup') {
         const snap = async (name, ms) => {
           await p.waitForTimeout(ms);
