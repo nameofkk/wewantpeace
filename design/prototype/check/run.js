@@ -39,7 +39,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
     await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
-    await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
+    await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR,#feet .fl,#feet .fr{animation:none!important}' });
     for (const v of views) {
       await p.evaluate(v => { location.hash = v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);

@@ -651,6 +651,17 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 #tab .term.hw::before,#tab .term .scan,#tab .tscr::after{display:none}
 #tab .term.m{border-radius:0;padding:10px}
 @media (prefers-reduced-motion:reduce){#tab,#tab .tdim,#tHold,#tab.on #tHold,.trefl,#tab.on .trefl{transition:none;transform:none}#tab.on #hL,#tab.on #hR{animation:none}}
+/* your own feet at the console: socks hooked under IVA foot restraints on a blue handrail (after NASA iss061e026260, Jessica Meir in Kibo). Drawn from feetSVG, light from the top left, idle fidget, gone under reduced motion */
+#feet{position:fixed;left:0;right:0;top:100%;height:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .45s ease}
+#feet.on{opacity:1}
+body:not(.cabin) #feet{display:none}
+#feet>svg{position:absolute;left:0;top:0;overflow:visible}
+#feet .fl,#feet .fr{will-change:transform}
+#feet.on .fl{animation:ftL 11s ease-in-out infinite}
+#feet.on .fr{animation:ftR 13.6s ease-in-out -5.2s infinite}
+@keyframes ftL{0%,44%,100%{transform:none}12%{transform:rotate(-.9deg)}27%{transform:translateY(.5px) rotate(.5deg)}50%{transform:translateY(2.6px) rotate(.4deg)}57%{transform:translateY(.3px)}73%{transform:rotate(1.1deg)}88%{transform:rotate(-.3deg)}}
+@keyframes ftR{0%,38%,100%{transform:none}15%{transform:rotate(.8deg)}30%{transform:translateY(.4px) rotate(-.4deg)}62%{transform:rotate(-1.2deg)}70%{transform:translateY(2.2px) rotate(-.5deg)}77%{transform:translateY(.2px)}90%{transform:rotate(.3deg)}}
+@media (prefers-reduced-motion:reduce){#feet{transition:none}#feet.on .fl,#feet.on .fr{animation:none}}
 
 /* the paper: the same brief, printed. Built from newspaper conventions: newsprint stock, a blackletter
    nameplate between two ears, a folio line, a six-column grid with column rules, kicker, headline, deck,
@@ -1825,6 +1836,7 @@ body.cabin.v-window:has(#warP:not([hidden])) #card{max-height:calc(100svh - 300p
 <div id="skel"><span id="skelT">Loading satellite imagery</span></div>
 <div id="css3d"></div>
 <div id="flat"></div>
+<div id="feet" aria-hidden="true"></div>
 <div id="wLab" aria-hidden="true"></div><div id="labels"></div>
 <div id="wf" aria-hidden="true"></div>
 
@@ -3029,7 +3041,8 @@ for(const k in WALL){const A=WALL[k],e=new T.Euler(...A.rot);A.n=new T.Vector3(0
 const VIEWS=['window','board','console','shelf','access'];let under='window';
 let objs={},mob=null,flatK=null,railR=98;
 const tabsH=()=>innerWidth<900?($('#tabs').offsetHeight||66):0;
-const fitRect=()=>{const W=innerWidth,H=innerHeight;return mob?{l:12,t:topB+8,r:W-12,b:H-tabsH()-8}:{l:railR+16,t:topB+12,r:W-24,b:H-16}};
+const floorB=()=>Math.round(clamp(innerHeight*.11,84,132));
+const fitRect=k=>{const W=innerWidth,H=innerHeight;return mob?{l:12,t:topB+8,r:W-12,b:H-tabsH()-8}:{l:railR+16,t:topB+12,r:W-24,b:H-16-(k==='console'?floorB():0)}};
 const layout=()=>{mob=innerWidth<900;const R=fitRect(),rw=R.r-R.l,rh=R.b-R.t;
  for(const k in WALL){const A=WALL[k],el=A.el;let px,ph;
   if(mob){px=Math.round(Math.min(rw,600));ph=Math.round(Math.max(260,rh));el.classList.add('m');A.mw=Math.min(A.w,A.h*px/ph)}
@@ -3045,11 +3058,211 @@ const wallVis=()=>{for(const k in objs){const o=objs[k],el=o.element;if(!o.paren
   for(let i=0;i<4;i++){const a=WV[i],b=WV[(i+1)%4];if(a.z<=N)add(a.x,a.y,a.z);if((a.z<=N)!==(b.z<=N)){const t=(N-a.z)/(b.z-a.z);add(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,N)}}
   const ok=n>0&&x1>-1&&x0<1&&y1>-1&&y0<1;if(ok!==!!el._iv){el._iv=ok;el.classList.toggle('idle',ok)}}};
 const keepScroll=el=>[el,...el.querySelectorAll('.pb,.tmain')].map(e=>[e,e.scrollTop]);
+/* Feet at the console. POV: you stand at the sloped console, toes hooked under IVA foot restraints clamped to a blue handrail at its base.
+   References: NASA iss061e026260 (Jessica Meir in Kibo, teal socks under the strap loops of foot restraints on a blue handrail, seat track below),
+   ISS IVA handrails are blue anodized aluminium on silver standoffs; the restraint is a blue plate with an off-white Nomex webbing loop.
+   Light: one source, ceiling, top left. Returns four layers: floor+rail+plates, left foot, right foot, straps (over the feet). */
+function feetSVG(W, h, cx, ppm, id) {
+  const f1 = v => (Math.round(v * 10) / 10).toString();
+  const yr = Math.max(16, h * .16);                     // handrail top
+  const u = Math.min(ppm * .0028, (h - yr) / 62);       // one unit; your own feet are nearer the eye than the console, so a little larger than console scale; the hem stays in the band
+  const half = Math.min(W * .48, ppm * .55);            // handrail half length
+  const gap = Math.max(40 * u, ppm * .15);              // foot centre offset from the middle, about shoulder width
+  const crv = (P, closed = true) => {                   // Catmull-Rom through points
+    const n = P.length, g = i => P[(i + n) % n];
+    let d = `M${f1(P[0][0])},${f1(P[0][1])}`;
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = closed ? g(i - 1) : P[Math.max(0, i - 1)], p1 = g(i), p2 = closed ? g(i + 1) : P[Math.min(n - 1, i + 1)], p3 = closed ? g(i + 2) : P[Math.min(n - 1, i + 2)];
+      d += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)},${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)},${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])},${f1(p2[1])}`;
+    }
+    return d + (closed ? 'Z' : '');
+  };
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  /* ---------- shared defs ---------- */
+  const defs = `<defs>
+  <filter id="fs${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceAlpha" stdDeviation="${f1(3.2 * u)}" result="b"/>
+   <feDiffuseLighting in="b" surfaceScale="${f1(5 * u)}" diffuseConstant="1.18" lighting-color="#f1f4fa" result="d"><feDistantLight azimuth="225" elevation="46"/></feDiffuseLighting>
+   <feComposite in="d" in2="SourceAlpha" operator="in" result="dl"/>
+   <feBlend in="SourceGraphic" in2="dl" mode="multiply" result="m"/>
+   <feTurbulence type="fractalNoise" baseFrequency="${f1(.9 / u)}" numOctaves="2" seed="4" result="n"/>
+   <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.21" result="nw"/>
+   <feComposite in="nw" in2="SourceAlpha" operator="in" result="nf"/>
+   <feMerge><feMergeNode in="m"/><feMergeNode in="nf"/></feMerge>
+  </filter>
+  <filter id="fz${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9"/><feDisplacementMap in="SourceGraphic" scale="${f1(1.1 * u)}" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="b1${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${f1(1.2 * u)}"/></filter>
+  <filter id="b3${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${f1(3.5 * u)}"/></filter>
+  <filter id="b6${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${f1(7 * u)}"/></filter>
+  <pattern id="kn${id}" width="${f1(2.2 * u)}" height="${f1(1.6 * u)}" patternUnits="userSpaceOnUse"><path d="M0,0L${f1(1.1 * u)},${f1(1.1 * u)}L${f1(2.2 * u)},0" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="${f1(.45 * u)}"/><path d="M0,${f1(.5 * u)}L${f1(1.1 * u)},${f1(1.6 * u)}L${f1(2.2 * u)},${f1(.5 * u)}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${f1(.35 * u)}"/></pattern>
+  <pattern id="tw${id}" width="${f1(2.6 * u)}" height="${f1(2.6 * u)}" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="${f1(1.2 * u)}" height="${f1(2.6 * u)}" fill="rgba(255,255,255,.05)"/><rect x="${f1(1.3 * u)}" width="${f1(.5 * u)}" height="${f1(2.6 * u)}" fill="rgba(0,0,0,.22)"/></pattern>
+  <pattern id="wb${id}" width="${f1(4 * u)}" height="${f1(1.3 * u)}" patternUnits="userSpaceOnUse"><rect width="${f1(4 * u)}" height="${f1(.62 * u)}" fill="rgba(255,255,255,.18)"/><rect y="${f1(.66 * u)}" width="${f1(4 * u)}" height="${f1(.3 * u)}" fill="rgba(0,0,0,.16)"/></pattern>
+  <linearGradient id="ao${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <linearGradient id="fade${id}" x1="0" x2="1"><stop offset=".08" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".66"/><stop offset=".7" stop-color="#fff" stop-opacity=".6"/><stop offset=".92" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="mf${id}"><rect width="${W}" height="${h}" fill="url(#fade${id})"/></mask>
+  <linearGradient id="rt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fd9"/><stop offset=".45" stop-color="#3a6cb8"/><stop offset="1" stop-color="#2d5aa0"/></linearGradient>
+  <linearGradient id="rf${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#244c8c"/><stop offset="1" stop-color="#16325f"/></linearGradient>
+  <linearGradient id="pl${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4677c4"/><stop offset=".6" stop-color="#2f5ea9"/><stop offset="1" stop-color="#244d8f"/></linearGradient>
+  <linearGradient id="st${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa1aa"/><stop offset=".5" stop-color="#7b838d"/><stop offset="1" stop-color="#5a616b"/></linearGradient>
+  <linearGradient id="sg${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".16" stop-color="#000" stop-opacity=".08"/><stop offset=".36" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="dt${id}"><stop offset="0" stop-color="#6d6455" stop-opacity=".55"/><stop offset="1" stop-color="#6d6455" stop-opacity="0"/></radialGradient>
+ </defs>`;
+
+  /* ---------- floor, seat track, handrail, plates ---------- */
+  let base = `<rect width="${W}" height="${f1(Math.min(h, 26 * u))}" fill="url(#ao${id})"/>`;
+  // floor panel seams and fasteners, faint
+  const ys = yr + 66 * u;
+  base += `<g opacity=".55"><path d="M0,${f1(ys)}H${W}" stroke="rgba(0,0,0,.45)" stroke-width="${f1(.9 * u)}"/><path d="M0,${f1(ys + 1.1 * u)}H${W}" stroke="rgba(233,238,245,.06)" stroke-width="${f1(.6 * u)}"/>`;
+  for (let x = cx - Math.round((cx + 200) / (ppm * .62)) * ppm * .62; x < W + 10; x += ppm * .62) {
+    { const vy = -3.2 * h, y0 = yr + 30 * u, xt = cx + (x - cx) * (y0 - vy) / (h - vy); base += `<path d="M${f1(xt)},${f1(y0)}L${f1(x)},${h}" stroke="rgba(0,0,0,.38)" stroke-width="${f1(.8 * u)}"/>`; }
+    for (const yy of [ys - 7 * u, ys + 9 * u]) base += `<circle cx="${f1(x + 6 * u)}" cy="${f1(yy)}" r="${f1(1.5 * u)}" fill="#3b434e" stroke="rgba(0,0,0,.5)" stroke-width="${f1(.4 * u)}"/><path d="M${f1(x + 5 * u)},${f1(yy - .9 * u)}L${f1(x + 7 * u)},${f1(yy + .9 * u)}" stroke="rgba(0,0,0,.6)" stroke-width="${f1(.45 * u)}"/><circle cx="${f1(x + 6 * u)}" cy="${f1(yy)}" r="${f1(2.3 * u)}" fill="none" stroke="rgba(233,238,245,.05)" stroke-width="${f1(.5 * u)}"/>`;
+  }
+  base += `</g>`;
+  // seat track: aluminium strip with a lip and a row of round cutouts, dust in them
+  const yt = yr + 46 * u, th = 5.2 * u;
+  let holes = '';
+  for (let x = (cx % (5.6 * u)) - 6 * u; x < W; x += 5.6 * u) holes += `<circle cx="${f1(x)}" cy="${f1(yt + th * .55)}" r="${f1(1.45 * u)}"/>`;
+  base += `<g mask="url(#mf${id})"><rect x="0" y="${f1(yt + th)}" width="${W}" height="${f1(2.4 * u)}" fill="rgba(0,0,0,.5)" filter="url(#b1${id})"/>
+   <rect x="0" y="${f1(yt)}" width="${W}" height="${f1(th)}" fill="url(#st${id})"/>
+   <rect x="0" y="${f1(yt)}" width="${W}" height="${f1(.7 * u)}" fill="rgba(255,255,255,.35)"/>
+   <rect x="0" y="${f1(yt + th - .6 * u)}" width="${W}" height="${f1(.6 * u)}" fill="rgba(0,0,0,.4)"/>
+   <g fill="#14181e">${holes}</g><g fill="rgba(150,140,120,.35)" transform="translate(${f1(.4 * u)},${f1(.5 * u)})">${holes.replace(/r="[^"]*"/g, `r="${f1(.6 * u)}"`)}</g></g>`;
+  // standoffs at the ends of the handrail
+  for (const sx of [-1, 1]) {
+    const x = cx + sx * half;
+    base += `<ellipse cx="${f1(x + 5 * u)}" cy="${f1(yr + 15 * u)}" rx="${f1(8 * u)}" ry="${f1(3.5 * u)}" fill="#000" opacity=".5" filter="url(#b3${id})"/>
+     <rect x="${f1(x - 4.5 * u)}" y="${f1(yr - 2 * u)}" width="${f1(9 * u)}" height="${f1(15 * u)}" rx="${f1(1.4 * u)}" fill="url(#st${id})"/>
+     <rect x="${f1(x - 4.5 * u)}" y="${f1(yr - 2 * u)}" width="${f1(9 * u)}" height="${f1(1 * u)}" rx="${f1(.5 * u)}" fill="rgba(255,255,255,.4)"/>
+     <circle cx="${f1(x)}" cy="${f1(yr + 9.5 * u)}" r="${f1(1.9 * u)}" fill="#6d747d" stroke="rgba(0,0,0,.55)" stroke-width="${f1(.5 * u)}"/><path d="M${f1(x - 1.1 * u)},${f1(yr + 9.5 * u)}h${f1(2.2 * u)}" stroke="rgba(0,0,0,.6)" stroke-width="${f1(.5 * u)}"/>`;
+  }
+  // handrail: top face and front face, lit from the top left, scuffed where feet rub
+  const L = cx - half + 3 * u, R = cx + half - 3 * u, rt = 4.6 * u, rf = 5.6 * u;
+  base += `<rect x="${f1(L + 4 * u)}" y="${f1(yr + rt + rf)}" width="${f1(R - L)}" height="${f1(4 * u)}" fill="#000" opacity=".55" filter="url(#b3${id})"/>
+   <rect x="${f1(L)}" y="${f1(yr + rt - .4 * u)}" width="${f1(R - L)}" height="${f1(rf)}" rx="${f1(1.2 * u)}" fill="url(#rf${id})"/>
+   <rect x="${f1(L)}" y="${f1(yr)}" width="${f1(R - L)}" height="${f1(rt)}" rx="${f1(1.6 * u)}" fill="url(#rt${id})"/>
+   <rect x="${f1(L + 2 * u)}" y="${f1(yr + .7 * u)}" width="${f1(R - L - 4 * u)}" height="${f1(.7 * u)}" rx="${f1(.35 * u)}" fill="rgba(255,255,255,.5)"/>
+   <rect x="${f1(L)}" y="${f1(yr + rt - .5 * u)}" width="${f1(R - L)}" height="${f1(.6 * u)}" fill="rgba(0,0,0,.35)"/>`;
+  // scuffs on the front face: worn anodize shows the bare metal, only where boots and socks pass
+  for (let i = 0; i < 14; i++) {
+    const side = i % 2 ? 1 : -1, x = cx + side * (gap + (rnd() - .5) * 46 * u), w = (1.5 + rnd() * 5) * u;
+    base += `<rect x="${f1(x)}" y="${f1(yr + rt + rnd() * rf * .6)}" width="${f1(w)}" height="${f1(.5 * u)}" fill="rgba(205,215,228,${(.18 + rnd() * .3).toFixed(2)})"/>`;
+  }
+  // inventory barcode sticker near the right end, a little peeled at one corner
+  const bx = R - 34 * u;
+  let bars = ''; for (let x = 0; x < 15 * u; x += (.5 + rnd() * .9) * u) bars += `<rect x="${f1(bx + 1.5 * u + x)}" y="${f1(yr + rt + .9 * u)}" width="${f1((.25 + rnd() * .35) * u)}" height="${f1(2.6 * u)}"/>`;
+  base += `<rect x="${f1(bx)}" y="${f1(yr + rt + .4 * u)}" width="${f1(18 * u)}" height="${f1(4.5 * u)}" rx="${f1(.4 * u)}" fill="#d9dbd6"/><g fill="#2b2f35" opacity=".85">${bars}</g><path d="M${f1(bx + 18 * u)},${f1(yr + rt + .4 * u)}l${f1(-2.2 * u)},0l${f1(2.2 * u)},${f1(1.8 * u)}z" fill="#b7bab4"/>`;
+  // restraint plates, one under each forefoot: blue anodized, chamfered, clamped to the rail with two silver blocks
+  const plate = (x) => {
+    const pw = 27 * u, pt = yr - 9 * u, pb = yr + 25 * u;
+    let g = `<rect x="${f1(x - pw + 4 * u)}" y="${f1(pt + 5 * u)}" width="${f1(2 * pw)}" height="${f1(pb - pt)}" rx="${f1(3 * u)}" fill="#000" opacity=".5" filter="url(#b3${id})"/>`;
+    for (const s of [-1, 1]) g += `<rect x="${f1(x + s * 17 * u - 4 * u)}" y="${f1(yr + rt - 1 * u)}" width="${f1(8 * u)}" height="${f1(rf + 2 * u)}" rx="${f1(1 * u)}" fill="url(#st${id})"/><circle cx="${f1(x + s * 17 * u)}" cy="${f1(yr + rt + rf * .55)}" r="${f1(1.5 * u)}" fill="#596069" stroke="rgba(0,0,0,.5)" stroke-width="${f1(.4 * u)}"/>`;
+    const pn = 2.2 * u;   // far edge pulled in for perspective
+    g += `<path d="M${f1(x - pw + 3 * u + pn)},${f1(pt)}H${f1(x + pw - 3 * u - pn)}L${f1(x + pw - pn * .8)},${f1(pt + 3 * u)}L${f1(x + pw)},${f1(pb - 3 * u)}L${f1(x + pw - 3 * u)},${f1(pb)}H${f1(x - pw + 3 * u)}L${f1(x - pw)},${f1(pb - 3 * u)}L${f1(x - pw + pn * .8)},${f1(pt + 3 * u)}Z" fill="url(#pl${id})"/>
+     <path d="M${f1(x - pw + 3 * u + pn)},${f1(pt + .5 * u)}H${f1(x + pw - 3 * u - pn)}M${f1(x - pw + pn * .8 + .5 * u)},${f1(pt + 3 * u)}L${f1(x - pw + .5 * u)},${f1(pb - 3 * u)}" stroke="rgba(255,255,255,.42)" stroke-width="${f1(.6 * u)}"/>
+     <path d="M${f1(x + pw - pn * .8 - .4 * u)},${f1(pt + 3 * u)}L${f1(x + pw - .4 * u)},${f1(pb - 3 * u)}M${f1(x - pw + 3 * u)},${f1(pb - .4 * u)}H${f1(x + pw - 3 * u)}" stroke="rgba(0,0,0,.4)" stroke-width="${f1(.7 * u)}"/>`;
+    // worn corners: bare aluminium where the edge gets kicked
+    g += `<path d="M${f1(x - pw + pn * .8 + .3 * u)},${f1(pt + 3 * u)}L${f1(x - pw + 3 * u + pn)},${f1(pt + .3 * u)}" stroke="rgba(214,222,232,.55)" stroke-width="${f1(.8 * u)}"/><path d="M${f1(x + pw - 3 * u)},${f1(pb)}l${f1(2.2 * u)},${f1(-2.2 * u)}" stroke="rgba(214,222,232,.4)" stroke-width="${f1(.7 * u)}"/>`;
+    // engraved label as faint lines (decoration, not text), countersunk screws with tool marks
+    g += `<g stroke="rgba(235,240,250,.32)" stroke-width="${f1(.45 * u)}"><path d="M${f1(x - 12 * u)},${f1(pb - 5 * u)}h${f1(10 * u)}m${f1(1.6 * u)},0h${f1(6 * u)}m${f1(1.6 * u)},0h${f1(7 * u)}"/><path d="M${f1(x - 8 * u)},${f1(pb - 3.2 * u)}h${f1(16 * u)}" opacity=".6"/></g>`;
+    for (const s of [-1, 1]) { const sx = x + s * 21 * u, sy = pt + 4 * u; g += `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(1.5 * u)}" fill="#7c858f" stroke="rgba(0,0,0,.5)" stroke-width="${f1(.4 * u)}"/><path d="M${f1(sx - .9 * u)},${f1(sy - .3 * u)}l${f1(1.8 * u)},${f1(.6 * u)}" stroke="rgba(0,0,0,.6)" stroke-width="${f1(.45 * u)}"/><path d="M${f1(sx - 1.9 * u)},${f1(sy + .8 * u)}a${f1(2.1 * u)},${f1(2.1 * u)} 0 0 0 ${f1(3.4 * u)},${f1(.6 * u)}" fill="none" stroke="rgba(214,222,232,.28)" stroke-width="${f1(.4 * u)}"/>`; }
+    return g;
+  };
+  base += plate(cx - gap) + plate(cx + gap);
+
+  /* ---------- one foot: sock, toe cap, pant leg with hem ---------- */
+  const foot = (side) => {          // side -1 left, +1 right
+    const a = side * 7 * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const fx = cx + side * gap - side * 1.5 * u, fy = yr - 7 * u;           // toe tip
+    const M = ([x, y]) => { const X = -side * x * (.88 + y * .0024); return [fx + (X * ca - y * sa) * u, fy + (X * sa + y * ca) * u]; };   // medial is +x before the mirror; widths grow toward the ankle, which is nearer the eye
+    const SOCK = [[9, .4], [15, 2.6], [18.6, 8.6], [19.6, 18], [19.2, 28], [17.8, 40], [16.4, 52], [16, 64], [16.4, 76], [16.8, 96], [-16.8, 96], [-16.4, 76], [-16.8, 64], [-18.4, 52], [-19.8, 40], [-20.6, 29], [-20.1, 19.5], [-17.6, 11.4], [-13, 5.6], [-7, 2], [-.5, .3]].map(M);
+    const CAP = [[9, .4], [15, 2.6], [18.6, 8.6], [19.3, 13.5], [12, 15.6], [3, 16.4], [-6, 16], [-14, 15], [-19.2, 14], [-17.6, 11.4], [-13, 5.6], [-7, 2], [-.5, .3]].map(M);
+    const hemY = x => 58 + Math.pow(Math.abs(x) / 22, 2) * 9;                // hem arcs forward over the instep
+    const HEM = []; for (let x = -23; x <= 22.01; x += 5) HEM.push([x, hemY(x)]);
+    const hc = M([0, hemY(0) + 3]), yb = h + 30 * u, Dc = 5.2 * gap, ex = M([-23, hemY(-23)]), em = M([22, hemY(22)]), hw0 = Math.abs(em[0] - ex[0]) / 2;
+    const cAt = y => hc[0] + (cx - hc[0]) * (y - hc[1]) / Dc, wAt = y => Math.min(hw0 * (1 + (y - hc[1]) / (95 * u)), Math.abs(cx - cAt(y)) - 7 * u);
+    const ym = (hc[1] + yb) / 2, yq = hc[1] + (yb - hc[1]) * .22;
+    const LEG = [...HEM.map(M), [cAt(yq) - side * (wAt(yq) + .6 * u), yq], [cAt(ym) - side * (wAt(ym) + 1.2 * u), ym], [cAt(yb) - side * wAt(yb), yb], [cAt(yb) + side * wAt(yb), yb], [cAt(ym) + side * (wAt(ym) + 1.6 * u), ym], [cAt(yq) + side * (wAt(yq) + .8 * u), yq]];
+    const sid = id + (side < 0 ? 'L' : 'R');
+    let s = `<defs><clipPath id="cs${sid}"><path d="${crv(SOCK)}"/></clipPath><clipPath id="cl${sid}"><path d="${crv(LEG)}"/></clipPath></defs>`;
+    // floor shadows: foot and leg, offset away from the light
+    s += `<g opacity=".55" filter="url(#b6${id})" transform="translate(${f1(7 * u)},${f1(6 * u)})"><path d="${crv(SOCK)}"/><path d="${crv(LEG)}"/></g>`;
+    s += `<path d="${crv(SOCK)}" fill="#000" opacity=".45" filter="url(#b1${id})" transform="translate(${f1(1.2 * u)},${f1(1.6 * u)})"/>`;
+    // sock: teal knit, darker reinforced toe, fuzz on the outline, lit as one rounded form
+    s += `<g filter="url(#fs${id})"><g filter="url(#fz${id})"><path d="${crv(SOCK)}" fill="#3a9a92"/></g></g>`;
+    s += `<g clip-path="url(#cs${sid})">
+      <path d="${crv(CAP)}" fill="#1f5c57" opacity=".88"/>
+      <path d="${crv([[19.3, 13.5], [12, 15.6], [3, 16.4], [-6, 16], [-14, 15], [-19.2, 14]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="${f1(.8 * u)}"/>
+      <path d="${crv([[17, 6], [8, 2.6], [-2, 2.2], [-12, 6.6]].map(M), false)}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="${f1(.6 * u)}" stroke-dasharray="${f1(.9 * u)} ${f1(.7 * u)}"/>
+      <g transform="translate(${f1(fx)},${f1(fy)}) rotate(${f1(side * 7)})"><rect x="${f1(-30 * u)}" y="0" width="${f1(60 * u)}" height="${f1(100 * u)}" fill="url(#kn${id})"/></g>
+      <ellipse cx="${f1(M([12, 4])[0])}" cy="${f1(M([12, 4])[1])}" rx="${f1(4.5 * u)}" ry="${f1(3 * u)}" fill="rgba(160,200,195,.18)"/>
+      <path d="${crv([[-13, 40], [-4, 42.5], [6, 41.5], [13, 38.5]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="${f1(1.6 * u)}" filter="url(#b1${id})"/>
+      <path d="${crv([[-11, 46], [-2, 48.5], [8, 47.6]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.16)" stroke-width="${f1(1.2 * u)}" filter="url(#b1${id})"/>
+      <path d="${crv([[-12, 39], [-3, 41.4], [7, 40.4]].map(M), false)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${f1(.7 * u)}"/>
+     </g>`;
+    // pilling: a few loose fibre balls on the sock
+    let pills = ''; for (let i = 0; i < 9; i++) { const p = M([(rnd() - .5) * 30, 18 + rnd() * 40]); pills += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1((.35 + rnd() * .35) * u)}"/>`; }
+    s += `<g fill="rgba(190,225,220,.35)" clip-path="url(#cs${sid})">${pills}</g>`;
+    // contact shadow where the hem sits on the sock
+    s += `<path d="${crv(HEM.map(([x, y]) => [x, y - 1.6]).map(M), false)}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="${f1(3 * u)}" filter="url(#b1${id})"/>`;
+    // pant leg: navy twill, lit from the top left, folds at the break, double stitched hem with a rubbed edge
+    s += `<g filter="url(#fs${id})"><path d="${crv(LEG)}" fill="#2f3b52"/></g>`;
+    s += `<defs><linearGradient id="cy${sid}" gradientUnits="userSpaceOnUse" x1="${f1(hc[0] - hw0 * 1.5)}" y1="0" x2="${f1(hc[0] + hw0 * 1.5)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>`;
+    s += `<g clip-path="url(#cl${sid})"><rect x="${f1(fx - 80 * u)}" y="${f1(fy + 40 * u)}" width="${f1(160 * u)}" height="${f1(h + 60 * u)}" fill="url(#tw${id})"/><rect x="${f1(fx - 80 * u)}" y="${f1(fy + 40 * u)}" width="${f1(160 * u)}" height="${f1(h + 60 * u)}" fill="url(#cy${sid})"/>
+      <path d="${crv([[-24, 74], [-10, 70], [6, 71], [24, 76]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${f1(4 * u)}" filter="url(#b3${id})"/>
+      <path d="${crv([[-22, 71], [-8, 67.4], [8, 68.4], [22, 73]].map(M), false)}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${f1(2 * u)}" filter="url(#b1${id})"/>
+      <path d="${crv([[-26, 92], [-8, 86], [10, 88], [27, 95]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="${f1(5 * u)}" filter="url(#b3${id})"/>
+      <path d="${crv([[-24, 88.5], [-7, 83], [9, 85], [25, 91.5]].map(M), false)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${f1(2.4 * u)}" filter="url(#b1${id})"/>
+      <path d="${crv([[side < 0 ? 20 : -21, 100], [side < 0 ? 26 : -27, 130]].map(M), false)}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="${f1(3 * u)}" filter="url(#b3${id})"/>
+      <path d="${crv(HEM.map(([x, y]) => [x, y + 2.6]).map(M), false)}" fill="none" stroke="rgba(214,222,236,.28)" stroke-width="${f1(.42 * u)}" stroke-dasharray="${f1(1.2 * u)} ${f1(.8 * u)}"/>
+      <path d="${crv(HEM.map(([x, y]) => [x, y + 4.4]).map(M), false)}" fill="none" stroke="rgba(214,222,236,.22)" stroke-width="${f1(.42 * u)}" stroke-dasharray="${f1(1.2 * u)} ${f1(.8 * u)}"/>
+      <path d="${crv(HEM.map(([x, y]) => [x, y + .5]).map(M), false)}" fill="none" stroke="rgba(170,185,210,.28)" stroke-width="${f1(.9 * u)}"/>
+     </g>`;
+    // the ankle point the foot turns about
+    const ank = M([0, 72]);
+    return { svg: s, ox: ank[0], oy: ank[1] };
+  };
+  const FL = foot(-1), FR = foot(1);
+
+  /* ---------- straps: off-white Nomex webbing looped over each forefoot, box-X stitched to the plate, velcro tab, dirt where toes rub ---------- */
+  const strap = (x, side) => {
+    const sw = 26 * u, y0 = yr + 8 * u, bw = 7.2 * u;
+    const top = [[x - sw, y0 + 4 * u], [x - sw * .55, y0 - 1.5 * u], [x, y0 - 3.4 * u], [x + sw * .55, y0 - 1.5 * u], [x + sw, y0 + 4 * u]];
+    const bot = top.map(([px, py]) => [px, py + bw]).reverse();
+    const P = [...top, ...bot];
+    let g = `<path d="${crv(top.map(([px, py]) => [px + 2 * u, py + bw + 2.4 * u]), false)}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="${f1(4.5 * u)}" filter="url(#b3${id})"/>`;
+    g += `<path d="M${top.map(p => p.map(f1).join(',')).join('L')}L${bot.map(p => p.map(f1).join(',')).join('L')}Z" fill="#d3cdbd"/>`;
+    g += `<path d="M${top.map(p => p.map(f1).join(',')).join('L')}L${bot.map(p => p.map(f1).join(',')).join('L')}Z" fill="url(#wb${id})"/>`;
+    g += `<path d="M${top.map(p => p.map(f1).join(',')).join('L')}L${bot.map(p => p.map(f1).join(',')).join('L')}Z" fill="url(#sg${id})"/>`;
+    g += `<ellipse cx="${f1(x - side * 2 * u)}" cy="${f1(y0 + bw / 2 - 2.6 * u)}" rx="${f1(10 * u)}" ry="${f1(3.6 * u)}" fill="url(#dt${id})"/>`;
+    // binding edges and two stitch rows
+    g += `<path d="${crv(top, false)}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="${f1(.6 * u)}"/><path d="${crv(bot.slice().reverse(), false)}" fill="none" stroke="rgba(60,52,40,.55)" stroke-width="${f1(.7 * u)}"/>`;
+    for (const k of [1.4, bw / u - 1.4]) g += `<path d="${crv(top.map(([px, py]) => [px, py + k * u]), false)}" fill="none" stroke="rgba(90,80,62,.6)" stroke-width="${f1(.35 * u)}" stroke-dasharray="${f1(1 * u)} ${f1(.7 * u)}"/>`;
+    // ends sewn down with box-X stitching
+    for (const s2 of [-1, 1]) {
+      const ex = x + s2 * (sw - 3.6 * u), ey = y0 + 4 * u;
+      g += `<rect x="${f1(ex - 3 * u)}" y="${f1(ey - .3 * u)}" width="${f1(6 * u)}" height="${f1(bw * .9)}" fill="none" stroke="rgba(80,70,55,.65)" stroke-width="${f1(.4 * u)}"/><path d="M${f1(ex - 3 * u)},${f1(ey - .3 * u)}l${f1(6 * u)},${f1(bw * .9)}M${f1(ex + 3 * u)},${f1(ey - .3 * u)}l${f1(-6 * u)},${f1(bw * .9)}" stroke="rgba(80,70,55,.55)" stroke-width="${f1(.35 * u)}"/>`;
+    }
+    // velcro adjust tab on the outer side, loop fuzz
+    const vx = x + side * (sw - 10 * u), vy = y0 - .2 * u;
+    g += `<rect x="${f1(vx - 5 * u)}" y="${f1(vy)}" width="${f1(10 * u)}" height="${f1(bw + .6 * u)}" rx="${f1(.8 * u)}" fill="#bdb6a6" filter="url(#fz${id})"/><rect x="${f1(vx - 5 * u)}" y="${f1(vy)}" width="${f1(10 * u)}" height="${f1(.6 * u)}" fill="rgba(255,255,255,.4)"/><path d="M${f1(vx + side * 5 * u)},${f1(vy + bw * .2)}v${f1(bw * .7)}" stroke="rgba(60,52,40,.5)" stroke-width="${f1(.5 * u)}"/>`;
+    return g;
+  };
+  const straps = strap(cx - gap, -1) + strap(cx + gap, 1);
+  return { defs, base, L: FL, R: FR, straps, u };
+}
+const feetShow=()=>{const F=document.getElementById('feet');if(!F)return;if(flatK!=='console'||mob){F.className='';return}
+ const r=WALL.console.el.getBoundingClientRect(),top=Math.round(r.bottom+1),h=innerHeight-top;if(h<48||r.width<300){F.className='';return}
+ const W=innerWidth,Q=feetSVG(W,h,(r.left+r.right)/2,r.width/2.4,'Ft'),sv=(i,c,o)=>`<svg class="${c}" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}"${o?` style="transform-origin:${o.ox.toFixed(1)}px ${o.oy.toFixed(1)}px"`:''}>${i}</svg>`;
+ F.style.top=top+'px';F.style.height=h+'px';F.innerHTML=sv(Q.defs+Q.base,'fb')+sv(Q.L.svg,'fl',Q.L)+sv(Q.R.svg,'fr',Q.R)+sv(Q.straps,'fst');
+ requestAnimationFrame(()=>{if(flatK==='console')F.className='on'})};
+const feetHide=()=>{const F=document.getElementById('feet');if(F)F.className=''};
 const settle=()=>{if(mode!=='cabin'||view==='window'||tw||flatK)return;const k=view,o=objs[k];if(!o||!o.parent)return;const el=WALL[k].el,w=el.offsetWidth,h=el.offsetHeight;
  applyCam();sc.updateMatrixWorld(true);cam.updateMatrixWorld(true);let x0=1e9,y0=1e9,x1=-1e9;
  for(const[cx,cy]of[[-w/2,h/2],[w/2,h/2],[-w/2,-h/2],[w/2,-h/2]]){tmp.set(cx,cy,0).applyMatrix4(o.matrixWorld).project(cam);const X=(tmp.x+1)/2*innerWidth,Yv=(1-tmp.y)/2*innerHeight;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Yv)}
- const sx=(x1-x0)/w,ks=keepScroll(el);el._t3=el.style.transform;sc.remove(o);el.style.transformOrigin='0 0';el.style.left='0';el.style.top='0';el.style.transform=`translate(${x0.toFixed(2)}px,${y0.toFixed(2)}px) scale(${sx.toFixed(4)})`;$('#flat').append(el);ks.forEach(([e,s])=>e.scrollTop=s);flatK=k};
-const unsettle=()=>{if(!flatK)return;const k=flatK,o=objs[k],el=WALL[k].el,ks=keepScroll(el);flatK=null;el.style.transform=el._t3||'';el.style.transformOrigin='';el.style.left='';el.style.top='';sc.add(o);CAM_EL.append(el);ks.forEach(([e,s])=>e.scrollTop=s)};
+ const sx=(x1-x0)/w,ks=keepScroll(el);el._t3=el.style.transform;sc.remove(o);el.style.transformOrigin='0 0';el.style.left='0';el.style.top='0';el.style.transform=`translate(${x0.toFixed(2)}px,${y0.toFixed(2)}px) scale(${sx.toFixed(4)})`;$('#flat').append(el);ks.forEach(([e,s])=>e.scrollTop=s);flatK=k;feetShow()};
+const unsettle=()=>{feetHide();if(!flatK)return;const k=flatK,o=objs[k],el=WALL[k].el,ks=keepScroll(el);flatK=null;el.style.transform=el._t3||'';el.style.transformOrigin='';el.style.left='';el.style.top='';sc.add(o);CAM_EL.append(el);ks.forEach(([e,s])=>e.scrollTop=s)};
 
 /* camera: poses carry position, rotation, view offset and field of view, so every move can be eased */
 const vo={x:0,y:0};let camFov=40,tw=null,seq=[],seqEnd=null,mode='';
@@ -3068,7 +3281,7 @@ const ecZ=()=>{const asp=innerWidth/innerHeight;if(asp>=.9)return CZ0-5.5;const 
 /* one step back from the window: the cabin comes into view */
 const midPose=()=>{const w=winPose();return{p:new T.Vector3(0,WY-.05,Math.max(CZ1-.45,w.p.z+1.3)),q:IDQ,ox:0,oy:0,fov:w.fov}};
 /* facing a wall: the panel fills the free area beside the menu, at the size it was designed for */
-const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth,H=innerHeight,asp=W/H,fv=cabFov(),f=Math.tan(fv*Math.PI/360),R=fitRect(),Aw=A.mw,Ah=Aw*(A.el.offsetHeight||600)/A.px;
+const viewPose=k=>{if(k==='window')return winPose();const A=WALL[k],W=innerWidth,H=innerHeight,asp=W/H,fv=cabFov(),f=Math.tan(fv*Math.PI/360),R=fitRect(k),Aw=A.mw,Ah=Aw*(A.el.offsetHeight||600)/A.px;
  let s=mob?A.px/Aw:Math.min((R.r-R.l)/Aw,(R.b-R.t)/Ah,A.px*1.4/Aw),d=W/(2*f*asp*s);if(d>A.dmax){d=A.dmax;s=W/(2*f*asp*d)}
  const t=A.pos.clone().addScaledVector(A.rt,-((R.l+R.r)/2-W/2)/s).addScaledVector(A.up,((R.t+R.b)/2-H/2)/s),p=t.clone().addScaledVector(A.n,d),m=new T.Matrix4().lookAt(p,t,Y);
  return{p,q:new T.Quaternion().setFromRotationMatrix(m),ox:0,oy:0,fov:fv}};
