@@ -1,21 +1,21 @@
 # WeWantPeace
 
-> Real-time global conflict and security monitoring platform covering 195 countries with AI-powered analysis. Track how wars, tensions, and geopolitical crises affect you personally.
+> Real-time global conflict and security monitoring platform with AI-powered analysis. Track how wars, tensions, and geopolitical crises affect you personally.
 
-WeWantPeace aggregates news from hundreds of international RSS feeds, Telegram channels, GDELT, and ACLED databases. Events are collected every 3-5 minutes, classified by GPT-4o-mini for topic, severity, and geolocation, then clustered into actionable intelligence.
+WeWantPeace aggregates news from international RSS feeds and Telegram channels, plus open datasets such as GDELT and UCDP. Feeds are checked every 10 minutes, classified by GPT-4o-mini for topic, severity, and geolocation, then clustered into actionable intelligence.
 
 ## Core Features
 
 - [Real-time Issue Dashboard](https://www.wewantpeace.live/home): Trending global conflicts ranked by KScore, updated every 15 minutes
-- [Interactive Crisis Map](https://www.wewantpeace.live/map): Live conflict map with severity-coded markers across 195 countries
+- [Interactive Crisis Map](https://www.wewantpeace.live/map): Live conflict map with severity-coded markers
 - [Real-time Feed](https://www.wewantpeace.live/feed): Chronological stream of verified conflict events with AI classification
-- [Tension Index](https://www.wewantpeace.live/tension): Country-level tension scores (0-100) updated every 5 minutes
+- [Tension Index](https://www.wewantpeace.live/tension): Countries ranked by tension, updated every 15 minutes
 - [Country Analysis](https://www.wewantpeace.live/issues/country/ua): Per-country issue timeline and tension breakdown
 
 ## Key Metrics
 
 - **KScore (Key Impact Score)**: 0-10 score measuring how much a global issue impacts your home country. Combines event velocity, severity, source credibility, geographic proximity, security alliances, and economic ties.
-- **Tension Index**: 0-100 country score from EventScore (55%), ActivityScore (35%), and Spillover (10%). Levels: Stable (0-20), Caution (20-40), Elevated (40-60), High (60-80), Extreme (80-100).
+- **Tension ranking**: countries are ranked by a blend of EventScore (55%), ActivityScore (35%), and Spillover (10%).
 - **Severity**: 0-100 per-event score based on AI analysis of conflict intensity, casualties, and escalation potential.
 
 ## Data Sources
