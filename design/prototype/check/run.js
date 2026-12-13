@@ -16,6 +16,7 @@
 //   hscroll         옆으로 스크롤이 생김           offscreen 화면 밖으로 나감
 //   overlap         두 글자(또는 아이콘)가 겹쳐 그려짐
 //   leafcut         (pages) 장 경계에 걸려 글이 반쯤 잘리거나 어느 장에도 안 나옴
+//   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
 // 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
 const { chromium } = require('playwright');
@@ -144,7 +145,8 @@ fs.mkdirSync(OUT, { recursive: true });
           const key = sz + ' pages:' + (r || 'index') + (n > 1 ? ' ' + (k + 1) + '/' + n : '');
           const res = await p.evaluate(() => window.__fit('.bar,#pg,.pnav'));
           const lc = k ? [] : await p.evaluate(() => (window.__pg.audit() || []).map(x => ({ kind: 'leafcut', el: 'leaf ' + x.k, text: x.text })));
-          rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(lc);
+          const vs = await p.evaluate(() => { const o = document.documentElement.scrollHeight - innerHeight; return o > 2 ? [{ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + o + 'px' }] : [] });
+          rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(lc, vs);
           rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
           if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
         }
