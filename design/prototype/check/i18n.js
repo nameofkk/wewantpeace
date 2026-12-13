@@ -73,6 +73,9 @@ const SIZES = (process.env.SIZES || '1440x900,390x844').split(',').map(s => s.sp
   const N = s => String(s).replace(/\s+/g, ' ').trim();
   for (const s of D.stories || []) { [s.h, s.why, s.place, s.region, s.short, s.lb, s.loc].forEach(x => x && data.add(N(x))); (s.outlets || []).forEach(o => { data.add(N(o.n)); data.add(N(o.h)) }) }
   Object.values(D.names || {}).forEach(x => data.add(N(x)));
+  for (const x of D.held || []) [x.h, x.why].forEach(y => y && data.add(N(y)));
+  for (const x of D.fixes || []) x.what && data.add(N(x.what));
+  for (const x of D.rank || []) x.place && data.add(N(x.place));
   // 데이터(제목·장소)에 문장 부호만 붙은 조각도 뺍니다: 데이터 글자를 지우고 영어 낱말이 안 남으면 데이터입니다
   const dl = [...data].filter(x => x.length > 2).sort((a, b) => b.length - a.length);
   const isData = k => { if (data.has(k)) return true; let r = k; for (const x of dl) if (r.includes(x)) r = r.split(x).join(' '); return !/[A-Za-z]{2,}/.test(r) };
