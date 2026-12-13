@@ -849,7 +849,7 @@ export default function SettingsPage() {
             {(["ko", "en"] as const).map((l) => (
               <button
                 key={l}
-                onClick={() => { setLang(l); saveNotifPatch({ language: l }); }}
+                onClick={() => { setLang(l); saveNotifPatch({ language: l, language_source: "chosen" }); }}
                 className={cn(
                   "flex-1 py-2 rounded-lg text-sm font-medium transition-colors",
                   lang === l

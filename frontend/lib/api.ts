@@ -512,6 +512,8 @@ export interface UserArea {
 
 export interface UserPreferences {
   language: string;
+  /** 언어 근거: chosen = 사용자가 고름, device = 기기 언어 자동, null = 옛 기본값(믿지 말 것). 메일·푸시가 본다. */
+  language_source?: "chosen" | "device" | null;
   min_severity: number;
   min_kscore: number;
   topics: string[];

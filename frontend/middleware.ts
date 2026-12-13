@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { UI_LANGS, htmlLangOf, isRtl, matchLang, type AppLang } from "./lib/languages";
+import { HOME_META_EXTRA, OG_LOCALE, homeUrl, type HomeMeta } from "./lib/seo/home-meta";
 
 /**
  * 검색 봇 UA 감지 → 깔끔한 HTML 직접 반환 (root `/` 전용).
@@ -8,7 +10,9 @@ import type { NextRequest } from "next/server";
  * NAVER 등 일부 크롤러가 <title>/<meta description>/OG 태그를 파싱하지 못함.
  * 봇에게는 script 없는 깨끗한 HTML을 직접 반환하여 메타태그를 확실히 전달.
  *
- * NAVER/Daum 봇 → 한국어, 그 외 봇 → 영어.
+ * 언어: 주소에 ?lang=xx(10개 언어)가 있으면 그 언어. 없으면 NAVER/Daum 봇 → 한국어, 그 외 봇 → 영어.
+ * 언어별 주소(영어 /, 나머지 /?lang=xx)를 hreflang 으로 서로 알린다 (구글 권고: 언어마다 다른 주소).
+ * 사람은 주소를 옮기지 않는다. 화면이 lib/languages.ts 규칙(직접 고른 언어 > ?lang= > 기기 언어 > 영어)으로 언어를 정한다.
  * 일반 유저: 온보딩 미완료 시 /onboarding으로 rewrite.
  */
 
@@ -55,29 +59,43 @@ const META_EN = {
   nav: `<a href="${SITE}/home">Dashboard</a> <a href="${SITE}/tension">Tension Ranking</a> <a href="${SITE}/feed">Conflict Feed</a> <a href="${SITE}/map">Global Map</a>`,
 };
 
-function botHtml(m: typeof META_KO) {
+const BOT_META: Record<AppLang, HomeMeta> = {
+  en: META_EN as HomeMeta,
+  ko: META_KO as HomeMeta,
+  ...HOME_META_EXTRA,
+};
+
+const HREFLANG_LINKS = [
+  ...UI_LANGS.map((l) => `<link rel="alternate" hreflang="${htmlLangOf(l)}" href="${homeUrl(l)}">`),
+  `<link rel="alternate" hreflang="x-default" href="${SITE}">`,
+].join("\n");
+
+/** canonical: ?lang=xx 로 들어온 언어 주소면 그 주소, 아니면 대표 주소(/) */
+function botHtml(m: HomeMeta, canonical: string) {
+  const ogLocale = OG_LOCALE[m.lang];
+  const ogAlternates = UI_LANGS.filter((l) => l !== m.lang)
+    .map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`)
+    .join("\n");
   return `<!DOCTYPE html>
-<html lang="${m.lang}">
+<html lang="${htmlLangOf(m.lang)}"${isRtl(m.lang) ? ' dir="rtl"' : ""}>
 <head>
 <meta charset="utf-8">
 <title>${m.title}</title>
 <meta name="description" content="${m.desc}">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="${SITE}">
-<link rel="alternate" hreflang="ko" href="${SITE}">
-<link rel="alternate" hreflang="en" href="${SITE}">
-<link rel="alternate" hreflang="x-default" href="${SITE}">
+<link rel="canonical" href="${canonical}">
+${HREFLANG_LINKS}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${m.ogTitle}">
 <meta property="og:description" content="${m.ogDesc}">
 <meta property="og:image" content="${SITE}/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="${SITE}">
+<meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="WeWantPeace">
-<meta property="og:locale" content="${m.lang === "ko" ? "ko_KR" : "en_US"}">
-<meta property="og:locale:alternate" content="${m.lang === "ko" ? "en_US" : "ko_KR"}">
+<meta property="og:locale" content="${ogLocale}">
+${ogAlternates}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${m.ogTitle}">
 <meta name="twitter:description" content="${m.ogDesc}">
@@ -91,6 +109,16 @@ ${m.body}
 <nav>${m.nav}</nav>
 </body>
 </html>`;
+}
+
+function botResponse(lang: AppLang, canonical: string) {
+  return new NextResponse(botHtml(BOT_META[lang], canonical), {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+    },
+  });
 }
 
 const APEX_HOST = "wewantpeace.live";
@@ -108,25 +136,13 @@ export function middleware(request: NextRequest) {
   if (request.nextUrl.pathname !== "/") return;
 
   const ua = request.headers.get("user-agent") || "";
+  const isKoreanBot = KOREAN_BOT_RE.test(ua);
 
-  if (KOREAN_BOT_RE.test(ua)) {
-    return new NextResponse(botHtml(META_KO), {
-      status: 200,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400",
-      },
-    });
-  }
-
-  if (GLOBAL_BOT_RE.test(ua)) {
-    return new NextResponse(botHtml(META_EN), {
-      status: 200,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400",
-      },
-    });
+  if (isKoreanBot || GLOBAL_BOT_RE.test(ua)) {
+    // ?lang=xx 언어 주소면 그 언어, 아니면 예전처럼 국내 포털 봇은 한국어·그 밖은 영어
+    const urlLang = matchLang(request.nextUrl.searchParams.get("lang"));
+    const lang: AppLang = urlLang ?? (isKoreanBot ? "ko" : "en");
+    return botResponse(lang, urlLang ? homeUrl(urlLang) : SITE);
   }
 
   if (request.cookies.get("onboarding_done")) return;
