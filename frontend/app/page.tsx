@@ -27,7 +27,7 @@ export default function RootPage() {
         Tension Index across 195 countries, personalized alerts, and global conflict map.
       </p>
       <ul>
-        <li>Tension Index: Real-time country-level tension in five levels, updated every 15 minutes</li>
+        <li>Tension Index: Real-time country-level scores (0–100), updated every 15 minutes</li>
         <li>KScore: AI-powered impact analysis personalized to your country</li>
         <li>Risk Radar: Military, Energy, Trade, Food, Finance — 5-axis risk assessment</li>
         <li>Market Snapshot: Oil, gold, gas prices &amp; exchange rates linked to conflicts</li>

@@ -195,7 +195,7 @@ export default function RootLayout({
                   "featureList": [
                     "Real-time conflict monitoring across 195 countries",
                     "KScore (Key Impact Score) personalized to your country",
-                    "Country-level Tension Index",
+                    "Country-level Tension Index (0-100)",
                     "AI-powered KScore alerts with push notifications",
                     "Interactive global crisis map",
                     "Multi-source news aggregation (RSS, Telegram)",
@@ -231,7 +231,7 @@ export default function RootLayout({
                       "name": "How does the Tension Index work?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "The Tension Index places each country on one of five levels, from Stable to Extreme, updated every 5 minutes. It is calculated from three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries).",
+                        "text": "The Tension Index is a 0-100 score assigned to each country, updated every 5 minutes. It is calculated from three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries). Levels range from Stable (0-20) to Extreme (80-100).",
                       },
                     },
                     {
