@@ -30,7 +30,7 @@ export type V2Code =
 export type V2Result<T = null> = { ok: true; data: T } | { ok: false; code: V2Code; detail?: string; limit?: number };
 
 export interface V2Session {
-  user: { email: string | null; nickname: string | null } | null;
+  user: { email: string | null; nickname: string | null; provider?: string | null } | null; // provider: password · google · apple · other(카카오·토스)
   needsProfile: boolean;
   plan: V2Plan;
   cycle: V2Cycle | null;
@@ -224,7 +224,10 @@ async function session(): Promise<V2Result<V2Session>> {
     }
     return me;
   }
-  const user = { email: me.data.email, nickname: me.data.nickname };
+  const fu = (await auth()).getFirebaseAuth()?.currentUser;
+  const pid = fu?.providerData[0]?.providerId || "";
+  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu ? "other" : null;
+  const user = { email: me.data.email, nickname: me.data.nickname, provider };
   if (!me.data.nickname || !me.data.agreed_terms_at) return ok({ ...empty, user, needsProfile: true });
 
   const [sub, areas] = await Promise.all([call<SubOut>("/subscriptions/my"), call<AreaOut[]>("/me/areas")]);
@@ -358,6 +361,44 @@ async function signOut(): Promise<V2Result> {
     /* 이미 나가 있으면 그대로 */
   }
   areaIds.clear();
+  return ok(null);
+}
+
+/* ── 계정 삭제 ───────────────────────────────────────────── */
+
+/**
+ * 계정 삭제 (Google Play·App Store 정책: 앱 안에서 찾기 쉽게).
+ * 이메일 계정은 비밀번호로 한 번 더 확인한다(창이 뜨지 않아 앱 WebView 에서도 됨).
+ * 구글·애플·카카오·토스 계정은 다시 로그인 창을 띄우지 않는다 — 앱에서는 리다이렉트라 흐름이 끊기고,
+ * 서버가 관리자 권한으로 지우므로 최근 로그인이 필요 없다. 화면이 "되돌릴 수 없음" 확인을 받는다.
+ * 서버 DELETE /auth/account: 개인정보 익명화, 기기 토큰·관심 지역 삭제, Firebase 사용자 삭제.
+ * 스토어 구독은 이걸로 끝나지 않는다(화면이 먼저 안내).
+ */
+async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Result> {
+  if (o.password) {
+    try {
+      const a = await auth();
+      const u = a.getFirebaseAuth()?.currentUser;
+      if (!u?.email) return fail("auth");
+      const fb = await import("firebase/auth");
+      await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, o.password));
+    } catch (e) {
+      return fail(firebaseCode(e));
+    }
+  }
+  const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
+  if (!r.ok) return r;
+  try {
+    await (await auth()).getFirebaseAuth()?.currentUser?.delete();
+  } catch {
+    /* 서버가 이미 지웠으면 여기서 실패해도 된다 */
+  }
+  await signOut();
+  try {
+    localStorage.clear();
+  } catch {
+    /* 저장소를 못 쓰는 브라우저 */
+  }
   return ok(null);
 }
 
@@ -545,6 +586,7 @@ export const WWP_API = {
   checkNickname,
   register,
   signOut,
+  deleteAccount,
   follow,
   unfollow,
   setMarketing,
