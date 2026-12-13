@@ -444,5 +444,7 @@ async def test_travel_pass_checkout_without_product_is_refused(db, monkeypatch):
     monkeypatch.setattr(settings, "dodo_product_travel_pass", "")
     u = await make_user(db, "free")
     async with client(db, u) as c:
-        r = await c.post("/dodopayments/create-checkout", json={"plan": "travel_pass"})
-        assert r.status_code >= 400
+        r = await c.post("/payments/dodo/create-checkout", json={"plan": "travel_pass"})
+        assert r.status_code == 500 and "상품 ID" in r.json()["detail"]
+        r = await c.post("/payments/dodo/create-checkout", json={"plan": "pro_plus"})
+        assert r.status_code == 410 and r.json()["detail"]["code"] == "PLAN_RETIRED"

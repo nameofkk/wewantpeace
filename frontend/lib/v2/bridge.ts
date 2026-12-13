@@ -10,6 +10,7 @@
 import { API_BASE } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
 import { clearReferral, pendingReferral } from "@/lib/referral-capture";
+import { hasPendingCheckout, logPaywall, pricingApi, savePendingCheckout, sessionId, takePendingCheckout, watchPlansView } from "@/lib/v2/pricing";
 
 export type V2Plan = "pro" | "plus" | null;
 export type V2Cycle = "m" | "y" | "l";
@@ -43,6 +44,9 @@ export interface V2Session {
   follows: string[]; // 국가 코드
   marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
   platform: string; // web · android-twa · android-native · ios-native · ios-app · toss
+  // 요금제 개편(2026-12-14): plan 은 시안 호환용(업무용도 "pro"), 실제 등급은 tier. pass 는 여행 패스(30일, 자동 갱신 없음)
+  tier: "free" | "pro" | "business";
+  pass: boolean;
 }
 
 export interface V2Profile {
@@ -78,8 +82,10 @@ function codeOf(status: number, body: unknown): V2Code {
   if (status === 409) return "taken";
   if (status === 400 || status === 422) return "invalid";
   if (status === 403) {
-    const d = (body as { detail?: { error?: string } | string })?.detail;
-    if (typeof d === "object" && d?.error && /limit/i.test(d.error)) return "limit";
+    const d = (body as { detail?: { error?: string; code?: string } | string })?.detail;
+    // 한도(LIMIT_REACHED, 옛 FREE_AREA_LIMIT)와 요금제 부족(PLAN_REQUIRED)은 로그인 문제가 아니라 요금제 안내로
+    const c = typeof d === "object" && d ? d.code || d.error || "" : "";
+    if (/limit/i.test(c) || c === "PLAN_REQUIRED") return "limit";
     return "auth";
   }
   return "server";
@@ -162,7 +168,10 @@ async function platform(): Promise<string> {
   return isTossMiniApp() ? "toss" : detectPlatform();
 }
 
-const PLAN_IN: Record<string, V2Plan> = { pro: "pro", pro_plus: "plus", plus: "plus" };
+// Pro+ 는 판매 중단(2026-12-14). 남은 Pro+ 는 Pro 와 같은 권한이라 시안에는 "pro" 로 보여 준다. 업무용도 시안 호환으로 "pro"
+const PLAN_IN: Record<string, V2Plan> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "pro" };
+const TIER_IN: Record<string, "free" | "pro" | "business"> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "business" };
+const PASS_INTERVAL = "pass_30d";
 const PLAN_OUT: Record<"pro" | "plus", string> = { pro: "pro", plus: "pro_plus" };
 const CYCLE_IN: Record<string, V2Cycle> = { monthly: "m", annual: "y", yearly: "y", lifetime: "l" };
 const CYCLE_OUT: Record<V2Cycle, string> = { m: "monthly", y: "annual", l: "lifetime" };
@@ -197,6 +206,7 @@ interface AreaOut {
 }
 
 async function session(): Promise<V2Result<V2Session>> {
+  watchPlansView(); // 요금제 화면 열림 기록 (로그인 전 사람도 센다, 한 번만 설치)
   const plat = await platform();
   const empty: V2Session = {
     user: null,
@@ -211,6 +221,8 @@ async function session(): Promise<V2Result<V2Session>> {
     follows: [],
     marketing: false,
     platform: plat,
+    tier: "free",
+    pass: false,
   };
   const tok = await idToken();
   if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
@@ -241,19 +253,43 @@ async function session(): Promise<V2Result<V2Session>> {
         areaIds.set(a.country_code, a.id);
         follows.push(a.country_code);
       }
-  return ok({
+  // 권한은 계정의 plan 이 기준 (업무용은 관리자가 켜서 구독 기록이 없을 수 있다)
+  const rawPlan = me.data.plan && me.data.plan !== "free" ? me.data.plan : s?.plan || "free";
+  const pass = s?.billing_interval === PASS_INTERVAL;
+  const out: V2Session = {
     ...empty,
     user,
-    plan: PLAN_IN[s?.plan || me.data.plan] ?? null,
+    plan: PLAN_IN[rawPlan] ?? null,
     cycle: s?.billing_interval ? CYCLE_IN[s.billing_interval] ?? null : null,
     status: s && s.status !== "free" ? s.status : null,
-    renews: s?.next_billing_at ?? null,
-    ends: s?.cancelled_at ? s.expires_at ?? null : null,
+    renews: pass ? null : s?.next_billing_at ?? null,
+    ends: pass || s?.cancelled_at ? s?.expires_at ?? null : null,
     trialEnd: s?.trial_end ?? null,
     store: s?.platform ?? null,
     follows,
     marketing: !!me.data.marketing_agreed_at,
-  });
+    tier: TIER_IN[rawPlan] ?? "free",
+    pass,
+  };
+  scheduleResume();
+  return ok(out);
+}
+
+/* ── 로그인 뒤 결제 이어가기 (lib/v2/pricing.ts) ─────────── */
+
+let resumeScheduled = false;
+/** 로그인 전에 누른 결제가 있으면, 로그인이 끝나 session() 이 사용자를 돌려줄 때 한 번 다시 연다 */
+function scheduleResume() {
+  if (resumeScheduled || typeof window === "undefined" || !hasPendingCheckout()) return;
+  resumeScheduled = true;
+  // 로그인 창이 닫히고 화면이 바뀐 다음에 연다
+  setTimeout(() => {
+    const p = takePendingCheckout();
+    resumeScheduled = false;
+    if (!p) return;
+    logPaywall("resume", p.trigger, { plan: p.plan, meta: { cycle: p.cycle } });
+    void (p.plan === "travel_pass" ? buyPass(p.trigger) : checkout("pro", p.cycle, p.trigger));
+  }, 500);
 }
 
 function firebaseCode(e: unknown): V2Code {
@@ -442,7 +478,13 @@ let dodoReady: Promise<typeof import("dodopayments-checkout").DodoPayments> | nu
 function dodo() {
   if (!dodoReady)
     dodoReady = import("dodopayments-checkout").then(({ DodoPayments }) => {
-      DodoPayments.Initialize({ mode: "live", displayType: "overlay", onEvent: () => {} });
+      DodoPayments.Initialize({
+        mode: "live",
+        displayType: "overlay",
+        onEvent: (e: { event_type?: string }) => {
+          if (e?.event_type === "checkout.closed") logPaywall("checkout_close", lastTrigger, { plan: lastPlan });
+        },
+      });
       return DodoPayments;
     });
   return dodoReady;
@@ -454,8 +496,12 @@ function dodo() {
  * 카드를 받는 체험(자동 결제)은 한국 전자상거래법(2025-02-14 시행)상 유료 전환 전 30일 안에 따로 동의를 받아야 해서 쓰지 않는다.
  * 돌려주는 값: 시작함 → ok(true), 이미 체험·무료 혜택을 썼음 → ok(false), 그 밖의 실패 → 실패 그대로.
  */
-async function startTrial(): Promise<V2Result<boolean>> {
-  const r = await call<{ trial_end: string }>("/subscriptions/start-trial", { method: "POST", auth: true });
+async function startTrial(trigger = "plans"): Promise<V2Result<boolean>> {
+  const r = await call<{ trial_end: string }>("/subscriptions/start-trial", {
+    method: "POST",
+    auth: true,
+    body: { session_id: sessionId() || undefined, trigger },
+  });
   if (r.ok) {
     trackEvent("trial_start", { source: "v2" });
     return ok(true);
@@ -469,18 +515,34 @@ async function startTrial(): Promise<V2Result<boolean>> {
  * 앱·토스는 스토어 결제·검증이 이미 갖춰진 /upgrade 로 보낸다 (data.redirect 참).
  * Pro 월·연 결제를 누른 무료 사용자가 아직 체험을 안 썼으면 결제 창 대신 카드 없는 7일 체험을 시작한다.
  */
-async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<{ redirect: boolean; trial?: boolean }>> {
+let lastTrigger = "plans";
+let lastPlan = "pro";
+
+async function checkout(plan: "pro" | "plus", cycle: V2Cycle, trigger = "plans"): Promise<V2Result<{ redirect: boolean; trial?: boolean }>> {
+  lastTrigger = trigger;
+  lastPlan = "pro";
+  // Pro+ 는 판매 중단(2026-12-14). 시안의 두 번째 요금제 버튼은 업무용 안내로 보낸다
+  if (plan === "plus") {
+    logPaywall("business_click", trigger, { plan: "business" });
+    location.href = `/business?from=${encodeURIComponent(trigger)}`;
+    return ok({ redirect: true });
+  }
   const s = await session();
   if (!s.ok) return s;
-  if (!s.data.user) return fail("auth");
-  if (s.data.needsProfile) return fail("profile");
+  if (!s.data.user || s.data.needsProfile) {
+    // 로그인(또는 가입 마무리) 뒤 이 결제를 바로 다시 연다
+    savePendingCheckout({ plan: "pro", cycle, trigger });
+    logPaywall("login_required", trigger, { plan: "pro", meta: { cycle } });
+    return fail(s.data.user ? "profile" : "auth");
+  }
+  logPaywall("click", trigger, { plan: "pro", meta: { cycle } });
   trackEvent("paywall_cta_click", { plan, cycle, source: "v2" });
   if (s.data.platform !== "web") {
     location.href = `/upgrade?plan=${PLAN_OUT[plan]}&cycle=${CYCLE_OUT[cycle]}&source=v2`;
     return ok({ redirect: true });
   }
   if (plan === "pro" && cycle !== "l" && !s.data.plan && !s.data.trialEnd) {
-    const t = await startTrial();
+    const t = await startTrial(trigger);
     if (!t.ok) return t;
     if (t.data) {
       // 요금제 표시·팔로우 한도가 Pro 로 바뀌도록 화면을 새로 읽는다
@@ -488,10 +550,14 @@ async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<
       return ok({ redirect: true, trial: true });
     }
   }
+  return openDodo({ plan: PLAN_OUT[plan], billing_interval: CYCLE_OUT[cycle], trigger });
+}
+
+async function openDodo(body: { plan: string; billing_interval: string; trigger: string }): Promise<V2Result<{ redirect: boolean }>> {
   const r = await call<{ checkout_url: string }>("/payments/dodo/create-checkout", {
     method: "POST",
     auth: true,
-    body: { plan: PLAN_OUT[plan], billing_interval: CYCLE_OUT[cycle] },
+    body: { ...body, session_id: sessionId() || undefined },
   });
   if (!r.ok) return r;
   if (!r.data.checkout_url) return fail("server");
@@ -504,6 +570,25 @@ async function checkout(plan: "pro" | "plus", cycle: V2Cycle): Promise<V2Result<
     return ok({ redirect: true });
   }
   return ok({ redirect: false });
+}
+
+/**
+ * 여행 패스: 30일 Pro, 한 번 결제, 자동 갱신 없음 (PRD H-1). 웹에서만 판다(앱은 스토어 규정상 스토어 결제만 가능).
+ * 이미 자동 갱신 Pro·업무용이면 서버가 409(taken). 패스 중에 다시 사면 남은 날짜 뒤에 30일이 붙는다.
+ */
+async function buyPass(trigger = "plans"): Promise<V2Result<{ redirect: boolean }>> {
+  lastTrigger = trigger;
+  lastPlan = "travel_pass";
+  const s = await session();
+  if (!s.ok) return s;
+  if (s.data.platform !== "web") return fail("notfound", { detail: "web_only" });
+  if (!s.data.user || s.data.needsProfile) {
+    savePendingCheckout({ plan: "travel_pass", cycle: "m", trigger });
+    logPaywall("login_required", trigger, { plan: "travel_pass" });
+    return fail(s.data.user ? "profile" : "auth");
+  }
+  logPaywall("click", trigger, { plan: "travel_pass" });
+  return openDodo({ plan: "travel_pass", billing_interval: "monthly", trigger });
 }
 
 /**
@@ -624,6 +709,7 @@ export const WWP_API = {
   unfollow,
   setMarketing,
   checkout,
+  buyPass,
   startTrial,
   restore,
   manage,
@@ -641,5 +727,7 @@ export const WWP_API = {
   badges,
   referral,
   track,
+  /** 요금제 개편 새 기능 묶음 (lib/v2/pricing.ts) */
+  pricing: pricingApi,
 };
 export type V2Api = typeof WWP_API;
