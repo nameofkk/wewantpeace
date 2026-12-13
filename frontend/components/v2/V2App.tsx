@@ -9,11 +9,11 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { enrichBrief } from "@/lib/v2/team/enrich";
+import { attachTeamFeatures } from "@/lib/v2/team/features";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
-import { enrichBrief } from "@/lib/v2/team/enrich";
-import { attachTeamFeatures } from "@/lib/v2/team/features";
 
 declare global {
   interface Window {
