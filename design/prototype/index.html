@@ -538,6 +538,17 @@ body.reading .hud{display:none!important}
 .ph b{font-weight:600;font-size:14.5px}
 .ph span{font-size:12.5px;color:var(--faint)}
 .pb{padding:8px 16px 12px;overflow:auto;flex:1;min-height:0}
+/* a panel whose list runs an entry or two past its box scrolls inside it: the foot of the list fades, and the panel's footer says how many entries
+   are below with a key that scrolls to them; both go once the end is reached */
+.pb.ovf:not(.end){-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.12))}
+.pf.pbx{display:flex;align-items:center;gap:10px}
+.pf.pbx>.pft2{flex:1 1 auto;min-width:0}
+.pf.pbf{padding-top:6px;padding-bottom:6px;justify-content:flex-end}
+.pbm{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 2px;border:0;background:none;color:var(--dim);font:600 12px/1 var(--ui);white-space:nowrap;cursor:pointer}
+.board.hw .pbm{color:var(--ink)}
+.pbm svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbm:hover{text-decoration:underline;text-underline-offset:3px}.pbm:focus-visible{outline:2px solid #e9b44c;outline-offset:2px;border-radius:3px}
+.pbm[hidden],.pf.pbf.off{display:none}
 .pf{padding:8px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
 .pf a{color:var(--dim)}
 /* board: notices pinned to a perforated panel, with reports running across the top */
@@ -904,6 +915,56 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .pway p{margin:0;flex:1 1 280px;font-size:14px;color:var(--dim);line-height:1.45}
 .pway b{color:var(--ink);font-weight:500;white-space:nowrap}
 .pway .btn{flex:none}
+.pboth{display:none}
+/* PC: the plans fit one screen, as the rules ask. The two plan cards become a strip side by side, the rows run in two columns that
+   each carry their own Free and Pro heads, and the pass and Business lines share a row */
+@media (min-width:1200px){
+ #ovPlans .plansb{width:min(1180px,100%)}
+ .ptab{display:flex!important;flex-direction:column}
+ .ptab thead{order:1}.ptab .pboth{order:2}.ptab tbody{order:3}
+ .ptab .g1{display:none}
+ .pboth{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:12px 0 2px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--dim);text-align:left;caption-side:top}
+ .pboth b{color:var(--ink);font-weight:600;margin-right:2px}
+ .pboth span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+ .pboth .ok{width:11px;height:6px;transform:translate(0,-1px) rotate(-45deg)}
+ .ptab .grp.c2{break-before:column}
+ .plhead{margin-bottom:14px}
+ .ptab,.ptab thead,.ptab tbody{display:block}
+ .ptab thead tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+ .ptab thead th:first-child{display:none}
+ .ptab thead th,.ptab thead th.pro{position:static;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nm pr bt" "nm pe bt";align-items:center;column-gap:20px;padding:10px 16px;border:1px solid var(--line2);border-radius:12px}
+ .ptab thead th.pro{box-shadow:inset 0 1px 0 var(--ink)}
+ .ptab thead .pnm{grid-area:nm;align-self:center}
+ .ptab thead .pr2{grid-area:pr;margin:0}
+ .ptab thead .per{grid-area:pe;min-height:0;margin:0}
+ .ptab thead .btn{grid-area:bt;width:auto;min-width:190px}
+ .ptab tbody{columns:2;column-gap:30px;margin-top:6px}
+ .ptab tbody tr{display:grid;grid-template-columns:minmax(0,1fr) 116px 168px;break-inside:avoid}
+ .ptab tbody th,.ptab tbody td{display:flex;align-items:center;padding:5px 10px;min-height:32px;font-size:13.5px;line-height:1.3}
+ .ptab tbody td{justify-content:center;text-align:center}
+ .ptab .grp{break-after:avoid;break-inside:avoid}
+ .ptab .grp th{grid-column:1;grid-row:1;padding:12px 10px 6px}
+ .ptab .grp::before,.ptab .grp::after{grid-row:1;display:flex;align-items:flex-end;justify-content:center;padding:0 10px 6px;font:600 11.5px/1 var(--ui);letter-spacing:.02em;color:var(--faint);border-bottom:1px solid var(--line2)}
+ .ptab .grp::before{content:'Free';grid-column:2}
+ .ptab .grp::after{content:'Pro';grid-column:3;color:var(--dim);background:rgba(233,238,245,.045)}
+ .pway{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;margin-top:10px}
+ .pway>div{padding:10px 2px}
+ .acct{margin-top:10px;padding-top:10px}
+ .notes{margin-top:10px}
+}
+/* laptops under about 860px of height: the same layout, a little tighter */
+@media (min-width:1200px) and (max-height:860px){
+ #ovPlans .ovb{padding-top:18px;padding-bottom:16px}
+ #ovPlans .plhead h2{font-size:34px;margin-bottom:4px}
+ .plhead{margin-bottom:10px}
+ .ptab tbody th,.ptab tbody td{min-height:29px;padding:4px 10px;font-size:13px}
+ .ptab .grp th{padding:9px 10px 5px}
+ .pway>div{padding:7px 2px}
+ .pway p{font-size:13.5px}
+ .acct{margin-top:6px;padding-top:8px}
+ .notes{margin-top:6px}
+ .pboth{margin-top:8px;padding:6px 12px}
+}
 .notes b{color:var(--ink);font-weight:500}
 .mth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
 .mth div{border-top:1px solid var(--line2);padding-top:12px}
@@ -1682,6 +1743,12 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 0 2px rgba(0,0,0,.25),2px 4px 4px rgba(0,0,0,.3),0 34px 70px rgba(0,0,0,.65)}
 #ovMethod .ovb::before{content:"WWP FDF   METHOD   REV C   11 DEC";position:absolute;left:clamp(16px,3vw,32px);top:37px;font:600 10.5px/1 var(--num);letter-spacing:.12em;color:rgba(21,24,28,.6);white-space:pre}
 #ovMethod .ovb .x{background:rgba(255,255,255,.6);color:var(--ink);border-color:rgba(21,24,28,.3)}
+/* the punch holes, the ruled line and the print belong to the sheet, so they scroll with the words instead of staying over them */
+#ovMethod .ovb{background-attachment:local}
+/* the close key stays in reach while a long sheet scrolls: it rides in the top corner, where it sat before (QA 12-14) */
+#ovPlans .ovb>.x,#ovMethod .ovb>.x{position:sticky;z-index:6;display:block;right:auto;margin-left:auto;margin-right:calc(14px - clamp(16px,3vw,32px))}
+#ovPlans .ovb>.x{top:-10px;margin-top:-10px;margin-bottom:-26px}
+#ovMethod .ovb>.x{top:-44px;margin-top:-44px;margin-bottom:8px}
 
 /* PLANS and the ACCESS terminal: a display behind glass in a painted bezel, screws in the corners, dust and a smudge on the pane */
 #ovPlans .ovb{border:11px solid transparent;border-radius:18px;
@@ -1803,7 +1870,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ptab,.ptab thead,.ptab tbody{display:block}
  .ptab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .ptab th,.ptab td{display:block;padding:8px 6px}
- .ptab thead th{top:-24px;padding:10px 6px 12px}
+ .ptab thead{position:sticky;top:-24px;z-index:2;background:var(--bg)}
+ .ptab thead th{position:static;padding:10px 6px 12px}
  .ptab thead th:first-child{display:none}
  .ptab tbody th{grid-column:1/-1;padding:12px 2px 0;border-bottom:0;color:var(--ink);font-size:13.5px}
  .ptab .grp th{padding:20px 2px 8px;border-bottom:1px solid var(--line2)}
@@ -2656,27 +2724,28 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.</p></div>
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
  <table class="ptab">
+  <caption class="pboth"><b>Both plans include</b><span><i class="ok" aria-hidden="true"></i>Today's brief, 3 to 5 verified changes</span><span><i class="ok" aria-hidden="true"></i>Every source count, label and correction</span><span><i class="ok" aria-hidden="true"></i>The 3D globe, today</span><span><i class="ok" aria-hidden="true"></i>Weekly email</span></caption>
   <thead><tr><th scope="col">Compare plans</th>
    <th scope="col"><div class="pnm">Free</div><div class="pr2"><span class="roll"><span>$0</span></span></div><span class="per">For everyone, no card needed</span><a class="btn" id="freeCta" href="#signup"><span class="lbl-l">Create a free account</span><span class="lbl-s">Sign up free</span></a></th>
    <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup"><span class="lbl-l">Try Pro for 7 days</span><span class="lbl-s">Try 7 days</span></a></th></tr></thead>
   <tbody>
-   <tr class="grp"><th colspan="3" scope="colgroup">Free for everyone</th></tr>
-   <tr><th scope="row">Today's brief, 3 to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Every source count, label and correction</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">The 3D globe, today</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr><th scope="row">Weekly email</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="grp g1"><th colspan="3" scope="colgroup">Free for everyone</th></tr>
+   <tr class="g1"><th scope="row">Today's brief, 3 to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="g1"><th scope="row">Every source count, label and correction</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="g1"><th scope="row">The 3D globe, today</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="g1"><th scope="row">Weekly email</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="grp"><th colspan="3" scope="colgroup">Places and alerts</th></tr>
-   <tr><th scope="row">Places you follow, a country or a city with a radius</th><td class="num">2</td><td class="pro class="num"">10</td></tr>
-   <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro class="num"">50</td></tr>
+   <tr><th scope="row">Places you follow, a country or a city with a radius</th><td class="num">2</td><td class="pro num">10</td></tr>
+   <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro num">50</td></tr>
    <tr><th scope="row">How alerts arrive</th><td>As they happen</td><td class="pro">As they happen, or a daily or weekly summary</td></tr>
    <tr><th scope="row">Critical events arrive right away, past the limit and the summary</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
-   <tr class="grp"><th colspan="3" scope="colgroup">History and trips</th></tr>
+   <tr class="grp c2"><th colspan="3" scope="colgroup">History and trips</th></tr>
    <tr><th scope="row">Time machine</th><td>7 days</td><td class="pro">30 days</td></tr>
    <tr><th scope="row">Share a moment from the time machine</th><td>Open shared links</td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Trip dates on a place, and a trip card to share</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Trips imported from a calendar</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro">3 calendars</td></tr>
-   <tr><th scope="row">Contacts for a safety check-in</th><td class="num">1</td><td class="pro class="num"">5</td></tr>
+   <tr><th scope="row">Contacts for a safety check-in</th><td class="num">1</td><td class="pro num">5</td></tr>
    <tr class="grp"><th colspan="3" scope="colgroup">Devices and email</th></tr>
    <tr><th scope="row">Widgets on desktop and phone</th><td class="num">1</td><td class="pro">More, pick their places</td></tr>
    <tr><th scope="row">Daily email edition</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
@@ -3066,7 +3135,7 @@ ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p><
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
 <section class="ncolo"><h4>About this paper <a href="#method">How we count</a></h4><div class="ncg"><p><b>What gets in.</b> A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.</p><p><b>Where it comes from.</b> ${(()=>{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');return f&&m?`About ${f} news feeds, read in a full pass about every ${m[0]} minutes.`:'News feeds from outlets around the world, read in full passes through the day.'})()} Each story names its outlets and their times.</p><p><b>What we print.</b> Headlines, outlet names and links. The full story is at the outlet.</p><p><b>Mistakes.</b> Report one from any story. Every correction is printed here, with its time.</p></div></section><footer class="nfoot"><span><b>You're caught up.</b> Next edition at 07:00 UTC, in <span class="num cdn">${cdTxt()}</span>.</span><span class="npg">Page A1</span></footer>`};
 const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.matches('.pq'))return;const raw=e.target.value.trim(),q=raw.toLowerCase();let n=0;root.querySelectorAll('.pst').forEach(a=>{const s=S[+a.dataset.i],ok=!q||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(q);a.hidden=!ok;n+=ok});const pn=root.querySelector('.pnone');pn.hidden=n>0;pn.textContent=`Nothing in this edition matches ${raw}. Try a country or a topic such as sanctions.`;if(!inList&&window.npFit)npFit('reset')});
- const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>HK.openCard&&HK.openCard(i),700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
+ const go=a=>{const i=+a.dataset.i;if(inList){const n=a.querySelector('.ol');if(n){n.remove();return}a.insertAdjacentHTML('beforeend',`<div class="ol">${S[i].outlets.map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>`)}else{const k=()=>setTimeout(()=>{HK.cardFrom='list';HK.openCard&&HK.openCard(i)},700);if(paperOn&&!RM)HK.afterFold=k;else k();location.hash='window'}};
  root.addEventListener('click',e=>{if(e.target.closest('a,input'))return;const a=e.target.closest('.pst');if(a)go(a)});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
@@ -5050,12 +5119,14 @@ let cardI=-1,cardR=null;
 const GR={A:1,B:.62,C:.36,D:.18};
 const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest. Political lean comes once we have lean ratings.</span></div></div>`};
 const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
-const openCard=i=>{evI=-1;closePaper();cardI=i;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
+const openCard=i=>{evI=-1;closePaper();cardI=i;cardBack=HK.cardFrom||null;HK.cardFrom=null;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
  $('#cardC').innerHTML=`<div class="pl"><a href="${PG('country',s.cc)}">${esc(s.place)}</a>, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><a class="tlink" href="${PG('issue',i)}">Full page</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
  $('#card').classList.add('on');placeCard()};
-const closeCard=()=>{cardI=-1;evI=-1;$('#card').classList.remove('on')};
+const closeCard=()=>{cardI=-1;evI=-1;cardBack=null;$('#card').classList.remove('on')};
+/* a story opened from the board, the paper or another wall goes back there when the person closes its card */
+let cardBack=null;const userCloseCard=()=>{const b=cardBack;closeCard();if(b&&location.hash.slice(1)!==b)location.hash=b};
 HK.openCard=openCard;HK.closeCard=closeCard;HK.refreshCard=()=>{if(cardI>=0)$('#cActs').firstElementChild.outerHTML=folBtn(S[cardI].cc)};
-$('#cardX').onclick=closeCard;
+$('#cardX').onclick=userCloseCard;
 $('#card').addEventListener('click',e=>{const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
  const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
  const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
@@ -5091,15 +5162,15 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','signup','login'];
+let baseH='',ovS=[];const OVH=['plans','method','signup','login','account'];
 const noteH=()=>{const h=location.hash.slice(1);if(OVH.includes(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
- if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}closeCard();return}
+ if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}if(cardI>=0||evI>=0)userCloseCard();else closeCard();return}
  if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
-$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>openCard(+b.dataset.i),640)});
+$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
 
 /* home scroll: the text changes, and so does the globe */
 let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1,hlNew=false;
@@ -5238,7 +5309,7 @@ $('#warBtn').addEventListener('click',()=>setWar(!warOn));
 $('#wPlay').addEventListener('click',()=>{if(rp.on)rp.on=false;else{if(rp.q>=1)rp.q=0;prevCur=wFrom+wSpan*rp.q;rp.on=true;WARC.forEach(e=>e.arc.fire=-99)}playIc();wCount()});
 $('#wBars').addEventListener('click',ev=>{const b=$('#wBars').getBoundingClientRect();rp.on=false;rp.q=clamp((ev.clientX-b.left)/b.width);prevCur=wFrom+wSpan*rp.q;playIc();wCount()});
 $$('#warP .wseg button').forEach((b,k,A)=>b.addEventListener('click',()=>{const nb=b.getAttribute('aria-pressed')==='true'&&matchMedia('(max-width:600px)').matches?A[(k+1)%A.length]:b,t=$(`#tm button[data-r="${nb.dataset.r}"]`);if(t)t.click()}));
-const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;focusLL(e.lat,e.lon,.8);const F=e.from;
+const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;cardBack=HK.cardFrom||null;HK.cardFrom=null;focusLL(e.lat,e.lon,.8);const F=e.from;
  const basis=e.basis==='ucdp'?'UCDP confirmed record':e.basis==='official'?(e.src||'Official statement'):`${e.n} independent outlet${e.n>1?'s':''}`;
  const why=e.why||(e.basis==='ucdp'?`UCDP confirmed this event weeks later, with a best estimate of ${e.deaths} ${e.deaths===1?'death':'deaths'}.`:e.c?(e.basis==='official'?'Confirmed by an official statement. Outlet reports are still coming in.':`Confirmed by ${e.n} independent outlets.`):`${e.n===1?'One outlet':e.n+' outlets'} so far. It stays estimated until 3 independent outlets or an official statement agree.`);
  $('#cardC').innerHTML=`<div class="pl">${esc(e.place)}, ${esc(e.area)}</div><h3 id="cardH">${esc(e.title||(WTY[e.ty]+(e.c?' in ':' reported in ')+e.place))}</h3><p>${esc(why)}</p><div class="cmeta">${e.c?'<span class="lbl wc">Confirmed</span>':'<span class="lbl u">Estimated</span>'}<span>${agoT(e.t)}, ${fmtT(e.t)}</span></div>
@@ -5421,7 +5492,10 @@ $('#layCredB').addEventListener('click',()=>credOpen(!$('#layCred').classList.co
 $('#gl').addEventListener('pointerdown',()=>{if($('#layCred').classList.contains('open'))credOpen(false)});
 const setLayP=open=>{tierL=open;if(open&&hudC)hudCol(false);tierSync()};
 $('#layBtn').addEventListener('click',()=>setLayP(!tierL));
-$('#layBk').addEventListener('click',e=>{const b=e.target.closest('.lpb');if(!b)return;const k=b.dataset.l,on=!layOn.has(k),fi=layF.indexOf(k);if(fi>=0)layF.splice(fi,1);on?(layOn.add(k),layF.push(k)):layOn.delete(k);if(on&&LY[k].f)focusLL(LY[k].f[0],LY[k].f[1],.7);laySync()});
+$('#layBk').addEventListener('click',e=>{const b=e.target.closest('.lpb');if(!b)return;const k=b.dataset.l,on=!layOn.has(k),fi=layF.indexOf(k);
+ /* Pro layers stay locked on Free: the key shakes and says what it needs */
+ if(on&&LY[k].pro&&!AU.plan){lockT(`${LY[k].t} is a Pro layer. Free has night lights, damage maps, displacement and airspace.`);shake(b);return}
+ if(fi>=0)layF.splice(fi,1);on?(layOn.add(k),layF.push(k)):layOn.delete(k);if(on&&LY[k].f)focusLL(LY[k].f[0],LY[k].f[1],.7);laySync()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&tierL&&!$('#card.on')){setLayP(false);$('#layBtn').focus()}});
 laySync();
 /* a card for one item on a layer: the fields the app needs from the API, and the credit its terms ask for */
@@ -5471,7 +5545,7 @@ const tkRO=new ResizeObserver(()=>tkFit());tkRO.observe($('#tkx'));
 const tkAdd=x=>{x.nw=true;const el=$('#tkt'),C=el.querySelectorAll('.tkc');let ix=0,wr;if(!RM&&C.length===2&&C[0].offsetWidth){const W0=C[0].offsetWidth,o=-new DOMMatrix(getComputedStyle(el).transform).m41||0;let r=o+el.parentNode.clientWidth;wr=r>=W0;if(wr)r-=W0;const B=[...C[0].children];ix=B.findIndex(b=>b.offsetLeft>=r);if(ix<0)ix=B.length}TK.splice(ix,0,x);tkRender(RM?undefined:!!wr);const k=$('#tkx');k.classList.remove('blink');void k.offsetWidth;k.classList.add('blink');setTimeout(()=>{x.nw=false;$$('#tkt .tki.new').forEach(b=>b.classList.remove('new'))},9000)};
 tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
 $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
- const go=()=>{if(b.dataset.i)openCard(+b.dataset.i);else{if(!warOn)setWar(true);openEv(+b.dataset.w)}};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}});
+ const go=()=>{if(b.dataset.i)openCard(+b.dataset.i);else{if(!warOn)setWar(true);openEv(+b.dataset.w)}};if(mode==='cabin'&&view==='window')go();else{const from=mode==='cabin'&&VIEWS.includes(view)&&view!=='access'?view:null;location.hash='window';setTimeout(()=>{HK.cardFrom=from;go()},900)}});
 const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
  e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
 $('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
@@ -5572,6 +5646,21 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
    if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
+/* the "more below" key on a panel that scrolls an entry or two */
+{const DN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',RMm=matchMedia('(prefers-reduced-motion: reduce)');
+ const list=pb=>{let k=pb;while(k.children.length===1&&k.firstElementChild.children.length>1)k=k.firstElementChild;return[...k.children].filter(e=>e.offsetHeight&&!e.classList.contains('pgx'))};
+ const left=pb=>{const r=pb.getBoundingClientRect().bottom-4;return list(pb).filter(e=>e.getBoundingClientRect().bottom>r+2).length};
+ const set=(pb,k)=>{const n=left(pb),end=n===0||pb.scrollTop+pb.clientHeight>=pb.scrollHeight-6;pb.classList.toggle('end',end);k.hidden=end;
+  const f=k.parentElement;if(f.classList.contains('pbf'))f.classList.toggle('off',end);if(!end)k.lastChild.textContent=n===1?'1 more below':n+' more below'};
+ const cue=()=>{document.querySelectorAll('.wall .pb').forEach(pb=>{const pn=pb.closest('.pn');if(!pn)return;let k=pn.querySelector('.pbm');
+  const vis=pb.offsetParent&&pb.clientHeight>40,ov=vis&&getComputedStyle(pb).overflowY!=='visible'&&pb.scrollHeight>pb.clientHeight+4&&!pb.classList.contains('pgd');
+  pb.classList.toggle('ovf',!!ov);if(!ov){if(k){k.hidden=true;const f=k.parentElement;if(f.classList.contains('pbf'))f.classList.add('off')}return}
+  if(!k){let f=pb.nextElementSibling;if(!f||!f.classList.contains('pf')){f=document.createElement('div');f.className='pf pbf';pb.after(f)}else{const w=document.createElement('span');w.className='pft2';w.append(...f.childNodes);f.appendChild(w)}f.classList.add('pbx');
+   k=document.createElement('button');k.type='button';k.className='pbm';k.innerHTML=DN+'<span></span>';f.appendChild(k);
+   k.addEventListener('click',()=>pb.scrollBy({top:Math.max(60,pb.clientHeight*.8),behavior:RMm.matches?'auto':'smooth'}));
+   pb.addEventListener('scroll',()=>set(pb,k),{passive:true})}
+  set(pb,k)})};
+ addEventListener('resize',()=>setTimeout(cue,450));setInterval(cue,1200);setTimeout(cue,800)}
 /* the paper rule: nothing scrolls inside a panel or a wall. A list longer than its panel shows a page at a time,
    with "Page 1 of 2" and two keys; on a phone the whole wall turns into pages, and a panel taller than a page carries on, marked "continued" */
 {const WL=['wBoard','wCons','wShelf'].map(id=>document.getElementById(id)).filter(Boolean),RMq=matchMedia('(prefers-reduced-motion: reduce)');
