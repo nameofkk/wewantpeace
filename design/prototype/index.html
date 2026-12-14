@@ -2624,7 +2624,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="row"><a class="btn solid" href="#signup" data-out>Create a free account</a><a class="btn" href="#window">Enter the cabin</a><a class="tlink" href="#plans">See all plans</a></div>
   <nav class="hleg" aria-label="Legal"><a href="pages.html#terms">Terms</a><a href="pages.html#privacy">Privacy</a><a href="pages.html#refund">Refunds</a><a href="pages.html#deletion">Delete your account</a></nav>
   <p class="hrep"><button type="button" id="inRe">Replay the opening</button></p>
-  <details class="hbiz"><summary>Business details</summary><p>도핑연구소 (Dopinglab) · Representative <span class="bl">to be added</span> · Business registration <span class="bl">to be added</span> · Mail-order sales report <span class="bl">number and office</span> · Address <span class="bl">to be added</span> · Phone <span class="bl">to be added</span> · Email <span class="bl">contact address</span> · Hosting: Railway Corporation</p></details>
+  <details class="hbiz"><summary>Business details</summary><p>Dopinglab (registered in Korea as 도핑연구소) · Representative <span class="bl">to be added</span> · Business registration <span class="bl">to be added</span> · Mail-order sales report <span class="bl">number and office</span> · Address <span class="bl">to be added</span> · Phone <span class="bl">to be added</span> · Email <span class="bl">contact address</span> · Hosting: Railway Corporation</p></details>
  </section>
 </main>
 
@@ -4354,10 +4354,11 @@ const clk=()=>{const t=new Date().toISOString().slice(11,19)+' UTC',s=cdSec();$(
 /* ---------- 3D ---------- */
 const cv=$('#gl');let gl3=false;
 try{gl3=!!window.THREE&&!!(cv.getContext('webgl2')||cv.getContext('webgl'))}catch(e){}
-const forced=location.hash==='#globe',manual=location.hash==='#list';
-if(!gl3||(RM&&!forced)||manual){document.body.className='list';$('#skel').hidden=true;
- $('#listWhy').textContent=!gl3?'Your browser can\'t draw the 3D globe, so here is the same brief as a paper.':manual?'You chose the list view: the same brief and the same sources, without the globe.':'Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.';
- if(gl3){const a=document.createElement('a');a.href=manual?'#window':'#globe';a.textContent=manual?'Back':'Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
+/* #list opened straight (a link, a refresh) unfolds the paper in the cabin like the List key does; the plain list below is only for devices without the 3D globe or with reduced motion */
+const forced=location.hash==='#globe';
+if(!gl3||(RM&&!forced)){document.body.className='list';$('#skel').hidden=true;
+ $('#listWhy').textContent=!gl3?'Your browser can\'t draw the 3D globe, so here is the same brief as a paper.':'Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.';
+ if(gl3){const a=document.createElement('a');a.href='#globe';a.textContent='Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
  const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
  $('#listB').append($('#wCons'));
  const authList=()=>{const h=location.hash.slice(1),on=h==='signup'||h==='login'||h==='account';if(on)authStart(h);tabShow(on);if(on)setTimeout(focusAuth,60)};

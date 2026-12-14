@@ -2388,7 +2388,7 @@ export const translations = {
     account_deletion_title: "Request Account & Data Deletion",
     account_deletion_intro: "How to request deletion of your WeWantPeace (developer: 도핑연구소 / Dopinglab) account and associated data. You can request deletion by email even without the app installed.",
     account_deletion_app_title: "Option 1. Delete in the app or on the web",
-    account_deletion_app_steps: "1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Go to Settings → Account → 'Delete Account'.\n3) Confirm — your account is deleted immediately.",
+    account_deletion_app_steps: "1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Go to Settings → Account → 'Delete Account'.\n3) Confirm, and your account is deleted immediately.",
     account_deletion_email_title: "Option 2. Request deletion by email",
     account_deletion_email_steps: "Send an email titled 'Account deletion request' from the email address you signed up with to the address below. We verify your identity and complete the deletion within 14 days, then reply to confirm.",
     account_deletion_email_button: "Send deletion request email",
