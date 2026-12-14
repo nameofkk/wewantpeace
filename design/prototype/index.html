@@ -1417,6 +1417,21 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m .flt .q:focus::placeholder{color:var(--faint)}
 .wall.m .pn.pgc>.ph>span{display:none}
 .pgin{animation:pgIn .24s cubic-bezier(.2,.7,.2,1)}
+/* the phone board turns a page like a clipboard: the sheet lifts from its bottom edge and folds up over the clip, and the next one is underneath.
+   Going back, the earlier sheet comes down over the clip onto the page. The light is up and to the left, so the sheet darkens as it tips toward you */
+.pgfl{position:fixed;z-index:6;margin:0!important;pointer-events:none;transform-origin:50% 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
+.pgfl.up{animation:pgUp .5s cubic-bezier(.45,.05,.55,.95) forwards}
+.pgfl.dn{animation:pgDn .5s cubic-bezier(.45,.05,.55,.95) forwards}
+.pgfl>i.shd{position:absolute;inset:0;z-index:30;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,14,8,.42))}
+.pgfl.up>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) forwards}
+.pgfl.dn>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) reverse forwards}
+.pgfl.base{z-index:5}
+@keyframes pgUp{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}}
+@keyframes pgDn{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}}
+@keyframes pgShd{0%{opacity:0}100%{opacity:1}}
+.pgrev{animation:pgRev .5s ease-out}
+@keyframes pgRev{0%{filter:brightness(.8)}100%{filter:none}}
+.pgfh{visibility:hidden!important}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
 .pgfx>.pf{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px}
@@ -6160,9 +6175,16 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   /* when a page still runs over (a measurement was off), fill every page a little less and plan again; a page holding one block that cannot be cut is left out of that, since less room would not help it */
   for(let n=0;n<4;n++){unhide(w);SP.clear();st.P=plan(av);let over=0;for(let p=0;p<st.P.length;p++){const pg=st.P[p];wShow(w,st,p,0);if(pg.length>1||pg[0].a!=null)over=Math.max(over,w.scrollHeight-w.clientHeight)}if(over<=1||av-over<160)break;av-=over}
   wShow(w,st,Math.min(want,st.P.length-1),0)};
- const wShow=(w,st,p,d)=>{st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
+ const flipOK=w=>w.id==='wBoard'&&w.classList.contains('m')&&!RMq.matches;
+ const snapPg=pg=>{const L=pg.filter(q=>q.e.isConnected&&!q.e.classList.contains('pgx')).map(q=>[q,q.e.getBoundingClientRect()]),t0=Math.min(...L.map(x=>x[1].top));return L.map(([q,r])=>{const c=q.e.cloneNode(true);c.style.transformOrigin='50% '+(t0-r.top)+'px';c.style.setProperty('--vy',Math.max(120,innerHeight/2-t0)+'px');c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.classList.remove('pgin','pgrev');c.classList.add('pgfl');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});const sh=document.createElement('i');sh.className='shd';c.append(sh);return c})};
+ const flip=(w,old,now,d)=>{const live=now.map(q=>q.e);let cl=[];
+  if(d>0){cl=old;old.forEach(c=>{c.classList.add('up');document.body.append(c)});live.forEach(e=>{e.classList.remove('pgrev');void e.offsetWidth;e.classList.add('pgrev')})}
+  else{const nw=snapPg(now);old.forEach(c=>{c.classList.add('base');c.querySelector('i.shd').remove();document.body.append(c)});nw.forEach(c=>{c.classList.add('dn');document.body.append(c)});live.forEach(e=>e.classList.add('pgfh'));cl=old.concat(nw)}
+  if(typeof sPage==='function')sPage();
+  setTimeout(()=>{cl.forEach(c=>c.remove());live.forEach(e=>e.classList.remove('pgfh','pgrev'))},540)};
+ const wShow=(w,st,p,d)=>{const fl=d&&st.P&&st.P[st.p]&&flipOK(w)?snapPg(st.P[st.p]):null;st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
   for(const q of pg){q.e.classList.remove('pgx');if(q.a!=null){hide(q.it,q.a,q.b);q.e.classList.toggle('pgc',q.cont);q.e.classList.toggle('pgnf',!q.last)}}
-  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d)slide(pg.map(q=>q.e),d)};
+  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d){if(fl&&fl.length)flip(w,fl,pg,d);else slide(pg.map(q=>q.e),d)}};
 /* sheets (Plans, Method) can be paged the same way, but none is listed: a comparison table is read across its rows and the method notes are short, so both scroll */
  const OS=new Map(),OVB=[];
  const ovUnits=o=>{if(o.querySelector('.ptab')){const U=[];let g=null;o.querySelectorAll('.ptab tbody>tr').forEach(r=>{if(r.classList.contains('grp')){g=r;return}U.push(g?[g,r]:[r]);g=null});
