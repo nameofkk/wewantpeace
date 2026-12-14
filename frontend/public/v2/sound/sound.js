@@ -424,7 +424,8 @@
   }
 
   /* ---------- the live player ---------- */
-  var S = { on: false, vol: 0.6, bed: true, tones: true, mach: true };
+  // on by default (owner's call, 12-14); browsers still keep it silent until the first tap or key, then unlock() wakes it
+  var S = { on: true, vol: 0.6, bed: true, tones: true, mach: true };
   try { var saved = JSON.parse(W.localStorage.getItem(LS) || 'null'); if (saved) for (var k in S) if (k in saved) S[k] = saved[k]; } catch (e) { }
   function save() { try { W.localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
   var eng = null, room = 'window', listeners = [];
@@ -486,7 +487,10 @@
     if (S.on) { var e = ensure(); if (e && e.ctx.state !== 'running') e.ctx.resume().then(function () { applyVol(1.5); syncLayers(); }); }
   }
   if (D) {
+    // iPhone and iPad only let audio start on touchend or click, not on pointerdown (touchstart), so listen for all of them
     D.addEventListener('pointerdown', unlock, true);
+    D.addEventListener('touchend', unlock, true);
+    D.addEventListener('click', unlock, true);
     D.addEventListener('keydown', unlock, true);
     D.addEventListener('visibilitychange', function () {
       if (!eng) return;
