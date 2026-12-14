@@ -463,7 +463,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .iph::before,.iph::after{content:"";position:absolute;width:.3em;border-radius:.2em;background:rgba(233,238,245,.22)}
 .iph::before{left:-.25em;top:9em;height:3.2em}.iph::after{right:-.25em;top:12em;height:5.2em}
 .iscr{position:relative;height:100%;border-radius:3em;overflow:hidden;background:#000;color:var(--ink);text-align:center}
-.iscr .earth{position:absolute;left:-55%;width:210%;aspect-ratio:1;top:63%;border-radius:50%;background:url(tex/earth_atmos_2048.jpg) 24% 32%/230% 100%;box-shadow:inset -3em -7em 8em rgba(0,0,0,.92),inset 0 1em 2em rgba(233,238,245,.16),0 -.3em 2em rgba(233,238,245,.32)}
+.iscr .earth{position:absolute;inset:0;background:radial-gradient(130% 55% at 50% 108%,#1b3a6b 0,#0d1b36 38%,#060a14 72%),#060a14}
+.iscr .earth::after{content:"";position:absolute;inset:0;opacity:.85;background-image:radial-gradient(1px 1px at 12% 21%,#fff,transparent),radial-gradient(1px 1px at 27% 9%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 41% 33%,#fff,transparent),radial-gradient(1px 1px at 63% 14%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 78% 27%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 8%,rgba(255,255,255,.85),transparent),radial-gradient(1px 1px at 8% 46%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 33% 52%,rgba(255,255,255,.55),transparent),radial-gradient(1.3px 1.3px at 71% 44%,rgba(255,255,255,.75),transparent),radial-gradient(1px 1px at 92% 51%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 19% 62%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 55% 60%,rgba(255,255,255,.5),transparent)}
 .isb{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:.5em;height:3.4em;padding:0 2.1em;z-index:1}
 .isb .sig{display:flex;align-items:flex-end;gap:.15em;height:.9em}
 .isb .sig i{width:.25em;background:var(--ink);border-radius:.05em}
@@ -474,6 +475,11 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .dix{position:absolute;left:.7em;right:.7em;top:.7em;height:7.4em;border-radius:2.6em;background:#000;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9em;align-items:center;padding:0 1.3em;text-align:left;transform-origin:50% 1.6em;transform:scale(.42,.34);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease-out}
 .dix.in{transform:none;opacity:1}
 .dix .mglobe{width:3.8em;height:3.8em;box-shadow:none}
+.dix>.gb{position:relative;width:4.2em;height:4.2em;flex:none}
+.lwc.lwg{position:relative;background:rgba(233,238,245,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lwc.lwg>.gb{position:absolute;inset:0;width:100%;height:100%}
+.lwc.lwg b{position:absolute;left:50%;bottom:.35em;transform:translateX(-50%);padding:.08em .4em;border-radius:.6em;font:700 1.05em/1.15 var(--ui);background:rgba(10,14,24,.62)}
+.gslot>.gb{width:100%;height:100%}
 .dix b{display:block;font-size:1.3em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dix small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.08em;color:rgba(233,238,245,.72)}
 .dix .tm2{font-size:1.05em;color:rgba(233,238,245,.6);align-self:start;margin-top:1.7em}
@@ -548,6 +554,9 @@ body.reading .hud{display:none!important}
 .pf.pbx{display:flex;align-items:center;gap:10px}
 .pf.pbx>.pft2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .pf.pbx>.pft2 a{white-space:normal}
+.pf .hst{white-space:nowrap}
+.bCo .pf.pbx{flex-wrap:wrap;row-gap:2px}
+.bCo .pf.pbx>.pft2{flex:1 1 16em}
 .pf.pbf{padding-top:6px;padding-bottom:6px;justify-content:flex-end}
 .pbm{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 2px;border:0;background:none;color:var(--dim);font:600 12px/1 var(--ui);white-space:nowrap;cursor:pointer}
 .board.hw .pbm{color:var(--ink)}
@@ -1685,7 +1694,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .shelf.hw .plc .gapp .qr{flex:none;width:64px;height:64px;padding:4px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(60,52,38,.3),0 1px 2px rgba(60,50,30,.2)}
 .shelf.hw .plc .gapp .qr svg{display:block;width:100%;height:100%}
 .shelf.hw .plc .gapp b{display:block}
-.shelf.hw .plc .gapp a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.shelf.hw .plc .gapp a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;white-space:nowrap}
 .shelf #dvLap,.shelf #dvPh{cursor:pointer}
 .shelf #dvLap:focus-visible,.shelf #dvPh:focus-visible{outline:2px solid #f2f5f8;outline-offset:6px;border-radius:8px}
 
@@ -1877,6 +1886,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
    Dynamic Island 126 by 37 at 11 from the top, expanded to the screen width less 11 a side (Apple HIG, Widgets and Live Activities).
    Pixel 8, 412 by 915 dp: 4 by 2 and 2 by 2 widgets with the system corner radius, themed round icons (Material 3, App widgets).
    One em on a device is 16 points, so every size below is the real one divided by 16. */
+#ovWidgets{--wH:clamp(400px,calc(100svh - 268px),600px)}
 #ovWidgets .ovb{width:min(1180px,100%);display:flex;flex-direction:column;gap:12px}
 #ovWidgets .ovb>.x{position:absolute;right:14px;top:14px;z-index:8}
 .wgh{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-right:48px}
@@ -1898,6 +1908,21 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wgi dt{color:var(--ink);font-weight:500}
 .wgi dd{margin:0;color:var(--dim)}
 .wgi .acts{margin-top:14px}
+.wdst{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 14px;margin:0 0 14px;font-size:calc(var(--wH) / 53.25)}
+.wdst figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.wdst figcaption{font-size:12.5px;line-height:1.2;color:var(--dim);white-space:nowrap}
+.wdsc{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:.5em;padding:.7em .9em;border-radius:1.3em;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;text-align:left;line-height:1.25;background:radial-gradient(110% 120% at 15% 0%,#2e4f80,#122039 52%,#070b14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.wdst .wdi{position:relative;left:auto;top:auto;transform:none;transition:none;cursor:default}
+.wdst .wdi.x{height:auto;min-height:9.9em}
+.wdmo{display:flex;align-items:center;justify-content:space-between;width:7.875em;height:2.3125em;padding:0 .75em;border-radius:1.16em;background:#000;font-size:1em;color:#ff9f0a}
+.wdmo svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wdmo .num{font-weight:600;font-size:.95em}
+.wdmc{position:relative;flex:none;width:2.3125em;height:2.3125em;border-radius:50%;background:#000}
+.wdmc>.gb{position:absolute;inset:.42em;width:auto;height:auto}
+.wdmc>svg{position:absolute;inset:.1em;width:calc(100% - .2em);height:calc(100% - .2em);transform:rotate(-90deg)}
+.wdmc circle{fill:none;stroke-width:2.6}
+.wdmc .t{stroke:rgba(255,255,255,.18)}.wdmc .v{stroke:#ffb444}.wdmc.vok .v{stroke:#4cd964}
+
 .wgi .wgfp{margin:14px 0 0;font-size:13.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
 .wgi .wgfp b{color:var(--ink);font-weight:500}
 .wgga{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}
@@ -1910,7 +1935,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wgga .wgtx{display:block}
 .wgga .wgtx a{white-space:nowrap}
 /* the phone: brushed titanium band, glass to the edge, buttons on the sides */
-.wph{--H:clamp(400px,calc(100svh - 268px),600px);position:relative;flex:none;height:var(--H);width:calc(var(--H) * .4884);font-size:calc(var(--H) / 53.25);line-height:1.25;border-radius:4.1em;padding:.8em;
+.wph{--H:var(--wH);position:relative;flex:none;height:var(--H);width:calc(var(--H) * .4884);font-size:calc(var(--H) / 53.25);line-height:1.25;border-radius:4.1em;padding:.8em;
  background:linear-gradient(150deg,#868b93,#3b3f45 20%,#26292d 48%,#50555c 76%,#2a2d31);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.34),inset 0 0 0 .22em #141619,0 0 0 .05em #08090a,0 2.2em 3.4em rgba(0,0,0,.6),0 .5em 1em rgba(0,0,0,.4)}
 .wph::before{content:"";position:absolute;left:-.24em;top:8.6em;width:.24em;height:2.1em;border-radius:.12em 0 0 .12em;background:linear-gradient(90deg,#2a2d31,#767b82);box-shadow:0 3.6em 0 0 #5d6269,0 7.4em 0 0 #5d6269}
 .wph::after{content:"";position:absolute;right:-.24em;top:13.2em;width:.24em;height:5.6em;border-radius:0 .12em .12em 0;background:linear-gradient(270deg,#2a2d31,#767b82)}
@@ -1927,6 +1952,31 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wsb .bt::after{content:"";position:absolute;right:-.2em;top:50%;width:.1em;height:.3em;margin-top:-.15em;border-radius:0 .1em .1em 0;background:rgba(255,255,255,.5)}
 .wdi{position:absolute;left:50%;top:.69em;z-index:9;width:7.875em;height:2.3125em;transform:translateX(-50%);border-radius:1.16em;background:#000}
 .wdi::after{content:"";position:absolute;right:1.1em;top:50%;width:.7em;height:.7em;margin-top:-.35em;border-radius:50%;background:radial-gradient(circle at 36% 34%,#34476a 0 16%,#0c1220 46%,#040507 72%)}
+/* the widget globe: a canvas drawn from the day and night maps, a pin layer on top (light from the top left, as in the cabin) */
+.gb{position:relative;display:block;flex:none}
+.wscr .num,.wdst .num{font-family:inherit;font-variant-numeric:tabular-nums}
+.gb canvas,.gb .gpn{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gb .gpn{overflow:visible;--pc:#ff6b57}
+.gpn.prov{--pc:#ffb444}
+.gpn.mono{--pc:#fff}
+.gpn .rp{fill:none;stroke:var(--pc);stroke-width:1.1;transform-box:fill-box;transform-origin:center;animation:gbrp 2.6s cubic-bezier(.2,.6,.35,1) infinite}
+.gpn .rp.d2{animation-delay:1.3s}
+@keyframes gbrp{0%{transform:scale(.1);opacity:.95}100%{transform:scale(1);opacity:0}}
+.gpn .psh{fill:rgba(0,0,0,.5)}
+.gpn .pss{stroke:rgba(0,0,0,.42);stroke-width:1.1;stroke-linecap:round}
+.gpn .pst{stroke:rgba(255,255,255,.94);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;animation:gbst .5s .1s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes gbst{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.gpn .phd{animation:gbhd .5s .1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gbhd{from{transform:translate(0,var(--L))}to{transform:none}}
+.gpn .ph{fill:var(--pc);stroke:#fff;stroke-width:1.3}
+.gpn.prov .ph{fill:#10141d;stroke:var(--pc);stroke-width:1.6}
+.gpn .phl{fill:rgba(255,255,255,.7)}
+.gpn.prov .phl{display:none}
+.gpn .pdt{fill:var(--pc);stroke:#fff;stroke-width:.9}
+.gpn.prov .pdt{fill:#10141d;stroke:var(--pc);stroke-width:1.3}
+.gpn.mono .pdt{fill:#fff;stroke:rgba(0,0,0,.55)}
+.gpn .odt{fill:rgba(255,255,255,.88);stroke:rgba(4,7,13,.75);stroke-width:.8}
+@media (prefers-reduced-motion:reduce){.gpn .rp{animation:none;transform:scale(.62);opacity:.5}.gpn .rp.d2{display:none}.gpn .pst,.gpn .phd{animation:none}}
 /* home screen */
 .whs{position:absolute;inset:0;padding:4.5em 1.72em 0;background:radial-gradient(110% 60% at 15% 0%,#2e4f80,#122039 46%,#070b14 82%),#070b14}
 .whs::before{content:"";position:absolute;right:-40%;bottom:-18%;width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(110,160,230,.28),rgba(40,70,120,.12) 45%,transparent 70%)}
@@ -1935,12 +1985,27 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wwg{position:relative;overflow:hidden;border-radius:1.38em;padding:.95em 1.05em;color:#f2f4f7;background:linear-gradient(160deg,rgba(46,54,70,.94),rgba(22,27,37,.96));box-shadow:inset 0 0 0 .05em rgba(255,255,255,.09),0 .2em .6em rgba(0,0,0,.3)}
 .wsm{width:9.875em;height:9.875em;display:flex;flex-direction:column}
 .wmd{width:21.125em;height:9.875em;margin-top:1.375em}
+/* a widget with the globe behind: the pin in the clear top half, words on a dark band at the foot */
+.wgl{background:radial-gradient(120% 90% at 68% 22%,#15253f,#080d17 72%)}
+.wgl>.gb{position:absolute;inset:0;width:100%;height:100%}
+.wgl::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,18,.72) 0,rgba(7,10,18,0) 24%),linear-gradient(0deg,rgba(7,10,18,.95) 0,rgba(7,10,18,.84) 30%,rgba(7,10,18,0) 60%)}
+.wgl>.wh,.wgl>.wgx{position:relative;z-index:2}
+.wgx{display:flex;flex-direction:column;gap:.12em;margin-top:auto;min-width:0}
+.wgx .wsv{display:flex;align-items:center;gap:.4em;font-size:.66em;font-weight:600;color:rgba(242,244,247,.82)}
+.wgx b{font-size:1.18em;font-weight:700;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgx>span:last-child{font-size:.72em;color:rgba(242,244,247,.8);white-space:nowrap}
+.wgx .num{font-weight:600;color:#fff}
+/* a wide widget: the globe at the left with every change of the day, the top three at the right */
+.wgm{display:grid;grid-template-columns:8.3em minmax(0,1fr);column-gap:.55em;padding:.85em 1.05em .85em .45em}
+.wgm>.gb{width:100%;height:100%}
+.wmr{display:flex;flex-direction:column;min-width:0}
+.wmr .wpl b{font-size:.88em}
+.wmr .wpl>.num{flex:none;font-size:1.02em;font-weight:600;color:#fff}
+.wmr .wft{margin-top:auto;padding-top:.3em}
 .wh{display:flex;align-items:center;gap:.4em;font-size:.72em;font-weight:600;color:rgba(242,244,247,.72);white-space:nowrap}
 .wh svg{flex:none;width:1.4em;height:1.4em;color:#fff}
 .wh .wtm{margin-left:auto;font-weight:500}
-.wbig{display:block;margin-top:.14em;font-size:3.1em;font-weight:600;line-height:1;letter-spacing:-.02em}
 .wl{font-size:.8em;font-weight:500;line-height:1.2}
-.wbig+.wl{margin-top:.3em}
 .wft{margin-top:auto;font-size:.64em;color:rgba(242,244,247,.62)}
 .wpl{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding:.34em 0;border-bottom:.05em solid rgba(255,255,255,.09)}
 .wpl b{font-size:.92em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1961,12 +2026,12 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wdock .wapp>span{display:none}
 .whb{position:absolute;left:50%;bottom:.5em;z-index:9;width:8.4em;height:.31em;margin-left:-4.2em;border-radius:.2em;background:#fff}
 /* lock screen */
-.wls{position:absolute;inset:0;text-align:center;background:radial-gradient(90% 60% at 50% 28%,#1c2c47,#070b14 76%)}
-.wls .earth{position:absolute;left:-55%;width:210%;aspect-ratio:1;top:62%;border-radius:50%;background:url(tex/earth_atmos_2048.jpg) 24% 32%/230% 100%;box-shadow:inset -3em -7em 8em rgba(0,0,0,.92),inset 0 1em 2em rgba(233,238,245,.16),0 -.3em 2em rgba(233,238,245,.32)}
+.wls{position:absolute;inset:0;text-align:center;background:radial-gradient(130% 55% at 50% 108%,#1b3a6b 0,#0d1b36 38%,#060a14 72%),#060a14}
+.wls .wsky{position:absolute;inset:0;opacity:.85;background-image:radial-gradient(1px 1px at 12% 21%,#fff,transparent),radial-gradient(1px 1px at 27% 9%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 41% 33%,#fff,transparent),radial-gradient(1px 1px at 63% 14%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 78% 27%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 8%,rgba(255,255,255,.85),transparent),radial-gradient(1px 1px at 8% 46%,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 33% 52%,rgba(255,255,255,.55),transparent),radial-gradient(1.3px 1.3px at 71% 44%,rgba(255,255,255,.75),transparent),radial-gradient(1px 1px at 92% 51%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 19% 62%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 55% 60%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 84% 66%,rgba(255,255,255,.4),transparent)}
 .wls>*{position:relative}
 .wld{margin-top:4.3em;display:flex;justify-content:center;align-items:center;gap:.55em;font-size:1.04em;font-weight:600;color:rgba(255,255,255,.9)}
 .wil{display:inline-flex;align-items:center;gap:.3em}
-.wil i{width:.48em;height:.48em;border-radius:50%;background:#fff}
+.wil svg{width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.5}
 .wltime{margin-top:.1em;font:600 6.1em/1 "SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.025em;color:rgba(255,255,255,.95)}
 .wacc{display:flex;justify-content:center;gap:.9em;margin-top:.8em}
 .wrect{width:10.75em;height:4.75em;border-radius:1em;padding:.45em .75em;display:flex;flex-direction:column;justify-content:center;gap:.06em;text-align:left;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -1974,17 +2039,26 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wh2 svg{width:1.25em;height:1.25em}
 .wrect .r{display:flex;justify-content:space-between;gap:.5em;font-size:.84em;font-weight:600}
 .wcirc{position:relative;width:4.5em;height:4.5em;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.wcirc svg{position:absolute;inset:.32em;width:calc(100% - .64em);height:calc(100% - .64em);transform:rotate(-90deg)}
-.wcirc circle{fill:none;stroke-width:3;stroke-linecap:round}
-.wcirc .t{stroke:rgba(255,255,255,.22)}.wcirc .v{stroke:#fff}
-.wcirc b{font-size:1.25em;font-weight:700;line-height:1}
-.wcirc small{font-size:.58em;line-height:1.1;color:rgba(255,255,255,.76)}
-.wnt{position:absolute;left:.85em;right:.85em;bottom:7.5em;display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:.7em;row-gap:.12em;padding:.85em .95em;border-radius:1.4em;text-align:left;background:rgba(42,46,54,.64);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 .05em rgba(255,255,255,.1)}
-.wnt .aico{grid-row:1/3;width:2.4em;height:2.4em;border-radius:.6em;display:grid;place-items:center;color:#fff;background:radial-gradient(120% 90% at 30% 15%,#22385a,#0a1222 70%)}
-.wnt .aico svg{width:1.65em;height:1.65em}
-.wnt .t{display:flex;justify-content:space-between;font-size:.82em;font-weight:600}
-.wnt .t span{font-weight:400;color:rgba(255,255,255,.62)}
-.wnt p{margin:0;font-size:.82em;line-height:1.3;color:rgba(255,255,255,.92);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wcirc>.gb{position:absolute;inset:0;width:100%;height:100%}
+.wcirc b{position:absolute;left:50%;bottom:.3em;transform:translateX(-50%);padding:.08em .38em;border-radius:.6em;font-size:.74em;font-weight:700;line-height:1.15;background:rgba(10,14,24,.62)}
+/* the Live Activity on the lock screen: its own colours, the globe cropped at the right with the pin where it happened */
+.wlact{position:absolute;left:.87em;right:.87em;bottom:6.8em;height:9.6em;border-radius:1.55em;overflow:hidden;text-align:left;background:radial-gradient(70% 110% at 82% 45%,#12233f,#070b14 64%),#070b14;box-shadow:inset 0 0 0 .05em rgba(255,255,255,.13),0 .5em 1.6em rgba(0,0,0,.5)}
+.wlact>.gb{position:absolute;right:0;top:0;width:12.5em;height:100%}
+.wlact::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#070b14 0,rgba(7,11,20,.92) 46%,rgba(7,11,20,0) 60%)}
+.wlact::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.07),rgba(255,255,255,0) 30%)}
+.lbx{position:relative;z-index:2;display:flex;flex-direction:column;width:12.2em;height:100%;padding:.95em 0 .9em 1.05em}
+.lst{display:flex;align-items:center;gap:.35em;font-size:.74em;font-weight:600;color:#ffb444;white-space:nowrap}
+.lst i{display:block;width:1.4em;height:1.4em;color:#fff}.lst i svg{display:block;width:100%;height:100%}
+.lst>svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wlact.vok .lst{color:#4cd964}
+.lpl{margin-top:.28em;font-size:1.32em;font-weight:700;line-height:1.12;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpl small{margin-left:.32em;font-size:.6em;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.7)}
+.lhd{margin:.28em 0 0;font-size:.78em;line-height:1.28;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lpr{margin-top:auto;display:flex;flex-direction:column;gap:.38em}
+.lpr .dxm{width:9.4em}
+.lpt{font-size:.72em;color:rgba(255,255,255,.76);white-space:nowrap}
+.lpt b{font-weight:700;color:#ffb444}.wlact.vok .lpt b{color:#4cd964}
+.wlact.vok .dxm i.f{background:#4cd964}
 .wlb{position:absolute;bottom:2.9em;width:3.1em;height:3.1em;border-radius:50%;display:grid;place-items:center;background:rgba(42,46,54,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wlb.l{left:2.9em}.wlb.r{right:2.9em}
 .wlb svg{width:1.45em;height:1.45em;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -1992,9 +2066,9 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wdi.la{display:flex;align-items:center;justify-content:space-between;padding:0 .7em 0 .62em;cursor:pointer;transition:width .5s cubic-bezier(.32,1.25,.5,1),height .5s cubic-bezier(.32,1.25,.5,1),border-radius .5s cubic-bezier(.32,1.25,.5,1),padding .3s}
 .wdi.la::after{display:none}
 .wdi.la.c{width:13.6em}
-.wdi.la.x{width:23em;height:10.7em;border-radius:2.9em;padding:1.15em 1.35em;align-items:stretch}
+.wdi.la.x{width:23em;height:9.9em;border-radius:2.7em;padding:1em 1.25em .95em;align-items:stretch}
 .wdi.la:focus-visible{outline:.12em solid #fff;outline-offset:.2em}
-.wdi .dl svg{display:block;width:1.45em;height:1.45em;color:#fff}
+.wdi .dl .gb{width:1.6em;height:1.6em}
 .wdi .dr{display:flex;align-items:center;gap:.25em;font-size:.95em;font-weight:600;color:#ffb444}
 .wdi .dr svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .wdi.vok .dr{color:#4cd964}
@@ -2002,18 +2076,24 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wdi.x .dl,.wdi.x .dr{display:none}
 .wdi.x .dx{display:flex;flex-direction:column;gap:.72em;width:100%;animation:wdin .32s .2s both}
 @keyframes wdin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.dxh{display:flex;align-items:center;gap:.7em}
-.dxh .dlm svg{display:block;width:2.4em;height:2.4em;color:#fff}
-.dxh b{display:block;font-size:1.02em;font-weight:600}
-.dxh small{display:block;font-size:.78em;color:#ffb444}
-.dxn{margin-left:auto;font-size:1.5em;font-weight:600;color:#ffb444}
-.wdi.vok .dxh small,.wdi.vok .dxn{color:#4cd964}
+.wdi.x .dx{gap:.55em}
+.dxh{display:grid;grid-template-columns:3.7em minmax(0,1fr) auto;column-gap:.75em;align-items:center}
+.dxh>.gb{width:3.7em;height:3.7em}
+.dxt{display:flex;flex-direction:column;gap:.1em;min-width:0}
+.dxt b{font-size:1.02em;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dxt b small{margin-left:.3em;font-size:.74em;font-weight:500;color:rgba(255,255,255,.62)}
+.dxs{font-size:.74em;font-weight:600;color:#ffb444;white-space:nowrap}
+.dxhd{font-size:.74em;color:rgba(255,255,255,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dxn{align-self:start;font-size:1.7em;font-weight:600;line-height:1;color:#ffb444}
+.dxn small{font-size:.5em;font-weight:500;color:rgba(255,255,255,.5)}
+.wdi.vok .dxs,.wdi.vok .dxn{color:#4cd964}
 .dxm{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
 .dxm i{height:.42em;border-radius:.21em;background:rgba(255,255,255,.18);transition:background .4s}
 .dxm i.f{background:#ffb444}.wdi.vok .dxm i.f{background:#4cd964}
-.dxo{display:grid;gap:.28em;font-size:.76em;color:rgba(255,255,255,.8)}
+.dxo{display:grid;gap:.22em;font-size:.74em;color:rgba(255,255,255,.82)}
 .dxo>span{display:flex;justify-content:space-between;gap:1em;white-space:nowrap}
 .dxo>span>span{color:rgba(255,255,255,.55)}
+.dxo>span.w{color:rgba(255,255,255,.5)}
 @media (prefers-reduced-motion:reduce){.wdi.la{transition:none}.wdi.x .dx{animation:none}}
 /* the Android phone: a satin aluminium band, a punch-hole camera, Material You colours taken from the wallpaper */
 .wph.and{width:calc(var(--H) * .4704);border-radius:3.5em;padding:.6em;background:linear-gradient(150deg,#5b6068,#2b2e33 26%,#1d1f22 52%,#3d4147 80%,#232528)}
@@ -2033,7 +2113,11 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wmw .wpl{border-color:rgba(168,199,250,.16)}
 .wmw .wpl .num{color:#e3e9f6}
 .w42{margin-top:1.4em;height:10.2em}
+.wmw.wgm{padding:.9em 1.15em .9em .5em}
 .w22{width:10em;height:10em;display:flex;flex-direction:column}
+.wmw.wgl{background:#1b2338}
+.wmw.wgl::after{background:linear-gradient(180deg,rgba(27,35,56,.75) 0,rgba(27,35,56,0) 24%),linear-gradient(0deg,rgba(27,35,56,.97) 0,rgba(27,35,56,.85) 30%,rgba(27,35,56,0) 60%)}
+.wmw .wmr .wpl>.num{color:#e3e9f6}
 .w22 .wft{color:rgba(227,233,246,.62)}
 .was .wgrow{margin-top:1.3em}
 .was .wic4{width:10em;height:10em}
@@ -2047,7 +2131,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wadock .wapp>span{display:none}
 .wgbar{position:absolute;left:50%;bottom:.95em;width:6.8em;height:.3em;margin-left:-3.4em;border-radius:.15em;background:rgba(255,255,255,.78)}
 /* the desktop: a monitor on a stand, a desktop with the widget window kept on top */
-.wmon{--W:min(640px,calc(100vw - 120px));position:relative;flex:none;width:var(--W);font-size:max(7px,calc(var(--W) / 58))}
+.wmon{--W:min(640px,calc(100vw - 120px),54vw);position:relative;flex:none;width:var(--W);font-size:max(7px,calc(var(--W) / 58))}
 .wmsc{position:relative;aspect-ratio:16/10;overflow:hidden;border:1.1em solid #0c0e11;border-bottom-width:1.6em;border-radius:1.1em;color:#eef1f5;font-family:Inter,system-ui,sans-serif;text-align:left;
  background:radial-gradient(70% 90% at 78% 110%,rgba(120,170,240,.32),transparent 60%),radial-gradient(90% 70% at 10% 0%,#28406a,#0f1a2e 55%,#070b14);box-shadow:0 0 0 .08em #2b3036,inset 0 0 0 .06em rgba(255,255,255,.05),0 1.4em 2.6em rgba(0,0,0,.55)}
 .wmsc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.07),rgba(255,255,255,0) 30%)}
@@ -2058,7 +2142,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wmb .r{margin-left:auto;color:rgba(238,241,245,.8)}
 .wdw{position:absolute;border-radius:1.1em;padding:1em 1.15em;background:rgba(20,26,38,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.1),0 .8em 1.8em rgba(0,0,0,.45)}
 .wdw.g{left:2.6em;top:3.6em;width:21em;display:flex;align-items:center;gap:1em}
-.wdw.g .mglobe{width:5.2em;height:5.2em;box-shadow:inset -.6em -.8em 1.2em rgba(0,0,0,.6)}
+.wdw.g>.gb{width:6.2em;height:6.2em}
 .wdw.g>span:last-child{display:flex;flex-direction:column;gap:.1em;font-size:1.05em}
 .wdw small{font-size:.78em;color:rgba(238,241,245,.65)}
 .wdw.g b{font-size:1.15em;font-weight:600}
@@ -2082,7 +2166,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .wgh{padding-right:44px}
  .wgh p{font-size:14px}
  .wgb{grid-template-columns:minmax(0,1fr);gap:18px}
- .wph{--H:clamp(380px,62svh,560px)}
+ #ovWidgets{--wH:clamp(380px,62svh,560px)}
  .wmon{--W:min(560px,calc(100vw - 56px))}
 }
 @media(max-width:600px){
@@ -3154,7 +3238,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="pn bFol"><div class="ph"><b>Following</b><span class="num" id="fCount"></span></div><div class="pb" id="follow"></div><div class="pf" id="fNote">Lines show 7 days; 30-day lines come with Pro.</div></div>
   <div class="pn bRk"><div class="ph"><b><span class="lbl-l">Most verified reporting</span><span class="lbl-s">Most verified</span></b><span>Last 7 days</span></div><div class="pb" id="rank"></div><div class="pf"><span class="num" id="rkN"></span> stories checked, updated <span class="num" id="updT">21:20</span> UTC. <a href="#method">How it's ranked</a></div></div>
   <div class="pn bFx"><div class="ph"><b>Corrections</b><span>Public log</span></div><div class="pb" id="fixes"></div></div>
-  <div class="pn bCo"><div class="ph"><b>Collection</b><span>Live status</span></div><div class="pb"><dl class="kv" id="coll"></dl></div><div class="pf">Read from api.wewantpeace.live/health at <span class="num" id="hlT">21:20</span> UTC</div></div>
+  <div class="pn bCo"><div class="ph"><b>Collection</b><span>Live status</span></div><div class="pb"><dl class="kv" id="coll"></dl></div><div class="pf">Read at <span class="num" id="hlT">21:20</span> UTC from <span class="hst">api.wewantpeace.live/health</span></div></div>
  </div>
  <div class="wall cons hw" id="wCons"><i class="scan"></i><i class="vel a" aria-hidden="true"></i><i class="vel b" aria-hidden="true"></i><i class="vel c" aria-hidden="true"></i>
   <div class="whead"><h2>Console</h2><div class="m"><span>Alerts, history and email</span></div><div class="lamps"><span><span class="led2 on" id="lpA" aria-hidden="true"></span><span id="lpAt">Alerts on</span></span><span><span class="led2 on" aria-hidden="true"></span><span class="num" id="sentN">1 of 5</span> sent today</span><span><span class="led2" id="lpQ" aria-hidden="true"></span><span id="lpQt">Quiet hours off</span></span></div></div>
@@ -6082,44 +6166,98 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const sv=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GL[g]}</svg>`;
  const ic=(g,l,c)=>`<span class="wapp"><i style="--gc:${c}">${sv(g)}</i><span>${l}</span></span>`,me=()=>`<span class="wapp me"><i>${MARK}</i><span>WeWantPeace</span></span>`;
  const places=()=>(fol.length?fol:[S[KY].cc,S[IR].cc]).slice(0,2).map(c=>{const st=S.find(x=>x.cc===pCC(c)&&x.ver&&recent(x));return{nm:pNm(c),n:st?st.n:0}});
- const nV=()=>BRIEF.length,b0=()=>BRIEF[0]||S[KY];
+ const nV=()=>BRIEF.length,b0=()=>BRIEF[0]||S[KY],lt=()=>BRIEF.slice().sort((a,b)=>new Date(b.t)-new Date(a.t))[0]||S[KY],si=s=>Math.max(0,S.indexOf(s));
+ /* the widget globe: drawn pixel by pixel from the same day and night maps as the main globe (an orthographic view), lit from the top left like the cabin, turned so the place sits a little below the middle, and a pin rising from it */
+ const WTX='tex/',D2R=Math.PI/180,GB={st:0,lv:null},GC=new Map(),HC=new Map();let gid=0;
+ const LV=[-.5,.5,.71].map((c,i,v)=>c/Math.hypot(...v)),HV=[LV[0],LV[1],LV[2]+1].map((c,i,v)=>c/Math.hypot(...v)),smo=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t)};
+ const gbLoad=()=>{if(GB.st)return;GB.st=1;const a=new Image(),b=new Image();let n=0,bad=0;
+  const fin=()=>{if(++n<2)return;if(!bad)try{GB.lv=[1024,512,256,128].map(w=>{const h=w/2,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(a,0,0,w,h);const d=x.getImageData(0,0,w,h).data;x.clearRect(0,0,w,h);x.drawImage(b,0,0,w,h);return{w,h,d,l:x.getImageData(0,0,w,h).data}})}catch(e){GB.lv=null}GB.st=2;gbAll(1)};
+  a.onload=b.onload=fin;a.onerror=b.onerror=()=>{bad=1;fin()};a.src=WTX+'earth_atmos_2048.jpg';b.src=WTX+'earth_lights_2048.png'};
+ /* c: lat, lon (the place to face), tilt (degrees the place sits below the middle), r (radius as a share of the box width), cx, cy (centre as shares of the box), mono (one colour, as the lock screen draws widgets), pin {lat,lon,k:'dot'}, dots (the day's other changes), prov (not yet verified) */
+ const gbPaint=(el,c,force)=>{const cv=el.querySelector('canvas'),sg=el.querySelector('svg'),W=el.clientWidth,H=el.clientHeight;if(!cv||!W||!H)return;const key=W+'x'+H+':'+GB.st;if(!force&&el.dataset.k===key)return;el.dataset.k=key;
+  const dp=Math.min(2,window.devicePixelRatio||1),w=Math.round(W*dp),h=Math.round(H*dp);cv.width=w;cv.height=h;const x=cv.getContext('2d');
+  const R=(c.r||.46)*W*dp,cx=(c.cx??.5)*w,cy=(c.cy??.5)*h,f0=Math.max(-72,Math.min(72,c.lat+(c.tilt??14)))*D2R,l0=c.lon*D2R,sf=Math.sin(f0),cf=Math.cos(f0);
+  if(GB.st===2){const T=GB.lv&&(GB.lv.find(t=>t.w<=2*Math.PI*R*1.2)||GB.lv[GB.lv.length-1]),im=x.createImageData(w,h),p=im.data,[Lx,Ly,Lz]=LV,[Hx,Hy,Hz]=HV;
+   const j0=Math.max(0,Math.floor(cy-R)),j1=Math.min(h,Math.ceil(cy+R)),i0=Math.max(0,Math.floor(cx-R)),i1=Math.min(w,Math.ceil(cx+R));
+   for(let j=j0;j<j1;j++){const Y=-(j+.5-cy)/R;for(let i=i0;i<i1;i++){const X=(i+.5-cx)/R,r2=X*X+Y*Y;if(r2>=1)continue;
+    const Z=Math.sqrt(1-r2),lam=X*Lx+Y*Ly+Z*Lz,day=smo(-.12,.2,lam),k=(j*w+i)*4,ed=Math.min(1,(1-Math.sqrt(r2))*R),la=Math.asin(Math.max(-1,Math.min(1,Z*sf+Y*cf))),lo=l0+Math.atan2(X,Z*cf-Y*sf);let r=18,g=40,b=80,wat=1,cl=0;
+    if(T){let u=lo/(2*Math.PI)+.5;u-=Math.floor(u);const ti=(Math.min(T.h-1,(.5-la/Math.PI)*T.h|0)*T.w+Math.min(T.w-1,u*T.w|0))*4;r=T.d[ti];g=T.d[ti+1];b=T.d[ti+2];wat=b>r*1.2&&b>=g?1:0;cl=T.l[ti];const mn=Math.min(r,g,b),ice=smo(95,205,mn)*.6;if(ice>0){r*=1-ice;g*=1-ice;b=b*(1-ice)+16*ice}}
+    else{const gl=la/D2R/30,gm=lo/D2R/30;if(Math.min(Math.abs(gl-Math.round(gl)),Math.abs(gm-Math.round(gm)))<.035){r=60;g=92;b=140}}
+    const sh=.14+.92*Math.pow(Math.max(lam,0),.8);
+    if(c.mono){const lum=(.3*r+.59*g+.11*b)*(.4+.7*sh)*(wat?.5:1.2);p[k]=p[k+1]=p[k+2]=255;p[k+3]=Math.max(30,Math.min(238,lum*1.75+16))*ed;continue}
+    const sp=wat?Math.pow(Math.max(0,X*Hx+Y*Hy+Z*Hz),120)*.42:0,rim=Math.pow(1-Z,2.4)*(.2+.8*day),nl=cl*(1-day)*1.3,nd=1-day;
+    p[k]=(r*.05+nl)*nd+(r*sh*.9+sp*235)*day+70*rim;p[k+1]=(g*.06+nl*.78)*nd+(g*sh*.97+sp*240)*day+128*rim;p[k+2]=(b*.14+nl*.46)*nd+(b*sh*1.07+sp*250)*day+255*rim;p[k+3]=255*ed}}
+   x.putImageData(im,0,0)}
+  if(!c.mono){x.globalCompositeOperation='destination-over';const gg=x.createRadialGradient(cx,cy,R*.97,cx,cy,R*1.15);gg.addColorStop(0,'rgba(125,180,255,.5)');gg.addColorStop(.3,'rgba(95,150,255,.16)');gg.addColorStop(1,'rgba(95,150,255,0)');x.fillStyle=gg;x.fillRect(0,0,w,h);if(GB.st!==2){x.fillStyle='#0c1a33';x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}x.globalCompositeOperation='source-over'}
+  else if(GB.st!==2){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill()}
+  /* pins, in CSS pixels: the pin stands up on the screen, its ripple lies flat on the ground (an ellipse turned toward the centre) */
+  const Rc=R/dp,ox=cx/dp,oy=cy/dp,f1=v=>v.toFixed(1),prj=(a,o)=>{const f=a*D2R,dl=o*D2R-l0,cc=sf*Math.sin(f)+cf*Math.cos(f)*Math.cos(dl);if(cc<.08)return null;const px=Math.cos(f)*Math.sin(dl),py=cf*Math.sin(f)-sf*Math.cos(f)*Math.cos(dl);return{x:ox+px*Rc,y:oy-py*Rc,nz:cc,a:Math.atan2(-py,px)/D2R}};
+  let o='';(c.dots||[]).forEach(d=>{const q=prj(d.lat,d.lon);if(q)o+=`<circle class="odt" cx="${f1(q.x)}" cy="${f1(q.y)}" r="${f1(Math.max(1.6,Math.min(3,Rc*.05)))}"/>`});
+  const q=c.pin&&prj(c.pin.lat,c.pin.lon);
+  if(q){const rr=Math.max(5,Math.min(38,Rc*.3)),fl=(cl,m)=>`<g transform="rotate(${f1(q.a)})"><ellipse class="${cl}" rx="${f1(rr*m*q.nz)}" ry="${f1(rr*m)}"/></g>`;
+   if(c.pin.k==='dot')o+=`<g transform="translate(${f1(q.x)} ${f1(q.y)})">${fl('rp',1)}${fl('rp d2',1)}<circle class="pdt" r="${f1(Math.max(1.8,Math.min(4,Rc*.11)))}"/></g>`;
+   else{const L=Math.max(8,Math.min(46,Rc*.36)),hr=Math.max(2.8,Math.min(6.5,Rc*.08));o+=`<g transform="translate(${f1(q.x)} ${f1(q.y)})">${fl('rp',1)}${fl('rp d2',1)}<line class="pss" x1="0" y1="0" x2="${f1(L*.3)}" y2="${f1(L*.13)}"/>${fl('psh',.14)}<line class="pst" x1="0" y1="0" x2="0" y2="${f1(-L)}" pathLength="1"/><g class="phd" style="--L:${f1(L)}px"><circle class="ph" cy="${f1(-L)}" r="${f1(hr)}"/><circle class="phl" cx="${f1(-hr*.32)}" cy="${f1(-L-hr*.32)}" r="${f1(hr*.34)}"/></g></g>`}}
+  sg.setAttribute('viewBox',`0 0 ${W} ${H}`);sg.innerHTML=o};
+ const gbAll=f=>{[GC,HC].forEach(M=>M.forEach((c,id)=>{const el=document.getElementById(id);if(el)gbPaint(el,c,f);else M.delete(id)}));if(!GB.st)gbLoad()};
+ const gbx=(cls,c)=>{const id='wgb'+(++gid);GC.set(id,c);return`<span class="gb${cls?' '+cls:''}" id="${id}" aria-hidden="true"><canvas></canvas><svg class="gpn${c.mono?' mono':''}${c.prov?' prov':''}"></svg></span>`};
+ /* the middle of a set of places, so the wide widgets turn the globe to show the whole day */
+ const cen=a=>{let X=0,Y=0,Z=0;a.forEach(s=>{const f=s.lat*D2R,l=s.lon*D2R;X+=Math.cos(f)*Math.cos(l);Y+=Math.cos(f)*Math.sin(l);Z+=Math.sin(f)});return{lat:Math.atan2(Z,Math.hypot(X,Y))/D2R,lon:Math.atan2(Y,X)/D2R}};
+ const ptO=s=>({lat:s.lat,lon:s.lon});
+ /* the phone on the home page and on the shelf: its Live Activity uses the same globe, kept apart from the sheet's globes so redrawing the sheet does not drop it */
+ {const s=S[KY],L=lt(),hg=(c,x)=>{const id='wgh'+(++gid);HC.set(id,c);return`<span class="gb" id="${id}" aria-hidden="true"><canvas></canvas><svg class="gpn${c.mono?' mono':''}"></svg></span>`},ms=[...document.querySelectorAll('.iscr .dix .mglobe,.lscr.wp .gslot .mglobe')];if(ms.length&&s&&L){ms.forEach(m=>{m.outerHTML=hg({lat:s.lat,lon:s.lon,tilt:4,r:.42,pin:ptO(s)})});
+  document.querySelectorAll('.iscr .lwc').forEach(w=>{w.outerHTML=`<div class="lwc lwg" role="img" aria-label="${esc(L.lb)}, ${L.n} outlets">${hg({lat:L.lat,lon:L.lon,tilt:0,r:.42,cy:.45,mono:1,pin:{lat:L.lat,lon:L.lon,k:'dot'}})}<b class="num">${L.n}</b></div>`});
+  if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))gbAll()});document.querySelectorAll('.iph,.lap').forEach(p=>io.observe(p))}else gbAll()}}
+ const gSm=s=>gbx('',{lat:s.lat,lon:s.lon,tilt:5,r:.5,cx:.64,cy:.36,pin:ptO(s),dots:BRIEF.filter(x=>x!==s).map(ptO)});
+ const gMd=()=>{const B=BRIEF.length?BRIEF:[S[KY]],c=cen(B),t=b0();return gbx('',{lat:c.lat,lon:c.lon,tilt:0,r:.47,pin:ptO(t),dots:B.filter(x=>x!==t).map(ptO)})};
+ const smTx=s=>{const i=si(s);return`<span class="wgx"><span class="wsv">${sevH(i)}<span>${SVW[SEV[i].l]}</span></span><b>${esc(s.lb)}</b><span>${esc(s.place)}, <span class="num">${s.n}</span> outlets</span></span>`};
+ const mdTx=()=>`<div class="wmr"><span class="wh">${MARK}<span>Today, ${nV()} verified</span><span class="wtm">Outlets</span></span>${BRIEF.slice(0,3).map(x=>`<div class="wpl"><b>${esc(x.place)}</b><span class="num">${x.n}</span></div>`).join('')}<span class="wft">Updated ${D_HM}</span></div>`;
  const sbI=()=>`<div class="wsb"><span class="wtime num">${D_HM}</span><span class="ic"><span class="sg"><i></i><i></i><i></i><i></i></span><span class="bt"></span></span></div>`;
- const home=()=>{const P=places();return`<div class="whs"><div class="wgrow"><div class="wwg wsm"><span class="wh">${MARK}<span>Today</span></span><b class="wbig num">${nV()}</b><span class="wl">verified changes</span><span class="wft">Updated ${D_HM}</span></div><div class="wic4">${ic('cal','Calendar','#ff7a6b')}${ic('pho','Photos','#f5c04a')}${ic('cam','Camera','#c9ced6')}${ic('cl','Weather','#7cc0ff')}</div></div>
-  <div class="wwg wmd"><span class="wh">${MARK}<span>Places you follow</span><span class="wtm">${D_HM}</span></span>${P.map(p=>`<div class="wpl"><b>${esc(p.nm)}</b><span><span class="num">${p.n}</span> outlets</span></div>`).join('')}<p class="wlt">${esc(b0().place)}: ${esc(b0().h)}</p></div>
+ const home=()=>{const s=lt();return`<div class="whs"><div class="wgrow"><div class="wwg wsm wgl">${gSm(s)}<span class="wh">${MARK}<span>Latest</span><span class="wtm">${agoTxt(s.t)}</span></span>${smTx(s)}</div><div class="wic4">${ic('cal','Calendar','#ff7a6b')}${ic('pho','Photos','#f5c04a')}${ic('cam','Camera','#c9ced6')}${ic('cl','Weather','#7cc0ff')}</div></div>
+  <div class="wwg wmd wgm">${gMd()}${mdTx()}</div>
   <div class="wrow4">${ic('map','Maps','#7ed492')}${ic('note','Notes','#f5d24a')}${ic('clk','Clock','#e8eaee')}${me()}</div><div class="wdots"><i class="on"></i><i></i><i></i></div>
   <div class="wdock">${ic('ph','Phone','#6fdc7c')}${ic('msg','Messages','#6fdc7c')}${ic('web','Browser','#6cb6ff')}${ic('mus','Music','#ff6f84')}</div></div>`};
- const lock=()=>{const P=places(),o=S[IR];return`<div class="wls"><span class="earth"></span><div class="wld"><span>${D_SHORT}</span><span class="wil"><i></i>${nV()} verified</span></div><div class="wltime num">${D_HM}</div>
-  <div class="wacc"><div class="wrect"><span class="wh2">${MARK}Following</span>${P.map(p=>`<span class="r"><span>${esc(p.nm)}</span><b class="num">${p.n}</b></span>`).join('')}</div><div class="wcirc" aria-label="1 of 5 alerts today"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="v" pathLength="5" stroke-dasharray="1 5"/></svg><b class="num">1</b><small>of 5</small></div></div>
-  <div class="wnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="wlb l">${sv('fl')}</span><span class="wlb r">${sv('cam')}</span></div><span class="whb"></span>`};
+ const GLB='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c-2.3 2.5-2.3 10.1 0 12.6M8 1.7c2.3 2.5 2.3 10.1 0 12.6"/></svg>';
  const OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
- const laIn=()=>{const la=S[KY],st=WG.st,ok=st>=3;return`<span class="dl">${MARK}</span><span class="dr num">${ok?OK+'3':st}/3</span><div class="dx"><div class="dxh"><span class="dlm">${MARK}</span><span><b>${esc(la.place)}</b><small>${ok?'Verified, 3 independent outlets':`Not yet verified, ${st} of 3 outlets`}</small></span><span class="dxn num">${st}/3</span></div><div class="dxm">${[0,1,2].map(k=>`<i${k<st?' class="f"':''}></i>`).join('')}</div><div class="dxo">${la.outlets.slice(0,3).map((x,k)=>`<span${k<st?'':' hidden'}>${esc(x.n)}<span class="num">${utc(x.t).slice(0,5)}</span></span>`).join('')}</div></div>`};
+ const segs=st=>[0,1,2].map(k=>`<i${k<st?' class="f"':''}></i>`).join('');
+ /* the Live Activity on the lock screen: status, place, headline, the count; the globe at the right with the pin where it happened */
+ const laBan=()=>{const la=S[KY],st=WG.st,ok=st>=3;return`${gbx('',{lat:la.lat,lon:la.lon,tilt:3,r:.5,cx:.6,cy:.54,pin:ptO(la),prov:!ok})}<div class="lbx"><span class="lst"><i>${MARK}</i>${ok?OK+'Verified':'Not yet verified'}</span><b class="lpl">${esc(la.lb)}<small>${esc(la.place)}</small></b><p class="lhd">${esc(la.h)}</p><span class="lpr"><span class="dxm">${segs(st)}</span><span class="lpt"><b class="num">${Math.min(st,3)} of 3</b> outlets, first at ${utc(la.outlets[0].t).slice(0,5)}</span></span></div>`};
+ const lock=()=>{const P=places(),s=lt();return`<div class="wls"><span class="wsky"></span><div class="wld"><span>${D_SHORT}</span><span class="wil">${GLB}${nV()} verified</span></div><div class="wltime num">${D_HM}</div>
+  <div class="wacc"><div class="wrect"><span class="wh2">${MARK}Following</span>${P.map(p=>`<span class="r"><span>${esc(p.nm)}</span><b class="num">${p.n}</b></span>`).join('')}</div><div class="wcirc" role="img" aria-label="${esc(s.lb)}, ${s.n} outlets">${gbx('',{lat:s.lat,lon:s.lon,tilt:0,r:.42,cy:.45,mono:1,pin:{lat:s.lat,lon:s.lon,k:'dot'}})}<b class="num">${s.n}</b></div></div>
+  <div class="wlact${WG.st>=3?' vok':''}">${laBan()}</div><span class="wlb l">${sv('fl')}</span><span class="wlb r">${sv('cam')}</span></div><span class="whb"></span>`};
+ /* the Dynamic Island: compact (the globe with a dot at the place, and the count), expanded on a press (globe and pin, place, headline, each outlet) */
+ const laIn=()=>{const la=S[KY],st=WG.st,ok=st>=3,o3=la.outlets.slice(0,3);return`<span class="dl">${gbx('',{lat:la.lat,lon:la.lon,tilt:0,r:.5,pin:{lat:la.lat,lon:la.lon,k:'dot'},prov:!ok})}</span><span class="dr num">${ok?OK+'3':st}/3</span><div class="dx"><div class="dxh">${gbx('',{lat:la.lat,lon:la.lon,tilt:4,r:.46,pin:ptO(la),prov:!ok})}<span class="dxt"><b>${esc(la.lb)}<small>${esc(la.place)}</small></b><span class="dxs">${ok?'Verified by 3 independent outlets':'Not yet verified'}</span><span class="dxhd">${esc(la.h)}</span></span><span class="dxn num">${Math.min(st,3)}<small>/3</small></span></div><div class="dxm">${segs(st)}</div><div class="dxo">${o3.map((x,k)=>k<st?`<span>${esc(x.n)}<span class="num">${utc(x.t).slice(0,5)}</span></span>`:'<span class="w">Waiting for a third outlet</span>').join('')}</div></div>`};
  const isl=()=>`${home()}<div class="wdi la c${WG.st>=3?' vok':''}" role="button" tabindex="0" aria-expanded="false" aria-label="Live Activity. Press to expand">${laIn()}</div>`;
+ /* the minimal size: another app holds the island, ours is the small circle beside it, its ring filling by outlet */
+ const ring=st=>`<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="t" cx="18" cy="18" r="16" pathLength="3" stroke-dasharray=".84 .16" stroke-dashoffset="-.08"/><circle class="v" cx="18" cy="18" r="16" pathLength="3" stroke-dasharray="${Array(Math.min(st,3)).fill('.84 .16').join(' ')} 0 3" stroke-dashoffset="-.08"/></svg>`;
+ const strip=()=>{const la=S[KY],st=WG.st,ok=st>=3,v=ok?' vok':'';return`<div class="wdst" aria-label="The three sizes of the Live Activity"><figure><span class="wdsc"><span class="wdi la c${v}">${laIn()}</span></span><figcaption>Compact</figcaption></figure><figure><span class="wdsc"><span class="wdmo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.2 1.6M10 3h4"/></svg><span class="num">4:12</span></span><span class="wdmc${v}">${gbx('',{lat:la.lat,lon:la.lon,tilt:0,r:.5,pin:{lat:la.lat,lon:la.lon,k:'dot'},prov:!ok})}${ring(st)}</span></span><figcaption>Minimal, beside another app</figcaption></figure><figure><span class="wdsc"><span class="wdi la x${v}">${laIn()}</span></span><figcaption>Expanded</figcaption></figure></div>`};
  const sbA=()=>`<div class="wsb"><span class="wtime num">${D_HM}</span><span class="ic"><span class="sg"><i></i><i></i><i></i><i></i></span><span class="bt"></span></span></div><span class="wpunch"></span>`;
- const andr=()=>{const P=places();return`<div class="was"><div class="wag"><b>${DFMT(CAP,{weekday:'long'})}</b><span>${DFMT(CAP,{day:'numeric',month:'long'})}</span></div>
-  <div class="wmw w42"><span class="wh">${MARK}<span>WeWantPeace</span><span class="wtm">${D_HM}</span></span>${P.map(p=>`<div class="wpl"><b>${esc(p.nm)}</b><span><span class="num">${p.n}</span> outlets</span></div>`).join('')}<p class="wlt">${esc(b0().place)}: ${esc(b0().h)}</p></div>
-  <div class="wgrow"><div class="wmw w22"><span class="wh">${MARK}<span>Today</span></span><b class="wbig num">${nV()}</b><span class="wl">verified changes</span><span class="wft">Updated ${D_HM}</span></div><div class="wic4">${ic('cal','Calendar','')}${ic('pho','Photos','')}${ic('clk','Clock','')}${me()}</div></div>
+ const andr=()=>{const s=lt();return`<div class="was"><div class="wag"><b>${DFMT(CAP,{weekday:'long'})}</b><span>${DFMT(CAP,{day:'numeric',month:'long'})}</span></div>
+  <div class="wmw w42 wgm">${gMd()}${mdTx()}</div>
+  <div class="wgrow"><div class="wmw w22 wgl">${gSm(s)}<span class="wh">${MARK}<span>Latest</span><span class="wtm">${agoTxt(s.t)}</span></span>${smTx(s)}</div><div class="wic4">${ic('cal','Calendar','')}${ic('pho','Photos','')}${ic('clk','Clock','')}${me()}</div></div>
   <div class="wsearch">${sv('srch')}<span>Search</span>${sv('mic')}</div><div class="wadock">${ic('ph','Phone','')}${ic('msg','Messages','')}${ic('web','Browser','')}${ic('cam','Camera','')}</div><span class="wgbar"></span></div>`};
  const desk=()=>{const s=S[KY],o=S[IR];return`<div class="wmon"><div class="wmsc"><div class="wmb"><span>${MARK}</span><span>Desktop</span><span>File</span><span>View</span><span class="r num">${D_SHORT} ${D_HM}</span></div>
-  <div class="wdw g"><span class="mglobe"><i></i></span><span><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated ${agoTxt(s.t)} ago</small></span></div>
+  <div class="wdw g">${gbx('',{lat:s.lat,lon:s.lon,tilt:4,r:.46,pin:ptO(s),dots:BRIEF.filter(x=>x!==s).map(ptO)})}<span><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated ${agoTxt(s.t)} ago</small></span></div>
   <div class="wdw b"><span class="wh">${MARK}<span>Today's brief</span></span>${BRIEF.slice(0,3).map(x=>`<div class="wbi"><b>${esc(x.place)}</b><span>${esc(x.h)}</span><span class="num">${x.n}</span></div>`).join('')}</div>
   <div class="wdt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b><span>${esc(o.h)}</span></span></div>
   <div class="wdk"><i></i><i></i><i class="me">${MARK}</i><i></i><i></i></div></div><div class="wmst"></div></div>`};
  const TABS=[['home','Home screen'],['lock','Lock screen'],['isl','Dynamic Island'],['and','Android'],['desk','Desktop']];
  const IPH='<b>iPhone app:</b> planned. <b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.';
- const SPEC={home:['Home screen widgets','Three sizes, each with counts of independent outlets.',[['Small, 2 by 2','Verified changes today, and when the brief last changed.'],['Medium, 4 by 2','Your places, each with its outlet count, and the latest change.'],['Large, 4 by 4','The top three changes in today\'s brief.'],['Refresh','iOS sets how often, usually a few times an hour, and again when the app gets an alert.']],IPH],
-  lock:['Lock screen','Read at a glance; a tap opens the story.',[['Line above the time','Verified changes today.'],['Rectangle','Your two places and their outlet counts.'],['Circle','Alerts used today: 1 of 5 on Free, of 50 on Pro.'],['Notification','A verified change in a place you follow.']],IPH],
-  isl:['Dynamic Island','With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.',[['Compact','Our mark and the count, 2 of 3.'],['Expanded','Press and hold: the place, the outlets so far and when each reported.'],['Ends','When verified, or after 8 hours without a third outlet. It stays on the lock screen a while after.']],'<b>iPhone app:</b> planned. Tap the island to expand it.'],
-  and:['Android home screen','The same counts in Android\'s own widget style, tinted by your wallpaper.',[['2 by 2','Verified changes today.'],['4 by 2','Your places and their outlet counts; stretch it to show more.'],['Notifications','Grouped under WeWantPeace, with the outlet count in the title.']],'<b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.'],
-  desk:['Desktop widget','A small window for Windows and macOS that stays above your other windows.',[['Globe card','One place, its outlet count and when it last changed.'],['Brief card','Today\'s verified changes, newest first.'],['Alerts','The same alerts as the phone, through the system notifications.']],'<b>Desktop widget:</b> in development. <b>Free:</b> one. <b>Pro:</b> one for each place.']};
- const run=()=>{clearTimeout(WG.tm);if(WG.t!=='isl'||WG.st>=3)return;WG.tm=setTimeout(()=>{WG.st=3;const d=$('#wgS .wdi.la');if(d){d.classList.add('vok');d.innerHTML=laIn()}if(window.WWPSound&&WWPSound.play)try{WWPSound.play('ok')}catch(e){}},RMw.matches?0:2600)};
- const draw=()=>{const t=WG.t,sp=SPEC[t];
+ const SPEC={home:['Home screen widgets','Each size shows one thing, so it reads at a glance.',[['Small','The latest verified change: a pin on the globe where it happened, the place and its outlet count.'],['Medium','Today\'s brief: each verified change as a dot on the globe, the top three with their counts.'],['Large','The same globe, larger, with the whole brief beside it.'],['Refresh','iOS sets how often, usually a few times an hour, and again when the app gets an alert.']],IPH],
+  lock:['Lock screen','Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.',[['Above the time','Verified changes today.'],['Rectangle','Your two places and their outlet counts.'],['Circle','Where the latest change happened, as a dot on the globe, with its outlet count.'],['Live Activity','A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.']],IPH],
+  isl:['Dynamic Island','With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.',[['Compact','The globe with a dot at the place, and the count, 2/3.'],['Minimal','When another app also has a Live Activity: the globe in a ring that fills by outlet.'],['Expanded','Press and hold: the place, the headline, each outlet and when it reported.'],['Ends','When a third outlet confirms it, or after 8 hours without one.']],'<b>iPhone app:</b> planned. Tap the island to expand it.'],
+  and:['Android home screen','The same information in Android\'s own widget style, tinted by your wallpaper.',[['2 by 2','The latest verified change: a pin on the globe, the place and its outlet count.'],['4 by 2','Today\'s brief on the globe, the top three with their counts; stretch it to show more.'],['Notifications','Grouped under WeWantPeace, with the outlet count in the title.']],'<b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.'],
+  desk:['Desktop widget','A small window for Windows and macOS that stays above your other windows.',[['Globe card','One place as a pin on the globe, its outlet count and when it last changed.'],['Brief card','Today\'s verified changes, newest first.'],['Alerts','The same alerts as the phone, through the system notifications.']],'<b>Desktop widget:</b> in development. <b>Free:</b> one. <b>Pro:</b> one for each place.']};
+ const upd=()=>{const ok=WG.st>=3,d=$('#wgS .wdi.la');if(d){d.classList.toggle('vok',ok);d.innerHTML=laIn()}const l=$('#wgS .wlact');if(l){l.classList.toggle('vok',ok);l.innerHTML=laBan()}const m=$('#wgI .wdst');if(m)m.outerHTML=strip();gbAll()};
+ const run=()=>{clearTimeout(WG.tm);if((WG.t!=='isl'&&WG.t!=='lock')||WG.st>=3)return;WG.tm=setTimeout(()=>{WG.st=3;upd();if(window.WWPSound&&WWPSound.play)try{WWPSound.play('ok')}catch(e){}},RMw.matches?0:2600)};
+ const draw=()=>{const t=WG.t,sp=SPEC[t];GC.clear();
   $('#wgT').innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" id="wgk-${k}" aria-selected="${k===t}" tabindex="${k===t?0:-1}" data-wt="${k}">${l}</button>`).join('');
   $('#wgS').setAttribute('aria-labelledby','wgk-'+t);
   $('#wgS').innerHTML=t==='desk'?desk():t==='and'?`<div class="wph and"><div class="wscr">${sbA()}${andr()}</div></div>`:`<div class="wph"><div class="wscr">${sbI()}${t==='lock'?lock():t==='isl'?isl():home()}${t==='isl'?'':'<span class="wdi"></span>'}</div></div>`;
-  $('#wgI').innerHTML=`<h3>${sp[0]}</h3><p>${sp[1]}</p><dl>${sp[2].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${t==='isl'?'<div class="acts"><button type="button" class="tbtn sm" data-wgx>Expand</button><button type="button" class="tbtn sm" data-wgr>Play again</button></div>':''}<p class="wgfp">${sp[3]}</p>`;
-  run()};
- const tog=()=>{const d=$('#wgS .wdi.la');if(!d)return;const x=!d.classList.contains('x');d.classList.toggle('x',x);d.classList.toggle('c',!x);d.setAttribute('aria-expanded',x);d.setAttribute('aria-label',x?'Live Activity. Press to collapse':'Live Activity. Press to expand');const b=$('#wgI [data-wgx]');if(b)b.textContent=x?'Collapse':'Expand'};
+  $('#wgI').innerHTML=`<h3>${sp[0]}</h3><p>${sp[1]}</p>${t==='isl'?strip():''}<dl>${sp[2].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${t==='isl'?'<div class="acts"><button type="button" class="tbtn sm" data-wgx>Expand</button><button type="button" class="tbtn sm" data-wgr>Play again</button></div>':''}<p class="wgfp">${sp[3]}</p>`;
+  gbAll();run()};
+ const tog=()=>{const d=$('#wgS .wdi.la');if(!d)return;const x=!d.classList.contains('x');d.classList.toggle('x',x);d.classList.toggle('c',!x);requestAnimationFrame(()=>gbAll());d.setAttribute('aria-expanded',x);d.setAttribute('aria-label',x?'Live Activity. Press to collapse':'Live Activity. Press to expand');const b=$('#wgI [data-wgx]');if(b)b.textContent=x?'Collapse':'Expand'};
  const open=t=>{if(t&&SPEC[t])WG.t=t;WG.st=2;draw()};HK.wgOpen=open;
+ if(window.ResizeObserver){const ro=new ResizeObserver(()=>{clearTimeout(WG.rt);WG.rt=setTimeout(()=>gbAll(),140)});ro.observe($('#wgS'));ro.observe($('#wgI'))}
  $('#ovWidgets').addEventListener('click',e=>{const k=e.target.closest('[data-wt]');if(k){WG.t=k.dataset.wt;WG.st=2;draw();$('#wgk-'+WG.t).focus();return}
   if(e.target.closest('#wgS .wdi.la,[data-wgx]')){tog();return}
   if(e.target.closest('[data-wgr]')){WG.st=2;draw();return}});

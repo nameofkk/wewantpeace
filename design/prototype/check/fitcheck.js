@@ -21,7 +21,7 @@ window.__fit = (rootSel) => {
       const tn = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
       if (!tn.length || !vis(e)) continue;
       // marquees run past their edge on purpose; screen-reader-only text is never seen
-      if (e.closest('.tkt,.tk,.tkw,.sr,[aria-hidden=true]')) continue;
+      if (e.closest('.tkt,.tk,.tkw,.sr,.vh,[aria-hidden=true]')) continue;
       const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
       const cb = cpBox(e); if (!shown(b, cb)) continue;
       // the part a clip-path inset leaves showing (the newspaper shows one page of a story this way); what it cuts away is hidden on purpose
