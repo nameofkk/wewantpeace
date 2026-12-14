@@ -21,7 +21,7 @@ These lines must appear in the app (for example on the about or credits screen):
 - "Tape Deck Buttons and Switches" by Nekkowe (https://freesound.org/people/Nekkowe/sounds/403247/)
 - "Plastic Cards (credit, debit, etc).wav" by afleetingspeck (https://freesound.org/people/afleetingspeck/sounds/151177/)
 - "Unfolding a newspaper.aif" by carroll27 (https://freesound.org/people/carroll27/sounds/151913/)
-- "Velcro Pull 01" by Rudmer_Rotteveel (https://freesound.org/people/Rudmer_Rotteveel/sounds/536231/)
+- "fabric movement suit" by Yuval (https://freesound.org/people/Yuval/sounds/188222/)
 - "phone cordless plastic put down on table.flac" by kyles (https://freesound.org/people/kyles/sounds/637747/)
 - "Foley_Object_Metal_Oven_Creaks_Mono.wav" by Nox_Sound (https://freesound.org/people/Nox_Sound/sounds/585734/)
 - "Long Metal Creak" by LoafDV (https://freesound.org/people/LoafDV/sounds/238289/)
@@ -47,7 +47,7 @@ These lines must appear in the app (for example on the about or credits screen):
 - 724283 "FADERS MIX": fader_slide: 2.93-3.36 s, 3.59-4.00 s, 9.50-9.95 s
 - 151177 "Plastic Cards (credit, debit, etc).wav": card: at 0.17 s, at 4.40 s, at 6.11 s
 - 151913 "Unfolding a newspaper.aif": paper_slide: 0.02-0.30 s; paper_flap1: 0.24-0.72 s; paper_flap2: 0.86-1.32 s
-- 536231 "Velcro Pull 01": strap: 0.02-0.64 s
+- 188222 "fabric movement suit" (Yuval, CC0 1.0): lift: 2.95-3.55 s, filtered to a dull sleeve swish; the palm-on-rubber grip at the end is synthesized here
 - 637747 "phone cordless plastic put down on table.flac": setdown: 0.08-0.80 s
 - 585734 "Foley_Object_Metal_Oven_Creaks_Mono.wav": creak (background): 12.58-15.00 s, 30.99-32.41 s, 32.90-35.29 s; creak (background): 66.08-68.38 s, 68.87-70.19 s, 70.68-72.95 s
 - 238289 "Long Metal Creak": creak (background): 0.00-3.10 s

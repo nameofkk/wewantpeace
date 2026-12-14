@@ -64,6 +64,11 @@ body.cabin #gl{touch-action:none}
 /* a panel you are not facing sits in standby: its screen dims, so its text does not compete with the view you are in */
 #css3d .wall::after{content:"";position:absolute;inset:0;z-index:60;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 90% at 30% 20%,rgba(10,13,17,.62),rgba(5,7,10,.8));opacity:0;transition:opacity .45s ease-out}
 #css3d .wall.idle::after{opacity:1}
+/* the console has its picture on the slab (.baked): the live panel shows only while you face it, and fades out as you turn away */
+#css3d .wall.baked.idle:not(.on){opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s .28s}
+/* a panel seen in 3D never shows a scroll bar; it scrolls once the camera has arrived and it lies flat */
+#css3d .wall,#css3d .wall *{scrollbar-width:none}
+#css3d .wall::-webkit-scrollbar,#css3d .wall *::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){#css3d .wall::after{transition:none}}
 body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
@@ -77,8 +82,13 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 .lb.sel{border-color:var(--ink)}
 .lb.off{opacity:0;pointer-events:none}
 #skel{position:fixed;text-align:center;padding:20px;left:50%;top:50%;width:min(56vh,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(233,238,245,.04);border:1px solid var(--line);z-index:0;display:grid;place-items:center;color:var(--faint);font-size:13px}
-#skel.fail{top:calc(70px + env(safe-area-inset-top,0px));width:auto;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:12px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:10px 12px 10px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#skel.fail span{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+/* when the imagery fails: one banner just under whatever sits at the top (the bar, and the ticker in the cabin; --skt is measured in the script),
+   the warning mark and the text on the left, the action on the right. It is about the globe, so it shows only where the globe is: the home page and the window */
+#skel.fail{top:var(--skt,calc(70px + env(safe-area-inset-top,0px)));width:max-content;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:10px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:7px 7px 7px 12px;text-align:left;place-items:stretch;line-height:1.35;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#skel.fail span{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center}
+#skel.fail span::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6 15.2 14H.8Z' fill='%23f0b43c' stroke='%23f0b43c' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8 6v3.6' stroke='%23161a1f' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.7' r='.95' fill='%23161a1f'/%3E%3C/svg%3E") 0 0/16px no-repeat}
+#skel.fail .btn{white-space:nowrap}
+body.cabin:not(.v-window) #skel{display:none}
 /* opening, on every load of the home page: Gagarin's words over the stars seen through the glass, then the window, then the earth rising in it */
 body.intro{overflow:hidden}
 .top,#home{transition:opacity .9s ease}
@@ -147,6 +157,8 @@ body:not(.home) .top>.r{margin-left:auto}
 body:not(.cabin) .clock{display:none}
 body.cabin #suBtn{background:transparent;color:var(--ink);border-color:var(--line2)}
 body.v-access #suBtn,body.v-access #accBtn{display:none}
+/* the home page introduces the service, so its bar has no account button; the person button lives in the cabin's bar (owner 12-14) */
+body.home #accBtn{display:none}
 .acc{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line2);font-size:13px;text-decoration:none;white-space:nowrap;position:relative}
 /* owner 12-14: no words on it, only the person shape; signed in, the circle fills and a small green light shows */
 .acc .pp{display:none!important}
@@ -218,6 +230,8 @@ button.key{font:inherit;font-size:11px;color:var(--dim);cursor:pointer;padding:0
 .sndb:active,.sndb[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(233,238,245,.08),inset 0 -1px 2px rgba(0,0,0,.5),0 1px 0 #020407,0 1px 3px rgba(0,0,0,.45)}
 .sndb:active svg,.sndb[aria-pressed=true] svg{transform:translateY(1px)}
 @media(max-width:899px){body.cabin .sndb{display:inline-block}}
+/* the home page plays the cabin air too, so its bar carries the same sound button on every screen (owner 12-14) */
+body.home .sndb{display:inline-block}
 .key{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;width:66px;height:60px;border-radius:11px;border:1px solid rgba(233,238,245,.1);background:linear-gradient(180deg,rgba(233,238,245,.12),rgba(233,238,245,.04) 50%,rgba(233,238,245,.02)),#0c1118;box-shadow:inset 0 1px 0 rgba(233,238,245,.18),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 #020407,0 6px 12px rgba(0,0,0,.5);font-size:11px;font-weight:500;line-height:1;color:var(--dim);text-decoration:none;transition:transform .12s ease-out,box-shadow .12s ease-out,color .2s ease-out}
 .key svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .key svg .f{fill:currentColor;stroke:none}
@@ -802,6 +816,42 @@ body.reading .hud{display:none!important}
 .arow b,.adel b{font-weight:500;font-size:15px}
 .arow small,.adel small{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 .tbtn.sm{height:36px;padding:0 13px;font-size:13.5px;border-radius:8px;flex:none}
+.aset .arow{min-height:52px}
+.arow small.ok{color:var(--ease)}.arow small.no{color:var(--worse)}
+.arow small a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.arow>.anick{display:flex;align-items:center;gap:8px;flex:none}
+.anick input{width:172px;height:36px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.anick input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.anick input[aria-invalid=true]{border-color:var(--worse)}
+/* language: ten languages, so a recessed select field like the nickname box (the phone opens its own picker); chevron cut into the right end */
+.arow>.alng{position:relative;display:inline-flex;flex:none}
+.alng select{appearance:none;-webkit-appearance:none;height:36px;min-width:150px;max-width:190px;padding:0 32px 0 11px;border-radius:8px;border:1px solid var(--line2);background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.36));color:var(--ink);font:15px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06);cursor:pointer;text-overflow:ellipsis}
+.alng select:hover{border-color:rgba(233,238,245,.32)}
+.alng select:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.alng select:disabled{opacity:.6;cursor:progress}
+.alng option{background:#12161c;color:#e9eef5}
+/* on a phone the field keeps its full width: the name and the field share the first line, the note runs under both */
+.term.m .aset .alrow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+.term.m .alrow>span{display:contents}
+.term.m .alrow b{grid-column:1;grid-row:1}
+.term.m .alrow small{grid-column:1/-1;grid-row:2}
+.term.m .alrow>.alng{grid-column:2;grid-row:1}
+.alng svg{position:absolute;right:10px;top:50%;width:12px;height:12px;margin-top:-6px;fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* segmented switch: a two-position rocker set into the bezel; the chosen side sits raised and lit from the top left */
+.arow>.seg,.seg{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:9px;border:1px solid rgba(233,238,245,.12);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.32));box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(233,238,245,.06)}
+.seg button{height:30px;padding:0 12px;border-radius:6px;font-size:13.5px;color:var(--dim);white-space:nowrap;transition:background var(--t),color var(--t)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{color:var(--ink);background:linear-gradient(160deg,rgba(233,238,245,.2),rgba(233,238,245,.07));box-shadow:inset 0 1px 0 rgba(233,238,245,.18),0 1px 2px rgba(0,0,0,.7)}
+.aback{margin-top:12px}
+.mkn{margin:-4px 0 10px;font-size:14px;color:var(--dim);max-width:52ch}
+.amk .arow.off b{color:var(--dim)}
+.mkl{margin:10px 0 0}
+.aset>.arow[hidden]{display:none}
+.spg{display:inline-flex;align-items:center;gap:8px}.spg .num{min-width:30px;text-align:center;font-size:13px;color:var(--dim)}.spg .tbtn{width:40px;padding:0;font-size:17px}.spg .tbtn:disabled{opacity:.35}
+.term.m.spg2 .aback .legal{display:none}
+.term.m.sset .tside{display:none}
+.aback .legal{margin:0;font-size:12.5px;color:var(--faint);text-align:right}
+.tg:disabled{opacity:.6}
 .aleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 2px 0;font-size:13px}
 .aleg a{display:inline-flex;align-items:center;min-height:28px;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .aleg a:hover{color:var(--ink)}
@@ -840,6 +890,9 @@ body.reading .hud{display:none!important}
 .term.m .dsub,.term.m .adel,.term.m .arow{flex-wrap:wrap;row-gap:8px}
 .term.m .arow>span{flex:1 1 auto}
 .term.m .arow .lbl-l{display:none}.term.m .arow .lbl-s{display:inline}
+.term.m .arow>.anick{flex:1 1 100%}.term.m .anick input{flex:1 1 auto;width:auto}
+.term.m .aset .arow:not(#tNickF){flex-wrap:nowrap}.term.m .aset .arow>span{flex:1 1 auto}.term.m .aset .arow{min-height:0;padding:8px 0}
+.term.m .aset .seg button{padding:0 9px}
 #tab .term.n .dgrid{grid-template-columns:1fr}
 .gbar{width:100%;max-width:360px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:6px 0 6px}
 .gbar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.4,0,.2,1)}
@@ -1437,20 +1490,18 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m .flt .q:focus::placeholder{color:var(--faint)}
 .wall.m .pn.pgc>.ph>span{display:none}
 .pgin{animation:pgIn .24s cubic-bezier(.2,.7,.2,1)}
-/* the phone board turns a page like a clipboard: the sheet lifts from its bottom edge and folds up over the clip, and the next one is underneath.
-   Going back, the earlier sheet comes down over the clip onto the page. The light is up and to the left, so the sheet darkens as it tips toward you */
-.pgfl{position:fixed;z-index:6;margin:0!important;pointer-events:none;transform-origin:50% 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
-.pgfl.up{animation:pgUp .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl.dn{animation:pgDn .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl>i.shd{position:absolute;inset:0;z-index:30;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,14,8,.42))}
-.pgfl.up>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl.dn>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) reverse forwards}
-.pgfl.base{z-index:5}
-@keyframes pgUp{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}}
-@keyframes pgDn{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}}
-@keyframes pgShd{0%{opacity:0}100%{opacity:1}}
-.pgrev{animation:pgRev .5s ease-out}
-@keyframes pgRev{0%{filter:brightness(.8)}100%{filter:none}}
+/* the phone board turns its cards the way the terms pages turn (pages.html): see the paging script. The lifted card is a copy made inside the
+   wall, so it keeps the board's own laminated look; its back is the same card stock with the print showing through faintly, mirrored */
+.npov.bdov{z-index:8}
+.npov.bdov .npov-fr::after,.npov.bdov .npov-bk::after{display:none}
+.npov.bdov .npgh{opacity:.05}
+.board.hw .pn.bdfr{position:absolute;left:0;top:0;margin:0!important}
+.board.hw .pn.bdbk{position:absolute;inset:0;margin:0;padding:0;overflow:hidden}
+.board.hw .pn.bdbk::before,.board.hw .pn.bdbk::after,.board.hw .pn.bdgh::before,.board.hw .pn.bdgh::after{display:none}
+.board.hw .pn.bdgh{position:absolute;left:-4px;top:-4px;margin:0;border-color:transparent;box-shadow:none}
+.bdcl{position:absolute!important;z-index:7;margin:0!important;pointer-events:none}
+.bdcl.bdout{animation:bdOut .26s ease-in forwards}
+@keyframes bdOut{to{opacity:0}}
 .pgfh{visibility:hidden!important}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
@@ -1875,6 +1926,124 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 #ovPlans .ovb>.x,#ovMethod .ovb>.x{position:sticky;z-index:6;display:block;right:auto;margin-left:auto;margin-right:calc(14px - clamp(16px,3vw,32px))}
 #ovPlans .ovb>.x{top:-10px;margin-top:-10px;margin-bottom:-26px}
 #ovMethod .ovb>.x{top:-44px;margin-top:-44px;margin-bottom:8px}
+
+/* INBOX: alerts print on the uplink printer mounted beside the console, like the Shuttle's Text and Graphics System
+   (NASA s04-26-243, s26-03-019, sl3-111-1514): a grey painted housing, a black engraved label, a serrated tear bar,
+   and buff continuous paper printed in a narrow fixed-pitch face. Light comes from the top left, as everywhere in the cabin. */
+#ovInbox{place-items:start center;padding:max(58px,calc(env(safe-area-inset-top,0px) + 58px)) 10px 0;background:rgba(2,4,8,.6)}
+.ibprn{--pw:min(760px,100%);width:var(--pw);height:calc(100svh - max(58px,calc(env(safe-area-inset-top,0px) + 58px)));display:flex;flex-direction:column;position:relative}
+.ibhd{position:relative;z-index:3;flex:none;padding:12px 16px 0;border-radius:12px 12px 7px 7px;color:#1c1e22;
+ background:radial-gradient(4px 3px at 6px calc(100% - 5px),#9a9ea6 0 45%,rgba(120,124,132,.6) 60%,transparent 100%),radial-gradient(5px 2.5px at calc(100% - 11px) 3px,#a2a6ad 0 40%,transparent 100%),radial-gradient(3px 2px at 38% 100%,#8f939a 0 50%,transparent 100%),
+  radial-gradient(60% 90% at 78% 62%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),
+  var(--tx-grain) 0 0/160px 160px,var(--tx-scratch) 40% 30%/420px 260px,
+  linear-gradient(162deg,#dcdbd5 0%,#c8c7c0 46%,#b2b1aa 100%);
+ background-blend-mode:normal,normal,normal,soft-light,multiply,multiply,normal;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.28),inset -1px 0 0 rgba(0,0,0,.18),6px 14px 26px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.5)}
+/* four captive screws, each turned to a different angle, with the driver's scuffs round the slot */
+.ibhd .ibscr{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2ee,#9fa2a8 55%,#5d6168);box-shadow:inset 0 -1px 1px rgba(0,0,0,.45),0 0 0 1.5px rgba(0,0,0,.12),0 0 0 3px rgba(255,255,255,.18),1px 1px 1px rgba(0,0,0,.3)}
+.ibhd .ibscr::after{content:"";position:absolute;left:1.5px;right:1.5px;top:4.6px;height:1.8px;background:#3b3e44;border-radius:1px;transform:rotate(var(--r,20deg))}
+.ibhd .s1{left:7px;top:7px;--r:24deg}.ibhd .s2{right:7px;top:7px;--r:-61deg}.ibhd .s3{left:7px;bottom:22px;--r:83deg}.ibhd .s4{right:7px;bottom:22px;--r:7deg}
+.ibtop{display:flex;align-items:center;gap:12px;padding:0 4px 0 12px;min-height:40px}
+/* the engraved label: black anodised plate, white letters cut through, two rivets */
+.ibplate{display:inline-flex;align-items:baseline;gap:10px;min-width:0;padding:5px 14px 6px;border-radius:3px;color:#f4f4f0;background:linear-gradient(170deg,#2b2d31,#141518 60%,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.5),0 -1px 0 rgba(0,0,0,.35);position:relative}
+.ibplate::before,.ibplate::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9d9d4,#6c6f75)}
+.ibplate::before{left:4px}.ibplate::after{right:4px}
+.ibplate h2{margin:0;font:600 16px/1.1 var(--ui);letter-spacing:.02em}
+.ibplate span{font:500 11px/1 var(--num);letter-spacing:.1em;color:rgba(244,244,240,.72);white-space:nowrap}
+.ibled{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:600 10.5px/1 var(--num);letter-spacing:.12em;color:#34373c}
+.ibled i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#556,#1a1c1f);box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.55)}
+.ibled i.on{background:radial-gradient(circle at 35% 30%,#c9ffd9,#39d47a 45%,#0f7a3c);box-shadow:0 0 6px rgba(57,212,122,.75),0 1px 0 rgba(255,255,255,.55)}
+.ibled i.on.blink{animation:ibBl .16s steps(2) infinite}
+@keyframes ibBl{50%{opacity:.25}}
+.ibhd .x{position:relative;flex:none;width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.35);color:#1c1e22;font-size:20px;background:linear-gradient(#ecebe6,#c4c3bc);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 rgba(0,0,0,.35)}
+.ibhd .x:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.35)}
+.ibkeys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 4px 12px 12px}
+/* push keys: dark plastic caps, polished where the thumb lands, white legends */
+.ibkey{position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:6px;border:1px solid #0b0c0e;color:#f1f1ec;font:600 13px/1 var(--ui);white-space:nowrap;
+ background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.12),rgba(255,255,255,0)),linear-gradient(#3a3d43,#202226 70%,#1a1b1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 0 #050506,0 3px 4px rgba(0,0,0,.4)}
+.ibkey:hover{background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.18),rgba(255,255,255,0)),linear-gradient(#43464d,#25272c 70%,#1d1f22)}
+.ibkey:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 #050506}
+.ibkey:disabled{opacity:.45;cursor:default;transform:none}
+.ibkey.ibsq{width:40px;padding:0;font-size:18px}
+.ibpgr{display:inline-flex;align-items:center;gap:8px}
+.ibpgr .num{min-width:92px;text-align:center;font:600 12.5px/1 var(--num);color:#26282c}
+/* the slot the paper leaves by: dark inside, a rubber roller just visible, lint caught at both ends, and the chrome tear bar's teeth */
+.ibslot{position:relative;height:13px;margin:0 22px;border-radius:3px 3px 0 0;background:radial-gradient(14px 6px at 4px 50%,rgba(200,198,190,.45),transparent),radial-gradient(16px 6px at calc(100% - 5px) 60%,rgba(200,198,190,.4),transparent),linear-gradient(#020203,#121316 60%,#26282d);box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 -1px 0 rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.3)}
+.ibslot::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:2px;background:linear-gradient(#2c2e33,#0b0c0e);opacity:.9}
+.ibslot .ibbar{position:absolute;left:-6px;right:-6px;top:100%;height:7px;background:linear-gradient(#f4f5f6,#9aa0a8 40%,#e3e6ea 55%,#6f747c);
+ -webkit-mask:linear-gradient(#000,#000) top/100% 3px no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 3px/6px 4px repeat-x;mask:linear-gradient(#000,#000) top/100% 3px no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 3px/6px 4px repeat-x;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+/* the feed: everything below the slot. The paper is clipped at the slot, so it really comes out of the machine */
+.ibfd{position:relative;z-index:2;flex:1 1 auto;min-height:0;margin:0 28px;overflow:hidden;padding:0 10px 26px;margin-left:18px;margin-right:18px}
+.ibpap{position:relative;max-height:100%;padding:18px clamp(14px,3.4vw,30px) 30px;color:#25221c;font:14px/1.5 var(--num);
+ background:var(--tx-paper) 0 0/200px,#ece3c9;transform-origin:50% 0;
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,var(--tm,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0)) var(--tx0,0px) 100%/var(--tw,9px) 7px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,var(--tm,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0)) var(--tx0,0px) 100%/var(--tw,9px) 7px repeat-x;
+ filter:drop-shadow(5px 10px 12px rgba(0,0,0,.45)) drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+/* shading: the slot's shadow on the top, the paper bowed across its width, and the bottom curling up toward you (lit lip, darker hollow) */
+.ibpap::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.1) 8px,rgba(0,0,0,0) 26px),
+  linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 78%,rgba(70,55,30,.12)),
+  linear-gradient(rgba(0,0,0,0) calc(100% - 64px),rgba(80,64,36,.13) calc(100% - 28px),rgba(255,252,240,.38) calc(100% - 11px),rgba(60,48,26,.18)),
+  var(--tx-print) 10% 70%/340px 210px no-repeat;mix-blend-mode:multiply}
+/* creases and the grime where the strip is held: picked per page, so no two pages are creased alike */
+.ibpap>.ibcr{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+ background:var(--gp,url(/v2/tex/paper-grip-0.webp)) no-repeat var(--gx,64%) 100%/360px 170px,var(--cp,url(/v2/tex/paper-crease-1.webp)) var(--cx,0) var(--cy,0)/900px 900px}
+.ibpap>.ibcr::after{content:"";position:absolute;inset:0;background:var(--tx-dustl) 0 0/300px;opacity:.25}
+.ibptx{position:relative;z-index:2;overflow:hidden}
+.ibptx b,.ibptx strong{font-weight:700}
+/* thermal print is never quite black and never quite even */
+.ibptx{text-shadow:0 0 .5px rgba(37,34,28,.55)}
+.iblh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:8px;margin-bottom:10px;border-bottom:1.5px dashed rgba(37,34,28,.55);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.iblh .ibcap{display:inline-flex;align-items:center;gap:6px}
+.iblh .ibcap i{width:10px;height:10px;border:1.4px solid currentColor}
+.iblh .ibcap i.on{background:currentColor}
+.ibnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:8px 10px;border:1.5px solid rgba(37,34,28,.7);font-size:13px}
+.ibnote p{margin:0;flex:1 1 240px}
+.ibnote .ibbtn{flex:none}
+.ibm{position:relative;padding:10px 0 6px}
+.ibm+.ibm{border-top:1.5px dashed rgba(37,34,28,.5)}
+.ibmh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibmh .ibtm{margin-left:auto}
+.ibm:has(.ibtk) .ibmh .ibtm{padding-right:44px}
+.ibinv{display:inline-block;padding:1px 5px 0;background:#25221c;color:#ece3c9;text-shadow:none;letter-spacing:.08em}
+.ibm .ibpl{margin:6px 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ibm .ibhl{margin:0 0 4px;font-size:16.5px;line-height:1.35;font-weight:700}
+.ibm .ibbd{margin:0;font-size:14px;line-height:1.5}
+.ibact{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:6px}
+.ibact>.ibbtn{flex:none;max-width:100%;white-space:normal;text-align:left;line-height:1.25}
+.ibact>.ibbtn:has(.ibo){flex:0 1 auto;min-width:0;white-space:nowrap}
+.ibo{display:inline-block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* printed actions: the brackets are part of the print; a finger leaves a faint graphite smudge on hover */
+.ibbtn{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;color:#25221c;font:700 13px/1 var(--num);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:none;border:0;cursor:pointer}
+.ibbtn:hover,.ibbtn:focus-visible{background:radial-gradient(60% 40% at 50% 70%,rgba(90,90,96,.18),rgba(90,90,96,0));outline:none}
+.ibbtn:focus-visible{box-shadow:0 2px 0 #25221c}
+.ibuse{display:flex;flex:none;align-items:center;gap:6px 10px;margin-left:auto;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibuse>span{opacity:.72}
+.ibuse .ibbtn{min-height:40px}
+/* answers are circled in pencil: graphite, open at the top where the stroke started */
+.ibuse .ibbtn[aria-pressed=true]::after{content:"";position:absolute;inset:2px -7px 0 -7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M58 3C30 1 6 8 4 20s22 18 48 17 45-7 44-18S78 2 50 5' fill='none' stroke='%234a4c52' stroke-width='2.2' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+/* read marks: a pencil tick in the margin, drawn in when an alert is read */
+.ibtk{position:absolute;right:0;top:6px;width:40px;height:30px;overflow:visible;pointer-events:none}
+.ibtk path{fill:none;stroke:#4a4c52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88;stroke-dasharray:60;stroke-dashoffset:0}
+.ibtk.draw path{animation:ibTk .42s cubic-bezier(.5,0,.3,1) both}
+@keyframes ibTk{from{stroke-dashoffset:60}}
+.ibempty{padding:22px 0 6px}
+.ibempty .ibhl{font-size:17px}
+.ibS{display:none}
+.ibcont{margin-bottom:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ibpap.tear{animation:ibTear .34s cubic-bezier(.45,0,.8,.5) both}
+@keyframes ibTear{0%{transform:none}25%{transform:rotate(-.6deg)}100%{transform:translate(18px,70px) rotate(2.4deg);opacity:0}}
+.ibpap.feed{animation:ibFeed var(--fd,1.15s) steps(var(--fs,18),end) both}
+@keyframes ibFeed{from{transform:translateY(-101%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.ibpap.tear,.ibpap.feed,.ibtk.draw path{animation:none}}
+@media (max-width:620px){
+ .ibhd{padding:8px 10px 0}.ibtop{padding:0 2px 0 8px;gap:8px;min-height:36px}.ibkey{height:34px}.ibkey.ibsq{width:38px}.ibhd .x{width:34px;height:34px}.ibplate{padding:5px 12px 6px;gap:8px}.ibplate span{display:none}
+ .ibkeys{padding:6px 2px 8px 8px;gap:8px}.ibpgr .num{min-width:84px}.ibkey{padding:0 11px}
+ .ibslot{margin:0 12px}.ibfd{margin-left:8px;margin-right:8px;padding:0 6px 20px}
+ .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibbd{font-size:13px;line-height:1.45}
+ .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
+ .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
+ .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
+ .ibact{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start}.ibact>.ibuse{grid-column:1/-1}}
 
 /* WIDGETS: what the app puts on a phone and a computer, drawn at true proportions.
    iPhone 15 Pro, 393 by 852 points: small widget 158, medium 338 by 158, app icon 60, lock screen circle 72 and rectangle 172 by 76,

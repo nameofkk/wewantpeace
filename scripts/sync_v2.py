@@ -57,7 +57,8 @@ def main() -> None:
     css = "\n".join(styles)
     # 지구 텍스처 1곳(.mglobe) + 홈 6단계 편지(종이·봉투·우표 그림, frontend/public/v2/tex/letter/) 12곳
     # (잠금화면 배경 지구 2곳은 밤하늘로 바꿨고, 위젯 지구본은 스크립트의 WTX 로 그린다)
-    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 13, "CSS 텍스처 경로")
+    # + 알림함 프린터 출력지의 구김·손때 기본값 2곳 (2026-12-14)
+    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 15, "CSS 텍스처 경로")
 
     # ── 스크립트: 본문 안의 인라인 <script> 하나 ─────────────────────────────
     scripts = re.findall(r"<script>(.*?)</script>", body, flags=re.S)
@@ -78,12 +79,17 @@ def main() -> None:
     js = must_sub(r"tex/snd/placard-tap\.mp3", "/v2/tex/snd/placard-tap.mp3", js, 2, "명판 소리")
     # 위젯·다이내믹 아일랜드 지구본: 낮·밤 지도 두 장(earth_atmos_2048.jpg, earth_lights_2048.png)을 픽셀로 읽어 그린다
     js = must_sub(r"const WTX='tex/'", "const WTX='/v2/tex/'", js, 1, "위젯 지구본 텍스처")
+    # 알림함 프린터 출력지: 장마다 다른 구김(paper-crease-0~3)과 손때(paper-grip-0~2)를 골라 붙인다
+    js = must_sub(r"`url\(tex/paper-", "`url(/v2/tex/paper-", js, 2, "알림함 출력지 구김·손때")
+    # 창문 화면 아래로 보이는 콘솔 앞면 그림 (frontend/public/v2/tex/cons-face.webp, 2026-12-14 신혁님 요청: 스크롤바 대신 입체감 있는 그림)
+    js = must_sub(r"'tex/cons-face\.webp'", "'/v2/tex/cons-face.webp'", js, 1, "콘솔 앞면 그림")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
     # 캐빈 밖 페이지(이슈·나라·설정·알림함·약관): 시안은 옆의 pages.html, 운영 미리보기는 /v2/pages.html
     # 업무용 안내는 운영에 이미 있는 /business 로 (어디서 왔는지 from 에 남긴다)
     js = must_sub(r"pages\.html#business/(\w+)", r"/business?from=\1", js, 2, "업무용 안내 링크(스크립트)")
-    js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 14, "페이지 시안 링크(스크립트)")
+    # 설정(#settings)·알림함(#inbox)은 캐빈 안 태블릿·프린터로 옮겨서 2곳 줄었다 (2026-12-14)
+    js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 12, "페이지 시안 링크(스크립트)")
 
     # ── 화면 뼈대: 본문에서 title·meta·link·style·script 를 뺀 나머지 ────────
     markup = body

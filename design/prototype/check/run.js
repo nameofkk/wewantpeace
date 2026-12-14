@@ -31,9 +31,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,story,place,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,settings,inbox,story,place,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -114,7 +114,7 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => window.__in.end()); await p.waitForTimeout(1300);
         continue;
       }
-      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'story' || v === 'place' ? 4000 : 2300);
+      await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
@@ -124,7 +124,9 @@ fs.mkdirSync(OUT, { recursive: true });
         const id = { board: 'wBoard', console: 'wCons', shelf: 'wShelf' }[v];
         const n = await p.evaluate(id => { const st = window.__pgw && window.__pgw.WS.get(document.getElementById(id)); return st && st.P ? st.P.length : 1 }, id);
         for (let k = 0; k < n && n > 1; k++) {
-          if (k) { await p.evaluate(id => document.querySelector('#' + id + '>.pgw [data-pg="1"]').click(), id); await p.waitForTimeout(450) }
+          // 보드는 손으로 종이를 넘기는 연출(약 1.5초)이 있어서, 넘김이 끝난 뒤(.bdov/.bdcl 사라짐)에 잽니다
+          if (k) { await p.evaluate(id => document.querySelector('#' + id + '>.pgw [data-pg="1"]').click(), id); await p.waitForTimeout(200);
+            await p.waitForFunction(id => !document.querySelector('#' + id + ' .bdov,#' + id + ' .bdcl'), id, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250) }
           const pk = await p.evaluate(([id, k, n]) => {
             const W = document.getElementById(id), out = [], el = '#' + id + ' page ' + (k + 1) + '/' + n;
             const top = W.querySelector(':scope>.whead').getBoundingClientRect().bottom, pgt = W.querySelector(':scope>.pgw').getBoundingClientRect().top;
@@ -139,7 +141,24 @@ fs.mkdirSync(OUT, { recursive: true });
           if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-p${k + 1}.png`) });
         }
       }
-      // 요금제는 연간·평생 탭에서 문구와 버튼이 바뀌므로 그것도 봅니다
+      // 알림함 프린터: 출력지가 장으로 나뉘면 장마다 넘겨(찢고 다시 인쇄) 글자 검사, 종이 밖으로 넘친 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다. 끝에 로그인 전 화면도 봅니다
+      if (v === 'inbox') {
+        await p.waitForTimeout(700);
+        const n = await p.evaluate(() => { const t = document.querySelector('#ibPgN').textContent.match(/of\s(\d+)/); return t ? +t[1] : 1 });
+        for (let k = 0; k < n; k++) {
+          if (k) { await p.evaluate(() => document.querySelector('[data-ibpg="1"]').click()); await p.waitForTimeout(4200) }
+          const pk = await p.evaluate(([k, n]) => {
+            const out = [], el = '#ovInbox page ' + (k + 1) + '/' + n, tx = document.querySelector('#ibTx'), fd = document.querySelector('.ibfd'), pap = document.querySelector('#ibPap');
+            const o = tx.scrollHeight - tx.clientHeight; if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the paper' });
+            const fill = pap.getBoundingClientRect().height / (fd.clientHeight - parseFloat(getComputedStyle(fd).paddingBottom));
+            if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
+            return out }, [k, n]);
+          const r = k ? (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis') : [];
+          rep[sz + ' inbox page ' + (k + 1) + '/' + n] = r.concat(pk);
+          if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-p${k + 1}.png`) });
+        }
+        await p.evaluate(() => { const o = document.querySelector('#ovInbox [data-close]'); o && o.click() }); await p.waitForTimeout(600);
+      }
       if (v === 'plans') {
         for (const bb of ['y', 'l']) {
           await p.evaluate(bb => { const k = document.querySelector('#ovPlans .bill button[data-b="' + bb + '"]'); k && k.click() }, bb); await p.waitForTimeout(900);

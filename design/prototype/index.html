@@ -69,6 +69,11 @@ body.cabin #gl{touch-action:none}
 /* a panel you are not facing sits in standby: its screen dims, so its text does not compete with the view you are in */
 #css3d .wall::after{content:"";position:absolute;inset:0;z-index:60;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 90% at 30% 20%,rgba(10,13,17,.62),rgba(5,7,10,.8));opacity:0;transition:opacity .45s ease-out}
 #css3d .wall.idle::after{opacity:1}
+/* the console has its picture on the slab (.baked): the live panel shows only while you face it, and fades out as you turn away */
+#css3d .wall.baked.idle:not(.on){opacity:0;visibility:hidden;transition:opacity var(--t),visibility 0s .28s}
+/* a panel seen in 3D never shows a scroll bar; it scrolls once the camera has arrived and it lies flat */
+#css3d .wall,#css3d .wall *{scrollbar-width:none}
+#css3d .wall::-webkit-scrollbar,#css3d .wall *::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){#css3d .wall::after{transition:none}}
 body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
@@ -82,8 +87,13 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 .lb.sel{border-color:var(--ink)}
 .lb.off{opacity:0;pointer-events:none}
 #skel{position:fixed;text-align:center;padding:20px;left:50%;top:50%;width:min(56vh,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(233,238,245,.04);border:1px solid var(--line);z-index:0;display:grid;place-items:center;color:var(--faint);font-size:13px}
-#skel.fail{top:calc(70px + env(safe-area-inset-top,0px));width:auto;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:12px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:10px 12px 10px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#skel.fail span{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+/* when the imagery fails: one banner just under whatever sits at the top (the bar, and the ticker in the cabin; --skt is measured in the script),
+   the warning mark and the text on the left, the action on the right. It is about the globe, so it shows only where the globe is: the home page and the window */
+#skel.fail{top:var(--skt,calc(70px + env(safe-area-inset-top,0px)));width:max-content;max-width:calc(100vw - 32px);aspect-ratio:auto;transform:translateX(-50%);border-radius:10px;background:var(--glass);border-color:var(--line2);z-index:6;color:var(--ink);padding:7px 7px 7px 12px;text-align:left;place-items:stretch;line-height:1.35;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#skel.fail span{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:center}
+#skel.fail span::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.6 15.2 14H.8Z' fill='%23f0b43c' stroke='%23f0b43c' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8 6v3.6' stroke='%23161a1f' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.7' r='.95' fill='%23161a1f'/%3E%3C/svg%3E") 0 0/16px no-repeat}
+#skel.fail .btn{white-space:nowrap}
+body.cabin:not(.v-window) #skel{display:none}
 /* opening, on every load of the home page: Gagarin's words over the stars seen through the glass, then the window, then the earth rising in it */
 body.intro{overflow:hidden}
 .top,#home{transition:opacity .9s ease}
@@ -152,6 +162,8 @@ body:not(.home) .top>.r{margin-left:auto}
 body:not(.cabin) .clock{display:none}
 body.cabin #suBtn{background:transparent;color:var(--ink);border-color:var(--line2)}
 body.v-access #suBtn,body.v-access #accBtn{display:none}
+/* the home page introduces the service, so its bar has no account button; the person button lives in the cabin's bar (owner 12-14) */
+body.home #accBtn{display:none}
 .acc{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line2);font-size:13px;text-decoration:none;white-space:nowrap;position:relative}
 /* owner 12-14: no words on it, only the person shape; signed in, the circle fills and a small green light shows */
 .acc .pp{display:none!important}
@@ -223,6 +235,8 @@ button.key{font:inherit;font-size:11px;color:var(--dim);cursor:pointer;padding:0
 .sndb:active,.sndb[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(233,238,245,.08),inset 0 -1px 2px rgba(0,0,0,.5),0 1px 0 #020407,0 1px 3px rgba(0,0,0,.45)}
 .sndb:active svg,.sndb[aria-pressed=true] svg{transform:translateY(1px)}
 @media(max-width:899px){body.cabin .sndb{display:inline-block}}
+/* the home page plays the cabin air too, so its bar carries the same sound button on every screen (owner 12-14) */
+body.home .sndb{display:inline-block}
 .key{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;width:66px;height:60px;border-radius:11px;border:1px solid rgba(233,238,245,.1);background:linear-gradient(180deg,rgba(233,238,245,.12),rgba(233,238,245,.04) 50%,rgba(233,238,245,.02)),#0c1118;box-shadow:inset 0 1px 0 rgba(233,238,245,.18),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 #020407,0 6px 12px rgba(0,0,0,.5);font-size:11px;font-weight:500;line-height:1;color:var(--dim);text-decoration:none;transition:transform .12s ease-out,box-shadow .12s ease-out,color .2s ease-out}
 .key svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .key svg .f{fill:currentColor;stroke:none}
@@ -807,6 +821,42 @@ body.reading .hud{display:none!important}
 .arow b,.adel b{font-weight:500;font-size:15px}
 .arow small,.adel small{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 .tbtn.sm{height:36px;padding:0 13px;font-size:13.5px;border-radius:8px;flex:none}
+.aset .arow{min-height:52px}
+.arow small.ok{color:var(--ease)}.arow small.no{color:var(--worse)}
+.arow small a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.arow>.anick{display:flex;align-items:center;gap:8px;flex:none}
+.anick input{width:172px;height:36px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
+.anick input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.anick input[aria-invalid=true]{border-color:var(--worse)}
+/* language: ten languages, so a recessed select field like the nickname box (the phone opens its own picker); chevron cut into the right end */
+.arow>.alng{position:relative;display:inline-flex;flex:none}
+.alng select{appearance:none;-webkit-appearance:none;height:36px;min-width:150px;max-width:190px;padding:0 32px 0 11px;border-radius:8px;border:1px solid var(--line2);background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.36));color:var(--ink);font:15px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06);cursor:pointer;text-overflow:ellipsis}
+.alng select:hover{border-color:rgba(233,238,245,.32)}
+.alng select:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.alng select:disabled{opacity:.6;cursor:progress}
+.alng option{background:#12161c;color:#e9eef5}
+/* on a phone the field keeps its full width: the name and the field share the first line, the note runs under both */
+.term.m .aset .alrow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+.term.m .alrow>span{display:contents}
+.term.m .alrow b{grid-column:1;grid-row:1}
+.term.m .alrow small{grid-column:1/-1;grid-row:2}
+.term.m .alrow>.alng{grid-column:2;grid-row:1}
+.alng svg{position:absolute;right:10px;top:50%;width:12px;height:12px;margin-top:-6px;fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+/* segmented switch: a two-position rocker set into the bezel; the chosen side sits raised and lit from the top left */
+.arow>.seg,.seg{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:9px;border:1px solid rgba(233,238,245,.12);background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.32));box-shadow:inset 0 2px 4px rgba(0,0,0,.7),0 1px 0 rgba(233,238,245,.06)}
+.seg button{height:30px;padding:0 12px;border-radius:6px;font-size:13.5px;color:var(--dim);white-space:nowrap;transition:background var(--t),color var(--t)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{color:var(--ink);background:linear-gradient(160deg,rgba(233,238,245,.2),rgba(233,238,245,.07));box-shadow:inset 0 1px 0 rgba(233,238,245,.18),0 1px 2px rgba(0,0,0,.7)}
+.aback{margin-top:12px}
+.mkn{margin:-4px 0 10px;font-size:14px;color:var(--dim);max-width:52ch}
+.amk .arow.off b{color:var(--dim)}
+.mkl{margin:10px 0 0}
+.aset>.arow[hidden]{display:none}
+.spg{display:inline-flex;align-items:center;gap:8px}.spg .num{min-width:30px;text-align:center;font-size:13px;color:var(--dim)}.spg .tbtn{width:40px;padding:0;font-size:17px}.spg .tbtn:disabled{opacity:.35}
+.term.m.spg2 .aback .legal{display:none}
+.term.m.sset .tside{display:none}
+.aback .legal{margin:0;font-size:12.5px;color:var(--faint);text-align:right}
+.tg:disabled{opacity:.6}
 .aleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 2px 0;font-size:13px}
 .aleg a{display:inline-flex;align-items:center;min-height:28px;color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .aleg a:hover{color:var(--ink)}
@@ -845,6 +895,9 @@ body.reading .hud{display:none!important}
 .term.m .dsub,.term.m .adel,.term.m .arow{flex-wrap:wrap;row-gap:8px}
 .term.m .arow>span{flex:1 1 auto}
 .term.m .arow .lbl-l{display:none}.term.m .arow .lbl-s{display:inline}
+.term.m .arow>.anick{flex:1 1 100%}.term.m .anick input{flex:1 1 auto;width:auto}
+.term.m .aset .arow:not(#tNickF){flex-wrap:nowrap}.term.m .aset .arow>span{flex:1 1 auto}.term.m .aset .arow{min-height:0;padding:8px 0}
+.term.m .aset .seg button{padding:0 9px}
 #tab .term.n .dgrid{grid-template-columns:1fr}
 .gbar{width:100%;max-width:360px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:6px 0 6px}
 .gbar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.4,0,.2,1)}
@@ -1442,20 +1495,18 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .wall.m .flt .q:focus::placeholder{color:var(--faint)}
 .wall.m .pn.pgc>.ph>span{display:none}
 .pgin{animation:pgIn .24s cubic-bezier(.2,.7,.2,1)}
-/* the phone board turns a page like a clipboard: the sheet lifts from its bottom edge and folds up over the clip, and the next one is underneath.
-   Going back, the earlier sheet comes down over the clip onto the page. The light is up and to the left, so the sheet darkens as it tips toward you */
-.pgfl{position:fixed;z-index:6;margin:0!important;pointer-events:none;transform-origin:50% 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
-.pgfl.up{animation:pgUp .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl.dn{animation:pgDn .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl>i.shd{position:absolute;inset:0;z-index:30;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(18,14,8,.42))}
-.pgfl.up>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) forwards}
-.pgfl.dn>i.shd{animation:pgShd .5s cubic-bezier(.45,.05,.55,.95) reverse forwards}
-.pgfl.base{z-index:5}
-@keyframes pgUp{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}}
-@keyframes pgDn{0%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(96deg)}100%{transform:translateY(var(--vy,240px)) perspective(1300px) translateY(calc(-1*var(--vy,240px))) rotateX(0)}}
-@keyframes pgShd{0%{opacity:0}100%{opacity:1}}
-.pgrev{animation:pgRev .5s ease-out}
-@keyframes pgRev{0%{filter:brightness(.8)}100%{filter:none}}
+/* the phone board turns its cards the way the terms pages turn (pages.html): see the paging script. The lifted card is a copy made inside the
+   wall, so it keeps the board's own laminated look; its back is the same card stock with the print showing through faintly, mirrored */
+.npov.bdov{z-index:8}
+.npov.bdov .npov-fr::after,.npov.bdov .npov-bk::after{display:none}
+.npov.bdov .npgh{opacity:.05}
+.board.hw .pn.bdfr{position:absolute;left:0;top:0;margin:0!important}
+.board.hw .pn.bdbk{position:absolute;inset:0;margin:0;padding:0;overflow:hidden}
+.board.hw .pn.bdbk::before,.board.hw .pn.bdbk::after,.board.hw .pn.bdgh::before,.board.hw .pn.bdgh::after{display:none}
+.board.hw .pn.bdgh{position:absolute;left:-4px;top:-4px;margin:0;border-color:transparent;box-shadow:none}
+.bdcl{position:absolute!important;z-index:7;margin:0!important;pointer-events:none}
+.bdcl.bdout{animation:bdOut .26s ease-in forwards}
+@keyframes bdOut{to{opacity:0}}
 .pgfh{visibility:hidden!important}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
@@ -1880,6 +1931,124 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 #ovPlans .ovb>.x,#ovMethod .ovb>.x{position:sticky;z-index:6;display:block;right:auto;margin-left:auto;margin-right:calc(14px - clamp(16px,3vw,32px))}
 #ovPlans .ovb>.x{top:-10px;margin-top:-10px;margin-bottom:-26px}
 #ovMethod .ovb>.x{top:-44px;margin-top:-44px;margin-bottom:8px}
+
+/* INBOX: alerts print on the uplink printer mounted beside the console, like the Shuttle's Text and Graphics System
+   (NASA s04-26-243, s26-03-019, sl3-111-1514): a grey painted housing, a black engraved label, a serrated tear bar,
+   and buff continuous paper printed in a narrow fixed-pitch face. Light comes from the top left, as everywhere in the cabin. */
+#ovInbox{place-items:start center;padding:max(58px,calc(env(safe-area-inset-top,0px) + 58px)) 10px 0;background:rgba(2,4,8,.6)}
+.ibprn{--pw:min(760px,100%);width:var(--pw);height:calc(100svh - max(58px,calc(env(safe-area-inset-top,0px) + 58px)));display:flex;flex-direction:column;position:relative}
+.ibhd{position:relative;z-index:3;flex:none;padding:12px 16px 0;border-radius:12px 12px 7px 7px;color:#1c1e22;
+ background:radial-gradient(4px 3px at 6px calc(100% - 5px),#9a9ea6 0 45%,rgba(120,124,132,.6) 60%,transparent 100%),radial-gradient(5px 2.5px at calc(100% - 11px) 3px,#a2a6ad 0 40%,transparent 100%),radial-gradient(3px 2px at 38% 100%,#8f939a 0 50%,transparent 100%),
+  radial-gradient(60% 90% at 78% 62%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),
+  var(--tx-grain) 0 0/160px 160px,var(--tx-scratch) 40% 30%/420px 260px,
+  linear-gradient(162deg,#dcdbd5 0%,#c8c7c0 46%,#b2b1aa 100%);
+ background-blend-mode:normal,normal,normal,soft-light,multiply,multiply,normal;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.28),inset -1px 0 0 rgba(0,0,0,.18),6px 14px 26px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.5)}
+/* four captive screws, each turned to a different angle, with the driver's scuffs round the slot */
+.ibhd .ibscr{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2f2ee,#9fa2a8 55%,#5d6168);box-shadow:inset 0 -1px 1px rgba(0,0,0,.45),0 0 0 1.5px rgba(0,0,0,.12),0 0 0 3px rgba(255,255,255,.18),1px 1px 1px rgba(0,0,0,.3)}
+.ibhd .ibscr::after{content:"";position:absolute;left:1.5px;right:1.5px;top:4.6px;height:1.8px;background:#3b3e44;border-radius:1px;transform:rotate(var(--r,20deg))}
+.ibhd .s1{left:7px;top:7px;--r:24deg}.ibhd .s2{right:7px;top:7px;--r:-61deg}.ibhd .s3{left:7px;bottom:22px;--r:83deg}.ibhd .s4{right:7px;bottom:22px;--r:7deg}
+.ibtop{display:flex;align-items:center;gap:12px;padding:0 4px 0 12px;min-height:40px}
+/* the engraved label: black anodised plate, white letters cut through, two rivets */
+.ibplate{display:inline-flex;align-items:baseline;gap:10px;min-width:0;padding:5px 14px 6px;border-radius:3px;color:#f4f4f0;background:linear-gradient(170deg,#2b2d31,#141518 60%,#0d0e10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.5),0 -1px 0 rgba(0,0,0,.35);position:relative}
+.ibplate::before,.ibplate::after{content:"";position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9d9d4,#6c6f75)}
+.ibplate::before{left:4px}.ibplate::after{right:4px}
+.ibplate h2{margin:0;font:600 16px/1.1 var(--ui);letter-spacing:.02em}
+.ibplate span{font:500 11px/1 var(--num);letter-spacing:.1em;color:rgba(244,244,240,.72);white-space:nowrap}
+.ibled{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:600 10.5px/1 var(--num);letter-spacing:.12em;color:#34373c}
+.ibled i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#556,#1a1c1f);box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.55)}
+.ibled i.on{background:radial-gradient(circle at 35% 30%,#c9ffd9,#39d47a 45%,#0f7a3c);box-shadow:0 0 6px rgba(57,212,122,.75),0 1px 0 rgba(255,255,255,.55)}
+.ibled i.on.blink{animation:ibBl .16s steps(2) infinite}
+@keyframes ibBl{50%{opacity:.25}}
+.ibhd .x{position:relative;flex:none;width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.35);color:#1c1e22;font-size:20px;background:linear-gradient(#ecebe6,#c4c3bc);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 rgba(0,0,0,.35)}
+.ibhd .x:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.35)}
+.ibkeys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 4px 12px 12px}
+/* push keys: dark plastic caps, polished where the thumb lands, white legends */
+.ibkey{position:relative;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:6px;border:1px solid #0b0c0e;color:#f1f1ec;font:600 13px/1 var(--ui);white-space:nowrap;
+ background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.12),rgba(255,255,255,0)),linear-gradient(#3a3d43,#202226 70%,#1a1b1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 2px 0 #050506,0 3px 4px rgba(0,0,0,.4)}
+.ibkey:hover{background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.18),rgba(255,255,255,0)),linear-gradient(#43464d,#25272c 70%,#1d1f22)}
+.ibkey:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 #050506}
+.ibkey:disabled{opacity:.45;cursor:default;transform:none}
+.ibkey.ibsq{width:40px;padding:0;font-size:18px}
+.ibpgr{display:inline-flex;align-items:center;gap:8px}
+.ibpgr .num{min-width:92px;text-align:center;font:600 12.5px/1 var(--num);color:#26282c}
+/* the slot the paper leaves by: dark inside, a rubber roller just visible, lint caught at both ends, and the chrome tear bar's teeth */
+.ibslot{position:relative;height:13px;margin:0 22px;border-radius:3px 3px 0 0;background:radial-gradient(14px 6px at 4px 50%,rgba(200,198,190,.45),transparent),radial-gradient(16px 6px at calc(100% - 5px) 60%,rgba(200,198,190,.4),transparent),linear-gradient(#020203,#121316 60%,#26282d);box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 -1px 0 rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.3)}
+.ibslot::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:2px;background:linear-gradient(#2c2e33,#0b0c0e);opacity:.9}
+.ibslot .ibbar{position:absolute;left:-6px;right:-6px;top:100%;height:7px;background:linear-gradient(#f4f5f6,#9aa0a8 40%,#e3e6ea 55%,#6f747c);
+ -webkit-mask:linear-gradient(#000,#000) top/100% 3px no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 3px/6px 4px repeat-x;mask:linear-gradient(#000,#000) top/100% 3px no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 3px/6px 4px repeat-x;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+/* the feed: everything below the slot. The paper is clipped at the slot, so it really comes out of the machine */
+.ibfd{position:relative;z-index:2;flex:1 1 auto;min-height:0;margin:0 28px;overflow:hidden;padding:0 10px 26px;margin-left:18px;margin-right:18px}
+.ibpap{position:relative;max-height:100%;padding:18px clamp(14px,3.4vw,30px) 30px;color:#25221c;font:14px/1.5 var(--num);
+ background:var(--tx-paper) 0 0/200px,#ece3c9;transform-origin:50% 0;
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,var(--tm,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0)) var(--tx0,0px) 100%/var(--tw,9px) 7px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 7px) no-repeat,var(--tm,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0)) var(--tx0,0px) 100%/var(--tw,9px) 7px repeat-x;
+ filter:drop-shadow(5px 10px 12px rgba(0,0,0,.45)) drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+/* shading: the slot's shadow on the top, the paper bowed across its width, and the bottom curling up toward you (lit lip, darker hollow) */
+.ibpap::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.1) 8px,rgba(0,0,0,0) 26px),
+  linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 78%,rgba(70,55,30,.12)),
+  linear-gradient(rgba(0,0,0,0) calc(100% - 64px),rgba(80,64,36,.13) calc(100% - 28px),rgba(255,252,240,.38) calc(100% - 11px),rgba(60,48,26,.18)),
+  var(--tx-print) 10% 70%/340px 210px no-repeat;mix-blend-mode:multiply}
+/* creases and the grime where the strip is held: picked per page, so no two pages are creased alike */
+.ibpap>.ibcr{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+ background:var(--gp,url(tex/paper-grip-0.webp)) no-repeat var(--gx,64%) 100%/360px 170px,var(--cp,url(tex/paper-crease-1.webp)) var(--cx,0) var(--cy,0)/900px 900px}
+.ibpap>.ibcr::after{content:"";position:absolute;inset:0;background:var(--tx-dustl) 0 0/300px;opacity:.25}
+.ibptx{position:relative;z-index:2;overflow:hidden}
+.ibptx b,.ibptx strong{font-weight:700}
+/* thermal print is never quite black and never quite even */
+.ibptx{text-shadow:0 0 .5px rgba(37,34,28,.55)}
+.iblh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding-bottom:8px;margin-bottom:10px;border-bottom:1.5px dashed rgba(37,34,28,.55);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.iblh .ibcap{display:inline-flex;align-items:center;gap:6px}
+.iblh .ibcap i{width:10px;height:10px;border:1.4px solid currentColor}
+.iblh .ibcap i.on{background:currentColor}
+.ibnote{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:8px 10px;border:1.5px solid rgba(37,34,28,.7);font-size:13px}
+.ibnote p{margin:0;flex:1 1 240px}
+.ibnote .ibbtn{flex:none}
+.ibm{position:relative;padding:10px 0 6px}
+.ibm+.ibm{border-top:1.5px dashed rgba(37,34,28,.5)}
+.ibmh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibmh .ibtm{margin-left:auto}
+.ibm:has(.ibtk) .ibmh .ibtm{padding-right:44px}
+.ibinv{display:inline-block;padding:1px 5px 0;background:#25221c;color:#ece3c9;text-shadow:none;letter-spacing:.08em}
+.ibm .ibpl{margin:6px 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ibm .ibhl{margin:0 0 4px;font-size:16.5px;line-height:1.35;font-weight:700}
+.ibm .ibbd{margin:0;font-size:14px;line-height:1.5}
+.ibact{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:6px}
+.ibact>.ibbtn{flex:none;max-width:100%;white-space:normal;text-align:left;line-height:1.25}
+.ibact>.ibbtn:has(.ibo){flex:0 1 auto;min-width:0;white-space:nowrap}
+.ibo{display:inline-block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* printed actions: the brackets are part of the print; a finger leaves a faint graphite smudge on hover */
+.ibbtn{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 2px;color:#25221c;font:700 13px/1 var(--num);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:none;border:0;cursor:pointer}
+.ibbtn:hover,.ibbtn:focus-visible{background:radial-gradient(60% 40% at 50% 70%,rgba(90,90,96,.18),rgba(90,90,96,0));outline:none}
+.ibbtn:focus-visible{box-shadow:0 2px 0 #25221c}
+.ibuse{display:flex;flex:none;align-items:center;gap:6px 10px;margin-left:auto;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibuse>span{opacity:.72}
+.ibuse .ibbtn{min-height:40px}
+/* answers are circled in pencil: graphite, open at the top where the stroke started */
+.ibuse .ibbtn[aria-pressed=true]::after{content:"";position:absolute;inset:2px -7px 0 -7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M58 3C30 1 6 8 4 20s22 18 48 17 45-7 44-18S78 2 50 5' fill='none' stroke='%234a4c52' stroke-width='2.2' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+/* read marks: a pencil tick in the margin, drawn in when an alert is read */
+.ibtk{position:absolute;right:0;top:6px;width:40px;height:30px;overflow:visible;pointer-events:none}
+.ibtk path{fill:none;stroke:#4a4c52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88;stroke-dasharray:60;stroke-dashoffset:0}
+.ibtk.draw path{animation:ibTk .42s cubic-bezier(.5,0,.3,1) both}
+@keyframes ibTk{from{stroke-dashoffset:60}}
+.ibempty{padding:22px 0 6px}
+.ibempty .ibhl{font-size:17px}
+.ibS{display:none}
+.ibcont{margin-bottom:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ibpap.tear{animation:ibTear .34s cubic-bezier(.45,0,.8,.5) both}
+@keyframes ibTear{0%{transform:none}25%{transform:rotate(-.6deg)}100%{transform:translate(18px,70px) rotate(2.4deg);opacity:0}}
+.ibpap.feed{animation:ibFeed var(--fd,1.15s) steps(var(--fs,18),end) both}
+@keyframes ibFeed{from{transform:translateY(-101%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.ibpap.tear,.ibpap.feed,.ibtk.draw path{animation:none}}
+@media (max-width:620px){
+ .ibhd{padding:8px 10px 0}.ibtop{padding:0 2px 0 8px;gap:8px;min-height:36px}.ibkey{height:34px}.ibkey.ibsq{width:38px}.ibhd .x{width:34px;height:34px}.ibplate{padding:5px 12px 6px;gap:8px}.ibplate span{display:none}
+ .ibkeys{padding:6px 2px 8px 8px;gap:8px}.ibpgr .num{min-width:84px}.ibkey{padding:0 11px}
+ .ibslot{margin:0 12px}.ibfd{margin-left:8px;margin-right:8px;padding:0 6px 20px}
+ .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibbd{font-size:13px;line-height:1.45}
+ .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
+ .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
+ .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
+ .ibact{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start}.ibact>.ibuse{grid-column:1/-1}}
 
 /* WIDGETS: what the app puts on a phone and a computer, drawn at true proportions.
    iPhone 15 Pro, 393 by 852 points: small widget 158, medium 338 by 158, app icon 60, lock screen circle 72 and rectangle 172 by 76,
@@ -3193,6 +3362,14 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <div class="notes"><span><b>No ads</b> on any plan.</span><span><b>No betting</b> on wars.</span><span>Source counts, labels and corrections are <b>free</b> on every plan.</span></div>
 </div></div>
 
+<div class="ov" id="ovInbox" role="dialog" aria-labelledby="ibH"><div class="ibprn">
+ <div class="ibhd"><i class="ibscr s1"></i><i class="ibscr s2"></i><i class="ibscr s3"></i><i class="ibscr s4"></i>
+  <div class="ibtop"><div class="ibplate"><h2 id="ibH">Alerts</h2><span>UPLINK PRINTER TAGS-2</span></div><span class="ibled" aria-hidden="true"><i class="on" id="ibRcv"></i>RCV</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="ibkeys"><button type="button" class="ibkey" data-ibread>Mark all read</button><span class="ibpgr" id="ibPg"><button type="button" class="ibkey ibsq" data-ibpg="-1" aria-label="Previous page">‹</button><span class="num" id="ibPgN" aria-live="polite">Page 1 of 1</span><button type="button" class="ibkey ibsq" data-ibpg="1" aria-label="Next page">›</button></span></div>
+  <div class="ibslot"><i class="ibbar"></i></div>
+ </div>
+ <div class="ibfd"><div class="ibpap" id="ibPap"><i class="ibcr"></i><div class="ibptx" id="ibTx"></div></div></div>
+</div></div>
 <div class="ov" id="ovMethod" role="dialog" aria-labelledby="mtH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
  <h2 id="mtH">How we count and rank</h2><p>We stopped showing a 0 to 100 tension score: on 11 December every major country, and even the United Kingdom and Spain, sat at 100, so it told you nothing.</p>
  <div class="mth">
@@ -3548,7 +3725,7 @@ $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]
 let view='window',paperOn=false;
 const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
-const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='inbox');if(window.__ib)h==='inbox'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
 const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
@@ -3829,7 +4006,10 @@ sndSync();
 const NICK=/^[\uAC00-\uD7A3a-zA-Z0-9_]{2,20}$/,MINAGE=14,YR=new Date().getFullYear();
 const AERR={auth:'Log in first.',profile:'Finish your account first.',taken:'That one is taken or not allowed. Try another.',password:'That email and password do not match. Check both, or reset your password.',weak:'Use 8 or more characters.',browser:'Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.',network:'No connection. Check it and try again.',server:'Something went wrong on our side. Try again in a minute.',invalid:'Check the details and try again.',age:`You need to be ${MINAGE} or older to create an account.`,consent:'Agree to the Terms and the Privacy Policy to continue.',limit:'That is the limit on your plan.',notfound:'We could not find that.',cancelled:''};
 const aErr=r=>r&&AERR[r.code]!=null?AERR[r.code]:AERR.server;
-const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.tier=d.tier||(d.plan?'pro':'free');AU.pass=d.pass?1:0;AU.cycle=d.cycle||'m';AU.cancel=d.ends&&!d.pass?1:0;AU.mkt=!!d.marketing;AU.store={google:'play',apple:'apple'}[d.store]||null;AU.renew=d.renews||d.ends?fmtD(d.renews||d.ends):null;AU.prov={google:'Google',apple:'Apple',kakao:'Kakao',toss:'Toss'}[d.user&&d.user.provider]||null;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
+const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.tier=d.tier||(d.plan?'pro':'free');AU.pass=d.pass?1:0;AU.cycle=d.cycle||'m';AU.cancel=d.ends&&!d.pass?1:0;AU.mkt=!!d.marketing;AU.mk_email=d.marketing?(Date.parse(d.marketingAt||'')||AU.mk_email||Date.now()):0;AU.store={google:'play',apple:'apple'}[d.store]||null;AU.renew=d.renews||d.ends?fmtD(d.renews||d.ends):null;AU.prov={google:'Google',apple:'Apple',kakao:'Kakao',toss:'Toss'}[d.user&&d.user.provider]||null;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
+/* #settings and #paid are screens of the same account tablet; #account goes back to its first screen */
+const ACH=/^(signup|login|account|settings|paid)$/;
+const acGo=h=>{tabMode('auth');authStart(h==='settings'||h==='paid'?'account':h);if(!AU.user||AU.mode!=='account')return;const w=h==='settings'?'set':h==='paid'?'paid':0;if(AU.step!==w&&(AU.step===0||AU.step==='set'||AU.step==='mkt'||AU.step==='paid'||w!==0)){AU.step=w;AU.sp=0;drawAuth()}};
 const afterSign=d=>{applySess(d);if(d.needsProfile){AU.mode='signup';AU.step=1}else{AU.mode='login';AU.step='done'}drawAuth()};
 const stg=()=>$('#tStage');
 const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU.user&&m!=='account'&&AU.step===0)m='account';if(AU.mode!==m||AU.step==='done'||(m==='account'&&AU.step==='gone'&&AU.user)){AU.mode=m;AU.step=0}drawAuth()};
@@ -3841,13 +4021,26 @@ const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>36
  else if(!a)drawFrs([['News feeds',3,1840],['Telegram channels',1,912],['GDELT Project',12,2210],['ReliefWeb',37,64],['USGS earthquakes',9,41],['NASA FIRMS fires',118,3020],['Travel advisories',290,6],['UCDP',1080,0]])}
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account
    (Google Play and App Store ask that deletion be easy to find in the app, say what is kept, and say a store subscription keeps billing until it is cancelled there) */
-const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
+const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',set:'Settings',mkt:'Settings',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
 const PNM={pro:'Pro'},STO={play:['Google Play','Google Play','https://play.google.com/store/account/subscriptions'],apple:['the App Store','App Store','https://apps.apple.com/account/subscriptions']};
 const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const acRen=()=>AU.renew||fmtD(Date.now()+32*864e5);
 const PERK={free:['Follow 2 places','Up to 5 alerts a day','7 days of history'],pro:['Follow 10 places','Up to 50 alerts a day','30 days of history'],business:['Follow 50 places','Up to 200 alerts a day','90 days of history','Industry impact and team alerts']};
+/* the ten languages the service runs in (same list and order as frontend/lib/languages.ts and backend SUPPORTED_LANGS): code, own name, English name */
+const LANGS=[['en','English','English'],['ko','한국어','Korean'],['zh','简体中文','Chinese'],['es','Español','Spanish'],['ar','العربية','Arabic'],['pt','Português','Portuguese'],['fr','Français','French'],['ja','日本語','Japanese'],['ru','Русский','Russian'],['id','Bahasa Indonesia','Indonesian']];
+const lgOf=v=>{v=String(v||'').toLowerCase().split(/[-_]/)[0];if(v==='in')v='id';return LANGS.some(l=>l[0]===v)?v:null};
+/* chosen language, then the device language if it is one of the ten, then English */
+/* settings row summary for product news and offers */
+const mkSum=()=>{const c=['email','push'].filter(k=>AU['mk_'+k]);return c.length?`${c.map(k=>k==='email'?'Email':'Push').join(' and ')} on since ${fmtD(Math.min(...c.map(k=>AU['mk_'+k])))}`:'Optional. Not agreed'};
+const acLang=()=>{if(AU.lang)return AU.lang;let v=null;try{v=localStorage.getItem('wwp_lang')}catch(e){}return lgOf(v)||(navigator.languages||[navigator.language]).map(lgOf).find(Boolean)||'en'};
+const ckOn=()=>{let v=null;try{v=localStorage.getItem('wwp_ck')}catch(e){}if(v)return v==='yes';try{return!/[?&]region=eea\b/.test(location.search)&&!/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}};
+/* settings on a short phone: when the six rows don't fit the tablet, they split evenly into two pages (1/2, 2/2) instead of scrolling */
+const setPg=()=>{const L=wA.querySelector('.aset'),pg=$('#sPg'),m=wA.querySelector('.tmain');if(!L||!pg||!m)return;const R=[...L.children];R.forEach(r=>r.hidden=false);pg.hidden=true;wA.classList.remove('spg2');
+ if(!wA.classList.contains('m')||m.scrollHeight<=m.clientHeight+2){AU.sp=0;return}
+ const k=AU.sp?1:0,P=[R.slice(0,3),R.slice(3)];P[1-k].forEach(r=>r.hidden=true);pg.hidden=false;wA.classList.add('spg2');pg.querySelector('.num').textContent=(k+1)+'/2';pg.querySelector('[data-sp="-1"]').disabled=!k;pg.querySelector('[data-sp="1"]').disabled=!!k;m.scrollTop=0};
+addEventListener('resize',()=>{if(AU.mode==='account'&&(AU.step==='set'||AU.step==='mkt'))requestAnimationFrame(setPg)});
 const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
- if(st===0)return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.tier==='business'?'Business plan':AU.pass?'Travel pass':AU.plan?'Pro plan':'Free plan'}</b><ul>${PERK[AU.tier==='business'?'business':AU.plan?'pro':'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ if(st===0||st==='set'||st==='mkt'||st==='paid')return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.tier==='business'?'Business plan':AU.pass?'Travel pass':AU.plan?'Pro plan':'Free plan'}</b><ul>${PERK[AU.tier==='business'?'business':AU.plan?'pro':'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  if(st==='gone')return`<b>Changed your mind later?</b>You can make a new account with the same email at any time.`;
  return`<b>Other ways</b><ul><li><a href="#console">Turn alerts off</a> and keep the account</li><li><a href="pages.html#deletion" target="_blank" rel="noopener">Ask us by email</a> to delete it</li></ul>`};
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
@@ -3860,28 +4053,35 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   return`<h3>${pw?'Confirm it\'s you':'Delete for good?'}</h3><p>${pw?'Enter your password once more to delete':'This is the last step. It deletes'} <b>${em}</b>.</p><form class="dform" id="tDel" novalidate>${pw?`<div class="fi"><label for="dPw">Password</label><span class="pw"><input id="dPw" type="password" autocomplete="current-password" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div>`:''}<label class="ck"><input type="checkbox" id="dOk"><span>I understand my account can't be brought back</span></label><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn danger solid" type="submit">Delete my account</button></div></form>`}
  if(st==='gone'){const t=AU.goneAt||Date.now(),d=new Date(t);
   return`<div class="grant gone"><span class="gk" aria-hidden="true"></span><h3>Your account is deleted</h3><p>We removed your sign-in, places and alerts. Payment records stay for 5 years, as Korean law requires.${AU.goneSto?` Check that ${AU.goneSto} no longer bills you.`:AU.goneWeb?` Your ${AU.goneWeb} plan is cancelled too, so nothing more is charged.`:''}</p><p class="legal">Deleted ${fmtD(t)}, <span class="num">${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}</span> UTC</p><div class="tact"><a class="tbtn solid" href="#home">Back to the start</a></div></div>`}
+ /* product news and offers (광고성 정보, 정보통신망법 제50조): optional, by channel, each consent dated. Push at night (21:00 to 08:00) is its own consent (제3항),
+    and every change shows its result with the sender, the date and what changed (제7항). On /v2 the push rows appear once the server keeps those consents */
+ if(st==='mkt'){const live=!!API(),ap=!live||!!(API()||{}).setAdPush,on=k=>!!AU['mk_'+k],at=k=>AU['mk_'+k]?`Agreed on ${fmtD(AU['mk_'+k])}`:'Not agreed',
+   sw=(k,lab,dis)=>`<button type="button" class="tg" role="switch" aria-checked="${on(k)}" aria-label="${lab}" data-mk="${k}"${dis?' disabled':''}></button>`;
+  return`<h3>Product news and offers</h3><p class="mkn">Optional. Saying no keeps alerts, the daily edition and account emails coming.</p><div class="arows aset amk"><div class="arow"><span><b>Weekly brief by email</b><small>${at('email')}. Includes product news</small></span>${sw('email','Weekly brief by email')}</div>${ap?`<div class="arow"><span><b>Offers by push</b><small>${at('push')}. Plan offers and product news</small></span>${sw('push','Offers by push')}</div><div class="arow${on('push')?'':' off'}"><span><b>Push at night</b><small>21:00 to 08:00 your time. ${on('push')?at('night'):'Turn on offers by push first'}</small></span>${sw('night','Push at night',!on('push'))}</div>`:''}</div><p class="legal mkl">Every email has a link to stop it. You can also change this here at any time.</p><div class="tact aback"><button type="button" class="tlink" data-mkback><span aria-hidden="true">‹&nbsp;</span>Settings</button><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
+ if(st==='set'){const lg=acLang(),ck=ckOn(),nk=esc(u.nick||AU.nick||'');
+  return`<h3>Settings</h3><div class="arows aset"><form class="arow" id="tNickF" novalidate><span><b>Nickname</b><small id="tNickS2">Shows on sources and corrections you add</small></span><span class="anick"><input id="sNick" value="${nk}" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" aria-label="Nickname" aria-describedby="tNickS2"><button class="tbtn sm" type="submit">Save</button></span></form><div class="arow"><span><b>Product news and offers</b><small>${mkSum()}</small></span><button type="button" class="tbtn sm" data-mkset aria-label="Choose product news and offers">Choose</button></div><div class="arow alrow"><span><b>Language</b><small><span class="lbl-l">${window.WWPL10N?'Screen, alerts and emails':'For alerts and emails'}</span><span class="lbl-s">${window.WWPL10N?'Screen and alerts':'Alerts and emails'}</span></small></span><label class="alng"><select id="sLang" aria-label="Language" translate="no">${LANGS.map(([k,n])=>`<option value="${k}" lang="${k}"${k==='ar'?' dir="rtl"':''}${lg===k?' selected':''}>${n}</option>`).join('')}</select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></label></div><div class="arow"><span><b>Analytics cookies</b><small>Google Analytics counts visits. We never sell your data</small></span><button type="button" class="tg" role="switch" aria-checked="${ck}" aria-label="Analytics cookies" data-sck></button></div><div class="arow"><span><b>Help</b><small>hello@wewantpeace.live, or write to us here</small></span><button type="button" class="tbtn sm" data-help><span class="lbl-l">Send feedback</span><span class="lbl-s">Feedback</span></button></div><div class="arow"><span><b>Documents</b><small>Terms, privacy, refunds and data deletion</small></span><a class="tbtn sm" href="#terms"><span class="lbl-l">Open the binder</span><span class="lbl-s">Binder</span></a></div></div><div class="tact aback"><a class="tlink" href="#account"><span aria-hidden="true">‹&nbsp;</span>Your account</a><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous settings">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More settings">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
  const plan=!p?['Free. 2 places, 5 alerts a day',`<a class="tbtn sm" href="#plans">See plans</a>`]
   :AU.tier==='business'?['Business plan. To change seats or billing, write to hello@wewantpeace.live','']
   :AU.pass?[`Travel pass, ends on ${ren}. It does not renew`,'']
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
- const ts=$('#tSteps');ts.hidden=ac&&st===0;ts.innerHTML=L.map((n,k)=>`<li class="${st==='done'||st==='gone'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
- const tf=$('#tFree');tf.className='tfree'+(ac&&st===0?' acs':'');tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
+ const ac0=ac&&(st===0||st==='set'||st==='mkt'||st==='paid');const ts=$('#tSteps');ts.hidden=ac0;ts.innerHTML=L.map((n,k)=>`<li class="${st==='done'||st==='gone'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
+ const tf=$('#tFree');tf.className='tfree'+(ac0?' acs':'');wA.classList.toggle('sset',ac&&(st==='set'||st==='mkt'));tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
  let h='';
  if(ac)h=acMain(st);
  else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 places and 5 alerts a day, free. No card.':'Log in to get your places and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld2" id="tForm" novalidate><div class="fi"><label for="tEmail">Email</label><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" value="${esc(AU.email)}"></div><div class="fi"><label for="tPw">Password${m==='signup'?'<small>8 or more characters</small>':''}</label><span class="pw"><input id="tPw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div><button class="tbtn solid" type="submit">${m==='signup'?'Create account':'Log in'}</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span><button type="button" class="tlink" data-forgot>Forgot your password?</button>'}</div>${m==='signup'?'<p class="legal">Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.</p>':''}`;
- else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="pages.html#terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="pages.html#privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>The weekly brief and news by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
+ else if(st===1)h=`<h3>Choose how you appear</h3><p>Your nickname shows only on what you add, like a source or a correction. You need to be ${MINAGE} or older.</p><form class="prof" id="tProf" novalidate><div class="fi"><label for="tNick">Nickname</label><input id="tNick" autocomplete="nickname" maxlength="20" spellcheck="false" autocapitalize="off" value="${esc(AU.nick||'')}" aria-describedby="tNickS"><span class="nks" id="tNickS" aria-live="polite">2 to 20 letters, numbers or _</span></div><div class="fi"><label for="tYear">Birth year</label><input id="tYear" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="1990" value="${AU.year||''}"></div><fieldset class="agr"><legend class="sr">Agreements</legend><label class="ck all"><input type="checkbox" data-all><b>Agree to all</b></label><label class="ck"><input type="checkbox" data-agr="terms"><span>The <a href="pages.html#terms" target="_blank" rel="noopener">Terms of Service</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="privacy"><span>The <a href="pages.html#privacy" target="_blank" rel="noopener">Privacy Policy</a><em class="rq">Required</em></span></label><label class="ck"><input type="checkbox" data-agr="mkt"${AU.mkt?' checked':''}><span>Weekly brief, product news and offers by email<em>Optional</em></span></label></fieldset><div class="err" id="tErr" role="alert"></div><div class="tact"><button type="button" class="tlink" data-back>Back</button><button class="tbtn solid" type="submit">Continue</button></div></form>`;
  else if(st===2)h=`<h3>Pick&nbsp;up&nbsp;to&nbsp;2 places to follow</h3><p>Start with countries. You can add a city with a radius later. At most 5 alerts a day.</p><div class="cty">${CTY.map(c=>{const s=S.find(x=>x.cc===c&&recent(x));return`<button aria-pressed="${AU.sel.includes(c)}" data-cc="${c}">${esc(NM[c])}<small>${s?s.ver?`<span class="num">${s.n}</span> outlets today`:'<span class="lbl-l">Unconfirmed today</span><span class="lbl-s">Unconfirmed</span>':'Quiet today'}</small></button>`}).join('')}</div><div class="err" id="tErr" role="alert"></div><div class="tact"><button class="tlink" data-skip>Skip for now</button><button class="tbtn solid" data-next>Continue</button></div>`;
- else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my places<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Weekly brief by email<small>Monday mornings, in your language</small></span><button class="tg" role="switch" aria-checked="${!!AU.mkt}" aria-label="Weekly email" data-k="wk"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
+ else if(st===3)h=`<h3>How should we reach you?</h3><p>Alerts come through the app or the browser. You can change all of this on the console.</p><div class="sw"><span>Verified changes in my places<small>3 independent outlets, at most 5 a day</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Verified changes" data-k="ver"></button></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-k="fast"></button></div><div class="tact"><button class="tlink" data-back>Back</button><button class="tbtn solid" data-done>Enter the cabin</button></div>`;
  else if(st==='reset')h=`<h3>Reset your password</h3><p>Enter the email you log in with. We send a link to set a new password; it works for one hour.</p><form class="fld" id="tReset" novalidate><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" spellcheck="false" value="${esc(AU.email)}"><button class="tbtn solid" type="submit">Send the link</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot"><button type="button" class="tlink" data-back>Back to log in</button></div>`;
  else if(st==='sent')h=`<h3>Check your email</h3><p>If an account uses <b>${esc(AU.email)}</b>, a link to set a new password is on its way. It can take a minute; look in spam too.</p><div class="tact"><button type="button" class="tlink" data-forgot>Send it again</button><button type="button" class="tbtn solid" data-back>Back to log in</button></div>`;
  else h=`<div class="grant"><span class="gk" aria-hidden="true"></span><h3>${m==='signup'?'Welcome aboard':'Welcome back'}</h3><p>${m==='signup'?'Your account is ready. Opening the cabin; a short tour starts at the window.':'Opening the cabin.'}</p><div class="gbar"><i></i></div></div>`;
- const g=stg();g.innerHTML=h;if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
+ const g=stg();g.innerHTML=h;if(ac&&(st==='set'||st==='mkt')){setPg();requestAnimationFrame(setPg)}if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
  if(st==='done'){const run=++AU.run;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=g.querySelector('.gbar');b&&b.classList.add('go')}));setTimeout(()=>{if(run===AU.run)finishAuth()},1150)}
  focusAuth()};
 const focusAuth=()=>{if(TB.k==='iss')return;if(!(HK.still?HK.still():$('#tab').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
@@ -4428,6 +4628,7 @@ const tabLay=()=>{const W=innerWidth,H=innerHeight,m=W<900,hands=W>=700,top=Math
  TB.sc.style.transform=s===1?'':`scale(${s.toFixed(4)})`;
  Object.assign(TB.hold.style,{left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:(DW*s).toFixed(1)+'px',height:(DH*s).toFixed(1)+'px'});
  TB.el.style.setProperty('--drop',Math.round(H-y+40)+'px');
+ if(AU.mode==='account'&&(AU.step==='set'||AU.step==='mkt'))requestAnimationFrame(setPg);
  TB.hl.style.transformOrigin=`${f1(-100*hs)}px ${f1(g.yg+230*hs)}px`;TB.hr.style.transformOrigin=`${f1(DW+100*hs)}px ${f1(g.yg+230*hs)}px`;
  TB.el.classList.toggle('h3',!!H3.lay({DW,DH,g,s,x,y,W,H,hands}));
  const key=[DW,DH,bl,bt,bb,hands,hs].join();if(TB.key===key)return;TB.key=key;
@@ -4506,6 +4707,13 @@ addEventListener('resize',()=>{if(TB.el.classList.contains('on'))tabLay()});
 wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr'),sb=f.querySelector('[type=submit]'),t0=sb.textContent;
  const say=(t,el)=>{er.style.color='';er.textContent=t;wA.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){if(el.matches('input:not([type=checkbox])'))el.setAttribute('aria-invalid','true');el.focus();shake(el)}};
  const undo=r=>{sb.disabled=false;sb.textContent=t0;return r};
+ if(f.id==='tNickF'){const nk=$('#sNick'),n=nk.value.trim(),st=$('#tNickS2'),cur=(AU.user&&AU.user.nick)||AU.nick||'';
+  const bad=m=>{st.textContent=m;st.className='no';nk.setAttribute('aria-invalid','true');nk.focus();shake(nk)};nk.removeAttribute('aria-invalid');
+  if(!NICK.test(n)){bad(n.length<2?'Use at least 2 characters.':'Use letters, numbers or _ only.');return}
+  if(n===cur){st.className='';st.textContent='That is already your nickname.';return}
+  busy(sb,'Saving');const a=API();
+  (a&&a.setNickname?a.setNickname(n):new Promise(r=>setTimeout(()=>r(/^(admin|peace|wewantpeace)$/i.test(n)?{ok:false,code:'taken'}:{ok:true}),500))).then(r=>{undo();if(!r.ok){bad(r.code==='taken'?'That nickname is taken. Try another.':aErr(r));return}
+   if(AU.user)AU.user.nick=n;AU.nick=n;st.className='ok';st.textContent='Saved. New sources and corrections show '+n;const tid=$('#tFree .tid b');if(tid)tid.textContent=n;const av=$('#tFree .tid .av');if(av)av.textContent=n[0].toUpperCase();toast('Nickname saved.')});return}
  if(f.id==='tDel'){const pw=$('#dPw'),ok=$('#dOk');
   if(pw&&!pw.value){say('Enter your password.',pw);return}
   if(!ok.checked){say('Tick the box to confirm.',ok);return}
@@ -4524,15 +4732,22 @@ wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr
   if(!/^\d{4}$/.test(yv)||y<YR-100||y>YR){say('Enter the year you were born, like 1990.',yr);return}
   if(y>YR-MINAGE){say(`You need to be ${MINAGE} or older to create an account.`,yr);return}
   if(!ag('terms')||!ag('privacy')){say('Agree to the Terms and the Privacy Policy to continue.',f.querySelector(ag('terms')?'[data-agr=privacy]':'[data-agr=terms]'));return}
-  AU.nick=n;AU.year=y;AU.mkt=ag('mkt');busy(sb,'Saving');const a=API();
-  if(!a){setTimeout(()=>{AU.step=2;drawAuth()},600);return}
-  a.register({nickname:n,birthYear:y,terms:true,privacy:true,marketing:AU.mkt}).then(r=>{if(!r.ok){undo();say(r.code==='taken'?'That nickname is taken or not allowed. Try another.':aErr(r),r.code==='taken'?nk:r.code==='age'?yr:null);return}applySess(r.data);AU.mode='signup';AU.step=2;drawAuth()})}});
+  AU.nick=n;AU.year=y;AU.mkt=ag('mkt');AU.mk_email=AU.mkt?Date.now():0;busy(sb,'Saving');const a=API();
+  const mkNote=()=>{if(AU.mkt)toast(`WeWantPeace, ${fmtD(Date.now())}: you agreed to the weekly brief, product news and offers by email. Change it in Settings at any time.`,{ic:'ok'})};
+  if(!a){setTimeout(()=>{AU.step=2;drawAuth();mkNote()},600);return}
+  a.register({nickname:n,birthYear:y,terms:true,privacy:true,marketing:AU.mkt}).then(r=>{if(!r.ok){undo();say(r.code==='taken'?'That nickname is taken or not allowed. Try another.':aErr(r),r.code==='taken'?nk:r.code==='age'?yr:null);return}applySess(r.data);AU.mode='signup';AU.step=2;drawAuth();mkNote()})}});
 /* nickname: checked as you type, like the real form */
 wA.addEventListener('input',e=>{const t=e.target;if(t.id==='tYear'){t.value=t.value.replace(/\D/g,'').slice(0,4);return}if(t.id!=='tNick')return;const st=$('#tNickS'),n=t.value.trim();clearTimeout(AU.nkT);st.className='nks';t.removeAttribute('aria-invalid');
  if(!n){st.textContent='2 to 20 letters, numbers or _';return}if(!NICK.test(n)){st.textContent=n.length<2?'At least 2 characters.':'Only letters, numbers and _ work.';return}
  st.textContent='Checking';AU.nkT=setTimeout(()=>{const a=API();(a?a.checkNickname(n):Promise.resolve({ok:true,data:{available:!/^(admin|peace|wewantpeace)$/i.test(n)}})).then(r=>{if(t.value.trim()!==n)return;if(!r.ok){st.textContent='';return}const okN=r.data.available;AU.nickOk=n+(okN?':ok':':no');st.className='nks '+(okN?'av':'tk');st.textContent=okN?'Available':'Taken. Try another.'})},400)});
 /* agree to all ticks the three boxes; ticking all three ticks it */
-wA.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-all]')){wA.querySelectorAll('[data-agr]').forEach(x=>x.checked=t.checked)}else if(t.matches('[data-agr]')){const all=wA.querySelector('[data-all]');all.checked=[...wA.querySelectorAll('[data-agr]')].every(x=>x.checked)}const er=$('#tErr');if(er&&t.matches('[type=checkbox]'))er.textContent=''});
+wA.addEventListener('change',e=>{const t=e.target;if(t.id==='sLang'){lgSet(t);return}if(t.matches('[data-all]')){wA.querySelectorAll('[data-agr]').forEach(x=>x.checked=t.checked)}else if(t.matches('[data-agr]')){const all=wA.querySelector('[data-all]');all.checked=[...wA.querySelectorAll('[data-agr]')].every(x=>x.checked)}const er=$('#tErr');if(er&&t.matches('[type=checkbox]'))er.textContent=''});
+/* language: saved to the account (the server keeps it for alerts and emails); with the screen dictionaries loaded (/v2), the page reloads in that language */
+const lgSet=sel=>{const k=lgOf(sel.value),prev=acLang();if(!k||k===prev)return;const a=API(),L=LANGS.find(l=>l[0]===k);AU.lang=k;sel.disabled=true;try{localStorage.setItem('wwp_lang',k)}catch(e){}
+ (a&&a.setLanguage?a.setLanguage(k):new Promise(r=>setTimeout(()=>r({ok:true}),300))).then(r=>{sel.disabled=false;if(!r.ok){AU.lang=prev;sel.value=prev;try{localStorage.setItem('wwp_lang',prev)}catch(e){}toast(aErr(r),{ic:'info'});return}
+  try{document.cookie='wwp_lang='+k+';path=/;max-age=31536000;samesite=lax'}catch(e){}
+  if(window.WWPL10N&&window.WWPL10N.lang!==k){const u=new URL(location.href);u.searchParams.set('lang',k);setTimeout(()=>location.replace(u.href),700)}
+  toast(k==='en'?'Alerts and emails will come in English.':`Alerts and emails will come in ${L[2]} (${L[1]}).`,{ic:'ok'})})};
 wA.addEventListener('click',e=>{const t=e.target;
  const so=t.closest('[data-sso]');if(so){const P=so.dataset.sso,a=API(),tx=so.textContent;AU.prov=P;busy(so,'Connecting to '+P);
   if(!a){if(!AU.email)AU.email=P==='Apple'?'you@icloud.com':'you@gmail.com';setTimeout(()=>{AU.step=AU.mode==='signup'?1:'done';drawAuth()},900);return}
@@ -4544,10 +4759,22 @@ wA.addEventListener('click',e=>{const t=e.target;
  const c=t.closest('[data-cc]');if(c){const k=c.dataset.cc,i=AU.sel.indexOf(k);if(i>=0)AU.sel.splice(i,1);else if(AU.sel.length>=2){$('#tErr').textContent='Free follows 2 places. Pro follows 10.';return}else AU.sel.push(k);$('#tErr').textContent='';wA.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',AU.sel.includes(b.dataset.cc)));return}
  if(t.closest('[data-skip]')){AU.sel=[];AU.step=3;drawAuth();return}
  if(t.closest('[data-next]')){AU.step=3;drawAuth();return}
+ if(t.closest('[data-mkset]')){AU.step='mkt';AU.sp=0;drawAuth();return}
+ if(t.closest('[data-mkback]')){AU.step='set';AU.sp=0;drawAuth();return}
+ /* one consent per channel; the result names the sender, the date and what changed (정보통신망법 제50조 제7항) */
+ const mkb=t.closest('[data-mk]');if(mkb&&!mkb.disabled){const k=mkb.dataset.mk,on=mkb.getAttribute('aria-checked')!=='true',a=API(),prev=AU['mk_'+k];mkb.setAttribute('aria-checked',on);mkb.disabled=true;
+  const fn=k==='email'?(a&&a.setMarketing):k==='push'?(a&&a.setAdPush):(a&&a.setAdNight);
+  (fn?fn(on):new Promise(r=>setTimeout(()=>r({ok:true}),350))).then(r=>{mkb.disabled=false;if(!r.ok){mkb.setAttribute('aria-checked',!on);toast(aErr(r),{ic:'info'});return}
+   const now=Date.now();AU['mk_'+k]=on?now:0;if(k==='email')AU.mkt=on;if(k==='push'&&!on)AU.mk_night=0;
+   const what={email:'the weekly brief by email',push:'offers by push',night:'offers by push at night'}[k];
+   toast(`WeWantPeace, ${fmtD(now)}: ${on?`you agreed to ${what}`:`you stopped ${what}`}.`,{ic:on?'ok':'info'});if(k==='push'||prev!==AU['mk_'+k])drawAuth(false)});return}
+ const sck=t.closest('[data-sck]');if(sck){const on=sck.getAttribute('aria-checked')!=='true';sck.setAttribute('aria-checked',on);try{localStorage.setItem('wwp_ck',on?'yes':'no')}catch(e){}const cb=$('#ckb');if(cb)cb.hidden=true;toast(on?'Analytics cookies on.':'Analytics cookies off. Google Analytics no longer loads.',{ic:on?'ok':'info'});return}
+ if(t.closest('[data-help]')){fbOpen('help');return}
+ const spb=t.closest('[data-sp]');if(spb){AU.sp=+spb.dataset.sp>0?1:0;setPg();const f=wA.querySelector('.aset>.arow:not([hidden]) input,.aset>.arow:not([hidden]) button');if(f&&!matchMedia('(pointer:coarse)').matches)f.focus({preventScroll:true});return}
  const g=t.closest('.tg');if(g){g.setAttribute('aria-checked',g.getAttribute('aria-checked')!=='true');return}
  const dn=t.closest('[data-done]');if(dn){const a=API();if(!a){AU.step='done';drawAuth();return}
-  const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'},wk=on('wk');busy(dn,'Saving');
-  Promise.all([...AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')})),wk!==!!AU.mkt?a.setMarketing(wk):null]).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
+  const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'};busy(dn,'Saving');
+  Promise.all(AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')}))).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
  if(t.closest('[data-ckopen]')){ckOpen();return}
  if(t.closest('[data-adel]')){AU.step='del1';drawAuth();return}
  if(t.closest('[data-akeep]')){AU.step=0;drawAuth();return}
@@ -4843,28 +5070,108 @@ $('#wShelf').addEventListener('click',e=>{const a=e.target.closest('[data-share-
 
 /* add a source, report a mistake, talk to us: a short form, then a clear receipt */
 const FBK={src:{h:'Add a source',p:'Paste a link to another outlet\'s report of this event. We check that it reports the same event; if it holds up, it is added to the story\'s sources and counts toward your contributor badge.',b:'Send for checking'},
- bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'}};
+ bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'},
+ help:{h:'Send feedback',p:'A question, an idea or something that does not work. A person reads every message. To write by email instead, use hello@wewantpeace.live.',b:'Send'}};
 const BADS=['Wrong country','Wrong place','Wrong topic','Facts are wrong','Same story twice','Something else'],BADK=['wrong_country','wrong_place','wrong_topic','wrong_facts','duplicate','other'];
 let fbK='src';
 const fbOpen=(k,i)=>{fbK=k;const K=FBK[k],ids=[...BRIEF,...EXTRA,...WAIT].map(s=>S.indexOf(s)),cur=i>=0?i:shI;if(!ids.includes(cur))ids.unshift(cur);
  const story=`<div class="fg"><label for="fbS">Story</label><select id="fbS">${ids.map(j=>`<option value="${j}"${j===cur?' selected':''}>${esc(S[j].place)}: ${esc(S[j].h)}</option>`).join('')}</select></div>`;
- $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
+ $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='help'?`<div class="fg"><label for="fbM">Your message <small>Up to 1,000 characters</small></label><textarea id="fbM" rows="5" maxlength="1000"></textarea></div>`:k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
  :`${story}<div class="fg"><span class="fl">What is wrong</span><div class="chips" id="fbR" role="group" aria-label="What is wrong">${BADS.map(b=>`<button type="button" class="chip" aria-pressed="false">${b}</button>`).join('')}</div></div><div class="fg"><label for="fbM">What should it say? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`}<div class="err" id="fbErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button class="tbtn solid" type="submit">${K.b}</button></div></form>`;sheetOpen('#fbOv')};
 $('#fbOv').addEventListener('click',e=>{const c=e.target.closest('#fbR .chip');if(c){$$('#fbR .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#fbErr').textContent=''}});
 $('#fbOv').addEventListener('input',()=>{const er=$('#fbErr');if(er)er.textContent=''});
 $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr');let msg='',f=null;
  if(fbK==='src'){const u=$('#fbU').value.trim();f=$('#fbU');if(!/^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(u))msg='Paste a full link that starts with https://';else if(/wewantpeace\.live/i.test(u))msg='That is our own page. Paste the outlet\'s report instead.'}
  else if(fbK==='bad'){if(!$('#fbR [aria-pressed=true]')){msg='Pick what is wrong.';f=$('#fbR .chip')}}
+ else if(fbK==='help'){f=$('#fbM');if(f.value.trim().length<5)msg='Write a few words first.'}
  if(msg){er.textContent=msg;if(f){f.focus();shake(f)}return}
  const sel=$('#fbS'),s=sel?S[+sel.value]:null;let host='that outlet';if(fbK==='src')try{host=new URL($('#fbU').value.trim()).hostname.replace(/^www\./,'')}catch(x){}
  const sb=e.target.querySelector('[type=submit]'),t0=sb.textContent,undo=()=>{sb.disabled=false;sb.textContent=t0};busy(sb,'Sending');
- const fin=()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='src'?'Link sent for checking':'Report sent'}</h2><p class="fbp">${fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and counts toward your contributor badge.`:`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time.`}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
-  toast(fbK==='src'?'Link sent for checking.':'Report sent. A person reviews it.',{ic:'ok'})};
+ const fin=()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='help'?'Message sent':fbK==='src'?'Link sent for checking':'Report sent'}</h2><p class="fbp">${fbK==='help'?'A person reads every message. For a reply by email, write to hello@wewantpeace.live.':fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and counts toward your contributor badge.`:`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time.`}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
+  toast(fbK==='help'?'Message sent.':fbK==='src'?'Link sent for checking.':'Report sent. A person reviews it.',{ic:'ok'})};
  const a=API();if(!a){setTimeout(fin,800);return}
  if(!AU.user){undo();er.innerHTML='Log in to send this; it keeps spam out. <a href="#login">Log in</a>';return}
  const note=$('#fbM').value.trim(),ki=[...document.querySelectorAll('#fbR .chip')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
- (fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
+ (fbK==='help'?(a.feedback?a.feedback(note):Promise.resolve({ok:false,code:'server'})):fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
 
+/* inbox: each alert prints on the uplink printer beside the console. A page that would run past the paper is cut into
+   pages of even length; turning a page tears the strip at the bar and the printer feeds the next one out of the slot. */
+const IB={L:null,pg:0,P:[],on:false,busy:false,err:''};
+try{IB.noPush=localStorage.getItem('wwp_ibpush')==='hide'}catch(e){}
+const ibCap=()=>AU.tier==='business'?200:AU.plan?50:5;
+const ibT=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase()+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' UTC'};
+const ibSnd=(n,o)=>{if(window.WWPSound&&WWPSound.play)try{WWPSound.play(n,o)}catch(e){}};
+/* the prototype's sample log: the newest verified story, a fast alert on a story still being checked, two read ones, and one whose story was merged */
+const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[0].ver),un=V.find(x=>!x[0].ver),L=[];
+ if(ver[0])L.push({id:412,k:'v',i:ver[0][1],t:c-.6*H,r:0});
+ if(un)L.push({id:411,k:'f',i:un[1],t:c-1.9*H,r:0});
+ if(ver[1])L.push({id:409,k:'v',i:ver[1][1],t:c-11*H,r:1,fb:'up'});
+ if(ver[2])L.push({id:406,k:'v',i:ver[2][1],t:c-14*H,r:1});
+ L.push({id:401,k:'g',h:'Strike reported near a Kharkiv rail yard',t:c-23*H,r:1});return L};
+const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.alerts){IB.L=ibSample();return Promise.resolve()}
+ return a.alerts().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
+  IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
+const TICK='<svg class="ibtk" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 16c3 1 6 4 9 9 5-9 13-17 24-22"/></svg>';
+/* on a phone the stamp drops the date when it is the same day as the log header */
+const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};
+const ibMsg=n=>{const s=n.i>=0?S[n.i]:null,kind=n.k==='v'||n.k==='g'?'Verified<span class="ibL"> alert</span>':n.k==='f'?'<b class="ibinv">Fast<span class="ibL"> alert</span></b> <span class="ibL">not yet verified</span><span class="ibS">unverified</span>':'Notice';
+ let b='';
+ if((n.k==='v'||n.k==='f')&&s){const o=s.outlets&&s.outlets[0];
+  b=`<p class="ibpl">${esc(s.place)}${s.region?' / '+esc(s.region):''}</p><p class="ibhl">${esc(s.h)}</p><p class="ibbd">${n.k==='v'?`${s.n} independent outlets. ${esc(s.why)}`:`${s.n} outlet${s.n===1?'':'s'} so far. You turned on fast alerts, so this came before checking.`}</p>`
+   +`<div class="ibact"><a class="ibbtn" href="#story-${n.i}" data-ibopen="${n.id}">[ Open story ]</a>${o?`<a class="ibbtn" href="${esc(o.u)}" target="_blank" rel="noopener" data-ibopen="${n.id}" aria-label="Read at ${esc(o.n)}">[&nbsp;<span class="ibL">Read at&nbsp;</span><span class="ibo">${esc(o.n)}</span>&nbsp;↗&nbsp;]</a>`:''}<span class="ibuse" role="group" aria-label="Was this alert useful?"><span>Useful?</span><button type="button" class="ibbtn" data-ibfb="up" aria-pressed="${n.fb==='up'}">[ Yes ]</button><button type="button" class="ibbtn" data-ibfb="dn" aria-pressed="${n.fb==='dn'}">[ No ]</button></span></div>`}
+   
+ else if(n.k==='g')b=`<p class="ibhl">${esc(n.h)}</p><p class="ibbd">This story was merged into another one, so this alert can't open it.</p><div class="ibact"><a class="ibbtn" href="#board">[ See today's stories ]</a></div>`;
+ else b=`<p class="ibhl">${esc(n.h||'')}</p>${n.b?`<p class="ibbd">${esc(n.b)}</p>`:''}`;
+ return`<article class="ibm" data-id="${n.id}"><div class="ibmh">${n.r?'':'<b class="ibinv">New</b>'}<span>MSG ${String(n.id).padStart(4,'0')}</span><span>${kind}</span><span class="ibtm">${ibTs(n.t)}</span></div>${b}${n.r?TICK:''}</article>`};
+const ibHead=()=>{const L=IB.L||[],cap=ibCap(),today=L.filter(n=>+CAP-n.t<864e5&&n.k!=='n'&&n.k!=='g').length,push=typeof Notification!=='undefined'&&Notification.permission==='granted';
+ return`<div class="iblh"><span>WWP uplink / Alerts log</span><span>${ibT(+CAP)}</span><span class="ibcap" aria-label="${today} of ${cap} alerts today">${cap<=5?Array.from({length:cap},(_,k)=>`<i class="${k<today?'on':''}"></i>`).join(''):''}<span>${today} of ${cap} alerts today</span></span></div>`
+  +(push||IB.noPush?'':`<div class="ibnote"><p>Push is off on this device. Alerts still print here.</p><a class="ibbtn" href="#console">[ Turn on push ]</a><button type="button" class="ibbtn" data-ibhide>[ Hide ]</button></div>`)};
+const ibDraw=()=>{const tx=$('#ibTx'),L=IB.L||[];
+ if(!AU.user){tx.innerHTML=`<div class="iblh"><span>WWP uplink / Alerts log</span><span>${ibT(+CAP)}</span></div><div class="ibempty"><p class="ibpl">No account on this terminal</p><p class="ibhl">Log in to get your alerts here.</p><p class="ibbd">Alerts for the places you follow print on this strip, and you can mark them read or tell us if they were useful.</p><div class="ibact"><a class="ibbtn" href="#login">[ Log in ]</a><a class="ibbtn" href="#signup">[ Create an account ]</a></div></div>`}
+ else if(IB.err)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">Printer could not reach the log</p><p class="ibbd">${esc(IB.err)}</p><div class="ibact"><button type="button" class="ibbtn" data-ibretry>[ Try again ]</button></div></div>`;
+ else if(!L.length)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">No alerts yet</p><p class="ibhl">When a place you follow has a verified change, it prints here.</p><div class="ibact"><a class="ibbtn" href="#console">[ Choose places ]</a></div></div>`;
+ else tx.innerHTML=ibHead()+`<div class="ibcont" hidden></div>`+L.map(ibMsg).join('');
+ const un=AU.user?L.filter(n=>!n.r).length:0,mk=$('[data-ibread]');mk.hidden=!AU.user;mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';ibPages()};
+/* even pages: as few as the paper needs, then the same number of alerts on each, so no page ends half empty */
+const ibPages=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],hd=[...tx.querySelectorAll('.iblh,.ibnote')],ct=tx.querySelector('.ibcont');
+ M.forEach(m=>m.hidden=false);hd.forEach(h=>h.hidden=false);if(ct)ct.hidden=true;
+ const fd=tx.closest('.ibfd'),pp=tx.parentElement,cs=getComputedStyle(fd),cp=getComputedStyle(pp),av=fd.clientHeight-parseFloat(cs.paddingBottom)-parseFloat(cp.paddingTop)-parseFloat(cp.paddingBottom)-2,hH=hd.reduce((a,h)=>a+h.offsetHeight+parseFloat(getComputedStyle(h).marginBottom),0),cH=22,hs=M.map(m=>m.offsetHeight);
+ let P=[],cur=[],room=av-hH;
+ hs.forEach((h,k)=>{if(cur.length&&h>room){P.push(cur);cur=[];room=av-cH}cur.push(k);room-=h});if(cur.length)P.push(cur);if(!P.length)P=[[]];
+ /* keep the page count the paper needs, then choose where to cut so the emptiest page is as full as it can be */
+ if(P.length>1){const N=P.length,m=M.length,pre=[0];hs.forEach((h,k)=>pre.push(pre[k]+h));const head=p=>p?cH:hH,B=[];
+  B[0]=[];for(let j=1;j<=m;j++){const u=pre[j]+hH;B[0][j]=u<=av?[u/av,0]:null}
+  for(let p=1;p<N;p++){B[p]=[];for(let j=p+1;j<=m;j++){let b=null;for(let i=p;i<j;i++){const a=B[p-1][i];if(!a)continue;const u=pre[j]-pre[i]+head(p);if(u>av)continue;const v=Math.min(a[0],u/av);if(!b||v>b[0])b=[v,i]}B[p][j]=b}}
+  if(B[N-1][m]){const E=[];let j=m;for(let p=N-1;p>=0;p--){const i=p?B[p][j][1]:0;E.unshift([...Array(j-i).keys()].map(k=>k+i));j=i}P=E}}
+ IB.P=P;IB.pg=Math.min(IB.pg,P.length-1);ibShow()};
+const ibShow=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],P=IB.P,k=IB.pg,ct=tx.querySelector('.ibcont');
+ M.forEach((m,j)=>m.hidden=!P[k].includes(j));tx.querySelectorAll('.iblh,.ibnote').forEach(h=>h.hidden=k>0);if(ct){ct.hidden=!k;ct.textContent=`Alerts log, continued. Page ${k+1}`}
+ $('#ibPg').hidden=P.length<2;$('#ibPgN').textContent=`Page ${k+1} of ${P.length}`;$('[data-ibpg="-1"]').disabled=!k;$('[data-ibpg="1"]').disabled=k>=P.length-1;
+ /* every page is its own piece of paper: its creases, where the grime sits and the tear's tooth line differ */
+ const pap=$('#ibPap'),sd=(IB.P.length*7+k*13+(IB.L&&IB.L.length||0))%997;let s=sd*9301+49297;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ pap.style.setProperty('--cp',`url(tex/paper-crease-${Math.floor(r()*4)}.webp)`);pap.style.setProperty('--cx',-Math.floor(r()*900)+'px');pap.style.setProperty('--cy',-Math.floor(r()*900)+'px');
+ pap.style.setProperty('--gp',`url(tex/paper-grip-${Math.floor(r()*3)}.webp)`);pap.style.setProperty('--gx',(40+r()*45).toFixed(0)+'%');pap.style.setProperty('--tx0',Math.floor(r()*9)+'px');
+ let x=0,d='M0 0H360V2';const pts=[];while(x<360){const w=4+r()*7,y=3+r()*4;pts.push(`L${(360-x-w/2).toFixed(1)} ${y.toFixed(1)}L${Math.max(0,360-x-w).toFixed(1)} ${(1+r()*1.4).toFixed(1)}`);x+=w}d+=pts.join('')+'Z';
+ pap.style.setProperty('--tm',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 7' preserveAspectRatio='none'><path d='${d}'/></svg>`)}")`);pap.style.setProperty('--tw','360px')};
+const ibFeed=()=>{const pap=$('#ibPap'),led=$('#ibRcv');if(RM)return;const n=Math.round(14+pap.offsetHeight/40);pap.style.setProperty('--fs',n);pap.style.setProperty('--fd',(n/15).toFixed(2)+'s');
+ pap.classList.remove('feed','tear');void pap.offsetWidth;pap.classList.add('feed');led.classList.add('blink');ibSnd('print',{lines:n});clearTimeout(IB.ft);IB.ft=setTimeout(()=>{led.classList.remove('blink');pap.classList.remove('feed');IB.busy=false},n/15*1000+60)};
+const ibOpen=()=>{if(IB.on)return;IB.on=true;IB.pg=0;IB.busy=true;const tx=$('#ibTx');tx.innerHTML='';
+ (AU.user?ibLoad():Promise.resolve()).then(()=>{if(!IB.on)return;ibDraw();ibFeed();if(RM)IB.busy=false})};
+const ibGo=d=>{if(IB.busy)return;const k=IB.pg+d;if(k<0||k>=IB.P.length)return;IB.busy=true;const pap=$('#ibPap');
+ if(RM){IB.pg=k;ibShow();IB.busy=false;return}
+ ibSnd('tear');pap.classList.remove('feed');pap.classList.add('tear');setTimeout(()=>{IB.pg=k;ibShow();ibFeed()},360)};
+const ibRead=(ids,draw)=>{(IB.L||[]).forEach(n=>{if(!ids.includes(n.id)||n.r)return;n.r=1;const el=$(`#ibTx .ibm[data-id="${n.id}"]`);if(el&&!el.querySelector('.ibtk')){el.insertAdjacentHTML('beforeend',TICK);if(draw){const t=el.lastElementChild;t.classList.add('draw');t.style.animationDelay='0s';t.firstElementChild.style.animationDelay=(draw-1)*.12+'s';draw++}}});
+ const un=(IB.L||[]).filter(n=>!n.r).length,mk=$('[data-ibread]');mk.disabled=!un;mk.textContent=un?'Mark all read':'All read'};
+$('#ovInbox').addEventListener('click',e=>{const t=e.target;
+ const pg=t.closest('[data-ibpg]');if(pg){ibGo(+pg.dataset.ibpg);return}
+ if(t.closest('[data-ibread]')){const ids=(IB.L||[]).filter(n=>!n.r).map(n=>n.id);if(!ids.length)return;ibRead(ids,1);ibSnd('paper_slide',{db:-6});const a=API();if(a&&a.markAllRead)a.markAllRead();toast(`Marked ${ids.length} alert${ids.length>1?'s':''} as read.`);return}
+ const op=t.closest('[data-ibopen]');if(op){const id=+op.dataset.ibopen;ibRead([id],1);const a=API();if(a&&a.markRead)a.markRead(id);return}
+ const fb=t.closest('[data-ibfb]');if(fb){const m=fb.closest('.ibm'),id=+m.dataset.id,n=(IB.L||[]).find(x=>x.id===id),v=fb.dataset.ibfb;if(!n||n.fb===v)return;n.fb=v;m.querySelectorAll('[data-ibfb]').forEach(b=>b.setAttribute('aria-pressed',b===fb));const a=API();if(a&&a.alertFeedback)a.alertFeedback(id,v==='up');ibSnd('paper_slide',{db:-8});toast(v==='up'?'Thanks. Alerts like this one keep coming.':'Thanks. We use this to decide what is worth an alert.');return}
+ if(t.closest('[data-ibhide]')){IB.noPush=true;try{localStorage.setItem('wwp_ibpush','hide')}catch(x){}const nt=t.closest('.ibnote');if(nt)nt.remove();ibPages();return}
+ if(t.closest('[data-ibretry]')){IB.on=false;ibOpen()}});
+addEventListener('resize',()=>{if(IB.on&&IB.L)requestAnimationFrame(ibPages)});
+window.__ib={open:ibOpen,off:()=>{IB.on=false}};if(location.hash==='#inbox')requestAnimationFrame(ibOpen);
+addEventListener('keydown',e=>{if(!IB.on||e.target.closest('input,textarea'))return;if(e.key==='PageDown'||e.key==='ArrowRight'&&!e.target.closest('.ibact,.ibuse')){ibGo(1);e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowLeft'&&!e.target.closest('.ibact,.ibuse')){ibGo(-1);e.preventDefault()}});
 /* checkout and plan management; no card is ever asked for in the prototype */
 const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},pass:{m:'5.99',y:'5.99',l:'5.99'}};
 const GETS={pro:['Follow 10 places, countries or cities with a radius','50 alerts a day, or a daily or weekly summary','30 days in the time machine and share links','Daily email edition'],pass:['Pro for 30 days: 10 places and 50 alerts a day','30 days in the time machine and share links','Trip dates and a trip card to share','It ends by itself. Nothing renews']};
@@ -4941,7 +5248,7 @@ if(!gl3||(RM&&!forced)){document.body.className='list';$('#skel').hidden=true;
  if(gl3){const a=document.createElement('a');a.href='#globe';a.textContent='Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
  const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
  $('#listB').append($('#wCons'));
- const authList=()=>{const h=location.hash.slice(1),sm=/^story-(\d+)$/.exec(h),st=!!(sm&&S[+sm[1]]),on=st||h==='signup'||h==='login'||h==='account';if(st)issStart(+sm[1]);else if(on){tabMode('auth');authStart(h)}tabShow(on);if(on)setTimeout(focusAuth,60)};
+ const authList=()=>{const h=location.hash.slice(1),sm=/^story-(\d+)$/.exec(h),st=!!(sm&&S[+sm[1]]),on=st||ACH.test(h);if(st)issStart(+sm[1]);else if(on)acGo(h);tabShow(on);if(on)setTimeout(focusAuth,60)};
  addEventListener('hashchange',authList);authList();
  tickAll();ovRoute();$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash='list'});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on,#tab.on'))location.hash='list'});
@@ -4965,7 +5272,10 @@ const v3=(lat,lon,r)=>{const la=lat*Math.PI/180,ph=(lon+180)*Math.PI/180;return 
 /* key light from the viewer's upper left: the face you look at is in daylight and the night edge, with its city lights, runs down the right side */
 const SUNW=new T.Vector3(-.62,.36,.7).normalize();
 const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true};
-const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t} <a class="btn sm solid" href="#list">Open the list view</a>`};
+/* the failure banner sits 10px under the lowest thing fixed along the top: the bar, and in the cabin on a phone the ticker under it */
+const skPos=()=>{const s=$('#skel');if(!s.classList.contains('fail'))return;let y=0;[$('header.top'),$('#tkx')].forEach(e=>{if(!e)return;const c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.display!=='none'&&c.visibility!=='hidden'&&r.height&&r.top<innerHeight/3)y=Math.max(y,r.bottom)});s.style.setProperty('--skt',Math.round(y+10)+'px')};
+const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t}<a class="btn sm solid" href="#list">Open the list view</a>`;skPos()};
+addEventListener('resize',()=>setTimeout(skPos,200));addEventListener('hashchange',()=>{skPos();setTimeout(skPos,700)});
 const fail=()=>{failed++;skelList('The satellite imagery did not load.')};
 setTimeout(()=>{if(!$('#skel').hidden&&!failed)skelList('The globe is taking a while.')},12000);
 const tex=f=>{const t=L.load('tex/'+f,done,undefined,fail);t.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());return t};
@@ -5262,6 +5572,13 @@ const CON_P=new T.Vector3(0,-1.15,-1.2),CON_R=-1.0,CON_N=new T.Vector3(0,Math.si
 {const slab=new T.Mesh(new T.BoxGeometry(2.52,1.44,.06),darkM);slab.position.copy(CON_P).addScaledVector(CON_N,-.05);slab.rotation.x=CON_R;cabin.add(slab);
  const ped=new T.Mesh(new T.BoxGeometry(2.3,.42,.7),darkM);ped.position.set(0,CY0+.21,-1.05);cabin.add(ped);
  const lip=new T.Mesh(new T.BoxGeometry(2.6,.04,.06),frameM);lip.position.copy(CON_P).addScaledVector(new T.Vector3(0,Math.cos(-CON_R),-Math.sin(-CON_R)),.73);lip.rotation.x=CON_R;cabin.add(lip)}
+/* the console's face from anywhere but the console itself: a picture of its panels (cons-face.webp, taken from the live console at desktop size)
+   laid on the slab, so under the ceiling light the desk reads as one solid sloped instrument panel. Seen from the window it is not something you
+   use, so the live panel (#wCons, which scrolls on a phone and showed its scroll bar there) appears only while you face it (owner 12-14) */
+const CFACE={m:null,a:1,upd(dt){const m=this.m;if(!m)return;const to=mode==='cabin'&&view==='console'?0:1;this.a+=(to-this.a)*Math.min(1,dt*9);if(Math.abs(to-this.a)<.01)this.a=to;m.material.opacity=this.a;m.visible=this.a>0}};
+new T.TextureLoader().load('tex/cons-face.webp',tx=>{tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
+ const m=new T.Mesh(new T.PlaneGeometry(2.4,1.38),new T.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.3,roughness:.5,metalness:.28,transparent:true}));
+ m.position.copy(CON_P).addScaledVector(CON_N,.004);m.rotation.x=CON_R;cabin.add(m);CFACE.m=m;$('#wCons').classList.add('baked')},undefined,()=>{});
 {const ledge=new T.Mesh(new T.BoxGeometry(.34,.05,DZ-.8),frameM);ledge.position.set(-CW+.17,-1.05,MZ);cabin.add(ledge)}
 /* your own legs at the console, built in the cabin so the camera finds them as it looks down and loses them as it turns away.
    Posture from NASA's STS-57 neutral body posture study (TM-2003-104805, Table 1): crew knees bent 11-87 deg, hips spread 3.5-20 deg, ankles pointed 6-41 deg; the body leans back with the feet hooked ahead.
@@ -5654,10 +5971,11 @@ const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();
 const route=()=>{let h=location.hash.slice(1)||'home';
  if(paperOn&&!['list','plans','method','widgets'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
  if(h==='plans'||h==='method'||h==='widgets'){if(mode)return;h='home'}
+ if(h==='inbox')h='console';
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
  const sm=/^story-(\d+)$/.exec(h),cm=/^place-([A-Z]{2})$/.exec(h);if(sm&&S[+sm[1]]){issStart(+sm[1]);h='access'}else if(cm){ctStart(cm[1]);h='access'}
- else if(h==='signup'||h==='login'||h==='account'){tabMode('auth');authStart(h);h='access'}
+ else if(ACH.test(h)){acGo(h);h='access'}
  if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
  if(!pap)closePaper();
  const was=mode;let pv=view;if(h==='access'&&!(was==='cabin'&&pv==='access'))under=was==='cabin'&&VIEWS.includes(pv)?pv:'window';if(pv==='access'&&h!=='access'){tabShow(false);pv=under}unsettle();mode='cabin';document.body.className='cabin noscroll';cabin.visible=true;setView(h);if(h!=='window'||pap)closeCard();
@@ -5675,11 +5993,13 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account'];
+let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox'];
 const isSt=h=>/^(story-\d+|place-[A-Z]{2})$/.test(h||'');
 const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
+/* leaving home while the intro quote is still playing (a link, back button or typed #signup): end the intro first, then route as usual */
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!IN.ph||!h||h==='home')return;inDone();if(mode==='home'){cabin.visible=false;snap(homePose(homeTarget(innerWidth,innerHeight)))}});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}if(cardI>=0||evI>=0)userCloseCard();else closeCard();return}
@@ -6140,7 +6460,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
- drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
+ drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);CFACE.upd(dt);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 {const h0=location.hash.slice(1);if((!h0||h0==='home')&&mode==='home')inStart()}
@@ -6324,7 +6644,7 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   if(!pg){pg=document.createElement('div');pg.className='pgw';pg.setAttribute('role','group');pg.setAttribute('aria-label','Pages');
    pg.innerHTML=`<button type="button" class="pk" data-pg="-1">${IP}<span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-pg="1"><span>Next</span>${IN}</button>`;w.append(pg)}
   pg.hidden=true;if(w.scrollHeight<=w.clientHeight+1)return;pg.hidden=false;w.classList.add('pgd');
-  const cs=getComputedStyle(w),gap=parseFloat(cs.rowGap)||12,want=st.p,HD=kids(w).filter(e=>e.matches('.whead')),U=kids(w).filter(e=>!HD.includes(e)&&getComputedStyle(e).display!=='none');st.U=U;
+  const cs=getComputedStyle(w),gap=parseFloat(cs.rowGap)||12,want=st.p,HD=kids(w).filter(e=>e.matches(w.clientHeight>=600?'.whead,.tkr':'.whead')),U=kids(w).filter(e=>!HD.includes(e)&&getComputedStyle(e).display!=='none');st.U=U;
   const inner=w.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const SP=new Map();const split=c=>{if(SP.has(c))return SP.get(c);let s=null;const pb=c.matches('.pn')&&c.querySelector('.pb');
    if(pb){const bx=box(pb),it=units(bx);if(it.length>1){bx.dataset.pgbox='';const fl=c.querySelector('.flt'),pf=c.querySelector(':scope>.pf');
@@ -6355,17 +6675,53 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   let av=inner-HD.reduce((a,e)=>a+oh(e)+gap,0)-oh(pg)-gap;
   /* when a page still runs over (a measurement was off), fill every page a little less and plan again; a page holding one block that cannot be cut is left out of that, since less room would not help it */
   for(let n=0;n<4;n++){unhide(w);SP.clear();st.P=plan(av);let over=0;for(let p=0;p<st.P.length;p++){const pg=st.P[p];wShow(w,st,p,0);if(pg.length>1||pg[0].a!=null)over=Math.max(over,w.scrollHeight-w.clientHeight)}if(over<=1||av-over<160)break;av-=over}
-  wShow(w,st,Math.min(want,st.P.length-1),0)};
+  wShow(w,st,Math.min(want,st.P.length-1),0);if(st.P.length>1&&w.id==='wBoard')npHandPre()};
+ /* the Incoming strip is a fixture on the wall, not a card: where the wall is tall enough (600px and up) it stays above the stack on every page,
+    so all the cards hang at the same height; on a short phone it would cost pages, so there it reads on the first page only */
  const flipOK=w=>w.id==='wBoard'&&w.classList.contains('m')&&!RMq.matches;
- const snapPg=pg=>{const L=pg.filter(q=>q.e.isConnected&&!q.e.classList.contains('pgx')).map(q=>[q,q.e.getBoundingClientRect()]),t0=Math.min(...L.map(x=>x[1].top));return L.map(([q,r])=>{const c=q.e.cloneNode(true);c.style.transformOrigin='50% '+(t0-r.top)+'px';c.style.setProperty('--vy',Math.max(120,innerHeight/2-t0)+'px');c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.classList.remove('pgin','pgrev');c.classList.add('pgfl');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});const sh=document.createElement('i');sh.className='shd';c.append(sh);return c})};
- const flip=(w,old,now,d)=>{const live=now.map(q=>q.e);let cl=[];
-  if(d>0){cl=old;old.forEach(c=>{c.classList.add('up');document.body.append(c)});live.forEach(e=>{e.classList.remove('pgrev');void e.offsetWidth;e.classList.add('pgrev')})}
-  else{const nw=snapPg(now);old.forEach(c=>{c.classList.add('base');c.querySelector('i.shd').remove();document.body.append(c)});nw.forEach(c=>{c.classList.add('dn');document.body.append(c)});live.forEach(e=>e.classList.add('pgfh'));cl=old.concat(nw)}
-  if(typeof sPage==='function')sPage();
-  setTimeout(()=>{cl.forEach(c=>c.remove());live.forEach(e=>e.classList.remove('pgfh','pgrev'))},540)};
- const wShow=(w,st,p,d)=>{const fl=d&&st.P&&st.P[st.p]&&flipOK(w)?snapPg(st.P[st.p]):null;st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
+ /* turning a card on the phone board, the way the terms pages and the paper turn (pages.html): the cards hang from the bungee cord, so a right hand
+    reaches in from below, pinches the card's bottom edge near the right corner (fingers on the face, thumb tucked behind), lifts it, pushes it and
+    lets it fly up over the cord, showing the card's back; the next card is underneath. A swipe up is the reader's own finger lifting it, so no
+    hand is drawn and the turn starts at the lift. Going back, the earlier card comes down over the cord onto the stack.
+    The hand frames, its path keys and the fold are the paper's (NHF, NHK, npHandShow, npFold); the copies are made inside the wall so they keep its look */
+ let BA=null;const brun=(ms,f,done)=>{const a={},t0=performance.now();const fin=()=>{if(a.done)return;a.done=1;cancelAnimationFrame(a.raf);if(BA===a)BA=null;done&&done();if(a.refit)soon()};
+  const st=n=>{if(a.done)return;const t=Math.min(1,(n-t0)/ms);f(t);if(t<1)a.raf=requestAnimationFrame(st);else fin()};a.finish=()=>{if(a.done)return;f(1);fin()};BA=a;a.raf=requestAnimationFrame(st);return a};
+ const inW=(w,e)=>{const R=e.getBoundingClientRect(),B=w.getBoundingClientRect();return{x:R.left-B.left-w.clientLeft,y:R.top-B.top-w.clientTop,w:R.width,h:R.height,r:R}};
+ const cpy=e=>{const c=e.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.classList.remove('pgin');return c};
+ const snapPg=(w,pg)=>pg.filter(q=>q.e.isConnected&&!q.e.classList.contains('pgx')&&q.e.offsetHeight).map(q=>({e:q.e,c:cpy(q.e),b:inW(w,q.e)}));
+ const sheetOf=L=>L.filter(x=>x.e.matches('.pn')).sort((a,b)=>b.b.w*b.b.h-a.b.w*a.b.h)[0];
+ const place=(w,x)=>{const c=x.c;c.classList.add('bdcl');Object.assign(c.style,{left:x.b.x+'px',top:x.b.y+'px',width:x.b.w+'px',height:x.b.h+'px'});w.append(c);return c};
+ const mkOv=(w,s)=>{const {x,y,w:W,h:H}=s.b,ov=document.createElement('div');ov.className='npov bdov';ov.setAttribute('aria-hidden','true');
+  ov.style.cssText=`left:${x}px;top:${y}px;width:${W}px;height:${H}px`;
+  ov.innerHTML=`<div class="npov-cl"><i class="npov-cs"></i></div><div class="npov-fr"><i class="npov-fs"></i></div><div class="npov-bw"><div class="npov-bk" style="width:${W}px;height:${H}px"><div class="pn bdbk"></div><i class="npov-bs"></i></div></div>`;
+  const gh=s.c.cloneNode(true);gh.classList.add('npgh','bdgh');Object.assign(gh.style,{width:W+'px',height:H+'px'});ov.querySelector('.bdbk').append(gh);
+  s.c.classList.add('bdfr');Object.assign(s.c.style,{width:W+'px',height:H+'px'});ov.querySelector('.npov-fr').prepend(s.c);w.append(ov);
+  const q=k=>ov.querySelector(k),o={ov,W,H,fr:q('.npov-fr'),len:2*(W+H),cs:q('.npov-cs'),fs:q('.npov-fs'),bw:q('.npov-bw'),bk:q('.npov-bk'),bs:q('.npov-bs')};
+  [o.cs,o.fs,o.bs].forEach(e=>e.style.width=o.len+'px');npFold(o,[0,H],[0,H]);return o};
+ const turnUp=(w,L,how)=>{const s=sheetOf(L);if(!s)return false;
+  const rest=L.filter(x=>x!==s).map(x=>{const c=place(w,x);c.classList.add('bdout');return c});
+  const o=mkOv(w,s),W=o.W,H=o.H,r=s.b.r,hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+  const S=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),k=S/32,gx=hand?Math.max(W*.6,W-7*S):W*.7;
+  /* the lifted edge: still while the fingers pinch, a short peel, the push, then it flies up over the cord on its own */
+  const lift=t=>t<.23?0:t<.3?.8*S*nsst((t-.23)/.07):t<.5?nmix(.8*S,11.8*S,nsst((t-.3)/.2)):nmix(11.8*S,H*2.08,Math.pow((t-.5)/.5,1.4));
+  const Pt=t=>[gx-W*.03*nsst(nseg(t,.3,1)),H-lift(t)];
+  const kp=i=>{const q=NHK[i],p=q[1]==='a'?[gx,H]:q[1]==='o'?Pt(q[0]):kp(i-1);return[p[0]+q[2]*S,p[1]-q[3]*S]};
+  const tip=t=>{let i=0;while(i<NHK.length-2&&NHK[i+1][0]<=t)i++;const A=NHK[i],B=NHK[i+1],u=nsst((t-A[0])/(B[0]-A[0]));
+   if(A[1]==='o'&&B[1]==='o'){const p=Pt(t);return[p[0]+nmix(A[2],B[2],u)*S,p[1]-nmix(A[3],B[3],u)*S]}
+   const p=kp(i),q=kp(i+1);return[nmix(p[0],q[0],u),nmix(p[1],q[1],u)]};
+  /* the hand starts and ends fully below the screen, whatever the card's size */
+  const below=(t,f)=>Math.max(0,innerHeight+8-(r.top+tip(t)[1]-NHF[f][4]*k)),e0=hand?below(0,0):0,e1=hand?below(1,NHF.length-1):0,t0=hand?0:.23;
+  brun(hand?1450:1000,tt=>{const t=t0+(1-t0)*tt;npFold(o,[gx,H],Pt(t));o.ov.style.opacity=t<.86?1:(1-nseg(t,.86,1)).toFixed(3);
+   if(!hand)return;const p=tip(t),e=e0*(1-nsst(t/.12))+e1*nsst(nseg(t,.76,1));npHandShow(t,r.left+p[0]+e*.45,r.top+p[1]+e,k)},
+   ()=>{o.ov.remove();rest.forEach(c=>c.remove());npHandHide()});return true};
+ const turnDn=(w,L,now)=>{const N=snapPg(w,now),s=sheetOf(N);if(!s)return false;
+  const base=L.map(x=>place(w,x)),live=now.map(q=>q.e);live.forEach(e=>e.classList.add('pgfh'));
+  const o=mkOv(w,s),W=o.W,H=o.H,gx=W*.7,G=[gx,H];o.ov.style.opacity=0;
+  brun(820,t=>{const u=1-(1-t)*(1-t);npFold(o,G,[nmix(gx-W*.06,gx,u),nmix(-H*1.08,H,u)]);o.ov.style.opacity=nseg(t,0,.16).toFixed(3)},
+   ()=>{o.ov.remove();base.forEach(c=>c.remove());live.forEach(e=>e.classList.remove('pgfh'));slide(N.filter(x=>x!==s).map(x=>x.e),-1)});return true};
+ const wShow=(w,st,p,d,how)=>{if(BA)BA.finish();const fl=d&&st.P&&st.P[st.p]&&flipOK(w)?snapPg(w,st.P[st.p]):null;st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
   for(const q of pg){q.e.classList.remove('pgx');if(q.a!=null){hide(q.it,q.a,q.b);q.e.classList.toggle('pgc',q.cont);q.e.classList.toggle('pgnf',!q.last)}}
-  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d){if(fl&&fl.length)flip(w,fl,pg,d);else slide(pg.map(q=>q.e),d)}};
+  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d){if(fl&&fl.length&&typeof sPage==='function')sPage();if(!(fl&&fl.length&&(d>0?turnUp(w,fl,how):turnDn(w,fl,pg))))slide(pg.map(q=>q.e),d)}};
 /* sheets (Plans, Method) can be paged the same way, but none is listed: a comparison table is read across its rows and the method notes are short, so both scroll */
  const OS=new Map(),OVB=[];
  const ovUnits=o=>{if(o.querySelector('.ptab')){const U=[];let g=null;o.querySelectorAll('.ptab tbody>tr').forEach(r=>{if(r.classList.contains('grp')){g=r;return}U.push(g?[g,r]:[r]);g=null});
@@ -6386,19 +6742,21 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  /* keep it right when a wall is resized or a list is redrawn */
  const PB=()=>WL.flatMap(w=>[...w.querySelectorAll('.pn>.pb')]);
  /* on a phone only the board turns into pages (owner, 12-14); the console and the shelf read on as one scrolling wall */
- let due=0;const all=()=>{due=0;WL.forEach(w=>{if(w.classList.contains('m')){if(w.id==='wBoard')wFit(w);else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true}}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true;PB().filter(pb=>w.contains(pb)).forEach(pbFit)}});OVB.forEach(ovFit)};
+ let due=0;const all=()=>{due=0;WL.forEach(w=>{if(w.classList.contains('m')){if(w.id==='wBoard'){if(BA)BA.refit=1;else wFit(w)}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true}}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true;PB().filter(pb=>w.contains(pb)).forEach(pbFit)}});OVB.forEach(ovFit)};
  const soon=()=>{if(!due)due=requestAnimationFrame(all)};
  const ro=new ResizeObserver(soon);WL.forEach(w=>ro.observe(w));OVB.forEach(o=>ro.observe(o));PB().forEach(pb=>ro.observe(pb));
- const mo=new MutationObserver(ms=>{if(ms.some(m=>m.target.matches&&m.target.matches('.pb,.wall,[data-pgbox]')))soon()});WL.forEach(w=>mo.observe(w,{childList:true,subtree:true}));
- const step=(el,d)=>{if(el.matches('.ovb')){const st=OS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){ovShow(el,st,p,d);return true}}return false}
-  if(el.matches('.wall')){const st=WS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){wShow(el,st,p,d);return true}}return false}
+ /* the copies a card turn puts into the wall come and go without changing what is on it */
+ const ours=n=>n.nodeType===1&&(n.classList.contains('bdov')||n.classList.contains('bdcl'));
+ const mo=new MutationObserver(ms=>{if(ms.some(m=>m.target.matches&&m.target.matches('.pb,.wall,[data-pgbox]')&&![...m.addedNodes,...m.removedNodes].every(ours)))soon()});WL.forEach(w=>mo.observe(w,{childList:true,subtree:true}));
+ const step=(el,d,how)=>{if(el.matches('.ovb')){const st=OS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){ovShow(el,st,p,d);return true}}return false}
+  if(el.matches('.wall')){const st=WS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){wShow(el,st,p,d,how);return true}}return false}
   const st=PS.get(el);if(st&&st.P){const p=Math.max(0,Math.min(st.P.length-1,st.p+d));if(p!==st.p){pbShow(el,st,p,d);return true}}return false};
  const host=t=>{const o=t.closest('.ovb.pgd');if(o)return o;const w=t.closest('.wall');if(!w)return null;if(w.classList.contains('pgd'))return w;const pn=t.closest('.pn');const pb=pn&&pn.querySelector(':scope>.pb.pgd');return pb||null};
  document.addEventListener('click',e=>{const k=e.target.closest('.pk[data-pg]');if(!k)return;const h=host(k);if(h)step(h,+k.dataset.pg)});
  document.addEventListener('keydown',e=>{if(e.key!=='PageDown'&&e.key!=='PageUp')return;const h=e.target.closest&&host(e.target);if(h&&step(h,e.key==='PageDown'?1:-1))e.preventDefault()});
  let wy=0,wt=0;document.addEventListener('wheel',e=>{const h=e.target.closest&&host(e.target);if(!h)return;e.preventDefault();const now=performance.now();if(now-wt<420)return;wy+=e.deltaY;if(Math.abs(wy)>40){step(h,wy>0?1:-1);wy=0;wt=now}},{passive:false});
  let ts=null;document.addEventListener('touchstart',e=>{const h=host(e.target);ts=h&&h.matches('.wall,.ovb')&&!e.target.closest('input,textarea,.tmsl,.knob,[role=slider]')?{h,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
- document.addEventListener('touchend',e=>{if(!ts)return;const t=e.changedTouches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.3)step(ts.h,dy<0?1:-1);ts=null},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ts)return;const t=e.changedTouches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.3)step(ts.h,dy<0?1:-1,'swipe');ts=null},{passive:true});
  window.__pgw={all,WS,PS,OS,plan:w=>{const st=WS.get(w);return st&&st.P?st.P.map(pg=>pg.map(q=>(q.e.className.split(' ').slice(0,2).join('.'))+(q.a!=null?`[${q.a}-${q.b}]`:''))):null}};soon()}
 /* cookie consent: visitors in the EU, UK and Switzerland only (the real site uses the request country; the time zone is the fallback; ?region=eea previews it). Google Analytics loads only after a yes. */
 {const c=document.getElementById('ckb');let eea=/[?&]region=eea\b/.test(location.search),seen=null;try{eea=eea||/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
