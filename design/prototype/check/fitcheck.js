@@ -72,8 +72,9 @@ window.__fit = (rootSel) => {
     if (icon) { const b = e.getBoundingClientRect(); if (b.width && b.height) rs.push(b) }
     for (const n of tn) { const r = document.createRange(); r.selectNodeContents(n); rs.push(...[...r.getClientRects()].filter(q => q.width > 1 && q.height > 1)) }
     // only the part you can actually see: rows scrolled out of a panel are hidden by it, not overlapping
+    // a box that hides its own overflow (a label cut with "…", a two-line clamp) also hides the rest of its own text
     let cl = cpBox(e);
-    for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const as = getComputedStyle(a); if (as.overflowX !== 'visible' || as.overflowY !== 'visible') { const ab = a.getBoundingClientRect(); cl = { left: Math.max(cl.left, ab.left), top: Math.max(cl.top, ab.top), right: Math.min(cl.right, ab.right), bottom: Math.min(cl.bottom, ab.bottom) } } }
+    for (let a = e; a && a !== document.body; a = a.parentElement) { const as = getComputedStyle(a); if (as.overflowX !== 'visible' || as.overflowY !== 'visible') { const ab = a.getBoundingClientRect(); cl = { left: Math.max(cl.left, ab.left), top: Math.max(cl.top, ab.top), right: Math.min(cl.right, ab.right), bottom: Math.min(cl.bottom, ab.bottom) } } }
     for (const q of rs) { const v = { left: Math.max(q.left, cl.left), top: Math.max(q.top, cl.top), right: Math.min(q.right, cl.right), bottom: Math.min(q.bottom, cl.bottom) }; if (v.right - v.left > 1 && v.bottom - v.top > 1) boxes.push({ e, q: v }) }
   }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {

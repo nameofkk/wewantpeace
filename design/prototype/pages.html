@@ -1032,7 +1032,10 @@ const scan=(nodes,y0,hc)=>{const out=[],heads=[],rg=document.createRange();
  const walk=el=>{for(const c of el.childNodes)visit(c)};
  for(const n of nodes)visit(n);return{out,heads}};
 /* even pages: once the count is known, cut again with the shortest page that keeps that count, so no page is two lines on an empty sheet */
-const cutBal=(out,heads,s0,T,cap0,capN)=>{const L=cutLeaves(out,heads,s0,T,cap0,capN),n=L.length;if(n<2)return L;const ok=R=>R.length===n&&(R.every(([a,b])=>b-a>2)||L.some(([a,b])=>b-a<=2));
+const cutBal=(out,heads,s0,T,cap0,capN)=>{const L=cutLeaves(out,heads,s0,T,cap0,capN),n=L.length;if(n<2)return L;
+ /* a shorter page must not cut through a block (a button, a row, a heading) that the first cut kept whole */
+ const bl=out.slice().sort((a,b)=>a[0]-b[0]),hard=R=>R.slice(0,-1).filter(([,e])=>bl.some(v=>e>v[0]+1&&e<v[1]-1)).length,h0=hard(L);
+ const ok=R=>R.length===n&&hard(R)<=h0&&(R.every(([a,b])=>b-a>2)||L.some(([a,b])=>b-a<=2));
  let lo=0,hi=Math.min(cap0,capN)*.45,best=L;for(let i=0;i<12;i++){const d=(lo+hi)/2,R=cutLeaves(out,heads,s0,T,cap0-d,capN-d);if(ok(R)){best=R;lo=d}else hi=d}return best};
 const cutLeaves=(out,heads,s0,T,cap0,capN)=>{out=out.slice().sort((a,b)=>a[0]-b[0]);const iv=[];
  for(const a of out){const l=iv[iv.length-1];if(l&&a[0]<l[1]-.5){if(a[1]>l[1])l[1]=a[1]}else iv.push([a[0],a[1]])}
