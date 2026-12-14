@@ -31,7 +31,7 @@ const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
 const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
-const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api').split(',');
+const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
@@ -215,7 +215,9 @@ fs.mkdirSync(OUT, { recursive: true });
       // 넘김 애니메이션 겹·손, 시안 검토용 상태 버튼(배포 안 함)은 빼고 봅니다
       await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
       for (const r of PAGES) {
-        await p.evaluate(r => { location.hash = r }, r); await p.waitForTimeout(600);
+        // 'page@plan' opens the page on that plan (the page's preview state), then goes back to Free
+        const [hh, pl] = r.split('@');
+        await p.evaluate(([h, pl]) => { window.__pg.set({ plan: pl || 'free' }); if (location.hash.slice(1) !== h) location.hash = h }, [hh, pl]); await p.waitForTimeout(600);
         const n = await p.evaluate(() => { const i = window.__pg.leaves(); return i.on ? i.n : 1 });
         for (let k = 0; k < n; k++) {
           if (n > 1) { await p.evaluate(k => window.__pg.go(k), k); await p.waitForTimeout(250) }
@@ -225,7 +227,7 @@ fs.mkdirSync(OUT, { recursive: true });
           const vs = await p.evaluate(() => { const o = document.documentElement.scrollHeight - innerHeight; return o > 2 ? [{ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + o + 'px' }] : [] });
           rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(lc, vs);
           rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
-          if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
+          if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_').replace('@', '-')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
         }
       }
     }
