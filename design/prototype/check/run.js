@@ -31,9 +31,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,settings,inbox,story,place,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -114,7 +114,51 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => window.__in.end()); await p.waitForTimeout(1300);
         continue;
       }
-      await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
+      // 문서 바인더(약관·개인정보·환불·탈퇴): 주소를 바꾸지 않고 링크에서 바로 열리므로 __fd 로 엽니다.
+      // 문서마다·언어마다·장마다 글자 검사, 장 밖으로 넘친 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다
+      // 요금제 창 Business 칸 (2026-12-14): 펼친 모습, 좁은 화면의 두 탭, 문의 1·2단계, 접수 확인, 알림 링크(#business-places)로 바로 여는 길
+      if (v === 'biz') {
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(1500);
+        await p.evaluate(() => { location.hash = 'plans' }); await p.waitForTimeout(1200);
+        // the redraw sweep runs .36s; on the slow software renderer it can still be mid-sweep, so finish it before measuring
+        const chk = async nm => { await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })); const r = (await p.evaluate(sel => window.__fit(sel), ROOT.biz)).filter(x => x.kind !== 'ellipsis'); rep[sz + ' biz ' + nm] = r; if (r.length || nm === 'open') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-biz-${nm}.png`) }) };
+        await p.evaluate(() => document.querySelector('#bizCta').click()); await p.waitForTimeout(1300);
+        await chk('open');
+        if (w < 900) { await p.evaluate(() => document.querySelector('#bzP [data-bzt=info]').click()); await p.waitForTimeout(700); await chk('info'); await p.evaluate(() => document.querySelector('#bzP [data-bzt=ask]').click()); await p.waitForTimeout(500) }
+        await p.evaluate(() => { const f = document.querySelector('#bzP form'); f.querySelector('[name=em]').value = 'ops@harbor.example'; f.querySelector('[name=co]').value = 'Harbor Freight Ltd'; f.requestSubmit() }); await p.waitForTimeout(800);
+        await chk('step2');
+        await p.evaluate(() => { const f = document.querySelector('#bzP form'); f.querySelector('[name=int][value=team_alerts]').checked = true; f.querySelector('[name=need]').value = '40 staff travelling in East Africa, alerts to our security channel.'; f.requestSubmit() }); await p.waitForTimeout(2200);
+        await chk('sent');
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(1500);
+        await p.evaluate(() => { location.hash = 'business-places' }); await p.waitForTimeout(1500);
+        await chk('from-limit');
+        await p.evaluate(() => { const o = document.querySelector('#ovPlans [data-close]'); o && o.click() }); await p.waitForTimeout(800);
+        continue;
+      }
+      if (v === 'docs') {
+        await p.evaluate(() => { location.hash = 'home' }); await p.waitForTimeout(1500);
+        for (const lg of ['en', 'ko']) for (const k of ['terms', 'privacy', 'refund', 'deletion']) {
+          await p.evaluate(([k, lg]) => window.__fd.open(k, lg), [k, lg]); await p.waitForTimeout(700);
+          const n = await p.evaluate(() => window.__fd.st.P.length);
+          for (let i = 0; i < n; i++) {
+            if (i) { await p.evaluate(() => window.__fd.go(1, 'swipe')); await p.waitForTimeout(1200) }
+            const pk = await p.evaluate(([i, n, k, lg]) => {
+              const out = [], el = '#ovDocs ' + k + ' ' + lg + ' page ' + (i + 1) + '/' + n, tx = document.querySelector('#fdTx'), o = tx.scrollHeight - tx.clientHeight;
+              if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the page' });
+              const kids = [...tx.children].filter(e => !e.hidden), last = kids[kids.length - 1], fill = last ? (last.getBoundingClientRect().bottom - tx.getBoundingClientRect().top) / tx.clientHeight : 0;
+              if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
+              return out }, [i, n, k, lg]);
+            const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+            rep[sz + ' docs ' + k + ' ' + lg + ' page ' + (i + 1) + '/' + n] = r.concat(pk);
+            if (r.length || pk.length || (!i && k === 'terms')) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-docs-${k}-${lg}-p${i + 1}.png`) });
+          }
+        }
+        await p.evaluate(() => window.__fd.close()); await p.waitForTimeout(500);
+        continue;
+      }
+      await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
+      // the payment stamp lands after the tablet is up; on the slow software renderer finish it before measuring
+      if (v === 'paid') await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);

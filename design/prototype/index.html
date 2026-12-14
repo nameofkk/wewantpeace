@@ -821,6 +821,41 @@ body.reading .hud{display:none!important}
 .arow b,.adel b{font-weight:500;font-size:15px}
 .arow small,.adel small{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
 .tbtn.sm{height:36px;padding:0 13px;font-size:13.5px;border-radius:8px;flex:none}
+/* payment done (#paid): the receipt as a document preview on the account tablet, then a received stamp pressed onto it. Office
+   "received" date stamps are a rectangle with a double rule, the word on top, the date in a band, in violet-blue ink that leaves
+   gaps where the rubber did not touch. The ink texture is drawn once (static filter); only the stamp's position and size move */
+.pdr{position:relative;margin:2px 0 12px;padding:12px 14px 0;border-radius:6px;color:#1d1f23;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 30%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(40,60,90,.06) 25px 26px),#efede6;
+ box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.5)}
+.pdrh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:6px;margin-bottom:4px;border-bottom:1.5px solid #1d1f23}
+.pdrh b{font:600 14px/1.2 var(--ui);letter-spacing:.01em}
+.pdrh span{font:500 11.5px/1 var(--num);letter-spacing:.08em;color:#4a4d55}
+.pdr dl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;font-size:13.5px;line-height:1.3}
+.pdr dt,.pdr dd{margin:0;padding:5px 0;border-bottom:1px dashed rgba(29,31,35,.22)}
+.pdr dt{padding-right:16px;color:#4a4d55}
+.pdr dd{color:#1d1f23;overflow-wrap:anywhere}
+.pdr dd .num{white-space:nowrap}
+.pdr dl>:nth-last-child(-n+2){border-bottom:0}
+/* the total sits on the left of a strip kept clear for the stamp, the way a cashier stamps beside the amount and not over the lines */
+.pdrt{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:8px 168px 10px 0;border-top:1.5px solid #1d1f23}
+.pdrt>span{font-size:12.5px;line-height:1.35;color:#4a4d55;white-space:nowrap}
+.pdrt b{font:600 24px/1.15 var(--num);letter-spacing:-.01em;white-space:nowrap}
+/* the stamp stays on the paper: tilted 6 degrees, its corners stay inside the strip and only brush the rule above */
+.stmp{position:absolute;right:10px;bottom:9px;width:150px;height:84px;pointer-events:none;transform:rotate(-6deg);will-change:transform,opacity;mix-blend-mode:multiply}
+.stmp svg{display:block;width:100%;height:100%}
+.stmp.go{animation:stmp .5s cubic-bezier(.3,.7,.3,1) both}
+.pdr.hit{animation:pdrhit .26s ease-out .19s}
+@keyframes stmp{0%{opacity:0;transform:translate(10px,-26px) rotate(-11deg) scale(1.45)}38%{opacity:1;transform:translate(0,0) rotate(-6deg) scale(.95)}52%{transform:rotate(-6deg) scale(1.01)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+@keyframes pdrhit{0%{transform:none}30%{transform:translateY(1.5px) scale(.997)}100%{transform:none}}
+.tmain p.pdsub{margin:0 0 14px;font-size:14.5px}
+.pdr~.tact{margin-top:14px}
+/* on a phone the account strip above would push the receipt off the screen; the receipt names the account in its last line */
+.term.m.spaid .tside{display:none}
+/* short screens (a 720px laptop, a 667px phone): tighter spacing so the receipt and its two buttons fit without scrolling */
+#wAuth.spaid .tmain{-webkit-mask-image:none;mask-image:none}
+@media (max-height:800px){#wAuth.spaid .tmain{padding-top:16px;padding-bottom:14px}#wAuth.spaid .tmain h3{margin-bottom:4px}.tmain p.pdsub{margin-bottom:10px}.pdr dt,.pdr dd{padding-top:4px;padding-bottom:4px}.pdrt{min-height:84px}.stmp{width:138px;height:77px}.pdr~.tact{margin-top:10px}}
+@media (max-width:520px){.pdrt{padding-right:132px}.pdrt b{font-size:21px}.stmp{width:120px;height:67px;right:7px;bottom:8px}}
+@media (prefers-reduced-motion:reduce){.stmp.go,.rcp.hit{animation:none}}
 .aset .arow{min-height:52px}
 .arow small.ok{color:var(--ease)}.arow small.no{color:var(--worse)}
 .arow small a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
@@ -985,6 +1020,90 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .pway p{margin:0;flex:1 1 280px;font-size:14px;color:var(--dim);line-height:1.45}
 .pway b{color:var(--ink);font-weight:500;white-space:nowrap}
 .pway .btn{flex:none}
+/* Business inside the plans window: the row opens in place on the same display (no other page). The display redraws the new part
+   top to bottom with a thin bright line, like the panel refresh on the console screens. Wide windows show three columns,
+   narrower ones two tabs, so the open panel stays about one screen tall */
+.pway>.bzp{grid-column:1/-1;display:block;height:0;overflow:hidden;transition:height .42s cubic-bezier(.2,.8,.2,1);border:0;padding:0}
+.pway>.bzp.done{height:auto;overflow:visible}
+.bzin>.bzhd,.bzin>.bzgrid{margin-inline:1px}
+.bzhd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:14px 2px 10px}
+.bzhd h3{margin:0;font:400 22px/1.1 var(--head)}
+.bzfr{font-size:13px;color:var(--faint)}
+.bzfr:empty{display:none}
+.bzseg{margin-left:auto;display:inline-flex;padding:3px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.bzseg button{height:34px;padding:0 13px;border-radius:7px;font-size:13.5px;color:var(--dim);white-space:nowrap}
+.bzseg button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:500;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+.bzgrid{position:relative;display:grid;gap:16px;padding:14px 16px 16px;margin-bottom:14px;border:1px solid var(--line2);border-radius:12px;
+ background:linear-gradient(180deg,rgba(233,238,245,.045),rgba(233,238,245,.02));box-shadow:inset 0 1px 0 rgba(233,238,245,.08),inset 0 -1px 0 rgba(0,0,0,.4)}
+.bzinfo{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.bzgrid h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+.bzpr p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.bzpr b{font:500 20px/1 var(--num);letter-spacing:-.02em}
+.bzsm{margin-top:4px!important;font-size:13px!important;color:var(--faint)!important}
+.bzkv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;margin:0;font-size:13.5px;line-height:1.35}
+.bzkv dt,.bzkv dd{margin:0;padding:5px 0;border-bottom:1px solid var(--line)}
+.bzkv dt{padding-right:14px;color:var(--dim);white-space:nowrap}
+.bzkv dd{color:var(--ink);text-wrap:pretty}
+.bzno ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bzno li{display:grid;gap:1px;font-size:13.5px;line-height:1.35}
+.bzno li b{font-weight:500;color:var(--ink)}
+.bzno li span{color:var(--dim)}
+.bzask{position:relative;min-width:0}
+.bzask form{display:grid;gap:10px;margin:0}
+.bzst{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.bzst h4{margin:0!important}
+.bzst span{font-size:12.5px;color:var(--faint);white-space:nowrap}
+.bzf{display:grid;gap:5px;font-size:13px;color:var(--dim)}
+.bzf em{font-style:normal;font-size:12px;color:var(--faint);margin-left:6px}
+.bzf input,.bzf select,.bzf textarea{width:100%;height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background-color:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55);color-scheme:dark}
+.bzf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.bzf textarea{height:96px;padding:10px 12px;line-height:1.4;resize:vertical}
+.bzf input:focus,.bzf select:focus,.bzf textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
+.bzf [aria-invalid=true]{border-color:#e0786c}
+.bzf textarea::placeholder{color:var(--faint)}
+.bz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bzint{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bzint legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--dim)}
+.bzint .ck{min-height:36px;padding:0 11px 0 8px;gap:8px;font-size:13.5px;white-space:nowrap;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.2);transition:border-color .15s ease-out,background .15s ease-out}
+.bzint .ck:has(input:checked){border-color:var(--ink);background:rgba(233,238,245,.07);color:var(--ink)}
+.bzint .ck input{width:18px;height:18px}
+.bzact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.bzact .btn{min-width:96px}
+.bzact .btn[disabled]{opacity:.6}
+.bzerr{margin:0;font-size:13.5px;color:#f0a197}
+.bzhp{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the answer: a status lamp that blinks while sending (TX) and stays lit once the message is in (SENT) */
+.bzok{display:grid;gap:8px;align-content:start}
+.bzok p{margin:0;font-size:14px;line-height:1.45;color:var(--dim)}
+.bzok p b{color:var(--ink);font-weight:500}
+.bzok a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.bzok .bzsm{margin:0!important}
+.bzok .bzact{justify-content:flex-start;margin-top:4px}
+.bzlamp{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 var(--num);letter-spacing:.08em;color:var(--dim)}
+.bzlamp i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3c4a42,#1a221d 70%);box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+.bzlamp.tx i{background:radial-gradient(circle at 35% 30%,#ffe3a1,#e6a43a 55%,#8a5a12);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 8px rgba(230,164,58,.7);animation:bzTx .5s steps(2,jump-none) infinite}
+.bzlamp.on i{background:radial-gradient(circle at 35% 30%,#d9ffe6,#5fd38a 55%,#1f7a45);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 9px rgba(95,211,138,.75)}
+.bzlamp.on{color:#9fe3b8}
+@keyframes bzTx{50%{opacity:.25}}
+.bzrd{animation:bzRd .36s linear}
+.bzrd::after{content:"";position:absolute;left:-8px;right:-8px;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(233,238,245,.6) 20%,rgba(233,238,245,.6) 80%,transparent);box-shadow:0 0 10px rgba(233,238,245,.35);animation:bzLn .36s linear forwards}
+@keyframes bzRd{from{clip-path:inset(0 -8px 100% -8px)}to{clip-path:inset(0 -8px 0 -8px)}}
+@keyframes bzLn{from{top:0;opacity:1}90%{opacity:1}to{top:100%;opacity:0}}
+@media (max-width:899px){
+ #bzP[data-t=ask] .bzinfo,#bzP[data-t=info] .bzask{display:none}
+}
+@media (min-width:900px){
+ .bzseg{display:none}
+ .bzinfo{display:contents}
+ .bzgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1fr);grid-template-areas:"inc pr ask" "inc no ask";grid-template-rows:auto 1fr;gap:12px 26px}
+ .bzinc{grid-area:inc}.bzpr{grid-area:pr}.bzno{grid-area:no}
+ .bzask{grid-area:ask;padding-left:24px;border-left:1px solid var(--line)}
+}
+@media (max-width:420px){
+ .bz2{grid-template-columns:minmax(0,1fr)}
+ .bzgrid{padding:12px 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.pway>.bzp,.bzint .ck{transition:none}.bzrd,.bzrd::after,.bzlamp.tx i{animation:none}}
 .pboth{display:none}
 /* PC: the plans fit one screen, as the rules ask. The two plan cards become a strip side by side, the rows run in two columns that
    each carry their own Free and Pro heads, and the pass and Business lines share a row */
@@ -2049,6 +2168,123 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
  .ibact{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start}.ibact>.ibuse{grid-column:1/-1}}
+/* CREW DOCUMENTS: the terms, privacy, refund and deletion texts open as a ring-bound Flight Data File over the cabin, so a link in the signup
+   form or the footer never leaves the page (NASA jsc2011e058668, STS-135 FDF review: a white book bound at its top edge with metal rings and
+   coloured side tabs; 9802879, STS-62: a crew member lifts a page by its bottom edge and flips it up over the rings). Light from the top left */
+#ovDocs{z-index:44;place-items:start center;padding:max(12px,calc(env(safe-area-inset-top,0px) + 10px)) max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));background:rgba(2,4,8,.66);overscroll-behavior:contain}
+body.fdon #ckb{visibility:hidden}
+.fdbx{--tw:40px;width:min(760px,100%);height:calc(100svh - max(12px,calc(env(safe-area-inset-top,0px) + 10px)) - max(8px,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:8px}
+#ovDocs.on .fdbx{animation:fdIn .46s cubic-bezier(.2,.75,.25,1) both}
+@keyframes fdIn{from{transform:translateY(46px) rotate(-1.4deg) scale(.97);opacity:0}}
+/* the back board: grey-white vinyl over card, a heat-sealed seam just inside the edge, polished and greyed at the corners where it is held */
+.fdbd{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:9px 0 14px 12px;border-radius:9px 12px 12px 9px;color:#1d1f23;
+ background:radial-gradient(80px 56px at 0 100%,rgba(64,60,52,.26),rgba(64,60,52,0) 70%),radial-gradient(70px 50px at 100% 100%,rgba(64,60,52,.2),rgba(64,60,52,0) 70%),radial-gradient(50px 40px at 0 0,rgba(64,60,52,.14),rgba(64,60,52,0) 70%),
+  radial-gradient(34px 26px at 5% 97%,rgba(255,255,255,.34),rgba(255,255,255,0) 70%),radial-gradient(120% 80% at 18% 0%,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),
+  var(--tx-grain) 0 0/160px 160px,var(--tx-scratch) 30% 40%/420px 260px,linear-gradient(165deg,#e6e4de,#d2cfc7 55%,#bcb9b0);
+ background-blend-mode:normal,normal,normal,soft-light,soft-light,multiply,multiply,normal;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.5),inset 0 -2px 1px rgba(0,0,0,.22),inset -1px 0 0 rgba(0,0,0,.16),8px 16px 30px rgba(0,0,0,.55),2px 3px 4px rgba(0,0,0,.4)}
+.fdbd::before{content:"";position:absolute;inset:4px;border-radius:6px 9px 9px 6px;pointer-events:none;border:1px solid rgba(60,56,48,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 0 rgba(255,255,255,.4)}
+/* the grime that collects along the seam at the bottom, where the book rests on the desk */
+.fdbd::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:6px;pointer-events:none;background:var(--tx-dustd) 0 0/240px;opacity:.35;border-radius:3px}
+.fdtop{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:0 10px 0 0;min-height:38px}
+/* the spine label: a printed paper label stuck on the vinyl, its top right corner lifting a little, with dust under the lift */
+.fdlbl{position:relative;display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;min-width:0;padding:5px 12px 6px;border-radius:2px;transform:rotate(-.35deg);
+ background:var(--tx-paper) 0 0/200px,linear-gradient(175deg,#fbf9f2,#ece8dc);box-shadow:0 0 0 1px rgba(60,56,48,.18),1px 2px 2px rgba(0,0,0,.22),inset 0 -1px 0 rgba(0,0,0,.06)}
+.fdlbl::after{content:"";position:absolute;right:-1px;top:-1px;width:14px;height:10px;border-radius:0 2px 0 8px;background:linear-gradient(225deg,#fffdf6 30%,#d8d3c5 60%,rgba(0,0,0,0) 61%);filter:drop-shadow(-1px 2px 1px rgba(0,0,0,.25))}
+.fdlbl b{font:700 14px/1.15 var(--ui);letter-spacing:.01em;color:#16181b}
+.fdlbl span{font:600 10.5px/1 var(--num);letter-spacing:.1em;color:#4a4c50;white-space:nowrap}
+/* language: a two-way slide switch moulded in black plastic, the chosen side lit from the top left */
+.fdseg{margin-left:auto;display:inline-flex;flex:none;padding:2px;border-radius:7px;background:linear-gradient(#17181b,#2a2c30);box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.6)}
+.fdseg button{min-width:44px;height:32px;padding:0 10px;border:0;border-radius:5px;background:none;color:#c9ccd1;font:600 12.5px/1 var(--ui);cursor:pointer;white-space:nowrap}
+.fdseg button[aria-pressed="true"]{color:#15171a;background:radial-gradient(60% 60% at 40% 30%,rgba(255,255,255,.55),rgba(255,255,255,0)),linear-gradient(#f1f0eb,#c9c7c0);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.5)}
+.fdtop .x{position:relative;flex:none;width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.35);color:#1c1e22;font-size:20px;line-height:1;background:linear-gradient(#efeee9,#c6c4bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 rgba(0,0,0,.35);cursor:pointer}
+.fdtop .x:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 rgba(0,0,0,.35)}
+.fdbody{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--tw);grid-template-rows:minmax(0,1fr);margin-top:2px}
+.fdstk{position:relative;min-height:0;margin-top:30px}
+/* the ring mechanism: a nickel-plated steel housing riveted to the board, a lever at its left end, fine wiping marks along its length */
+.fdmech{position:absolute;z-index:4;left:7%;right:7%;top:-29px;height:17px;border-radius:9px;pointer-events:none;
+ background:var(--tx-scratch2) 20% 50%/300px 60px,linear-gradient(#fdfdfd,#d3d7dc 26%,#9097a0 58%,#e4e7eb 78%,#6b717a);background-blend-mode:multiply,normal;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.35),1px 4px 4px rgba(0,0,0,.32),0 1px 1px rgba(0,0,0,.3)}
+.fdmech::before,.fdmech::after{content:"";position:absolute;top:4px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fafafa,#a3a8af 55%,#5b6067);box-shadow:inset 0 -1px 1px rgba(0,0,0,.4),0 0 0 2px rgba(0,0,0,.08)}
+.fdmech::before{left:-14px}.fdmech::after{right:-14px}
+.fdlev{position:absolute;left:-30px;top:-1px;width:18px;height:19px;border-radius:4px 9px 9px 4px;background:linear-gradient(#f4f5f6,#a9aeb5 55%,#6c727a);box-shadow:inset 0 1px 0 #fff,1px 3px 3px rgba(0,0,0,.3)}
+/* each ring: a chrome wire loop seen almost edge-on, coming out of the housing and down through the punched hole; its shadow falls down and right */
+.fdrg{position:absolute;z-index:4;top:-24px;width:14px;height:38px;margin-left:-7px;pointer-events:none;filter:drop-shadow(2px 3px 1.2px rgba(0,0,0,.38))}
+.fdrg svg{display:block;width:100%;height:100%;overflow:visible}
+.fdrg.r1{left:16%}.fdrg.r2{left:50%}.fdrg.r3{left:84%}
+/* the page: laminated card stock, holes punched along the top, the stack of pages still to read showing under its bottom edge */
+.fdpg{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:30px clamp(14px,3vw,28px) 9px;border-radius:3px 3px 5px 5px;color:#1f2126;
+ background:var(--tx-paper) 0 0/200px,linear-gradient(172deg,#f9f7f0,#efebe0);box-shadow:var(--sk,0 2px 0 -.5px #e3dfd3,0 3px 0 -.5px rgba(0,0,0,.18)),3px 10px 14px rgba(0,0,0,.34),0 1px 2px rgba(0,0,0,.3)}
+/* the holes: the board shows through, the paper's own edge throws a thin shadow on the top left of each, and the punch pressed a ring round it */
+.fdpg::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;z-index:2;pointer-events:none;
+ background:radial-gradient(circle 5px at calc(16% + .7px) 13.7px,#b3b0a8 0 4.4px,rgba(179,176,168,0) 5px),radial-gradient(circle 5.6px at 16% 13px,#55565a 0 4.9px,rgba(85,86,90,0) 5.6px),radial-gradient(circle 8px at 16% 13px,rgba(0,0,0,0) 5.6px,rgba(90,80,60,.14) 6.4px,rgba(255,255,255,.5) 7.2px,rgba(255,255,255,0) 8px),
+  radial-gradient(circle 5px at calc(50% + .7px) 13.7px,#b3b0a8 0 4.4px,rgba(179,176,168,0) 5px),radial-gradient(circle 5.6px at 50% 13px,#55565a 0 4.9px,rgba(85,86,90,0) 5.6px),radial-gradient(circle 8px at 50% 13px,rgba(0,0,0,0) 5.6px,rgba(90,80,60,.14) 6.4px,rgba(255,255,255,.5) 7.2px,rgba(255,255,255,0) 8px),
+  radial-gradient(circle 5px at calc(84% + .7px) 13.7px,#b3b0a8 0 4.4px,rgba(179,176,168,0) 5px),radial-gradient(circle 5.6px at 84% 13px,#55565a 0 4.9px,rgba(85,86,90,0) 5.6px),radial-gradient(circle 8px at 84% 13px,rgba(0,0,0,0) 5.6px,rgba(90,80,60,.14) 6.4px,rgba(255,255,255,.5) 7.2px,rgba(255,255,255,0) 8px),
+  linear-gradient(rgba(40,36,28,.16),rgba(40,36,28,0) 22px)}
+/* the lamination: a gloss that slides as you move (kept under the print so it never washes the words out), and a brighter edge where the film is sealed past the paper */
+.fdpg::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 2px rgba(90,84,70,.08);
+ background:linear-gradient(118deg,rgba(255,255,255,0) calc(var(--sh,32%) - 20%),rgba(255,255,255,.3) var(--sh,32%),rgba(255,255,255,0) calc(var(--sh,32%) + 16%)),linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%,rgba(0,0,0,.035))}
+.fdpg>.fdcr{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:.5;mix-blend-mode:multiply;
+ background:var(--gp,url(tex/paper-grip-1.webp)) no-repeat var(--gx,74%) 100%/360px 170px,var(--cp,url(tex/paper-crease-2.webp)) var(--cx,0) var(--cy,0)/900px 900px}
+/* the bottom right corner, where every page is lifted, has come up a little: its lip catches the light, a soft crease runs across it */
+.fdpg>.fdcu{position:absolute;z-index:1;right:0;bottom:0;width:var(--cw,46px);height:var(--ch,30px);pointer-events:none;border-radius:0 0 5px 0;
+ background:linear-gradient(to top left,rgba(255,253,246,.85),rgba(255,253,246,.5) 24%,rgba(110,96,66,.2) 44%,rgba(110,96,66,0) 56%)}
+/* one page in a few has a small tear running up from a hole, where it was pulled against the ring */
+.fdpg>.fdtear{position:absolute;z-index:2;top:0;left:var(--trx,16%);width:5px;height:9px;margin-left:-1px;background:#9d9a92;clip-path:polygon(0 0,100% 0,70% 30%,85% 55%,45% 100%,30% 62%,10% 40%);box-shadow:inset 1px 0 0 rgba(0,0,0,.3)}
+.fdpg>.fdtear[hidden]{display:none}
+.fdrh,.fdft{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;font:600 10px/1.2 var(--num);letter-spacing:.09em;color:#55575c;white-space:nowrap}
+.fdrh{padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid rgba(31,33,38,.28)}
+.fdft{padding-top:6px;margin-top:4px;border-top:1px solid rgba(31,33,38,.2);font-weight:500}
+.fdrh span,.fdft span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fdtx{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;font:14.5px/1.55 var(--ui)}
+.fdtx a{color:#1b3f88;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.fdu{padding-bottom:8px}
+.fdu.fdli{padding-bottom:3px}
+.fdu h4{margin:0 0 3px;padding-top:4px;font:700 14.5px/1.3 var(--ui);color:#15171a}
+.fdu p{margin:0}
+.fdcont{margin:0 0 6px;font:italic 500 12.5px/1.3 var(--ui);color:#55575c}
+.fdcont[hidden]{display:none}
+.fdhd{padding-bottom:12px}
+.fdkk{display:block;font:600 11px/1 var(--num);letter-spacing:.12em;text-transform:uppercase;color:#55575c}
+.fdhd h3{margin:6px 0 6px;font:700 clamp(21px,3vw,26px)/1.15 var(--ui);letter-spacing:-.01em;color:#121417}
+.fdmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:13px;color:#3f4247}
+.fdblank{display:inline-block;padding:0 6px;border:1px dashed rgba(140,40,30,.6);border-radius:3px;color:#8b2c22;font:600 12px/18px var(--num);white-space:nowrap}
+.fdnote{margin:6px 0 0;font-size:13px;line-height:1.45;color:#45484d}
+.fdbox{margin-top:10px;padding:8px 11px;border:1px solid rgba(31,33,38,.3);border-radius:4px;background:rgba(255,255,255,.45);font-size:13.5px;line-height:1.45}
+.fdbtn{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;color:#1b3f88;font:600 13.5px/1.2 var(--ui);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fdend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:4px}
+.fdend .fdbtn,.fdend a{min-height:36px;display:inline-flex;align-items:center}
+.fdend .fdgo{padding:0 14px;border:1px solid #1d1f23;border-radius:6px;background:#1d1f23;color:#f4f2ec;text-decoration:none}
+/* the side tabs: coloured laminated tabs on the right edge, staggered down the book; the open one lies flush with the page, the others sit a
+   little lower in the stack and in its shade. Their front edges are rubbed lighter where a thumb pulls them */
+.fdtabs{position:relative;z-index:2;min-height:0;display:flex;flex-direction:column;gap:6px;padding:46px 0 10px;margin-left:-3px}
+.fdtab{--tc:#2f5d4a;position:relative;flex:0 1 136px;min-height:64px;width:100%;padding:0;border:0;border-radius:0 7px 7px 0;color:#fff;font:700 12.5px/1 var(--ui);letter-spacing:.04em;writing-mode:vertical-rl;text-orientation:mixed;cursor:pointer;
+ background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 5px),radial-gradient(70% 18% at 100% 50%,rgba(255,255,255,.2),rgba(255,255,255,0)),linear-gradient(160deg,color-mix(in srgb,var(--tc) 78%,#fff),var(--tc) 42%,color-mix(in srgb,var(--tc) 82%,#000));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),3px 3px 4px rgba(0,0,0,.35);transform:translateX(-3px);filter:brightness(.86) saturate(.85);transition:transform .2s,filter .2s}
+.fdtab[aria-selected="true"]{transform:none;filter:none;background:radial-gradient(70% 18% at 100% 50%,rgba(255,255,255,.22),rgba(255,255,255,0)),linear-gradient(160deg,color-mix(in srgb,var(--tc) 78%,#fff),var(--tc) 42%,color-mix(in srgb,var(--tc) 82%,#000))}
+.fdtab:hover{filter:none}
+.fdtab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.fdtab[data-fd="terms"]{--tc:#2f5d4a}.fdtab[data-fd="privacy"]{--tc:#2f4d7a}.fdtab[data-fd="refund"]{--tc:#7a5110}.fdtab[data-fd="deletion"]{--tc:#8a2f2f}
+.fdnav{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+.fdnav .num{min-width:104px;text-align:center;font:600 13px/1 var(--num);color:#e9eef5}
+/* turning: the board's page-turn overlay (npFold) on a copy of the page; the copy goes over the rings as it flies up */
+.npov.fdov{z-index:6}
+.npov.fdov .npov-fr::after,.npov.fdov .npov-bk::after{display:none}
+.npov.fdov .npgh{opacity:.06}
+.fdpg.fdfr,.fdpg.fdcl{inset:auto;left:0;top:0;margin:0}
+.fdpg.fdcl{z-index:2}
+.fdpg.fdbk{inset:0;padding:0;box-shadow:none}
+.fdpg.fdgh{inset:auto;left:0;top:0;width:100%;height:100%;box-shadow:none}
+.fdpg.fdgh::before,.fdpg.fdgh::after,.fdpg.fdgh>.fdcr,.fdpg.fdgh>.fdcu{display:none}
+.fdpg.fdsw{animation:fdSw .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes fdSw{from{transform:translateX(14px);opacity:.3}}
+@media (prefers-reduced-motion:reduce){#ovDocs.on .fdbx,.fdpg.fdsw{animation:none}}
+@media (max-width:620px){
+ .fdbx{--tw:30px}.fdbd{padding:7px 0 12px 8px}.fdtop{gap:8px;padding-right:6px;min-height:36px}.fdlbl{padding:4px 9px 5px}.fdlbl b{font-size:13px}.fdlbl span{font-size:9.5px}
+ .fdseg button{min-width:40px;padding:0 8px;height:30px}.fdtop .x{width:34px;height:34px}
+ .fdpg{padding:28px 12px 8px}.fdtx{font-size:14px;line-height:1.5}.fdu h4{font-size:14px}.fdhd h3{font-size:21px}
+ .fdtab{font-size:11.5px;min-height:58px}.fdtabs{padding-top:40px}.fdmech{left:6%;right:6%}}
+@media (max-width:380px){.fdlbl span{display:none}}
 
 /* WIDGETS: what the app puts on a phone and a computer, drawn at true proportions.
    iPhone 15 Pro, 393 by 852 points: small widget 158, medium 338 by 158, app icon 60, lock screen circle 72 and rectangle 172 by 76,
@@ -3356,7 +3592,19 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  </table>
  <div class="pway">
   <div id="passRow"><p><b>Travel pass</b>: Pro for 30 days, <span class="num">$5.99</span> once. It does not renew.</p><button type="button" class="btn sm" id="passCta">Buy a travel pass</button></div>
-  <div><p>Using it for a team or company? <b>Business plan</b> from <span class="num">$49</span> a month for 3 people.</p><a class="btn sm" id="bizCta" href="pages.html#business/plans">Talk to us</a></div>
+  <div id="bzRow"><p>Using it for a team or company? <b>Business plan</b> from <span class="num">$49</span> a month for 3 people.</p><button type="button" class="btn sm" id="bizCta" aria-expanded="false" aria-controls="bzP">Talk to us</button></div>
+  <section class="bzp" id="bzP" aria-labelledby="bzH" data-t="ask" hidden inert><div class="bzin">
+   <div class="bzhd"><h3 id="bzH">Business plan</h3><span class="bzfr" id="bzFrom"></span>
+    <div class="bzseg" role="tablist" aria-label="Business plan"><button type="button" role="tab" id="bzTi" aria-controls="bzInfo" aria-selected="false" tabindex="-1" data-bzt="info">What you get</button><button type="button" role="tab" id="bzTa" aria-controls="bzAsk" aria-selected="true" data-bzt="ask">Ask us</button></div></div>
+   <div class="bzgrid">
+    <div class="bzinfo" id="bzInfo" role="tabpanel" aria-labelledby="bzTi">
+     <div class="bzpr"><p>From <b class="num">$49</b> a month for <span class="num">3</span> people. The final price depends on team size and features.</p><p class="bzsm">We send a written quote. No payment is taken here.</p></div>
+     <div class="bzinc"><h4>What it includes</h4><dl class="bzkv"><dt>Places</dt><dd><span class="num">50</span>, each a country or a city with a radius</dd><dt>Alerts</dt><dd>Up to <span class="num">200</span> a day per person; critical events always arrive</dd><dt>History</dt><dd><span class="num">90</span> days in the time machine</dd><dt>Industries</dt><dd>Pick up to <span class="num">8</span> and see the impact on each story, with sources</dd><dt>Weekly report</dt><dd>Mondays, with a PDF</dd><dt>Team</dt><dd>Up to <span class="num">50</span> recipients, a team notice to everyone at once</dd><dt>Slack, Teams</dt><dd>Up to <span class="num">5</span> channels by webhook</dd><dt>CSV export</dt><dd>The last <span class="num">90</span> days, <span class="num">5,000</span> rows at a time</dd><dt>API</dt><dd><span class="num">3</span> keys, <span class="num">2,000</span> calls a day</dd><dt>From Pro</dt><dd>Trip cards, <span class="num">10</span> calendars, <span class="num">20</span> check-in contacts</dd><dt>Use at work</dt><dd>Allowed under the Business license</dd></dl></div>
+     <div class="bzno"><h4>Not offered</h4><ul><li><b>Text messages (SMS)</b><span>Delivery and cost differ by country, so alerts go by push, email, Slack and Teams.</span></li><li><b>A service level agreement</b><span>We are a small team and do not promise response or uptime times.</span></li><li><b>A dedicated analyst</b><span>Stories come from the sources and our checks, not from a person assigned to your team.</span></li><li><b>Investment advice</b><span>Industry impact summarizes the sources. It does not name securities or predict prices.</span></li></ul></div>
+    </div>
+    <div class="bzask" id="bzAsk" role="tabpanel" aria-labelledby="bzTa"></div>
+   </div>
+  </div></section>
  </div>
  <div class="acct"><span>Already paying?</span><button class="btn sm" data-acct="restore">Restore a purchase</button><button class="btn sm" data-acct="manage">Manage or cancel</button></div>
  <div class="notes"><span><b>No ads</b> on any plan.</span><span><b>No betting</b> on wars.</span><span>Source counts, labels and corrections are <b>free</b> on every plan.</span></div>
@@ -3369,6 +3617,22 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="ibslot"><i class="ibbar"></i></div>
  </div>
  <div class="ibfd"><div class="ibpap" id="ibPap"><i class="ibcr"></i><div class="ibptx" id="ibTx"></div></div></div>
+</div></div>
+<div class="ov" id="ovDocs" role="dialog" aria-modal="true" aria-labelledby="fdH"><div class="fdbx">
+ <div class="fdbd">
+  <div class="fdtop"><div class="fdlbl"><b id="fdH">Crew documents</b><span>WWP FDF / LEGAL</span></div><div class="fdseg" role="group" aria-label="Language"><button type="button" data-fdl="en" aria-pressed="true">EN</button><button type="button" data-fdl="ko" aria-pressed="false" lang="ko">한국어</button></div><button type="button" class="x" data-x aria-label="Close">×</button></div>
+  <div class="fdbody">
+   <div class="fdstk" id="fdStk">
+    <div class="fdmech" aria-hidden="true"><i class="fdlev"></i></div>
+    <i class="fdrg r1" aria-hidden="true"><svg viewBox="0 0 14 38"><use href="#fdRing"/></svg></i><i class="fdrg r2" aria-hidden="true"><svg viewBox="0 0 14 38"><use href="#fdRing"/></svg></i><i class="fdrg r3" aria-hidden="true"><svg viewBox="0 0 14 38"><use href="#fdRing"/></svg></i>
+    <div class="fdpg" id="fdPg"><i class="fdcr"></i><i class="fdcu"></i><i class="fdtear" hidden></i><div class="fdrh" id="fdRh"></div><div class="fdtx" id="fdTx" aria-live="polite"></div><div class="fdft" id="fdFt"></div></div>
+   </div>
+   <div class="fdtabs" role="tablist" aria-label="Documents" aria-orientation="vertical"><button type="button" class="fdtab" role="tab" data-fd="terms" aria-selected="true">Terms</button><button type="button" class="fdtab" role="tab" data-fd="privacy" aria-selected="false" tabindex="-1">Privacy</button><button type="button" class="fdtab" role="tab" data-fd="refund" aria-selected="false" tabindex="-1">Refunds</button><button type="button" class="fdtab" role="tab" data-fd="deletion" aria-selected="false" tabindex="-1">Deletion</button></div>
+  </div>
+ </div>
+ <div class="fdnav"><button type="button" class="ibkey ibsq" data-fdpg="-1" aria-label="Previous page">‹</button><span class="num" id="fdPgN" aria-live="polite">Page 1 of 1</span><button type="button" class="ibkey ibsq" data-fdpg="1" aria-label="Next page">›</button></div>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fdChr" x1="0" x2="1"><stop offset="0" stop-color="#4f545c"/><stop offset=".3" stop-color="#f7f8f9"/><stop offset=".5" stop-color="#9aa0a8"/><stop offset=".72" stop-color="#e9ecef"/><stop offset="1" stop-color="#454950"/></linearGradient>
+  <g id="fdRing"><ellipse cx="7" cy="19" rx="4.4" ry="18" fill="none" stroke="#3b3e44" stroke-width="4.2"/><ellipse cx="7" cy="19" rx="4.4" ry="18" fill="none" stroke="url(#fdChr)" stroke-width="3.2"/><path d="M4.4 6.5Q5.6 2.4 7.6 1.6" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g></defs></svg>
 </div></div>
 <div class="ov" id="ovMethod" role="dialog" aria-labelledby="mtH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
  <h2 id="mtH">How we count and rank</h2><p>We stopped showing a 0 to 100 tension score: on 11 December every major country, and even the United Kingdom and Spain, sat at 100, so it told you nothing.</p>
@@ -3672,7 +3936,7 @@ $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  const t=e.target.closest('[data-topic]');if(t){topicT(t);return}
  const fq=e.target.closest('#fq button');if(fq){fqSet(fq);return}if(e.target.closest('#tmShare')){momOpen();return}
  const g=e.target.closest('.tg');if(g){const on=g.getAttribute('aria-checked')!=='true';g.setAttribute('aria-checked',on);if(g.hasAttribute('data-lamp')){$('#lpA').classList.toggle('on',on);$('#lpAt').textContent=on?'Alerts on':'Alerts off'}if(g.hasAttribute('data-quiet')){$('#lpQ').classList.toggle('on',on);$('#lpQt').textContent=on?'Quiet hours on':'Quiet hours off'}const m=on?g.dataset.on:g.dataset.off;if(m)toast(m,{ic:on?'ok':'info'});return}
- const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r,lk=()=>{if(d===30)lockT('30 days of history is part of Pro.');else toast('90 days of history is part of the Business plan.',{ic:'lock',link:['Business plan','pages.html#business/history'],ms:6500});shake(r)};if(d>maxDays()){lk();return}if(r.getAttribute('aria-pressed')==='true')return;
+ const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r,lk=()=>{if(d===30)lockT('30 days of history is part of Pro.');else toast('90 days of history is part of the Business plan.',{ic:'lock',link:['Business plan','#business-history'],ms:6500});shake(r)};if(d>maxDays()){lk();return}if(r.getAttribute('aria-pressed')==='true')return;
   const a=API();if(a&&a.history&&d&&!r.dataset.got){r.classList.add('busy');a.history(d).then(h=>{r.classList.remove('busy');if(!h.ok){if(h.code==='limit'||h.code==='auth'&&AU.user)lk();else toast(aErr(h),{ic:'info'});return}HIST=h.data;window.dispatchEvent(new CustomEvent('wwp-history',{detail:{days:d,data:h.data}}));r.dataset.got=1;r.click();delete r.dataset.got});return}
   $('#tm').style.setProperty('--i',r.dataset.n);$$('#tm button').forEach(b=>b.setAttribute('aria-pressed',b===r));if(!d)HIST=null;setRange(d);toast(d?`The globe now shows ${d} days: ${oldN()} older ${oldN()===1?'story':'stories'} came back.`:'Back to today: the globe shows the last 24 hours.',{ic:'ok'})}});
 const maxDays=()=>AU.tier==='business'?90:AU.plan?30:7;
@@ -3721,11 +3985,77 @@ $('.bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]');if(b){const k=b.dataset.acct;if(k==='restore')restore(b);else manage();return}
  if(e.target.closest('#passCta')){buyPass();return}
  const c=e.target.closest('#proCta');if(c&&AU.user){e.preventDefault();buy('pro')}});
+/* Business in the plans window (2026-12-14). The live app has no /business page and no inquiry endpoint, so the Business row opens in place:
+   what it includes, the price line, what is not offered, and a two-step inquiry. The live preview sends through WWP_API.bizInquiry once the
+   server has one; until then it opens an email to hello@ with the same text and says so plainly. The prototype only simulates the send */
+const isBz=h=>/^business(-[a-z]+)?$/.test(h||'');
+const BZ={on:false,t:'ask',from:'plans',s:1,v:{int:[]},st:'',miss:[],ref:'',at:0,go:0};
+const BZFR={plans:'',history:'You came here from 90 days of history.',places:'You came here from the place limit.'};
+const BZINT=[['place_alerts','Alerts for places'],['team_alerts','Alerts to a team'],['sector_analysis','Industry impact'],['checkin_broadcast','Check-ins and team notices'],['csv','CSV export'],['api','API']];
+const BZSZ=[['','Choose'],['1-2','1 or 2'],['3-10','3 to 10'],['11-50','11 to 50'],['51+','More than 50']];
+const BZMAIL='hello@wewantpeace.live';
+const bzMsg=()=>{const v=BZ.v;return['Work email: '+(v.em||''),'Name: '+(v.nm||''),'Company: '+(v.co||''),'Team size: '+(v.sz||''),'Interested in: '+(v.int||[]).map(k=>(BZINT.find(x=>x[0]===k)||[k,k])[1]).join(', '),'Came from: '+BZ.from,'',v.need||''].join('\n')};
+const bzWhen=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${fmtD(t)} at <span class="num">${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC</span>`};
+const bzDraw=anim=>{const el=$('#bzAsk'),v=BZ.v,a=API(),mail=!!a&&!a.bizInquiry,bad=k=>BZ.miss.includes(k)?' aria-invalid="true"':'',
+  hd=n=>`<div class="bzst"><h4>Ask about Business</h4><span>Step <span class="num">${n}</span> of <span class="num">2</span></span></div>`,ml=`<a href="mailto:${BZMAIL}">${BZMAIL}</a>`;
+ let h;
+ if(BZ.st==='sent')h=`<div class="bzok"><span class="bzlamp on"><i></i>SENT</span><h4>Thanks, we have it</h4><p>Reference <b class="num">${esc(BZ.ref)}</b>, ${bzWhen(BZ.at)}.</p><p>We reply by email to <b>${esc(v.em||'')}</b>. You can also write to ${ml}.</p>${a?'':'<p class="bzsm">Sample: the prototype does not send anything.</p>'}<div class="bzact"><button type="button" class="btn sm" data-bzagain>Send another</button></div></div>`;
+ else if(BZ.st==='mail')h=`<div class="bzok"><span class="bzlamp"><i></i>EMAIL</span><h4>Finish in your email app</h4><p>We opened an email to ${ml} with your message in it. Nothing is sent until you send that email.</p><p>If no email opened, write to ${BZMAIL} and paste your message.</p><div class="bzact"><button type="button" class="btn sm" data-bzcopy>Copy the message</button><button type="button" class="btn sm" data-bzagain>Back to the form</button></div></div>`;
+ else if(BZ.s!==2)h=`<form data-bz="1" novalidate>${hd(1)}${BZ.miss.includes('em')?'<p class="bzerr" role="alert">Fill in a work email.</p>':''}
+  <label class="bzf"><span>Work email<em>Required</em></span><input id="bzEm" type="email" name="em" inputmode="email" autocomplete="email" maxlength="256" spellcheck="false" required value="${esc(v.em||'')}"${bad('em')}></label>
+  <div class="bz2"><label class="bzf"><span>Your name</span><input id="bzNm" name="nm" autocomplete="name" maxlength="120" value="${esc(v.nm||'')}"></label><label class="bzf"><span>Company</span><input id="bzCo" name="co" autocomplete="organization" maxlength="160" value="${esc(v.co||'')}"></label></div>
+  <label class="bzf"><span>Team size</span><select id="bzSz" name="sz">${BZSZ.map(([k,t])=>`<option value="${k}"${(v.sz||'')===k?' selected':''}>${t}</option>`).join('')}</select></label>
+  <div class="bzact"><button class="btn solid sm" type="submit">Next</button></div></form>`;
+ else h=`<form data-bz="2" novalidate>${hd(2)}${BZ.st==='err'?`<p class="bzerr" role="alert">Couldn't send. Nothing was lost; try again, or write to ${ml}.</p>`:''}${BZ.miss.includes('need')?'<p class="bzerr" role="alert">Fill in what you need.</p>':''}
+  <fieldset class="bzint"><legend>Interested in</legend>${BZINT.map(([k,t])=>`<label class="ck"><input type="checkbox" name="int" value="${k}"${(v.int||[]).includes(k)?' checked':''}><span>${t}</span></label>`).join('')}</fieldset>
+  <label class="bzf"><span>What you need<em>Required</em></span><textarea id="bzNeed" name="need" maxlength="2000" required placeholder="For example: 40 staff travelling in East Africa, alerts to our security channel"${bad('need')}>${esc(v.need||'')}</textarea></label>
+  <div class="bzhp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="bzact"><button type="button" class="btn sm" data-bzback>Back</button><button class="btn solid sm" type="submit"${BZ.st==='sending'?' disabled':''}>${BZ.st==='sending'?'Sending':mail?'Write the email':'Send'}</button></div>
+  ${BZ.st==='sending'?'<span class="bzlamp tx"><i></i>TX</span>':''}</form>`;
+ el.innerHTML=h;
+ if(anim&&!RM){el.classList.remove('bzrd');void el.offsetWidth;el.classList.add('bzrd')}};
+$('#bzAsk').addEventListener('animationend',e=>{if(e.animationName==='bzRd')e.currentTarget.classList.remove('bzrd')});
+const bzTab=(t,quiet)=>{BZ.t=t;const P=$('#bzP');P.dataset.t=t;$$('#bzP [data-bzt]').forEach(x=>{const on=x.dataset.bzt===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});if(!quiet)ibSnd('key')};
+/* scroll the plans window while the row opens, so the new part ends on screen with the row's own button still in view */
+const bzScroll=()=>{const P=$('#bzP'),o=P.closest('.ovb'),r=$('#bzRow');if(!o)return;const ob=o.getBoundingClientRect(),y=o.scrollTop,xb=o.querySelector(':scope>.x'),clr=xb?xb.getBoundingClientRect().bottom-ob.top+6:56,top=Math.min(r.getBoundingClientRect().top,P.getBoundingClientRect().top)-ob.top+y-clr,
+  end=P.getBoundingClientRect().top-ob.top+y+P.scrollHeight+14,want=Math.max(y,Math.min(top,end-o.clientHeight));if(want<=y+2)return;
+ /* the window can only scroll as far as the row has grown, so follow it frame by frame instead of one smooth jump made before there is room */
+ if(RM){o.scrollTop=want;return}const t0=performance.now(),run=n=>{const k=Math.min(1,(n-t0)/480);o.scrollTop=y+(want-y)*(1-Math.pow(1-k,3));if(k<1&&BZ.on)requestAnimationFrame(run)};requestAnimationFrame(run)};
+const bzOpen=(from,tab)=>{const P=$('#bzP'),b=$('#bizCta');BZ.from=BZFR[from]!==undefined?from:'plans';$('#bzFrom').textContent=BZFR[BZ.from];bzTab(tab||(BZ.from==='plans'?'ask':'info'),true);bzDraw(false);
+ if(BZ.on){bzScroll();return}
+ BZ.on=true;clearTimeout(BZ.tm);P.hidden=false;P.inert=false;P.classList.remove('done');b.setAttribute('aria-expanded','true');b.textContent='Hide';P.style.height=RM?'':'0px';void P.offsetWidth;P.classList.add('open');if(!RM)P.style.height=P.scrollHeight+'px';ibSnd('detent');
+ if(!RM){const g=P.querySelector('.bzgrid');g.classList.remove('bzrd');void g.offsetWidth;g.classList.add('bzrd')}
+ BZ.tm=setTimeout(()=>{if(BZ.on){P.classList.add('done');P.style.height=''}},RM?0:440);if(RM)P.classList.add('done');requestAnimationFrame(bzScroll);
+ const a=API();if(a&&a.track)a.track('business_open',{from:BZ.from})};
+const bzClose=inst=>{if(!BZ.on)return;BZ.on=false;const P=$('#bzP'),b=$('#bizCta');clearTimeout(BZ.tm);b.setAttribute('aria-expanded','false');b.textContent='Talk to us';if(!inst&&!RM){P.style.height=P.offsetHeight+'px';void P.offsetWidth}P.classList.remove('open','done');P.style.height=inst||RM?'':'0px';P.inert=true;
+ if(BZ.st==='sent'||BZ.st==='mail'){BZ.st='';BZ.s=1}
+ if(inst||RM)P.hidden=true;else{ibSnd('detent');BZ.tm=setTimeout(()=>{if(!BZ.on)P.hidden=true},440)}};
+$('.bzgrid').addEventListener('animationend',e=>{if(e.animationName==='bzRd'&&e.target===e.currentTarget)e.currentTarget.classList.remove('bzrd')});
+const bzRead=f=>{const fd=new FormData(f);for(const k of ['em','nm','co','sz','need'])if(fd.has(k))BZ.v[k]=String(fd.get(k)).trim();if(f.dataset.bz==='2')BZ.v.int=fd.getAll('int').map(String);return fd};
+$('#bzP').addEventListener('click',e=>{const t=e.target;
+ const tb=t.closest('[data-bzt]');if(tb){if(BZ.t!==tb.dataset.bzt){bzTab(tb.dataset.bzt);const pn=$(tb.dataset.bzt==='ask'?'#bzAsk':'#bzInfo');if(!RM){pn.classList.remove('bzrd');void pn.offsetWidth;pn.classList.add('bzrd')}}return}
+ if(t.closest('[data-bzback]')){bzRead(t.closest('form'));BZ.s=1;BZ.miss=[];BZ.st='';ibSnd('key');bzDraw(true);$('#bzEm').focus();return}
+ if(t.closest('[data-bzagain]')){const keep=BZ.st==='mail';BZ.st='';BZ.miss=[];if(!keep)BZ.v={em:BZ.v.em,nm:BZ.v.nm,co:BZ.v.co,sz:BZ.v.sz,int:[]};BZ.s=keep?2:1;ibSnd('key');bzDraw(true);const f=$(keep?'#bzNeed':'#bzEm');if(f)f.focus();return}
+ const cp=t.closest('[data-bzcopy]');if(cp){const ok=()=>{cp.textContent='Copied';setTimeout(()=>{cp.textContent='Copy the message'},1800)};try{navigator.clipboard.writeText(bzMsg()).then(ok,()=>{cp.textContent='Copy failed'})}catch(x){cp.textContent='Copy failed'}return}});
+$('#bzP').addEventListener('keydown',e=>{const tb=e.target.closest('[data-bzt]');if(tb&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const n=tb.dataset.bzt==='ask'?'info':'ask';bzTab(n);$(`#bzP [data-bzt="${n}"]`).focus()}});
+$('#bzP').addEventListener('submit',e=>{const f=e.target.closest('form[data-bz]');if(!f)return;e.preventDefault();const fd=bzRead(f),a=API();
+ if(f.dataset.bz==='1'){BZ.miss=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(BZ.v.em||'')?[]:['em'];if(BZ.miss.length){bzDraw(false);const x=$('#bzEm');x.focus();x.select();return}
+  BZ.s=2;BZ.st='';ibSnd('key');bzDraw(true);if(!BZ.go){BZ.go=1;if(a&&a.track)a.track('business_form_start',{from:BZ.from})}const c=$('#bzP input[name=int]');if(c)c.focus();return}
+ BZ.miss=BZ.v.need?[]:['need'];if(BZ.miss.length){bzDraw(false);$('#bzNeed').focus();return}
+ if(String(fd.get('website')||'')){BZ.st='sent';BZ.ref='BIZ-'+Date.now().toString(36).slice(-6).toUpperCase();BZ.at=Date.now();bzDraw(true);return}
+ if(a&&!a.bizInquiry){if(a.track)a.track('business_inquiry',{from:BZ.from,via:'email'});BZ.st='mail';ibSnd('pushbtn');bzDraw(true);
+  location.href=`mailto:${BZMAIL}?subject=${encodeURIComponent('Business plan'+(BZ.v.co?': '+BZ.v.co:''))}&body=${encodeURIComponent(bzMsg())}`;return}
+ BZ.st='sending';ibSnd('pushbtn');bzDraw(false);
+ const body={email:BZ.v.em,name:BZ.v.nm||'',company:BZ.v.co||'',team_size:BZ.v.sz||'',interests:BZ.v.int||[],message:BZ.v.need,source:BZ.from};
+ (a?a.bizInquiry(body):new Promise(r=>setTimeout(()=>r({ok:true,data:{ref:'BIZ-'+new Date().toISOString().slice(5,10).replace('-','')+'-'+String(Math.floor(Math.random()*9000)+1000)}}),1100))).then(r=>{
+  if(!r||!r.ok){BZ.st='err';bzDraw(false);return}
+  BZ.st='sent';BZ.ref=(r.data&&r.data.ref)||'';BZ.at=Date.now();ibSnd('toggle_on');bzDraw(true);if(a&&a.track)a.track('business_inquiry',{from:BZ.from,via:'form'});const g=$('#bzP [data-bzagain]');if(g)g.focus()},()=>{BZ.st='err';bzDraw(false)})});
+$('#bizCta').addEventListener('click',()=>{if(BZ.on)bzClose();else bzOpen('plans','ask')});
 /* which key is lit */
 let view='window',paperOn=false;
-const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
+const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'||isBz(h)?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
-const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='inbox');if(window.__ib)h==='inbox'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='inbox');if(window.__ib)h==='inbox'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
 const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
@@ -4009,7 +4339,7 @@ const aErr=r=>r&&AERR[r.code]!=null?AERR[r.code]:AERR.server;
 const applySess=d=>{AU.sess=d;AU.need=!!(d.user&&d.needsProfile);AU.user=d.user&&!d.needsProfile?{email:d.user.email||d.user.nickname||'',nick:d.user.nickname}:null;AU.plan=d.plan||null;AU.tier=d.tier||(d.plan?'pro':'free');AU.pass=d.pass?1:0;AU.cycle=d.cycle||'m';AU.cancel=d.ends&&!d.pass?1:0;AU.mkt=!!d.marketing;AU.mk_email=d.marketing?(Date.parse(d.marketingAt||'')||AU.mk_email||Date.now()):0;AU.store={google:'play',apple:'apple'}[d.store]||null;AU.renew=d.renews||d.ends?fmtD(d.renews||d.ends):null;AU.prov={google:'Google',apple:'Apple',kakao:'Kakao',toss:'Toss'}[d.user&&d.user.provider]||null;if(AU.user)fol=d.follows.slice();planUI();markSigned();drawFollow()};
 /* #settings and #paid are screens of the same account tablet; #account goes back to its first screen */
 const ACH=/^(signup|login|account|settings|paid)$/;
-const acGo=h=>{tabMode('auth');authStart(h==='settings'||h==='paid'?'account':h);if(!AU.user||AU.mode!=='account')return;const w=h==='settings'?'set':h==='paid'?'paid':0;if(AU.step!==w&&(AU.step===0||AU.step==='set'||AU.step==='mkt'||AU.step==='paid'||w!==0)){AU.step=w;AU.sp=0;drawAuth()}};
+const acGo=h=>{const up=!!$('#tab.on');tabMode('auth');authStart(h==='settings'||h==='paid'?'account':h);if(!AU.user||AU.mode!=='account')return;const w=h==='settings'?'set':h==='paid'?'paid':0;if(AU.step!==w&&(AU.step===0||AU.step==='set'||AU.step==='mkt'||AU.step==='paid'||w!==0)){if(w==='paid'){AU.stNew=1;AU.stD=RM?0:up?260:1150}AU.step=w;AU.sp=0;drawAuth()}};
 const afterSign=d=>{applySess(d);if(d.needsProfile){AU.mode='signup';AU.step=1}else{AU.mode='login';AU.step='done'}drawAuth()};
 const stg=()=>$('#tStage');
 const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU.user&&m!=='account'&&AU.step===0)m='account';if(AU.mode!==m||AU.step==='done'||(m==='account'&&AU.step==='gone'&&AU.user)){AU.mode=m;AU.step=0}drawAuth()};
@@ -4021,7 +4351,7 @@ const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>36
  else if(!a)drawFrs([['News feeds',3,1840],['Telegram channels',1,912],['GDELT Project',12,2210],['ReliefWeb',37,64],['USGS earthquakes',9,41],['NASA FIRMS fires',118,3020],['Travel advisories',290,6],['UCDP',1080,0]])}
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account
    (Google Play and App Store ask that deletion be easy to find in the app, say what is kept, and say a store subscription keeps billing until it is cancelled there) */
-const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',set:'Settings',mkt:'Settings',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
+const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',set:'Settings',mkt:'Settings',paid:'Payment received',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
 const PNM={pro:'Pro'},STO={play:['Google Play','Google Play','https://play.google.com/store/account/subscriptions'],apple:['the App Store','App Store','https://apps.apple.com/account/subscriptions']};
 const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const acRen=()=>AU.renew||fmtD(Date.now()+32*864e5);
@@ -4043,7 +4373,18 @@ const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
  if(st===0||st==='set'||st==='mkt'||st==='paid')return`<div class="tid"><span class="av" aria-hidden="true">${esc((u.nick||em||'Y')[0].toUpperCase())}</span><b>${esc(u.nick||'Your account')}</b><span>${esc(em)}</span></div><div class="tpl"><b>${AU.tier==='business'?'Business plan':AU.pass?'Travel pass':AU.plan?'Pro plan':'Free plan'}</b><ul>${PERK[AU.tier==='business'?'business':AU.plan?'pro':'free'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  if(st==='gone')return`<b>Changed your mind later?</b>You can make a new account with the same email at any time.`;
  return`<b>Other ways</b><ul><li><a href="#console">Turn alerts off</a> and keep the account</li><li><a href="pages.html#deletion" target="_blank" rel="noopener">Ask us by email</a> to delete it</li></ul>`};
+/* the received stamp: double rule, the words and the date band, in violet-blue ink. The noise mask leaves the small gaps a rubber stamp leaves */
+const stampSVG=dt=>`<svg viewBox="0 0 150 84"><defs><filter id="stInk" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="i"/><feTurbulence type="turbulence" baseFrequency=".05" numOctaves="1" seed="4" result="w"/><feDisplacementMap in="i" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#stInk)" fill="none" stroke="#3b3f9c"><rect x="3" y="3" width="144" height="78" rx="7" stroke-width="3.2"/><rect x="8.5" y="8.5" width="133" height="67" rx="3.5" stroke-width="1.3"/><g fill="#3b3f9c" stroke="none" text-anchor="middle" style="font-family:var(--ui)"><text x="75" y="22.5" font-size="10" font-weight="700" textLength="74" lengthAdjust="spacing">PAYMENT</text><text x="75" y="45" font-size="22" font-weight="800" textLength="118" lengthAdjust="spacingAndGlyphs">RECEIVED</text><text x="75" y="64.5" font-size="11.5" font-weight="700" textLength="96" lengthAdjust="spacing">${dt}</text></g><path d="M15 51.5H135M15 69H135" stroke-width="1.3"/></g></svg>`;
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
+ if(st==='paid'&&p){const ps=!!AU.pass,cy=AU.cycle,life=!ps&&cy==='l',amt=ps?PRC.pass.m:PRC.pro[cy]||PRC.pro.m,now=Date.now(),dt=fmtD(now),d=AU.stD||0,nw=AU.stNew;
+  /* the dates on the receipt count from the day it was paid: a month or a year on, or 30 days for the pass. The account screen then shows the same date */
+  const pd=new Date(now),Y=pd.getUTCFullYear(),M=pd.getUTCMonth(),dd=pd.getUTCDate(),add=(y,m)=>fmtD(Date.UTC(y,m,Math.min(dd,new Date(Date.UTC(y,m+1,0)).getUTCDate()))),
+   nx=nw||!AU.renew?(ps?fmtD(now+30*864e5):cy==='y'?add(Y+1,M):add(Y,M+1)):AU.renew;if(nw&&!life)AU.renew=nx;
+  const rows=[['Plan',ps?'Travel pass (30 days)':'Pro, '+({y:'yearly',l:'for life'}[cy]||'monthly')],[ps?'Ends':life?'Renews':'Next charge',life?'Never':`<span class="num">${nx}</span>`],['Paid with',so?so[1]:'Card (Dodo Payments)']];
+  if(!API())rows.push(['Receipt','<span class="num">WWP-7Q2K-31</span> (sample)']);
+  if(nw){AU.stNew=0;setTimeout(()=>ibSnd('thunk'),d+170)}
+  const sub=ps?`Pro is on until ${nx}: 10 places, 50 alerts a day and trip dates.`:`Pro is on${life?' for life':''}: 10 places, 50 alerts a day and 30 days of history.`;
+  return`<h3>Payment received</h3><p class="pdsub">${sub}</p><div class="pdr${nw?' hit':''}"${nw?` style="animation-delay:${d+170}ms"`:''}><div class="pdrh"><b>WeWantPeace</b><span>RECEIPT</span></div><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="pdrt"><span>Total paid, USD</span><b>$${amt}</b><span class="num">${dt}</span></div><div class="stmp${nw?' go':''}"${nw?` style="animation-delay:${d}ms"`:''} aria-hidden="true">${stampSVG(dt.toUpperCase())}</div></div><div class="tact"><a class="tbtn sm" href="#account">Your account</a><a class="tbtn sm solid" href="#console">Open the console</a></div><p class="legal">${so?so[1]+' emails the receipt to your '+(AU.store==='play'?'Google':'Apple')+' account.':'Dodo Payments emails the receipt to '+em+'.'} ${ps?'The pass ends by itself; there is nothing to cancel.':life?'There is nothing to renew.':'Cancel any time '+(so?'in '+so[1]:'in Settings')+'.'}</p>`}
  if(st==='del1'){
   const sub=p&&so?`<div class="dsub warn"><span><b>Cancel ${pn} in ${so[0]} first</b>Deleting your account doesn't stop ${so[0]} from billing you. It renews on ${ren}.</span><a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Open ${so[1]}</a></div>`
    :p&&!AU.cancel?`<div class="dsub"><span><b>Your ${pn} plan ends with your account</b>We cancel it for you, so the ${ren} renewal isn't charged. Paid in the last 7 days? You can still ask for a refund. <a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a></span></div>`
@@ -4071,7 +4412,7 @@ const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
  const ac0=ac&&(st===0||st==='set'||st==='mkt'||st==='paid');const ts=$('#tSteps');ts.hidden=ac0;ts.innerHTML=L.map((n,k)=>`<li class="${st==='done'||st==='gone'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
- const tf=$('#tFree');tf.className='tfree'+(ac0?' acs':'');wA.classList.toggle('sset',ac&&(st==='set'||st==='mkt'));tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
+ const tf=$('#tFree');tf.className='tfree'+(ac0?' acs':'');wA.classList.toggle('sset',ac&&(st==='set'||st==='mkt'));wA.classList.toggle('spaid',ac&&st==='paid');tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
  let h='';
  if(ac)h=acMain(st);
  else if(st===0)h=`<h3>${m==='signup'?'Create your free account':'Welcome back'}</h3><p>${m==='signup'?'Today\'s brief, every source, 2 places and 5 alerts a day, free. No card.':'Log in to get your places and alerts back.'}</p><div class="sso"><button class="tbtn" data-sso="Apple">Continue with Apple</button><button class="tbtn" data-sso="Google">Continue with Google</button></div><div class="or">or with email</div><form class="fld2" id="tForm" novalidate><div class="fi"><label for="tEmail">Email</label><input id="tEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" spellcheck="false" value="${esc(AU.email)}"></div><div class="fi"><label for="tPw">Password${m==='signup'?'<small>8 or more characters</small>':''}</label><span class="pw"><input id="tPw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" spellcheck="false"><button type="button" class="pwv" data-pwv aria-pressed="false" aria-label="Show password">Show</button></span></div><button class="tbtn solid" type="submit">${m==='signup'?'Create account':'Log in'}</button></form><div class="err" id="tErr" role="alert"></div><div class="tfoot">${m==='signup'?'<span>Already have an account? <a href="#login">Log in</a></span>':'<span>New here? <a href="#signup">Create an account</a></span><button type="button" class="tlink" data-forgot>Forgot your password?</button>'}</div>${m==='signup'?'<p class="legal">Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.</p>':''}`;
@@ -4848,7 +5189,7 @@ const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.
 const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;if(PLC[cc]){const p=PLC[cc];if(!a.pricing)return;if(add)a.pricing.addPlace({geonameid:p.gid,radius_km:p.r,starts_on:p.s,ends_on:p.e}).then(r=>{if(r&&r.ok)p.aid=r.data&&r.data.id});else if(p.aid)a.pricing.removePlace(p.aid);return}(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());
  if(r.code==='limit'){limitSay();return}toast(`Could not ${add?'follow':'unfollow'} ${pNm(cc)}. ${aErr(r)}`,{ic:'info'})})};
 /* the place limit says what the next step is: Pro for Free, the Business plan for Pro */
-const limitSay=()=>AU.plan?toast('Pro follows 10 places. Unfollow one, or ask about the Business plan for teams.',{ic:'lock',link:['Business plan','pages.html#business/places'],ms:7000}):toast('Free follows 2 places. Unfollow one, or follow 10 with Pro.',{ic:'lock',link:['See plans','#plans'],ms:7000});
+const limitSay=()=>AU.plan?toast('Pro follows 10 places. Unfollow one, or ask about the Business plan for teams.',{ic:'lock',link:['Business plan','#business-places'],ms:7000}):toast('Free follows 2 places. Unfollow one, or follow 10 with Pro.',{ic:'lock',link:['See plans','#plans'],ms:7000});
 const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
  if(nAct()>=lim){shake(from);limitSay();return}
  fol.push(cc);fNew=cc;drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
@@ -5172,6 +5513,109 @@ $('#ovInbox').addEventListener('click',e=>{const t=e.target;
 addEventListener('resize',()=>{if(IB.on&&IB.L)requestAnimationFrame(ibPages)});
 window.__ib={open:ibOpen,off:()=>{IB.on=false}};if(location.hash==='#inbox')requestAnimationFrame(ibOpen);
 addEventListener('keydown',e=>{if(!IB.on||e.target.closest('input,textarea'))return;if(e.key==='PageDown'||e.key==='ArrowRight'&&!e.target.closest('.ibact,.ibuse')){ibGo(1);e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowLeft'&&!e.target.closest('.ibact,.ibuse')){ibGo(-1);e.preventDefault()}});
+/* CREW DOCUMENTS: Terms, Privacy, Refunds and Deletion open as the ring binder over whatever you were doing (a half-filled signup form keeps its
+   answers). The text is the same blob pages.html renders (scripts/sync_v2.py checks the two are identical). Without script, the links still
+   go to pages.html. Pages flip up over the rings by the bottom edge, with the same hand and fold as the board (NHF, NHK, npFold, npHandShow) */
+const LEGAL=/*LEGAL*/{"TERMS_KO":[{"title":"제1조 (목적)","content":"이 약관은 도핑연구소(이하 \"회사\")가 제공하는 wewantpeace 서비스의 이용조건 및 절차, 회사와 이용자의 권리·의무 및 책임사항을 규정함을 목적으로 합니다."},{"title":"제2조 (정의)","content":"① \"서비스\"란 회사가 제공하는 세계정세 알림·지도·커뮤니티 플랫폼(wewantpeace)을 말합니다.\n② \"회원\"이란 본 약관에 동의하고 서비스를 이용하는 자를 말합니다.\n③ \"Pro 회원\"이란 유료 구독을 통해 추가 기능을 이용하는 회원을 말합니다.\n④ \"콘텐츠\"란 회원이 서비스 내에서 작성·게시한 게시물, 댓글 등을 말합니다."},{"title":"제3조 (서비스 제공 및 변경)","content":"① 회사는 연중무휴 24시간 서비스를 제공합니다.\n② 회사는 서비스 내용을 변경할 경우 최소 7일 전에 공지합니다.\n③ 정기점검 등 기술상 이유로 서비스가 일시 중단될 수 있습니다."},{"title":"제4조 (이용계약 체결)","content":"① 서비스 이용은 만 14세 이상만 가능합니다.\n② 이용자는 회원가입 시 본 약관 및 개인정보처리방침에 동의해야 합니다.\n③ 허위 정보 제공 시 이용이 제한될 수 있습니다.\n④ 회원은 언제든 서비스 내 설정에서 회원 탈퇴를 할 수 있습니다."},{"title":"제5조 (회원 의무 및 금지행위)","content":"① 회원 인증은 Firebase Authentication(Google 소셜 로그인 포함)을 통해 이루어집니다.\n② 회원은 다음 행위를 해서는 안 됩니다:\n  1) 타인의 계정 도용 또는 허위 정보 등록\n  2) 허위 뉴스, 선동적 콘텐츠 게시\n  3) 스팸, 광고성 게시물 반복 게시\n  4) 저작권 침해 콘텐츠 게시\n  5) 혐오 발언, 명예훼손 발언\n  6) 서비스 해킹 또는 비정상적 접근 시도\n  7) 다중 계정 생성 및 어뷰징"},{"title":"제6조 (서비스 제공자 의무)","content":"① 회사는 안정적인 서비스 제공을 위해 최선을 다합니다.\n② 회사는 이용자의 개인정보를 개인정보처리방침에 따라 보호합니다.\n③ 회원의 불만·피해 구제에 최선을 다합니다."},{"title":"제7조 (유료서비스 및 결제)","content":"① Pro 구독: 월 $6.99 / 연 $62.99 / 평생 $149.99\n   여행 패스: 1회 $5.99, 30일 동안 Pro 기능 이용, 자동 갱신 없음, 웹 결제만 (USD, 부가세 별도)\n   업무용(Business): 문의 후 별도 계약으로 정함\n② 결제는 Google Play, Apple App Store 인앱결제(IAP) 또는 웹 결제(DodoPayments)로 처리됩니다.\n③ 구독 취소는 각 스토어(Google Play/App Store)에서 직접 진행하며, 취소 시 현재 기간 만료까지 서비스 이용 가능합니다.\n④ 평생(Lifetime) 결제는 일회성이며, 취소 및 환불 정책은 별도 안내를 따릅니다.\n⑤ 결제 관련 문의: {{CONTACT}}"},{"title":"제8조 (책임제한)","content":"① 천재지변, 불가항력에 의한 서비스 장애는 회사 책임에서 제외됩니다.\n② Firebase, Google Play, Apple App Store 등 제3자 서비스 장애는 회사 책임에서 제외됩니다.\n③ 이용자 귀책으로 발생한 손해는 회사가 책임지지 않습니다."},{"title":"제9조 (분쟁해결)","content":"서비스 이용 관련 분쟁은 한국소비자원 또는 전자거래분쟁조정위원회를 통해 해결할 수 있습니다."},{"title":"제10조 (준거법 및 관할)","content":"본 약관은 대한민국 법률을 준거법으로 하며, 분쟁 시 서울중앙지방법원을 전속 관할로 합니다."},{"title":"제11조 (회원 탈퇴 및 계정 삭제)","content":"① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 구독 중인 유료서비스(Pro)는 Google Play 또는 App Store에서 별도로 취소해야 합니다. 탈퇴만으로는 구독이 자동 해지되지 않습니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다."},{"title":"제12조 (미성년자 보호)","content":"① 만 14세 미만의 아동은 본 서비스에 가입할 수 없습니다.\n② 회원가입 시 생년도를 확인하여 만 14세 미만인 경우 가입이 거부됩니다.\n③ 만 14세 미만 아동의 개인정보가 수집된 사실을 인지한 경우, 해당 정보를 즉시 삭제합니다."}],"TERMS_EN":[{"title":"Article 1 (Purpose)","content":"These Terms govern the conditions, procedures, rights, obligations, and responsibilities between Dopinglab (\"Company\") and users of the wewantpeace service."},{"title":"Article 2 (Definitions)","content":"① \"Service\" means the global situation alert, map, and community platform (wewantpeace) provided by the Company.\n② \"Member\" means a person who agrees to these Terms and uses the Service.\n③ \"Pro Member\" means a member using additional features through a paid subscription.\n④ \"Content\" means posts, comments, and other material created by members within the Service."},{"title":"Article 3 (Service Provision and Changes)","content":"① The Company provides the Service 24 hours a day, 365 days a year.\n② The Company will notify users at least 7 days in advance of any changes to the Service.\n③ The Service may be temporarily suspended for technical reasons such as scheduled maintenance."},{"title":"Article 4 (Service Agreement)","content":"① The Service is available only to users aged 14 and above.\n② Users must agree to these Terms and the Privacy Policy when registering.\n③ Providing false information may result in restricted access.\n④ Members may withdraw from the Service at any time through the Settings menu."},{"title":"Article 5 (Member Obligations and Prohibited Conduct)","content":"① Member authentication is performed through Firebase Authentication (including Google social login).\n② Members must not:\n  1) Steal another person's account or register false information\n  2) Post fake news or inflammatory content\n  3) Repeatedly post spam or promotional material\n  4) Post content that infringes copyright\n  5) Make hateful or defamatory statements\n  6) Attempt to hack or access the Service abnormally\n  7) Create multiple accounts or engage in abusive behavior"},{"title":"Article 6 (Company Obligations)","content":"① The Company will make best efforts to provide a stable Service.\n② The Company will protect user personal information in accordance with the Privacy Policy.\n③ The Company will make best efforts to handle member complaints and remedy damages."},{"title":"Article 7 (Paid Services and Payment)","content":"① Pro subscription: $6.99/month / $62.99/year / $149.99 lifetime\n   Travel pass: $5.99 once, Pro features for 30 days, no automatic renewal, web payment only (USD, tax not included)\n   Business: set by a separate agreement after an inquiry\n② Payment is processed via Google Play, Apple App Store in-app purchase (IAP), or web payment (DodoPayments).\n③ Cancellation must be done through the respective store (Google Play/App Store). Upon cancellation, the Service remains accessible until the end of the current billing period.\n④ Lifetime purchases are one-time payments; cancellation and refund policies are subject to separate terms.\n⑤ Payment inquiries: {{CONTACT}}"},{"title":"Article 8 (Limitation of Liability)","content":"① Service disruptions caused by natural disasters or force majeure are excluded from Company liability.\n② Service disruptions of third-party services such as Firebase, Google Play, or Apple App Store are excluded from Company liability.\n③ The Company is not liable for damages caused by the user's own actions."},{"title":"Article 9 (Dispute Resolution)","content":"Disputes arising from use of the Service may be resolved through the Korea Consumer Agency or the Electronic Commerce Dispute Mediation Committee."},{"title":"Article 10 (Governing Law and Jurisdiction)","content":"These Terms are governed by the laws of the Republic of Korea. Disputes shall be subject to the exclusive jurisdiction of the Seoul Central District Court."},{"title":"Article 11 (Account Deletion and Withdrawal)","content":"① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ Active paid subscriptions (Pro) must be canceled separately through Google Play or App Store. Account deletion alone does not cancel subscriptions.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible."},{"title":"Article 12 (Protection of Minors)","content":"① Children under the age of 14 may not register for this Service.\n② Birth year is verified during registration, and registration is denied for users under 14.\n③ If we become aware that personal information of a child under 14 has been collected, it will be deleted immediately."}],"PRIVACY_KO":[{"title":"1. 수집하는 개인정보 항목","content":"[필수] 이메일 주소 (Google 로그인 시 자동 수집), 닉네임, 생년도, 소셜로그인 식별자(Google UID 등)\n[선택] 프로필 사진, 자기소개(bio)\n[자동] IP주소, 접속 로그, 쿠키, 서비스 이용 기록"},{"title":"2. 수집 목적 및 이용 목적","content":"• 회원 가입 및 관리\n• 서비스 제공 및 개인화\n• 유료 서비스 결제 처리\n• 불법 이용 방지 및 보안\n• 서비스 개선을 위한 통계 분석"},{"title":"3. 보유 및 이용 기간","content":"• 회원 탈퇴 시 즉시 파기 (닉네임 및 이메일 익명 처리)\n• 회원 탈퇴 방법: 설정 > 계정 > 회원 탈퇴 버튼 클릭\n• 단, 관련 법령에 따라 보관:\n  - 계약/청약 철회 기록: 5년 (전자상거래법)\n  - 소비자 불만 처리: 3년 (전자상거래법)\n  - 부정 이용 방지: 1년"},{"title":"4. 개인정보 제3자 제공","content":"• Firebase (Google Inc.): 인증 서비스 제공 목적\n• Google Play / Apple App Store: 인앱결제(IAP) 처리 목적\n• 법령에 따른 수사기관 요청 시 제공 가능"},{"title":"5. 개인정보 처리 위탁","content":"• 클라우드 인프라: Railway (서버 운영)\n• 위탁 업무 외 개인정보 처리 금지 계약 체결"},{"title":"6. 이용자 권리 행사 방법","content":"이용자는 언제든지 다음 권리를 행사할 수 있습니다:\n• 개인정보 열람, 정정, 삭제 요청\n• 개인정보 처리 정지 요청\n• 데이터 삭제 요청 방법:\n  1) 앱 내 설정 > 계정 > 회원 탈퇴\n  2) 이메일 요청: {{CONTACT}}\n• 요청 처리: 14일 이내"},{"title":"7. 자동 수집 장치 (쿠키)","content":"• 세션 관리 및 서비스 이용 분석에 쿠키 사용\n• 브라우저 설정으로 쿠키 거부 가능 (일부 서비스 제한 가능)"},{"title":"8. 개인정보 안전성 확보 조치","content":"• 개인정보 전송 시 HTTPS(TLS) 암호화\n• 접근 권한 최소화 (역할 기반 접근 제어)\n• 비밀번호 해시화 저장\n• 정기적 보안 점검"},{"title":"9. 개인정보 보호책임자","content":"운영사: 도핑연구소\n서비스명: wewantpeace\n이메일: {{CONTACT}}"},{"title":"10. 고지의 의무","content":"이 개인정보처리방침은 변경될 경우 서비스 내 공지사항 또는 이메일을 통해 사전 고지합니다."},{"title":"11. 아동 보호","content":"① 만 14세 미만 아동의 개인정보는 수집하지 않습니다.\n② 회원가입 시 생년도를 확인하여 만 14세 미만인 경우 가입을 제한합니다.\n③ 만 14세 미만 아동의 개인정보가 수집된 사실을 인지한 경우, 해당 정보를 즉시 삭제하고 해당 계정을 비활성화합니다."},{"title":"12. 개인정보의 해외 이전","content":"서비스 제공을 위해 다음과 같이 개인정보가 해외로 이전될 수 있습니다:\n• Firebase Authentication (Google LLC, 미국): 회원 인증 및 관리\n• Google Play (Google LLC, 미국): 인앱결제 처리 및 구독 관리\n• 이전되는 항목: Firebase UID, 이메일 주소, 결제 정보\n• 이전 방법: 네트워크를 통한 전송\n• 해당 업체의 개인정보보호 정책에 따라 보호됩니다."},{"title":"13. 비회원 주간 브리프 구독","content":"회원 가입 없이 나라별 주간 브리프를 구독하는 경우:\n• 수집 항목: 이메일 주소, 선택한 나라(최대 3개), 언어, 동의 시각, 유입 경로(예: threads)\n• 목적: 선택한 나라의 주간 브리프 발송\n• 근거: 구독 신청 시 받은 동의. 확인 메일의 링크를 눌러야 발송이 시작됩니다(이중 확인)\n• 보유 기간: 수신거부 시 발송 대상에서 즉시 제외, 수신거부 후 30일 안에 이메일 삭제\n• 발송 위탁: Resend (미국), 이메일 발송 목적으로만 이메일 주소가 전달됩니다\n• 수신거부: 모든 메일 하단의 수신거부 링크 또는 {{CONTACT}}\n• EU·영국 거주자는 열람·정정·삭제·처리 제한·이동권과 동의 철회권을 가지며, 거주국 감독기관에 민원을 제기할 수 있습니다."}],"PRIVACY_EN":[{"title":"1. Personal Information Collected","content":"[Required] Email address (automatically collected via Google login), nickname, birth year, social login identifier (Google UID, etc.)\n[Optional] Profile photo, bio\n[Automatic] IP address, access logs, cookies, service usage records"},{"title":"2. Purpose of Collection and Use","content":"• Membership registration and management\n• Service provision and personalization\n• Payment processing for paid services\n• Prevention of illegal use and security\n• Statistical analysis for service improvement"},{"title":"3. Retention and Use Period","content":"• Immediately destroyed upon membership withdrawal (nickname and email anonymized)\n• How to withdraw: Settings > Account > Delete Account\n• Retained as required by law:\n  - Contract/subscription withdrawal records: 5 years (E-Commerce Act)\n  - Consumer complaint handling: 3 years (E-Commerce Act)\n  - Abuse prevention: 1 year"},{"title":"4. Third-Party Provision of Personal Information","content":"• Firebase (Google Inc.): for authentication services\n• Google Play / Apple App Store: for in-app purchase (IAP) processing\n• May be provided to law enforcement agencies upon lawful request"},{"title":"5. Entrustment of Personal Information Processing","content":"• Cloud infrastructure: Railway (server operation)\n• Contracts in place prohibiting processing beyond the entrusted work"},{"title":"6. How to Exercise User Rights","content":"Users may exercise the following rights at any time:\n• Request access, correction, or deletion of personal information\n• Request suspension of personal information processing\n• How to request data deletion:\n  1) In-app: Settings > Account > Delete Account\n  2) Email: {{CONTACT}}\n• Requests handled within 14 days"},{"title":"7. Automated Collection Devices (Cookies)","content":"• Cookies are used for session management and service usage analysis\n• Cookies can be refused via browser settings (some services may be limited)"},{"title":"8. Security Measures","content":"• HTTPS (TLS) encryption for data transmission\n• Minimum access privileges (role-based access control)\n• Hashed password storage\n• Regular security audits"},{"title":"9. Privacy Officer","content":"Operator: Dopinglab (registered in Korea as 도핑연구소)\nService: wewantpeace\nEmail: {{CONTACT}}"},{"title":"10. Notification of Changes","content":"If this Privacy Policy is updated, users will be notified via in-service announcements or email in advance."},{"title":"11. Protection of Children","content":"① We do not collect personal information from children under the age of 14.\n② Birth year is verified during registration, and registration is denied for users under 14.\n③ If we become aware that personal information of a child under 14 has been collected, the information will be immediately deleted and the account deactivated."},{"title":"12. International Transfer of Personal Information","content":"Personal information may be transferred overseas to provide the Service:\n• Firebase Authentication (Google LLC, USA): member authentication and management\n• Google Play (Google LLC, USA): in-app purchase processing and subscription management\n• Items transferred: Firebase UID, email address, payment information\n• Transfer method: transmission via network\n• Protected under each provider's privacy policies."},{"title":"13. Weekly Brief Subscription (No Account)","content":"If you subscribe to a country brief without creating an account:\n• Data collected: email address, chosen countries (up to 3), language, time of consent, referral source (for example, threads)\n• Purpose: sending the weekly brief for the countries you chose\n• Legal basis: your consent when subscribing. Nothing is sent until you click the link in the confirmation email (double opt-in)\n• Retention: removed from sending immediately when you unsubscribe; the email address is deleted within 30 days of unsubscribing\n• Processor: Resend (USA), which receives your email address only to deliver the brief\n• Unsubscribe: the link at the bottom of every email, or {{CONTACT}}\n• If you live in the EU or UK, you have the right to access, correct, delete, restrict and port your data, to withdraw consent at any time, and to complain to your local data protection authority."}],"REFUND_KO":[{"title":"1. 환불 정책 개요","content":"wewantpeace는 구독 기반 SaaS 서비스입니다. 본 환불 정책은 유료 결제(Pro 구독, 여행 패스)에 적용됩니다.\n무료(Free) 플랜은 결제가 없으므로 환불 대상이 아닙니다."},{"title":"2. 구독 취소","content":"① 회원은 언제든지 설정 > 구독 관리에서 구독을 취소할 수 있습니다.\n② 구독 취소 시 현재 결제 기간이 끝날 때까지 Pro 기능을 계속 이용할 수 있습니다.\n③ 결제 기간 만료 후 자동으로 무료 플랜으로 전환됩니다.\n④ 구독 취소는 즉시 처리되며, 다음 결제일부터 요금이 청구되지 않습니다."},{"title":"3. 환불 요청","content":"① 결제일로부터 7일 이내에 환불을 요청하면 전액 환불해 드립니다.\n② 7일 이후에는 환불이 제공되지 않으며, 구독 취소만 가능합니다.\n③ 환불 요청은 이메일({{CONTACT}})로 접수해 주세요.\n④ 환불 처리는 요청일로부터 영업일 기준 7일 이내에 완료됩니다."},{"title":"4. 환불 불가 사유","content":"다음의 경우 환불이 제공되지 않습니다:\n• 결제일로부터 7일이 경과한 경우\n• 서비스를 상당 부분 이용한 경우\n• 이용약관 위반으로 계정이 정지된 경우\n• 회원의 단순 변심에 의한 요청 (7일 이내 제외)"},{"title":"5. 플랜 변경","content":"① 여행 패스는 한 번 결제로 30일 동안 Pro 기능을 이용하며 자동으로 갱신되지 않습니다. 30일이 지나면 무료 플랜으로 돌아갑니다.\n② 업무용(Business) 요금과 변경은 별도 계약을 따릅니다.\n③ 플랜 변경은 설정 > 구독 관리에서 진행할 수 있습니다."},{"title":"6. 문의","content":"환불 관련 문의: {{CONTACT}}\n처리 시간: 영업일 기준 1~3일 이내 답변"}],"REFUND_EN":[{"title":"1. Refund Policy Overview","content":"WeWantPeace is a subscription-based SaaS service. This refund policy applies to paid purchases (Pro subscription, Travel pass).\nThe free (Free) plan involves no payment and is not subject to refunds."},{"title":"2. Subscription Cancellation","content":"① Members may cancel their subscription at any time via Settings > Subscription Management.\n② Upon cancellation, Pro features remain accessible until the end of the current billing period.\n③ After the billing period expires, the account automatically reverts to the free plan.\n④ Cancellations are processed immediately, and no charges will be made from the next billing date."},{"title":"3. Refund Requests","content":"① Full refunds are available if requested within 7 days of the payment date.\n② After 7 days, refunds are not available; only subscription cancellation is possible.\n③ Refund requests should be submitted via email ({{CONTACT}}).\n④ Refunds are processed within 7 business days of the request."},{"title":"4. Non-Refundable Cases","content":"Refunds are not available in the following cases:\n• More than 7 days have passed since the payment date\n• The service has been substantially used\n• The account has been suspended due to Terms of Service violations\n• Simple change of mind (except within the 7-day period)"},{"title":"5. Plan Changes","content":"① A Travel pass is a single payment that gives Pro features for 30 days and does not renew. After 30 days the account returns to the free plan.\n② Business plan prices and changes follow a separate agreement.\n③ Plan changes can be made via Settings > Subscription Management."},{"title":"6. Contact","content":"Refund inquiries: {{CONTACT}}\nResponse time: within 1-3 business days"}],"DEL_KO":{"title":"계정 및 데이터 삭제 요청","intro":"위원트피스(WeWantPeace, 개발사: 도핑연구소) 앱·웹 계정과 관련 데이터의 삭제를 요청하는 방법입니다. 앱을 설치하지 않아도 아래 이메일로 요청할 수 있습니다.","app_title":"방법 1. 앱 또는 웹에서 직접 삭제","app_steps":"1) 위원트피스 앱 또는 www.wewantpeace.live 에 로그인합니다.\n2) 설정 → 계정 → '회원 탈퇴'를 누릅니다.\n3) 확인을 누르면 즉시 처리됩니다.","email_title":"방법 2. 이메일로 삭제 요청","email_steps":"가입한 이메일 주소에서 아래 주소로 '계정 삭제 요청' 메일을 보내 주세요. 본인 확인 후 14일 이내에 처리하고 결과를 회신합니다.","email_button":"삭제 요청 메일 보내기","deleted_title":"삭제되는 데이터","deleted":"• 이메일 주소, 닉네임, 표시 이름, 자기소개, 프로필 사진, 출생연도\n• 로그인 계정(Firebase 인증 정보)\n• 푸시 알림용 기기 토큰, 관심 국가·지역 설정\n• 약관·마케팅 동의 기록","retained_title":"보관되는 데이터와 기간","retained":"• 결제·구독 기록: 5년 (전자상거래법)\n• 소비자 불만·분쟁 처리 기록: 3년 (전자상거래법)\n• 부정 이용 방지 기록: 1년\n• 커뮤니티에 쓴 글은 작성자 정보가 지워진 채 남습니다. 글까지 지우려면 탈퇴 전에 직접 삭제하거나 이메일로 요청해 주세요.\n\n유료 구독은 탈퇴만으로 해지되지 않습니다. Google Play 또는 App Store에서 구독을 먼저 해지해 주세요."},"DEL_EN":{"title":"Request Account & Data Deletion","intro":"How to request deletion of your WeWantPeace (developer: 도핑연구소 / Dopinglab) account and associated data. You can request deletion by email even without the app installed.","app_title":"Option 1. Delete in the app or on the web","app_steps":"1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Go to Settings → Account → 'Delete Account'.\n3) Confirm, and your account is deleted immediately.","email_title":"Option 2. Request deletion by email","email_steps":"Send an email titled 'Account deletion request' from the email address you signed up with to the address below. We verify your identity and complete the deletion within 14 days, then reply to confirm.","email_button":"Send deletion request email","deleted_title":"Data that is deleted","deleted":"• Email address, nickname, display name, bio, profile photo, birth year\n• Sign-in account (Firebase Authentication record)\n• Push notification device tokens, watched countries/areas\n• Terms and marketing consent records","retained_title":"Data that is retained, and for how long","retained":"• Payment and subscription records: 5 years (Korean E-Commerce Act)\n• Consumer complaint/dispute records: 3 years (Korean E-Commerce Act)\n• Abuse prevention records: 1 year\n• Community posts remain with author information removed. To delete them too, delete them before closing your account or request it by email.\n\nDeleting your account does not cancel a paid subscription. Please cancel it in Google Play or the App Store first."}}/*END*/||{};
+const FD={on:false,k:'terms',lg:'en',pg:0,P:[[]]};
+const FDOC={terms:{t:['Terms of service','이용약관'],key:'TERMS',code:'TERM',tab:['Terms','약관']},privacy:{t:['Privacy policy','개인정보처리방침'],key:'PRIVACY',code:'PRIV',tab:['Privacy','개인정보']},
+ refund:{t:['Refund policy','환불 정책'],key:'REFUND',code:'RFND',tab:['Refunds','환불']},deletion:{t:['Delete your account','계정 삭제'],key:'DEL',code:'DEL',tab:['Deletion','계정 삭제']}};
+const fdPara=t=>esc(t).replace(/\{\{CONTACT\}\}/g,'<a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a>');
+const fdArts=(k,ko)=>{if(k!=='deletion')return(LEGAL[FDOC[k].key+(ko?'_KO':'_EN')]||[]).map(a=>({t:a.title,c:a.content}));
+ const D=LEGAL[ko?'DEL_KO':'DEL_EN']||{};
+ return[{t:'',c:D.intro||''},{t:D.app_title,c:ko?'1) 위원트피스 앱 또는 www.wewantpeace.live 에 로그인합니다.\n2) 오른쪽 위 계정(Account)을 누르고 맨 아래 ‘계정 삭제’를 누릅니다.\n3) 지워지는 것과 남는 것을 확인한 뒤 삭제를 확정합니다.':'1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Tap Account at the top right, then Delete account at the bottom.\n3) Check what is deleted and what is kept, then confirm.'},
+  {t:D.email_title,c:(D.email_steps||'')+'\n{{CONTACT}}'},{t:D.deleted_title,c:D.deleted},{t:D.retained_title,c:D.retained}].filter(a=>a.c)};
+const fdUnits=()=>{const k=FD.k,ko=FD.lg==='ko',d=FDOC[k],U=[];
+ const ttl=k==='deletion'?((LEGAL[ko?'DEL_KO':'DEL_EN']||{}).title||d.t[ko?1:0]):d.t[ko?1:0];
+ U.push(`<div class="fdu fdhd"><span class="fdkk">${ko?'문서':'Documents'}</span><h3>${esc(ttl)}</h3><p class="fdmeta"><span>${ko?'시행일':'Effective'} ${k==='deletion'?'<b class="num">13 Dec 2026</b>':`<span class="fdblank">${ko?'날짜 필요':'date needed'}</span>`}</span><span>${k==='deletion'?'Rev A':'Basic'}</span></p><p class="fdnote">${ko?'한국어판과 영어판이 다르면 한국어판을 따릅니다.':'If the English and Korean versions differ, the Korean version applies.'}</p>`
+  +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
+ /* list lines (•, -, ①…) inside one article sit close together; the gap after the article stays */
+ fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`))});
+ U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}<a href="pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a><a href="pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);
+ return U};
+const fdDraw=()=>{const ko=FD.lg==='ko',d=FDOC[FD.k];
+ $('#fdTx').innerHTML=`<p class="fdcont" hidden></p>`+fdUnits().join('');
+ $$('#ovDocs [data-fd]').forEach(b=>{const on=b.dataset.fd===FD.k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.textContent=FDOC[b.dataset.fd].tab[ko?1:0];b.lang=ko?'ko':'en'});
+ $$('#ovDocs [data-fdl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fdl===FD.lg));
+ $('#fdH').textContent=ko?'승무원 문서철':'Crew documents';$('#fdTx').lang=ko?'ko':'en';
+ $('#fdRh').innerHTML=`<span>WWP FDF / LEGAL / ${d.key}</span><span>${FD.k==='deletion'?'REV A':'BASIC'}</span>`;
+ $('#fdFt').innerHTML=`<span>${d.code}/ALL/${FD.k==='deletion'?'FIN A':'FIN'}</span><span>hello@wewantpeace.live</span>`;fdPages()};
+/* even pages, as the alerts printer does: as few as the text needs, then cut where the emptiest page is as full as it can be */
+const fdPages=()=>{const tx=$('#fdTx'),U=[...tx.querySelectorAll(':scope>.fdu')],ct=tx.querySelector('.fdcont');U.forEach(u=>u.hidden=false);ct.hidden=false;ct.textContent='…';
+ const cH=ct.offsetHeight+parseFloat(getComputedStyle(ct).marginBottom);ct.hidden=true;const av=tx.clientHeight-2,hs=U.map(u=>u.offsetHeight);
+ let P=[],cur=[],room=av;hs.forEach((h,k)=>{if(cur.length&&h>room){P.push(cur);cur=[];room=av-cH}cur.push(k);room-=h});if(cur.length)P.push(cur);if(!P.length)P=[[]];
+ if(P.length>1){const N=P.length,m=hs.length,pre=[0];hs.forEach((h,k)=>pre.push(pre[k]+h));const B=[[]];
+  for(let j=1;j<=m;j++)B[0][j]=pre[j]<=av?[pre[j]/av,0]:null;
+  for(let p=1;p<N;p++){B[p]=[];for(let j=p+1;j<=m;j++){let b=null;for(let i=p;i<j;i++){const a=B[p-1][i];if(!a)continue;const u=pre[j]-pre[i]+cH;if(u>av)continue;const v=Math.min(a[0],u/av);if(!b||v>b[0])b=[v,i]}B[p][j]=b}}
+  if(B[N-1][m]){const E=[];let j=m;for(let p=N-1;p>=0;p--){const i=p?B[p][j][1]:0;E.unshift([...Array(j-i).keys()].map(k=>k+i));j=i}P=E}}
+ FD.P=P;FD.pg=Math.min(FD.pg,P.length-1);fdShow()};
+const fdShow=()=>{const tx=$('#fdTx'),U=[...tx.querySelectorAll(':scope>.fdu')],P=FD.P,k=FD.pg,ko=FD.lg==='ko',ct=tx.querySelector('.fdcont'),N=P.length;
+ U.forEach((u,j)=>u.hidden=!P[k].includes(j));ct.hidden=!k;ct.textContent=ko?FDOC[FD.k].t[1]+', 이어서':FDOC[FD.k].t[0]+', continued';
+ $('#fdPgN').textContent=ko?`${N}쪽 중 ${k+1}쪽`:`Page ${k+1} of ${N}`;$('[data-fdpg="-1"]').disabled=!k;$('[data-fdpg="1"]').disabled=k>=N-1;
+ /* every page is its own sheet: its creases, where the thumb has greyed it, whether a hole has torn; the stack under it thins as you read */
+ const pg=$('#fdPg');let s=(FD.k.charCodeAt(0)*131+k*977+(ko?53:0)+N*7)%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;r();
+ pg.style.setProperty('--cp',`url(tex/paper-crease-${Math.floor(r()*4)}.webp)`);pg.style.setProperty('--cx',-Math.floor(r()*900)+'px');pg.style.setProperty('--cy',-Math.floor(r()*900)+'px');
+ pg.style.setProperty('--gp',`url(tex/paper-grip-${Math.floor(r()*3)}.webp)`);pg.style.setProperty('--gx',(64+r()*26).toFixed(0)+'%');pg.style.setProperty('--cw',(30+r()*30).toFixed(0)+'px');pg.style.setProperty('--ch',(18+r()*18).toFixed(0)+'px');
+ const tr=Math.floor(r()*12),te=pg.querySelector('.fdtear');te.hidden=tr>2;if(tr<3)pg.style.setProperty('--trx',['16%','50%','84%'][tr]);
+ const sk=[],n=Math.min(6,N-1-k+2);for(let i=1;i<=n;i++)sk.push(`${(i*.35).toFixed(2)}px ${i*2}px 0 -${(i*.6).toFixed(1)}px ${i%2?'#e2ddd0':'#efebe1'}`,`${(i*.35).toFixed(2)}px ${i*2+1}px 0 -${(i*.6).toFixed(1)}px rgba(40,36,28,.2)`);pg.style.setProperty('--sk',sk.join(','))};
+let FA=null;const fdRun=(ms,f,done)=>{const a={},t0=performance.now();const fin=()=>{if(a.done)return;a.done=1;cancelAnimationFrame(a.raf);if(FA===a)FA=null;done&&done()};
+ const st=n=>{if(a.done)return;const t=Math.min(1,(n-t0)/ms);f(t);if(t<1)a.raf=requestAnimationFrame(st);else fin()};a.finish=()=>{if(a.done)return;f(1);fin()};FA=a;a.raf=requestAnimationFrame(st);return a};
+const fdCopy=()=>{const c=$('#fdPg').cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.classList.remove('fdsw');return c};
+const fdMkOv=src=>{const pg=$('#fdPg'),W=pg.offsetWidth,H=pg.offsetHeight,ov=document.createElement('div');ov.className='npov fdov';ov.setAttribute('aria-hidden','true');
+ ov.style.cssText=`left:${pg.offsetLeft}px;top:${pg.offsetTop}px;width:${W}px;height:${H}px`;
+ ov.innerHTML=`<div class="npov-cl"><i class="npov-cs"></i></div><div class="npov-fr"><i class="npov-fs"></i></div><div class="npov-bw"><div class="npov-bk" style="width:${W}px;height:${H}px"><div class="fdpg fdbk"></div><i class="npov-bs"></i></div></div>`;
+ const gh=src.cloneNode(true);gh.classList.add('npgh','fdgh');ov.querySelector('.fdbk').append(gh);
+ src.classList.add('fdfr');Object.assign(src.style,{width:W+'px',height:H+'px'});ov.querySelector('.npov-fr').prepend(src);$('#fdStk').append(ov);
+ const q=c=>ov.querySelector(c),o={ov,W,H,fr:q('.npov-fr'),len:2*(W+H),cs:q('.npov-cs'),fs:q('.npov-fs'),bw:q('.npov-bw'),bk:q('.npov-bk'),bs:q('.npov-bs')};
+ [o.cs,o.fs,o.bs].forEach(x=>x.style.width=o.len+'px');npFold(o,[0,H],[0,H]);return o};
+/* next: a right hand comes up from below, pinches the bottom edge near the right corner, lifts it and sends the page up over the rings, where
+   it lands face down behind them. A swipe up is the reader's own finger, so no hand is drawn. Back: the earlier page comes down over the rings */
+const fdTurn=(d,how)=>{if(!FD.on)return;if(FA)FA.finish();const k=FD.pg+d;if(k<0||k>=FD.P.length)return;sPage();
+ if(RM){FD.pg=k;fdShow();return}
+ const old=fdCopy(),pg=$('#fdPg');FD.pg=k;fdShow();
+ if(d>0){const o=fdMkOv(old),W=o.W,H=o.H,r=pg.getBoundingClientRect(),hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+  const S=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),kk=S/32,gx=hand?Math.max(W*.6,W-7*S):W*.7;
+  const lift=t=>t<.23?0:t<.3?.8*S*nsst((t-.23)/.07):t<.5?nmix(.8*S,11.8*S,nsst((t-.3)/.2)):nmix(11.8*S,H*2.08,Math.pow((t-.5)/.5,1.4));
+  const Pt=t=>[gx-W*.03*nsst(nseg(t,.3,1)),H-lift(t)];
+  const kp=i=>{const q=NHK[i],p=q[1]==='a'?[gx,H]:q[1]==='o'?Pt(q[0]):kp(i-1);return[p[0]+q[2]*S,p[1]-q[3]*S]};
+  const tip=t=>{let i=0;while(i<NHK.length-2&&NHK[i+1][0]<=t)i++;const A=NHK[i],B=NHK[i+1],u=nsst((t-A[0])/(B[0]-A[0]));
+   if(A[1]==='o'&&B[1]==='o'){const p=Pt(t);return[p[0]+nmix(A[2],B[2],u)*S,p[1]-nmix(A[3],B[3],u)*S]}
+   const p=kp(i),q=kp(i+1);return[nmix(p[0],q[0],u),nmix(p[1],q[1],u)]};
+  const below=(t,f)=>Math.max(0,innerHeight+8-(r.top+tip(t)[1]-NHF[f][4]*kk)),e0=hand?below(0,0):0,e1=hand?below(1,NHF.length-1):0,t0=hand?0:.23;
+  fdRun(hand?1450:1000,tt=>{const t=t0+(1-t0)*tt;npFold(o,[gx,H],Pt(t));o.ov.style.opacity=t<.86?1:(1-nseg(t,.86,1)).toFixed(3);
+   if(!hand)return;const p=tip(t),e=e0*(1-nsst(t/.12))+e1*nsst(nseg(t,.76,1));npHandShow(t,r.left+p[0]+e*.45,r.top+p[1]+e,kk)},()=>{o.ov.remove();npHandHide()})}
+ else{old.classList.add('fdcl');Object.assign(old.style,{width:pg.offsetWidth+'px',height:pg.offsetHeight+'px'});$('#fdStk').append(old);
+  const nw=fdCopy();pg.style.visibility='hidden';const o=fdMkOv(nw),W=o.W,H=o.H,gx=W*.7,G=[gx,H];o.ov.style.opacity=0;
+  fdRun(820,t=>{const u=1-(1-t)*(1-t);npFold(o,G,[nmix(gx-W*.06,gx,u),nmix(-H*1.08,H,u)]);o.ov.style.opacity=nseg(t,0,.16).toFixed(3)},()=>{o.ov.remove();old.remove();pg.style.visibility=''})}};
+const fdOpen=(k,lg)=>{const o=$('#ovDocs');FD.k=FDOC[k]?k:'terms';FD.lg=lg||(acLang()==='ko'?'ko':'en');FD.pg=0;
+ if(!FD.on){FD.last=document.activeElement;FD.on=true;o.classList.add('on');document.body.classList.add('fdon');ibSnd('setdown',{db:-6});npHandPre()}
+ fdDraw();setTimeout(()=>{if(!FD.on)return;const t=o.querySelector('[role=tab][aria-selected="true"]');t&&t.focus({preventScroll:true})},80)};
+const fdClose=()=>{if(!FD.on)return;if(FA)FA.finish();npHandHide();FD.on=false;$('#ovDocs').classList.remove('on');document.body.classList.remove('fdon');ibSnd('lift',{db:-10});
+ try{FD.last&&FD.last.focus&&FD.last.focus({preventScroll:true})}catch(e){}};
+const fdTab=k=>{if(k===FD.k)return;if(FA)FA.finish();FD.k=k;FD.pg=0;ibSnd('paper_slide',{db:-6});fdDraw();const pg=$('#fdPg');pg.classList.remove('fdsw');void pg.offsetWidth;if(!RM)pg.classList.add('fdsw')};
+/* any link to the four documents opens the binder instead; "Open as a web page" and the archived versions still go to pages.html */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-fdweb')||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const m=(a.getAttribute('href')||'').match(/pages\.html#(terms|privacy|refund|deletion)$/);if(!m)return;e.preventDefault();fdOpen(m[1])},true);
+$('#ovDocs').addEventListener('click',e=>{const t=e.target,o=$('#ovDocs');
+ if(t===o||t.closest('[data-x]')){fdClose();return}
+ const tb=t.closest('[data-fd]');if(tb){fdTab(tb.dataset.fd);return}
+ const lg=t.closest('[data-fdl]');if(lg){if(lg.dataset.fdl!==FD.lg){FD.lg=lg.dataset.fdl;FD.pg=0;ibSnd('key',{db:-4});fdDraw()}return}
+ const pb=t.closest('[data-fdpg]');if(pb){fdTurn(+pb.dataset.fdpg);return}
+ if(t.closest('[data-fdck]')){fdClose();const c=$('#ckb');if(c){c.hidden=false;setTimeout(()=>{const b=c.querySelector('button');b&&b.focus({preventScroll:true})},60)}return}
+ if(t.closest('[data-fdacct]')){fdClose();location.hash='account'}});
+/* the gloss on the laminate follows the pointer, as a real reflection moves when you or the light move */
+$('#ovDocs').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('#fdPg').style.setProperty('--sh',(12+e.clientX/innerWidth*60).toFixed(1)+'%')},{passive:true});
+{let sy=null,sx=0;const st=$('#fdStk');
+ st.addEventListener('touchstart',e=>{if(e.touches.length!==1){sy=null;return}sy=e.touches[0].clientY;sx=e.touches[0].clientX},{passive:true});
+ st.addEventListener('touchend',e=>{if(sy==null)return;const t=e.changedTouches[0],dy=t.clientY-sy,dx=t.clientX-sx;sy=null;if(Math.abs(dy)<48||Math.abs(dy)<Math.abs(dx)*1.3)return;fdTurn(dy<0?1:-1,'swipe')},{passive:true})}
+addEventListener('keydown',e=>{if(!FD.on)return;
+ if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();fdClose();return}
+ const tb=e.target.closest&&e.target.closest('[role=tab]');
+ if(tb&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const T=[...$$('#ovDocs [role=tab]')],j=(T.indexOf(tb)+(e.key==='ArrowDown'?1:T.length-1))%T.length;fdTab(T[j].dataset.fd);T[j].focus();e.preventDefault();e.stopImmediatePropagation();return}
+ if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+ if(e.key==='PageDown'||e.key==='ArrowRight'){fdTurn(1);e.preventDefault();e.stopImmediatePropagation()}else if(e.key==='PageUp'||e.key==='ArrowLeft'){fdTurn(-1);e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>{if(FD.on){if(FA)FA.finish();requestAnimationFrame(fdPages)}});
+window.__fd={open:fdOpen,close:fdClose,go:fdTurn,tab:fdTab,st:FD};
 /* checkout and plan management; no card is ever asked for in the prototype */
 const PRC={pro:{m:'6.99',y:'62.99',l:'149.99'},pass:{m:'5.99',y:'5.99',l:'5.99'}};
 const GETS={pro:['Follow 10 places, countries or cities with a radius','50 alerts a day, or a daily or weekly summary','30 days in the time machine and share links','Daily email edition'],pass:['Pro for 30 days: 10 places and 50 alerts a day','30 days in the time machine and share links','Trip dates and a trip card to share','It ends by itself. Nothing renews']};
@@ -5194,13 +5638,14 @@ const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',li
 const drawManage=conf=>{if(AU.tier==='business'||AU.pass){$('#byC').innerHTML=`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${AU.pass?'Travel pass':'Business'}</b><span>${AU.pass?'30 days of Pro':'for your team'}</span></div><div class="byt">${AU.pass?`<b>Ends on ${AU.renew||D_T30}</b><span>It does not renew, so there is nothing to cancel.</span>`:'<b>Set up with us</b><span>To change seats or billing, write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a>.</span>'}</div></div><div class="fba col"><button class="tbtn" data-x>Close</button></div>`;return}
  const nm=PLN(),p=PRC.pro[AU.cycle]||PRC.pro.m,per=AU.cycle==='m'?'a month':'a year';
  $('#byC').innerHTML=conf?`<h2 id="byH">Cancel ${nm}?</h2><p class="fbp">You keep ${nm} until ${D_T7}. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history. Your list stays; places past the first 2 pause, and come back if you return.</p><div class="fba"><button class="tbtn" data-m="keep">Keep ${nm}</button><button class="tbtn danger" data-m="cancel">Cancel ${nm}</button></div>`
- :`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${nm}</b><span>${AU.cycle==='l'?'for life':AU.cycle==='y'?'yearly':'monthly'}</span></div><div class="byt">${AU.cycle==='l'?'<b>Paid once</b><span>No renewals.</span>':AU.cancel?`<b>Ends on ${D_T7}</b><span>Cancelled. You keep ${nm} until then.</span>`:AU.trialUsed&&AU.plan==='pro'?`<b>Free until ${D_T7}</b><span>Then back to Free. Nothing is charged.</span>`:`<b>Renews on 11 January</b><span>$${p} ${per}.</span>`}</div></div><div class="fba col">${AU.cycle==='l'?'':AU.cancel?`<button class="tbtn solid" data-m="restart">Keep ${nm} after all</button>`:`<button class="tbtn" data-m="ask">Cancel ${nm}</button>`}<button class="tbtn" data-x>Close</button></div><p class="fbp sm">On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.</p>`};
+ :`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${nm}</b><span>${AU.cycle==='l'?'for life':AU.cycle==='y'?'yearly':'monthly'}</span></div><div class="byt">${AU.cycle==='l'?'<b>Paid once</b><span>No renewals.</span>':AU.cancel?`<b>Ends on ${D_T7}</b><span>Cancelled. You keep ${nm} until then.</span>`:AU.trialUsed&&AU.plan==='pro'?`<b>Free until ${D_T7}</b><span>Then back to Free. Nothing is charged.</span>`:`<b>Renews on ${acRen()}</b><span>$${p} ${per}.</span>`}</div></div><div class="fba col">${AU.cycle==='l'?'':AU.cancel?`<button class="tbtn solid" data-m="restart">Keep ${nm} after all</button>`:`<button class="tbtn" data-m="ask">Cancel ${nm}</button>`}<button class="tbtn" data-x>Close</button></div><p class="fbp sm">On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.</p>`};
 $('#buyOv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){byC=c.dataset.c;const old=$('#byC .roll span').textContent;drawBuy();const r=$('#byC .roll');r.innerHTML=`<span>${old}</span>`;rollTo(r,'$'+PRC[byK][byC]);return}
  if(e.target.closest('[data-now]')){byNow=1;drawBuy();return}
  const p=e.target.closest('[data-pay]');if(p){const play=p.dataset.pay==='play',tri=p.dataset.pay==='trial',nm=byK==='pass'?'the travel pass':'Pro';
   $('#byC').innerHTML=`<div class="paying"><span class="spin" aria-hidden="true"></span><h2 id="byH">${tri?'Starting your 7 days':play?'Opening Google Play':'Opening the payment page'}</h2><p class="fbp" id="byS">${tri?'No card and no payment page.':play?'In the app, Google Play shows its own sheet here.':'A secure page from our payment provider opens here.'}</p><div class="gbar"><i></i></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#byC .gbar');if(g)g.classList.add('go')}));setTimeout(()=>{const s=$('#byS');if(s)s.textContent='Confirming with your account'},750);
   setTimeout(()=>{const tr=trial();AU.plan='pro';AU.tier='pro';AU.pass=byK==='pass'?1:0;AU.cycle=byK==='pass'?'p':byC;if(AU.pass)AU.renew=D_T30;if(tr)AU.trialUsed=1;AU.cancel=0;planUI();
+   if(!tr){AU.store=play?'play':null;sheetClose($('#buyOv'));location.hash='paid';return}
    $('#byC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="byH">You're on ${nm}</h2><p class="fbp">${tr?'Your 7 free days start today. No card is on file; when they end you go back to Free. ':''}Unlocked just now:</p><ul class="byg on">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba"><button class="tbtn" data-x>Done</button><a class="tbtn solid" href="${HK.cabin?'#console':'#list'}" data-x>Open the console</a></div></div>`;
    toast(byK==='pass'?`Your travel pass is on until ${D_T30}. You can follow 10 places now.`:`Welcome to ${nm}. You can follow 10 places now.`,{ic:'ok'})},1600);return}
  const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m,nm=PLN();
@@ -5969,8 +6414,8 @@ const showAccess=()=>{if(view==='access')tabShow(true)};
 const arrive=()=>{if(view==='access')focusAuth();if(view!=='access'&&HK.issCard){const c=HK.issCard;HK.issCard=null;if(view==='window'&&S[c.i]){HK.cardFrom=c.back;openCard(c.i)}}if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
 const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
- if(paperOn&&!['list','plans','method','widgets'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
- if(h==='plans'||h==='method'||h==='widgets'){if(mode)return;h='home'}
+ if(paperOn&&!['list','plans','method','widgets'].includes(h)&&!isBz(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
+ if(h==='plans'||h==='method'||h==='widgets'||isBz(h)){if(mode)return;h='home'}
  if(h==='inbox')h='console';
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
@@ -5993,7 +6438,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox'];
+let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','business','business-plans','business-history','business-places'];
 const isSt=h=>/^(story-\d+|place-[A-Z]{2})$/.test(h||'');
 const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
@@ -6383,8 +6828,10 @@ $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)
 const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
  e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
 $('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
-HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan==='business'?'pro':plan||null;AU.tier=plan==='business'?'business':plan?'pro':'free';AU.pass=false;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()},ck:()=>ckOpen(),pick:()=>pickOpen()};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
+HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan==='business'?'pro':plan||null;AU.tier=plan==='business'?'business':plan?'pro':'free';AU.pass=false;AU.renew=null;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()},ck:()=>ckOpen(),pick:()=>pickOpen()};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
 drawBars();playIc();
+/* coming back from the payment page in the prototype: the upgrade-done page of pages.html sends ?paid=pro.m (or pass) so the account tablet can show the receipt */
+{const q=new URLSearchParams(location.search).get('paid');if(q&&!API()&&/^(pro\.[myl]|pass)$/.test(q)){__au.sign('pro');if(q==='pass'){AU.pass=1;AU.cycle='p';AU.renew=D_T30}else AU.cycle=q.slice(4);planUI()}}
 
 /* size and loop */
 /* the opening, on every load of the home page. Gagarin's words appear letter by letter over the stars, seen through the cabin glass

@@ -35,7 +35,7 @@ window.__fit = (rootSel) => {
       // 2) short label wrapping onto two lines
       const txt = tn.map(n => n.textContent).join('').trim();
       // table cells, descriptions and run-in datelines wrap the way print does; labels, buttons and headers must not
-      if (txt.length <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('td,th:not(thead th),.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p')) {
+      if (txt.length <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('td,th:not(thead th),.bzkv dd,.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p')) {
         const r = document.createRange(); r.selectNodeContents(tn[0]); const tops = new Set([...r.getClientRects()].map(q => Math.round(q.top / (2 * sc))));
         if (tops.size > 1) add(e, 'wrap', { lines: tops.size });
       }
@@ -77,8 +77,13 @@ window.__fit = (rootSel) => {
     for (let a = e; a && a !== document.body; a = a.parentElement) { const as = getComputedStyle(a); if (as.overflowX !== 'visible' || as.overflowY !== 'visible') { const ab = a.getBoundingClientRect(); cl = { left: Math.max(cl.left, ab.left), top: Math.max(cl.top, ab.top), right: Math.min(cl.right, ab.right), bottom: Math.min(cl.bottom, ab.bottom) } } }
     for (const q of rs) { const v = { left: Math.max(q.left, cl.left), top: Math.max(q.top, cl.top), right: Math.min(q.right, cl.right), bottom: Math.min(q.bottom, cl.bottom) }; if (v.right - v.left > 1 && v.bottom - v.top > 1) boxes.push({ e, q: v }) }
   }
+  // a sticky table header (the plans table's plan names) covers the rows scrolled under it on purpose. Other floating things, such as a
+  // sticky close button, still count: they must not sit on a label the reader needs
+  const stk = e => { const th = e.closest('thead th'); return th && getComputedStyle(th).position === 'sticky' ? th : null };
+  for (const x of boxes) x.s = stk(x.e);
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const A = boxes[i], B = boxes[j]; if (A.e === B.e || A.e.contains(B.e) || B.e.contains(A.e)) continue;
+    if (A.s !== B.s) continue;
     const w = Math.min(A.q.right, B.q.right) - Math.max(A.q.left, B.q.left), h = Math.min(A.q.bottom, B.q.bottom) - Math.max(A.q.top, B.q.top);
     if (w > 2 && h > 3) add(A.e, 'overlap', { with: name(B.e), withText: (B.e.innerText || '').trim().slice(0, 30), w: Math.round(w), h: Math.round(h) });
   }
