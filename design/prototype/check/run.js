@@ -30,9 +30,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,signup,account,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -146,6 +146,15 @@ fs.mkdirSync(OUT, { recursive: true });
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-plans${bb}.png`) });
         }
         await p.evaluate(() => { const k = document.querySelector('#ovPlans .bill button[data-b="m"]'); k && k.click() });
+      }
+      // 위젯 시안 창은 탭(잠금화면·다이내믹 아일랜드·안드로이드·데스크톱)마다 그림과 설명이 바뀌므로 탭마다 봅니다
+      if (v === 'widgets') {
+        for (const t of ['lock', 'isl', 'and', 'desk']) {
+          await p.evaluate(t => document.querySelector('#wgk-' + t).click(), t); await p.waitForTimeout(t === 'isl' ? 3000 : 700);
+          rep[sz + ' widgets-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-widgets-${t}.png`) });
+        }
+        await p.evaluate(() => document.querySelector('#wgk-home').click());
       }
       // 가입 콘솔은 단계마다 화면이 바뀌므로 끝까지 눌러 가며 봅니다 (예시 동작: 아무 값이나 통과)
       // 지도 레이어: 조작판 서랍을 열고 6개 층을 모두 켠 상태, 거기에 Conflict 를 켠 상태, (휴대폰·태블릿) 조작판을 내려 넣은 상태

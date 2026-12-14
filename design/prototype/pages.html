@@ -525,7 +525,7 @@ const EEA0=(()=>{try{return /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azor
 let ST={plan:'free',data:'ok',store:'web',story:4,region:EEA0};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('wwp-pages-st')||'{}'))}catch(e){}
 /* opened from the cabin: start with the account the cabin had (Preview states can still change it) */
-try{const w=JSON.parse(sessionStorage.getItem('wwp-who')||'null');if(w&&w.plan){ST.plan=w.plan;sessionStorage.removeItem('wwp-who')}}catch(e){}
+let WHO=null;try{const w=JSON.parse(sessionStorage.getItem('wwp-who')||'null');if(w&&w.plan){WHO=w;ST.plan=w.plan;sessionStorage.removeItem('wwp-who')}}catch(e){}
 /* Pro+ is retired (the server answers 410 PLAN_RETIRED). A preview state saved as plus opens as Business */
 if(ST.plan==='plus')ST.plan='business';
 /* outside the site (this file on its own, or the artifact) the cabin is the index.html beside it; on the site it is /v2 */
@@ -581,7 +581,9 @@ const PLN={out:'Signed out',free:'Free',trial:'Pro trial',pro:'Pro',pass:'Travel
 const toBiz=(from,t,cls)=>ST.store==='web'?`<a class="${cls||'b sm'}" href="#business/${from}">${t}</a>`:'';
 let BOUGHT=null,BZN=0;
 const STORE={web:'the web',play:'Google Play',apple:'the App Store'};
-let fol=['IR','RU'];
+/* the same places and nickname the cabin had; opened on its own, the cabin's sample (Ukraine and Iran, harbor_7) */
+let fol=WHO&&Array.isArray(WHO.fol)?WHO.fol.filter(c=>typeof c==='string'&&/^[A-Z]{2}$/.test(c)):['UA','IR'];
+const NICK=WHO&&typeof WHO.nick==='string'&&WHO.nick?WHO.nick.slice(0,20):'harbor_7';
 let UI={},CK=null,CKO=false;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2600)};
 /* sheet frame */
@@ -730,7 +732,7 @@ const settings=()=>{if(!signed())return needLogin('your account','WWP account','
  const del=UI.del;
  const delBox=del==='done'?`<p class="okm">Your account is deleted.</p><p class="note">Payment records stay for 5 years, as the law requires.</p>`:del===2?`<form data-form="del" style="display:grid;gap:12px"><p style="margin:0"><b>Delete for good?</b> This can't be undone.</p><label class="f">Password<input class="t" type="password" name="pw" autocomplete="current-password" required></label><label class="chk"><input type="checkbox" name="ok" required>I understand my account can't be brought back</label><div class="acts"><button class="b ds" type="submit">Delete my account</button><button class="tl" type="button" data-del="1">Back</button></div></form>`:del===1?`<div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"><div><div class="fl">Deleted right away</div><div class="fv" style="font-size:14px">Email, nickname and birth year. Your sign-in. Countries, alerts and device tokens. Consent records.</div></div><div><div class="fl">Kept, as the law requires</div><div class="fv" style="font-size:14px">Payment records, 5 years. Complaint records, 3 years. Abuse prevention, 1 year.</div></div></div>${paid()&&st!=='web'?`<p class="err" style="margin-top:12px">Cancel your plan in ${STORE[st]} first. Deleting your account doesn't stop ${STORE[st]} from billing you.</p>`:paid()?`<p class="note" style="margin-top:12px">Your plan is cancelled when the account is deleted.</p>`:''}<div class="acts" style="margin-top:12px"><button class="b d" data-del="2">Continue</button><button class="tl" data-del="0">Keep my account</button></div>`:`<div class="acts" style="justify-content:space-between"><span class="note">Removes your account from the web and the app.</span><button class="b d sm" data-del="1">Delete account</button></div>`;
  const body=`<div class="pl">Account</div><h1 id="h1">Your account</h1>
- <section><h2>1. Sign-in</h2><dl class="kv"><dt>Email</dt><dd>you@example.com</dd><dt>Signed in with</dt><dd>Email and password</dd></dl><form data-form="nick" class="acts" style="margin-top:12px;align-items:end"><label class="f" style="flex:1 1 220px">Nickname<input class="t" name="nick" value="harbor_7" maxlength="20" autocomplete="nickname"></label><button class="b" type="submit">Save</button><button class="b" type="button" data-logout>Log out</button></form></section>
+ <section><h2>1. Sign-in</h2><dl class="kv"><dt>Email</dt><dd>you@example.com</dd><dt>Signed in with</dt><dd>Email and password</dd></dl><form data-form="nick" class="acts" style="margin-top:12px;align-items:end"><label class="f" style="flex:1 1 220px">Nickname<input class="t" name="nick" value="${esc(NICK)}" maxlength="20" autocomplete="nickname"></label><button class="b" type="submit">Save</button><button class="b" type="button" data-logout>Log out</button></form></section>
  <section><h2>2. Plan</h2>${planRow}</section>
  <section><h2>3. Email</h2><label class="chk"><input type="checkbox" data-mkt ${UI.mkt?'checked':''}>Send me product news and offers. You can turn this off here at any time.</label><p class="note" style="margin-top:8px">Alerts, the weekly email and the daily edition are set on the console. <a class="tl" href="/v2#console">Open the console</a></p></section>
  <section><h2>4. Language</h2><div class="radios" style="max-width:360px"><label><input type="radio" name="lg" checked>English</label><label><input type="radio" name="lg">한국어</label></div></section>
@@ -910,7 +912,9 @@ const adminbiz=()=>{if(!signed())return needLogin('the staff pages','WWP staff /
 const R={'':index,issue,country,upgrade,'upgrade-done':done,settings,inbox,weekly,terms:()=>legal('terms'),privacy:()=>legal('privacy'),refund:()=>legal('refund'),deletion:()=>legal('deletion'),brief,'brief-ok':briefOk,'brief-off':briefOff,unsub,archive,'weekly-web':weeklyWeb,'daily-off':dailyOff,notfound,error:errorPg,offline,og,api,moment,trip,business,bizset,adminbiz};
 const TITLES={'':'All pages',issue:'Issue detail',country:'Country file',upgrade:'Upgrade','upgrade-done':'Payment done',settings:'Settings',inbox:'Inbox',weekly:'Weekly report',terms:'Terms',privacy:'Privacy',refund:'Refunds',deletion:'Delete your account',brief:'Weekly brief','brief-ok':'Brief confirmed','brief-off':'Stop the brief',unsub:'Stop the weekly email',archive:'Past emails','weekly-web':'Weekly email',  'daily-off':'Stop the daily edition',notfound:'Not found',error:'Error',offline:'Offline',og:'Share images',api:'API access',moment:'Shared moment',trip:'Trip card',business:'Business',bizset:'Business settings',adminbiz:'Business admin'};
 let cur='';
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const [n,a]=h.split('/');const key=n in R?n:'notfound';const changed=key!==cur;if(changed){UI={lang:UI.lang};cur=key}
+/* old addresses that people may still have: the alert list now lives in the inbox */
+const MOVED={alerts:'inbox',notifications:'inbox'};
+const route=()=>{{const h0=decodeURIComponent(location.hash.slice(1)),[n0]=h0.split('/');if(MOVED[n0]){history.replaceState(null,'','#'+MOVED[n0]);}}const h=decodeURIComponent(location.hash.slice(1));const [n,a]=h.split('/');const key=n in R?n:'notfound';const changed=key!==cur;if(changed){UI={lang:UI.lang};cur=key}
  if(['terms','privacy','refund','deletion'].includes(key)&&a!=null&&a!==''&&(!isNaN(+a)||a==='rev')){draw(key,undefined,changed?'reset':'keep');const el=document.getElementById(key+'-'+a);if(el){if(PG.on)goEl(el);else el.scrollIntoView({block:'start'})}return}
  draw(key,a,changed||(a!==undefined&&a!==draw.arg)?'reset':'keep')};
 /* the answer is kept for a year on the real site (a first-party cookie), and Privacy has a link to change it */
@@ -1130,7 +1134,7 @@ const goEl=el=>{const k=leafOf(el);if(k===PG.k)return;if(k===PG.k+1)turn(1);else
 let SES=null,HD=null;
 const mkOv=k=>{const a=live(),stk=a.parentElement,W=a.offsetWidth,H=a.offsetHeight,ov=document.createElement('div');ov.className='ov';ov.setAttribute('aria-hidden','true');
  ov.innerHTML=`<div class="ov-cl"><i class="ov-cs"></i></div><div class="ov-fr"><i class="ov-fs"></i></div><div class="ov-bw"><div class="ov-bk" style="width:${W}px;height:${H}px"><i class="cr"></i><div class="holes"><i></i><i></i><i></i></div><p class="ov-bt" style="top:${H-64}px">This page intentionally left blank</p><i class="ov-bs"></i></div></div>`;
- const c=a.cloneNode(true);c.removeAttribute('aria-labelledby');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('.tab').forEach(x=>x.remove());c.inert=true;applyLeaf(c,k);
+ const c=a.cloneNode(true);c.removeAttribute('aria-labelledby');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('.tab').forEach(x=>x.remove());c.querySelectorAll('input[type=radio][name]').forEach(x=>x.name='ov-'+x.name);c.inert=true;applyLeaf(c,k);
  {const bc=ov.querySelector('.ov-bk .cr');for(const n of c.style)if(n.startsWith('--'))bc.style.setProperty(n,c.style.getPropertyValue(n))}
  const fr=ov.querySelector('.ov-fr');fr.prepend(c);stk.append(ov);
  const o={ov,W,H,fr,len:2*(W+H),cs:ov.querySelector('.ov-cs'),fs:ov.querySelector('.ov-fs'),bw:ov.querySelector('.ov-bw'),bk:ov.querySelector('.ov-bk'),bs:ov.querySelector('.ov-bs')};

@@ -66,6 +66,10 @@ body.cabin #gl{touch-action:none}
 #css3d .wall.on{pointer-events:auto;opacity:1;visibility:visible;transition:opacity var(--t)}
 /* every panel is a real thing in the cabin: whenever the camera can see it, it is there, even when it is not the one you are facing */
 #css3d .wall.idle{opacity:1;visibility:visible;transition:none}
+/* a panel you are not facing sits in standby: its screen dims, so its text does not compete with the view you are in */
+#css3d .wall::after{content:"";position:absolute;inset:0;z-index:60;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 90% at 30% 20%,rgba(10,13,17,.62),rgba(5,7,10,.8));opacity:0;transition:opacity .45s ease-out}
+#css3d .wall.idle::after{opacity:1}
+@media (prefers-reduced-motion:reduce){#css3d .wall::after{transition:none}}
 body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
 #flat{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -542,7 +546,8 @@ body.reading .hud{display:none!important}
    are below with a key that scrolls to them; both go once the end is reached */
 .pb.ovf:not(.end){-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 30px),rgba(0,0,0,.12))}
 .pf.pbx{display:flex;align-items:center;gap:10px}
-.pf.pbx>.pft2{flex:1 1 auto;min-width:0}
+.pf.pbx>.pft2{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.pf.pbx>.pft2 a{white-space:normal}
 .pf.pbf{padding-top:6px;padding-bottom:6px;justify-content:flex-end}
 .pbm{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 2px;border:0;background:none;color:var(--dim);font:600 12px/1 var(--ui);white-space:nowrap;cursor:pointer}
 .board.hw .pbm{color:var(--ink)}
@@ -701,7 +706,7 @@ body.reading .hud{display:none!important}
 .tfree{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
 .tfree b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
 .tfree ul{margin:0;padding-left:1.05em;display:grid;gap:4px;list-style:disc}
-.tmain{position:relative;padding:34px 44px 30px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.tmain{position:relative;padding:34px 44px 30px;overflow:auto;display:flex;flex-direction:column;justify-content:safe center}
 .tstage.boot{animation:boot .16s ease-out both}
 @keyframes boot{from{opacity:0}to{opacity:1}}
 .tmain h3{font:400 34px/1.08 var(--head);letter-spacing:-.015em;margin:0 0 8px}
@@ -787,7 +792,7 @@ body.reading .hud{display:none!important}
 .tfree a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .arows{padding:2px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(233,238,245,.035),rgba(233,238,245,0) 40%),rgba(0,0,0,.26);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px 0 rgba(233,238,245,.06)}
 .arow,.adel,.dsub{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.arow{min-height:60px;padding:9px 0}
+.arow{min-height:54px;padding:7px 0}
 .arow+.arow{border-top:1px solid rgba(233,238,245,.07)}
 .arow>span,.adel>span,.dsub>span{display:grid;gap:2px;min-width:0}
 .arow b,.adel b{font-weight:500;font-size:15px}
@@ -866,7 +871,10 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 #card .acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .acts2{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:8px}
 .meta2{font-size:12px;color:var(--faint);margin-top:10px}
-.sevl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin-top:10px}
+.sevl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--dim);margin-top:10px}
+.sevl>span{min-width:0}
+.devn{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.devn a{color:var(--ink)}
 .sevl a{color:var(--faint)}
 
 /* overlays */
@@ -1016,6 +1024,76 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 #tab .term.hw{border:0;border-radius:0;background:radial-gradient(130% 100% at 50% 0,#0b1017,#05080d 70%);box-shadow:none}
 #tab .term.hw::before,#tab .term .scan,#tab .tscr::after{display:none}
 #tab .term.m{border-radius:0;padding:10px}
+/* THE INCIDENT FILE: a story opened in full, on the same tablet as sign-in. Four tabs, each one screen; long lists turn pages */
+#tab #wAuth.off,#tab #wIssue.off{display:none!important}
+#wIssue .tside{gap:16px;padding:22px 14px 18px;min-height:0}
+.inav{display:grid;gap:4px}
+.inav button{display:flex;align-items:center;justify-content:space-between;gap:10px;height:42px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:none;color:var(--dim);font:500 14.5px/1 var(--ui);text-align:left;cursor:pointer;white-space:nowrap}
+.inav button .num{font-size:12.5px;color:var(--faint)}
+.inav button:hover{color:var(--ink)}
+.inav button[aria-selected=true]{background:linear-gradient(rgba(233,238,245,.09),rgba(233,238,245,.04));border-color:var(--line2);color:var(--ink);box-shadow:inset 0 1px 0 rgba(233,238,245,.08)}
+.inav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ialso{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--faint)}
+.ialso>span{padding:0 8px 4px}
+.ialso a{display:block;padding:7px 8px;border-radius:6px;color:var(--dim);text-decoration:none;line-height:1.3}
+.ialso a:hover{background:rgba(233,238,245,.06);color:var(--ink)}
+.ialso a b{display:block;margin-bottom:2px;color:var(--ink);font-weight:500;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#wIssue .tmain{padding:24px 32px 18px;justify-content:flex-start;overflow:hidden}
+.ipane{display:flex;flex-direction:column;gap:11px;min-height:0;flex:1}
+.ipane.sum{overflow:auto;scrollbar-width:thin}
+.ipane>*{flex-shrink:0}
+.ipl{font-size:13px;color:var(--faint)}
+.ih{margin:0;font:400 clamp(23px,2.4vw,29px)/1.16 var(--head);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.itr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--dim)}
+.itr b{color:var(--ink);font-weight:600}
+.ifacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ifacts>div{display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#070b11;font-size:13.5px;line-height:1.35;color:var(--dim)}
+.ifacts .fl{font-size:12px;color:var(--faint)}
+.ifacts b{color:var(--ink);font-weight:500}
+.ifacts a{color:var(--dim);font-size:12.5px;text-underline-offset:3px}
+.igr{display:flex;height:8px;border-radius:2px;overflow:hidden;gap:2px}
+.igr i{display:block;min-width:4px}
+#wIssue .ipane h3{margin:2px 0 0;font:500 15px/1.3 var(--ui);letter-spacing:0;color:var(--ink)}
+#wIssue .ipane h3 small{margin-left:8px;font-size:12px;font-weight:400;color:var(--faint)}
+.ipane>p{margin:0;font-size:15px;line-height:1.5;color:var(--dim);max-width:66ch}
+.ipane .note{font-size:12.5px;color:var(--faint)}
+.ipane .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.ilist{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.isrc li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto auto;align-items:center;gap:12px;height:40px;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
+.isrc .n{font:500 12px var(--num);color:var(--faint)}
+.isrc .o{min-width:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isrc .o small{margin-left:6px;font-size:12px;color:var(--faint)}
+.isrc .g{font-size:12px;color:var(--faint);white-space:nowrap}
+.isrc a,.ihl a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.ihl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-content:center;height:var(--rh,62px);border-bottom:1px solid var(--line);font-size:14px}
+.ihl time{font:500 12.5px var(--num);color:var(--faint)}
+.ihl q{display:block;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;quotes:"\201C" "\201D"}
+.ihl .by{display:flex;gap:8px;margin-top:3px;font-size:12.5px;color:var(--dim)}
+.ihl .by>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ihl .by a{flex:none}
+.term.m#wIssue .ihl li{--rh:84px;grid-template-columns:42px minmax(0,1fr);gap:10px}
+.term.m#wIssue .ihl q{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.ifix{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line2);border-left:3px solid #e9b44c;border-radius:6px;background:rgba(233,180,76,.05);font-size:14px;color:var(--dim)}
+.ifix b{color:var(--ink);font-weight:500}
+.ipg{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;font-size:13px;color:var(--faint)}
+.ipg button{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:rgba(233,238,245,.03);color:var(--ink);font:500 14px/1 var(--ui);cursor:pointer}
+.ipg button:disabled{opacity:.35;cursor:default}
+.term.m#wIssue .tside{flex-direction:column;gap:0;padding:8px 10px}
+.term.m#wIssue .inav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.term.m#wIssue .tbar b{white-space:nowrap}
+.term.m#wIssue #iClk{display:none}
+.term.m#wIssue #iMode{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+.term.m#wIssue .inav button{height:38px;padding:0 11px;font-size:14px}
+.term.m#wIssue .ialso{display:none}
+.term.m#wIssue .tmain{flex:1 1 0;min-height:0;padding:16px 16px 12px;-webkit-mask-image:none;mask-image:none}
+.term.m#wIssue .inav button{justify-content:center;padding:0 4px;font-size:13px}
+.term.m#wIssue .inav button .num{display:none}
+.term.m#wIssue .ifacts{grid-template-columns:1fr 1fr}
+.term.m#wIssue .ifacts>div:last-child{grid-column:1/-1}
+.term.m#wIssue .isrc li{grid-template-columns:20px minmax(0,1fr) auto auto;gap:9px}
+.term.m#wIssue .isrc .g{display:none}
+.term.n#wIssue .ifacts{grid-template-columns:1fr 1fr}
+.term.n#wIssue .ifacts>div:last-child{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){#tab,#tab .tdim,#tHold,#tab.on #tHold,.trefl,#tab.on .trefl{transition:none;transform:none}#tab.on #hL,#tab.on #hR{animation:none}}
 
 /* the paper: the same brief, printed. Built from newspaper conventions: newsprint stock, a blackletter
@@ -1059,6 +1137,10 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 @media(min-width:1800px) and (min-height:1000px){.pbar,.pfr,#paper .ppg{width:min(1480px,100%)}}
 @media(min-width:2400px) and (min-height:1300px){.pbar,.pfr,#paper .ppg{width:min(2040px,100%)}}
 #paper .ppg .pk{height:40px}
+/* the page label sits on its own dark plate, so the console behind never shows through the words */
+#paper .ppg .pgl{padding:8px 12px;border-radius:4px;background:rgba(8,10,13,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.4);color:rgba(242,245,248,.88)}
+/* on a phone the paper's Back key takes the strip the LED ticker uses, so the ticker steps aside while the paper is open */
+@media(max-width:899.98px){#tkx{transition:opacity .2s}body:has(#paper.on) #tkx{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}}
 /* the leaf being turned, as on the terms pages: a copy of the old page clipped to the part still flat, and its back (bare newsprint with the print
    showing through) reflected across the fold; the fold throws a shadow on the page beneath and catches the light along its edge */
 .npov{position:absolute;z-index:4;pointer-events:none}
@@ -1566,6 +1648,15 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .shelf.hw .plc .pn{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.3));border:1px solid rgba(60,52,38,.26);border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(60,50,30,.15)}
 .shelf.hw .plc .pn b{color:var(--ink)}
 .shelf.hw .plc .btn:not(.solid){background:rgba(255,255,255,.55)}
+.shelf.hw:not(.m) .plc{align-self:stretch}
+.shelf.hw:not(.m) .plc>.pn:last-child{margin-top:auto}
+.shelf.hw .plc .gapp{display:flex;align-items:center;gap:12px}
+.shelf.hw .plc .gapp .qr{flex:none;width:64px;height:64px;padding:4px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(60,52,38,.3),0 1px 2px rgba(60,50,30,.2)}
+.shelf.hw .plc .gapp .qr svg{display:block;width:100%;height:100%}
+.shelf.hw .plc .gapp b{display:block}
+.shelf.hw .plc .gapp a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.shelf #dvLap,.shelf #dvPh{cursor:pointer}
+.shelf #dvLap:focus-visible,.shelf #dvPh:focus-visible{outline:2px solid #f2f5f8;outline-offset:6px;border-radius:8px}
 
 /* MATERIALS AND LIGHT (design rule: research the real thing, then give every surface its material, its light and its age).
    One key light: the cabin's ceiling lamp, up and to the left. Raised parts are lit on their upper left and shade to the lower right;
@@ -1750,8 +1841,226 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 #ovPlans .ovb>.x{top:-10px;margin-top:-10px;margin-bottom:-26px}
 #ovMethod .ovb>.x{top:-44px;margin-top:-44px;margin-bottom:8px}
 
+/* WIDGETS: what the app puts on a phone and a computer, drawn at true proportions.
+   iPhone 15 Pro, 393 by 852 points: small widget 158, medium 338 by 158, app icon 60, lock screen circle 72 and rectangle 172 by 76,
+   Dynamic Island 126 by 37 at 11 from the top, expanded to the screen width less 11 a side (Apple HIG, Widgets and Live Activities).
+   Pixel 8, 412 by 915 dp: 4 by 2 and 2 by 2 widgets with the system corner radius, themed round icons (Material 3, App widgets).
+   One em on a device is 16 points, so every size below is the real one divided by 16. */
+#ovWidgets .ovb{width:min(1180px,100%);display:flex;flex-direction:column;gap:12px}
+#ovWidgets .ovb>.x{position:absolute;right:14px;top:14px;z-index:8}
+.wgh{flex:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-right:48px}
+.wgh h2{margin:0;font:400 clamp(26px,2.6vw,34px)/1.08 var(--head);letter-spacing:-.015em}
+.wgh p{margin:5px 0 0;color:var(--dim);font-size:14.5px;max-width:64ch}
+.wgsim{font:600 10.5px/1 var(--num);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border:1px dashed var(--line2);border-radius:3px;padding:6px 8px;white-space:nowrap}
+.wgt{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px}
+.wgt::-webkit-scrollbar{display:none}
+.wgt button{flex:none;height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--dim);font:500 14px/1 var(--ui);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.wgt button:hover{color:var(--ink)}
+.wgt button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wgt button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wgb{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center}
+.wgst{display:flex;justify-content:center;align-items:center;min-width:0}
+.wgi h3{margin:0 0 6px;font:400 25px/1.15 var(--head)}
+.wgi>p{margin:0 0 14px;color:var(--dim);font-size:15px;max-width:54ch}
+.wgi dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 18px;font-size:14px;line-height:1.4}
+.wgi dt{color:var(--ink);font-weight:500}
+.wgi dd{margin:0;color:var(--dim)}
+.wgi .acts{margin-top:14px}
+.wgi .wgfp{margin:14px 0 0;font-size:13.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.wgi .wgfp b{color:var(--ink);font-weight:500}
+.wgga{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025)}
+.wgga .qr{flex:none;width:76px;height:76px;padding:4px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.wgga .qr svg{display:block;width:100%;height:100%}
+.wgga>span{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--dim)}
+.wgga b{color:var(--ink);font-weight:500;font-size:14px}
+.wgga a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.wscr:has(.wdi.x) .wsb{opacity:0;transition:opacity .2s}
+.wgga .wgtx{display:block}
+/* the phone: brushed titanium band, glass to the edge, buttons on the sides */
+.wph{--H:clamp(400px,calc(100svh - 268px),600px);position:relative;flex:none;height:var(--H);width:calc(var(--H) * .4884);font-size:calc(var(--H) / 53.25);line-height:1.25;border-radius:4.1em;padding:.8em;
+ background:linear-gradient(150deg,#868b93,#3b3f45 20%,#26292d 48%,#50555c 76%,#2a2d31);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.34),inset 0 0 0 .22em #141619,0 0 0 .05em #08090a,0 2.2em 3.4em rgba(0,0,0,.6),0 .5em 1em rgba(0,0,0,.4)}
+.wph::before{content:"";position:absolute;left:-.24em;top:8.6em;width:.24em;height:2.1em;border-radius:.12em 0 0 .12em;background:linear-gradient(90deg,#2a2d31,#767b82);box-shadow:0 3.6em 0 0 #5d6269,0 7.4em 0 0 #5d6269}
+.wph::after{content:"";position:absolute;right:-.24em;top:13.2em;width:.24em;height:5.6em;border-radius:0 .12em .12em 0;background:linear-gradient(270deg,#2a2d31,#767b82)}
+.wscr{position:relative;width:100%;height:100%;border-radius:3.3em;overflow:hidden;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;text-align:left;isolation:isolate}
+.wscr::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:inherit;background:radial-gradient(16% 7% at 71% 74%,rgba(255,255,255,.04),transparent 70%),radial-gradient(10% 5% at 30% 58%,rgba(255,255,255,.025),transparent 70%),linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.035));box-shadow:inset 0 0 0 .06em rgba(255,255,255,.07)}
+.wsb{position:absolute;left:0;right:0;top:0;z-index:8;height:3.4em;display:flex;align-items:center;justify-content:space-between;padding:.3em 1.7em 0 2.1em;pointer-events:none}
+.wsb .wtime{font-size:1.06em;font-weight:600;letter-spacing:-.01em}
+.wsb .ic{display:flex;align-items:center;gap:.4em}
+.wsb .sg{display:flex;align-items:flex-end;gap:.13em;height:.75em}
+.wsb .sg i{width:.2em;border-radius:.06em;background:#fff}
+.wsb .sg i:nth-child(1){height:30%}.wsb .sg i:nth-child(2){height:52%}.wsb .sg i:nth-child(3){height:76%}.wsb .sg i:nth-child(4){height:100%}
+.wsb .bt{position:relative;width:1.55em;height:.78em;border-radius:.24em;border:.07em solid rgba(255,255,255,.5);padding:.08em}
+.wsb .bt::before{content:"";display:block;width:78%;height:100%;border-radius:.12em;background:#fff}
+.wsb .bt::after{content:"";position:absolute;right:-.2em;top:50%;width:.1em;height:.3em;margin-top:-.15em;border-radius:0 .1em .1em 0;background:rgba(255,255,255,.5)}
+.wdi{position:absolute;left:50%;top:.69em;z-index:9;width:7.875em;height:2.3125em;transform:translateX(-50%);border-radius:1.16em;background:#000}
+.wdi::after{content:"";position:absolute;right:1.1em;top:50%;width:.7em;height:.7em;margin-top:-.35em;border-radius:50%;background:radial-gradient(circle at 36% 34%,#34476a 0 16%,#0c1220 46%,#040507 72%)}
+/* home screen */
+.whs{position:absolute;inset:0;padding:4.5em 1.72em 0;background:radial-gradient(110% 60% at 15% 0%,#2e4f80,#122039 46%,#070b14 82%),#070b14}
+.whs::before{content:"";position:absolute;right:-40%;bottom:-18%;width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(110,160,230,.28),rgba(40,70,120,.12) 45%,transparent 70%)}
+.whs>*{position:relative}
+.wgrow{display:flex;justify-content:space-between;align-items:flex-start}
+.wwg{position:relative;overflow:hidden;border-radius:1.38em;padding:.95em 1.05em;color:#f2f4f7;background:linear-gradient(160deg,rgba(46,54,70,.94),rgba(22,27,37,.96));box-shadow:inset 0 0 0 .05em rgba(255,255,255,.09),0 .2em .6em rgba(0,0,0,.3)}
+.wsm{width:9.875em;height:9.875em;display:flex;flex-direction:column}
+.wmd{width:21.125em;height:9.875em;margin-top:1.375em}
+.wh{display:flex;align-items:center;gap:.4em;font-size:.72em;font-weight:600;color:rgba(242,244,247,.72);white-space:nowrap}
+.wh svg{flex:none;width:1.4em;height:1.4em;color:#fff}
+.wh .wtm{margin-left:auto;font-weight:500}
+.wbig{display:block;margin-top:.14em;font-size:3.1em;font-weight:600;line-height:1;letter-spacing:-.02em}
+.wl{font-size:.8em;font-weight:500;line-height:1.2}
+.wft{margin-top:auto;font-size:.64em;color:rgba(242,244,247,.62)}
+.wpl{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding:.34em 0;border-bottom:.05em solid rgba(255,255,255,.09)}
+.wpl b{font-size:.92em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpl>span{flex:none;font-size:.76em;color:rgba(242,244,247,.72)}
+.wpl .num{font-size:1.3em;font-weight:600;color:#fff}
+.wlt{margin:.4em 0 0;font-size:.68em;color:rgba(242,244,247,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wic4{width:9.875em;height:9.875em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;justify-items:center;align-items:start}
+.wrow4{display:flex;justify-content:space-between;margin-top:1.4em;padding:0 .1em}
+.wapp{display:flex;flex-direction:column;align-items:center;gap:.32em;width:4.4em}
+.wapp>i{position:relative;display:grid;place-items:center;width:3.75em;height:3.75em;border-radius:.9em;background:linear-gradient(160deg,#30343a,#15171a);box-shadow:inset 0 0 0 .05em rgba(255,255,255,.1),0 .15em .4em rgba(0,0,0,.35)}
+.wapp:not(.me)>i svg{width:1.9em;height:1.9em;fill:none;stroke:var(--gc,#fff);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wapp.me>i{background:radial-gradient(120% 90% at 30% 15%,#22385a,#0a1222 70%);color:#fff}
+.wapp.me>i svg{width:2.5em;height:2.5em}
+.wapp>span{max-width:100%;font-size:.69em;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .1em .2em rgba(0,0,0,.5)}
+.wdots{position:absolute;left:0;right:0;bottom:8.2em;display:flex;justify-content:center;gap:.5em}
+.wdots i{width:.46em;height:.46em;border-radius:50%;background:rgba(255,255,255,.35)}.wdots i.on{background:#fff}
+.wdock{position:absolute;left:.8em;right:.8em;bottom:1.05em;height:6em;border-radius:2.3em;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .05em rgba(255,255,255,.13)}
+.wdock .wapp>span{display:none}
+.whb{position:absolute;left:50%;bottom:.5em;z-index:9;width:8.4em;height:.31em;margin-left:-4.2em;border-radius:.2em;background:#fff}
+/* lock screen */
+.wls{position:absolute;inset:0;text-align:center;background:radial-gradient(90% 60% at 50% 28%,#1c2c47,#070b14 76%)}
+.wls .earth{position:absolute;left:-55%;width:210%;aspect-ratio:1;top:62%;border-radius:50%;background:url(tex/earth_atmos_2048.jpg) 24% 32%/230% 100%;box-shadow:inset -3em -7em 8em rgba(0,0,0,.92),inset 0 1em 2em rgba(233,238,245,.16),0 -.3em 2em rgba(233,238,245,.32)}
+.wls>*{position:relative}
+.wld{margin-top:4.7em;display:flex;justify-content:center;align-items:center;gap:.55em;font-size:1.04em;font-weight:600;color:rgba(255,255,255,.9)}
+.wil{display:inline-flex;align-items:center;gap:.3em}
+.wil i{width:.48em;height:.48em;border-radius:50%;background:#fff}
+.wltime{margin-top:.04em;font:600 6.1em/1 "SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.025em;color:rgba(255,255,255,.95)}
+.wacc{display:flex;justify-content:center;gap:.9em;margin-top:.8em}
+.wrect{width:10.75em;height:4.75em;border-radius:1em;padding:.45em .75em;display:flex;flex-direction:column;justify-content:center;gap:.06em;text-align:left;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wh2{display:flex;align-items:center;gap:.3em;font-size:.68em;font-weight:600;color:rgba(255,255,255,.76)}
+.wh2 svg{width:1.25em;height:1.25em}
+.wrect .r{display:flex;justify-content:space-between;gap:.5em;font-size:.84em;font-weight:600}
+.wcirc{position:relative;width:4.5em;height:4.5em;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wcirc svg{position:absolute;inset:.32em;width:calc(100% - .64em);height:calc(100% - .64em);transform:rotate(-90deg)}
+.wcirc circle{fill:none;stroke-width:3;stroke-linecap:round}
+.wcirc .t{stroke:rgba(255,255,255,.22)}.wcirc .v{stroke:#fff}
+.wcirc b{font-size:1.25em;font-weight:700;line-height:1}
+.wcirc small{font-size:.58em;line-height:1.1;color:rgba(255,255,255,.76)}
+.wnt{position:absolute;left:.85em;right:.85em;bottom:7.5em;display:grid;grid-template-columns:2.4em minmax(0,1fr);column-gap:.7em;row-gap:.12em;padding:.85em .95em;border-radius:1.4em;text-align:left;background:rgba(42,46,54,.64);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 .05em rgba(255,255,255,.1)}
+.wnt .aico{grid-row:1/3;width:2.4em;height:2.4em;border-radius:.6em;display:grid;place-items:center;color:#fff;background:radial-gradient(120% 90% at 30% 15%,#22385a,#0a1222 70%)}
+.wnt .aico svg{width:1.65em;height:1.65em}
+.wnt .t{display:flex;justify-content:space-between;font-size:.82em;font-weight:600}
+.wnt .t span{font-weight:400;color:rgba(255,255,255,.62)}
+.wnt p{margin:0;font-size:.82em;line-height:1.3;color:rgba(255,255,255,.92);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wlb{position:absolute;bottom:2.9em;width:3.1em;height:3.1em;border-radius:50%;display:grid;place-items:center;background:rgba(42,46,54,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wlb.l{left:2.9em}.wlb.r{right:2.9em}
+.wlb svg{width:1.45em;height:1.45em;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* the Live Activity in the Dynamic Island: compact (mark and count either side of the cameras), expanded on a press */
+.wdi.la{display:flex;align-items:center;justify-content:space-between;padding:0 .7em 0 .62em;cursor:pointer;transition:width .5s cubic-bezier(.32,1.25,.5,1),height .5s cubic-bezier(.32,1.25,.5,1),border-radius .5s cubic-bezier(.32,1.25,.5,1),padding .3s}
+.wdi.la::after{display:none}
+.wdi.la.c{width:13.6em}
+.wdi.la.x{width:23em;height:10.7em;border-radius:2.9em;padding:1.15em 1.35em;align-items:stretch}
+.wdi.la:focus-visible{outline:.12em solid #fff;outline-offset:.2em}
+.wdi .dl svg{display:block;width:1.45em;height:1.45em;color:#fff}
+.wdi .dr{display:flex;align-items:center;gap:.25em;font-size:.95em;font-weight:600;color:#ffb444}
+.wdi .dr svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wdi.vok .dr{color:#4cd964}
+.wdi .dx{display:none}
+.wdi.x .dl,.wdi.x .dr{display:none}
+.wdi.x .dx{display:flex;flex-direction:column;gap:.72em;width:100%;animation:wdin .32s .2s both}
+@keyframes wdin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.dxh{display:flex;align-items:center;gap:.7em}
+.dxh .dlm svg{display:block;width:2.4em;height:2.4em;color:#fff}
+.dxh b{display:block;font-size:1.02em;font-weight:600}
+.dxh small{display:block;font-size:.78em;color:#ffb444}
+.dxn{margin-left:auto;font-size:1.5em;font-weight:600;color:#ffb444}
+.wdi.vok .dxh small,.wdi.vok .dxn{color:#4cd964}
+.dxm{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+.dxm i{height:.42em;border-radius:.21em;background:rgba(255,255,255,.18);transition:background .4s}
+.dxm i.f{background:#ffb444}.wdi.vok .dxm i.f{background:#4cd964}
+.dxo{display:grid;gap:.28em;font-size:.76em;color:rgba(255,255,255,.8)}
+.dxo>span{display:flex;justify-content:space-between;gap:1em;white-space:nowrap}
+.dxo>span>span{color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){.wdi.la{transition:none}.wdi.x .dx{animation:none}}
+/* the Android phone: a satin aluminium band, a punch-hole camera, Material You colours taken from the wallpaper */
+.wph.and{width:calc(var(--H) * .4704);border-radius:3.5em;padding:.6em;background:linear-gradient(150deg,#5b6068,#2b2e33 26%,#1d1f22 52%,#3d4147 80%,#232528)}
+.wph.and::before{left:auto;right:-.22em;top:11.5em;height:4.4em;border-radius:0 .12em .12em 0;background:linear-gradient(270deg,#2a2d31,#767b82);box-shadow:none}
+.wph.and::after{top:17.6em;height:7.2em}
+.wph.and .wscr{border-radius:3em;font-family:"Google Sans",Roboto,Inter,system-ui,sans-serif}
+.wph.and .wpunch{position:absolute;left:50%;top:.85em;z-index:9;width:1.1em;height:1.1em;margin-left:-.55em;border-radius:50%;background:radial-gradient(circle at 36% 34%,#2c3c58 0 18%,#090c13 50%,#020203 75%);box-shadow:0 0 0 .1em #0c0d0f}
+.wph.and .wsb{padding:.2em 1.7em 0 1.9em}
+.wph.and .wsb .wtime{font-weight:500}
+.was{position:absolute;inset:0;padding:4.4em 1.4em 0;background:radial-gradient(110% 60% at 85% 0%,#3d4d70,#141c2c 55%,#0a0e16)}
+.was>*{position:relative}
+.wag b{display:block;font-size:1.75em;font-weight:400;line-height:1.1;color:#e8edf8}
+.wag span{font-size:.95em;color:rgba(232,237,248,.78)}
+.wmw{position:relative;overflow:hidden;border-radius:1.75em;padding:1em 1.15em;color:#e3e9f6;background:#25304a;box-shadow:inset 0 0 0 .05em rgba(168,199,250,.08)}
+.wmw .wh{color:#a8c7fa}
+.wmw .wh svg{color:#a8c7fa}
+.wmw .wpl{border-color:rgba(168,199,250,.16)}
+.wmw .wpl .num{color:#e3e9f6}
+.w42{margin-top:1.4em;height:10.2em}
+.w22{width:10em;height:10em;display:flex;flex-direction:column}
+.w22 .wft{color:rgba(227,233,246,.62)}
+.was .wgrow{margin-top:1.3em}
+.was .wic4{width:10em;height:10em}
+.was .wapp>i{border-radius:50%;background:#253047;box-shadow:none}
+.was .wapp:not(.me)>i svg{stroke:#a8c7fa}
+.was .wapp.me>i{background:#253047;color:#a8c7fa}
+.wsearch{position:absolute;left:1.4em;right:1.4em;bottom:9.3em;height:3.5em;border-radius:1.75em;display:flex;align-items:center;gap:.8em;padding:0 1.2em;background:#222a3b;color:rgba(227,233,246,.72)}
+.wsearch span{font-size:.95em;margin-right:auto}
+.wsearch svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.wadock{position:absolute;left:1.6em;right:1.6em;bottom:3.4em;display:flex;justify-content:space-between}
+.wadock .wapp>span{display:none}
+.wgbar{position:absolute;left:50%;bottom:.95em;width:6.8em;height:.3em;margin-left:-3.4em;border-radius:.15em;background:rgba(255,255,255,.78)}
+/* the desktop: a monitor on a stand, a desktop with the widget window kept on top */
+.wmon{--W:min(640px,calc(100vw - 120px));position:relative;flex:none;width:var(--W);font-size:max(7px,calc(var(--W) / 58))}
+.wmsc{position:relative;aspect-ratio:16/10;overflow:hidden;border:1.1em solid #0c0e11;border-bottom-width:1.6em;border-radius:1.1em;color:#eef1f5;font-family:Inter,system-ui,sans-serif;text-align:left;
+ background:radial-gradient(70% 90% at 78% 110%,rgba(120,170,240,.32),transparent 60%),radial-gradient(90% 70% at 10% 0%,#28406a,#0f1a2e 55%,#070b14);box-shadow:0 0 0 .08em #2b3036,inset 0 0 0 .06em rgba(255,255,255,.05),0 1.4em 2.6em rgba(0,0,0,.55)}
+.wmsc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.07),rgba(255,255,255,0) 30%)}
+.wmst{position:relative;width:22%;height:3.4em;margin:0 auto;background:linear-gradient(90deg,#3a3f46,#a7adb5 45%,#c7ccd2 55%,#4a5057);clip-path:polygon(18% 0,82% 0,92% 100%,8% 100%)}
+.wmst::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-.7em;height:.8em;border-radius:.3em;background:linear-gradient(#bfc4ca,#7d838a);box-shadow:0 .5em 1em rgba(0,0,0,.5)}
+.wmb{position:absolute;left:0;right:0;top:0;height:2em;display:flex;align-items:center;gap:1.4em;padding:0 1.2em;font-size:.95em;background:rgba(10,14,22,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wmb svg{width:1.25em;height:1.25em;display:block}
+.wmb .r{margin-left:auto;color:rgba(238,241,245,.8)}
+.wdw{position:absolute;border-radius:1.1em;padding:1em 1.15em;background:rgba(20,26,38,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.1),0 .8em 1.8em rgba(0,0,0,.45)}
+.wdw.g{left:2.6em;top:3.6em;width:21em;display:flex;align-items:center;gap:1em}
+.wdw.g .mglobe{width:5.2em;height:5.2em;box-shadow:inset -.6em -.8em 1.2em rgba(0,0,0,.6)}
+.wdw.g>span:last-child{display:flex;flex-direction:column;gap:.1em;font-size:1.05em}
+.wdw small{font-size:.78em;color:rgba(238,241,245,.65)}
+.wdw.g b{font-size:1.15em;font-weight:600}
+.wdw.b{left:2.6em;top:12.6em;width:21em}
+.wdw.b .wh{font-size:.85em}
+.wbi{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8em;padding:.5em 0;border-bottom:.07em solid rgba(255,255,255,.08)}
+.wbi b{font-size:.95em;font-weight:600}
+.wbi>span:not(.num){grid-column:1;font-size:.85em;color:rgba(238,241,245,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbi .num{grid-column:2;grid-row:1/3;align-self:center;font-size:1.3em;font-weight:600}
+.wdt{position:absolute;right:1.4em;top:3em;width:22em;display:flex;gap:.8em;padding:.9em 1em;border-radius:1em;background:rgba(36,40,48,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.1),0 .6em 1.4em rgba(0,0,0,.4)}
+.wdt .aico{flex:none;width:2.6em;height:2.6em;border-radius:.65em;display:grid;place-items:center;color:#fff;background:radial-gradient(120% 90% at 30% 15%,#22385a,#0a1222 70%)}
+.wdt .aico svg{width:1.8em;height:1.8em}
+.wdt>span:last-child{display:flex;flex-direction:column;gap:.15em;font-size:.95em;min-width:0}
+.wdt>span:last-child span{color:rgba(238,241,245,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdk{position:absolute;left:50%;bottom:.8em;transform:translateX(-50%);display:flex;gap:.7em;padding:.55em .7em;border-radius:1.2em;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wdk i{width:2.8em;height:2.8em;border-radius:.7em;background:linear-gradient(160deg,#3a3f46,#1b1e22);box-shadow:inset 0 0 0 .07em rgba(255,255,255,.1)}
+.wdk i.me{display:grid;place-items:center;color:#fff;background:radial-gradient(120% 90% at 30% 15%,#22385a,#0a1222 70%)}
+.wdk i.me svg{width:1.9em;height:1.9em}
+@media(max-width:899.98px){
+ #ovWidgets .ovb{gap:10px}
+ .wgh{padding-right:44px}
+ .wgh p{font-size:14px}
+ .wgb{grid-template-columns:minmax(0,1fr);gap:18px}
+ .wph{--H:clamp(380px,62svh,560px)}
+ .wmon{--W:min(560px,calc(100vw - 56px))}
+}
+@media(max-width:600px){
+ .wmsc{aspect-ratio:4/5}
+ .wdw.g,.wdw.b,.wdt{left:1.2em;right:1.2em;width:auto}
+ .wdt{top:3em}.wdw.g{top:9.6em}.wdw.b{top:17.6em}
+ .wgi dl{grid-template-columns:minmax(0,1fr);gap:2px 0}
+ .wgi dd{margin-bottom:8px}
+}
+
 /* PLANS and the ACCESS terminal: a display behind glass in a painted bezel, screws in the corners, dust and a smudge on the pane */
-#ovPlans .ovb{border:11px solid transparent;border-radius:18px;
+#ovPlans .ovb,#ovWidgets .ovb{border:11px solid transparent;border-radius:18px;
  background:
   linear-gradient(118deg,rgba(255,255,255,.05),rgba(255,255,255,0) 32%) padding-box,
   var(--tx-print) 4% 100%/280px 175px no-repeat padding-box,
@@ -1794,7 +2103,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .term.m .tsteps li{font-size:0;gap:0;height:24px}
 .term.m .tsteps li.on{font-size:13px;gap:8px}
 .term.m .tfree{display:none}
-.term.m .tmain{padding:22px 18px 24px;justify-content:flex-start;overflow:auto}
+.term.m .tmain{padding:22px 18px 36px;justify-content:flex-start;overflow:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent calc(100% - 8px));mask-image:linear-gradient(#000 calc(100% - 30px),transparent calc(100% - 8px))}
 .term.m .tmain h3{font-size:27px}
 .term.m .sso{grid-template-columns:1fr}
 .term.m .fld{flex-direction:column}
@@ -2197,6 +2506,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .paying .gbar i{transition-duration:1.4s}
 @media(max-width:899.98px){
  #toast{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:column-reverse}
+ body:has(#sndPop:not([hidden])) #toast{top:auto;bottom:calc(var(--tabh,72px) + 14px + env(safe-area-inset-bottom,0px));flex-direction:column}
  .ti{transform:translateY(-12px)}
  .ti.out{transform:translateY(-8px)}
  #share{padding:10px}
@@ -2720,6 +3030,12 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 
 <div id="paper" role="dialog" aria-label="Today's paper"><div class="pbar"><span><b>Today's paper</b>The same brief and the same sources, printed</span><a class="btn sm pback" id="pBack" href="#window"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="pBackT">Back</span></a></div><div class="pfr flat" id="pfr"><article class="paper" id="ppr" lang="en"></article><i class="psheen" aria-hidden="true"></i></div><div class="pgw ppg" id="ppg" role="group" aria-label="Pages" hidden><button type="button" class="pk" data-np="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Previous</span></button><span class="pgl" aria-live="polite"></span><button type="button" class="pk" data-np="1"><span>Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
 
+<div class="ov" id="ovWidgets" role="dialog" aria-labelledby="wgH"><div class="ovb"><button class="x" data-close aria-label="Close">×</button>
+ <div class="wgh"><div><h2 id="wgH">Widgets and the Dynamic Island</h2><p>What the app puts on your phone and your computer: the same outlet counts as the site, never a score.</p></div><span class="wgsim">Simulation, today's stories</span></div>
+ <div class="wgt" id="wgT" role="tablist" aria-label="Where it shows"></div>
+ <div class="wgb"><div class="wgst" id="wgS" role="tabpanel" aria-labelledby="wgH"></div><div class="wgi"><div id="wgI"></div><div class="wgga"><span class="qr"><svg viewBox="-2 -2 41 41" role="img" aria-label="QR code for the WeWantPeace Android app on Google Play" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM10 0h2v1h-2zM16 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM25 0h3v1h-3zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM25 1h3v1h-3zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h2v1h-2zM16 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h2v1h-2zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h2v1h-2zM22 4h2v1h-2zM25 4h4v1h-4zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM14 5h1v1h-1zM16 5h6v1h-6zM24 5h5v1h-5zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM24 8h6v1h-6zM31 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM9 9h3v1h-3zM13 9h3v1h-3zM19 9h5v1h-5zM25 9h1v1h-1zM28 9h3v1h-3zM36 9h1v1h-1zM1 10h1v1h-1zM3 10h4v1h-4zM10 10h3v1h-3zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM30 10h1v1h-1zM35 10h2v1h-2zM0 11h4v1h-4zM5 11h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM32 11h2v1h-2zM0 12h2v1h-2zM5 12h3v1h-3zM11 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h2v1h-2zM28 12h4v1h-4zM33 12h1v1h-1zM35 12h2v1h-2zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h2v1h-2zM12 13h3v1h-3zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h1v1h-1zM29 13h3v1h-3zM34 13h3v1h-3zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM30 14h3v1h-3zM34 14h1v1h-1zM36 14h1v1h-1zM2 15h3v1h-3zM8 15h2v1h-2zM11 15h9v1h-9zM23 15h4v1h-4zM28 15h1v1h-1zM32 15h1v1h-1zM5 16h2v1h-2zM9 16h3v1h-3zM14 16h2v1h-2zM18 16h2v1h-2zM22 16h3v1h-3zM28 16h3v1h-3zM33 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM13 17h4v1h-4zM18 17h3v1h-3zM26 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h3v1h-3zM0 18h9v1h-9zM12 18h1v1h-1zM14 18h3v1h-3zM21 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM33 18h4v1h-4zM1 19h3v1h-3zM8 19h3v1h-3zM12 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h2v1h-2zM34 19h2v1h-2zM0 20h1v1h-1zM2 20h2v1h-2zM5 20h2v1h-2zM8 20h1v1h-1zM13 20h4v1h-4zM20 20h2v1h-2zM23 20h4v1h-4zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM8 21h2v1h-2zM13 21h2v1h-2zM16 21h1v1h-1zM20 21h3v1h-3zM24 21h2v1h-2zM28 21h4v1h-4zM33 21h1v1h-1zM35 21h2v1h-2zM1 22h2v1h-2zM6 22h3v1h-3zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM25 22h1v1h-1zM29 22h2v1h-2zM35 22h2v1h-2zM1 23h5v1h-5zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM17 23h1v1h-1zM19 23h7v1h-7zM28 23h3v1h-3zM35 23h2v1h-2zM0 24h1v1h-1zM4 24h6v1h-6zM12 24h1v1h-1zM14 24h2v1h-2zM20 24h1v1h-1zM22 24h2v1h-2zM25 24h3v1h-3zM29 24h2v1h-2zM33 24h1v1h-1zM35 24h1v1h-1zM1 25h1v1h-1zM4 25h2v1h-2zM7 25h2v1h-2zM10 25h2v1h-2zM13 25h5v1h-5zM20 25h2v1h-2zM24 25h1v1h-1zM29 25h2v1h-2zM33 25h4v1h-4zM0 26h1v1h-1zM2 26h1v1h-1zM6 26h3v1h-3zM11 26h1v1h-1zM13 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h4v1h-4zM33 26h1v1h-1zM36 26h1v1h-1zM1 27h3v1h-3zM7 27h2v1h-2zM10 27h4v1h-4zM15 27h1v1h-1zM17 27h2v1h-2zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h3v1h-3zM6 28h2v1h-2zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h3v1h-3zM24 28h1v1h-1zM26 28h7v1h-7zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h2v1h-2zM35 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM13 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h2v1h-2zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h3v1h-3zM15 31h6v1h-6zM22 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h5v1h-5zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h5v1h-5zM14 33h6v1h-6zM21 33h1v1h-1zM24 33h1v1h-1zM31 33h2v1h-2zM34 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM28 34h2v1h-2zM31 34h6v1h-6zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h3v1h-3zM16 35h1v1h-1zM19 35h4v1h-4zM25 35h4v1h-4zM31 35h1v1h-1zM0 36h7v1h-7zM8 36h2v1h-2zM13 36h1v1h-1zM15 36h3v1h-3zM20 36h3v1h-3zM24 36h2v1h-2zM27 36h4v1h-4zM35 36h2v1h-2z" fill="#111"/></svg></span><span><b>Android app</b><span class="wgtx">Scan with your phone, or <a href="https://play.google.com/store/apps/details?id=com.wewantpeace.app" target="_blank" rel="noopener">open it on Google Play</a>.</span><span>iPhone app: not in the App Store yet. The site and the weekly email work on iPhone today.</span></span></div></div></div>
+</div></div>
+
 <div class="ov" id="ovPlans" role="dialog" aria-labelledby="plH"><div class="ovb plansb"><button class="x" data-close aria-label="Close">×</button>
  <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.</p></div>
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
@@ -2737,7 +3053,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
    <tr class="grp"><th colspan="3" scope="colgroup">Places and alerts</th></tr>
    <tr><th scope="row">Places you follow, a country or a city with a radius</th><td class="num">2</td><td class="pro num">10</td></tr>
    <tr><th scope="row">Alerts a day</th><td class="num">5</td><td class="pro num">50</td></tr>
-   <tr><th scope="row">How alerts arrive</th><td>As they happen</td><td class="pro">As they happen, or a daily or weekly summary</td></tr>
+   <tr><th scope="row">How alerts arrive</th><td>Right away</td><td class="pro">Right away, or a daily or weekly summary</td></tr>
    <tr><th scope="row">Critical events arrive right away, past the limit and the summary</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr><th scope="row">Quiet hours</th><td><i class="no" role="img" aria-label="Not included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="grp c2"><th colspan="3" scope="colgroup">History and trips</th></tr>
@@ -2821,22 +3137,31 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
   <div class="whead"><h2>Shelf</h2><div class="m"><span>Where the globe goes with you</span></div></div>
-  <div class="dv" id="dvLap"></div>
-  <div class="dv" id="dvPh"></div>
+  <div class="dv" id="dvLap" data-wg="desk" role="link" tabindex="0" aria-label="Preview the desktop widget"></div>
+  <div class="dv" id="dvPh" data-wg="lock" role="link" tabindex="0" aria-label="See the phone widgets"></div>
   <div class="dv"><div class="scard" id="scard"></div></div>
   <div class="plank" aria-hidden="true"><span>Laptop</span><span>Phone</span><span>Link preview</span><i class="br l"></i><i class="br r"></i><i class="cord"></i></div>
-  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button></div>
-   <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
-  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Dynamic Island and lock screen</b><span>The island stays up to 8 hours after a change. The lock screen widget refreshes through the day. Android gets a home screen widget.</span></div>
-  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Share card</b><div class="acts"><button class="btn sm" data-share-app="x">Post on X</button><button class="btn sm" data-share-app="rd">Reddit</button><button class="btn sm" data-share-app="tg">Telegram</button><button class="btn sm" data-share-app="sheet">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>
-   <div class="pn sp"><b>Invite 3 friends, get a month of Pro</b>Paid in Pro time and a badge, never cash.<div class="prog" id="invP"><i class="f"></i><i></i><i></i></div><div class="acts"><span id="invN"><span class="num">1 of 3</span> joined</span><button class="btn sm solid" data-invite>Invite friends</button></div></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button><a class="btn sm" href="#widgets" data-wg="desk">Preview</a></div>
+   <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
    <div class="pn sp"><b>Help verify</b>Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.<div class="bdg"><svg viewBox="0 0 42 42" aria-hidden="true"><defs><linearGradient id="bdR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".35" stop-color="#c9a24f"/><stop offset=".7" stop-color="#8a6a28"/><stop offset="1" stop-color="#5b4418"/></linearGradient><radialGradient id="bdE" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#2f5d8c"/><stop offset=".7" stop-color="#1b3a5c"/><stop offset="1" stop-color="#11263d"/></radialGradient></defs><circle cx="21" cy="21" r="19.5" fill="url(#bdR)"/><circle cx="21" cy="21" r="19.5" fill="none" stroke="#3d2d0f" stroke-width=".8" opacity=".6"/><circle cx="21" cy="21" r="15.6" fill="#4a3810"/><circle cx="21" cy="21" r="15" fill="url(#bdE)"/><circle cx="21" cy="21" r="8.2" fill="none" stroke="#e8d7a8" stroke-width="1.3"/><path d="M12.8 21h16.4M21 12.8c-3 2.3-3 14.1 0 16.4M21 12.8c3 2.3 3 14.1 0 16.4" fill="none" stroke="#e8d7a8" stroke-width="1"/><path d="m26.2 25.6 2.4 2.5 5-6" fill="none" stroke="#f2c25a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 15.5A14 14 0 0 1 17 7.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><path d="M24 30.5 30.5 23.2" stroke="#fff" stroke-width=".35" opacity=".35"/><circle cx="7.2" cy="25" r=".7" fill="#fff6d8" opacity=".7"/></svg><span><b>Contributor badge</b><span class="num" id="bdgN">2</span> links held up</span></div><div class="acts"><button class="btn sm" data-fb="src">Add a link</button><button class="btn sm" data-fb="bad">Flag a mistake</button></div></div></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Phone widgets</b><span>Home screen, lock screen and the Dynamic Island, with the same outlet counts.</span><div class="acts"><a class="btn sm" href="#widgets" data-wg="home">See every widget</a></div>
+   <div class="pn sp gapp"><span class="qr"><svg viewBox="-2 -2 41 41" role="img" aria-label="QR code for the WeWantPeace Android app on Google Play" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM10 0h2v1h-2zM16 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM25 0h3v1h-3zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM25 1h3v1h-3zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h2v1h-2zM16 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h2v1h-2zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h2v1h-2zM22 4h2v1h-2zM25 4h4v1h-4zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM14 5h1v1h-1zM16 5h6v1h-6zM24 5h5v1h-5zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM24 8h6v1h-6zM31 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM9 9h3v1h-3zM13 9h3v1h-3zM19 9h5v1h-5zM25 9h1v1h-1zM28 9h3v1h-3zM36 9h1v1h-1zM1 10h1v1h-1zM3 10h4v1h-4zM10 10h3v1h-3zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM30 10h1v1h-1zM35 10h2v1h-2zM0 11h4v1h-4zM5 11h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM32 11h2v1h-2zM0 12h2v1h-2zM5 12h3v1h-3zM11 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h2v1h-2zM28 12h4v1h-4zM33 12h1v1h-1zM35 12h2v1h-2zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h2v1h-2zM12 13h3v1h-3zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h1v1h-1zM29 13h3v1h-3zM34 13h3v1h-3zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM30 14h3v1h-3zM34 14h1v1h-1zM36 14h1v1h-1zM2 15h3v1h-3zM8 15h2v1h-2zM11 15h9v1h-9zM23 15h4v1h-4zM28 15h1v1h-1zM32 15h1v1h-1zM5 16h2v1h-2zM9 16h3v1h-3zM14 16h2v1h-2zM18 16h2v1h-2zM22 16h3v1h-3zM28 16h3v1h-3zM33 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM13 17h4v1h-4zM18 17h3v1h-3zM26 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h3v1h-3zM0 18h9v1h-9zM12 18h1v1h-1zM14 18h3v1h-3zM21 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM33 18h4v1h-4zM1 19h3v1h-3zM8 19h3v1h-3zM12 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h2v1h-2zM34 19h2v1h-2zM0 20h1v1h-1zM2 20h2v1h-2zM5 20h2v1h-2zM8 20h1v1h-1zM13 20h4v1h-4zM20 20h2v1h-2zM23 20h4v1h-4zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM8 21h2v1h-2zM13 21h2v1h-2zM16 21h1v1h-1zM20 21h3v1h-3zM24 21h2v1h-2zM28 21h4v1h-4zM33 21h1v1h-1zM35 21h2v1h-2zM1 22h2v1h-2zM6 22h3v1h-3zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM25 22h1v1h-1zM29 22h2v1h-2zM35 22h2v1h-2zM1 23h5v1h-5zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM17 23h1v1h-1zM19 23h7v1h-7zM28 23h3v1h-3zM35 23h2v1h-2zM0 24h1v1h-1zM4 24h6v1h-6zM12 24h1v1h-1zM14 24h2v1h-2zM20 24h1v1h-1zM22 24h2v1h-2zM25 24h3v1h-3zM29 24h2v1h-2zM33 24h1v1h-1zM35 24h1v1h-1zM1 25h1v1h-1zM4 25h2v1h-2zM7 25h2v1h-2zM10 25h2v1h-2zM13 25h5v1h-5zM20 25h2v1h-2zM24 25h1v1h-1zM29 25h2v1h-2zM33 25h4v1h-4zM0 26h1v1h-1zM2 26h1v1h-1zM6 26h3v1h-3zM11 26h1v1h-1zM13 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h4v1h-4zM33 26h1v1h-1zM36 26h1v1h-1zM1 27h3v1h-3zM7 27h2v1h-2zM10 27h4v1h-4zM15 27h1v1h-1zM17 27h2v1h-2zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h3v1h-3zM6 28h2v1h-2zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h3v1h-3zM24 28h1v1h-1zM26 28h7v1h-7zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h2v1h-2zM35 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM13 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h2v1h-2zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h3v1h-3zM15 31h6v1h-6zM22 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h5v1h-5zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h5v1h-5zM14 33h6v1h-6zM21 33h1v1h-1zM24 33h1v1h-1zM31 33h2v1h-2zM34 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM28 34h2v1h-2zM31 34h6v1h-6zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h3v1h-3zM16 35h1v1h-1zM19 35h4v1h-4zM25 35h4v1h-4zM31 35h1v1h-1zM0 36h7v1h-7zM8 36h2v1h-2zM13 36h1v1h-1zM15 36h3v1h-3zM20 36h3v1h-3zM24 36h2v1h-2zM27 36h4v1h-4zM35 36h2v1h-2z" fill="#111"/></svg></span><span><b>Android app</b>Scan, or <a href="https://play.google.com/store/apps/details?id=com.wewantpeace.app" target="_blank" rel="noopener">open Google Play</a>. iPhone app planned.</span></div></div>
+  <div class="plc"><i class="straps" aria-hidden="true"></i><b>Share card</b><div class="acts"><button class="btn sm" data-share-app="x">Post on X</button><button class="btn sm" data-share-app="rd">Reddit</button><button class="btn sm" data-share-app="tg">Telegram</button><button class="btn sm" data-share-app="sheet">More apps</button></div><span>The same 1200 by 630 image a shared link shows. Every card carries its source count.</span>
+   <div class="pn sp"><b>Invite 3 friends, get a month of Pro</b>Paid in Pro time and a badge, never cash.<div class="prog" id="invP"><i class="f"></i><i></i><i></i></div><div class="acts"><span id="invN"><span class="num">1 of 3</span> joined</span><button class="btn sm solid" data-invite>Invite friends</button></div></div></div>
+
  </div>
  <div class="wall term hw" id="wAuth"><i class="scan"></i>
   <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg><b>Access</b><span id="tMode">Create your account</span><span class="num" id="tClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Leave the terminal">Back</button></div>
   <div class="tscr"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
    <aside class="tside"><ol class="tsteps" id="tSteps"></ol><div class="tfree" id="tFree"><b>Free includes</b><ul><li>Today's brief and every source</li><li>Follow 2 places</li><li>Up to 5 alerts a day</li><li>7 days of history</li></ul></div></aside>
    <div class="tmain"><div class="tstage" id="tStage"></div></div>
+  </div>
+ </div>
+ <div class="wall term hw off" id="wIssue"><i class="scan"></i>
+  <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg><b>Incident file</b><span id="iMode">Story</span><span class="num" id="iClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Put the tablet down">Back</button></div>
+  <div class="tscr"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
+   <aside class="tside"><div class="inav" id="iNav" role="tablist" aria-label="Incident file"></div><div class="ialso" id="iAlso"></div></aside>
+   <div class="tmain" id="iMain" role="tabpanel"></div>
   </div>
  </div>
 </div>
@@ -2849,7 +3174,7 @@ const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document
 /* the pages outside the cabin (one story or one country on its own page, settings, the alerts inbox, the legal pages) are drafted in pages.html beside this file; /v2 points the same links at its own copy */
 const PG=(k,a)=>'pages.html#'+k+(a!=null?'/'+encodeURIComponent(a):'');
 /* going there takes today's stories and the signed-in plan along, so the page opens on the same story and the same account */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="pages.html#"]');if(!a)return;try{sessionStorage.setItem('wwp-brief',JSON.stringify(D));sessionStorage.setItem('wwp-who',JSON.stringify({plan:AU.user?(AU.tier==='business'?'business':AU.pass?'pass':(AU.plan||'free')):'out'}))}catch(x){}},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="pages.html#"]');if(!a)return;try{sessionStorage.setItem('wwp-brief',JSON.stringify(D));sessionStorage.setItem('wwp-who',JSON.stringify({plan:AU.user?(AU.tier==='business'?'business':AU.pass?'pass':(AU.plan||'free')):'out',fol:fol.filter(c=>/^[A-Z]{2}$/.test(c)),nick:AU.user&&AU.user.nick||''}))}catch(x){}},true);
 /* MATERIALS. Every surface gets a material, a light and an age (README, design rule).
    Small textures are painted once and handed to CSS as --tx-*; the cabin's 3D panels use the same painters.
    Wear always has a cause: hands at switch tips and card edges, tools around fasteners, lint along seams and vents,
@@ -3043,7 +3368,7 @@ $('#fixes').innerHTML=D.fixes.map(f=>`<div class="fx"><time class="num">${utc(f.
 const HL=Object.assign({feeds:'--',pass:'--',last:null,api:null,beat:null},D.health||{});{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');if(f&&m)$('#mFeeds').textContent=`About ${f} news feeds, read in a full pass about every ${m[0]} minutes`}$('#hlT').textContent=D_HM;
 $('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><dt>Last full pass</dt><dd class="num">${esc(HL.pass)}</dd><dt>Reports in the last 24 h</dt><dd class="num">${D.events24.toLocaleString('en-US')}</dd><dt>Stories grouped</dt><dd class="num">${D.checked}</dd><dt>API and database</dt>${HL.api==null?'<dd class="num">--</dd>':HL.api?'<dd><span class="dot" aria-hidden="true"></span>OK</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Down</dd>'}<dt>Collector heartbeat</dt>${HL.beat==null?'<dd class="num">--</dd>':HL.beat?'<dd><span class="dot" aria-hidden="true"></span>Running</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Missing</dd>'}<dt>Last story</dt>${HL.last?'<dd class="num ago" data-t="last">--</dd>':'<dd class="num">--</dd>'}`;
 /* console: switches, a guarded switch, a locked dial, a slider and a scope */
-$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in places I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">200</span></span></div><div class="sw col"><span>How alerts arrive<small>Critical events still arrive right away.</small></span><div class="tmsl t3" id="fq" role="group" aria-label="How alerts arrive" style="--i:0"><span class="th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-fq="instant" data-n="0"><span class="lbl-l">As it happens</span><span class="lbl-s">Right away</span></button><button type="button" aria-pressed="false" data-fq="daily" data-n="1" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Daily summary</span><span class="lbl-s">Daily</span><span class="lockic"></span></button><button type="button" aria-pressed="false" data-fq="weekly" data-n="2" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Weekly summary</span><span class="lbl-s">Weekly</span><span class="lockic"></span></button></div></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
+$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in places I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">200</span></span></div><div class="sw col"><span>How alerts arrive<small>Critical events still arrive right away.</small></span><div class="tmsl t3" id="fq" role="group" aria-label="How alerts arrive" style="--i:0"><span class="th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-fq="instant" data-n="0">Right away</button><button type="button" aria-pressed="false" data-fq="daily" data-n="1" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Daily summary</span><span class="lbl-s">Daily</span><span class="lockic"></span></button><button type="button" aria-pressed="false" data-fq="weekly" data-n="2" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Weekly summary</span><span class="lbl-s">Weekly</span><span class="lockic"></span></button></div></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
 const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
 $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
@@ -3103,9 +3428,9 @@ $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]
  const c=e.target.closest('#proCta');if(c&&AU.user){e.preventDefault();buy('pro')}});
 /* which key is lit */
 let view='window',paperOn=false;
-const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':paperOn?v==='list':HK.cabin&&v===view)})};
+const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
-const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+const ovRoute=()=>{const h=location.hash.slice(1);$('#ovPlans').classList.toggle('on',h==='plans');$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
 const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
@@ -3423,7 +3748,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Legal"><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
@@ -3441,7 +3766,7 @@ const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU
  const g=stg();g.innerHTML=h;if(boot&&!RM){g.classList.remove('boot');void g.offsetWidth;g.classList.add('boot')}
  if(st==='done'){const run=++AU.run;requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=g.querySelector('.gbar');b&&b.classList.add('go')}));setTimeout(()=>{if(run===AU.run)finishAuth()},1150)}
  focusAuth()};
-const focusAuth=()=>{if(!(HK.still?HK.still():$('#tab').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
+const focusAuth=()=>{if(TB.k==='iss')return;if(!(HK.still?HK.still():$('#tab').classList.contains('on')))return;const f=stg().querySelector('#tEmail,#tNick');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),120)};
 const wA=$('#wAuth');
 /* THE TABLET YOU HOLD. Laid out for the screen each time it comes up. Its parts are drawn in screen space, so the lamp stays up and to the
    left on every bumper, key and screw, and the two gloved hands are mirror images in shape only. Hands show when there is room for them. */
@@ -3980,7 +4305,7 @@ const tabLay=()=>{const W=innerWidth,H=innerHeight,m=W<900,hands=W>=700,top=Math
  else if(!hands){bl=10;bt=24;bb=20;const dw=Math.min(W-8,640);cw=dw-2*bl;ch=Math.max(300,H-top-2-8-sab-bt-bb);x=(W-dw)/2;y=top+2;g={r:24,o:4,L:58,ia:bl-4,it:bt-9,ib:bb-7,sc:9,bl,bt,bb}}
  else{bl=64;bt=40;bb=50;hs=.7;const dw=Math.min(W-100,780);cw=dw-2*bl;ch=Math.max(300,H-top-8-46-sab-bt-bb);x=(W-dw)/2;y=top+8;g={r:30,o:6,L:88,ia:22,it:bt-12,ib:bb-14,sc:15,bl,bt,bb}}
  const DW=cw+2*bl,DH=ch+bt+bb;g.yg=Math.round(DH*(DH>DW?.7:.6));g.hs=hs;
- wA.classList.toggle('m',m);wA.classList.toggle('n',!m&&cw<900);wA.style.width=cw+'px';wA.style.height=ch+'px';TB.gl.style.width=cw+'px';TB.gl.style.height=ch+'px';
+ wA.classList.toggle('m',m);wA.classList.toggle('n',!m&&cw<900);wA.style.width=cw+'px';wA.style.height=ch+'px';if(window.wIEl){wIEl.classList.toggle('m',m);wIEl.classList.toggle('n',!m&&cw<900);wIEl.style.width=cw+'px';wIEl.style.height=ch+'px'}TB.gl.style.width=cw+'px';TB.gl.style.height=ch+'px';
  TB.dev.style.cssText=`--bl:${bl}px;--bt:${bt}px;--bb:${bb}px;--r:${g.r}px;width:${DW}px;height:${DH}px`;
  TB.sc.style.transform=s===1?'':`scale(${s.toFixed(4)})`;
  Object.assign(TB.hold.style,{left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:(DW*s).toFixed(1)+'px',height:(DH*s).toFixed(1)+'px'});
@@ -3991,6 +4316,50 @@ const tabLay=()=>{const W=innerWidth,H=innerHeight,m=W<900,hands=W>=700,top=Math
  for(const e of[TB.deco,TB.hl,TB.hr]){e.setAttribute('width',DW);e.setAttribute('height',DH);e.setAttribute('viewBox',`0 0 ${DW} ${DH}`)}
  TB.deco.innerHTML=tDeco(DW,DH,g,m&&!hands,hands);[TB.hl,TB.hr].forEach((e,i)=>{e.style.display=hands?'':'none';e.innerHTML=hands?tHand(DW,DH,g,i?-1:1,hs,i?'r':'l'):''})};
 const tabShow=on=>{if(on)tabLay();TB.el.classList.toggle('on',on);H3.run(on)};
+/* THE INCIDENT FILE: "Open the file" on a story card raises this tablet instead of leaving for another page. The camera stays put, the hands
+   bring the tablet up, and Back puts it down where you were. Each tab is one screen; the source list and headlines turn pages when long */
+const wI=$('#wIssue');window.wIEl=wI;TB.gl.append(wI);TB.k='auth';
+const IS={i:-1,t:'sum',pg:0};
+const tabMode=k=>{TB.k=k;wA.classList.toggle('off',k!=='auth');wI.classList.toggle('off',k!=='iss');TB.el.setAttribute('aria-label',k==='iss'?'Incident file':'Account')};
+const iFol=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc]||pNm(cc))}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc]||pNm(cc))}</button>`;
+const iDev=cc=>!AU.user&&fol.includes(cc)?'Saved on this device. <a href="#signup">Sign up</a> to get alerts.':'';
+const iOs=s=>[...s.outlets].sort((a,b)=>new Date(a.t)-new Date(b.t));
+const iGr=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const G={A:1,B:.62,C:.36,D:.18},k=Object.keys(G).filter(g=>c[g]);return`<span class="igr" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${G[g]})"></i>`).join('')}</span><span>${k.map(g=>`${g} <b class="num">${c[g]}</b>`).join(', ')}</span><span class="note">A is the highest grade.</span>`};
+const iTabs=s=>[['sum','Summary',''],['src','Sources',String(s.n)],['hl','Headlines',''],['fix','Changes',s.fix?'1':'']];
+/* how many rows fit on this tablet screen: the pane height less its heading and the page key */
+const iFit=(rowH,head)=>{const m=$('#iMain');return Math.max(3,Math.floor((m.clientHeight-parseFloat(getComputedStyle(m).paddingTop)-parseFloat(getComputedStyle(m).paddingBottom)-head-52)/rowH))};
+const iPager=(n,per)=>{const P=Math.ceil(n/per);if(P<2)return'';IS.pg=Math.min(IS.pg,P-1);return`<div class="ipg"><button type="button" data-ipg="-1"${IS.pg?'':' disabled'} aria-label="Previous page">‹</button><span>Page <span class="num">${IS.pg+1}</span> of <span class="num">${P}</span></span><button type="button" data-ipg="1"${IS.pg<P-1?'':' disabled'} aria-label="Next page">›</button></div>`};
+const iPane=()=>{const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=$('#iMain');
+ if(t==='sum'){const need=s.need>0?s.need:Math.max(0,3-s.n);m.innerHTML=`<div class="ipane sum"><div class="ipl">${esc(s.region)}, ${esc(s.place)}${s.loc?'. '+esc(s.loc):''}</div><h2 class="ih" id="issH">${esc(s.h)}</h2>
+  <div class="itr">${lab(s)}<span>${s.ver?`<b class="num">${s.n}</b> independent outlets reported this`:`<b class="num">${s.n}</b> ${s.n===1?'outlet':'outlets'} so far. Needs <b class="num">${need}</b> more to be verified`}</span>${dirTxt(s.dir)}</div>
+  <div class="ifacts"><div><span class="fl">How serious</span><span>${sevH(i)} <b>${SVW[SEV[i].l]}</b>${s.ver?'':', provisional'}</span><span>${esc(SEV[i].r)}</span><a href="#method">How we count</a></div><div><span class="fl">Times, UTC</span><span>First report <b class="num">${utc(s.first).slice(0,5)}</b></span><span>Latest <b class="num">${utc(s.t).slice(0,5)}</b>, ${agoTxt(s.t)} ago</span></div><div><span class="fl">Outlet grades</span>${iGr(s)}</div></div>
+  <h3>Why it matters</h3><p>${esc(s.why)}</p>
+  <div class="acts" id="iActs">${iFol(s.cc)}<button class="btn" data-share="${i}">Share</button><button class="btn" data-fb="bad">Report a mistake</button></div><p class="devn" id="iDev"${iDev(s.cc)?'':' hidden'}>${iDev(s.cc)}</p></div>`;return}
+ if(t==='src'){m.innerHTML=`<div class="ipane"><h3>Sources, earliest first<small><span class="num">${s.n}</span> outlets${s.more?`, ${os.length} listed`:''}</small></h3><ol class="ilist isrc" id="iL"></ol><p class="note">Each one is a separate newsroom. Wire copy repeated by several outlets counts once.</p></div>`;
+  const per=iFit(40,72);const pg=iPager(os.length,per),a=IS.pg*per;
+  $('#iL').innerHTML=os.slice(a,a+per).map((o,k)=>`<li><span class="n num">${a+k+1}</span><span class="o">${onm(o)}</span><span class="g">Grade ${esc(o.tier)}</span><span class="num">${utc(o.t).slice(0,5)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> ${esc(o.n)}</span></a></li>`).join('')+(s.more&&a+per>=os.length?`<li><span class="n"></span><span class="o note">and ${s.more} more</span></li>`:'');
+  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
+ if(t==='hl'){m.innerHTML=`<div class="ipane"><h3>What outlets reported<small>headlines only</small></h3><ol class="ilist ihl" id="iL"></ol><p class="note">We show the headline and link to the outlet. Full articles stay with their publishers.</p></div>`;
+  const per=iFit(wI.classList.contains('m')?84:62,72);const pg=iPager(os.length,per),a=IS.pg*per;
+  $('#iL').innerHTML=os.slice(a,a+per).map(o=>`<li><time class="num" datetime="${esc(o.t)}">${utc(o.t).slice(0,5)}</time><div><q>${esc(o.h||s.h)}</q><span class="by"><span>${esc(o.n)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> the report at ${esc(o.n)}</span></a></span></div></li>`).join('');
+  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
+ m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`};
+const iDraw=()=>{const s=S[IS.i];$('#iMode').textContent=s.place;
+ $('#iNav').innerHTML=iTabs(s).map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
+ const al=S.map((x,j)=>({x,j})).filter(({x,j})=>j!==IS.i&&x.cc===s.cc&&recent(x)).slice(0,3);
+ $('#iAlso').innerHTML=al.length?`<span>Also in ${esc(s.place)} today</span>${al.map(({x,j})=>`<a href="#story-${j}"><b>${esc(x.h)}</b><span class="num">${x.n}</span> outlets, ${x.ver?'verified':'unconfirmed'}</a>`).join('')}`:'';
+ $('#iMain').setAttribute('aria-labelledby','ik-'+IS.t);iPane()};
+const issStart=i=>{if(IS.i!==i){IS.i=i;IS.t='sum';IS.pg=0}tabMode('iss');if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
+HK.refreshIss=()=>{if(TB.k!=='iss'||IS.i<0)return;const a=$('#iActs');if(a){const cc=S[IS.i].cc;a.firstElementChild.outerHTML=iFol(cc);const d=$('#iDev');if(d){d.innerHTML=iDev(cc);d.hidden=!d.innerHTML}}};
+wI.addEventListener('click',e=>{const k=e.target.closest('[data-it]');if(k){IS.t=k.dataset.it;IS.pg=0;iDraw();$('#ik-'+IS.t).focus();return}
+ const p=e.target.closest('[data-ipg]');if(p){IS.pg=Math.max(0,IS.pg+ +p.dataset.ipg);iPane();if(window.WWPSound&&WWPSound.play)try{WWPSound.play('page')}catch(x){}return}
+ const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
+ const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
+ const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
+ const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,IS.i)});
+wI.addEventListener('keydown',e=>{const k=e.target.closest('[data-it]');if(!k||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const T=iTabs(S[IS.i]).map(x=>x[0]),i=T.indexOf(k.dataset.it),n=T.length,f=e.key==='ArrowRight'||e.key==='ArrowDown';IS.t=T[e.key==='Home'?0:e.key==='End'?n-1:(i+(f?1:-1)+n)%n];IS.pg=0;iDraw();$('#ik-'+IS.t).focus()});
+addEventListener('resize',()=>{if(TB.k==='iss'&&TB.el.classList.contains('on')&&IS.t!=='sum')iPane()});
+setInterval(()=>{if(TB.k==='iss'&&TB.el.classList.contains('on'))$('#iClk').textContent=new Date().toISOString().slice(11,19)+' UTC'},1000);
 addEventListener('resize',()=>{if(TB.el.classList.contains('on'))tabLay()});
 wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr'),sb=f.querySelector('[type=submit]'),t0=sb.textContent;
  const say=(t,el)=>{er.style.color='';er.textContent=t;wA.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(el){if(el.matches('input:not([type=checkbox])'))el.setAttribute('aria-invalid','true');el.focus();shake(el)}};
@@ -4107,19 +4476,19 @@ const folTarget=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn){const f
 const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.key[data-v=board]').forEach(k=>{let b=k.querySelector('.bdg');if(!b){b=document.createElement('span');b.className='bdg';b.setAttribute('aria-label','new in Following');k.append(b)}b.textContent=(+b.textContent||0)+1})};
 /* following */
 /* the real follow list: changes on screen at once, then on the server; put back if the server says no */
-const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;if(PLC[cc]){const p=PLC[cc];if(!a.pricing)return;if(add)a.pricing.addPlace({geonameid:p.gid,radius_km:p.r,starts_on:p.s,ends_on:p.e}).then(r=>{if(r&&r.ok)p.aid=r.data&&r.data.id});else if(p.aid)a.pricing.removePlace(p.aid);return}(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();HK.refreshCard&&HK.refreshCard();
+const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;if(PLC[cc]){const p=PLC[cc];if(!a.pricing)return;if(add)a.pricing.addPlace({geonameid:p.gid,radius_km:p.r,starts_on:p.s,ends_on:p.e}).then(r=>{if(r&&r.ok)p.aid=r.data&&r.data.id});else if(p.aid)a.pricing.removePlace(p.aid);return}(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());
  if(r.code==='limit'){limitSay();return}toast(`Could not ${add?'follow':'unfollow'} ${pNm(cc)}. ${aErr(r)}`,{ic:'info'})})};
 /* the place limit says what the next step is: Pro for Free, the Business plan for Pro */
 const limitSay=()=>AU.plan?toast('Pro follows 10 places. Unfollow one, or ask about the Business plan for teams.',{ic:'lock',link:['Business plan','pages.html#business/place_limit'],ms:7000}):toast('Free follows 2 places. Unfollow one, or follow 10 with Pro.',{ic:'lock',link:['See plans','#plans'],ms:7000});
 const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
  if(nAct()>=lim){shake(from);limitSay();return}
- fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
+ fol.push(cc);fNew=cc;drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
  const onB=cabinMode()==='cabin'&&view==='board';
  toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${ALIM()} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
 const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;syncFol(cc,false);const row=$(`#follow .row3[data-cc="${cc}"]`);
- const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();HK.refreshCard&&HK.refreshCard()};
+ const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss())};
  if(row&&!RM&&vis(row)){row.classList.add('gone');setTimeout(done,220)}else done();
- if(!quiet)toast(`Unfollowed ${pNm(cc)}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(nAct()>=LIM()){toast('Your list is full again. Unfollow another place first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();syncFol(cc,true)}})};
+ if(!quiet)toast(`Unfollowed ${pNm(cc)}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(nAct()>=LIM()){toast('Your list is full again. Unfollow another place first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());syncFol(cc,true)}})};
 /* ===== tool sheet: add a place (P12), trip card (P16), moment (P14), check-in (P17), calendar import (P18) ===== */
 let TL={k:''};
 const tlO=()=>$('#tlOv'),tlShut=()=>sheetClose(tlO());
@@ -4154,7 +4523,7 @@ const pickAdd=()=>{const x=PK.sel,er=$('#plErr');if(!x)return;
  const sv=($('#plS')||{}).value||'',ev=($('#plE')||{}).value||'';
  if((sv||ev)&&!(sv&&ev)){er.textContent='Pick both trip dates, or leave both empty.';return}
  if(sv&&ev<sv){er.textContent='The trip has to end on or after the day it starts.';return}
- const id=x.id,r=PK.r;PLC[id]={nm:x.nm,cc:x.cc,cn:x.cn,r,s:sv||null,e:ev||null,gid:x.gid};fol.push(id);fNew=id;drawFollow();HK.refreshCard&&HK.refreshCard();tlShut();
+ const id=x.id,r=PK.r;PLC[id]={nm:x.nm,cc:x.cc,cn:x.cn,r,s:sv||null,e:ev||null,gid:x.gid};fol.push(id);fNew=id;drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());tlShut();
  toast(`Following ${x.nm} and ${r} km around it${sv?`, ${dmS(sv)} to ${dmS(ev)}`:''}.`,{ic:'ok',act:'Undo',fn:()=>unfollow(id,1)});
  const a=API();if(a&&a.pricing&&a.pricing.addPlace&&AU.user)a.pricing.addPlace({geonameid:x.gid,radius_km:r,starts_on:sv||null,ends_on:ev||null}).then(q=>{if(q&&q.ok){PLC[id].aid=q.data&&q.data.id;return}const k=fol.indexOf(id);if(k>=0)fol.splice(k,1);drawFollow();if(q&&q.code==='limit')limitSay();else toast(`Could not add ${x.nm}. ${aErr(q||{})}`,{ic:'info'})})};
 
@@ -4230,7 +4599,7 @@ const icsGo=b=>{const f=$('#icF').files[0],u=$('#icU').value.trim(),er=$('#tlErr
  if(a&&a.pricing&&(f?a.pricing.uploadCalendar:a.pricing.addFeed)){(f?a.pricing.uploadCalendar(f):a.pricing.addFeed(u)).then(r=>{if(!r||!r.ok){b.disabled=false;b.textContent=t0;er.textContent=aErr(r||{});return}const d=r.data||{},x=d.result||d;ICS.feeds.push(u||f.name);TL.res={added:x.added||0,miss:(x.unplaced||x.failed||[]).map(e=>e.summary||e.title||String(e)),feed:!!u};drawIcs()});return}
  setTimeout(()=>{const tr=[[1850147,'Tokyo','JP','Japan','2027-01-12','2027-01-18'],[1835848,'Seoul','KR','South Korea','2027-01-18','2027-01-21'],[1668341,'Taipei','TW','Taiwan','2027-02-03','2027-02-07']];let n=0;
   tr.forEach(t=>{const id='g'+t[0];if(fol.includes(id)||nAct()>=LIM())return;PLC[id]={nm:t[1],cc:t[2],cn:t[3],r:50,s:t[4],e:t[5],gid:t[0]};fol.push(id);n++});
-  ICS.feeds.push(u||f.name);TL.res={added:n,miss:['Team offsite'],feed:!!u};drawIcs();drawFollow();HK.refreshCard&&HK.refreshCard()},900)};
+  ICS.feeds.push(u||f.name);TL.res={added:n,miss:['Team offsite'],feed:!!u};drawIcs();drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss())},900)};
 
 tlO().addEventListener('click',e=>{const t=e.target;
  if(t.closest('a[href^="#"]')){tlShut();return}
@@ -4395,8 +4764,8 @@ const restoreSay=(b,t)=>{{b.disabled=false;b.textContent=t;
  else if(AU.plan)toast(`${PLN()} is active on ${AU.user.email}. Nothing to restore.`,{ic:'ok'});
  else toast(`No purchases found for ${AU.user.email}. Bought in the app? Open the app on that phone and log in to this same account.`,{ic:'info',ms:7500})}};
 /* what a plan unlocks shows up everywhere at once */
-const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();HK.refreshCard&&HK.refreshCard();
- const set=(q,v)=>{const e=$(q);if(e)e.textContent=v};
+const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());
+ const set=(q,v)=>{const e=$(q);if(e)(e.querySelector(':scope>.pft2')||e).textContent=v};
  set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`1 of ${lim}`);
  const kn=$('.knob');if(kn){kn.style.setProperty('--kr',AU.tier==='business'?'120deg':p?'-30deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
  $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
@@ -4430,7 +4799,7 @@ if(!gl3||(RM&&!forced)){document.body.className='list';$('#skel').hidden=true;
  if(gl3){const a=document.createElement('a');a.href='#globe';a.textContent='Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
  const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
  $('#listB').append($('#wCons'));
- const authList=()=>{const h=location.hash.slice(1),on=h==='signup'||h==='login'||h==='account';if(on)authStart(h);tabShow(on);if(on)setTimeout(focusAuth,60)};
+ const authList=()=>{const h=location.hash.slice(1),sm=/^story-(\d+)$/.exec(h),st=!!(sm&&S[+sm[1]]),on=st||h==='signup'||h==='login'||h==='account';if(st)issStart(+sm[1]);else if(on){tabMode('auth');authStart(h)}tabShow(on);if(on)setTimeout(focusAuth,60)};
  addEventListener('hashchange',authList);authList();
  tickAll();ovRoute();$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash='list'});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on,#tab.on'))location.hash='list'});
@@ -5118,16 +5487,17 @@ let evI=-1,warOn=false;
 let cardI=-1,cardR=null;
 const GR={A:1,B:.62,C:.36,D:.18};
 const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);const k=Object.keys(GR).filter(g=>c[g]);return`<div class="mix"><div class="mixb" aria-hidden="true">${k.map(g=>`<i style="flex:${c[g]};background:rgba(233,238,245,${GR[g]})"></i>`).join('')}</div><div class="mixl"><span>Outlet grades, ${s.outlets.length} listed:</span>${k.map(g=>`<span><b>${g}</b> <span class="num">${c[g]}</span></span>`).join('')}<span>A is the highest. Political lean comes once we have lean ratings.</span></div></div>`};
+const devN=cc=>!AU.user&&fol.includes(cc)?'Saved on this device. <a href="#signup">Sign up</a> to get alerts.':'';
 const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
 const openCard=i=>{evI=-1;closePaper();cardI=i;cardBack=HK.cardFrom||null;HK.cardFrom=null;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
- $('#cardC').innerHTML=`<div class="pl"><a href="${PG('country',s.cc)}">${esc(s.place)}</a>, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><div class="acts2"><a class="tlink" href="${PG('issue',i)}">Full page</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
+ $('#cardC').innerHTML=`<div class="pl"><a href="${PG('country',s.cc)}">${esc(s.place)}</a>, ${esc(s.region)}. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3><p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><p class="devn" id="cDev"${devN(s.cc)?'':' hidden'}>${devN(s.cc)}</p><div class="acts2"><a class="tlink" href="#story-${i}" data-iss-card>Open the file</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
  $('#card').classList.add('on');placeCard()};
 const closeCard=()=>{cardI=-1;evI=-1;cardBack=null;$('#card').classList.remove('on')};
 /* a story opened from the board, the paper or another wall goes back there when the person closes its card */
 let cardBack=null;const userCloseCard=()=>{const b=cardBack;closeCard();if(b&&location.hash.slice(1)!==b)location.hash=b};
-HK.openCard=openCard;HK.closeCard=closeCard;HK.refreshCard=()=>{if(cardI>=0)$('#cActs').firstElementChild.outerHTML=folBtn(S[cardI].cc)};
+HK.openCard=openCard;HK.closeCard=closeCard;HK.refreshCard=()=>{if(cardI>=0){const cc=S[cardI].cc;$('#cActs').firstElementChild.outerHTML=folBtn(cc);const d=$('#cDev');if(d){d.innerHTML=devN(cc);d.hidden=!d.innerHTML}}};
 $('#cardX').onclick=userCloseCard;
-$('#card').addEventListener('click',e=>{const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
+$('#card').addEventListener('click',e=>{if(e.target.closest('[data-iss-card]')){HK.issCard={i:cardI,back:cardBack};return}const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
  const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
  const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
  const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,cardI)});
@@ -5137,14 +5507,15 @@ const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$
 /* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
 const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===(k==='access'?under:k));if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
 const showAccess=()=>{if(view==='access')tabShow(true)};
-const arrive=()=>{if(view==='access')focusAuth();if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
+const arrive=()=>{if(view==='access')focusAuth();if(view!=='access'&&HK.issCard){const c=HK.issCard;HK.issCard=null;if(view==='window'&&S[c.i]){HK.cardFrom=c.back;openCard(c.i)}}if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
 const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
- if(paperOn&&!['list','plans','method'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
- if(h==='plans'||h==='method'){if(mode)return;h='home'}
+ if(paperOn&&!['list','plans','method','widgets'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
+ if(h==='plans'||h==='method'||h==='widgets'){if(mode)return;h='home'}
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
- if(h==='signup'||h==='login'||h==='account'){authStart(h);h='access'}
+ const sm=/^story-(\d+)$/.exec(h);if(sm&&S[+sm[1]]){issStart(+sm[1]);h='access'}
+ else if(h==='signup'||h==='login'||h==='account'){tabMode('auth');authStart(h);h='access'}
  if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
  if(!pap)closePaper();
  const was=mode;let pv=view;if(h==='access'&&!(was==='cabin'&&pv==='access'))under=was==='cabin'&&VIEWS.includes(pv)?pv:'window';if(pv==='access'&&h!=='access'){tabShow(false);pv=under}unsettle();mode='cabin';document.body.className='cabin noscroll';cabin.visible=true;setView(h);if(h!=='window'||pap)closeCard();
@@ -5162,8 +5533,9 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','signup','login','account'];
-const noteH=()=>{const h=location.hash.slice(1);if(OVH.includes(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
+let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account'];
+const isSt=h=>/^story-\d+$/.test(h||'');
+const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
 addEventListener('hashchange',route);
@@ -5646,6 +6018,57 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
    if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
+/* WIDGETS: every surface the app reaches outside the site, drawn with today's stories. It is a simulation and says so on the sheet */
+{const WG={t:'home',st:2,x:0,tm:0},RMw=matchMedia('(prefers-reduced-motion: reduce)');
+ const GL={cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/>',map:'<path d="M3.5 6.5 9 4l6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',cam:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/>',note:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>',clk:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',pho:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/>',mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',set:'<path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="8" cy="17" r="1.8"/>',msg:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/>',cl:'<path d="M6.5 18A3.5 3.5 0 0 1 6 11a5.5 5.5 0 0 1 10.6-1.6A4.3 4.3 0 0 1 17 18z"/>',ph:'<path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3 3.2-3 13.8 0 17M12 3.5c3 3.2 3 13.8 0 17"/>',fl:'<path d="M9 3h6v4l-1.5 3v10.5h-3V10L9 7z"/><path d="M10.5 13.5h3"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3"/>'};
+ const sv=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${GL[g]}</svg>`;
+ const ic=(g,l,c)=>`<span class="wapp"><i style="--gc:${c}">${sv(g)}</i><span>${l}</span></span>`,me=()=>`<span class="wapp me"><i>${MARK}</i><span>WeWantPeace</span></span>`;
+ const places=()=>(fol.length?fol:[S[KY].cc,S[IR].cc]).slice(0,2).map(c=>{const st=S.find(x=>x.cc===pCC(c)&&x.ver&&recent(x));return{nm:pNm(c),n:st?st.n:0}});
+ const nV=()=>BRIEF.length,b0=()=>BRIEF[0]||S[KY];
+ const sbI=()=>`<div class="wsb"><span class="wtime num">${D_HM}</span><span class="ic"><span class="sg"><i></i><i></i><i></i><i></i></span><span class="bt"></span></span></div>`;
+ const home=()=>{const P=places();return`<div class="whs"><div class="wgrow"><div class="wwg wsm"><span class="wh">${MARK}<span>Today</span></span><b class="wbig num">${nV()}</b><span class="wl">verified changes</span><span class="wft">Updated ${D_HM}</span></div><div class="wic4">${ic('cal','Calendar','#ff7a6b')}${ic('pho','Photos','#f5c04a')}${ic('cam','Camera','#c9ced6')}${ic('cl','Weather','#7cc0ff')}</div></div>
+  <div class="wwg wmd"><span class="wh">${MARK}<span>Places you follow</span><span class="wtm">${D_HM}</span></span>${P.map(p=>`<div class="wpl"><b>${esc(p.nm)}</b><span><span class="num">${p.n}</span> outlets</span></div>`).join('')}<p class="wlt">${esc(b0().place)}: ${esc(b0().h)}</p></div>
+  <div class="wrow4">${ic('map','Maps','#7ed492')}${ic('note','Notes','#f5d24a')}${ic('clk','Clock','#e8eaee')}${me()}</div><div class="wdots"><i class="on"></i><i></i><i></i></div>
+  <div class="wdock">${ic('ph','Phone','#6fdc7c')}${ic('msg','Messages','#6fdc7c')}${ic('web','Browser','#6cb6ff')}${ic('mus','Music','#ff6f84')}</div></div>`};
+ const lock=()=>{const P=places(),o=S[IR];return`<div class="wls"><span class="earth"></span><div class="wld"><span>${D_SHORT}</span><span class="wil"><i></i>${nV()} verified</span></div><div class="wltime num">${D_HM}</div>
+  <div class="wacc"><div class="wrect"><span class="wh2">${MARK}Following</span>${P.map(p=>`<span class="r"><span>${esc(p.nm)}</span><b class="num">${p.n}</b></span>`).join('')}</div><div class="wcirc" aria-label="1 of 5 alerts today"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="v" pathLength="5" stroke-dasharray="1 5"/></svg><b class="num">1</b><small>of 5</small></div></div>
+  <div class="wnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="wlb l">${sv('fl')}</span><span class="wlb r">${sv('cam')}</span></div><span class="whb"></span>`};
+ const OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+ const laIn=()=>{const la=S[KY],st=WG.st,ok=st>=3;return`<span class="dl">${MARK}</span><span class="dr num">${ok?OK+'3':st}/3</span><div class="dx"><div class="dxh"><span class="dlm">${MARK}</span><span><b>${esc(la.place)}</b><small>${ok?'Verified, 3 independent outlets':`Not yet verified, ${st} of 3 outlets`}</small></span><span class="dxn num">${st}/3</span></div><div class="dxm">${[0,1,2].map(k=>`<i${k<st?' class="f"':''}></i>`).join('')}</div><div class="dxo">${la.outlets.slice(0,3).map((x,k)=>`<span${k<st?'':' hidden'}>${esc(x.n)}<span class="num">${utc(x.t).slice(0,5)}</span></span>`).join('')}</div></div>`};
+ const isl=()=>`${home()}<div class="wdi la c${WG.st>=3?' vok':''}" role="button" tabindex="0" aria-expanded="false" aria-label="Live Activity. Press to expand">${laIn()}</div>`;
+ const sbA=()=>`<div class="wsb"><span class="wtime num">${D_HM}</span><span class="ic"><span class="sg"><i></i><i></i><i></i><i></i></span><span class="bt"></span></span></div><span class="wpunch"></span>`;
+ const andr=()=>{const P=places();return`<div class="was"><div class="wag"><b>${DFMT(CAP,{weekday:'long'})}</b><span>${DFMT(CAP,{day:'numeric',month:'long'})}</span></div>
+  <div class="wmw w42"><span class="wh">${MARK}<span>WeWantPeace</span><span class="wtm">${D_HM}</span></span>${P.map(p=>`<div class="wpl"><b>${esc(p.nm)}</b><span><span class="num">${p.n}</span> outlets</span></div>`).join('')}<p class="wlt">${esc(b0().place)}: ${esc(b0().h)}</p></div>
+  <div class="wgrow"><div class="wmw w22"><span class="wh">${MARK}<span>Today</span></span><b class="wbig num">${nV()}</b><span class="wl">verified changes</span><span class="wft">Updated ${D_HM}</span></div><div class="wic4">${ic('cal','Calendar','')}${ic('pho','Photos','')}${ic('clk','Clock','')}${me()}</div></div>
+  <div class="wsearch">${sv('srch')}<span>Search</span>${sv('mic')}</div><div class="wadock">${ic('ph','Phone','')}${ic('msg','Messages','')}${ic('web','Browser','')}${ic('cam','Camera','')}</div><span class="wgbar"></span></div>`};
+ const desk=()=>{const s=S[KY],o=S[IR];return`<div class="wmon"><div class="wmsc"><div class="wmb"><span>${MARK}</span><span>Desktop</span><span>File</span><span>View</span><span class="r num">${D_SHORT} ${D_HM}</span></div>
+  <div class="wdw g"><span class="mglobe"><i></i></span><span><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated ${agoTxt(s.t)} ago</small></span></div>
+  <div class="wdw b"><span class="wh">${MARK}<span>Today's brief</span></span>${BRIEF.slice(0,3).map(x=>`<div class="wbi"><b>${esc(x.place)}</b><span>${esc(x.h)}</span><span class="num">${x.n}</span></div>`).join('')}</div>
+  <div class="wdt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b><span>${esc(o.h)}</span></span></div>
+  <div class="wdk"><i></i><i></i><i class="me">${MARK}</i><i></i><i></i></div></div><div class="wmst"></div></div>`};
+ const TABS=[['home','Home screen'],['lock','Lock screen'],['isl','Dynamic Island'],['and','Android'],['desk','Desktop']];
+ const IPH='<b>iPhone app:</b> planned. <b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.';
+ const SPEC={home:['Home screen widgets','Three sizes, each with counts of independent outlets.',[['Small, 2 by 2','Verified changes today, and when the brief last changed.'],['Medium, 4 by 2','Your places, each with its outlet count, and the latest change.'],['Large, 4 by 4','The top three changes in today\'s brief.'],['Refresh','iOS sets how often, usually a few times an hour, and again when the app gets an alert.']],IPH],
+  lock:['Lock screen','Read at a glance; a tap opens the story.',[['Line above the time','Verified changes today.'],['Rectangle','Your two places and their outlet counts.'],['Circle','Alerts used today: 1 of 5 on Free, of 50 on Pro.'],['Notification','A verified change in a place you follow.']],IPH],
+  isl:['Dynamic Island','With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.',[['Compact','Our mark and the count, 2 of 3.'],['Expanded','Press and hold: the place, the outlets so far and when each reported.'],['Ends','When verified, or after 8 hours without a third outlet. It stays on the lock screen a while after.']],'<b>iPhone app:</b> planned. Tap the island to expand it.'],
+  and:['Android home screen','The same counts in Android\'s own widget style, tinted by your wallpaper.',[['2 by 2','Verified changes today.'],['4 by 2','Your places and their outlet counts; stretch it to show more.'],['Notifications','Grouped under WeWantPeace, with the outlet count in the title.']],'<b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.'],
+  desk:['Desktop widget','A small window for Windows and macOS that stays above your other windows.',[['Globe card','One place, its outlet count and when it last changed.'],['Brief card','Today\'s verified changes, newest first.'],['Alerts','The same alerts as the phone, through the system notifications.']],'<b>Desktop widget:</b> in development. <b>Free:</b> one. <b>Pro:</b> one for each place.']};
+ const run=()=>{clearTimeout(WG.tm);if(WG.t!=='isl'||WG.st>=3)return;WG.tm=setTimeout(()=>{WG.st=3;const d=$('#wgS .wdi.la');if(d){d.classList.add('vok');d.innerHTML=laIn()}if(window.WWPSound&&WWPSound.play)try{WWPSound.play('ok')}catch(e){}},RMw.matches?0:2600)};
+ const draw=()=>{const t=WG.t,sp=SPEC[t];
+  $('#wgT').innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" id="wgk-${k}" aria-selected="${k===t}" tabindex="${k===t?0:-1}" data-wt="${k}">${l}</button>`).join('');
+  $('#wgS').setAttribute('aria-labelledby','wgk-'+t);
+  $('#wgS').innerHTML=t==='desk'?desk():t==='and'?`<div class="wph and"><div class="wscr">${sbA()}${andr()}</div></div>`:`<div class="wph"><div class="wscr">${sbI()}${t==='lock'?lock():t==='isl'?isl():home()}${t==='isl'?'':'<span class="wdi"></span>'}</div></div>`;
+  $('#wgI').innerHTML=`<h3>${sp[0]}</h3><p>${sp[1]}</p><dl>${sp[2].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${t==='isl'?'<div class="acts"><button type="button" class="tbtn sm" data-wgx>Expand</button><button type="button" class="tbtn sm" data-wgr>Play again</button></div>':''}<p class="wgfp">${sp[3]}</p>`;
+  run()};
+ const tog=()=>{const d=$('#wgS .wdi.la');if(!d)return;const x=!d.classList.contains('x');d.classList.toggle('x',x);d.classList.toggle('c',!x);d.setAttribute('aria-expanded',x);d.setAttribute('aria-label',x?'Live Activity. Press to collapse':'Live Activity. Press to expand');const b=$('#wgI [data-wgx]');if(b)b.textContent=x?'Collapse':'Expand'};
+ const open=t=>{if(t&&SPEC[t])WG.t=t;WG.st=2;draw()};HK.wgOpen=open;
+ $('#ovWidgets').addEventListener('click',e=>{const k=e.target.closest('[data-wt]');if(k){WG.t=k.dataset.wt;WG.st=2;draw();$('#wgk-'+WG.t).focus();return}
+  if(e.target.closest('#wgS .wdi.la,[data-wgx]')){tog();return}
+  if(e.target.closest('[data-wgr]')){WG.st=2;draw();return}});
+ $('#ovWidgets').addEventListener('keydown',e=>{if(e.target.closest('#wgS .wdi.la')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog();return}
+  const k=e.target.closest('[data-wt]');if(!k||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=TABS.findIndex(x=>x[0]===k.dataset.wt),n=TABS.length,j=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:-1)+n)%n;WG.t=TABS[j][0];WG.st=2;draw();$('#wgk-'+WG.t).focus()});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-wg]');if(a&&!e.target.closest('#ovWidgets')){WG.t=a.dataset.wg;if(location.hash!=='#widgets'){e.preventDefault();location.hash='widgets'}else open()}},true);
+ addEventListener('hashchange',()=>{if(location.hash==='#widgets')open();else clearTimeout(WG.tm)});if(location.hash==='#widgets')open()}
 /* the "more below" key on a panel that scrolls an entry or two */
 {const DN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',RMm=matchMedia('(prefers-reduced-motion: reduce)');
  const list=pb=>{let k=pb;while(k.children.length===1&&k.firstElementChild.children.length>1)k=k.firstElementChild;return[...k.children].filter(e=>e.offsetHeight&&!e.classList.contains('pgx'))};
