@@ -214,6 +214,8 @@ WWPL10N.add("zh", {
   "Data deletion": "数据删除",
   "Death tolls come only from UCDP records, weeks after an event": "死亡人数只来自 UCDP 记录，在事件发生几周后",
   "Deaths": "死亡",
+  "Deaths appear only from UCDP records, weeks later.": "死亡人数只来自 UCDP 记录，要在几周后才会出现。",
+  "Deaths come only from UCDP records.": "死亡人数只来自 UCDP 记录。",
   "Deaths confirmed": "已确认死亡",
   "deaths confirmed by the mayor": "市长确认有人死亡",
   "Dec": "12月",
@@ -438,6 +440,7 @@ WWPL10N.add("zh", {
   "Log in first, then restore. Purchases belong to your account.": "请先登录，再恢复购买。购买记录属于你的账号。",
   "Log in first.": "请先登录。",
   "Log in to get your countries and alerts back.": "登录后即可找回你的国家和提醒。",
+  "Log in to get your invite link.": "登录后即可获取你的邀请链接。",
   "Log in to manage your plan.": "登录后管理你的方案。",
   "Log in to send this; it keeps spam out.": "登录后才能发送，这样可以防止垃圾信息。",
   "Log in to set alerts and email. They follow your account to every device.": "登录后即可设置提醒和邮件。设置保存在账户中，所有设备通用。",
@@ -1721,6 +1724,10 @@ WWPL10N.add("zh", {
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
    "我们已删除你的登录信息、国家和提醒。按照韩国法律要求，付款记录保留 5 年。你的 $1 方案也已取消，不会再扣费。"
+  ],
+  [
+   "^Copy this link: (.+)$",
+   "请复制此链接：$1"
   ]
  ],
  "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(zh) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(zh) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(zh) body #layCredL a~a, html:lang(zh) body #dEdT{white-space:nowrap}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(zh) body .pn.pgc>.ph b::after{content:\"（续）\"}"

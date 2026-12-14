@@ -213,6 +213,8 @@ WWPL10N.add("ko", {
   "Data deletion": "데이터 삭제",
   "Death tolls come only from UCDP records, weeks after an event": "사망자 수는 사건 몇 주 뒤 UCDP 기록에서만 가져옵니다",
   "Deaths": "사망",
+  "Deaths appear only from UCDP records, weeks later.": "사망자 수는 몇 주 뒤 UCDP 기록에서만 나옵니다.",
+  "Deaths come only from UCDP records.": "사망자 수는 UCDP 기록에서만 가져옵니다.",
   "Deaths confirmed": "사망 확인",
   "deaths confirmed by the mayor": "시장이 사망 확인",
   "Dec": "12월",
@@ -437,6 +439,7 @@ WWPL10N.add("ko", {
   "Log in first, then restore. Purchases belong to your account.": "먼저 로그인한 뒤 복원하세요. 구매는 계정에 붙어 있습니다.",
   "Log in first.": "먼저 로그인하세요.",
   "Log in to get your countries and alerts back.": "로그인하면 내 나라와 알림을 다시 볼 수 있습니다.",
+  "Log in to get your invite link.": "로그인하면 초대 링크를 받을 수 있습니다.",
   "Log in to manage your plan.": "플랜을 관리하려면 로그인하세요.",
   "Log in to send this; it keeps spam out.": "보내려면 로그인하세요. 스팸을 막기 위해서입니다.",
   "Log in to set alerts and email. They follow your account to every device.": "로그인하면 알림과 메일을 설정할 수 있습니다. 설정은 계정에 저장돼 모든 기기에 똑같이 적용됩니다.",
@@ -1720,6 +1723,10 @@ WWPL10N.add("ko", {
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
    "로그인 정보, 나라, 알림을 지웠습니다. 결제 기록은 한국 법에 따라 5년간 보관합니다. $1 플랜도 해지되어 더 결제되지 않습니다."
+  ],
+  [
+   "^Copy this link: (.+)$",
+   "이 링크를 복사하세요: $1"
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}"

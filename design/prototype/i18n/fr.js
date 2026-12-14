@@ -214,6 +214,8 @@ WWPL10N.add("fr", {
   "Data deletion": "Suppression des données",
   "Death tolls come only from UCDP records, weeks after an event": "Les bilans de morts viennent uniquement des données UCDP, des semaines après un événement",
   "Deaths": "Morts",
+  "Deaths appear only from UCDP records, weeks later.": "Les morts n’apparaissent qu’à partir des données UCDP, des semaines plus tard.",
+  "Deaths come only from UCDP records.": "Les morts proviennent uniquement des données UCDP.",
   "Deaths confirmed": "Morts confirmés",
   "deaths confirmed by the mayor": "morts confirmés par le maire",
   "Dec": "déc.",
@@ -438,6 +440,7 @@ WWPL10N.add("fr", {
   "Log in first, then restore. Purchases belong to your account.": "Connectez-vous d’abord, puis restaurez. Les achats appartiennent à votre compte.",
   "Log in first.": "Connectez-vous d’abord.",
   "Log in to get your countries and alerts back.": "Connectez-vous pour retrouver vos pays et vos alertes.",
+  "Log in to get your invite link.": "Connectez-vous pour obtenir votre lien d’invitation.",
   "Log in to manage your plan.": "Connectez-vous pour gérer votre formule.",
   "Log in to send this; it keeps spam out.": "Connectez-vous pour envoyer ; cela bloque le spam.",
   "Log in to set alerts and email. They follow your account to every device.": "Connectez-vous pour régler les alertes et les e-mails. Ils suivent votre compte sur tous vos appareils.",
@@ -1753,6 +1756,10 @@ WWPL10N.add("fr", {
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
    "Nous avons supprimé votre connexion, vos pays et vos alertes. Les données de paiement sont conservées 5 ans, comme l’exige la loi coréenne. Votre formule $1 est aussi résiliée, rien de plus ne sera facturé."
+  ],
+  [
+   "^Copy this link: (.+)$",
+   "Copiez ce lien : $1"
   ]
  ],
  "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(fr) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(fr) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(fr) body #layCredL a~a, html:lang(fr) body #dEdT{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(fr) body .pn.pgc>.ph b::after{content:\", suite\"}"

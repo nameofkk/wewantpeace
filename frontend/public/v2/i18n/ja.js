@@ -214,6 +214,8 @@ WWPL10N.add("ja", {
   "Data deletion": "データの削除",
   "Death tolls come only from UCDP records, weeks after an event": "死者数は、事件の数週間後にUCDPの記録からのみ取得します",
   "Deaths": "死者",
+  "Deaths appear only from UCDP records, weeks later.": "死者数は数週間後にUCDPの記録からのみ表示されます。",
+  "Deaths come only from UCDP records.": "死者数はUCDPの記録からのみ取っています。",
   "Deaths confirmed": "死亡確認",
   "deaths confirmed by the mayor": "市長が死亡を確認",
   "Dec": "12月",
@@ -438,6 +440,7 @@ WWPL10N.add("ja", {
   "Log in first, then restore. Purchases belong to your account.": "先にログインしてから復元してください。購入はアカウントに紐づいています。",
   "Log in first.": "先にログインしてください。",
   "Log in to get your countries and alerts back.": "ログインすると、国と通知が元に戻ります。",
+  "Log in to get your invite link.": "ログインすると招待リンクを受け取れます。",
   "Log in to manage your plan.": "プランを管理するにはログインしてください。",
   "Log in to send this; it keeps spam out.": "送信するにはログインしてください。スパム対策のためです。",
   "Log in to set alerts and email. They follow your account to every device.": "ログインすると通知とメールを設定できます。設定はアカウントに保存され、すべての端末で同じになります。",
@@ -1721,6 +1724,10 @@ WWPL10N.add("ja", {
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
    "ログイン情報、国、通知を削除しました。支払いの記録は韓国の法律に従い5年間保管します。$1プランも解約したため、これ以上請求されません。"
+  ],
+  [
+   "^Copy this link: (.+)$",
+   "このリンクをコピーしてください：$1"
   ]
  ],
  "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"

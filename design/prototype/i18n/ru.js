@@ -214,6 +214,8 @@ WWPL10N.add("ru", {
   "Data deletion": "Удаление данных",
   "Death tolls come only from UCDP records, weeks after an event": "Число погибших берётся только из данных UCDP, через несколько недель после события",
   "Deaths": "Погибшие",
+  "Deaths appear only from UCDP records, weeks later.": "Число погибших появляется только из данных UCDP, спустя недели.",
+  "Deaths come only from UCDP records.": "Погибшие только по данным UCDP.",
   "Deaths confirmed": "Гибель подтверждена",
   "deaths confirmed by the mayor": "гибель людей подтвердил мэр",
   "Dec": "дек.",
@@ -438,6 +440,7 @@ WWPL10N.add("ru", {
   "Log in first, then restore. Purchases belong to your account.": "Сначала войдите, затем восстановите покупку. Покупки привязаны к аккаунту.",
   "Log in first.": "Сначала войдите.",
   "Log in to get your countries and alerts back.": "Войдите, чтобы вернуть свои страны и оповещения.",
+  "Log in to get your invite link.": "Войдите, чтобы получить ссылку-приглашение.",
   "Log in to manage your plan.": "Войдите, чтобы управлять тарифом.",
   "Log in to send this; it keeps spam out.": "Войдите, чтобы отправить; так мы защищаемся от спама.",
   "Log in to set alerts and email. They follow your account to every device.": "Войдите, чтобы настроить оповещения и почту. Настройки хранятся в аккаунте и действуют на всех устройствах.",
@@ -1725,6 +1728,10 @@ WWPL10N.add("ru", {
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Your (Pro\\+?) plan is cancelled too, so nothing more is charged\\.$",
    "Мы удалили данные для входа, страны и оповещения. Платёжные записи хранятся 5 лет, как требует закон Кореи. Тариф $1 тоже отменён, больше ничего не спишется."
+  ],
+  [
+   "^Copy this link: (.+)$",
+   "Скопируйте ссылку: $1"
   ]
  ],
  "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ru) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ru) body #layCredL a~a, html:lang(ru) body #dEdT{white-space:nowrap}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ru) body .pn.pgc>.ph b::after{content:\", продолжение\"}"
