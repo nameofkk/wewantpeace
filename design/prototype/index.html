@@ -5570,14 +5570,14 @@ addEventListener('resize',shFit);
 /* on the live site a share goes out for real: X, Reddit or Telegram open with the real link, More apps uses the device's own share sheet
    (or copies the link). The phone above, its made-up chat and the "Sent to" receipts are the prototype's picture of that and are not used there.
    An invite uses the reader's own link from GET /me/referral */
-const liveShare=(i,app,kind)=>{const a=API(),inv=kind==='invite';
- const out=(url,text,title)=>{const u=encodeURIComponent(url),t=encodeURIComponent(text),to={x:`https://x.com/intent/tweet?text=${t}&url=${u}`,rd:`https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(title)}`,tg:`https://t.me/share/url?url=${u}&text=${t}`}[app];
+const liveShare=(i,app,kind)=>{const a=API(),inv=kind==='invite',T=x=>window.WWPL10N&&WWPL10N.t?WWPL10N.t(x):x;
+ const out=(url,text,title)=>{text=T(text);title=T(title);const u=encodeURIComponent(url),t=encodeURIComponent(text),to={x:`https://x.com/intent/tweet?text=${t}&url=${u}`,rd:`https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(title)}`,tg:`https://t.me/share/url?url=${u}&text=${t}`}[app];
   if(a&&a.track)a.track(inv?'invite_share':'issue_share',{method:app||'sheet'});
   if(to){window.open(to,'_blank','noopener');return}
   if(navigator.share){navigator.share({title,text,url}).catch(()=>{});return}
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied. Paste it anywhere; the preview card comes with it.',{ic:'ok'}),()=>toast(`Copy this link: ${url}`,{ic:'info',ms:9000}))};
  if(inv){if(!AU.user){toast('Log in to get your invite link.',{ic:'info',link:['Log in','#login']});return}
-  const go=u=>out(u,'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.','Join me on WeWantPeace');
+  const go=u=>out(u,'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.',app==='rd'?'A news globe that only shows changes three outlets agree on':'Join me on WeWantPeace');
   if(AU.ref){go(AU.ref);return}
   a.referral().then(r=>{const d=r&&r.ok&&r.data;if(!d||!d.referral_url){toast(aErr(r||{}),{ic:'info'});return}AU.ref=d.referral_url;go(AU.ref)});return}
  const s=S[i==null||i<0?shI:i];if(!s)return;
