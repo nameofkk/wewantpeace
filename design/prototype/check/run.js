@@ -9,6 +9,7 @@
 // 계정(account)은 로그인한 상태(Pro, Google Play 결제)로 계정 화면 → 삭제 1단계 → 2단계 → 삭제 완료까지 보고, 웹 결제 구독자의 삭제 1단계도 봅니다.
 // 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
 // 인트로(intro)는 가가린 인용문과 출처가 다 나온 순간을 보고, 줄 끝에 짧은 낱말(I, a, the …)이 혼자 남거나 줄 첫머리에 is. it! 같은 꼬리가 오거나 마지막 줄에 낱말 하나만 남으면 badbreak 로 잡습니다.
+// 캐빈 태블릿(story, place)은 이야기 파일의 요약·출처·헤드라인·정정 탭, 나라 파일의 요약·이야기·정정 탭을 봅니다.
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -30,9 +31,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,method,widgets,signup,account,story,place,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -113,7 +114,7 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => window.__in.end()); await p.waitForTimeout(1300);
         continue;
       }
-      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' ? 4000 : 2300);
+      await p.evaluate(v => { if (v === 'account' && window.__au) window.__au.sign('pro', 'play'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'story' || v === 'place' ? 4000 : 2300);
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
       rep[sz + ' ' + v] = r.filter(x => x.kind !== 'ellipsis');
       rep[sz + ' ' + v + ' (ellipsis)'] = r.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
@@ -214,6 +215,14 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { location.hash = 'account' }); await p.waitForTimeout(3000);
         await p.evaluate(() => document.querySelector('#wAuth [data-adel]').click());
         await snap('account-del1-web', 900);
+      }
+      // 캐빈 태블릿: 이야기 파일(출처·헤드라인·정정 탭)과 나라 파일(이야기 목록·정정 탭)
+      if (v === 'story' || v === 'place') {
+        for (const t of v === 'story' ? ['src', 'hl', 'fix'] : ['cst', 'cfx']) {
+          await p.evaluate(t => document.querySelector('#ik-' + t).click(), t); await p.waitForTimeout(600);
+          rep[sz + ' ' + v + '-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-${t}.png`) });
+        }
       }
     }
     }

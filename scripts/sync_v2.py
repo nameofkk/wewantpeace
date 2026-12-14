@@ -56,7 +56,7 @@ def main() -> None:
     styles = re.findall(r"<style>(.*?)</style>", head, flags=re.S) + re.findall(r"<style>(.*?)</style>", body, flags=re.S)
     css = "\n".join(styles)
     # 지구 텍스처 2곳 + 홈 6단계 편지(종이·봉투·우표 그림, frontend/public/v2/tex/letter/) 12곳
-    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 14, "CSS 텍스처 경로")
+    css = must_sub(r"url\(tex/", "url(/v2/tex/", css, 15, "CSS 텍스처 경로")
 
     # ── 스크립트: 본문 안의 인라인 <script> 하나 ─────────────────────────────
     scripts = re.findall(r"<script>(.*?)</script>", body, flags=re.S)
@@ -73,6 +73,8 @@ def main() -> None:
     js = must_sub(r'src="tex/hand/', 'src="/v2/tex/hand/', js, 1, "신문 넘기는 손 그림")
     # 홈 6단계 편지의 로고·구김·봉투 구김 그림 (frontend/public/v2/tex/letter/)
     js = must_sub(r'src="tex/letter/', 'src="/v2/tex/letter/', js, 5, "편지 그림")
+    # 캐빈 창 아래 명판을 누르면 나는 소리 (frontend/public/v2/tex/snd/placard-tap.mp3, 설명 주석 1곳 + 불러오기 1곳)
+    js = must_sub(r"tex/snd/placard-tap\.mp3", "/v2/tex/snd/placard-tap.mp3", js, 2, "명판 소리")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
     # 캐빈 밖 페이지(이슈·나라·설정·알림함·약관): 시안은 옆의 pages.html, 운영 미리보기는 /v2/pages.html
