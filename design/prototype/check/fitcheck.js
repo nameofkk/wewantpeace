@@ -79,7 +79,7 @@ window.__fit = (rootSel) => {
   }
   // a sticky table header (the plans table's plan names) covers the rows scrolled under it on purpose. Other floating things, such as a
   // sticky close button, still count: they must not sit on a label the reader needs
-  const stk = e => { const th = e.closest('thead th'); return th && getComputedStyle(th).position === 'sticky' ? th : null };
+  const stk = e => { const th = e.closest('thead th'); if (th && getComputedStyle(th).position === 'sticky') return th; const hd = e.closest('thead'); return hd && getComputedStyle(hd).position === 'sticky' ? hd : null }; // phones make the whole thead sticky, wider screens each th
   for (const x of boxes) x.s = stk(x.e);
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const A = boxes[i], B = boxes[j]; if (A.e === B.e || A.e.contains(B.e) || B.e.contains(A.e)) continue;
