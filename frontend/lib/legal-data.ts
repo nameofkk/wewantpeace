@@ -266,3 +266,7 @@ export const REFUND_EN = [
     content: `Refund inquiries: ${CONTACT_EMAIL}\nResponse time: within 1-3 business days`,
   },
 ];
+
+/** 공개 연락처 전화번호(안심번호). 운영자 개인 휴대폰 번호는 화면·메일·스토어 어디에도 쓰지 않는다. */
+export const CONTACT_PHONE = "0507-1465-3044";
+export const CONTACT_PHONE_TEL = "+8250714653044";
