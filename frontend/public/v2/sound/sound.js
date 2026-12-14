@@ -1,6 +1,6 @@
 /* WeWantPeace cabin sound
  *
- * - Off until the person turns it on. Nothing plays before a tap or key press (browser autoplay rules).
+ * - On by default (owner's call, 2026-12-14). Nothing plays before a tap or key press (browser autoplay rules).
  * - Two layers of background, both made live in the browser, so there is no music file to download
  *   and the background never repeats:
  *     1. cabin air: ventilation noise shaped to NASA's NC-50 module limit (ISS requirement),
@@ -110,15 +110,29 @@
 
   function createEngine(ctx, opt) {
     opt = opt || {};
-    var base = opt.base || BASE, rand = rng(opt.seed || 20261213), E = {};
-    var out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+    var base = opt.base || BASE, rand = rng(opt.seed || 20261213), E = {}, small = !!opt.small;
+    // a last limiter, so nothing reaches the speaker above about -1.5 dBFS (matters on phones, where the clicks go up 9 dB)
+    var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
+    lim.connect(ctx.destination);
+    var out = ctx.createGain(); out.gain.value = 1; out.connect(lim);
     // a gentle limiter so stacked sounds never clip
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.15;
     comp.connect(out);
     var sfxBus = ctx.createGain(), bedBus = ctx.createGain(), toneBus = ctx.createGain(), room = ctx.createGain(), machBus = ctx.createGain();
-    sfxBus.connect(comp); bedBus.connect(room); room.connect(comp); toneBus.connect(comp); machBus.connect(room);
+    // Phone and tablet speakers play almost nothing below about 300 Hz and are held at arm's length. Measured 2026-12-14 at the
+    // default volume: clicks peaked at -13 to -33 dBFS and the cabin air above 400 Hz sat at -57 dBFS, so on a phone it all
+    // sounded like silence. On those screens the clicks go 9 dB hotter into the compressor and the air loses its rumble,
+    // keeps its hiss and comes up 10 dB.
+    var BED = db(small ? -8 : -18), TONE = db(small ? -2 : -6);
+    sfxBus.connect(comp); bedBus.connect(room); toneBus.connect(comp); machBus.connect(room);
+    if (small) {
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220; hp.Q.value = 0.7;
+      var hs = ctx.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 1500; hs.gain.value = 6;
+      room.connect(hp); hp.connect(hs); hs.connect(comp);
+      sfxBus.gain.value = db(9);
+    } else room.connect(comp);
     machBus.gain.value = 0;
-    bedBus.gain.value = db(-18); toneBus.gain.value = db(-6);
+    bedBus.gain.value = BED; toneBus.gain.value = TONE;
     E.ctx = ctx; E.out = out; E.buses = { sfx: sfxBus, bed: bedBus, tone: toneBus, room: room, mach: machBus };
     var buf = {}, last = {};
     function load(f) {
@@ -264,7 +278,7 @@
         for (var tt = t + 4 + rand() * 4; tt < horizon; tt += 5 + rand() * 9) os.frequency.setTargetAtTime(h[0] * (1 + (rand() - 0.5) * 0.008), tt, 2.5);
         os.connect(g); g.connect(bedBus); os.start(t); bedNodes.push(os, g);
       });
-      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(db(-18), t + 2.5);
+      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(BED, t + 2.5);
     };
     E.stopBed = function (when) {
       if (!bedOn) return; bedOn = false;
@@ -407,7 +421,7 @@
         toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
         dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
       }
-      toneT0 = t; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(db(-6), t);
+      toneT0 = t; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(TONE, t);
       if (durHint) { scheduleTones(t, t + durHint); return; }   // offline render: schedule it all at once
       schedUntil = t;
       var tick = function () { var now = ctx.currentTime; if (schedUntil < now + 8) { scheduleTones(schedUntil, now + 12); schedUntil = now + 12; } };
@@ -430,19 +444,47 @@
   function save() { try { W.localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
   var eng = null, room = 'window', listeners = [];
   function emit() { listeners.forEach(function (f) { try { f(S); } catch (e) { } }); }
-  function audioSession(type) { try { if (W.navigator.audioSession) W.navigator.audioSession.type = type; } catch (e) { } }
+  // a phone or tablet: touch is the main input and nothing hovers (a laptop with a touch screen still hovers)
+  var mq = function (q) { try { return W.matchMedia(q).matches; } catch (e) { return false; } };
+  var SMALL = mq('(pointer: coarse)') && !mq('(hover: hover)');
+  var NAV = W.navigator || {};
+  var IOS = /iP(hone|ad|od)/.test(NAV.userAgent || '') || (NAV.platform === 'MacIntel' && NAV.maxTouchPoints > 1);
+  function audioSession(type) { try { if (NAV.audioSession) NAV.audioSession.type = type; } catch (e) { } }
+  // iPhone and iPad play Web Audio as "ambient" sound: the silent switch mutes it, and the Audio Session API (Safari 17+) is not
+  // honoured in every web view or frame, such as a page shown inside another app. A playing <audio> element moves the page to
+  // media playback, which plays with the switch on (the way video on the web does). So on iOS a loop of silence plays while
+  // the cabin sound is on, started from the tap. It also pauses music from other apps, as video does.
+  var keep = null;
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = function (o, t) { for (var i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    var s = ''; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return 'data:audio/wav;base64,' + W.btoa(s);
+  }
+  function keepAlive(on) {
+    if (!IOS || !D) return;
+    try {
+      if (on) {
+        if (!keep) { keep = D.createElement('audio'); keep.setAttribute('playsinline', ''); keep.setAttribute('x-webkit-airplay', 'deny'); keep.preload = 'auto'; keep.loop = true; keep.src = silentWav(); }
+        if (keep.paused) { var p = keep.play(); if (p && p.catch) p.catch(function () { }); }
+      } else if (keep && !keep.paused) keep.pause();
+    } catch (e) { }
+  }
   function ensure() {
     if (eng) return eng;
     var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
-    // "ambient" mixes with the person's own music and follows the iPhone silent switch (Audio Session API, Safari 17+)
-    audioSession(Player.sessionType || 'ambient');
+    // "playback" plays with the iPhone silent switch on (Audio Session API, Safari 17+); "ambient" would follow the switch
+    audioSession(Player.sessionType || 'playback');
     var ctx = new AC({ latencyHint: 'interactive' });
-    eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates });
+    eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates, small: SMALL });
     applyVol(0);
     return eng;
   }
+  // phones: the hardware volume keys already set the level, so the default slider position plays at full scale there
   function applyVol(ramp) {
-    if (!eng) return; var t = eng.ctx.currentTime, g = S.on ? S.vol * S.vol : 0;
+    if (!eng) return; var t = eng.ctx.currentTime, g = S.on ? Math.min(1, S.vol * S.vol * (SMALL ? 1 / 0.36 : 1)) : 0;
     eng.out.gain.cancelScheduledValues(t); eng.out.gain.setValueAtTime(eng.out.gain.value, t); eng.out.gain.linearRampToValueAtTime(g, t + (ramp == null ? 0.25 : ramp));
   }
   function syncLayers() {
@@ -454,11 +496,12 @@
   var Player = {
     createEngine: createEngine,
     state: S,
-    sessionType: 'ambient',
+    sessionType: 'playback', small: SMALL, ios: IOS,
     onChange: function (f) { listeners.push(f); },
     // call only from a click or key handler
     setOn: function (on) {
       S.on = !!on; save();
+      keepAlive(S.on);
       if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); }
       applyVol(); syncLayers(); emit();
     },
@@ -482,20 +525,32 @@
   var LSP = 'wwp.sound.pick.v1';
   function savePicks() { try { W.localStorage.setItem(LSP, JSON.stringify(PICK)); } catch (e) { } }
   try { var sp = JSON.parse(W.localStorage.getItem(LSP) || 'null'); if (sp) for (var g in sp) if (GROUPS[g] && BANK[GROUPS[g][0]][sp[g]]) PICK[g] = sp[g]; } catch (e) { }
-  // on the person's first tap, wake the context if they had sound on last time (browsers block it before a gesture)
-  function unlock() {
-    if (S.on) { var e = ensure(); if (e && e.ctx.state !== 'running') e.ctx.resume().then(function () { applyVol(1.5); syncLayers(); }); }
+  // on the person's first tap, wake the context if they had sound on last time (browsers block it before a gesture).
+  // Only events that count as a gesture start audio: on a phone that is touchend or click, not pointerdown (Chrome and Safari
+  // both ignore a touch pointerdown), so a touch pointerdown is skipped here and the context is made inside the real gesture.
+  var primed = false;
+  function unlock(ev) {
+    if (!S.on) return;
+    if (ev && ev.type === 'pointerdown' && ev.pointerType !== 'mouse') return;
+    keepAlive(true);
+    var e = ensure(); if (!e) return;
+    if (!primed) {   // older iPhones open the audio path only once a sound starts inside the gesture: one silent sample
+      primed = true;
+      try { var b = e.ctx.createBuffer(1, 1, e.ctx.sampleRate), src = e.ctx.createBufferSource(); src.buffer = b; src.connect(e.ctx.destination); src.start(0); } catch (x) { }
+    }
+    if (e.ctx.state !== 'running') { var r = e.ctx.resume(); if (r && r.then) r.then(function () { applyVol(1.5); syncLayers(); }, function () { }); }
   }
   if (D) {
-    // iPhone and iPad only let audio start on touchend or click, not on pointerdown (touchstart), so listen for all of them
     D.addEventListener('pointerdown', unlock, true);
+    D.addEventListener('pointerup', unlock, true);
     D.addEventListener('touchend', unlock, true);
     D.addEventListener('click', unlock, true);
     D.addEventListener('keydown', unlock, true);
     D.addEventListener('visibilitychange', function () {
+      if (D.hidden) keepAlive(false); else if (S.on && eng) keepAlive(true);
       if (!eng) return;
       if (D.hidden) { eng.stopBed(); eng.stopTones(); eng.stopMach(); setTimeout(function () { if (D.hidden && eng) eng.ctx.suspend(); }, 900); }
-      else if (S.on) eng.ctx.resume().then(syncLayers);
+      else if (S.on) eng.ctx.resume().then(syncLayers, function () { });
     });
   }
 
