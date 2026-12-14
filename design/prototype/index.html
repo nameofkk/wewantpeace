@@ -1961,6 +1961,69 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 /* feedback and checkout sheets */
 .ovb.sm{width:min(540px,100%)}
 .ovb.sm h2{padding-right:44px}
+/* tool sheet (#tlOv): add a place, import a calendar, share a trip card or a moment, safety check-in */
+.rseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.rseg.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px}
+.rseg button{height:38px;border-radius:9px;font-size:14px;color:var(--dim);white-space:nowrap}
+.rseg button[aria-pressed=true]{background:linear-gradient(var(--ink),rgba(233,238,245,.84));color:var(--bg);font-weight:500;box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.18)}
+.cres{list-style:none;margin:0 0 6px;padding:0;border:1px solid var(--line);border-radius:10px;max-height:214px;overflow:auto;background:rgba(0,0,0,.25)}
+.cres li+li{border-top:1px solid var(--line)}
+.cres button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 12px;padding:8px 12px;text-align:left;font-size:14.5px}
+.cres button:hover{background:rgba(233,238,245,.04)}
+.cres button[aria-pressed=true]{background:rgba(233,238,245,.09);box-shadow:inset 3px 0 0 var(--ink)}
+.cres button[disabled]{opacity:.5;cursor:default}
+.cres small{grid-column:1;color:var(--faint);font-size:12.5px}
+.cres .num{grid-row:1/3;grid-column:2;color:var(--dim);font-size:12.5px;white-space:nowrap}
+.cres .none{padding:12px;color:var(--faint);font-size:13.5px}
+.gcred{margin:0 0 14px;font-size:12px;color:var(--faint)}
+.gcred a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+.fg input[type=date]{color-scheme:dark}
+.fg input[type=file]{height:auto;padding:9px 12px;font-size:14px}
+.fg2.off input{opacity:.45}
+.tlk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 12px;font-size:13px;color:var(--dim)}
+.tlk a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.pcnt{margin-right:auto;font-size:12.5px;color:var(--faint)}
+.lnk{display:flex;gap:8px;margin:4px 0 12px}
+.lnk input{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:14px ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 12px}
+.ckb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ckbig{display:grid;gap:3px;justify-items:start;padding:14px 16px;border-radius:12px;border:1px solid var(--line2);text-align:left;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,0) 60%),rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 rgba(0,0,0,.6);transition:background .15s ease-out,color .15s ease-out}
+.ckbig b{font-size:18px;font-weight:600}
+.ckbig small{font-size:12.5px;color:var(--dim)}
+.ckbig.safe{border-color:color-mix(in srgb,var(--ease) 60%,transparent)}
+.ckbig.help{border-color:color-mix(in srgb,var(--worse) 65%,transparent)}
+.ckbig.arm{background:var(--ink);color:var(--bg)}
+.ckbig.arm small{color:inherit;opacity:.8}
+.ckbig:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.ckh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 4px;font-size:14px;font-weight:600}
+.ckh .num{font-weight:400;color:var(--faint);font-size:12.5px}
+.ckl{list-style:none;margin:0 0 10px;padding:0}
+.ckl li{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.ckl li:first-child{border-top:0}
+.ckl li.one{grid-template-columns:minmax(0,1fr)}
+.ckl small{display:block;color:var(--faint);font-size:12.5px;overflow-wrap:anywhere}
+.ckl small.cst{color:var(--dim)}
+.ckl small.cst.cf{color:var(--ease)}
+.ckl .tlink{font-size:12.5px;white-space:nowrap}
+.ckadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;margin:4px 0 6px}
+.ckadd .fg{margin:0}
+@media(max-width:480px){.ckadd{grid-template-columns:minmax(0,1fr) auto}.ckadd .fg:first-child{grid-column:1/-1}}
+.ckwarn{margin:14px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);font-size:13px;background:rgba(0,0,0,.3)}
+.frs{list-style:none;margin:10px 0 0;padding:0}
+.frs li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
+.frs li.old{opacity:.5}
+.frs small{display:block;color:var(--faint);font-size:12px}
+.frs .num{color:var(--dim);font-size:12.5px;white-space:nowrap;text-align:right}
+.tmsl.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tmsl.t3::before{left:16.667%;right:16.667%}
+.tmsl.t3 .th{width:33.333%}
+.tmsl .lbl-s{display:none}
+@container pn (max-width:420px){.tmsl.t3 .lbl-l{display:none}.tmsl.t3 .lbl-s{display:inline}}
+.sw.col{display:block}
+.sw.col .tmsl{margin:4px 0 2px}
+.tmsh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.row3 .rad{font-size:11.5px;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.row3.end{opacity:.55}
+.row3 small .tlink{min-height:0;font-size:12.5px;margin-left:4px}
 .fbp{margin:0 0 16px;color:var(--dim);font-size:14.5px}
 .fbp.sm{margin:14px 0 0;font-size:12.5px;color:var(--faint)}
 .fg{display:grid;gap:6px;margin-bottom:12px}
@@ -2564,7 +2627,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div><b>Locations</b><p>Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.</p></div>
   <div><b>What the globe draws</b><p>Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.</p></div>
   <div><b>Sounds</b><p>The switches, paper and station machinery are real recordings from <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a>, all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to <a href="https://freesound.org/people/tim.kahn/sounds/91512/" target="_blank" rel="noopener">“switch_01.aif”</a> by tim.kahn, <a href="https://freesound.org/people/copyc4t/sounds/275958/" target="_blank" rel="noopener">“4-position-rotating-switch.flac”</a> by copyc4t and <a href="https://freesound.org/people/byronabadia/sounds/724283/" target="_blank" rel="noopener">“FADERS MIX”</a> by byronabadia, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, and <a href="https://freesound.org/people/qubodup/sounds/194882/" target="_blank" rel="noopener">“Mechanism Stuck.flac”</a> by qubodup, © 2013 Iwan Gabovitch, under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div>
-  <div><b>Where the data comes from</b><p><span id="mFeeds">News feeds from outlets around the world, read in full passes through the day</span>, plus Telegram channels, <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">the GDELT Project</a>, <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener">UCDP</a> (cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.</p></div>
+  <div><b>Where the data comes from</b><p><span id="mFeeds">News feeds from outlets around the world, read in full passes through the day</span>, plus Telegram channels, <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">the GDELT Project</a>, <a href="https://ucdp.uu.se/downloads/" target="_blank" rel="noopener">UCDP</a> (cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.</p><ul class="frs" id="frs" aria-label="Last new report from each source"></ul></div>
   <div><b>No ads, no betting</b><p>We sell no ads or placement on the globe, and we offer no betting on conflicts.</p></div>
  </div>
 </div></div>
@@ -2572,6 +2635,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div class="ov sh" id="share" role="dialog" aria-labelledby="shH"><div class="ovb shb"><button class="x" data-x aria-label="Close">×</button><div class="shp"><div class="sph" id="sph"><div class="sps" id="sps"></div></div></div><div class="shc" id="shc"></div></div></div>
 <div class="ov" id="fbOv" role="dialog" aria-labelledby="fbH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="fbC"></div></div></div>
 <div class="ov" id="buyOv" role="dialog" aria-labelledby="byH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="byC"></div></div></div>
+<div class="ov" id="tlOv" role="dialog" aria-labelledby="tlH"><div class="ovb sm"><button class="x" data-x aria-label="Close">×</button><div id="tlC"></div></div></div>
 <div id="toast" aria-live="polite"></div>
 <div id="ckb" role="region" aria-label="Cookies" hidden><b>Cookies</b><p>We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold. <a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a></p><div class="ckr"><button type="button" data-ck="no">Reject</button><button type="button" data-ck="yes">Accept</button></div></div>
 
@@ -2605,12 +2669,12 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="pn"><div class="ph"><b>Time machine</b><span id="tmR">Globe shows today</span></div><div class="pb">
    <div class="tmsl" id="tm" role="group" aria-label="History range" style="--i:0"><span class="th" aria-hidden="true"></span><button aria-pressed="true" data-r="0" data-n="0">Today</button><button aria-pressed="false" data-r="7" data-n="1">7 days</button><button aria-pressed="false" data-r="30" data-n="2">30 days <span class="lockic"></span></button><button aria-pressed="false" data-r="90" data-n="3">90 days <span class="lockic"></span></button></div>
    <div id="tmNote" class="empty" style="padding:2px 0 8px"></div>
-   <div id="tmDays"></div></div></div>
+   <div id="tmDays"></div><div class="tmsh"><span>A link to the globe as it is now</span><button type="button" class="tbtn sm" id="tmShare" data-pro="Sharing a moment from the time machine is part of Pro.">Share this moment</button></div></div></div>
   <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
   <div class="pn"><div class="ph"><b>Email</b><span>In your language</span></div><div class="pb">
    <div class="sw"><span>Weekly brief<small>Monday mornings: what got worse or eased, and your countries. Free</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Monday mornings, in your language." data-off="Weekly brief off. You can turn it back on here any time."></button><i class="tgl" aria-hidden="true"></i></span></div>
    <div class="sw"><span>Daily edition<small>Every morning, <span id="dEdT">07:00 your time</span>. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 your time." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
-  <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro sends up to 20 a day, with quiet hours.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
+  <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro sends up to 50 a day, with quiet hours.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
   <div class="whead"><h2>Shelf</h2><div class="m"><span>Where the globe goes with you</span></div></div>
@@ -2786,7 +2850,13 @@ let fol=['UA','IR'];const NM=Object.assign({},D.names||{},Object.fromEntries(S.m
 const lapH=home=>{const s=S[KY],o=S[IR];return`<div class="lap"><div class="lid"><div class="lscr${home?'':' wp'}"><div class="mb"><span class="dotm"></span><b>Desktop</b><span>File</span><span>View</span><span class="sp2"><span>${D_SHORT}</span> <span class="num">${D_HM}</span></span></div><div class="wnd"><i></i><i></i><i></i><i></i></div><div class="dwg${home?' hole':''}"><span class="gslot">${home?'':'<span class="mglobe"><i></i></span>'}</span><span class="dt"><small>WeWantPeace</small><b>${esc(s.place)}</b><span><span class="num">${s.n}</span> outlets verified</span><small>Updated <span class="num ago" data-t="s${KY}">1 h</span> ago</small></span></div><div class="dnt"><span class="aico">${MARK}</span><span><b>${esc(o.place)}: verified by ${o.n} outlets</b><span class="dnb">${esc(o.h)}</span></span></div><div class="dock"><i></i><i></i><span class="aico">${MARK}</span><i></i><i></i></div></div></div><div class="lbase"></div></div>`};
 const iphH=()=>{const s=S[KY],o=S[IR];return`<div class="iph"><div class="iscr"><span class="earth"></span><div class="isb"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bt"></span></div><span class="di"></span><div class="dix"><span class="mglobe"><i></i></span><span><b>${esc(s.place)}</b><small><span class="num">${s.n}</span> outlets verified</small></span><span class="tm2">now</span></div><div class="lkd">${D_LONG}</div><div class="lkt">${D_HM}</div><div class="lws"><div class="lw3 lockW"></div><div class="lwc"><b>1</b><small>of 5</small></div></div><div class="lnt"><span class="aico">${MARK}</span><span class="t">WeWantPeace<span>now</span></span><p>${esc(o.place)}: verified by ${o.n} outlets. ${esc(o.h)}.</p></div><span class="lkb l"></span><span class="lkb r"></span><span class="hbar2"></span></div></div>`};
 $('#wf').innerHTML=lapH(true)+iphH();$('#dvLap').innerHTML=lapH(false);$('#dvPh').innerHTML=iphH();
-const drawLock=()=>$$('.lockW').forEach(e=>e.innerHTML=`<div class="h"><span>Following</span><span>outlets</span></div>`+(fol.length?fol.slice(0,2).map(c=>{const s=S.find(x=>x.cc===c&&x.ver&&recent(x));return`<div><span>${esc(NM[c])}</span><span class="num">${s?s.n:0}</span></div>`}).join(''):'<div><span>No country yet</span></div>'));
+/* a followed place is a country code ('UA') or a city with a radius ('g703448', kept in PLC). Trip places carry dates; 30 days after a trip ends the server turns it off and it stops counting toward the limit */
+const PLC={},pNm=c=>PLC[c]?PLC[c].nm:NM[c]||c,pCC=c=>PLC[c]?PLC[c].cc:c,TDAY=CAP.toISOString().slice(0,10),
+ addD=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10),
+ ended=c=>!!(PLC[c]&&(PLC[c].off||PLC[c].e&&addD(PLC[c].e,30)<TDAY)),nAct=()=>fol.filter(c=>!ended(c)).length,
+ dmS=d=>DFMT(new Date(d+'T00:00:00Z'),{day:'numeric',month:'short'}),
+ tripTx=c=>{const p=PLC[c];return!p||!p.s?'':ended(c)?'Trip ended. It no longer counts toward your places.':p.e<TDAY?`Trip ended ${dmS(p.e)}`:`Trip ${dmS(p.s)} to ${dmS(p.e)}`};
+const drawLock=()=>$$('.lockW').forEach(e=>e.innerHTML=`<div class="h"><span>Following</span><span>outlets</span></div>`+(fol.length?fol.slice(0,2).map(c=>{const s=S.find(x=>x.cc===pCC(c)&&x.ver&&recent(x));return`<div><span>${esc(pNm(c))}</span><span class="num">${s?s.n:0}</span></div>`}).join(''):'<div><span>No place yet</span></div>'));
 const devTick=()=>{const q=Math.floor(Date.now()/1000);$$('.dix').forEach(e=>e.classList.toggle('in',RM||q%8<5));$$('.dnt').forEach(e=>e.classList.toggle('in',RM||(q+4)%8<5))};
 $('#tour').innerHTML=BRIEF.map((s,k)=>`<li${k?'':' class="on"'}><button data-k="${k}"><span class="k num">${k+1}</span><span>${esc(s.lb)}</span><span class="o"><span class="num">${s.n}</span> outlets</span><span class="hl">${esc(s.h)}</span></button></li>`).join('');
 /* board: the reports coming in, then the brief */
@@ -2801,11 +2871,12 @@ $('#q').addEventListener('input',e=>{qv=e.target.value.trim().toLowerCase();draw
 $('.flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;flt=b.dataset.f;$$('.flt .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$('#fSel').value=flt;drawBrief();tickAll()});
 $('#fSel').addEventListener('change',e=>{const b=$('.flt .chip[data-f="'+e.target.value+'"]');if(b)b.click()});
 /* following */
-const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=lim>50?`${fol.length} followed, ${PLN()}`:`${fol.length} of ${lim} on ${PLN()}`;
- $('#follow').innerHTML=(fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver),r=D.rank.find(x=>x.cc===c);return`<div class="row3${c===fNew?' new':''}" data-cc="${c}"><span class="fn">${esc(NM[c])}${RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s?agoTxt(s.t)+' ago':''}</span>${spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(NM[c])}" title="Unfollow"></button><small>${s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any country. Follow up to ${lim>50?'as many as you like':lim} on ${PLN()}.</div>`)
- +`<div class="chips" style="margin-top:8px">${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,3).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
+const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=`${nAct()} of ${lim} on ${PLN()}`;
+ $('#follow').innerHTML=(fol.length?fol.map(c=>{const p=PLC[c],cc=pCC(c),s=S.find(x=>x.cc===cc&&x.ver),r=D.rank.find(x=>x.cc===cc),tt=tripTx(c),off=ended(c);
+  return`<div class="row3${c===fNew?' new':''}${off?' end':''}" data-cc="${c}"><span class="fn">${esc(pNm(c))}${p?`<span class="rad num">${p.r} km</span>`:RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s&&!off?agoTxt(s.t)+' ago':''}</span>${off?'<span class="spk"></span>':spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(pNm(c))}" title="Unfollow"></button><small>${tt?esc(tt)+(AU.plan&&!off?`<button type="button" class="tlink" data-trip="${c}">Share trip card</button>`:''):p?esc(`${NM[cc]||p.cn}: `)+(s?esc(s.h):'no verified change today'):s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any place. ${PLN()} follows up to ${lim}: a country, or a city with the area around it.</div>`)
+ +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick>+ Add a place</button><button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
 drawFollow();
-$('#follow').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
+$('#follow').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){pickOpen();return}if(e.target.closest('[data-ics]')){if(!AU.plan){lockT('Importing trips from a calendar is part of Pro.');shake(e.target.closest('[data-ics]'));return}icsOpen();return}const tr=e.target.closest('[data-trip]');if(tr){tripOpen(tr.dataset.trip);return}const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
 /* ranking, fixes, collection */
 const rkRow=(r,i)=>`<div class="rk"><span class="i num">${i+1}</span><span>${esc(r.place)}</span><span class="v num">${r.n}</span>${spk(r.spark,r.range)}<span class="d num ${r.dir?(r.dir==='worse'?'worse':r.dir==='ease'?'ease':''):r.chg>2?'worse':r.chg<-2?'ease':''}">${Math.round(r.chg)>0?'+':''}${Math.round(r.chg)||0}</span></div>`;
 $('#rank').innerHTML=D.rank.map(rkRow).join('');
@@ -2814,13 +2885,14 @@ $('#fixes').innerHTML=D.fixes.map(f=>`<div class="fx"><time class="num">${utc(f.
 const HL=Object.assign({feeds:'--',pass:'--',last:null,api:null,beat:null},D.health||{});{const f=+HL.feeds,m=/\d+/.exec(HL.pass||'');if(f&&m)$('#mFeeds').textContent=`About ${f} news feeds, read in a full pass about every ${m[0]} minutes`}$('#hlT').textContent=D_HM;
 $('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><dt>Last full pass</dt><dd class="num">${esc(HL.pass)}</dd><dt>Reports in the last 24 h</dt><dd class="num">${D.events24.toLocaleString('en-US')}</dd><dt>Stories grouped</dt><dd class="num">${D.checked}</dd><dt>API and database</dt>${HL.api==null?'<dd class="num">--</dd>':HL.api?'<dd><span class="dot" aria-hidden="true"></span>OK</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Down</dd>'}<dt>Collector heartbeat</dt>${HL.beat==null?'<dd class="num">--</dd>':HL.beat?'<dd><span class="dot" aria-hidden="true"></span>Running</dd>':'<dd class="worse"><span class="dot bad" aria-hidden="true"></span>Missing</dd>'}<dt>Last story</dt>${HL.last?'<dd class="num ago" data-t="last">--</dd>':'<dd class="num">--</dd>'}`;
 /* console: switches, a guarded switch, a locked dial, a slider and a scope */
-$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">100</span></span></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
+$('#alerts').innerHTML=`<div class="sw"><span>Verified changes in countries I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">200</span></span></div><div class="sw col"><span>How alerts arrive<small>Critical events still arrive right away.</small></span><div class="tmsl t3" id="fq" role="group" aria-label="How alerts arrive" style="--i:0"><span class="th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-fq="instant" data-n="0"><span class="lbl-l">As it happens</span><span class="lbl-s">Right away</span></button><button type="button" aria-pressed="false" data-fq="daily" data-n="1" data-pro="Daily and weekly summaries are part of Pro. Critical events still arrive right away on Free."><span class="lbl-l">Daily summary</span><span class="lbl-s">Daily</span><span class="lockic"></span></button><button type="button" aria-pressed="false" data-fq="weekly" data-n="2" data-pro="Daily and weekly summaries are part of Pro. Critical events still arrive right away on Free."><span class="lbl-l">Weekly summary</span><span class="lbl-s">Weekly</span><span class="lockic"></span></button></div></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
 const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
 $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
  if(p&&p.classList.contains('knob')){toast(`Your limit is ${ALIM()} alerts a day on ${PLN()}. Critical events still arrive past it.`,{ic:'ok'});return}
  const cv=e.target.closest('.cover');if(cv){guardT(cv.parentNode);return}
  const t=e.target.closest('[data-topic]');if(t){topicT(t);return}
+ const fq=e.target.closest('#fq button');if(fq){fqSet(fq);return}if(e.target.closest('#tmShare')){momOpen();return}
  const g=e.target.closest('.tg');if(g){const on=g.getAttribute('aria-checked')!=='true';g.setAttribute('aria-checked',on);if(g.hasAttribute('data-lamp')){$('#lpA').classList.toggle('on',on);$('#lpAt').textContent=on?'Alerts on':'Alerts off'}if(g.hasAttribute('data-quiet')){$('#lpQ').classList.toggle('on',on);$('#lpQt').textContent=on?'Quiet hours on':'Quiet hours off'}const m=on?g.dataset.on:g.dataset.off;if(m)toast(m,{ic:on?'ok':'info'});return}
  const r=e.target.closest('#tm button');if(r){const d=+r.dataset.r,lk=()=>{if(d===30)lockT('30 days of history is part of Pro.');else toast('90 days of history is part of the Business plan.',{ic:'lock',link:['Business plan','pages.html#business/history'],ms:6500});shake(r)};if(d>maxDays()){lk();return}if(r.getAttribute('aria-pressed')==='true')return;
   const a=API();if(a&&a.history&&d&&!r.dataset.got){r.classList.add('busy');a.history(d).then(h=>{r.classList.remove('busy');if(!h.ok){if(h.code==='limit'||h.code==='auth'&&AU.user)lk();else toast(aErr(h),{ic:'info'});return}HIST=h.data;window.dispatchEvent(new CustomEvent('wwp-history',{detail:{days:d,data:h.data}}));r.dataset.got=1;r.click();delete r.dataset.got});return}
@@ -2899,7 +2971,7 @@ const paperHTML=()=>{const PB=BRIEF.filter(s=>!hid.has(s.topic)),lead=PB[0],rest
 <div class="nfolio"><span>${US}</span><span>Edition of <span class="num">21:20</span> UTC</span><span>Free, no ads</span></div>
 <div class="nidx"><div class="idx"><b>In this edition</b>${idx}</div><input class="pq" type="search" placeholder="Search this edition" aria-label="Search this edition" autocomplete="off"></div>
 <div class="ng"><section class="c-news"><h4>The brief</h4>${PB.map(s=>`<div class="pst wn" data-i="${S.indexOf(s)}" tabindex="0"><p><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> outlets agree.</p></div>`).join('')}<p class="wnf">${pl(PB.length,'change','changes')}, about ${Math.max(1,Math.round(PB.length*.8))} minutes to read.</p><h4 class="h2nd">Waiting for a third outlet</h4>${WAIT.map(s=>`<div class="nwt"><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> of 3 outlets so far.</div>`).join('')||'<div class="nwt">Nothing is waiting.</div>'}<h4 class="h2nd">Also verified today</h4>${EXTRA.map(s=>`<div class="nwt"><b>${esc(s.place)}.</b> ${esc(s.h)}. <span class="num">${s.n}</span> outlets.</div>`).join('')||'<div class="nwt">Nothing else today.</div>'}</section>
-${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside',true)).join('')}<section class="nbox"><h4>Your countries</h4>${fol.length?fol.map(c=>{const s=S.find(x=>x.cc===c&&x.ver&&recent(x));return`<div class="nwt"><b>${esc(NM[c])}.</b> ${s?esc(s.h):'No verified change today.'}</div>`}).join(''):'<div class="nwt">You follow no country yet.</div>'}</section></div>
+${lead?L(lead,S.indexOf(lead)):''}<div class="c-side">${side.map(s=>st(s,'nside',true)).join('')}<section class="nbox"><h4>Your places</h4>${fol.length?fol.map(c=>{const s=S.find(x=>x.cc===pCC(c)&&x.ver&&recent(x));return`<div class="nwt"><b>${esc(pNm(c))}.</b> ${s?esc(s.h):'No verified change today.'}</div>`}).join(''):'<div class="nwt">You follow no place yet.</div>'}</section></div>
 ${low.map((s,k)=>st(s,'c-b'+(k+1),false)).join('')}<p class="pnone" hidden></p></div>
 <div class="nband"><section class="ncorr"><h4>Corrections</h4><div class="nfxs">${D.fixes.map(f=>`<div class="nfx"><time class="num">${utc(f.t)}, ${D_US}</time>${esc(f.what)}</div>`).join('')}</div></section>
 <section><h4>Most verified, last 7 days</h4><table class="ntab"><thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col">Country</th><th scope="col">Outlets</th><th scope="col">Week</th></tr></thead><tbody>${D.rank.slice(0,6).map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r.place)}</td><td>${r.n}</td><td>${chg(r)}</td></tr>`).join('')}</tbody></table></section></div>
@@ -3121,6 +3193,11 @@ const afterSign=d=>{applySess(d);if(d.needsProfile){AU.mode='signup';AU.step=1}e
 const stg=()=>$('#tStage');
 const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU.user&&m!=='account'&&AU.step===0)m='account';if(AU.mode!==m||AU.step==='done'||(m==='account'&&AU.step==='gone'&&AU.user)){AU.mode=m;AU.step=0}drawAuth()};
 const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="true"></span>${t}`};
+/* P21 source freshness: the last new report and the count in 24 h; a source quiet for over 6 hours turns grey */
+const agoM=m=>m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;
+const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>360?' class="old"':''}><span>${esc(n)}<small>${c.toLocaleString('en-US')} reports in 24 h</small></span><span class="num">Last new report ${agoM(m)}</span></li>`).join('')};
+{const a=API();if(a&&a.pricing&&a.pricing.freshness)a.pricing.freshness().then(r=>{const d=r&&(r.data||r);if(!d||!Array.isArray(d.items))return;const g=Date.parse(d.generated_at)||Date.now();drawFrs(d.items.map(x=>[x.label||x.source||x.name||'',Math.max(0,Math.round((g-Date.parse(x.last_at||x.last_new_at||x.latest))/6e4))||0,+(x.count_24h||x.count||0)]))}).catch(()=>{});
+ else if(!a)drawFrs([['News feeds',3,1840],['Telegram channels',1,912],['GDELT Project',12,2210],['ReliefWeb',37,64],['USGS earthquakes',9,41],['NASA FIRMS fires',118,3020],['Travel advisories',290,6],['UCDP',1080,0]])}
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account
    (Google Play and App Store ask that deletion be easy to find in the app, say what is kept, and say a store subscription keeps billing until it is cancelled there) */
 const FREE0=$('#tFree').innerHTML,ACM={0:'Your account',del1:'Delete account, 1 of 2',del2:'Delete account, 2 of 2',gone:'Account deleted'};
@@ -3148,7 +3225,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Legal"><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, countries and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="pages.html#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="pages.html#settings">Settings</a></div></div><nav class="aleg" aria-label="Legal"><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, countries and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
@@ -3762,11 +3839,12 @@ wA.addEventListener('click',e=>{const t=e.target;
  const dn=t.closest('[data-done]');if(dn){const a=API();if(!a){AU.step='done';drawAuth();return}
   const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'},wk=on('wk');busy(dn,'Saving');
   Promise.all([...AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')})),wk!==!!AU.mkt?a.setMarketing(wk):null]).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
+ if(t.closest('[data-ckopen]')){ckOpen();return}
  if(t.closest('[data-adel]')){AU.step='del1';drawAuth();return}
  if(t.closest('[data-akeep]')){AU.step=0;drawAuth();return}
  if(t.closest('[data-anext]')){AU.step='del2';drawAuth();return}
 
- if(t.closest('[data-logout]')){const a=API();if(a)a.signOut();AU.user=null;AU.need=false;AU.plan=null;planUI();markSigned();AU.mode='login';AU.step=0;drawAuth();toast('Logged out. Your countries stay on this device until you log in again.',{ic:'info'});return}});
+ if(t.closest('[data-logout]')){const a=API();if(a)a.signOut();AU.user=null;AU.need=false;AU.plan=null;AU.tier=null;AU.pass=false;planUI();markSigned();AU.mode='login';AU.step=0;drawAuth();toast('Logged out. Your countries stay on this device until you log in again.',{ic:'info'});return}});
 let pendingTour=false;
 /* metric events: someone reached the end of today's brief; someone arrived from a shared link */
 const caughtObs='IntersectionObserver' in window?new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;const a=API();if(a&&!AU.cu){AU.cu=1;a.track('caught_up',{cards:BRIEF.length,edition_date:CAP.toISOString().slice(0,10)})}}):null;
@@ -3776,11 +3854,11 @@ const watchCaught=()=>{if(caughtObs)document.querySelectorAll('.caught,.nfoot').
 const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user=AU.user||{email:AU.email||'you@example.com'};if(first&&!API())fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
  let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
  pendingTour=HK.cabin&&(first||!seen);if(!HK.cabin)$('#listP').innerHTML=paperHTML();location.hash=HK.cabin?'window':'list';
- setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(c=>NM[c]).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.nick||AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
+ setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(pNm).join(' and ')}; alerts are on.`:'Account created. Follow a country from any card to get alerts.'):`Logged in as ${AU.user.nick||AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
 /* onboarding: five notes that point at the real controls, never a modal */
 const TOUR=[{v:'window',k:'window',h:'This is the window',p:()=>`Pins are today's verified changes. Tap ${esc(S[KY].lb)} to see who reported it: ${S[KY].n} outlets, each with a link.`},
  {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
- {v:'console',k:'console',h:'The console',p:()=>fol.length?`Alerts for ${fol.map(c=>NM[c]).join(' and ')} are on: at most 5 a day, never the same event twice. The time machine goes back 7 days.`:'Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.'},
+ {v:'console',k:'console',h:'The console',p:()=>fol.length?`Alerts for ${fol.map(pNm).join(' and ')} are on: at most 5 a day, never the same event twice. The time machine goes back 7 days.`:'Follow a country and its verified changes reach you here: at most 5 a day, never the same event twice.'},
  {v:'shelf',k:'shelf',h:'The shelf',p:()=>'Put the globe on your desktop and lock screen, or share a card that always carries its source count.'},
  {v:'window',k:'list',h:'Keys 1 to 5',p:()=>'Press 1 to 5, or use these keys, to move around. List opens today\'s brief as a paper you can read without the globe.'}];
 let co=-1;
@@ -3822,19 +3900,149 @@ const folTarget=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn){const f
 const badge=()=>{if(cabinMode()==='cabin'&&view==='board'&&!paperOn)return;$$('.key[data-v=board]').forEach(k=>{let b=k.querySelector('.bdg');if(!b){b=document.createElement('span');b.className='bdg';b.setAttribute('aria-label','new in Following');k.append(b)}b.textContent=(+b.textContent||0)+1})};
 /* following */
 /* the real follow list: changes on screen at once, then on the server; put back if the server says no */
-const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();HK.refreshCard&&HK.refreshCard();
- if(r.code==='limit'){limitSay();return}toast(`Could not ${add?'follow':'unfollow'} ${NM[cc]}. ${aErr(r)}`,{ic:'info'})})};
+const syncFol=(cc,add)=>{const a=API();if(!a||!AU.user)return;if(PLC[cc]){const p=PLC[cc];if(!a.pricing)return;if(add)a.pricing.addPlace({geonameid:p.gid,radius_km:p.r,starts_on:p.s,ends_on:p.e}).then(r=>{if(r&&r.ok)p.aid=r.data&&r.data.id});else if(p.aid)a.pricing.removePlace(p.aid);return}(add?a.follow(cc):a.unfollow(cc)).then(r=>{if(r.ok)return;const i=fol.indexOf(cc);if(add&&i>=0)fol.splice(i,1);else if(!add&&i<0)fol.push(cc);drawFollow();HK.refreshCard&&HK.refreshCard();
+ if(r.code==='limit'){limitSay();return}toast(`Could not ${add?'follow':'unfollow'} ${pNm(cc)}. ${aErr(r)}`,{ic:'info'})})};
 /* the place limit says what the next step is: Pro for Free, the Business plan for Pro */
 const limitSay=()=>AU.plan?toast('Pro follows 10 places. Unfollow one, or ask about the Business plan for teams.',{ic:'lock',link:['Business plan','pages.html#business/place_limit'],ms:7000}):toast('Free follows 2 places. Unfollow one, or follow 10 with Pro.',{ic:'lock',link:['See plans','#plans'],ms:7000});
 const follow=(cc,from)=>{if(fol.includes(cc))return;const r0=from&&from.getBoundingClientRect(),lim=LIM();
- if(fol.length>=lim){shake(from);limitSay();return}
+ if(nAct()>=lim){shake(from);limitSay();return}
  fol.push(cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();fly(r0,NM[cc],folTarget());badge();syncFol(cc,true);
  const onB=cabinMode()==='cabin'&&view==='board';
  toast(AU.user?`Following ${NM[cc]}. Verified changes there reach you, at most ${ALIM()} a day.`:`Following ${NM[cc]} on this device. Create a free account to get alerts.`,{ic:'ok',act:'Undo',fn:()=>unfollow(cc,1),link:!AU.user?['Sign up','#signup']:onB?null:['See your list','#board']})};
 const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;syncFol(cc,false);const row=$(`#follow .row3[data-cc="${cc}"]`);
  const done=()=>{const k=fol.indexOf(cc);if(k>=0)fol.splice(k,1);drawFollow();HK.refreshCard&&HK.refreshCard()};
  if(row&&!RM&&vis(row)){row.classList.add('gone');setTimeout(done,220)}else done();
- if(!quiet)toast(`Unfollowed ${NM[cc]}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(fol.length>=LIM()){toast('Your list is full again. Unfollow another country first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();syncFol(cc,true)}})};
+ if(!quiet)toast(`Unfollowed ${pNm(cc)}. No more alerts from there.`,{ic:'info',act:'Undo',fn:()=>{if(fol.includes(cc))return;if(nAct()>=LIM()){toast('Your list is full again. Unfollow another place first.',{ic:'lock'});return}fol.splice(Math.min(i,fol.length),0,cc);fNew=cc;drawFollow();HK.refreshCard&&HK.refreshCard();syncFol(cc,true)}})};
+/* ===== tool sheet: add a place (P12), trip card (P16), moment (P14), check-in (P17), calendar import (P18) ===== */
+let TL={k:''};
+const tlO=()=>$('#tlOv'),tlShut=()=>sheetClose(tlO());
+const copyLnk=()=>{const i=$('#lnkI');if(!i)return;const ok=()=>toast('Link copied.',{ic:'ok'}),no=()=>{i.select();toast('Select the link and copy it.',{ic:'info'})};try{navigator.clipboard.writeText(i.value).then(ok,no)}catch(x){no()}};
+const lnkBox=(u,lbl)=>`<div class="lnk"><input id="lnkI" readonly value="${esc(u)}" aria-label="${lbl}"><button type="button" class="tbtn" data-copy>Copy</button></div>`;
+const rnd6=()=>Math.random().toString(36).slice(2,8);
+/* sample GeoNames rows for the prototype: geonameid, name, country code, country, population. The site asks WWP_API.pricing.searchPlaces */
+const CITY=[[703448,'Kyiv','UA','Ukraine',2797553],[706483,'Kharkiv','UA','Ukraine',1430885],[698740,'Odesa','UA','Ukraine',1015826],[709930,'Dnipro','UA','Ukraine',968502],[702550,'Lviv','UA','Ukraine',717803],[112931,'Tehran','IR','Iran',7153309],[418863,'Isfahan','IR','Iran',1547164],[293397,'Tel Aviv','IL','Israel',432892],[281184,'Jerusalem','IL','Israel',801000],[294801,'Haifa','IL','Israel',267300],[276781,'Beirut','LB','Lebanon',1916100],[170654,'Damascus','SY','Syria',1569394],[98182,'Baghdad','IQ','Iraq',7216000],[95446,'Erbil','IQ','Iraq',932800],[71137,'Sanaa','YE','Yemen',1937451],[415189,'Aden','YE','Yemen',550602],[108410,'Riyadh','SA','Saudi Arabia',4205961],[105343,'Jeddah','SA','Saudi Arabia',2867446],[292223,'Dubai','AE','United Arab Emirates',1137347],[745044,'Istanbul','TR','Turkey',14804116],[323786,'Ankara','TR','Turkey',3517182],[524901,'Moscow','RU','Russia',10381222],[498817,'Saint Petersburg','RU','Russia',5028000],[756135,'Warsaw','PL','Poland',1702139],[2950159,'Berlin','DE','Germany',3426354],[2988507,'Paris','FR','France',2138551],[2643743,'London','GB','United Kingdom',8961989],[5128581,'New York City','US','United States',8804190],[1668341,'Taipei','TW','Taiwan',7871900],[1673820,'Kaohsiung','TW','Taiwan',1519711],[1835848,'Seoul','KR','South Korea',10349312],[1838524,'Busan','KR','South Korea',3678555],[1850147,'Tokyo','JP','Japan',8336599],[1853909,'Osaka','JP','Japan',2592413],[1701668,'Manila','PH','Philippines',1600000],[1609350,'Bangkok','TH','Thailand',5104476],[1273294,'Delhi','IN','India',10927986],[1174872,'Karachi','PK','Pakistan',11624219],[1138958,'Kabul','AF','Afghanistan',3043532],[379252,'Khartoum','SD','Sudan',1974647],[377039,'Port Sudan','SD','Sudan',489725],[215605,'Goma','CD','DR Congo',144124],[2314302,'Kinshasa','CD','DR Congo',7785965],[3718426,'Port-au-Prince','HT','Haiti',1234742],[3646738,'Caracas','VE','Venezuela',3000000],[1282027,'Male','MV','Maldives',103693]];
+const popT=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M people':n>=1e3?Math.round(n/1e3)+'K people':n+' people';
+let PK={t:'city',q:'',sel:null,r:50,res:[]},pkT=0;
+const pickOpen=()=>{TL={k:'pick'};PK={t:'city',q:'',sel:null,r:50,res:[]};drawPick();sheetOpen('#tlOv');pickSearch()};
+const drawPick=()=>{const pro=!!AU.plan,city=PK.t==='city';
+ $('#tlC').innerHTML=`<h2 id="tlH">Add a place</h2><div class="rseg two" role="group" aria-label="Kind of place"><button type="button" data-pt="country" aria-pressed="${!city}">Country</button><button type="button" data-pt="city" aria-pressed="${city}">City</button></div>
+<div class="fg"><label for="plQ">${city?'Search cities':'Search countries'}</label><input id="plQ" type="search" autocomplete="off" placeholder="${city?'Kyiv, Haifa, Taipei':'Ukraine, Japan'}" value="${esc(PK.q)}"></div>
+<ul class="cres" id="plR" role="listbox" aria-label="Results"></ul>${city?`<p class="gcred">City data: GeoNames (CC BY 4.0), <a href="https://www.geonames.org/" target="_blank" rel="noopener">geonames.org</a></p>
+<div class="fg"><span class="fl">Area around the city</span><div class="rseg" id="plRad" role="group" aria-label="Radius">${[25,50,100,200].map(k=>`<button type="button" data-r="${k}" aria-pressed="${PK.r===k}">${k} km</button>`).join('')}</div></div>
+<div class="fg"><span class="fl">Trip dates <small>Optional</small></span><div class="fg2${pro?'':' off'}"><div class="fg"><label for="plS">From</label><input id="plS" type="date" min="${TDAY}"${pro?'':' disabled'}></div><div class="fg"><label for="plE">To</label><input id="plE" type="date" min="${TDAY}"${pro?'':' disabled'}></div></div>${pro?'':'<p class="tlk"><span class="lockic"></span>Trip dates come with Pro. <a href="#plans">See Pro</a></p>'}</div>`:''}
+<div class="err" id="plErr" role="alert"></div><div class="fba"><span class="pcnt num">${nAct()} of ${LIM()} places used</span><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" id="plAdd" disabled>Add place</button></div>`};
+const drawRes=()=>{const ul=$('#plR');if(!ul)return;const L=PK.res;
+ ul.innerHTML=L.length?L.map((x,i)=>`<li><button type="button" role="option" data-i="${i}" aria-pressed="${!!PK.sel&&PK.sel.id===x.id}"${x.f?' disabled':''}><b>${esc(x.nm)}</b><small>${esc(x.sub)}</small><span class="num">${x.f?'Following':esc(x.n)}</span></button></li>`).join(''):`<li class="none">${PK.q.trim()?`Nothing matches “${esc(PK.q.trim())}”.`:'Type a name to search.'}</li>`;
+ const b=$('#plAdd');if(b)b.disabled=!PK.sel};
+const pickSearch=()=>{PK.sel=null;const q=PK.q.trim().toLowerCase(),a=API(),scc=new Set(S.map(x=>x.cc));
+ if(PK.t==='country'){const pool=q?Object.keys(NM).filter(c=>/^[A-Z]{2}$/.test(c)):[...scc],at=c=>NM[c].toLowerCase().indexOf(q);
+  PK.res=pool.filter(c=>NM[c]&&(!q||at(c)>=0)).sort((x,y)=>(q?at(x)-at(y):0)||NM[x].localeCompare(NM[y])).slice(0,8).map(c=>({id:c,nm:NM[c],sub:'Country',n:RK[c]?`#${RK[c]} in verified reporting`:'',f:fol.includes(c)}));drawRes();return}
+ const mk=x=>({id:'g'+x.gid,gid:x.gid,nm:x.nm,cc:x.cc,cn:x.cn,sub:x.cn,n:x.pop?popT(x.pop):'',f:fol.includes('g'+x.gid)});
+ if(a&&a.pricing&&a.pricing.searchPlaces){clearTimeout(pkT);if(q.length<2){PK.res=[];drawRes();return}
+  pkT=setTimeout(()=>a.pricing.searchPlaces(q).then(r=>{if(PK.q.trim().toLowerCase()!==q)return;const d=r&&(r.data||r)||{};PK.res=(d.items||[]).slice(0,8).map(it=>mk({gid:it.geonameid||it.id,nm:it.name,cc:it.country_code||it.cc,cn:it.country_name||it.country||NM[it.country_code]||'',pop:it.population}));drawRes()}).catch(()=>{}),220);return}
+ PK.res=CITY.filter(c=>q?c[1].toLowerCase().startsWith(q)||c[3].toLowerCase().startsWith(q):scc.has(c[2])).sort((x,y)=>(q?(x[1].toLowerCase().startsWith(q)?0:1)-(y[1].toLowerCase().startsWith(q)?0:1):0)||y[4]-x[4]).slice(0,q?8:6).map(c=>mk({gid:c[0],nm:c[1],cc:c[2],cn:c[3],pop:c[4]}));drawRes()};
+const pickAdd=()=>{const x=PK.sel,er=$('#plErr');if(!x)return;
+ if(PK.t==='country'){tlShut();follow(x.id,$('#follow [data-pick]'));return}
+ if(nAct()>=LIM()){er.textContent=AU.plan?'Pro follows 10 places. Unfollow one first.':'Free follows 2 places. Unfollow one, or follow 10 with Pro.';return}
+ const sv=($('#plS')||{}).value||'',ev=($('#plE')||{}).value||'';
+ if((sv||ev)&&!(sv&&ev)){er.textContent='Pick both trip dates, or leave both empty.';return}
+ if(sv&&ev<sv){er.textContent='The trip has to end on or after the day it starts.';return}
+ const id=x.id,r=PK.r;PLC[id]={nm:x.nm,cc:x.cc,cn:x.cn,r,s:sv||null,e:ev||null,gid:x.gid};fol.push(id);fNew=id;drawFollow();HK.refreshCard&&HK.refreshCard();tlShut();
+ toast(`Following ${x.nm} and ${r} km around it${sv?`, ${dmS(sv)} to ${dmS(ev)}`:''}.`,{ic:'ok',act:'Undo',fn:()=>unfollow(id,1)});
+ const a=API();if(a&&a.pricing&&a.pricing.addPlace&&AU.user)a.pricing.addPlace({geonameid:x.gid,radius_km:r,starts_on:sv||null,ends_on:ev||null}).then(q=>{if(q&&q.ok){PLC[id].aid=q.data&&q.data.id;return}const k=fol.indexOf(id);if(k>=0)fol.splice(k,1);drawFollow();if(q&&q.code==='limit')limitSay();else toast(`Could not add ${x.nm}. ${aErr(q||{})}`,{ic:'info'})})};
+
+/* P16 trip card: a page for one trip place; the dates show only when the owner turns them on */
+const tripOpen=c=>{if(!PLC[c])return;TL={k:'trip',c,dates:false,url:null,open:null};drawTrip();sheetOpen('#tlOv')};
+const drawTrip=()=>{const p=PLC[TL.c];$('#tlC').innerHTML=TL.url?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">Trip card ready</h2></div><p class="fbp">Anyone with this link sees ${esc(p.nm)}, the ${p.r} km around it, verified changes from the last 7 days and the travel advisory${TL.dates?', with your trip dates':''}. Search engines do not list it.</p>${lnkBox(TL.url,'Link to the trip card')}<div class="fba"><button type="button" class="tbtn danger sm" data-unshare>Stop sharing</button><a class="tbtn" href="${esc(TL.open)}" target="_blank" rel="noopener">Open the card</a><button type="button" class="tbtn solid" data-x>Done</button></div>`
+ :`<h2 id="tlH">Share a trip card</h2><p class="fbp">A page for ${esc(p.nm)} and the ${p.r} km around it: verified changes from the last 7 days and the travel advisory. Anyone with the link can open it; search engines do not list it.</p><div class="sw"><span>Show my trip dates<small>${esc(dmS(p.s))} to ${esc(dmS(p.e))}. Off unless you turn it on</small></span><span class="tgw"><button type="button" class="tg" role="switch" aria-checked="${TL.dates}" aria-label="Show my trip dates" id="trD"></button><i class="tgl" aria-hidden="true"></i></span></div><div class="err" id="tlErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" data-mktrip>Make the link</button></div>`};
+const mkTrip=b=>{const p=PLC[TL.c],a=API(),t0=b.textContent,fin=(u,o)=>{TL.url=u;TL.open=o||u;try{sessionStorage.setItem('wwp-trip',JSON.stringify({nm:p.nm,cc:p.cc,cn:p.cn,r:p.r,s:TL.dates?p.s:null,e:TL.dates?p.e:null}))}catch(x){}drawTrip()};busy(b,'Making');
+ if(a&&a.pricing&&a.pricing.shareTrip&&p.aid){a.pricing.shareTrip(p.aid,TL.dates).then(r=>{if(r&&r.ok){const d=r.data||{};fin(d.url,d.url);return}b.disabled=false;b.textContent=t0;$('#tlErr').textContent=aErr(r||{})});return}
+ const sl=rnd6();setTimeout(()=>fin('https://www.wewantpeace.live/trip/'+sl,'pages.html#trip/'+sl),500)};
+const unTrip=()=>{const p=PLC[TL.c],a=API();if(a&&a.pricing&&a.pricing.unshareTrip&&p.aid)a.pricing.unshareTrip(p.aid);tlShut();toast('Trip card link turned off. It no longer opens.',{ic:'info'})};
+
+/* P14 share this moment: a link to the globe at the time it shows, with the stories it showed */
+const momOpen=()=>{if(!AU.user){toast('Log in to share a moment.',{ic:'info',link:['Log in','#login']});return}const b=$('#tm [aria-pressed=true]'),rg=b?+b.dataset.r:0;TL={k:'mom',rg,when:`${D_HM} UTC on ${D_DM}`,url:null,open:null};drawMom();sheetOpen('#tlOv')};
+const drawMom=()=>{const w=`the globe at ${TL.when}, with the stories it showed${TL.rg?` from the last ${TL.rg} days`:''}`;$('#tlC').innerHTML=TL.url?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">Link ready</h2></div><p class="fbp">It opens ${w}. Search engines do not list it.</p>${lnkBox(TL.url,'Link to this moment')}<div class="fba"><a class="tbtn" href="${esc(TL.open)}" target="_blank" rel="noopener">Open the page</a><button type="button" class="tbtn solid" data-x>Done</button></div>`
+ :`<h2 id="tlH">Share this moment</h2><p class="fbp">Make a link to ${w}. Anyone with the link can open it; search engines do not list it.</p><div class="fg"><label for="mmN">Note <small>Optional, shown above the stories</small></label><input id="mmN" maxlength="140" autocomplete="off"></div><div class="err" id="tlErr" role="alert"></div><div class="fba"><span class="pcnt">Up to 30 links a day</span><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" data-mkmom>Make the link</button></div>`};
+const mkMom=b=>{const a=API(),note=($('#mmN')||{}).value.trim(),t0=b.textContent,fin=(u,o)=>{TL.url=u;TL.open=o||u;try{sessionStorage.setItem('wwp-moment',JSON.stringify({ts:CAP.toISOString(),rg:TL.rg,note}))}catch(x){}drawMom()};busy(b,'Making');
+ if(a&&a.pricing&&a.pricing.shareMoment){a.pricing.shareMoment({ts:CAP.toISOString(),lat:null,lon:null,zoom:null,note}).then(r=>{if(r&&r.ok){const d=r.data||{};fin(d.url,d.url);return}b.disabled=false;b.textContent=t0;$('#tlErr').textContent=r&&r.code==='limit'?'You made 30 links today. Try again tomorrow.':aErr(r||{})});return}
+ const sl=rnd6();setTimeout(()=>fin('https://www.wewantpeace.live/m/'+sl,'pages.html#moment/'+sl),500)};
+/* P13 how alerts arrive: summaries go out at 08:00 the reader's time (Mondays for weekly); severe events skip the summary */
+const FQT={instant:'Alerts now arrive as they happen.',daily:'Alerts now come as one summary at 08:00 your time. Critical events still arrive right away.',weekly:'Alerts now come as one summary on Mondays at 08:00 your time. Critical events still arrive right away.'};
+const fqSet=b=>{if(b.getAttribute('aria-pressed')==='true')return;const prev=$('#fq [aria-pressed=true]'),put=x=>{$('#fq').style.setProperty('--i',x.dataset.n);$$('#fq button').forEach(y=>y.setAttribute('aria-pressed',y===x))};put(b);toast(FQT[b.dataset.fq],{ic:'ok'});
+ const a=API();if(a&&a.pricing&&a.pricing.setFrequency&&AU.user)a.pricing.setFrequency(b.dataset.fq).then(r=>{if(r&&r.ok)return;put(prev);if(r&&(r.code==='plan'||r.code==='limit'))lockT('Daily and weekly summaries are part of Pro.');else toast(aErr(r||{}),{ic:'info'})})};
+
+/* P17 safety check-in: contacts confirm by email first; the message names a place the person picked, never the phone's location */
+let CK={c:[{id:1,nm:'Mina',em:'mina@example.com',ok:1}],log:[],arm:null,at:0};
+const CKL=()=>AU.tier==='business'?20:AU.plan?5:1;
+const ckOpen=()=>{if(!AU.user){toast('Log in to send a check-in.',{ic:'info',link:['Log in','#login']});return}TL={k:'ck'};CK.arm=null;drawCk();sheetOpen('#tlOv');
+ const a=API();if(a&&a.pricing&&a.pricing.contacts)Promise.all([a.pricing.contacts(),a.pricing.checkins?a.pricing.checkins():null]).then(([c,l])=>{const cd=c&&(c.data||c),cl=cd&&(cd.items||cd);if(Array.isArray(cl))CK.c=cl.filter(x=>x.kind!=='team').map(x=>({id:x.id,nm:x.name||'',em:x.email||'',ok:x.confirmed||x.status==='confirmed'}));const ld=l&&(l.data||l),ll=ld&&(ld.items||ld);if(Array.isArray(ll))CK.log=ll.slice(0,5).map(x=>({k:x.status||x.kind,pl:x.place_label||'',n:x.sent_to||0,when:x.created_at?DFMT(new Date(x.created_at),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UTC':''}));if(TL.k==='ck'&&tlO().classList.contains('on'))drawCk()}).catch(()=>{})};
+const ckPl=()=>fol.filter(c=>!ended(c)).map(c=>PLC[c]?`${PLC[c].nm}, ${PLC[c].cn}`:NM[c]);
+const drawCk=()=>{const pv=($('#ckP')||{}).value,nv=($('#ckN')||{}).value,lim=CKL(),ok=CK.c.filter(x=>x.ok).length,to=`To ${ok} confirmed contact${ok===1?'':'s'}`,bt=(k,l,c)=>`<button type="button" class="ckbig ${c}${CK.arm===k?' arm':''}" data-ck="${k}"><b>${l}</b><small>${CK.arm===k?'Tap again to send':to}</small></button>`;
+ $('#tlC').innerHTML=`<h2 id="tlH">Safety check-in</h2><p class="fbp">One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.</p>
+<div class="ckb">${bt('safe',"I'm safe",'safe')}${bt('need_help','I need help','help')}</div>
+<div class="fg2"><div class="fg"><label for="ckP">Place in the message</label><select id="ckP">${ckPl().map(x=>`<option>${esc(x)}</option>`).join('')||'<option value="">No place</option>'}</select></div><div class="fg"><label for="ckN">Note <small>Optional</small></label><input id="ckN" maxlength="200" autocomplete="off"></div></div>
+<div class="err" id="tlErr" role="alert"></div>
+<h3 class="ckh">Contacts<span class="num">${CK.c.length} of ${lim} on ${PLN()}</span></h3>
+<ul class="ckl">${CK.c.map(x=>`<li><span>${esc(x.nm||x.em)}<small>${esc(x.em)}</small><small class="cst${x.ok?' cf':''}">${x.ok?'Confirmed':'Waiting for confirmation'}</small></span>${x.ok?'<span></span>':`<button type="button" class="tlink" data-rs="${x.id}">Send again</button>`}<button type="button" class="uf" data-rmc="${x.id}" aria-label="Remove ${esc(x.nm||x.em)}"></button></li>`).join('')||'<li class="one"><span>No contacts yet. Each one confirms by email before your check-ins reach them.</span></li>'}</ul>
+${CK.c.length<lim?`<form class="ckadd" id="ckAdd" novalidate><div class="fg"><label for="ckNm">Name</label><input id="ckNm" autocomplete="off"></div><div class="fg"><label for="ckEm">Email</label><input id="ckEm" type="email" inputmode="email" autocomplete="off"></div><button class="tbtn" type="submit">Invite</button></form>`:`<p class="tlk">${AU.plan?'':'<span class="lockic"></span>'}${PLN()} keeps ${lim} contact${lim===1?'':'s'}.${AU.plan?'':' Pro keeps 5. <a href="#plans">See Pro</a>'}</p>`}
+${CK.log.length?`<h3 class="ckh">Sent</h3><ul class="ckl">${CK.log.map(l=>`<li class="one"><span>${l.k==='safe'?"I'm safe":'I need help'}${l.pl?', '+esc(l.pl):''}<small>${esc(l.when)}, to ${l.n} contact${l.n===1?'':'s'}</small></span></li>`).join('')}</ul>`:''}
+<p class="ckwarn">This is not an emergency service. In an emergency call your local emergency number.</p>`;
+ const ps=$('#ckP');if(ps&&pv)ps.value=pv;const ni=$('#ckN');if(ni&&nv)ni.value=nv};
+const ckSend=k=>{const er=$('#tlErr'),ok=CK.c.filter(x=>x.ok).length;
+ if(!ok){er.textContent=CK.c.length?'Nobody has confirmed yet. Check-ins go only to people who confirmed by email.':'Add a contact first. They confirm by email, then your check-ins reach them.';return}
+ if(CK.arm!==k){CK.arm=k;clearTimeout(CK.at);CK.at=setTimeout(()=>{CK.arm=null;if(TL.k==='ck'&&tlO().classList.contains('on'))drawCk()},4000);drawCk();return}
+ CK.arm=null;clearTimeout(CK.at);const pl=($('#ckP')||{}).value||'',note=(($('#ckN')||{}).value||'').trim(),fin=n=>{CK.log.unshift({k,pl,n,when:'Just now'});CK.log=CK.log.slice(0,5);drawCk();
+  toast(k==='safe'?`Sent to ${n} contact${n===1?'':'s'}: you are safe${pl?', '+pl:''}.`:`Sent to ${n} contact${n===1?'':'s'}: you need help${pl?', '+pl:''}. If you are in danger, call your local emergency number.`,{ic:'ok',ms:7000})};
+ const a=API();if(a&&a.pricing&&a.pricing.sendCheckin){a.pricing.sendCheckin(k,note,pl).then(r=>{if(r&&r.ok){fin((r.data&&r.data.sent_to)||ok);return}er.textContent=r&&r.status===409?'Nobody has confirmed yet. Check-ins go only to people who confirmed by email.':aErr(r||{})});return}fin(ok)};
+const ckResend=(id,b)=>{const x=CK.c.find(y=>String(y.id)===String(id)),er=$('#tlErr');if(!x)return;const a=API(),wait=h=>{er.textContent=`You can send the invite again in ${h} hour${h===1?'':'s'}.`};
+ if(a&&a.pricing&&a.pricing.resendContact){a.pricing.resendContact(x.id).then(r=>{if(r&&r.ok){toast(`Invite sent again to ${x.em}.`,{ic:'ok'});return}if(r&&(r.status===429||r.code==='rate'))wait(Math.max(1,Math.ceil((+r.retry_after||3600)/3600)));else er.textContent=aErr(r||{})});return}
+ if(x.rs&&Date.now()-x.rs<864e5){wait(Math.ceil((864e5-(Date.now()-x.rs))/36e5));return}x.rs=Date.now();toast(`Invite sent again to ${x.em}. You can resend once a day.`,{ic:'ok'})};
+const ckRemove=id=>{const x=CK.c.find(y=>String(y.id)===String(id));if(!x)return;CK.c=CK.c.filter(y=>y!==x);drawCk();const a=API();if(a&&a.pricing&&a.pricing.removeContact)a.pricing.removeContact(x.id);toast(`${x.nm||x.em} removed. They get no more check-ins.`,{ic:'info'})};
+const ckAdd=f=>{const nm=$('#ckNm').value.trim(),em=$('#ckEm').value.trim(),er=$('#tlErr');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='Enter the email address they read.';$('#ckEm').focus();shake($('#ckEm'));return}
+ if(CK.c.some(x=>x.em.toLowerCase()===em.toLowerCase())){er.textContent='That address is already on your list.';return}
+ const x={id:'n'+Date.now(),nm,em,ok:0};CK.c.push(x);drawCk();toast(`Invite sent to ${em}. Check-ins reach them once they confirm.`,{ic:'ok'});
+ const a=API();if(a&&a.pricing&&a.pricing.addContact)a.pricing.addContact(em,nm).then(r=>{if(r&&r.ok){x.id=(r.data&&r.data.id)||x.id;return}CK.c=CK.c.filter(y=>y!==x);drawCk();const e2=$('#tlErr');if(e2)e2.textContent=r&&r.code==='limit'?`${PLN()} keeps ${CKL()} contact${CKL()===1?'':'s'}.`:aErr(r||{})})};
+
+/* P18 calendar import: a .ics file or a public address; events are placed by city and become trips */
+let ICS={feeds:[]};
+const icsLim=()=>AU.tier==='business'?10:3;
+const icsOpen=()=>{if(!AU.user){toast('Log in to import a calendar.',{ic:'info',link:['Log in','#login']});return}TL={k:'ics',res:null};drawIcs();sheetOpen('#tlOv')};
+const drawIcs=()=>{const r=TL.res;$('#tlC').innerHTML=r?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">${r.added?`Added ${r.added} trip${r.added===1?'':'s'}`:'No trips added'}</h2></div><p class="fbp">${r.miss.length?`Could not place ${r.miss.length} event${r.miss.length===1?'':'s'}: ${r.miss.map(esc).join(', ')}. Add ${r.miss.length===1?'it':'them'} with Add a place.`:'Every event with a place was added.'}${r.feed?' We read the address again every day.':''}</p><div class="fba"><button type="button" class="tbtn solid" data-x>Done</button></div>`
+ :`<h2 id="tlH">Import trips from a calendar</h2><p class="fbp">We read the place of each event, find the city and add it as a trip with the event's dates. Events we cannot place are listed so you can add them yourself.</p>
+<div class="fg"><label for="icF">Calendar file (.ics)</label><input id="icF" type="file" accept=".ics,text/calendar"></div>
+<div class="fg"><label for="icU">Or a public calendar address</label><input id="icU" type="url" inputmode="url" placeholder="https://…/basic.ics" autocomplete="off"></div>
+<p class="fbp sm" style="margin:0 0 12px">Google Calendar, Apple Calendar and Outlook can each share a calendar as a public address. ${PLN()} imports up to ${icsLim()} calendars; you have ${ICS.feeds.length}.</p>
+<div class="err" id="tlErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" data-icgo>Import</button></div>`};
+const icsGo=b=>{const f=$('#icF').files[0],u=$('#icU').value.trim(),er=$('#tlErr');
+ if(!f&&!u){er.textContent='Choose a .ics file or paste an address.';return}
+ if(u&&!/^(https?|webcal):\/\/[^\s/]+\.[^\s]{2,}/i.test(u)){er.textContent='Paste a full address that starts with https:// or webcal://';return}
+ if(ICS.feeds.length>=icsLim()){er.textContent=`${PLN()} imports up to ${icsLim()} calendars. Remove one first.`;return}
+ const t0=b.textContent,a=API();busy(b,'Reading');
+ if(a&&a.pricing&&(f?a.pricing.uploadCalendar:a.pricing.addFeed)){(f?a.pricing.uploadCalendar(f):a.pricing.addFeed(u)).then(r=>{if(!r||!r.ok){b.disabled=false;b.textContent=t0;er.textContent=aErr(r||{});return}const d=r.data||{},x=d.result||d;ICS.feeds.push(u||f.name);TL.res={added:x.added||0,miss:(x.unplaced||x.failed||[]).map(e=>e.summary||e.title||String(e)),feed:!!u};drawIcs()});return}
+ setTimeout(()=>{const tr=[[1850147,'Tokyo','JP','Japan','2027-01-12','2027-01-18'],[1835848,'Seoul','KR','South Korea','2027-01-18','2027-01-21'],[1668341,'Taipei','TW','Taiwan','2027-02-03','2027-02-07']];let n=0;
+  tr.forEach(t=>{const id='g'+t[0];if(fol.includes(id)||nAct()>=LIM())return;PLC[id]={nm:t[1],cc:t[2],cn:t[3],r:50,s:t[4],e:t[5],gid:t[0]};fol.push(id);n++});
+  ICS.feeds.push(u||f.name);TL.res={added:n,miss:['Team offsite'],feed:!!u};drawIcs();drawFollow();HK.refreshCard&&HK.refreshCard()},900)};
+
+tlO().addEventListener('click',e=>{const t=e.target;
+ if(t.closest('a[href^="#"]')){tlShut();return}
+ if(t.closest('[data-copy]')){copyLnk();return}
+ const pt=t.closest('[data-pt]');if(pt){if(PK.t===pt.dataset.pt)return;PK.t=pt.dataset.pt;PK.q='';drawPick();pickSearch();return}
+ const ri=t.closest('#plR [data-i]');if(ri){PK.sel=PK.res[+ri.dataset.i];$$('#plR [data-i]').forEach(x=>x.setAttribute('aria-pressed',x===ri));$('#plAdd').disabled=false;$('#plErr').textContent='';return}
+ const rr=t.closest('#plRad [data-r]');if(rr){PK.r=+rr.dataset.r;$$('#plRad [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===rr));return}
+ if(t.closest('#plAdd')){pickAdd();return}
+ const td=t.closest('#trD');if(td){TL.dates=!TL.dates;td.setAttribute('aria-checked',TL.dates);return}
+ const mt=t.closest('[data-mktrip]');if(mt){mkTrip(mt);return}
+ if(t.closest('[data-unshare]')){unTrip();return}
+ const mm=t.closest('[data-mkmom]');if(mm){mkMom(mm);return}
+ const ck=t.closest('[data-ck]');if(ck){ckSend(ck.dataset.ck);return}
+ const rs=t.closest('[data-rs]');if(rs){ckResend(rs.dataset.rs,rs);return}
+ const rm=t.closest('[data-rmc]');if(rm){ckRemove(rm.dataset.rmc);return}
+ const ig=t.closest('[data-icgo]');if(ig){icsGo(ig);return}});
+tlO().addEventListener('input',e=>{if(e.target.id==='plQ'){PK.q=e.target.value;pickSearch()}const er=$('#tlOv .err');if(er)er.textContent=''});
+tlO().addEventListener('change',()=>{const er=$('#tlOv .err');if(er)er.textContent=''});
+tlO().addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ckAdd')ckAdd(e.target)});
 /* hiding a topic takes it off the brief, the paper and the globe */
 const topicT=t=>{const k=t.dataset.topic,on=!hid.has(k),nm=t.textContent.trim();if(on)hid.add(k);else hid.delete(k);$$(`[data-topic="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',on));drawBrief();if(typeof tickAll==='function')tickAll();window.dispatchEvent(new Event('wwp-range'));
  const n=S.filter(s=>s.topic===k&&recent(s)).length;
@@ -3843,9 +4051,9 @@ const topicT=t=>{const k=t.dataset.topic,on=!hid.has(k),nm=t.textContent.trim();
 /* sheets: share, feedback, checkout; Esc or the backdrop closes the top one */
 let lastF=null;
 const sheetOpen=id=>{const o=$(id);if(!o.classList.contains('on'))lastF=document.activeElement;o.classList.add('on');document.body.classList.add('sheet');setTimeout(()=>{const f=o.querySelector('input:not([readonly]),textarea,select');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})},80)};
-const sheetClose=o=>{o.classList.remove('on');if(o.id==='share')shStop();if(!$('#share.on,#fbOv.on,#buyOv.on'))document.body.classList.remove('sheet');try{lastF&&lastF.focus&&lastF.focus({preventScroll:true})}catch(e){}};
-$$('#share,#fbOv,#buyOv').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))sheetClose(o)}));
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...$$('#share.on,#fbOv.on,#buyOv.on')].pop();if(o){e.stopImmediatePropagation();e.preventDefault();sheetClose(o)}},true);
+const sheetClose=o=>{o.classList.remove('on');if(o.id==='share')shStop();if(!$('#share.on,#fbOv.on,#buyOv.on,#tlOv.on'))document.body.classList.remove('sheet');try{lastF&&lastF.focus&&lastF.focus({preventScroll:true})}catch(e){}};
+$$('#share,#fbOv,#buyOv,#tlOv').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))sheetClose(o)}));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...$$('#share.on,#fbOv.on,#buyOv.on,#tlOv.on')].pop();if(o){e.stopImmediatePropagation();e.preventDefault();sheetClose(o)}},true);
 
 /* share: the phone comes up, its own share sheet opens, the post is written and sent */
 const APPS={msg:{n:'Messages',k:'chat',ic:'<svg viewBox="0 0 24 24"><path d="M4 11.3c0-3.9 3.6-6.8 8-6.8s8 2.9 8 6.8-3.6 6.8-8 6.8c-1 0-2-.1-2.9-.4L5 19.4l1.1-3.3C4.8 14.9 4 13.2 4 11.3z"/></svg>'},
@@ -3985,7 +4193,7 @@ const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();HK.refreshCard&&HK.ref
  set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`1 of ${lim}`);
  const kn=$('.knob');if(kn){kn.style.setProperty('--kr',AU.tier==='business'?'120deg':p?'-30deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
  $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
- $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));
+ $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));$$('#fq .lockic').forEach(l=>l.hidden=!!p);
  set('#fNote',p?'Lines show the last 7 days.':'Lines show 7 days; 30-day lines come with Pro.');
  set('#wNote',p?`${PLN()} adds more widgets and lets you pick their countries.`:'Free includes one widget; more come with Pro.');
  const bu=$('#backUp');if(bu)bu.hidden=!!p;
@@ -5050,7 +5258,7 @@ $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)
 const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
  e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
 $('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
-HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan||null;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()}};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
+HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan==='business'?'pro':plan||null;AU.tier=plan==='business'?'business':plan?'pro':'free';AU.pass=false;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()},ck:()=>ckOpen(),pick:()=>pickOpen()};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
 drawBars();playIc();
 
 /* size and loop */
