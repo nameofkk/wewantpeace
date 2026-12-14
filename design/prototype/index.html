@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Interactive prototype of the WeWantPeace redesign. A home page shows a real 3D Earth replaying the last 24 hours of verified reports. Inside a space-station cabin, a window looks on the Earth, with a board, a console and a shelf on the walls; an LED dot-matrix strip scrolls confirmed changes, and below the console your own socked feet fidget in blue foot loops. Sign-up rises on a rugged tablet and the list unfolds as a newsprint front page. Surfaces are modelled on real station hardware with wear, dust and glare.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Doto:wght@700;900&family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&family=Doto:wght@700;900&family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;600;700&family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a calm briefing product about wars; precise, never theatrical
    IDEA a small spacecraft cabin: one window on the real Earth, instruments on the walls around it
@@ -173,6 +173,64 @@ body.home #accBtn{display:none}
 .acc.out .av{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .acc .av svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .acc:hover{border-color:var(--ink)}
+/* alerts lamp (#97): a lit pushbutton indicator, caution class. MIL-STD-411F: caution is aviation yellow, the legend is lit through an opaque black face and stays readable unlit; one light source, the cockpit ceiling at upper left */
+.top a.pbi{position:relative;isolation:isolate;display:inline-flex;align-items:stretch;min-height:40px;padding:4px;border:0;border-radius:5px;color:inherit;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(9px 2px at 50% 100%,rgba(196,204,214,.34),rgba(196,204,214,0)),radial-gradient(3px 3px at 1px 1px,rgba(205,212,222,.42),rgba(205,212,222,0)),var(--grain) 0 0/90px 90px,linear-gradient(158deg,#343a42 0%,#22272d 42%,#15181c 100%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.17),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,1px 2px 2px rgba(0,0,0,.6),3px 5px 9px rgba(0,0,0,.34);transition:transform 60ms,box-shadow 60ms}
+.top a.pbi:hover{border:0}
+.top a.pbi:active{transform:translate(.5px,1px);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,0 1px 1px rgba(0,0,0,.6)}
+.top a.pbi:focus-visible{outline:2px solid #e9b44c;outline-offset:3px}
+.top a.pbi::after{content:'';position:absolute;inset:-12px -16px;z-index:-1;border-radius:18px;background:radial-gradient(closest-side,rgba(255,156,38,.2),rgba(255,156,38,0));opacity:0;transition:opacity .14s ease-out;pointer-events:none}
+.top .pbi .lens{position:relative;display:flex;align-items:stretch;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#15181b,#0a0c0e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 1px 1px 2px rgba(0,0,0,.85),inset -1px -1px 0 rgba(255,255,255,.06);transition:box-shadow .14s}
+.top .pbi .lens::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(161deg,rgba(255,255,255,.15) 0,rgba(255,255,255,.05) 33%,rgba(255,255,255,0) 35.5%) calc(50% + var(--gx,0px)) 0/180% 100% no-repeat;transition:background-position .25s ease-out}
+.top .pbi .lens::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cdefs%3E%3CradialGradient id='m'%3E%3Cstop offset='.2' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='k'%3E%3Crect width='40' height='30' fill='url(%23m)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23k)' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='.75' stroke-linecap='round' stroke-dasharray='6 .9 11 .7 4 .8'%3E%3Cpath d='M21.99 14.34 L22.08 14.11 L22.07 13.86 L22.00 13.62 L21.94 13.38 L21.82 13.14 L21.56 12.98 L21.37 12.78 L21.11 12.62 L20.80 12.56 L20.49 12.48 L20.18 12.44 L19.86 12.42 L19.55 12.47 L19.24 12.54 L18.92 12.61 L18.66 12.75 L18.46 12.95 L18.24 13.13 L18.03 13.33 L17.99 13.59 L17.94 13.83 L17.94 14.07 L17.96 14.32 L18.05 14.55'/%3E%3Cpath d='M23.41 15.06 L23.56 14.64 L23.74 14.22 L23.71 13.78 L23.59 13.35 L23.48 12.91 L23.17 12.52 L22.76 12.20 L22.29 11.95 L21.85 11.64 L21.33 11.42 L20.72 11.38 L20.14 11.27 L19.53 11.31 L18.94 11.44 L18.37 11.60 L17.86 11.87 L17.42 12.20 L17.07 12.58 L16.76 12.97 L16.44 13.38 L16.34 13.84 L16.19 14.30 L16.38 14.76 L16.51 15.22'/%3E%3Cpath d='M25.03 15.08 L25.26 14.49 L25.44 13.88 L25.26 13.26 L24.89 12.70 L24.51 12.17 L24.04 11.68 L23.59 11.16 L22.91 10.78 L22.16 10.51 L21.36 10.27 L20.49 10.32 L19.64 10.20 L18.81 10.40 L18.03 10.69 L17.25 10.96 L16.59 11.40 L15.86 11.79 L15.34 12.35 L14.96 12.97 L14.64 13.62 L14.66 14.32 L14.70 14.99 L14.93 15.64 L15.08 16.31'/%3E%3Cpath d='M26.81 15.00 L26.89 14.25 L26.95 13.50 L26.83 12.74 L26.54 12.00 L25.74 11.47 L25.42 10.71 L24.65 10.18 L23.61 9.96 L22.77 9.52 L21.76 9.39 L20.75 9.25 L19.71 9.11 L18.69 9.40 L17.71 9.69 L16.71 9.98 L15.72 10.34 L15.00 10.98 L14.22 11.58 L13.62 12.31 L13.49 13.18 L12.94 13.95 L13.19 14.81 L13.00 15.66 L13.20 16.49'/%3E%3Cpath d='M27.96 16.02 L28.27 15.13 L28.54 14.20 L28.32 13.28 L28.36 12.30 L27.93 11.38 L27.00 10.68 L26.15 9.98 L25.30 9.27 L24.09 8.90 L23.03 8.30 L21.69 8.19 L20.39 7.96 L19.06 8.28 L17.70 8.35 L16.58 9.03 L15.44 9.55 L14.37 10.17 L13.21 10.78 L12.60 11.76 L11.91 12.69 L11.83 13.78 L11.51 14.81 L11.47 15.87 L11.40 16.97'/%3E%3Cpath d='M29.67 16.90 L29.87 15.64 L30.00 14.42 L30.32 13.16 L29.86 11.94 L28.86 10.91 L28.41 9.64 L27.07 8.83 L25.58 8.23 L24.08 7.69 L22.48 7.33 L20.85 6.84 L19.07 6.88 L17.43 7.53 L15.83 8.04 L14.25 8.65 L12.99 9.62 L11.52 10.48 L10.75 11.78 L10.01 13.07 L10.00 14.49 L9.53 15.88 L9.85 17.28 L10.40 18.62 L11.51 19.73'/%3E%3Cpath d='M30.60 18.02 L31.52 16.70 L31.94 15.24 L31.54 13.77 L31.27 12.35 L30.68 10.99 L29.73 9.74 L28.57 8.58 L27.25 7.47 L25.31 7.01 L23.69 6.02 L21.62 5.87 L19.55 6.02 L17.54 6.35 L15.66 7.02 L13.62 7.48 L12.04 8.60 L10.48 9.74 L9.72 11.32 L9.06 12.85 L8.31 14.38 L8.13 16.02 L8.09 17.69 L9.22 19.15 L10.02 20.63'/%3E%3Cpath d='M31.96 18.44 L33.11 16.97 L33.37 15.27 L33.46 13.59 L32.89 11.96 L32.28 10.35 L30.93 9.00 L29.69 7.59 L28.05 6.38 L25.90 5.71 L23.69 5.23 L21.43 4.80 L19.08 5.11 L16.77 5.43 L14.53 6.07 L12.54 7.10 L10.70 8.29 L9.19 9.75 L8.14 11.42 L6.73 13.03 L6.91 14.99 L6.43 16.86 L7.09 18.69 L7.43 20.60 L8.84 22.17'/%3E%3Cpath d='M34.81 16.62 L35.36 15.05 L35.52 13.42 L34.43 11.93 L33.93 10.42 L33.20 8.92 L31.99 7.60 L30.23 6.65 L28.90 5.31 L26.66 4.96 L24.73 4.20 L22.57 3.83 L20.33 3.75 L18.14 4.37 L15.80 4.28 L13.62 4.94 L12.03 6.40 L9.82 7.12 L8.45 8.63 L7.36 10.23 L6.15 11.77 L5.06 13.43 L5.01 15.29 L4.58 17.11 L5.23 18.90'/%3E%3Cpath d='M36.05 17.76 L36.19 15.85 L37.23 13.97 L36.43 12.09 L36.16 10.14 L34.37 8.64 L33.09 7.00 L31.30 5.64 L29.55 4.14 L26.98 3.51 L24.35 3.24 L21.79 2.80 L19.11 2.65 L16.50 3.36 L13.87 3.90 L11.58 5.10 L9.06 6.07 L7.35 7.82 L5.83 9.64 L4.60 11.57 L3.27 13.55 L3.79 15.81 L3.46 17.94 L3.89 20.07 L4.24 22.28'/%3E%3Cpath d='M36.33 21.02 L37.59 19.04 L38.47 16.94 L38.91 14.77 L38.11 12.63 L37.25 10.60 L36.72 8.44 L34.49 6.95 L33.17 4.94 L30.76 3.64 L27.87 2.99 L25.16 2.18 L22.27 1.55 L19.23 2.06 L16.17 2.07 L13.18 2.76 L10.69 4.31 L8.04 5.58 L5.92 7.39 L3.96 9.33 L2.45 11.52 L1.69 13.94 L1.19 16.40 L1.54 18.87 L2.10 21.29'/%3E%3Cpath d='M2 20.0 Q20 22.2 38 19.4'/%3E%3Cpath d='M2 21.6 Q20 23.8 38 21.0'/%3E%3Cpath d='M2 23.2 Q20 25.4 38 22.6'/%3E%3Cpath d='M2 24.8 Q20 27.0 38 24.2'/%3E%3Cpath d='M2 26.4 Q20 28.6 38 25.8'/%3E%3C/g%3E%3C/svg%3E") 60% 84%/34px 26px no-repeat,radial-gradient(34% 46% at 60% 76%,rgba(255,255,255,.035),rgba(255,255,255,0)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='.45' stroke-linecap='round'%3E%3Cpath d='M50.9 28.0l-0.0 8.9' stroke-opacity='0.108'/%3E%3Cpath d='M90.9 14.6l0.7 3.7' stroke-opacity='0.097'/%3E%3Cpath d='M91.3 24.5l0.2 8.4' stroke-opacity='0.080'/%3E%3Cpath d='M69.8 8.4l-0.3 3.2' stroke-opacity='0.082'/%3E%3Cpath d='M107.5 29.1l0.8 6.8' stroke-opacity='0.072'/%3E%3Cpath d='M61.8 25.7l-0.7 5.6' stroke-opacity='0.091'/%3E%3Cpath d='M103.6 25.9l1.5 6.8' stroke-opacity='0.050'/%3E%3Cpath d='M65.8 3q3 12 1.5 24' stroke-opacity='.045'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 40px no-repeat}
+.top .pbi .sg{position:relative;display:flex;align-items:center;justify-content:center;padding:0 10px;font:700 12px/1 'B612',var(--ui);letter-spacing:.1em;color:#a69e8c}
+.top .pbi .ct{min-width:30px;padding:0 7px;border-left:2px solid #040506;box-shadow:-1px 0 0 rgba(255,255,255,.05);font:700 13px/1 'B612 Mono',var(--num);letter-spacing:0}
+.top .pbi .sg::before{content:'';position:absolute;inset:0;background:radial-gradient(56% 80% at 32% 54%,rgba(255,150,30,.3),rgba(255,150,30,0) 72%),radial-gradient(56% 80% at 70% 50%,rgba(255,150,30,.26),rgba(255,150,30,0) 72%);opacity:0;transition:opacity .14s ease-out}
+.top .pbi .ct::before{background:radial-gradient(70% 80% at 50% 52%,rgba(255,150,30,.32),rgba(255,150,30,0) 74%)}
+.top .pbi .sg b{position:relative;font-weight:inherit;transition:color .14s ease-out,text-shadow .14s ease-out}
+.top .pbi.m1 .lg::before,.top .pbi.c1 .ct::before{opacity:1;transition-duration:.06s}
+.top .pbi.m1 .lg b,.top .pbi.c1 .ct b{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42);transition-duration:.06s;transition-timing-function:ease-in}
+.top a.pbi.m1::after{opacity:1;transition-duration:.06s}
+.top .pbi.m1 .lens{box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 1px 1px 2px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,170,60,.12)}
+@keyframes pbiB{0%,100%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}14%,52%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}70%{color:#b39a6c;text-shadow:0 0 3px rgba(255,140,20,.3)}}
+@keyframes pbiG{0%,100%{opacity:0}14%,52%{opacity:1}70%{opacity:.14}}
+.top .pbi.fl .lg b{animation:pbiB 340ms linear var(--fd,0ms) 7}
+.top .pbi.fl .lg::before,.top a.pbi.fl::after{animation:pbiG 340ms linear var(--fd,0ms) 7}
+@keyframes pbiZ{0.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}4.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}5.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}8.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}9.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}13.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}14.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.15)}17.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.15)}18.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}24.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}25.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}30.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}31.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}35.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}36.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.24)}39.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.24)}40.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}51.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}52.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}57.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}58.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}63.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}64.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.30)}69.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.30)}70.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}85.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}86.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}}
+@keyframes pbiZG{0.0%{opacity:1.30}4.6%{opacity:1.30}5.0%{opacity:0.00}8.6%{opacity:0.00}9.0%{opacity:1.00}13.6%{opacity:1.00}14.0%{opacity:0.25}17.6%{opacity:0.25}18.0%{opacity:1.30}24.6%{opacity:1.30}25.0%{opacity:0.00}30.6%{opacity:0.00}31.0%{opacity:1.00}35.6%{opacity:1.00}36.0%{opacity:0.40}39.6%{opacity:0.40}40.0%{opacity:1.00}51.6%{opacity:1.00}52.0%{opacity:0.00}57.6%{opacity:0.00}58.0%{opacity:1.30}63.6%{opacity:1.30}64.0%{opacity:0.50}69.6%{opacity:0.50}70.0%{opacity:1.00}85.6%{opacity:1.00}86.0%{opacity:1.00}}
+.top .pbi.zz .sg b{animation:pbiZ 480ms linear var(--zd,0ms) 1}
+.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:pbiZG 480ms linear var(--zd,0ms) 1}
+.top .cw{position:absolute;top:calc(100% + 6px);right:max(4vw,16px,env(safe-area-inset-right,0px));z-index:21;width:min(440px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:5px;border-radius:6px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,var(--grain) 0 0/90px 90px,linear-gradient(158deg,#30363e 0%,#1f2329 44%,#14171b 100%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.15),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,2px 4px 6px rgba(0,0,0,.5),6px 14px 28px rgba(0,0,0,.45);transform-origin:100% 0;animation:cwIn .22s cubic-bezier(.2,.7,.3,1)}
+.top .cw[hidden]{display:none}
+@keyframes cwIn{from{opacity:0;transform:translateY(-6px) scaleY(.92)}to{opacity:1;transform:none}}
+.top .cw.out{animation:cwOut .24s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}
+@keyframes cwOut{to{opacity:0;transform:translateY(-6px) scaleY(.92)}}
+.top .cw .cwg{position:relative;overflow:hidden;padding:9px 12px 10px;border-radius:3px;color:#f2e4c4;background:linear-gradient(161deg,rgba(255,255,255,.075) 0,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 40%),radial-gradient(130% 50% at 78% 125%,rgba(255,255,255,0) 58%,rgba(255,255,255,.03) 61%,rgba(255,255,255,0) 66%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,rgba(255,255,255,0) 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,rgba(0,0,0,0) 1px 3px),#07090b;box-shadow:inset 0 0 0 1px #000,inset 1px 1px 3px rgba(0,0,0,.9),inset -1px -1px 0 rgba(255,255,255,.05)}
+.top .cw .cw1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font:700 12px/1.25 'B612 Mono',var(--num);letter-spacing:.06em;color:#ffb83a;text-shadow:0 0 6px rgba(255,150,30,.35)}
+.top .cw .cw1 .cwt{padding:1px 5px;border:1px solid rgba(255,184,58,.7);border-radius:2px}
+.top .cw .cw3 .cwz{margin-left:auto;white-space:nowrap;color:#e9ddc3;font-weight:700}
+.top .cw .cw2{margin:6px 0 0;font:400 15px/1.35 'B612',var(--ui);color:#f6e8c8;overflow-wrap:anywhere}
+.top .cw .cw3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:3px 0 0;font:400 13px/1.3 'B612',var(--ui);color:#c3b597}
+@keyframes cwB{0%,100%{opacity:.18}14%,52%{opacity:1}70%{opacity:.28}}
+.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm{animation:cwB 340ms linear var(--fd,0ms) 7}
+.top .cw .cwr{display:flex;align-items:center;gap:6px}.cw .cwr .cws{flex:1}
+.top .cw .cwq{min-width:40px;text-align:center;font:700 13px/1 'B612 Mono',var(--num);color:#e2d7bf}
+.top .cw .cwk{display:flex;align-items:center;justify-content:center;min-width:80px;min-height:40px;padding:0 12px;border:0;border-radius:3px;font:700 12px/1 'B612',var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef1f4;cursor:pointer;
+ background:radial-gradient(60% 46% at 50% 44%,rgba(255,255,255,.07),rgba(255,255,255,0)),linear-gradient(#41474f,#2c3138 60%,#262a30);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.35),0 0 0 1px #07090b,0 2px 2px rgba(0,0,0,.55)}
+.top .cw .cwk:hover{background:radial-gradient(60% 46% at 50% 44%,rgba(255,255,255,.1),rgba(255,255,255,0)),linear-gradient(#484f58,#30353c 60%,#2a2e34)}
+.top .cw .cwk:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px #07090b,0 1px 1px rgba(0,0,0,.55)}
+.top .cw .cwk:focus-visible{outline:2px solid #e9b44c;outline-offset:2px}
+.top .cw .cwk.cwa{min-width:44px;padding:0}.cw .cwk.cwa svg{width:16px;height:16px}.cw .cwk[disabled]{opacity:.4;cursor:default;transform:none}.cw .cwk.cwy{color:#ffd27a}
+/* alerts lamp in the cabin bar (owner 12-14 night: the PC bar had no Alerts). Only for a signed-in person; hidden on the home page and the access tablet */
+.top{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top a.pbi{text-decoration:none}
+.top a.pbi[hidden],body.home .top a.pbi,body.v-access .top a.pbi{display:none}
+.top .cw{right:max(20px,env(safe-area-inset-right,0px))}
+body.home .top .cw,body.v-access .top .cw{display:none}
+@media (prefers-reduced-motion:reduce){.top .pbi .sg b,.top .pbi .sg::before,.top a.pbi::after,.top .pbi .lens::before{transition:none!important}.top .pbi.fl .lg b,.top .pbi.fl .lg::before,.top a.pbi.fl::after,.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm,.top .cw,.top .pbi.zz .sg b,.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:none!important}}
 .acc:focus-visible{outline:2px solid #e9b44c;outline-offset:2px}
 
 /* cabin menu: a strip of hardware keys; the current key sits pressed in, its lamp lit */
@@ -577,6 +635,7 @@ body.reading .hud{display:none!important}
 .pbm svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pbm:hover{text-decoration:underline;text-underline-offset:3px}.pbm:focus-visible{outline:2px solid #e9b44c;outline-offset:2px;border-radius:3px}
 .pbm[hidden],.pf.pbf.off{display:none}
+.pbm .up{display:none}.pbm.at .dn{display:none}.pbm.at .up{display:block}
 .pf{padding:8px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
 .pf a{color:var(--dim)}
 /* board: notices pinned to a perforated panel, with reports running across the top */
@@ -839,7 +898,7 @@ body.reading .hud{display:none!important}
 /* the total sits on the left of a strip kept clear for the stamp, the way a cashier stamps beside the amount and not over the lines */
 .pdrt{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:8px 168px 10px 0;border-top:1.5px solid #1d1f23}
 .pdrt>span{font-size:12.5px;line-height:1.35;color:#4a4d55;white-space:nowrap}
-.pdrt b{font:600 24px/1.15 var(--num);letter-spacing:-.01em;white-space:nowrap}
+.pdrt b{font:600 24px/1.3 var(--num);letter-spacing:-.01em;white-space:nowrap}
 /* the stamp stays on the paper: tilted 6 degrees, its corners stay inside the strip and only brush the rule above */
 .stmp{position:absolute;right:10px;bottom:9px;width:150px;height:84px;pointer-events:none;transform:rotate(-6deg);will-change:transform,opacity;mix-blend-mode:multiply}
 .stmp svg{display:block;width:100%;height:100%}
@@ -857,9 +916,13 @@ body.reading .hud{display:none!important}
 @media (max-width:520px){.pdrt{padding-right:132px}.pdrt b{font-size:21px}.stmp{width:120px;height:67px;right:7px;bottom:8px}}
 @media (prefers-reduced-motion:reduce){.stmp.go,.rcp.hit{animation:none}}
 .aset .arow{min-height:52px}
-.arow small.ok{color:var(--ease)}.arow small.no{color:var(--worse)}
+.arow small.ok{color:var(--ease)}
+/* a consent switch: the state and its date on the first line, what it covers on the second (one line each, so the date never strands a word) */
+.arow small .mks{display:block}.arow small.no{color:var(--worse)}
 .arow small a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .arow>.anick{display:flex;align-items:center;gap:8px;flex:none}
+/* the consent line ("Email and Push on since 14 Dec 2026") runs under the title and the Choose key, full width, instead of breaking in the narrow column beside the key */
+.arow.amk{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center}.arow.amk>span{display:contents}.arow.amk>span>b{grid-column:1;grid-row:1}.arow.amk>span>small{grid-column:1/-1;grid-row:2;margin-top:-6px}.arow.amk>button{grid-column:2;grid-row:1}
 .anick input{width:172px;height:36px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
 .anick input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
 .anick input[aria-invalid=true]{border-color:var(--worse)}
@@ -1627,6 +1690,55 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .bdcl.bdout{animation:bdOut .26s ease-in forwards}
 @keyframes bdOut{to{opacity:0}}
 .pgfh{visibility:hidden!important}
+/* a new report on the wire (#145). Board: the Incoming strip interrupts like a priority message on an LED sign (amber, three blinks, then it
+   reads out); the verified report slides in at the top of the brief, a rubber stamp lands on it and a highlighter wash fades off it; the Live lamp
+   runs amber for a while. Rail: a message-waiting lamp on the key of a wall that changed, as on a desk phone. Shelf: the phone's island expands with
+   the update, the lock-screen notice drops in, the laptop's notice slides in from the right */
+.tkw{position:relative}
+.tkf{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;visibility:hidden;pointer-events:none}
+.tkf>span{display:inline-flex;align-items:center;gap:14px;padding-left:6px}
+.tkr.int .tk{visibility:hidden}
+.tkr.int .tkf{visibility:visible}
+.tkr.int .tkf>span{animation:tkfB .5s steps(1,end) 0s 3,tkfS var(--tkd,.01s) linear 1.7s forwards}
+@keyframes tkfB{50%{opacity:0}}
+@keyframes tkfS{to{transform:translateX(calc(-1 * var(--tko,0px)))}}
+.board.hw .tkr.int .tkf{color:#ffc768;text-shadow:0 0 6px rgba(255,166,50,.8)}
+.board.hw .tkr.int .tkf b{color:#ffe2a6;font-weight:900}
+.board.hw .tkr.int .tkf .num{color:#ffd58a;font:inherit}
+.board.hw .tkr.int>b .led2.on{background:#ffcf6e;box-shadow:0 0 8px 2px rgba(255,170,50,.8);animation:tkfB .5s steps(1,end) 0s 6}
+.board.hw .tk>span.tki.new{color:#ffd896;text-shadow:0 0 5px rgba(255,170,60,.6)}
+.board.hw .tk>span.tki.new b{color:#ffe7bd}
+.lamp.hot .dot{background:#ffb547;box-shadow:0 0 7px rgba(255,170,60,.9)}
+.lamp.hot .dot.live::after{border-color:#ffb547;animation-duration:1.2s}
+.key .led.nw{background:#ffbe55;box-shadow:0 0 6px 1px rgba(255,170,60,.85);animation:ledNw 1.2s steps(1,end) infinite}
+@keyframes ledNw{50%{background:rgba(255,190,85,.2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}}
+.it.fresh{position:relative;isolation:isolate}
+.it.fresh::before{content:"";position:absolute;inset:3px -6px;z-index:-1;border-radius:4px;background:linear-gradient(100deg,rgba(255,205,90,.34),rgba(255,214,110,.26) 70%,rgba(255,214,110,.12));opacity:0;pointer-events:none}
+.it.fresh.lit::before{animation:frWash 9s ease-out forwards}
+@keyframes frWash{0%,18%{opacity:1}100%{opacity:0}}
+.it.fresh.arr{overflow:hidden;animation:frIn .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes frIn{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0;transform:translateY(-10px)}55%{opacity:1}to{max-height:260px;opacity:1}}
+/* on the paged phone board a page is planned from the cards' heights, so there the new entry drops in without growing (a growing one is re-planned every frame) */
+.wall.pgd .it.fresh.arr{overflow:visible;animation-name:frInP}
+@keyframes frInP{from{opacity:0;transform:translateY(-10px)}55%{opacity:1}to{opacity:1;transform:none}}
+/* the stamp: a self-inking rubber stamp in blue ink, pressed a little crooked, the ink thin in places where the rubber did not meet the card */
+.it .vstp{display:inline-block;margin-left:auto;padding:4px 8px 3px;border:2px solid currentColor;border-radius:3px;color:#2a4a9e;font:800 12px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-7deg);opacity:.86;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -3.4 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='90' height='36' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/90px 36px;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -3.4 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='90' height='36' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/90px 36px}
+.it.fresh.arr .vstp{animation:vsIn .32s cubic-bezier(.3,1.5,.5,1) .52s backwards}
+@keyframes vsIn{from{opacity:0;transform:scale(1.9) rotate(-15deg)}60%{opacity:.95}to{opacity:.86;transform:rotate(-7deg)}}
+.dix.nw{animation:dixNw .85s cubic-bezier(.2,.8,.2,1)}
+@keyframes dixNw{0%{transform:scale(.42,.34);opacity:0}40%{transform:scale(1.05,1.12);opacity:1}70%{transform:scale(.985,.97)}100%{transform:none;opacity:1}}
+.lnt.nw{animation:lntIn .6s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes lntIn{from{opacity:0;transform:translateY(-45%) scale(.94)}to{opacity:1;transform:none}}
+.dnt.nw{animation:dntIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dntIn{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
+.dwg .dt.nw{animation:dtIn .6s ease-out both}
+@keyframes dtIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tkr.int .tkf>span,.board.hw .tkr.int>b .led2.on,.key .led.nw,.it.fresh.arr,.it.fresh.arr .vstp,.dix.nw,.lnt.nw,.dnt.nw,.dwg .dt.nw{animation:none!important}.it.fresh.lit::before{animation:none;opacity:.6}}
+/* a card turning on its strap (#146): hinged on its top edge, its back never shows, and a light layer brightens its face as it tilts toward the ceiling light */
+.bdcl.bdhg{transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.bdcl .bdlt{position:absolute;inset:0;z-index:4;border-radius:inherit;background:linear-gradient(158deg,#fff,rgba(255,255,255,.55) 60%,rgba(255,255,255,.3));opacity:var(--lt,0);pointer-events:none}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
 .pgfx>.pf{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px}
@@ -2167,7 +2279,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
- .ibact{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start}.ibact>.ibuse{grid-column:1/-1}}
+ .ibact>.ibuse{flex-basis:100%}}
 /* CREW DOCUMENTS: the terms, privacy, refund and deletion texts open as a ring-bound Flight Data File over the cabin, so a link in the signup
    form or the footer never leaves the page (NASA jsc2011e058668, STS-135 FDF review: a white book bound at its top edge with metal rings and
    coloured side tabs; 9802879, STS-62: a crew member lifts a page by its bottom edge and flips it up over the rings). Light from the top left */
@@ -2688,6 +2800,7 @@ body.fdon #ckb{visibility:hidden}
  .top{gap:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .top>.r{gap:8px}
  .top .status{display:none}
+ .top a.pbi{padding:3px;min-height:36px}.top .pbi .sg{padding:0 6px;font-size:10.5px;letter-spacing:.06em}.top .pbi .ct{min-width:24px;padding:0 5px}.top .cw{right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 2px)}.top .cw .cwk{min-width:72px}
  .hnav [data-out]{display:none}
  #suBtn{padding:0 12px}
  .clock{display:none}
@@ -3030,6 +3143,8 @@ body.fdon #ckb{visibility:hidden}
 @media(max-width:899.98px){
  #toast{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:column-reverse}
  body:has(#sndPop:not([hidden])) #toast{top:auto;bottom:calc(var(--tabh,72px) + 14px + env(safe-area-inset-bottom,0px));flex-direction:column}
+ /* the alert message line hangs from the top bar; while it is down, notes come up from the bottom so the two never cover each other */
+ body.cwon #toast{top:auto;bottom:calc(var(--tabh,72px) + 14px + env(safe-area-inset-bottom,0px));flex-direction:column}
  .ti{transform:translateY(-12px)}
  .ti.out{transform:translateY(-8px)}
  #share{padding:10px}
@@ -3445,7 +3560,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <div class="status"><span><span class="dot" aria-hidden="true"></span><span><span class="hide-s">Updated </span><b class="num ago" data-t="cap">3 min</b> ago</span></span><span class="hide-s"><b class="num" id="hVer">5</b> in today's brief</span></div>
  <div class="tkx" id="tkx" role="region" aria-label="Confirmed changes"><span class="tkh"><i class="wled" aria-hidden="true"></i><span>Live</span></span><div class="tkv"><div class="tkt" id="tkt"></div></div></div>
  <nav class="hnav" aria-label="Site"><a href="#how" data-how>How it works</a><a href="#plans">Plans</a><a href="#method">Method</a><a href="#login" class="keep" data-out>Log in</a></nav>
- <div class="r"><span class="clock num" id="utc">--:--:-- UTC</span><button type="button" class="sndb" data-sound-toggle aria-pressed="false" aria-label="Cabin sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg><i class="led" aria-hidden="true"></i></button><a class="btn solid sm" id="suBtn" href="#signup" data-out>Sign up</a><a class="acc out" id="accBtn" href="#account" aria-label="My page" title="My page"><span class="av" id="accI" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6 7.4-6s6.5 2.1 7.4 6"/></svg></span><span class="pp" id="accP" hidden></span></a></div>
+ <div class="r"><span class="clock num" id="utc">--:--:-- UTC</span><button type="button" class="sndb" data-sound-toggle aria-pressed="false" aria-label="Cabin sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg><i class="led" aria-hidden="true"></i></button><a class="btn solid sm" id="suBtn" href="#signup" data-out>Sign up</a><a class="pbi" id="alLamp" href="#inbox" hidden aria-label="Alerts, none unread"><span class="lens" aria-hidden="true"><span class="sg lg"><b>ALERTS</b></span><span class="sg ct"><b>0</b></span></span></a><a class="acc out" id="accBtn" href="#account" aria-label="My page" title="My page"><span class="av" id="accI" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6 7.4-6s6.5 2.1 7.4 6"/></svg></span><span class="pp" id="accP" hidden></span></a></div>
+ <div class="cw" id="cw" role="status" aria-live="polite" hidden></div>
 </header>
 
 <nav class="rail" id="rail" aria-label="Cabin">
@@ -3884,10 +4000,10 @@ const PLC={},pNm=c=>PLC[c]?PLC[c].nm:NM[c]||c,pCC=c=>PLC[c]?PLC[c].cc:c,TDAY=CAP
  dmS=d=>DFMT(new Date(d+'T00:00:00Z'),{day:'numeric',month:'short'}),
  tripTx=c=>{const p=PLC[c];return!p||!p.s?'':ended(c)?'Trip ended. It no longer counts toward your places.':p.e<TDAY?`Trip ended ${dmS(p.e)}`:`Trip ${dmS(p.s)} to ${dmS(p.e)}`};
 const drawLock=()=>$$('.lockW').forEach(e=>e.innerHTML=`<div class="h"><span>Following</span><span>outlets</span></div>`+(fol.length?fol.slice(0,2).map(c=>{const s=S.find(x=>x.cc===pCC(c)&&x.ver&&recent(x));return`<div><span>${esc(pNm(c))}</span><span class="num">${s?s.n:0}</span></div>`}).join(''):'<div><span>No place yet</span></div>'));
-const devTick=()=>{const q=Math.floor(Date.now()/1000);$$('.dix').forEach(e=>e.classList.toggle('in',RM||q%8<5));$$('.dnt').forEach(e=>e.classList.toggle('in',RM||(q+4)%8<5))};
+const devTick=()=>{const q=Math.floor(Date.now()/1000),hold=performance.now()<(HK.nwHold||0);$$('.dix').forEach(e=>e.classList.toggle('in',RM||hold||q%8<5));$$('.dnt').forEach(e=>e.classList.toggle('in',RM||hold||(q+4)%8<5))};
 $('#tour').innerHTML=BRIEF.map((s,k)=>`<li${k?'':' class="on"'}><button data-k="${k}"><span class="k num">${k+1}</span><span>${esc(s.lb)}</span><span class="o"><span class="num">${s.n}</span> outlets</span><span class="hl">${esc(s.h)}</span></button></li>`).join('');
 /* board: the reports coming in, then the brief */
-{const R=S.flatMap(s=>s.outlets.map(o=>({o,s,t:+new Date(o.t)}))).sort((a,b)=>b.t-a.t).slice(0,16),one=R.map(x=>`<span><span class="num">${utc(x.o.t).slice(0,5)}</span><b>${esc(x.o.n)}</b>${esc(x.s.h)}</span>`).join('');$('#tk').innerHTML=one+one.replace(/<span><span class="num">/g,'<span aria-hidden="true"><span class="num">')}
+{const R=S.flatMap(s=>s.outlets.map(o=>({o,s,t:+new Date(o.t)}))).sort((a,b)=>b.t-a.t).slice(0,16),one=R.map(x=>`<span><span class="num">${utc(x.o.t).slice(0,5)}</span><b>${esc(x.o.n)}</b>${esc(x.s.h)}</span>`).join('');HK.tkOne=one;$('#tk').innerHTML=one+one.replace(/<span><span class="num">/g,'<span aria-hidden="true"><span class="num">')}
 let flt='all',qv='';
 /* since your last visit (PR #22). The server's answer wins (D.since = {at, items:[story ids], fixes:n}); without it, the last visit kept
    on this device decides. The slip stays until "Mark as seen" or until the board is left */
@@ -3902,9 +4018,13 @@ const SEENK='wwp-seen',SINCE=(()=>{let prev=null;try{prev=localStorage.getItem(S
  if(!nw.length&&!fx)return null;return{t0,nw:new Set(nw),worse:nw.filter(s=>s.dir==='worse').length,ease:nw.filter(s=>s.dir==='ease').length,fx,open:true}})();
 const sinceSlip=()=>{if(!SINCE||!SINCE.open||flt!=='all'||qv)return'';const d=SINCE.t0,day=d.toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'}),n=SINCE.nw.size;
  return`<div class="slip" role="status"><span class="sn"><span><b>Since you were last here</b>, ${day} <span class="num">${utc(d)}</span>:</span><span><span class="num">${n}</span> new</span>${SINCE.worse?`<span><span class="num">${SINCE.worse}</span> getting worse</span>`:''}${SINCE.ease?`<span><span class="num">${SINCE.ease}</span> easing</span>`:''}${SINCE.fx?`<span><span class="num">${SINCE.fx}</span> ${SINCE.fx===1?'correction':'corrections'}</span>`:''}</span><button type="button" data-seen>Mark as seen</button></div>`};
-const drawBrief=()=>{const B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
- $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
- $('#brief').innerHTML=sinceSlip()+(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${SINCE&&SINCE.open&&SINCE.nw.has(s)?'<span class="newt">NEW</span>':''}${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
+/* a report verified while the cabin is open (#145): pinned at the top of the brief with a NEW tag and a rubber stamp; the tag goes when the board is left */
+const FRESH={on:0,e:null,w:-1,play:0,seen:0,pend:0,lit:0};
+const freshH=()=>{if(!FRESH.on||FRESH.pend||flt==='u'||flt==='ease'||qv&&!'kharkiv ukraine drone strike conflict'.includes(qv))return'';const e=FRESH.e;
+ return`<button class="it fresh${FRESH.play?' arr':''}${performance.now()<FRESH.lit?' lit':''}" data-w="${FRESH.w}"><div class="a"><b>${FRESH.seen?'':'<span class="newt">NEW</span>'}${esc(e.place)}, ${esc(e.area)}</b><span>Verified at <span class="num">${utc(FRESH.t)}</span></span></div><h4>Drone strike reported in ${esc(e.place)}</h4><div class="c"><span><span class="num">${e.n}</span> independent outlets</span><span>Simulated in this preview</span><span class="vstp">Verified</span></div></button>`};
+const drawBrief=()=>{const FH=freshH(),B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
+ $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length+(FH?1:0)} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
+ $('#brief').innerHTML=sinceSlip()+FH+(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${SINCE&&SINCE.open&&SINCE.nw.has(s)?'<span class="newt">NEW</span>':''}${esc(s.place)}, ${esc(s.region)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
  +(flt==='all'?`<div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at 07:00 UTC, in <span class="num cdn">--</span>. The globe also shows ${pl(EXTRA.length,'smaller verified change','smaller verified changes')} and ${pl(WAIT.length,'story','stories')} waiting for a third outlet.</span></div>`:'')};
 drawBrief();
 $('#brief').addEventListener('click',e=>{if(e.target.closest('[data-seen]')){e.stopPropagation();if(SINCE)SINCE.open=false;drawBrief();tickAll();toast('Marked as seen.',{ic:'ok'})}},true);
@@ -4057,7 +4177,7 @@ const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').f
 /* overlays, shared by every mode */
 const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='inbox');if(window.__ib)h==='inbox'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
-const markSigned=()=>{const u=AU.user;$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
+const markSigned=()=>{const u=AU.user;HK.lamp&&HK.lamp();$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
  if(u&&AU.pend){const k=AU.pend;AU.pend=null;setTimeout(()=>{toast(k==='pass'?'Opening checkout for the travel pass':'Opening checkout for Pro',{ic:'info',ms:2600});k==='pass'?buyPass():buy('pro')},500)}};
 /* the paper: today's brief, printed, unfolded in place */
@@ -4251,13 +4371,13 @@ const npStop=()=>{if(NP.anim)NP.anim.finish();$$('#pfr>.npov').forEach(x=>x.remo
 const npPath=(t,gx,H,s)=>{if(t<.23)return[gx,H];if(t<.3){const u=nsst((t-.23)/.07);return[gx-.3*s*u,H-.8*s*u]}
  if(t<.5){const u=nsst((t-.3)/.2);return[gx-nmix(.3,7,u)*s,H-nmix(.8,11,u)*s]}
  const v=Math.min(1,(t-.5)/.4),u=v<.5?2*v*v:1-2*(1-v)*(1-v),x0=gx-7*s,y0=H-11*s;return[nmix(x0,-gx,u),nmix(y0,H,1-(1-u)*(1-u))]};
-/* how=='swipe': the reader's own finger did the pinch, so no hand is drawn and the turn starts at the peel */
+/* a tap or a swipe both play the hand: it reaches in from below, pinches the bottom edge, lifts the sheet and leaves (asked for on 12-14: a swipe showed the sheet rising with no hand) */
 /* a page turn sounds like the paper it is: one of the two real flap recordings, pitch varied a little each time */
 const sPage=()=>{const P=window.WWPSound;if(P&&P.play)P.play(Math.random()<.5?'paper_flap1':'paper_flap2',{rate:.94+Math.random()*.14,db:-2})};
 const npTurn=(d,how)=>{if(!NP.on)return;npStop();const k2=NP.k+d;if(k2<0||k2>=NP.n)return;sPage();
  if(RM){npShow(k2);return}
  const pr=$('#ppr'),F=$('#pfr');F.classList.add('rd');
- if(d>0){const src=npCopy(pr);npShow(k2);const o=npMkOv(src),W=o.W,H=o.H,r=pr.getBoundingClientRect(),hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+ if(d>0){const src=npCopy(pr);npShow(k2);const o=npMkOv(src),W=o.W,H=o.H,r=pr.getBoundingClientRect(),hand=!!(NHD&&NHD.ok);
   const s=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),k=s/32,gx=hand?Math.max(W*.6,W-7*s):W*.72;
   const Pt=t=>npPath(t,gx,H,s);
   const kp=i=>{const q=NHK[i],p=q[1]==='a'?[gx,H]:q[1]==='o'?Pt(q[0]):kp(i-1);return[p[0]+q[2]*s,p[1]-q[3]*s]};
@@ -4398,9 +4518,9 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
     and every change shows its result with the sender, the date and what changed (제7항). On /v2 the push rows appear once the server keeps those consents */
  if(st==='mkt'){const live=!!API(),ap=!live||!!(API()||{}).setAdPush,on=k=>!!AU['mk_'+k],at=k=>AU['mk_'+k]?`Agreed on ${fmtD(AU['mk_'+k])}`:'Not agreed',
    sw=(k,lab,dis)=>`<button type="button" class="tg" role="switch" aria-checked="${on(k)}" aria-label="${lab}" data-mk="${k}"${dis?' disabled':''}></button>`;
-  return`<h3>Product news and offers</h3><p class="mkn">Optional. Saying no keeps alerts, the daily edition and account emails coming.</p><div class="arows aset amk"><div class="arow"><span><b>Weekly brief by email</b><small>${at('email')}. Includes product news</small></span>${sw('email','Weekly brief by email')}</div>${ap?`<div class="arow"><span><b>Offers by push</b><small>${at('push')}. Plan offers and product news</small></span>${sw('push','Offers by push')}</div><div class="arow${on('push')?'':' off'}"><span><b>Push at night</b><small>21:00 to 08:00 your time. ${on('push')?at('night'):'Turn on offers by push first'}</small></span>${sw('night','Push at night',!on('push'))}</div>`:''}</div><p class="legal mkl">Every email has a link to stop it. You can also change this here at any time.</p><div class="tact aback"><button type="button" class="tlink" data-mkback><span aria-hidden="true">‹&nbsp;</span>Settings</button><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
+  return`<h3>Product news and offers</h3><p class="mkn">Optional. Saying no keeps alerts, the daily edition and account emails coming.</p><div class="arows aset amk"><div class="arow"><span><b>Weekly brief by email</b><small><span class="mks">${at('email')}</span>Includes product news</small></span>${sw('email','Weekly brief by email')}</div>${ap?`<div class="arow"><span><b>Offers by push</b><small><span class="mks">${at('push')}</span>Plan offers and product news</small></span>${sw('push','Offers by push')}</div><div class="arow${on('push')?'':' off'}"><span><b>Push at night</b><small>21:00 to 08:00 your time. ${on('push')?at('night'):'Turn on offers by push first'}</small></span>${sw('night','Push at night',!on('push'))}</div>`:''}</div><p class="legal mkl">Every email has a link to stop it. You can also change this here at any time.</p><div class="tact aback"><button type="button" class="tlink" data-mkback><span aria-hidden="true">‹&nbsp;</span>Settings</button><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
  if(st==='set'){const lg=acLang(),ck=ckOn(),nk=esc(u.nick||AU.nick||'');
-  return`<h3>Settings</h3><div class="arows aset"><form class="arow" id="tNickF" novalidate><span><b>Nickname</b><small id="tNickS2">Shows on sources and corrections you add</small></span><span class="anick"><input id="sNick" value="${nk}" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" aria-label="Nickname" aria-describedby="tNickS2"><button class="tbtn sm" type="submit">Save</button></span></form><div class="arow"><span><b>Product news and offers</b><small>${mkSum()}</small></span><button type="button" class="tbtn sm" data-mkset aria-label="Choose product news and offers">Choose</button></div><div class="arow alrow"><span><b>Language</b><small><span class="lbl-l">${window.WWPL10N?'Screen, alerts and emails':'For alerts and emails'}</span><span class="lbl-s">${window.WWPL10N?'Screen and alerts':'Alerts and emails'}</span></small></span><label class="alng"><select id="sLang" aria-label="Language" translate="no">${LANGS.map(([k,n])=>`<option value="${k}" lang="${k}"${k==='ar'?' dir="rtl"':''}${lg===k?' selected':''}>${n}</option>`).join('')}</select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></label></div><div class="arow"><span><b>Analytics cookies</b><small>Google Analytics counts visits. We never sell your data</small></span><button type="button" class="tg" role="switch" aria-checked="${ck}" aria-label="Analytics cookies" data-sck></button></div><div class="arow"><span><b>Help</b><small>hello@wewantpeace.live, or write to us here</small></span><button type="button" class="tbtn sm" data-help><span class="lbl-l">Send feedback</span><span class="lbl-s">Feedback</span></button></div><div class="arow"><span><b>Documents</b><small>Terms, privacy, refunds and data deletion</small></span><a class="tbtn sm" href="#terms"><span class="lbl-l">Open the binder</span><span class="lbl-s">Binder</span></a></div></div><div class="tact aback"><a class="tlink" href="#account"><span aria-hidden="true">‹&nbsp;</span>Your account</a><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous settings">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More settings">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
+  return`<h3>Settings</h3><div class="arows aset"><form class="arow" id="tNickF" novalidate><span><b>Nickname</b><small id="tNickS2">Shows on sources and corrections you add</small></span><span class="anick"><input id="sNick" value="${nk}" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" aria-label="Nickname" aria-describedby="tNickS2"><button class="tbtn sm" type="submit">Save</button></span></form><div class="arow amk"><span><b><span class="lbl-l">Product news and offers</span><span class="lbl-s">News and offers</span></b><small>${mkSum()}</small></span><button type="button" class="tbtn sm" data-mkset aria-label="Choose product news and offers">Choose</button></div><div class="arow alrow"><span><b>Language</b><small><span class="lbl-l">${window.WWPL10N?'Screen, alerts and emails':'For alerts and emails'}</span><span class="lbl-s">${window.WWPL10N?'Screen and alerts':'Alerts and emails'}</span></small></span><label class="alng"><select id="sLang" aria-label="Language" translate="no">${LANGS.map(([k,n])=>`<option value="${k}" lang="${k}"${k==='ar'?' dir="rtl"':''}${lg===k?' selected':''}>${n}</option>`).join('')}</select><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></label></div><div class="arow"><span><b>Analytics cookies</b><small>Google Analytics counts visits. We never sell your data</small></span><button type="button" class="tg" role="switch" aria-checked="${ck}" aria-label="Analytics cookies" data-sck></button></div><div class="arow"><span><b>Help</b><small>hello@wewantpeace.live, or write to us here</small></span><button type="button" class="tbtn sm" data-help><span class="lbl-l">Send feedback</span><span class="lbl-s">Feedback</span></button></div><div class="arow"><span><b>Documents</b><small>Terms, privacy, refunds and data deletion</small></span><a class="tbtn sm" href="#terms"><span class="lbl-l">Open the binder</span><span class="lbl-s">Binder</span></a></div></div><div class="tact aback"><a class="tlink" href="#account"><span aria-hidden="true">‹&nbsp;</span>Your account</a><span class="spg" id="sPg" hidden><button type="button" class="tbtn sm" data-sp="-1" aria-label="Previous settings">‹</button><span class="num" aria-live="polite"></span><button type="button" class="tbtn sm" data-sp="1" aria-label="More settings">›</button></span><span class="legal">Switches save as you flip them</span></div>`}
  const plan=!p?['Free. 2 places, 5 alerts a day',`<a class="tbtn sm" href="#plans">See plans</a>`]
   :AU.tier==='business'?['Business plan. To change seats or billing, write to hello@wewantpeace.live','']
   :AU.pass?[`Travel pass, ends on ${ren}. It does not renew`,'']
@@ -5157,9 +5277,9 @@ $('#coX').onclick=()=>{if(co<TOUR.length-1)coGo(co+1);else{endTour();toast('Tour
 /* ambient motion, driven from the frame loop so it survives the walls moving between 3D and flat */
 const tkEl=$('#tk'),WEL={board:$('#wBoard'),console:$('#wCons'),shelf:$('#wShelf'),access:$('#wAuth')};let tkW=0;
 const amb=t=>{if(RM)return;const v=paperOn?'':HK.cabin?view:'console';
- if(v==='board'){if(!tkW)tkW=tkEl.scrollWidth/2;if(tkW)tkEl.style.transform=`translateX(${(-(t*36)%tkW).toFixed(1)}px)`}
+ if(v==='board'){if(HK.tk0===true)HK.tk0=t;if(!tkW)tkW=tkEl.scrollWidth/2;if(tkW)tkEl.style.transform=`translateX(${(-((t-(HK.tk0||0))*36)%tkW).toFixed(1)}px)`}
  if(v==='console'){const a=(t*60)%360;$('#sweep').style.transform=`rotate(${a.toFixed(1)}deg)`;blips.forEach(b=>{const d=(a-b.dataset.a+360)%360;b.style.opacity=(.25+.75*Math.exp(-d/70)).toFixed(3)})}
- const w=HK.cabin&&WEL[v];if(w){const sn=w.querySelector('.scan'),hh=w.offsetHeight,q=(t%8)/8;sn.style.opacity=q<.85?'1':'0';sn.style.transform=`translateY(${(q*(hh+150)-150).toFixed(1)}px)`}};
+ const w=HK.cabin&&WEL[v];if(w&&!w.classList.contains('hw')){const sn=w.querySelector('.scan'),hh=w.offsetHeight,q=(t%8)/8;sn.style.opacity=q<.85?'1':'0';sn.style.transform=`translateY(${(q*(hh+150)-150).toFixed(1)}px)`}};
 markSigned();
 /* reactions: every action answers on screen, where it happened, and can be undone */
 const TI={ok:'<svg viewBox="0 0 20 20"><path d="M5 10.4l3.3 3.3L15.2 6.8"/></svg>',info:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.6"/><circle class="f" cx="10" cy="6.4" r="1"/></svg>',lock:'<svg viewBox="0 0 20 20"><rect x="4.8" y="8.8" width="10.4" height="8" rx="1.6"/><path d="M7.2 8.8V6.9a2.8 2.8 0 0 1 5.6 0v1.9"/></svg>',send:'<svg viewBox="0 0 20 20"><path d="M3.2 9.6 16.8 3.4 12.4 16.9 9.6 11.3z"/><path d="M9.6 11.3 16.8 3.4"/></svg>',copy:'<svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v6A1.5 1.5 0 0 0 5.5 13H7"/></svg>'};
@@ -5455,11 +5575,11 @@ const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.alerts){IB.L=ibSample();retu
 const TICK='<svg class="ibtk" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 16c3 1 6 4 9 9 5-9 13-17 24-22"/></svg>';
 /* on a phone the stamp drops the date when it is the same day as the log header */
 const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};
-const ibMsg=n=>{const s=n.i>=0?S[n.i]:null,kind=n.k==='v'||n.k==='g'?'Verified<span class="ibL"> alert</span>':n.k==='f'?'<b class="ibinv">Fast<span class="ibL"> alert</span></b> <span class="ibL">not yet verified</span><span class="ibS">unverified</span>':'Notice';
+const ibMsg=n=>{const s=n.s||(n.i>=0?S[n.i]:null),kind=n.k==='v'||n.k==='g'?'Verified<span class="ibL"> alert</span>':n.k==='f'?'<b class="ibinv">Fast<span class="ibL"> alert</span></b> <span class="ibL">not yet verified</span><span class="ibS">unverified</span>':'Notice';
  let b='';
  if((n.k==='v'||n.k==='f')&&s){const o=s.outlets&&s.outlets[0];
   b=`<p class="ibpl">${esc(s.place)}${s.region?' / '+esc(s.region):''}</p><p class="ibhl">${esc(s.h)}</p><p class="ibbd">${n.k==='v'?`${s.n} independent outlets. ${esc(s.why)}`:`${s.n} outlet${s.n===1?'':'s'} so far. You turned on fast alerts, so this came before checking.`}</p>`
-   +`<div class="ibact"><a class="ibbtn" href="#story-${n.i}" data-ibopen="${n.id}">[ Open story ]</a>${o?`<a class="ibbtn" href="${esc(o.u)}" target="_blank" rel="noopener" data-ibopen="${n.id}" aria-label="Read at ${esc(o.n)}">[&nbsp;<span class="ibL">Read at&nbsp;</span><span class="ibo">${esc(o.n)}</span>&nbsp;↗&nbsp;]</a>`:''}<span class="ibuse" role="group" aria-label="Was this alert useful?"><span>Useful?</span><button type="button" class="ibbtn" data-ibfb="up" aria-pressed="${n.fb==='up'}">[ Yes ]</button><button type="button" class="ibbtn" data-ibfb="dn" aria-pressed="${n.fb==='dn'}">[ No ]</button></span></div>`}
+   +`<div class="ibact"><a class="ibbtn" ${n.w!=null?`href="#window" data-ibwar="${n.w}"`:`href="#story-${n.i}"`} data-ibopen="${n.id}">[ ${n.w!=null?'Open on the globe':'Open story'} ]</a>${o?`<a class="ibbtn" href="${esc(o.u)}" target="_blank" rel="noopener" data-ibopen="${n.id}" aria-label="Read at ${esc(o.n)}">[&nbsp;<span class="ibL">Read at&nbsp;</span><span class="ibo">${esc(o.n)}</span>&nbsp;↗&nbsp;]</a>`:''}<span class="ibuse" role="group" aria-label="Was this alert useful?"><span>Useful?</span><button type="button" class="ibbtn" data-ibfb="up" aria-pressed="${n.fb==='up'}">[ Yes ]</button><button type="button" class="ibbtn" data-ibfb="dn" aria-pressed="${n.fb==='dn'}">[ No ]</button></span></div>`}
    
  else if(n.k==='g')b=`<p class="ibhl">${esc(n.h)}</p><p class="ibbd">This story was merged into another one, so this alert can't open it.</p><div class="ibact"><a class="ibbtn" href="#board">[ See today's stories ]</a></div>`;
  else b=`<p class="ibhl">${esc(n.h||'')}</p>${n.b?`<p class="ibbd">${esc(n.b)}</p>`:''}`;
@@ -5472,7 +5592,7 @@ const ibDraw=()=>{const tx=$('#ibTx'),L=IB.L||[];
  else if(IB.err)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">Printer could not reach the log</p><p class="ibbd">${esc(IB.err)}</p><div class="ibact"><button type="button" class="ibbtn" data-ibretry>[ Try again ]</button></div></div>`;
  else if(!L.length)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">No alerts yet</p><p class="ibhl">When a place you follow has a verified change, it prints here.</p><div class="ibact"><a class="ibbtn" href="#console">[ Choose places ]</a></div></div>`;
  else tx.innerHTML=ibHead()+`<div class="ibcont" hidden></div>`+L.map(ibMsg).join('');
- const un=AU.user?L.filter(n=>!n.r).length:0,mk=$('[data-ibread]');mk.hidden=!AU.user;mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';ibPages()};
+ const un=AU.user?L.filter(n=>!n.r).length:0,mk=$('[data-ibread]');mk.hidden=!AU.user;mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';ibPages();window.__lamp&&__lamp()};
 /* even pages: as few as the paper needs, then the same number of alerts on each, so no page ends half empty */
 const ibPages=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],hd=[...tx.querySelectorAll('.iblh,.ibnote')],ct=tx.querySelector('.ibcont');
  M.forEach(m=>m.hidden=false);hd.forEach(h=>h.hidden=false);if(ct)ct.hidden=true;
@@ -5502,16 +5622,54 @@ const ibGo=d=>{if(IB.busy)return;const k=IB.pg+d;if(k<0||k>=IB.P.length)return;I
  if(RM){IB.pg=k;ibShow();IB.busy=false;return}
  ibSnd('tear');pap.classList.remove('feed');pap.classList.add('tear');setTimeout(()=>{IB.pg=k;ibShow();ibFeed()},360)};
 const ibRead=(ids,draw)=>{(IB.L||[]).forEach(n=>{if(!ids.includes(n.id)||n.r)return;n.r=1;const el=$(`#ibTx .ibm[data-id="${n.id}"]`);if(el&&!el.querySelector('.ibtk')){el.insertAdjacentHTML('beforeend',TICK);if(draw){const t=el.lastElementChild;t.classList.add('draw');t.style.animationDelay='0s';t.firstElementChild.style.animationDelay=(draw-1)*.12+'s';draw++}}});
- const un=(IB.L||[]).filter(n=>!n.r).length,mk=$('[data-ibread]');mk.disabled=!un;mk.textContent=un?'Mark all read':'All read'};
+ const un=(IB.L||[]).filter(n=>!n.r).length,mk=$('[data-ibread]');mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';window.__lamp&&__lamp()};
 $('#ovInbox').addEventListener('click',e=>{const t=e.target;
  const pg=t.closest('[data-ibpg]');if(pg){ibGo(+pg.dataset.ibpg);return}
  if(t.closest('[data-ibread]')){const ids=(IB.L||[]).filter(n=>!n.r).map(n=>n.id);if(!ids.length)return;ibRead(ids,1);ibSnd('paper_slide',{db:-6});const a=API();if(a&&a.markAllRead)a.markAllRead();toast(`Marked ${ids.length} alert${ids.length>1?'s':''} as read.`);return}
- const op=t.closest('[data-ibopen]');if(op){const id=+op.dataset.ibopen;ibRead([id],1);const a=API();if(a&&a.markRead)a.markRead(id);return}
+ const op=t.closest('[data-ibopen]');if(op){const id=+op.dataset.ibopen,nn=(IB.L||[]).find(x=>x.id===id);ibRead([id],1);const a=API();if(a&&a.markRead&&!(nn&&nn.loc))a.markRead(id);if(op.dataset.ibwar!=null){const w=+op.dataset.ibwar;setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},900)}return}
  const fb=t.closest('[data-ibfb]');if(fb){const m=fb.closest('.ibm'),id=+m.dataset.id,n=(IB.L||[]).find(x=>x.id===id),v=fb.dataset.ibfb;if(!n||n.fb===v)return;n.fb=v;m.querySelectorAll('[data-ibfb]').forEach(b=>b.setAttribute('aria-pressed',b===fb));const a=API();if(a&&a.alertFeedback)a.alertFeedback(id,v==='up');ibSnd('paper_slide',{db:-8});toast(v==='up'?'Thanks. Alerts like this one keep coming.':'Thanks. We use this to decide what is worth an alert.');return}
  if(t.closest('[data-ibhide]')){IB.noPush=true;try{localStorage.setItem('wwp_ibpush','hide')}catch(x){}const nt=t.closest('.ibnote');if(nt)nt.remove();ibPages();return}
  if(t.closest('[data-ibretry]')){IB.on=false;ibOpen()}});
 addEventListener('resize',()=>{if(IB.on&&IB.L)requestAnimationFrame(ibPages)});
 window.__ib={open:ibOpen,off:()=>{IB.on=false}};if(location.hash==='#inbox')requestAnimationFrame(ibOpen);
+/* alerts lamp in the cabin's top bar (owner 12-14 night: "why is there no Alert in the top bar on a PC?"). The same lamp as pages.html (#97),
+   after MIL-STD-411F and the Shuttle caution and warning panel. It shows only for a signed-in person: alerts need an account and places to follow.
+   Unread alerts light it; a new one flashes it at about 3 Hz for 7 cycles (well under 5 s, WCAG 2.2.2), then it holds steady. Pressing it, or
+   opening the uplink printer, resets the ALERTS half; the count stays lit until every alert is read. A new alert also drops the message line
+   (the caution message under the lamp) with Dismiss and Open, and the printer prints it if it is open */
+const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0},FLMS=340*7,ZMS=480;
+const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length:0;
+const cwQ=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r&&(n.s||n.i>=0)&&n.k!=='g'):[];
+const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
+ LAMP.qi=Math.max(0,Math.min(LAMP.qi,Q.length-1));const a=Q[LAMP.qi],s=a.s||S[a.i],v=a.k!=='f',n=Q.length,now=performance.now();el.className='cw'+(now<LAMP.fl?' fl':'');el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
+ const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',IN='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const html=`<div class="cwg"><p class="cw1"><span class="cwt">ALERT</span><span class="cwm">${v?'VERIFIED':'FAST'} ${esc(s.place.toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span><span class="cwz">${utc(a.t).slice(0,5)}Z</span></p></div><div class="cwr">${n>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous alert"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Alert ${LAMP.qi+1} of ${n}">${LAMP.qi+1}/${n}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next alert"${LAMP.qi===n-1?' disabled':''}>${IN}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" ${a.w!=null?`href="#window" data-cww="${a.w}"`:`href="#story-${a.i}"`} data-cwo>Open</a></div>`;
+ if(el.hidden){el.hidden=false;requestAnimationFrame(()=>{el.innerHTML=html})}else el.innerHTML=html};
+const drawLamp=()=>{const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
+ const u=lampU(),now=performance.now(),fl=now<LAMP.fl,zz=now<LAMP.zz;a.className='pbi'+(u&&!LAMP.ack?' m1':'')+(u?' c1':'')+(fl&&!zz?' fl':'')+(zz?' zz':'');
+ a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u;
+ a.setAttribute('aria-label','Alerts'+(u?`, ${u} unread`:', none unread'));if(location.hash==='#inbox')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')};
+/* a new alert: the lamp lights and flashes, the message line drops, a soft two-tone chime (sound.js 'chime': falling, never a siren) */
+/* the message line goes back up by itself after 10 s (sooner than that it would be gone before it is read; held while the pointer or focus is on it).
+   Nothing is lost: the lamp keeps the count and the printer keeps the alert */
+const cwAway=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!LAMP.cw||!el||el.hidden)return;if(el.matches(':hover,:focus-within')){LAMP.rt=setTimeout(cwAway,3000);return}
+ if(RM){LAMP.cw=null;drawCw();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw()},250)};
+const lampNew=()=>{LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;const a=$('#alLamp');if(a){a.classList.remove('fl');void a.offsetWidth}drawLamp();drawCw();ibSnd('chime');clearTimeout(LAMP.t);LAMP.t=setTimeout(()=>{drawLamp();drawCw()},FLMS+40);clearTimeout(LAMP.rt);LAMP.rt=setTimeout(cwAway,10000)};
+/* pressed, the lamp strikes like a neon tube: an uneven flicker with a crackle and a 120 Hz mains buzz, light and sound on one schedule */
+const LZB={b:null};const lampZap=()=>{if(!sndFx())return;try{PLT.c=PLT.c||new(window.AudioContext||window.webkitAudioContext)();if(PLT.c.state==='suspended')PLT.c.resume();
+ const go=b=>{const s=PLT.c.createBufferSource(),g=PLT.c.createGain();g.gain.value=.3;s.buffer=b;s.connect(g);g.connect(PLT.c.destination);s.start()};
+ if(LZB.b)go(LZB.b);else fetch('tex/snd/lamp-strike.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>x&&PLT.c.decodeAudioData(x)).then(b=>{if(b){LZB.b=b;go(b)}}).catch(()=>{})}catch(x){}};
+$('#alLamp').addEventListener('click',e=>{LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;LAMP.zz=performance.now()+ZMS;lampZap();drawCw();if(location.hash==='#inbox')e.preventDefault();drawLamp();clearTimeout(LAMP.zt);LAMP.zt=setTimeout(drawLamp,ZMS+30)});
+$('#cw').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+ if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();return}
+ if(b.matches('[data-cwp],[data-cwn]')){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
+ if(b.hasAttribute('data-cwo')){const a=cwQ()[LAMP.qi];if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
+  if(b.dataset.cww!=null){e.preventDefault();const w=+b.dataset.cww,go=()=>{if(!warOn)setWar(true);openEv(w)};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}}}});
+addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&AU.user&&!(performance.now()<LAMP.fl)){LAMP.ack=true;LAMP.cw=null;drawCw()}drawLamp()});
+/* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
+let LGX=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||LGX)return;LGX=requestAnimationFrame(()=>{LGX=0;const l=document.querySelector('#alLamp .lens');if(!l||!l.offsetWidth)return;const r=l.getBoundingClientRect();l.style.setProperty('--gx',Math.max(-14,Math.min(14,(e.clientX-(r.left+r.width/2))/24)).toFixed(1)+'px')})},{passive:true});
+HK.lamp=()=>{if(!AU.user){IB.L=null;drawLamp();return}if(IB.L)drawLamp();else ibLoad().then(drawLamp)};window.__lamp=()=>drawLamp();window.__lampNew=lampNew;HK.lampNew=lampNew;HK.drawCw=drawCw;
+HK.lamp();
 addEventListener('keydown',e=>{if(!IB.on||e.target.closest('input,textarea'))return;if(e.key==='PageDown'||e.key==='ArrowRight'&&!e.target.closest('.ibact,.ibuse')){ibGo(1);e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowLeft'&&!e.target.closest('.ibact,.ibuse')){ibGo(-1);e.preventDefault()}});
 /* CREW DOCUMENTS: Terms, Privacy, Refunds and Deletion open as the ring binder over whatever you were doing (a half-filled signup form keeps its
    answers). The text is the same blob pages.html renders (scripts/sync_v2.py checks the two are identical). Without script, the links still
@@ -5573,7 +5731,7 @@ const fdMkOv=src=>{const pg=$('#fdPg'),W=pg.offsetWidth,H=pg.offsetHeight,ov=doc
 const fdTurn=(d,how)=>{if(!FD.on)return;if(FA)FA.finish();const k=FD.pg+d;if(k<0||k>=FD.P.length)return;sPage();
  if(RM){FD.pg=k;fdShow();return}
  const old=fdCopy(),pg=$('#fdPg');FD.pg=k;fdShow();
- if(d>0){const o=fdMkOv(old),W=o.W,H=o.H,r=pg.getBoundingClientRect(),hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+ if(d>0){const o=fdMkOv(old),W=o.W,H=o.H,r=pg.getBoundingClientRect(),hand=!!(NHD&&NHD.ok);
   const S=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),kk=S/32,gx=hand?Math.max(W*.6,W-7*S):W*.7;
   const lift=t=>t<.23?0:t<.3?.8*S*nsst((t-.23)/.07):t<.5?nmix(.8*S,11.8*S,nsst((t-.3)/.2)):nmix(11.8*S,H*2.08,Math.pow((t-.5)/.5,1.4));
   const Pt=t=>[gx-W*.03*nsst(nseg(t,.3,1)),H-lift(t)];
@@ -5660,7 +5818,7 @@ const restoreSay=(b,t)=>{{b.disabled=false;b.textContent=t;
 /* what a plan unlocks shows up everywhere at once */
 const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss());
  const set=(q,v)=>{const e=$(q);if(e)(e.querySelector(':scope>.pft2')||e).textContent=v};
- set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`1 of ${lim}`);
+ set('#plnA',PLN()+' plan');set('#aLim',lim);set('.kscale b',lim);set('#sentN',`${HK.sent||1} of ${lim}`);
  const kn=$('.knob');if(kn){kn.style.setProperty('--kr',AU.tier==='business'?'120deg':p?'-30deg':'-120deg');kn.setAttribute('aria-label',p?`Daily limit ${lim}`:'Daily limit 5, raise it with Pro')}
  $$('#tm button').forEach(b=>{const l=b.querySelector('.lockic');if(l)l.hidden=+b.dataset.r<=maxDays()});
  $$('[data-pro]').forEach(e=>e.classList.toggle('unl',!!p));$$('#fq .lockic').forEach(l=>l.hidden=!!p);
@@ -5914,7 +6072,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
     2 mm brushed aluminium held by two countersunk screws; the window mark and the name are engraved and inked black.
     The cabin lamps sit above and to the left, so every groove is shaded on its upper-left wall and catches light on its lower-right wall.
     People steady a hand on the sill to look out: the left end is polished and printed, dust sits in the grooves and round the screw heads */
- {const PW=1024,PH=256,mk=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;return c},col=mk(),bmp=mk(),rgh=mk();let sd=97;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+ {const PW=1024,PH=256,mk=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;return c},col=mk(),bmp=mk(),rgh=mk(),glw=mk(),hal=mk();let sd=97;const R=()=>(sd=sd*16807%2147483647)/2147483647;
   const MARK=[new Path2D('M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z'),new Path2D('M3.92 19.6Q14 11.8 24.08 19.6')],SEA=new Path2D('M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z');
   const SC=[[60,128,23],[964,128,-61]];
   const lay=g=>{g.font='600 100px Inter,system-ui,sans-serif';const word='WEWANTPEACE',sp=13;let w=0;for(const ch of word)w+=g.measureText(ch).width+sp;w-=sp;const fs=Math.min(100,100*600/w);g.font=`600 ${fs}px Inter,system-ui,sans-serif`;
@@ -5957,10 +6115,14 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
    for(const[x,y]of SC){const hd=b.createRadialGradient(x,y,1,x,y,21);hd.addColorStop(0,'#fff');hd.addColorStop(1,'#707070');b.fillStyle=hd;b.beginPath();b.arc(x,y,20,0,7);b.fill()}
    /* roughness: brushed metal fairly smooth, the palm end smoother, ink matte */
    r.fillStyle='#6e6e6e';r.fillRect(0,0,PW,PH);pol=r.createRadialGradient(150,170,10,150,170,230);pol.addColorStop(0,'rgba(20,20,20,.6)');pol.addColorStop(1,'rgba(20,20,20,0)');r.fillStyle=pol;r.fillRect(0,0,420,256);engr(r,L,{fill:'#e8e8e8',stroke:'#e8e8e8',mw:2.4,bw:3.4,sea:0});
-   for(const t of[tx,tb,trg])t.needsUpdate=true};
-  const tx=new T.CanvasTexture(col),tb=new T.CanvasTexture(bmp),trg=new T.CanvasTexture(rgh);if(T.sRGBEncoding)tx.encoding=T.sRGBEncoding;for(const t of[tx,tb,trg])t.anisotropy=8;
+   /* backlight: the engraving is filled with smoked acrylic, so it reads black until the light behind it comes on (emissive map), and the halo is that light leaking a few millimetres onto the brushed metal round each letter */
+   {const m=glw.getContext('2d'),h=hal.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,PW,PH);engr(m,L,{fill:'#fff',stroke:'#c8c8c8',mw:2.4,bw:3.4,sea:.55});
+    h.clearRect(0,0,PW,PH);h.filter='blur(9px)';h.globalAlpha=.9;h.drawImage(glw,0,0);h.filter='blur(22px)';h.globalAlpha=.55;h.drawImage(glw,0,0);h.filter='none';h.globalAlpha=1;
+    const im=h.getImageData(0,0,PW,PH),d=im.data;for(let i=0;i<d.length;i+=4){const v=d[i];d[i]=208;d[i+1]=226;d[i+2]=255;d[i+3]=v}h.putImageData(im,0,0)}
+   for(const t of[tx,tb,trg,tgw,thl])t.needsUpdate=true};
+  const tx=new T.CanvasTexture(col),tb=new T.CanvasTexture(bmp),trg=new T.CanvasTexture(rgh),tgw=new T.CanvasTexture(glw),thl=new T.CanvasTexture(hal);if(T.sRGBEncoding)tx.encoding=T.sRGBEncoding;for(const t of[tx,tb,trg])t.anisotropy=8;
   draw();if(document.fonts&&document.fonts.load)document.fonts.load('600 80px Inter').then(draw).catch(()=>{});
-  const face=new T.MeshStandardMaterial({map:tx,bumpMap:tb,bumpScale:.006,roughnessMap:trg,roughness:1,metalness:.5}),edge=new T.MeshStandardMaterial({color:0xa9b0b7,roughness:.35,metalness:.75});
+  const face=new T.MeshStandardMaterial({map:tx,bumpMap:tb,bumpScale:.006,roughnessMap:trg,roughness:1,metalness:.5,emissiveMap:tgw,emissive:new T.Color(0xd4e6ff),emissiveIntensity:0}),edge=new T.MeshStandardMaterial({color:0xa9b0b7,roughness:.35,metalness:.75});
   /* where it goes: the frame faces that the camera actually shows on this screen. On a laptop that is the lower-right diagonal face,
      mirroring the W1 placard on the lower left; where the console or the zoom dial would cover it, the right-hand face; on a phone the frame
      is outside the picture, so the plate hangs from the top lip of the window recess on two brackets, tilted down towards the viewer.
@@ -5969,8 +6131,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
   const shT=cvTex(256,g=>{g.filter='blur(7px)';g.fillStyle='rgba(0,0,0,.75)';g.fillRect(22,96,212,64)});const sh=new T.Mesh(new T.PlaneGeometry(NW*1.2,NH*4.2),new T.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));sh.position.set(.007,-.01,-.0035);G.add(sh);
   const np=new T.Mesh(new T.BoxGeometry(NW,NH,.006),[edge,edge,edge,edge,face,edge]);np.name='nameplate';G.add(np);
   const brk=new T.Group(),bm=new T.MeshStandardMaterial({color:0x3b4249,roughness:.55,metalness:.6});for(const x of[-.24,.24]){const k=new T.Mesh(new T.BoxGeometry(.018,.1,.014),bm);k.position.set(x,NH/2+.05,-.006);brk.add(k)}G.add(brk);
-  const gT=cvTex(512,g=>{const l=g.createLinearGradient(0,0,512,0);l.addColorStop(.4,'rgba(255,255,255,0)');l.addColorStop(.5,'rgba(255,255,255,.85)');l.addColorStop(.6,'rgba(255,255,255,0)');g.fillStyle=l;g.fillRect(0,0,512,512)});gT.wrapS=gT.wrapT=T.ClampToEdgeWrapping;
-  const gm=new T.MeshBasicMaterial({map:gT,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),gl=new T.Mesh(new T.PlaneGeometry(NW,NH),gm);gl.position.z=.0035;G.add(gl);
+  const gm=new T.MeshBasicMaterial({map:thl,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),gl=new T.Mesh(new T.PlaneGeometry(NW,NH),gm);gl.position.z=.0035;gl.visible=false;G.add(gl);
   /* the frame's 16 bolts sit on radius RW+.12 (a corner bolt .60 along each face from its middle): the plate keeps a little inside the face's centre line and its ends stop short of the corner bolts */
   const d1=d0-.015,lrc=[Math.cos(7*Math.PI/4)*d1,WY+Math.sin(7*Math.PI/4)*d1];
   const urc=[d1*u,WY+d1*u],rcy=WY+RW*cs8;
@@ -5985,7 +6146,14 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
    if(pts.some(q=>q[2]>1)||L<8||R>innerWidth-8||Tp<top||B>bot)return false;for(const o of[zm,rl])if(o&&L<o.right+6&&R>o.left-6&&Tp<o.bottom+6&&B>o.top-6)return false;return true};
   const place=()=>{if(!(mode==='cabin'&&view==='window'))return;if(cur&&fits(cur))return;cur=CAND.find(fits)||(cam.aspect<1?CAND[1]:CAND[3]);apply(cur)};
   apply(CAND[0]);addEventListener('resize',()=>{cur=null;setTimeout(place,400)});setInterval(place,900);
-  NPL={mesh:np,get spot(){return cur&&cur.k},tap(){plateTap();const t0=performance.now();np.position.z=-.002;setTimeout(()=>np.position.z=0,110);gm.opacity=.5;const st=()=>{const k=(performance.now()-t0)/520;if(k>=1){gm.opacity=0;gT.offset.x=0;return}gT.offset.x=.62-1.24*k;requestAnimationFrame(st)};st()}}}
+  /* owner 12-14 evening: the light sweeping left to right looked cheap. Now the press works like an illuminated door sill plate:
+     the plate gives 1 mm, a relay ticks, the backlight behind the engraving rises over 0.3 s, holds about a second and fades over 1.2 s.
+     It never sweeps or flickers; a second press while lit carries on from the current level */
+  let lit0=0,lv=0,raf=0;const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const glow=()=>{const k=performance.now()-lit0,RMk=matchMedia('(prefers-reduced-motion: reduce)').matches,up=RMk?1:320,hold=RMk?900:1050,dn=RMk?300:1250;
+   let v=k<80?lv*(1-k/80):k<80+up?Math.max(lv,1-(1-(k-80)/up)**3):k<80+up+hold?1:k<80+up+hold+dn?1-ease((k-80-up-hold)/dn):0;
+   if(k>=80)lv=0;face.emissiveIntensity=v*2.8;gm.opacity=v*.5;gl.visible=v>.003;if(v>0||k<80)raf=requestAnimationFrame(glow);else{raf=0;face.emissiveIntensity=0;gl.visible=false}};
+  NPL={mesh:np,get spot(){return cur&&cur.k},tap(){plateTap();np.position.z=-.001;setTimeout(()=>np.position.z=0,90);lv=face.emissiveIntensity/2.8;lit0=performance.now();if(!raf)raf=requestAnimationFrame(glow)},box:()=>cur&&cur.bb};window.__npl=NPL}
  /* a blue anodized handrail beside the window, worn bare where hands grab it */
  {const hm=new T.MeshStandardMaterial({color:0x3f6fae,roughness:.38,metalness:.55}),bare=new T.MeshStandardMaterial({color:0xb9c2cc,roughness:.3,metalness:.85}),sm=new T.MeshStandardMaterial({color:0x9aa3ad,roughness:.4,metalness:.8});
   for(const sx of[-1,1]){const x=sx*1.74,rail=new T.Group();const top=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm),mid=new T.Mesh(new T.CylinderGeometry(.031,.031,.26,16),bare),bot=new T.Mesh(new T.CylinderGeometry(.03,.03,.62,16),hm);
@@ -6240,7 +6408,7 @@ const vo={x:0,y:0};let camFov=40,tw=null,seq=[],seqEnd=null,mode='';
 /* opening state (see inStart): ph 0 off, 1 words, 2 earthrise, 3 handing over to the home page */
 const IN={on:false,ph:0,t0:0,th:0,fov:40,grab:0,tm:[]},XA=new T.Vector3(1,0,0),inQt=new T.Quaternion(),inE=new T.Vector3(),inC=new T.Vector3(),inS=new T.Vector3();
 const EZ={o:f=>1-Math.pow(1-f,3),io:f=>f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2};
-const nx=()=>{const n=seq.shift();if(!n){tw=null;if(seqEnd){const e=seqEnd;seqEnd=null;e()}return}if(n.cb)n.cb();tw={f:{p:cam.position.clone(),q:cam.quaternion.clone(),ox:vo.x,oy:vo.y,fov:camFov},to:n,t:0}};
+const nx=()=>{const n=seq.shift();if(!n){tw=null;if(seqEnd){const e=seqEnd;seqEnd=null;e()}return}if(n.cb)n.cb();tw={f:{p:cam.position.clone(),q:cam.quaternion.clone(),ox:vo.x,oy:vo.y,fov:camFov},to:n,t:0,s0:-1}};
 const run=(list,end)=>{seq=list.slice();seqEnd=end||null;nx()};
 const snap=P=>{tw=null;seq=[];seqEnd=null;cam.position.copy(P.p);cam.quaternion.copy(P.q);vo.x=P.ox;vo.y=P.oy;camFov=P.fov};
 const applyCam=()=>{cam.fov=camFov;if(Math.abs(vo.x)<.5&&Math.abs(vo.y)<.5)cam.clearViewOffset();else cam.setViewOffset(innerWidth,innerHeight,vo.x,vo.y,innerWidth,innerHeight);cam.updateProjectionMatrix()};
@@ -6411,7 +6579,7 @@ const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$
 /* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
 const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===(k==='access'?under:k));if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
 const showAccess=()=>{if(view==='access')tabShow(true)};
-const arrive=()=>{if(view==='access')focusAuth();if(view!=='access'&&HK.issCard){const c=HK.issCard;HK.issCard=null;if(view==='window'&&S[c.i]){HK.cardFrom=c.back;openCard(c.i)}}if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
+const arrive=()=>{HK.onArr&&HK.onArr(view);if(view==='access')focusAuth();if(view!=='access'&&HK.issCard){const c=HK.issCard;HK.issCard=null;if(view==='window'&&S[c.i]){HK.cardFrom=c.back;openCard(c.i)}}if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
 const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
  if(paperOn&&!['list','plans','method','widgets'].includes(h)&&!isBz(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
@@ -6427,13 +6595,14 @@ const route=()=>{let h=location.hash.slice(1)||'home';
  const fin=()=>{showAccess();settle();if(pap)openPaper();arrive()};
  const stp=(P,dur,e)=>({...P,dur,e});
  /* sign up and log in: the camera stays where it is and the tablet comes up into your hands */
+ const arc=(P,dur)=>({...P,dur,e:EZ.io,via:midPose().p});
  if(!was){snap(viewPose(h==='access'?under:h));fin()}
- else if(was==='home')run([stp(winPose(),.32,EZ.io)].concat(h==='window'||h==='access'?[]:[stp(midPose(),.26,EZ.io),stp(viewPose(h),.3,EZ.o)]),fin);
+ else if(was==='home')run([stp(winPose(),.32,EZ.io)].concat(h==='window'||h==='access'?[]:[arc(viewPose(h),.4)]),fin);
  else if(h==='access')fin();
  else if(pv===h&&!tw)fin();
- else if(h==='window')run([stp(midPose(),.28,EZ.io),stp(winPose(),.3,EZ.o)],fin);
- else if(pv==='window')run([stp(midPose(),.28,EZ.io),stp(viewPose(h),.3,EZ.o)],fin);
- else run([stp(viewPose(h),.32,EZ.o)],fin);
+ else if(h==='window')run([arc(winPose(),.4)],fin);
+ else if(pv==='window')run([arc(viewPose(h),.4)],fin);
+ else run([stp(viewPose(h),.3,EZ.o)],fin);
  if(was==='home'&&scrollY)scrollTo(0,0)};
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
@@ -6445,11 +6614,19 @@ const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.p
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
 /* leaving home while the intro quote is still playing (a link, back button or typed #signup): end the intro first, then route as usual */
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!IN.ph||!h||h==='home')return;inDone();if(mode==='home'){cabin.visible=false;snap(homePose(homeTarget(innerWidth,innerHeight)))}});
-addEventListener('hashchange',route);
+/* a key between the four cabin views starts the move inside the click itself, not a frame later when the hash event comes round
+   (owner, 12-14: "no delay on any screen change"); the hash event that follows is then skipped once */
+let preH=null;addEventListener('hashchange',()=>{if(preH&&preH===location.hash){preH=null;return}preH=null;route()});
+{const CV=['window','board','console','shelf'];
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.key[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const to=a.getAttribute('href'),cur=location.hash||'#home';if(mode!=='cabin'||paperOn||to===cur||!CV.includes(to.slice(1))||!CV.includes(cur.slice(1)))return;
+  e.preventDefault();lastHash=cur;preH=to;location.hash=to;route()})}
+/* the sound engine builds its background only while the camera is still (sound.js asks this) */
+window.WWPBusy=()=>!!tw;
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}if(cardI>=0||evI>=0)userCloseCard();else closeCard();return}
  if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
-$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
+$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.w!=null){const w=+b.dataset.w;location.hash='window';setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},640);return}location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
 
 /* home scroll: the text changes, and so does the globe */
 let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1,hlNew=false;
@@ -6825,9 +7002,43 @@ const tkAdd=x=>{x.nw=true;const el=$('#tkt'),C=el.querySelectorAll('.tkc');let i
 tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
 $('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
  const go=()=>{if(b.dataset.i)openCard(+b.dataset.i);else{if(!warOn)setWar(true);openEv(+b.dataset.w)}};if(mode==='cabin'&&view==='window')go();else{const from=mode==='cabin'&&VIEWS.includes(view)&&view!=='access'?view:null;location.hash='window';setTimeout(()=>{HK.cardFrom=from;go()},900)}});
-const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});
- e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'})},7000)};
-$('#wDemo').addEventListener('click',()=>{if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
+const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});HK.news&&HK.news(1,e);
+ e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'});HK.news&&HK.news(2,e)},7000)};
+/* a new report reaching the cabin (#145): every wall that shows it changes, as a newsroom's wire, its status board and a phone all light at once.
+   Stage 1, one outlet: the board's Incoming strip interrupts with it (a priority message on an LED sign: amber, three blinks, then it reads out),
+   the board's Live lamp runs amber, and the Board key on the rail gets a message-waiting lamp. Stage 2, verified by 3 outlets: the report is
+   pinned at the top of the brief with a NEW tag and a rubber stamp; the shelf phone's island expands with it, its lock screen and the laptop show
+   the notice; for a signed-in person who follows the place, the alerts lamp flashes, the message line drops, the console counts one more alert
+   sent today and the printer prints it if it is open. A wall that is not on screen plays its part when you get there.
+   In /v2 the same steps run on the live stream's events (a new report, then verified), not on this button */
+const NEWS={tk:0,bd:0,sh:0};
+const keyNw=(v,on)=>$$(`.rail .key[data-v=${v}] .led,.tabs .key[data-v=${v}] .led`).forEach(l=>l.classList.toggle('nw',on));
+const onWall=v=>mode==='cabin'&&view===v&&!paperOn;
+const tkLine=()=>{const e=DEMO,one=HK.tkOne||'',ln=a=>`<span class="tki new"${a?' aria-hidden="true"':''}><span class="num">${utc(e.t).slice(0,5)}</span><b>New report</b>${esc(e.place)}: possible drone strike, 1 outlet so far</span>`;
+ $('#tk').innerHTML=ln(0)+one+ln(1)+one.replace(/<span><span class="num">/g,'<span aria-hidden="true"><span class="num">');tkW=0;HK.tk0=true;clearTimeout(NEWS.tn);NEWS.tn=setTimeout(()=>$$('#tk .tki.new').forEach(x=>x.classList.remove('new')),40000)};
+const tkInt=()=>{const r=$('#wBoard .tkr');if(!r)return;let f=r.querySelector('.tkf');if(!f){f=document.createElement('div');f.className='tkf';f.setAttribute('aria-hidden','true');r.querySelector('.tkw').append(f)}
+ const e=DEMO;f.innerHTML=`<span><b>New report</b><span class="num">${utc(e.t).slice(0,5)}</span><span>${esc(e.place)}, Ukraine: possible drone strike, 1 outlet so far</span></span>`;
+ r.classList.remove('int');void r.offsetWidth;r.classList.add('int');const o=Math.max(0,f.firstElementChild.scrollWidth-f.clientWidth+18);f.style.setProperty('--tko',o+'px');f.style.setProperty('--tkd',Math.max(.01,o/45).toFixed(2)+'s');
+ clearTimeout(NEWS.ti);NEWS.ti=setTimeout(()=>r.classList.remove('int'),Math.max(5200,1700+o/45*1000+1800))};
+const boardFx=()=>{NEWS.bd=0;keyNw('board',false);if(NEWS.tk){NEWS.tk=0;tkInt()}const lp=$('#wBoard .whead .lamp');if(lp){lp.classList.add('hot');clearTimeout(NEWS.lt);NEWS.lt=setTimeout(()=>lp.classList.remove('hot'),12000)}
+ if(FRESH.on&&FRESH.pend){FRESH.pend=0;FRESH.play=1;FRESH.lit=performance.now()+9000;drawBrief();setTimeout(()=>ibSnd('thunk',{db:-5}),540);clearTimeout(NEWS.ft);NEWS.ft=setTimeout(()=>{FRESH.play=0;const it=$('#brief .it.fresh');if(it)it.classList.remove('arr')},1700)}};
+const shelfFx=()=>{NEWS.sh=0;keyNw('shelf',false);const e=DEMO,re=k=>{k.classList.remove('nw');void k.offsetWidth;k.classList.add('nw')};HK.nwHold=performance.now()+9000;
+ $$('.dix').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector('small .num'),tm=d.querySelector('.tm2');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(tm)tm.textContent='now';d.classList.add('in');re(d)});
+ $$('.lnt').forEach(l=>{const p=l.querySelector('p'),t=l.querySelector('.t span');if(p)p.textContent=`${e.place}: verified by ${e.n} outlets. Drone strike reported in ${e.place}.`;if(t)t.textContent='now';re(l)});
+ $$('.dnt').forEach(d=>{const b=d.querySelector('b'),p=d.querySelector('.dnb');if(b)b.textContent=`${e.place}: verified by ${e.n} outlets`;if(p)p.textContent=`Drone strike reported in ${e.place}.`;d.classList.add('in');re(d)});
+ $$('.dwg .dt').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector(':scope>span .num'),u=d.querySelector('small:last-child');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(u)u.innerHTML='Updated <span class="num">now</span>';re(d)})};
+const alertFx=()=>{if(!AU.user||!fol.some(c=>pCC(c)==='UA'))return;const e=DEMO,w=WE.indexOf(e),go=()=>{IB.L=(IB.L||[]).filter(n=>!n.loc);const L=IB.L;
+ L.unshift({id:Math.max(413,...L.map(n=>+n.id||0))+1,k:'v',i:-1,w,loc:1,t:CAPms,r:0,s:{place:e.place,region:e.area,h:`Drone strike reported in ${e.place}`,n:e.n,why:'This report is simulated for the design preview.',outlets:[]}});
+ if(IB.on){ibDraw();ibFeed()}HK.lampNew&&HK.lampNew();HK.sent=(HK.sent||1)+1;const sn=$('#sentN');if(sn){sn.textContent=sn.textContent.replace(/^\d+/,HK.sent);sn.classList.remove('tick');void sn.offsetWidth;sn.classList.add('tick')}};
+ if(IB.L)go();else ibLoad().then(go)};
+HK.news=(st,e)=>{if(st===1){NEWS.tk=1;tkLine();if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}return}
+ FRESH.on=1;FRESH.e=e;FRESH.t=CAPms;FRESH.w=WE.indexOf(e);FRESH.seen=0;FRESH.pend=1;if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}
+ if(onWall('shelf'))shelfFx();else{NEWS.sh=1;keyNw('shelf',true)}alertFx()};
+HK.newsReset=()=>{FRESH.on=0;FRESH.pend=0;NEWS.tk=NEWS.bd=NEWS.sh=0;keyNw('board',false);keyNw('shelf',false);drawBrief()};
+HK.onArr=v=>{if(v==='board'&&(NEWS.bd||FRESH.pend||NEWS.tk))setTimeout(()=>{if(onWall('board'))boardFx()},380);if(v==='shelf'&&NEWS.sh)setTimeout(()=>{if(onWall('shelf'))shelfFx()},380)};
+addEventListener('hashchange',ev=>{if(FRESH.on&&!FRESH.seen&&!FRESH.pend&&new URL(ev.oldURL).hash==='#board'){FRESH.seen=1;drawBrief()}});
+window.__news={run:()=>$('#wDemo').click(),stage:(n)=>HK.news(n,DEMO),board:()=>boardFx(),shelf:()=>shelfFx()};
+$('#wDemo').addEventListener('click',()=>{HK.newsReset();if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
 HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan==='business'?'pro':plan||null;AU.tier=plan==='business'?'business':plan?'pro':'free';AU.pass=false;AU.renew=null;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()},ck:()=>ckOpen(),pick:()=>pickOpen()};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
 drawBars();playIc();
 /* coming back from the payment page in the prototype: the upgrade-done page of pages.html sends ?paid=pro.m (or pass) so the account tablet can show the receipt */
@@ -6888,12 +7099,21 @@ const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,
  if(mode==='cabin'){setView(view);showAccess();snap(viewPose(view==='access'?under:view));settle()}onScroll();coPlace()};
 addEventListener('resize',size);
 const clk3=new T.Clock();
-rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
+/* the legs belong to the seat: drawn while the camera is nearer the console or the window than the board or the shelf (owner, 12-14: legs showed under the board) */
+let LGP=null;addEventListener('resize',()=>{LGP=null});
+const legsOn=()=>{if(!LGP)LGP=[viewPose('console').p,winPose().p,viewPose('board').p,viewPose('shelf').p];const c=cam.position,d=LGP.map(p=>c.distanceTo(p));return Math.min(d[0],d[1])<=Math.min(d[2],d[3])};
+/* the globe and the cabin draw at screen sharpness; a machine that cannot keep up (frames slower than about 38 a second over a
+   couple of seconds) gets the 3D layer a step softer each time, down to one pixel per CSS pixel. Wall text is HTML and stays sharp */
+let fpE=16,fpN=0,prNow=rd.getPixelRatio();
+rd.setAnimationLoop(()=>{const rawD=clk3.getDelta(),dt=Math.min(rawD,.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
+ if(!document.hidden&&rawD<.5){fpE+=(rawD*1000-fpE)*.05;if(++fpN>90){fpN=0;if(fpE>26&&prNow>1){prNow=Math.max(1,prNow-.25);rd.setPixelRatio(prNow);rd.setSize(innerWidth,innerHeight,false)}}}
  if(mode==='home'&&act===3&&t-tourT>2.8)nextTour();
  const free=mode==='cabin'||act===0||act===8;if(!drag&&idle>3&&free)ty+=dt*.035;
  const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
  spin.rotation.y=ry;earthG.rotation.x=.38+rx;clouds.rotation.y=ry+t*.004;
- if(tw){tw.t=Math.min(1,tw.t+dt/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
+ /* a move keeps to its time in seconds even when frames are slow (owner, 12-14: "every screen change lags"); its first frame shows where it starts */
+ if(tw){const nw=performance.now();if(tw.s0<0)tw.s0=nw;tw.t=Math.min(1,(nw-tw.s0)/1000/(tw.to.dur||.3));const e=(tw.to.e||EZ.o)(tw.t);cam.position.lerpVectors(tw.f.p,tw.to.p,e);
+  if(tw.to.via){const u=1-e;cam.position.set(u*u*tw.f.p.x+2*u*e*tw.to.via.x+e*e*tw.to.p.x,u*u*tw.f.p.y+2*u*e*tw.to.via.y+e*e*tw.to.p.y,u*u*tw.f.p.z+2*u*e*tw.to.via.z+e*e*tw.to.p.z)}cam.quaternion.copy(tw.f.q).slerp(tw.to.q,e);vo.x=lerp(tw.f.ox,tw.to.ox,e);vo.y=lerp(tw.f.oy,tw.to.oy,e);camFov=lerp(tw.f.fov,tw.to.fov,e);if(tw.t>=1)nx()}
  else if(mode==='home'&&IN.on){inTick(t);inCam()}
  else if(mode==='home'){const st=homeTarget(innerWidth,innerHeight),P=homePose(st),a=1-Math.exp(-dt*9);cam.position.lerp(P.p,a);cam.quaternion.slerp(P.q,a);vo.x=lerp(vo.x,P.ox,a);vo.y=lerp(vo.y,P.oy,a);camFov=lerp(camFov,40,a)}
  if(mode==='cabin'&&view==='window'&&!tw){wz+=(wzT-wz)*Math.min(1,dt*10);camFov=Math.atan(Math.tan(cabFov()*Math.PI/360)/wz)*360/Math.PI}
@@ -6907,7 +7127,7 @@ rd.setAnimationLoop(()=>{const dt=Math.min(clk3.getDelta(),.05),t=clk3.elapsedTi
  FX.forEach(F=>{const P=pins[F.i],a=(P.c>0?1:0)*P.em*Math.max(.35,P.fa||0)*U.dim.value;F.g.visible=a>.02&&!warOn;if(F.g.visible)F.upd(t,a,dt)});
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
- drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin')LEGS.upd(t);CFACE.upd(dt);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
+ drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin'){LEGS.G.visible=legsOn();if(LEGS.G.visible)LEGS.upd(t)}else LEGS.G.visible=true;CFACE.upd(dt);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 {const h0=location.hash.slice(1);if((!h0||h0==='home')&&mode==='home')inStart()}
@@ -6915,16 +7135,18 @@ cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
 }
-/* the cabin lamp stays put and you move: laminate, glass and vinyl catch it where you point; at rest the glint drifts slowly across the wall.
+/* the cabin lamp stays put and you move: laminate, glass and vinyl catch it where you point. At rest the glint holds still
+   (owner, 12-14: "Most verified keeps moving on its own"), and nothing is restyled unless the glint or the wall really moved.
    --lx/--ly are registered as non-inherited, so only the glossy element itself restyles */
 {const WL=['wBoard','wCons','wShelf'].map(id=>document.getElementById(id)).filter(Boolean),GL='.pn,.tkr,.rdo>b',RM=matchMedia('(prefers-reduced-motion: reduce)');
- let px=0,py=0,pt=-1e9,cx=null,cy=null,last=0;const els=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
+ let px=0,py=0,pt=-1e9,cx=null,cy=null,last=0;const els=new Map(),done=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;pt=performance.now()}},{passive:true});
  const tick=t=>{requestAnimationFrame(tick);if(t-last<70||document.hidden)return;last=t;
   for(const w of WL){const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||!w.classList.contains('on'))continue;
    let tx,ty;if(t-pt<2500&&px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom){tx=px;ty=py}
-   else{const k=RM.matches?0:t/1000;tx=r.left+r.width*(.32+.2*Math.sin(k*.19));ty=r.top+Math.min(r.height,innerHeight)*(.16+.1*Math.sin(k*.13+1))}
-   if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;
+   else{tx=r.left+r.width*.32;ty=r.top+Math.min(r.height,innerHeight)*.16}
+   if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;if(Math.abs(tx-cx)<.5)cx=tx;if(Math.abs(ty-cy)<.5)cy=ty;
+   const key=[cx,cy,r.left,r.top,r.width,r.height].map(v=>v.toFixed(1)).join();if(done.get(w)===key)continue;done.set(w,key);
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
 /* WIDGETS: every surface the app reaches outside the site, drawn with today's stories. It is a simulation and says so on the sheet */
@@ -7033,17 +7255,19 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  document.addEventListener('click',e=>{const a=e.target.closest('[data-wg]');if(a&&!e.target.closest('#ovWidgets')){WG.t=a.dataset.wg;if(location.hash!=='#widgets'){e.preventDefault();location.hash='widgets'}else open()}},true);
  addEventListener('hashchange',()=>{if(location.hash==='#widgets')open();else clearTimeout(WG.tm)});if(location.hash==='#widgets')open()}
 /* the "more below" key on a panel that scrolls an entry or two */
-{const DN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',RMm=matchMedia('(prefers-reduced-motion: reduce)');
+{const DN='<svg class="dn" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg><svg class="up" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>',RMm=matchMedia('(prefers-reduced-motion: reduce)');
  const list=pb=>{let k=pb;while(k.children.length===1&&k.firstElementChild.children.length>1)k=k.firstElementChild;return[...k.children].filter(e=>e.offsetHeight&&!e.classList.contains('pgx'))};
  const left=pb=>{const r=pb.getBoundingClientRect().bottom-4;return list(pb).filter(e=>e.getBoundingClientRect().bottom>r+2).length};
- const set=(pb,k)=>{const n=left(pb),end=n===0||pb.scrollTop+pb.clientHeight>=pb.scrollHeight-6;pb.classList.toggle('end',end);k.hidden=end;
-  const f=k.parentElement;if(f.classList.contains('pbf'))f.classList.toggle('off',end);if(!end)k.lastChild.textContent=n===1?'1 more below':n+' more below'};
+ /* at the bottom the key stays where it is and reads "Back to top": if it went away the footer would shrink, the list would grow and jump (owner, 12-14: "scroll to the end and it comes back up") */
+ /* the end is read from the scroll position alone: item boxes are only counted for the label, since a wall still tilted in 3D reports skewed boxes */
+ const set=(pb,k)=>{const end=pb.scrollTop+pb.clientHeight>=pb.scrollHeight-6,n=end?0:left(pb);if(pb.classList.contains('end')!==end)pb.classList.toggle('end',end);k.hidden=false;if(k.classList.contains('at')!==end)k.classList.toggle('at',end);
+  const f=k.parentElement;if(f.classList.contains('pbf')&&f.classList.contains('off'))f.classList.remove('off');const tx=end?'Back to top':n===1?'1 more below':n>1?n+' more below':'More below';if(k.lastChild.textContent!==tx)k.lastChild.textContent=tx};
  const cue=()=>{document.querySelectorAll('.wall .pb').forEach(pb=>{const pn=pb.closest('.pn');if(!pn)return;let k=pn.querySelector('.pbm');
   const vis=pb.offsetParent&&pb.clientHeight>40,ov=vis&&getComputedStyle(pb).overflowY!=='visible'&&pb.scrollHeight>pb.clientHeight+4&&!pb.classList.contains('pgd');
   pb.classList.toggle('ovf',!!ov);if(!ov){if(k){k.hidden=true;const f=k.parentElement;if(f.classList.contains('pbf'))f.classList.add('off')}return}
   if(!k){let f=pb.nextElementSibling;if(!f||!f.classList.contains('pf')){f=document.createElement('div');f.className='pf pbf';pb.after(f)}else{const w=document.createElement('span');w.className='pft2';w.append(...f.childNodes);f.appendChild(w)}f.classList.add('pbx');
    k=document.createElement('button');k.type='button';k.className='pbm';k.innerHTML=DN+'<span></span>';f.appendChild(k);
-   k.addEventListener('click',()=>pb.scrollBy({top:Math.max(60,pb.clientHeight*.8),behavior:RMm.matches?'auto':'smooth'}));
+   k.addEventListener('click',()=>{const bh=RMm.matches?'auto':'smooth';if(k.classList.contains('at'))pb.scrollTo({top:0,behavior:bh});else pb.scrollBy({top:Math.max(60,pb.clientHeight*.8),behavior:bh})});
    pb.addEventListener('scroll',()=>set(pb,k),{passive:true})}
   set(pb,k)})};
  addEventListener('resize',()=>setTimeout(cue,450));setInterval(cue,1200);setTimeout(cue,800)}
@@ -7068,7 +7292,9 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const slide=(els,d)=>{if(RMq.matches||!d)return;els.forEach(e=>{e.classList.remove('pgin');e.style.setProperty('--pgd',(d>0?14:-14)+'px');void e.offsetWidth;e.classList.add('pgin')})};
  /* one panel on a large screen: its list is paged inside the box it already has */
  const PS=new Map();
- const pbFit=pb=>{const pn=pb.closest('.pn');if(!pn)return;let st=PS.get(pb);if(!st){st={p:0};PS.set(pb,st)}
+ /* a panel that only scrolls keeps its scroll position through a re-fit (the trial pages below reset it) */
+ const pbFit=pb=>{const y=pb.scrollTop;pbFit0(pb);if(!pb.classList.contains('pgd')&&pb.scrollTop!==y)pb.scrollTop=y};
+ const pbFit0=pb=>{const pn=pb.closest('.pn');if(!pn)return;let st=PS.get(pb);if(!st){st={p:0};PS.set(pb,st)}
   const bx=box(pb);bx.dataset.pgbox='';bx.querySelectorAll(':scope>.pgx').forEach(e=>e.classList.remove('pgx'));pb.classList.remove('pgd');pn.classList.remove('pgfx');
   const old=pn.querySelector('.pgr');if(old){const f=old.parentElement;old.remove();if(f.classList.contains('pgf'))f.remove();else{const t=f.querySelector(':scope>.pft');if(t)t.replaceWith(...t.childNodes)}}
   st.P=null;if(pb.closest('.wall.m,#list')||!pb.clientHeight||pb.scrollHeight<=pb.clientHeight+1)return;const it=units(bx);if(it.length<2)return;
@@ -7145,9 +7371,21 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   s.c.classList.add('bdfr');Object.assign(s.c.style,{width:W+'px',height:H+'px'});ov.querySelector('.npov-fr').prepend(s.c);w.append(ov);
   const q=k=>ov.querySelector(k),o={ov,W,H,fr:q('.npov-fr'),len:2*(W+H),cs:q('.npov-cs'),fs:q('.npov-fs'),bw:q('.npov-bw'),bk:q('.npov-bk'),bs:q('.npov-bs')};
   [o.cs,o.fs,o.bs].forEach(e=>e.style.width=o.len+'px');npFold(o,[0,H],[0,H]);return o};
- const turnUp=(w,L,how)=>{const s=sheetOf(L);if(!s)return false;
-  const rest=L.filter(x=>x!==s).map(x=>{const c=place(w,x);c.classList.add('bdout');return c});
-  const o=mkOv(w,s),W=o.W,H=o.H,r=s.b.r,hand=how!=='swipe'&&!!(NHD&&NHD.ok);
+ /* owner 12-14 night: a page with one card turning to a page with two left the lower card just appearing. Nothing appears from nowhere now.
+    Every card hangs from its own bungee strap (the .pn::after band across its top), so a card turns on its top edge: the other cards of the page
+    go up over their straps with the one the hand turns, each a beat later as if the push carried them; a card of the next page that nothing here
+    covered waits folded up behind its strap until the turned card has gone over, then swings down, lands on the board and settles with two small
+    bounces. Tilted toward the ceiling light (upper left) a card's face catches more of it, so it brightens a little while it swings */
+ const ovl=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+ const cov=(b,L)=>L.reduce((s,x)=>s+ovl(b,x.b),0)/Math.max(1,b.w*b.h);
+ const hgMk=(c,h)=>{c.classList.add('bdhg');const l=document.createElement('i');l.className='bdlt';c.append(l);return{c,p:Math.round(h*4+600)}};
+ const hinge=(o,a)=>{o.c.style.transform=`perspective(${o.p}px) rotateX(${a.toFixed(2)}deg)`;o.c.style.setProperty('--lt',(Math.sin(Math.min(Math.abs(a),90)*Math.PI/180)*.13).toFixed(3))};
+ const hgUp=(o,t,a0,d)=>hinge(o,118*nsst(nseg(t,a0,a0+d)));
+ const hgDn=(o,t,a0,f,b)=>{const u=nseg(t,a0,a0+f),v=nseg(t,a0+f,a0+f+b);hinge(o,u<1?100*(1-u*u):8*Math.abs(Math.sin(v*Math.PI*2))*Math.pow(1-v,1.6))};
+ const turnUp=(w,L,how,nx)=>{const s=sheetOf(L);if(!s)return false;
+  const up=[],fo=[],rest=L.filter(x=>x!==s).map(x=>{const c=place(w,x);if(x.e.matches('.pn'))up.push(hgMk(c,x.b.h));else fo.push(c);return c});
+  const dn=(nx?snapPg(w,nx):[]).filter(x=>x.e.matches('.pn')&&cov(x.b,L)<.5).map(x=>{x.e.classList.add('pgfh');const o=hgMk(place(w,x),x.b.h);o.e=x.e;hinge(o,100);return o});
+  const o=mkOv(w,s),W=o.W,H=o.H,r=s.b.r,hand=!!(NHD&&NHD.ok);
   const S=Math.max(13,Math.min(30,Math.min(innerWidth,innerHeight*1.25)/48)),k=S/32,gx=hand?Math.max(W*.6,W-7*S):W*.7;
   /* the lifted edge: still while the fingers pinch, a short peel, the push, then it flies up over the cord on its own */
   const lift=t=>t<.23?0:t<.3?.8*S*nsst((t-.23)/.07):t<.5?nmix(.8*S,11.8*S,nsst((t-.3)/.2)):nmix(11.8*S,H*2.08,Math.pow((t-.5)/.5,1.4));
@@ -7159,16 +7397,23 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   /* the hand starts and ends fully below the screen, whatever the card's size */
   const below=(t,f)=>Math.max(0,innerHeight+8-(r.top+tip(t)[1]-NHF[f][4]*k)),e0=hand?below(0,0):0,e1=hand?below(1,NHF.length-1):0,t0=hand?0:.23;
   brun(hand?1450:1000,tt=>{const t=t0+(1-t0)*tt;npFold(o,[gx,H],Pt(t));o.ov.style.opacity=t<.86?1:(1-nseg(t,.86,1)).toFixed(3);
+   up.forEach((q,i)=>hgUp(q,t,.34+.05*i,.26));dn.forEach((q,i)=>hgDn(q,t,.5+.06*i,.17,.27));
+   /* the Incoming strip that only the first page carries on a short phone fades while the turned card passes over it, so the card under it is not bared early */
+   fo.forEach(c=>c.style.opacity=(1-nseg(t,.42,.62)).toFixed(3));
    if(!hand)return;const p=tip(t),e=e0*(1-nsst(t/.12))+e1*nsst(nseg(t,.76,1));npHandShow(t,r.left+p[0]+e*.45,r.top+p[1]+e,k)},
-   ()=>{o.ov.remove();rest.forEach(c=>c.remove());npHandHide()});return true};
+   ()=>{o.ov.remove();rest.forEach(c=>c.remove());dn.forEach(q=>{q.c.remove();q.e.classList.remove('pgfh')});npHandHide()});return true};
+ /* going back, the earlier card comes down over the cord; a card of the page being left that the earlier page does not cover goes up over its strap,
+    and an earlier card that nothing covered swings down on its strap instead of sliding in after the turn */
  const turnDn=(w,L,now)=>{const N=snapPg(w,now),s=sheetOf(N);if(!s)return false;
   const base=L.map(x=>place(w,x)),live=now.map(q=>q.e);live.forEach(e=>e.classList.add('pgfh'));
+  const up=L.map((x,i)=>({x,c:base[i]})).filter(q=>q.x.e.matches('.pn')&&cov(q.x.b,N)<.5).map(q=>hgMk(q.c,q.x.b.h));
+  const dn=N.filter(x=>x!==s&&x.e.matches('.pn')&&cov(x.b,L)<.5).map(x=>{const q=hgMk(place(w,x),x.b.h);q.e=x.e;hinge(q,100);return q}),dE=dn.map(q=>q.e);
   const o=mkOv(w,s),W=o.W,H=o.H,gx=W*.7,G=[gx,H];o.ov.style.opacity=0;
-  brun(820,t=>{const u=1-(1-t)*(1-t);npFold(o,G,[nmix(gx-W*.06,gx,u),nmix(-H*1.08,H,u)]);o.ov.style.opacity=nseg(t,0,.16).toFixed(3)},
-   ()=>{o.ov.remove();base.forEach(c=>c.remove());live.forEach(e=>e.classList.remove('pgfh'));slide(N.filter(x=>x!==s).map(x=>x.e),-1)});return true};
+  brun(dn.length?980:820,t=>{const u=1-(1-t)*(1-t);npFold(o,G,[nmix(gx-W*.06,gx,u),nmix(-H*1.08,H,u)]);o.ov.style.opacity=nseg(t,0,.16).toFixed(3);up.forEach((q,i)=>hgUp(q,t,.04+.06*i,.36));dn.forEach((q,i)=>hgDn(q,t,.36+.06*i,.2,.32))},
+   ()=>{o.ov.remove();base.forEach(c=>c.remove());dn.forEach(q=>q.c.remove());live.forEach(e=>e.classList.remove('pgfh'));slide(N.filter(x=>x!==s&&!dE.includes(x.e)).map(x=>x.e),-1)});return true};
  const wShow=(w,st,p,d,how)=>{if(BA)BA.finish();const fl=d&&st.P&&st.P[st.p]&&flipOK(w)?snapPg(w,st.P[st.p]):null;st.p=p;const pg=st.P[p];st.U.forEach(e=>{e.classList.add('pgx');e.classList.remove('pgc','pgnf');e.querySelectorAll('[data-pgbox]>.pgx').forEach(x=>x.classList.remove('pgx'))});
   for(const q of pg){q.e.classList.remove('pgx');if(q.a!=null){hide(q.it,q.a,q.b);q.e.classList.toggle('pgc',q.cont);q.e.classList.toggle('pgnf',!q.last)}}
-  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d){if(fl&&fl.length&&typeof sPage==='function')sPage();if(!(fl&&fl.length&&(d>0?turnUp(w,fl,how):turnDn(w,fl,pg))))slide(pg.map(q=>q.e),d)}};
+  w.scrollTop=0;label(w.querySelector(':scope>.pgw'),p,st.P.length);if(d){if(fl&&fl.length&&typeof sPage==='function')sPage();if(!(fl&&fl.length&&(d>0?turnUp(w,fl,how,pg):turnDn(w,fl,pg))))slide(pg.map(q=>q.e),d)}};
 /* sheets (Plans, Method) can be paged the same way, but none is listed: a comparison table is read across its rows and the method notes are short, so both scroll */
  const OS=new Map(),OVB=[];
  const ovUnits=o=>{if(o.querySelector('.ptab')){const U=[];let g=null;o.querySelectorAll('.ptab tbody>tr').forEach(r=>{if(r.classList.contains('grp')){g=r;return}U.push(g?[g,r]:[r]);g=null});

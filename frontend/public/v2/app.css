@@ -168,6 +168,64 @@ body.home #accBtn{display:none}
 .acc.out .av{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .acc .av svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .acc:hover{border-color:var(--ink)}
+/* alerts lamp (#97): a lit pushbutton indicator, caution class. MIL-STD-411F: caution is aviation yellow, the legend is lit through an opaque black face and stays readable unlit; one light source, the cockpit ceiling at upper left */
+.top a.pbi{position:relative;isolation:isolate;display:inline-flex;align-items:stretch;min-height:40px;padding:4px;border:0;border-radius:5px;color:inherit;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(9px 2px at 50% 100%,rgba(196,204,214,.34),rgba(196,204,214,0)),radial-gradient(3px 3px at 1px 1px,rgba(205,212,222,.42),rgba(205,212,222,0)),var(--grain) 0 0/90px 90px,linear-gradient(158deg,#343a42 0%,#22272d 42%,#15181c 100%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.17),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,1px 2px 2px rgba(0,0,0,.6),3px 5px 9px rgba(0,0,0,.34);transition:transform 60ms,box-shadow 60ms}
+.top a.pbi:hover{border:0}
+.top a.pbi:active{transform:translate(.5px,1px);box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,0 1px 1px rgba(0,0,0,.6)}
+.top a.pbi:focus-visible{outline:2px solid #e9b44c;outline-offset:3px}
+.top a.pbi::after{content:'';position:absolute;inset:-12px -16px;z-index:-1;border-radius:18px;background:radial-gradient(closest-side,rgba(255,156,38,.2),rgba(255,156,38,0));opacity:0;transition:opacity .14s ease-out;pointer-events:none}
+.top .pbi .lens{position:relative;display:flex;align-items:stretch;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#15181b,#0a0c0e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 1px 1px 2px rgba(0,0,0,.85),inset -1px -1px 0 rgba(255,255,255,.06);transition:box-shadow .14s}
+.top .pbi .lens::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(161deg,rgba(255,255,255,.15) 0,rgba(255,255,255,.05) 33%,rgba(255,255,255,0) 35.5%) calc(50% + var(--gx,0px)) 0/180% 100% no-repeat;transition:background-position .25s ease-out}
+.top .pbi .lens::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cdefs%3E%3CradialGradient id='m'%3E%3Cstop offset='.2' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='k'%3E%3Crect width='40' height='30' fill='url(%23m)'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23k)' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='.75' stroke-linecap='round' stroke-dasharray='6 .9 11 .7 4 .8'%3E%3Cpath d='M21.99 14.34 L22.08 14.11 L22.07 13.86 L22.00 13.62 L21.94 13.38 L21.82 13.14 L21.56 12.98 L21.37 12.78 L21.11 12.62 L20.80 12.56 L20.49 12.48 L20.18 12.44 L19.86 12.42 L19.55 12.47 L19.24 12.54 L18.92 12.61 L18.66 12.75 L18.46 12.95 L18.24 13.13 L18.03 13.33 L17.99 13.59 L17.94 13.83 L17.94 14.07 L17.96 14.32 L18.05 14.55'/%3E%3Cpath d='M23.41 15.06 L23.56 14.64 L23.74 14.22 L23.71 13.78 L23.59 13.35 L23.48 12.91 L23.17 12.52 L22.76 12.20 L22.29 11.95 L21.85 11.64 L21.33 11.42 L20.72 11.38 L20.14 11.27 L19.53 11.31 L18.94 11.44 L18.37 11.60 L17.86 11.87 L17.42 12.20 L17.07 12.58 L16.76 12.97 L16.44 13.38 L16.34 13.84 L16.19 14.30 L16.38 14.76 L16.51 15.22'/%3E%3Cpath d='M25.03 15.08 L25.26 14.49 L25.44 13.88 L25.26 13.26 L24.89 12.70 L24.51 12.17 L24.04 11.68 L23.59 11.16 L22.91 10.78 L22.16 10.51 L21.36 10.27 L20.49 10.32 L19.64 10.20 L18.81 10.40 L18.03 10.69 L17.25 10.96 L16.59 11.40 L15.86 11.79 L15.34 12.35 L14.96 12.97 L14.64 13.62 L14.66 14.32 L14.70 14.99 L14.93 15.64 L15.08 16.31'/%3E%3Cpath d='M26.81 15.00 L26.89 14.25 L26.95 13.50 L26.83 12.74 L26.54 12.00 L25.74 11.47 L25.42 10.71 L24.65 10.18 L23.61 9.96 L22.77 9.52 L21.76 9.39 L20.75 9.25 L19.71 9.11 L18.69 9.40 L17.71 9.69 L16.71 9.98 L15.72 10.34 L15.00 10.98 L14.22 11.58 L13.62 12.31 L13.49 13.18 L12.94 13.95 L13.19 14.81 L13.00 15.66 L13.20 16.49'/%3E%3Cpath d='M27.96 16.02 L28.27 15.13 L28.54 14.20 L28.32 13.28 L28.36 12.30 L27.93 11.38 L27.00 10.68 L26.15 9.98 L25.30 9.27 L24.09 8.90 L23.03 8.30 L21.69 8.19 L20.39 7.96 L19.06 8.28 L17.70 8.35 L16.58 9.03 L15.44 9.55 L14.37 10.17 L13.21 10.78 L12.60 11.76 L11.91 12.69 L11.83 13.78 L11.51 14.81 L11.47 15.87 L11.40 16.97'/%3E%3Cpath d='M29.67 16.90 L29.87 15.64 L30.00 14.42 L30.32 13.16 L29.86 11.94 L28.86 10.91 L28.41 9.64 L27.07 8.83 L25.58 8.23 L24.08 7.69 L22.48 7.33 L20.85 6.84 L19.07 6.88 L17.43 7.53 L15.83 8.04 L14.25 8.65 L12.99 9.62 L11.52 10.48 L10.75 11.78 L10.01 13.07 L10.00 14.49 L9.53 15.88 L9.85 17.28 L10.40 18.62 L11.51 19.73'/%3E%3Cpath d='M30.60 18.02 L31.52 16.70 L31.94 15.24 L31.54 13.77 L31.27 12.35 L30.68 10.99 L29.73 9.74 L28.57 8.58 L27.25 7.47 L25.31 7.01 L23.69 6.02 L21.62 5.87 L19.55 6.02 L17.54 6.35 L15.66 7.02 L13.62 7.48 L12.04 8.60 L10.48 9.74 L9.72 11.32 L9.06 12.85 L8.31 14.38 L8.13 16.02 L8.09 17.69 L9.22 19.15 L10.02 20.63'/%3E%3Cpath d='M31.96 18.44 L33.11 16.97 L33.37 15.27 L33.46 13.59 L32.89 11.96 L32.28 10.35 L30.93 9.00 L29.69 7.59 L28.05 6.38 L25.90 5.71 L23.69 5.23 L21.43 4.80 L19.08 5.11 L16.77 5.43 L14.53 6.07 L12.54 7.10 L10.70 8.29 L9.19 9.75 L8.14 11.42 L6.73 13.03 L6.91 14.99 L6.43 16.86 L7.09 18.69 L7.43 20.60 L8.84 22.17'/%3E%3Cpath d='M34.81 16.62 L35.36 15.05 L35.52 13.42 L34.43 11.93 L33.93 10.42 L33.20 8.92 L31.99 7.60 L30.23 6.65 L28.90 5.31 L26.66 4.96 L24.73 4.20 L22.57 3.83 L20.33 3.75 L18.14 4.37 L15.80 4.28 L13.62 4.94 L12.03 6.40 L9.82 7.12 L8.45 8.63 L7.36 10.23 L6.15 11.77 L5.06 13.43 L5.01 15.29 L4.58 17.11 L5.23 18.90'/%3E%3Cpath d='M36.05 17.76 L36.19 15.85 L37.23 13.97 L36.43 12.09 L36.16 10.14 L34.37 8.64 L33.09 7.00 L31.30 5.64 L29.55 4.14 L26.98 3.51 L24.35 3.24 L21.79 2.80 L19.11 2.65 L16.50 3.36 L13.87 3.90 L11.58 5.10 L9.06 6.07 L7.35 7.82 L5.83 9.64 L4.60 11.57 L3.27 13.55 L3.79 15.81 L3.46 17.94 L3.89 20.07 L4.24 22.28'/%3E%3Cpath d='M36.33 21.02 L37.59 19.04 L38.47 16.94 L38.91 14.77 L38.11 12.63 L37.25 10.60 L36.72 8.44 L34.49 6.95 L33.17 4.94 L30.76 3.64 L27.87 2.99 L25.16 2.18 L22.27 1.55 L19.23 2.06 L16.17 2.07 L13.18 2.76 L10.69 4.31 L8.04 5.58 L5.92 7.39 L3.96 9.33 L2.45 11.52 L1.69 13.94 L1.19 16.40 L1.54 18.87 L2.10 21.29'/%3E%3Cpath d='M2 20.0 Q20 22.2 38 19.4'/%3E%3Cpath d='M2 21.6 Q20 23.8 38 21.0'/%3E%3Cpath d='M2 23.2 Q20 25.4 38 22.6'/%3E%3Cpath d='M2 24.8 Q20 27.0 38 24.2'/%3E%3Cpath d='M2 26.4 Q20 28.6 38 25.8'/%3E%3C/g%3E%3C/svg%3E") 60% 84%/34px 26px no-repeat,radial-gradient(34% 46% at 60% 76%,rgba(255,255,255,.035),rgba(255,255,255,0)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='.45' stroke-linecap='round'%3E%3Cpath d='M50.9 28.0l-0.0 8.9' stroke-opacity='0.108'/%3E%3Cpath d='M90.9 14.6l0.7 3.7' stroke-opacity='0.097'/%3E%3Cpath d='M91.3 24.5l0.2 8.4' stroke-opacity='0.080'/%3E%3Cpath d='M69.8 8.4l-0.3 3.2' stroke-opacity='0.082'/%3E%3Cpath d='M107.5 29.1l0.8 6.8' stroke-opacity='0.072'/%3E%3Cpath d='M61.8 25.7l-0.7 5.6' stroke-opacity='0.091'/%3E%3Cpath d='M103.6 25.9l1.5 6.8' stroke-opacity='0.050'/%3E%3Cpath d='M65.8 3q3 12 1.5 24' stroke-opacity='.045'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 40px no-repeat}
+.top .pbi .sg{position:relative;display:flex;align-items:center;justify-content:center;padding:0 10px;font:700 12px/1 'B612',var(--ui);letter-spacing:.1em;color:#a69e8c}
+.top .pbi .ct{min-width:30px;padding:0 7px;border-left:2px solid #040506;box-shadow:-1px 0 0 rgba(255,255,255,.05);font:700 13px/1 'B612 Mono',var(--num);letter-spacing:0}
+.top .pbi .sg::before{content:'';position:absolute;inset:0;background:radial-gradient(56% 80% at 32% 54%,rgba(255,150,30,.3),rgba(255,150,30,0) 72%),radial-gradient(56% 80% at 70% 50%,rgba(255,150,30,.26),rgba(255,150,30,0) 72%);opacity:0;transition:opacity .14s ease-out}
+.top .pbi .ct::before{background:radial-gradient(70% 80% at 50% 52%,rgba(255,150,30,.32),rgba(255,150,30,0) 74%)}
+.top .pbi .sg b{position:relative;font-weight:inherit;transition:color .14s ease-out,text-shadow .14s ease-out}
+.top .pbi.m1 .lg::before,.top .pbi.c1 .ct::before{opacity:1;transition-duration:.06s}
+.top .pbi.m1 .lg b,.top .pbi.c1 .ct b{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42);transition-duration:.06s;transition-timing-function:ease-in}
+.top a.pbi.m1::after{opacity:1;transition-duration:.06s}
+.top .pbi.m1 .lens{box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 1px 1px 2px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,170,60,.12)}
+@keyframes pbiB{0%,100%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}14%,52%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}70%{color:#b39a6c;text-shadow:0 0 3px rgba(255,140,20,.3)}}
+@keyframes pbiG{0%,100%{opacity:0}14%,52%{opacity:1}70%{opacity:.14}}
+.top .pbi.fl .lg b{animation:pbiB 340ms linear var(--fd,0ms) 7}
+.top .pbi.fl .lg::before,.top a.pbi.fl::after{animation:pbiG 340ms linear var(--fd,0ms) 7}
+@keyframes pbiZ{0.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}4.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}5.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}8.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}9.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}13.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}14.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.15)}17.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.15)}18.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}24.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}25.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}30.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}31.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}35.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}36.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.24)}39.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.24)}40.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}51.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}52.0%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}57.6%{color:#a69e8c;text-shadow:0 0 0 rgba(255,140,20,0)}58.0%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}63.6%{color:#fff2cc;text-shadow:0 0 1px #fff,0 0 6px rgba(255,190,80,.95),0 0 16px rgba(255,140,0,.6)}64.0%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.30)}69.6%{color:#c4a466;text-shadow:0 0 3px rgba(255,150,30,0.30)}70.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}85.6%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}86.0%{color:#ffbf45;text-shadow:0 0 1px #ffe3a6,0 0 5px rgba(255,166,40,.85),0 0 12px rgba(255,128,0,.42)}}
+@keyframes pbiZG{0.0%{opacity:1.30}4.6%{opacity:1.30}5.0%{opacity:0.00}8.6%{opacity:0.00}9.0%{opacity:1.00}13.6%{opacity:1.00}14.0%{opacity:0.25}17.6%{opacity:0.25}18.0%{opacity:1.30}24.6%{opacity:1.30}25.0%{opacity:0.00}30.6%{opacity:0.00}31.0%{opacity:1.00}35.6%{opacity:1.00}36.0%{opacity:0.40}39.6%{opacity:0.40}40.0%{opacity:1.00}51.6%{opacity:1.00}52.0%{opacity:0.00}57.6%{opacity:0.00}58.0%{opacity:1.30}63.6%{opacity:1.30}64.0%{opacity:0.50}69.6%{opacity:0.50}70.0%{opacity:1.00}85.6%{opacity:1.00}86.0%{opacity:1.00}}
+.top .pbi.zz .sg b{animation:pbiZ 480ms linear var(--zd,0ms) 1}
+.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:pbiZG 480ms linear var(--zd,0ms) 1}
+.top .cw{position:absolute;top:calc(100% + 6px);right:max(4vw,16px,env(safe-area-inset-right,0px));z-index:21;width:min(440px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:5px;border-radius:6px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,var(--grain) 0 0/90px 90px,linear-gradient(158deg,#30363e 0%,#1f2329 44%,#14171b 100%);
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.15),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,2px 4px 6px rgba(0,0,0,.5),6px 14px 28px rgba(0,0,0,.45);transform-origin:100% 0;animation:cwIn .22s cubic-bezier(.2,.7,.3,1)}
+.top .cw[hidden]{display:none}
+@keyframes cwIn{from{opacity:0;transform:translateY(-6px) scaleY(.92)}to{opacity:1;transform:none}}
+.top .cw.out{animation:cwOut .24s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}
+@keyframes cwOut{to{opacity:0;transform:translateY(-6px) scaleY(.92)}}
+.top .cw .cwg{position:relative;overflow:hidden;padding:9px 12px 10px;border-radius:3px;color:#f2e4c4;background:linear-gradient(161deg,rgba(255,255,255,.075) 0,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 40%),radial-gradient(130% 50% at 78% 125%,rgba(255,255,255,0) 58%,rgba(255,255,255,.03) 61%,rgba(255,255,255,0) 66%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,rgba(255,255,255,0) 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,rgba(0,0,0,0) 1px 3px),#07090b;box-shadow:inset 0 0 0 1px #000,inset 1px 1px 3px rgba(0,0,0,.9),inset -1px -1px 0 rgba(255,255,255,.05)}
+.top .cw .cw1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font:700 12px/1.25 'B612 Mono',var(--num);letter-spacing:.06em;color:#ffb83a;text-shadow:0 0 6px rgba(255,150,30,.35)}
+.top .cw .cw1 .cwt{padding:1px 5px;border:1px solid rgba(255,184,58,.7);border-radius:2px}
+.top .cw .cw3 .cwz{margin-left:auto;white-space:nowrap;color:#e9ddc3;font-weight:700}
+.top .cw .cw2{margin:6px 0 0;font:400 15px/1.35 'B612',var(--ui);color:#f6e8c8;overflow-wrap:anywhere}
+.top .cw .cw3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:3px 0 0;font:400 13px/1.3 'B612',var(--ui);color:#c3b597}
+@keyframes cwB{0%,100%{opacity:.18}14%,52%{opacity:1}70%{opacity:.28}}
+.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm{animation:cwB 340ms linear var(--fd,0ms) 7}
+.top .cw .cwr{display:flex;align-items:center;gap:6px}.cw .cwr .cws{flex:1}
+.top .cw .cwq{min-width:40px;text-align:center;font:700 13px/1 'B612 Mono',var(--num);color:#e2d7bf}
+.top .cw .cwk{display:flex;align-items:center;justify-content:center;min-width:80px;min-height:40px;padding:0 12px;border:0;border-radius:3px;font:700 12px/1 'B612',var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef1f4;cursor:pointer;
+ background:radial-gradient(60% 46% at 50% 44%,rgba(255,255,255,.07),rgba(255,255,255,0)),linear-gradient(#41474f,#2c3138 60%,#262a30);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.35),0 0 0 1px #07090b,0 2px 2px rgba(0,0,0,.55)}
+.top .cw .cwk:hover{background:radial-gradient(60% 46% at 50% 44%,rgba(255,255,255,.1),rgba(255,255,255,0)),linear-gradient(#484f58,#30353c 60%,#2a2e34)}
+.top .cw .cwk:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px #07090b,0 1px 1px rgba(0,0,0,.55)}
+.top .cw .cwk:focus-visible{outline:2px solid #e9b44c;outline-offset:2px}
+.top .cw .cwk.cwa{min-width:44px;padding:0}.cw .cwk.cwa svg{width:16px;height:16px}.cw .cwk[disabled]{opacity:.4;cursor:default;transform:none}.cw .cwk.cwy{color:#ffd27a}
+/* alerts lamp in the cabin bar (owner 12-14 night: the PC bar had no Alerts). Only for a signed-in person; hidden on the home page and the access tablet */
+.top{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top a.pbi{text-decoration:none}
+.top a.pbi[hidden],body.home .top a.pbi,body.v-access .top a.pbi{display:none}
+.top .cw{right:max(20px,env(safe-area-inset-right,0px))}
+body.home .top .cw,body.v-access .top .cw{display:none}
+@media (prefers-reduced-motion:reduce){.top .pbi .sg b,.top .pbi .sg::before,.top a.pbi::after,.top .pbi .lens::before{transition:none!important}.top .pbi.fl .lg b,.top .pbi.fl .lg::before,.top a.pbi.fl::after,.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm,.top .cw,.top .pbi.zz .sg b,.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:none!important}}
 .acc:focus-visible{outline:2px solid #e9b44c;outline-offset:2px}
 
 /* cabin menu: a strip of hardware keys; the current key sits pressed in, its lamp lit */
@@ -572,6 +630,7 @@ body.reading .hud{display:none!important}
 .pbm svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pbm:hover{text-decoration:underline;text-underline-offset:3px}.pbm:focus-visible{outline:2px solid #e9b44c;outline-offset:2px;border-radius:3px}
 .pbm[hidden],.pf.pbf.off{display:none}
+.pbm .up{display:none}.pbm.at .dn{display:none}.pbm.at .up{display:block}
 .pf{padding:8px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
 .pf a{color:var(--dim)}
 /* board: notices pinned to a perforated panel, with reports running across the top */
@@ -834,7 +893,7 @@ body.reading .hud{display:none!important}
 /* the total sits on the left of a strip kept clear for the stamp, the way a cashier stamps beside the amount and not over the lines */
 .pdrt{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:8px 168px 10px 0;border-top:1.5px solid #1d1f23}
 .pdrt>span{font-size:12.5px;line-height:1.35;color:#4a4d55;white-space:nowrap}
-.pdrt b{font:600 24px/1.15 var(--num);letter-spacing:-.01em;white-space:nowrap}
+.pdrt b{font:600 24px/1.3 var(--num);letter-spacing:-.01em;white-space:nowrap}
 /* the stamp stays on the paper: tilted 6 degrees, its corners stay inside the strip and only brush the rule above */
 .stmp{position:absolute;right:10px;bottom:9px;width:150px;height:84px;pointer-events:none;transform:rotate(-6deg);will-change:transform,opacity;mix-blend-mode:multiply}
 .stmp svg{display:block;width:100%;height:100%}
@@ -852,9 +911,13 @@ body.reading .hud{display:none!important}
 @media (max-width:520px){.pdrt{padding-right:132px}.pdrt b{font-size:21px}.stmp{width:120px;height:67px;right:7px;bottom:8px}}
 @media (prefers-reduced-motion:reduce){.stmp.go,.rcp.hit{animation:none}}
 .aset .arow{min-height:52px}
-.arow small.ok{color:var(--ease)}.arow small.no{color:var(--worse)}
+.arow small.ok{color:var(--ease)}
+/* a consent switch: the state and its date on the first line, what it covers on the second (one line each, so the date never strands a word) */
+.arow small .mks{display:block}.arow small.no{color:var(--worse)}
 .arow small a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .arow>.anick{display:flex;align-items:center;gap:8px;flex:none}
+/* the consent line ("Email and Push on since 14 Dec 2026") runs under the title and the Choose key, full width, instead of breaking in the narrow column beside the key */
+.arow.amk{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center}.arow.amk>span{display:contents}.arow.amk>span>b{grid-column:1;grid-row:1}.arow.amk>span>small{grid-column:1/-1;grid-row:2;margin-top:-6px}.arow.amk>button{grid-column:2;grid-row:1}
 .anick input{width:172px;height:36px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:rgba(0,0,0,.45);color:var(--ink);font:16px var(--ui);box-shadow:inset 0 2px 4px rgba(0,0,0,.55)}
 .anick input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 0 0 3px rgba(233,238,245,.14)}
 .anick input[aria-invalid=true]{border-color:var(--worse)}
@@ -1622,6 +1685,55 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .bdcl.bdout{animation:bdOut .26s ease-in forwards}
 @keyframes bdOut{to{opacity:0}}
 .pgfh{visibility:hidden!important}
+/* a new report on the wire (#145). Board: the Incoming strip interrupts like a priority message on an LED sign (amber, three blinks, then it
+   reads out); the verified report slides in at the top of the brief, a rubber stamp lands on it and a highlighter wash fades off it; the Live lamp
+   runs amber for a while. Rail: a message-waiting lamp on the key of a wall that changed, as on a desk phone. Shelf: the phone's island expands with
+   the update, the lock-screen notice drops in, the laptop's notice slides in from the right */
+.tkw{position:relative}
+.tkf{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;visibility:hidden;pointer-events:none}
+.tkf>span{display:inline-flex;align-items:center;gap:14px;padding-left:6px}
+.tkr.int .tk{visibility:hidden}
+.tkr.int .tkf{visibility:visible}
+.tkr.int .tkf>span{animation:tkfB .5s steps(1,end) 0s 3,tkfS var(--tkd,.01s) linear 1.7s forwards}
+@keyframes tkfB{50%{opacity:0}}
+@keyframes tkfS{to{transform:translateX(calc(-1 * var(--tko,0px)))}}
+.board.hw .tkr.int .tkf{color:#ffc768;text-shadow:0 0 6px rgba(255,166,50,.8)}
+.board.hw .tkr.int .tkf b{color:#ffe2a6;font-weight:900}
+.board.hw .tkr.int .tkf .num{color:#ffd58a;font:inherit}
+.board.hw .tkr.int>b .led2.on{background:#ffcf6e;box-shadow:0 0 8px 2px rgba(255,170,50,.8);animation:tkfB .5s steps(1,end) 0s 6}
+.board.hw .tk>span.tki.new{color:#ffd896;text-shadow:0 0 5px rgba(255,170,60,.6)}
+.board.hw .tk>span.tki.new b{color:#ffe7bd}
+.lamp.hot .dot{background:#ffb547;box-shadow:0 0 7px rgba(255,170,60,.9)}
+.lamp.hot .dot.live::after{border-color:#ffb547;animation-duration:1.2s}
+.key .led.nw{background:#ffbe55;box-shadow:0 0 6px 1px rgba(255,170,60,.85);animation:ledNw 1.2s steps(1,end) infinite}
+@keyframes ledNw{50%{background:rgba(255,190,85,.2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}}
+.it.fresh{position:relative;isolation:isolate}
+.it.fresh::before{content:"";position:absolute;inset:3px -6px;z-index:-1;border-radius:4px;background:linear-gradient(100deg,rgba(255,205,90,.34),rgba(255,214,110,.26) 70%,rgba(255,214,110,.12));opacity:0;pointer-events:none}
+.it.fresh.lit::before{animation:frWash 9s ease-out forwards}
+@keyframes frWash{0%,18%{opacity:1}100%{opacity:0}}
+.it.fresh.arr{overflow:hidden;animation:frIn .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes frIn{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0;transform:translateY(-10px)}55%{opacity:1}to{max-height:260px;opacity:1}}
+/* on the paged phone board a page is planned from the cards' heights, so there the new entry drops in without growing (a growing one is re-planned every frame) */
+.wall.pgd .it.fresh.arr{overflow:visible;animation-name:frInP}
+@keyframes frInP{from{opacity:0;transform:translateY(-10px)}55%{opacity:1}to{opacity:1;transform:none}}
+/* the stamp: a self-inking rubber stamp in blue ink, pressed a little crooked, the ink thin in places where the rubber did not meet the card */
+.it .vstp{display:inline-block;margin-left:auto;padding:4px 8px 3px;border:2px solid currentColor;border-radius:3px;color:#2a4a9e;font:800 12px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;transform:rotate(-7deg);opacity:.86;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -3.4 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='90' height='36' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/90px 36px;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='36'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -3.4 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='90' height='36' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/90px 36px}
+.it.fresh.arr .vstp{animation:vsIn .32s cubic-bezier(.3,1.5,.5,1) .52s backwards}
+@keyframes vsIn{from{opacity:0;transform:scale(1.9) rotate(-15deg)}60%{opacity:.95}to{opacity:.86;transform:rotate(-7deg)}}
+.dix.nw{animation:dixNw .85s cubic-bezier(.2,.8,.2,1)}
+@keyframes dixNw{0%{transform:scale(.42,.34);opacity:0}40%{transform:scale(1.05,1.12);opacity:1}70%{transform:scale(.985,.97)}100%{transform:none;opacity:1}}
+.lnt.nw{animation:lntIn .6s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes lntIn{from{opacity:0;transform:translateY(-45%) scale(.94)}to{opacity:1;transform:none}}
+.dnt.nw{animation:dntIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dntIn{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
+.dwg .dt.nw{animation:dtIn .6s ease-out both}
+@keyframes dtIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tkr.int .tkf>span,.board.hw .tkr.int>b .led2.on,.key .led.nw,.it.fresh.arr,.it.fresh.arr .vstp,.dix.nw,.lnt.nw,.dnt.nw,.dwg .dt.nw{animation:none!important}.it.fresh.lit::before{animation:none;opacity:.6}}
+/* a card turning on its strap (#146): hinged on its top edge, its back never shows, and a light layer brightens its face as it tilts toward the ceiling light */
+.bdcl.bdhg{transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.bdcl .bdlt{position:absolute;inset:0;z-index:4;border-radius:inherit;background:linear-gradient(158deg,#fff,rgba(255,255,255,.55) 60%,rgba(255,255,255,.3));opacity:var(--lt,0);pointer-events:none}
 @keyframes pgIn{from{opacity:.25;transform:translateY(var(--pgd,14px))}}
 /* a footer that holds text and the page keys: the text takes what is left and wraps; when a link cannot shrink that far, the keys drop to their own line on the right */
 .pgfx>.pf{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px}
@@ -2162,7 +2274,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
- .ibact{display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:start}.ibact>.ibuse{grid-column:1/-1}}
+ .ibact>.ibuse{flex-basis:100%}}
 /* CREW DOCUMENTS: the terms, privacy, refund and deletion texts open as a ring-bound Flight Data File over the cabin, so a link in the signup
    form or the footer never leaves the page (NASA jsc2011e058668, STS-135 FDF review: a white book bound at its top edge with metal rings and
    coloured side tabs; 9802879, STS-62: a crew member lifts a page by its bottom edge and flips it up over the rings). Light from the top left */
@@ -2683,6 +2795,7 @@ body.fdon #ckb{visibility:hidden}
  .top{gap:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .top>.r{gap:8px}
  .top .status{display:none}
+ .top a.pbi{padding:3px;min-height:36px}.top .pbi .sg{padding:0 6px;font-size:10.5px;letter-spacing:.06em}.top .pbi .ct{min-width:24px;padding:0 5px}.top .cw{right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 2px)}.top .cw .cwk{min-width:72px}
  .hnav [data-out]{display:none}
  #suBtn{padding:0 12px}
  .clock{display:none}
@@ -3025,6 +3138,8 @@ body.fdon #ckb{visibility:hidden}
 @media(max-width:899.98px){
  #toast{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:column-reverse}
  body:has(#sndPop:not([hidden])) #toast{top:auto;bottom:calc(var(--tabh,72px) + 14px + env(safe-area-inset-bottom,0px));flex-direction:column}
+ /* the alert message line hangs from the top bar; while it is down, notes come up from the bottom so the two never cover each other */
+ body.cwon #toast{top:auto;bottom:calc(var(--tabh,72px) + 14px + env(safe-area-inset-bottom,0px));flex-direction:column}
  .ti{transform:translateY(-12px)}
  .ti.out{transform:translateY(-8px)}
  #share{padding:10px}

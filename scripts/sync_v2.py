@@ -84,6 +84,8 @@ def main() -> None:
     js = must_sub(r"`url\(tex/paper-", "`url(/v2/tex/paper-", js, 4, "알림함 출력지·문서 바인더 구김·손때")
     # 창문 화면 아래로 보이는 콘솔 앞면 그림 (frontend/public/v2/tex/cons-face.webp, 2026-12-14 신혁님 요청: 스크롤바 대신 입체감 있는 그림)
     js = must_sub(r"'tex/cons-face\.webp'", "'/v2/tex/cons-face.webp'", js, 1, "콘솔 앞면 그림")
+    # 위 막대 알림 표시등을 누르면 네온관이 켜지듯 지지직하는 소리 (frontend/public/v2/tex/snd/lamp-strike.mp3, 2026-12-14 로그인했을 때만 보이는 ALERTS 표시등)
+    js = must_sub(r"'tex/snd/lamp-strike\.mp3'", "'/v2/tex/snd/lamp-strike.mp3'", js, 1, "알림 표시등 소리")
     if "tex/" in js.replace("/v2/tex/", ""):
         sys.exit("[sync_v2] 스크립트에 처리하지 않은 tex/ 경로가 남아 있습니다.")
     # 캐빈 밖 페이지(이슈·나라·설정·알림함·약관): 시안은 옆의 pages.html, 운영 미리보기는 /v2/pages.html

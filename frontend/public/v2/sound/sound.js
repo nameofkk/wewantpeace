@@ -515,6 +515,19 @@
     if (S.on && S.bed && S.mach && !D.hidden) eng.startMach(); else eng.stopMach();
     if (S.on && S.tones && !D.hidden) eng.startTones(); else eng.stopTones();
   }
+  // building the air, machinery and tone buffers takes about 150 ms of script. On the first gesture they start a moment later,
+  // one layer per idle moment, so the click that woke the sound (usually a camera move) is not held up (owner 12-14: no lag on screen changes)
+  var soft = 0;
+  function syncLayersSoon() {
+    var id = ++soft, ric = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 40); };
+    var steps = [
+      function () { if (S.on && S.bed && !D.hidden) { eng.startBed(); eng.setRoom(room); } },
+      function () { if (S.on && S.bed && S.mach && !D.hidden) eng.startMach(); },
+      function () { if (S.on && S.tones && !D.hidden) eng.startTones(); }];
+    // the page may say it is busy (a camera move in the cabin): wait for it to be still, so the build never lands mid-move
+    var next = function () { if (id !== soft || !eng) return; if (W.WWPBusy && W.WWPBusy()) { setTimeout(function () { ric(next); }, 250); return; } var f = steps.shift(); if (!f) { syncLayers(); return; } f(); ric(next); };
+    setTimeout(function () { ric(next); }, 700);
+  }
   var Player = {
     createEngine: createEngine,
     state: S,
@@ -560,7 +573,7 @@
       primed = true;
       try { var b = e.ctx.createBuffer(1, 1, e.ctx.sampleRate), src = e.ctx.createBufferSource(); src.buffer = b; src.connect(e.ctx.destination); src.start(0); } catch (x) { }
     }
-    var go = function () { applyVol(1.5); fadeIn(); syncLayers(); };
+    var go = function () { applyVol(1.5); fadeIn(); syncLayersSoon(); };
     if (e.ctx.state !== 'running') { var r = e.ctx.resume(); if (r && r.then) r.then(go, function () { }); } else if (!faded) go();
   }
   // the first time the background starts on a visit it comes up slowly (owner 12-14: sound right on entry startles people):
