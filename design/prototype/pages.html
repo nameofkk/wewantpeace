@@ -1009,7 +1009,7 @@ addEventListener('pointermove',e=>{document.documentElement.style.setProperty('-
 /* paging: leaves cut at the gaps between lines, turned by lifting the bottom edge (the top corners are taped) */
 const PG={on:false,k:0,n:1,L:[],T:0,hc:0,rh:[],show:null,anim:null,mode:'flow',touched:[],ci:0,cix:[],cg:[]};
 const RH=24,RM=matchMedia('(prefers-reduced-motion: reduce)');
-const KEEP='h1,h2,h3,h4,tr,figure,img,svg,canvas,video,button,input,select,textarea,summary,label,hr,.lmap,[data-og],.b,.lbl,.stamp,.sev,.pc,.keep';
+const KEEP='h1,h2,h3,h4,tr,figure,img,svg,canvas,video,button,input,select,textarea,summary,label,hr,.lmap,[data-og],.b,.lbl,.stamp,.sev,.pc,.keep,.facts';
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,u)=>a+(b-a)*u,seg=(t,a,b)=>cl((t-a)/(b-a));
 const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,oc=x=>1-Math.pow(1-x,3),ic=x=>x*x*x;
 const live=()=>{const a=$('#pg .sh');return a&&a.parentElement.classList.contains('stk')?a:null};
@@ -1027,10 +1027,13 @@ const scan=(nodes,y0,hc)=>{const out=[],heads=[],rg=document.createRange();
   const r=n.getBoundingClientRect();if(!r.height)return;
   const t=r.top-y0,b=r.bottom-y0,h=r.height;
   if(/^H[1-4]$/.test(n.tagName))heads.push([t,b]);
-  if(h<=hc*.9&&(n.matches(KEEP)||d.startsWith('inline')||(n.tagName==='LI'&&h<160)||(h<hc*.45&&boxy(cs)))){out.push([t,b]);return}
+  if(h<=hc*.9&&(n.matches(KEEP)||d.startsWith('inline')||(n.tagName==='LI'&&h<Math.max(160,hc*.42))||(h<hc*.45&&boxy(cs)))){out.push([t,b]);return}
   walk(n)};
  const walk=el=>{for(const c of el.childNodes)visit(c)};
  for(const n of nodes)visit(n);return{out,heads}};
+/* even pages: once the count is known, cut again with the shortest page that keeps that count, so no page is two lines on an empty sheet */
+const cutBal=(out,heads,s0,T,cap0,capN)=>{const L=cutLeaves(out,heads,s0,T,cap0,capN),n=L.length;if(n<2)return L;const ok=R=>R.length===n&&(R.every(([a,b])=>b-a>2)||L.some(([a,b])=>b-a<=2));
+ let lo=0,hi=Math.min(cap0,capN)*.45,best=L;for(let i=0;i<12;i++){const d=(lo+hi)/2,R=cutLeaves(out,heads,s0,T,cap0-d,capN-d);if(ok(R)){best=R;lo=d}else hi=d}return best};
 const cutLeaves=(out,heads,s0,T,cap0,capN)=>{out=out.slice().sort((a,b)=>a[0]-b[0]);const iv=[];
  for(const a of out){const l=iv[iv.length-1];if(l&&a[0]<l[1]-.5){if(a[1]>l[1])l[1]=a[1]}else iv.push([a[0],a[1]])}
  if(!iv.length)return[[s0,Math.max(s0+1,T)]];
@@ -1113,13 +1116,13 @@ const paginate=mode=>{stopAnim();const all=document.querySelectorAll('#pg .sh');
  const cTop=cg?cg.C.getBoundingClientRect().top-y0:0;
  if(cg&&cTop<hc*.6){
   const G=cg.cols.map(c=>{const r=c.getBoundingClientRect(),sc=scan([c],y0,hc);return{top:r.top-y0,bottom:r.bottom-y0,out:sc.out,heads:sc.heads,stick:c.matches('.toc')&&r.height<=hc-RH&&r.bottom-y0<=hc}});
-  const R=G.map(g=>g.stick?null:cutLeaves(g.out,g.heads,g.top,g.bottom,hc-g.top,hc-RH));
+  const R=G.map(g=>g.stick?null:cutBal(g.out,g.heads,g.top,g.bottom,hc-g.top,hc-RH));
   const n=Math.max(1,...R.filter(Boolean).map(r=>r.length));
   L=[...Array(n)].map((_,k)=>({cols:G.map((g,j)=>g.stick?[g.top,g.bottom]:(R[j][k]||null))}));
   main=G.reduce((m,g,j)=>!g.stick&&(g.bottom-g.top)>(G[m].stick?-1:G[m].bottom-G[m].top)?j:m,0);
   PG.mode='cols';PG.ci=cg.ci;PG.cix=cg.cix;PG.cg=G.map(g=>({top:g.top,bottom:g.bottom}));PG.mainCol=main;PG.arts=[...cg.cols[main].querySelectorAll('.art[id]')].map(el=>{const r=el.getBoundingClientRect();return['#'+el.id.replace('-','/'),r.top-y0,r.bottom-y0]});
   rh=runHeads(headsIn(cg.cols[main],y0),L.map(l=>l.cols[main]?l.cols[main][0]:null))}
- else{const sc=scan([...flow.childNodes],y0,hc);L=cutLeaves(sc.out,sc.heads,0,T,hc,hc-RH);PG.arts=null;PG.mode='flow';rh=runHeads(headsIn(flow,y0),L.map(l=>l[0]))}
+ else{const sc=scan([...flow.childNodes],y0,hc);L=cutBal(sc.out,sc.heads,0,T,hc,hc-RH);PG.arts=null;PG.mode='flow';rh=runHeads(headsIn(flow,y0),L.map(l=>l[0]))}
  PG.L=L;PG.n=L.length;PG.T=T;PG.hc=hc;PG.rh=rh;PG.rf={};PG.on=true;a.style.setProperty('--hc',hc+'px');
  if(PG.mode==='cols'){const g=groupOf(a);[...g.pre,...g.cols].forEach(touch)}
  if(PG.n<2&&PG.mode==='cols'){const need=Math.max(...PG.cg.map(g=>g.bottom));if(need<=hc){unpage();return}}
