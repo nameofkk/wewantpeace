@@ -594,7 +594,7 @@ body.reading .hud{display:none!important}
 .guard .cover{position:absolute;inset:-5px -6px;border-radius:9px;border:1px solid rgba(233,238,245,.35);background:repeating-linear-gradient(135deg,rgba(233,238,245,.34) 0 5px,rgba(4,7,12,.72) 5px 10px);box-shadow:0 4px 8px rgba(0,0,0,.6);transform-origin:50% 0}
 .knob{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(rgba(233,238,245,.42),rgba(233,238,245,.14),rgba(233,238,245,.42),rgba(233,238,245,.14),rgba(233,238,245,.42)),#141a22;box-shadow:inset 0 0 0 5px #0a0e14,inset 0 0 0 6px rgba(233,238,245,.16),0 3px 6px rgba(0,0,0,.6)}
 .knob::after{content:"";position:absolute;left:50%;top:8px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:var(--ink);transform-origin:50% 14px;transform:rotate(var(--kr,-120deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.kscale{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--faint)}
+.kscale{display:flex;flex:none;align-items:center;gap:10px;font-size:12.5px;color:var(--faint)}
 .kscale b{color:var(--ink);font-weight:500}
 .tmsl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:30px;margin:2px 0 8px}
 .tmsl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:4px;border-radius:2px;background:rgba(0,0,0,.6);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(233,238,245,.08)}
@@ -891,7 +891,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .pway>div{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid var(--line)}
 .pway>div[hidden]{display:none}
 .pway p{margin:0;flex:1 1 280px;font-size:14px;color:var(--dim);line-height:1.45}
-.pway b{color:var(--ink);font-weight:500}
+.pway b{color:var(--ink);font-weight:500;white-space:nowrap}
 .pway .btn{flex:none}
 .notes b{color:var(--ink);font-weight:500}
 .mth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
@@ -2066,8 +2066,9 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .frs{list-style:none;margin:10px 0 0;padding:0}
 .frs li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
 .frs li.old{opacity:.5}
-.frs small{display:block;color:var(--faint);font-size:12px}
+.frs small{display:block;color:var(--faint);font-size:12px;white-space:nowrap}
 .frs .num{color:var(--dim);font-size:12.5px;white-space:nowrap;text-align:right}
+.frs .num small{font-family:var(--ui);letter-spacing:0}
 .tmsl.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tmsl.t3::before{left:16.667%;right:16.667%}
 .tmsl.t3 .th{width:33.333%}
@@ -2075,7 +2076,8 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 @container pn (max-width:420px){.tmsl.t3 .lbl-l{display:none}.tmsl.t3 .lbl-s{display:inline}}
 .sw.col{display:block}
 .sw.col .tmsl{margin:4px 0 2px}
-.tmsh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.tmsh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.tmsh>span{flex:1 1 13em}.tmsh>.tbtn{margin-left:auto}
 .row3 .rad{font-size:11.5px;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .row3.end{opacity:.55}
 .row3 small .tlink{min-height:0;font-size:12.5px;margin-left:4px}
@@ -3283,7 +3285,7 @@ const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU
 const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="true"></span>${t}`};
 /* P21 source freshness: the last new report and the count in 24 h; a source quiet for over 6 hours turns grey */
 const agoM=m=>m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;
-const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>360?' class="old"':''}><span>${esc(n)}<small>${c.toLocaleString('en-US')} reports in 24 h</small></span><span class="num">Last new report ${agoM(m)}</span></li>`).join('')};
+const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>360?' class="old"':''}><span>${esc(n)}<small>${c.toLocaleString('en-US')} reports in 24 h</small></span><span class="num"><small>Last new report</small>${agoM(m)}</span></li>`).join('')};
 {const a=API();if(a&&a.pricing&&a.pricing.freshness)a.pricing.freshness().then(r=>{const d=r&&(r.data||r);if(!d||!Array.isArray(d.items))return;const g=Date.parse(d.generated_at)||Date.now();drawFrs(d.items.map(x=>[x.label||x.source||x.name||'',Math.max(0,Math.round((g-Date.parse(x.last_at||x.last_new_at||x.latest))/6e4))||0,+(x.count_24h||x.count||0)]))}).catch(()=>{});
  else if(!a)drawFrs([['News feeds',3,1840],['Telegram channels',1,912],['GDELT Project',12,2210],['ReliefWeb',37,64],['USGS earthquakes',9,41],['NASA FIRMS fires',118,3020],['Travel advisories',290,6],['UCDP',1080,0]])}
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account

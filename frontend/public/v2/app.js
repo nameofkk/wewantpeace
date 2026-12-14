@@ -531,7 +531,7 @@ const authStart=m=>{if(m==='account'&&!AU.user&&AU.step!=='gone')m='login';if(AU
 const busy=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="spin" aria-hidden="true"></span>${t}`};
 /* P21 source freshness: the last new report and the count in 24 h; a source quiet for over 6 hours turns grey */
 const agoM=m=>m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`;
-const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>360?' class="old"':''}><span>${esc(n)}<small>${c.toLocaleString('en-US')} reports in 24 h</small></span><span class="num">Last new report ${agoM(m)}</span></li>`).join('')};
+const drawFrs=L=>{const u=$('#frs');if(u)u.innerHTML=L.map(([n,m,c])=>`<li${m>360?' class="old"':''}><span>${esc(n)}<small>${c.toLocaleString('en-US')} reports in 24 h</small></span><span class="num"><small>Last new report</small>${agoM(m)}</span></li>`).join('')};
 {const a=API();if(a&&a.pricing&&a.pricing.freshness)a.pricing.freshness().then(r=>{const d=r&&(r.data||r);if(!d||!Array.isArray(d.items))return;const g=Date.parse(d.generated_at)||Date.now();drawFrs(d.items.map(x=>[x.label||x.source||x.name||'',Math.max(0,Math.round((g-Date.parse(x.last_at||x.last_new_at||x.latest))/6e4))||0,+(x.count_24h||x.count||0)]))}).catch(()=>{});
  else if(!a)drawFrs([['News feeds',3,1840],['Telegram channels',1,912],['GDELT Project',12,2210],['ReliefWeb',37,64],['USGS earthquakes',9,41],['NASA FIRMS fires',118,3020],['Travel advisories',290,6],['UCDP',1080,0]])}
 /* account: who you are, your plan, where alerts live, the legal pages, and deleting the account
