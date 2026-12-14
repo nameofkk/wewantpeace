@@ -2195,7 +2195,7 @@ const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$
 const setView=k=>{if(k!=='window'&&view==='window'){wz=wzT=1;drawZ()}view=k;VIEWS.forEach(v=>document.body.classList.remove('v-'+v));document.body.classList.add('v-'+k);markKeys();for(const n in objs)objs[n].element.classList.toggle('on',n===(k==='access'?under:k));if(k==='board')$$('.key .bdg').forEach(b=>b.remove())};
 const showAccess=()=>{if(view==='access')tabShow(true)};
 const arrive=()=>{if(view==='access')focusAuth();if(pendingTour&&view==='window'){pendingTour=false;setTimeout(()=>{if(mode==='cabin')coGo(0)},450)}coPlace()};
-const toHome=was=>{unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
+const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();closePaper();endTour();mode='home';document.body.className='home';closeCard();act=-1;onScroll();measure();const P=homePose(homeTarget(innerWidth,innerHeight));if(was==='cabin')run([{...P,dur:.3,e:EZ.io}],()=>{if(mode==='home')cabin.visible=false});else{cabin.visible=false;snap(P)}};
 const route=()=>{let h=location.hash.slice(1)||'home';
  if(paperOn&&!['list','plans','method'].includes(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
  if(h==='plans'||h==='method'){if(mode)return;h='home'}
@@ -2220,7 +2220,7 @@ const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeig
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
 let baseH='',ovS=[];const OVH=['plans','method','signup','login'];
-const noteH=()=>{const h=location.hash.slice(1);if(OVH.includes(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h;ovS=[]}};addEventListener('hashchange',noteH);noteH();
+const noteH=()=>{const h=location.hash.slice(1);if(OVH.includes(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
 addEventListener('hashchange',route);
