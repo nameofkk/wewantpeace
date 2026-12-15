@@ -74,6 +74,12 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 /* owner 12-14 night ("cut the home page lag to 0.1 s"): on the home page the walls are not drawn but keep the layout they had in the
    intro, so stepping into the cabin does not lay out and page-fit all three walls again in the middle of the camera move */
 @supports (content-visibility:hidden){body:not(.cabin) #css3d{display:block;content-visibility:hidden}}
+/* entering from the home page (owner 12-15: "come in slowly, from outside to inside, settle in place, then the tablet"): the cabin's own
+   controls wait until the camera has settled in the seat and then come up (body.entering); while the eye is still outside the glass the
+   cabin's 3D panels are not drawn at all (body.ent1) */
+body.entering .top,body.entering .rail,body.entering .tabs,body.entering .hud,body.entering .tkx,body.entering #labels,body.entering #wLab{opacity:0!important;pointer-events:none!important}
+body.ent1 #css3d{opacity:0}
+@supports (content-visibility:hidden){body.ent1 #css3d{content-visibility:hidden}}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
 #flat{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #flat .wall{pointer-events:auto}
