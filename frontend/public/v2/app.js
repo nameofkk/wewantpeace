@@ -1899,6 +1899,18 @@ addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&AU.user&&!(perfo
 /* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
 let LGX=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||LGX)return;LGX=requestAnimationFrame(()=>{LGX=0;const l=document.querySelector('#alLamp .lens');if(!l||!l.offsetWidth)return;const r=l.getBoundingClientRect();l.style.setProperty('--gx',Math.max(-14,Math.min(14,(e.clientX-(r.left+r.width/2))/24)).toFixed(1)+'px')})},{passive:true});
 HK.lamp=()=>{if(!AU.user){IB.L=null;drawLamp();return}if(IB.L)drawLamp();else ibLoad().then(drawLamp)};window.__lamp=()=>drawLamp();window.__lampNew=lampNew;HK.lampNew=lampNew;HK.drawCw=drawCw;
+/* live site: a new alert lights the lamp when the server's inbox shows it. A push message to this tab (frontend/lib/fcm.ts sends 'wwp:push') reads the inbox
+   again; the server writes the alert just after it sends the push, so it reads at 2.5 s and once more at 10 s. Without push an open tab reads it every minute,
+   as the old site's alert bell did, and again when you come back to the tab. Only an unread alert newer than everything listed lights the lamp.
+   A failed read keeps the list that was there, and an alert you just opened stays read while the server catches up */
+let IBPK=null,IBPKt=0,IBPKw=0;
+HK.inboxPoke=()=>{if(!SITE||!AU.user||!IB.L)return Promise.resolve(false);if(IBPK)return IBPK;const L0=IB.L,m0=L0.reduce((m,n)=>Math.max(m,+n.id||0),0),rd=new Set(L0.filter(n=>n.r).map(n=>n.id));IBPKt=Date.now();
+ IBPK=ibLoad().then(()=>{if(IB.err){IB.L=L0;IB.err='';return false}IB.L.forEach(n=>{if(rd.has(n.id))n.r=true});const nw=IB.L.some(n=>!n.r&&+n.id>m0);
+  if(nw&&IB.on&&!IB.busy){IB.busy=true;IB.pg=0;ibDraw();ibFeed();if(RM)IB.busy=false}
+  if(nw&&HK.lampNew)HK.lampNew();else drawLamp();return nw}).finally(()=>{IBPK=null});return IBPK};
+addEventListener('wwp:push',()=>{clearTimeout(IBPKw);IBPKw=setTimeout(()=>HK.inboxPoke().then(n=>{if(!n)IBPKw=setTimeout(HK.inboxPoke,7500)}),2500)});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-IBPKt>55e3)HK.inboxPoke()},6e4);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-IBPKt>3e4)HK.inboxPoke()});
 /* on the live site the console counts only alerts the server really sent today (the inbox, UTC day) and hides a count it does not know.
    "You opened yesterday's alert" shows only when the inbox holds a read alert from yesterday */
 HK.sentUI=()=>{if(!SITE)return;const d0=new Date();d0.setUTCHours(0,0,0,0);const t0=+d0,L=AU.user&&IB.L?IB.L.filter(x=>x.k!=='n'&&!x.loc):null,n=L?L.filter(x=>x.t>=t0).length:null,lim=ALIM();
@@ -3298,9 +3310,9 @@ const shelfFx=()=>{NEWS.sh=0;keyNw('shelf',false);const e=nwE(),re=k=>{k.classLi
  $$('.dnt').forEach(d=>{const b=d.querySelector('b'),p=d.querySelector('.dnb');if(b)b.textContent=`${e.place}: verified by ${e.n} outlets`;if(p)p.textContent=`${nwH(e)}.`;d.classList.add('in');re(d)});
  $$('.dwg .dt').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector(':scope>span .num'),u=d.querySelector('small:last-child');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(u)u.innerHTML='Updated <span class="num">now</span>';re(d)})};
 const alertFx=()=>{const e=nwE();if(!AU.user||!fol.some(c=>pCC(c)===e.cc))return;
- /* on the live site the alert is the server's to send: read the inbox again a little later and light the lamp only for an alert that really came in.
+ /* on the live site the alert is the server's to send: read the inbox again a little later (HK.inboxPoke) and light the lamp only for an alert that really came in.
     Nothing is added to the inbox here and the day's count is not raised by hand */
- if(!e.demo){const u0=lampU();clearTimeout(NEWS.at);NEWS.at=setTimeout(()=>ibLoad().then(()=>{if(IB.on){ibDraw();ibFeed()}if(lampU()>u0&&HK.lampNew)HK.lampNew();else drawLamp()}),20000);return}
+ if(!e.demo){clearTimeout(NEWS.at);NEWS.at=setTimeout(()=>HK.inboxPoke&&HK.inboxPoke(),20000);return}
  const w=WE.indexOf(e),go=()=>{IB.L=(IB.L||[]).filter(n=>!n.loc);const L=IB.L;
  L.unshift({id:Math.max(413,...L.map(n=>+n.id||0))+1,k:'v',i:-1,w,loc:1,t:CAPms,r:0,s:{place:e.place,region:e.area,h:nwH(e),n:e.n,why:'This report is simulated for the design preview.',outlets:[]}});
  if(IB.on){ibDraw();ibFeed()}HK.lampNew&&HK.lampNew();HK.sent=(HK.sent||1)+1;const sn=$('#sentN');if(sn){sn.textContent=sn.textContent.replace(/^\d+/,HK.sent);sn.classList.remove('tick');void sn.offsetWidth;sn.classList.add('tick')}};
