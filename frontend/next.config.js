@@ -4,9 +4,16 @@ const withPWA = require("next-pwa")({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
+  // 주의(12-15 확인): 지금 sw.js 는 등록되지 않는다. next-pwa 5.6 은 pages 라우터(main.js)에만 자동 등록을 넣고,
+  // 이 앱은 app 라우터다. 손으로 등록해도 /_next/app-build-manifest.json(404) 때문에 설치가 실패하고,
+  // 같은 범위(/)에 푸시 알림용 firebase-messaging-sw.js 가 있어서 등록하면 푸시가 끊긴다. 그래서 아래 오프라인 화면은 아직 안 뜬다.
   fallbacks: {
-    document: "/offline.html",
+    // 첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜진 빌드는 새 디자인 오프라인 화면 (지시문 5-1). 꺼지면 옛 화면
+    document: process.env.NEXT_PUBLIC_V2_HOME === "1" ? "/v2/offline.html" : "/offline.html",
   },
+  // 서비스 워커가 설치될 때 public 폴더 전부를 미리 받는다(next-pwa 기본). 새 디자인의 그림·소리(약 9MB)와 시안 미리보기는
+  // 끊겼을 때 쓸 일이 없어서 뺀다. 위의 등록을 고치면 방문자마다 뒤에서 받는 양이 13.7MB 에서 4.6MB 로 준다 (첫 항목은 기본값)
+  publicExcludes: ["!noprecache/**/*", "!v2/tex/**/*", "!v2/sound/**/*", "!v2/pages.html"],
   runtimeCaching: [
     {
       urlPattern: /^https:\/\/basemaps\.cartocdn\.com\/.*/i,
