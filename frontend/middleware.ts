@@ -14,6 +14,9 @@ import type { NextRequest } from "next/server";
 
 const KOREAN_BOT_RE = /Yeti|NaverBot|Daumoa/i;
 
+// 은퇴한 옛 화면 주소 → 캐빈 창 (첫 화면 전환 스위치가 켜졌을 때만). 다른 PR 들이 맨 위 import 줄을 고치고 있어 겹치지 않게 여기 둔다
+import { retiredTarget } from "./lib/v2-retired";
+
 const GLOBAL_BOT_RE =
   /Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|Twitterbot|facebookexternalhit|kakaotalk-scrap|line-poker|Discordbot|Applebot|PetalBot|Bytespider|ChatGPT-User|OAI-SearchBot|PerplexityBot|CopilotBot/i;
 
@@ -94,9 +97,6 @@ ${m.body}
 </body>
 </html>`;
 }
-
-// 은퇴한 옛 화면 주소 → 캐빈 창 (첫 화면 전환 스위치가 켜졌을 때만). 다른 PR 들이 맨 위 import 줄을 고치고 있어 겹치지 않게 여기 둔다
-import { retiredTarget } from "./lib/v2-retired";
 
 const APEX_HOST = "wewantpeace.live";
 
