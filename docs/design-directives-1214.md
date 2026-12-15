@@ -517,3 +517,19 @@ PR #42 사전(`WWPL10N.add`)에 넣을 영어 원문입니다.
   - 장 나누기에서 이 칸은 절대 둘로 쪼개지지 않습니다. PC에서는 주소 줄과 버튼을 옆으로 놓아 낮게, 휴대폰에서는 라벨과 값을 한 줄에 놓아 짧게.
 - 캐빈 안 바인더(약관 묶음)의 같은 종이에도 주소 아래에 같은 버튼과 제목 줄을 넣었습니다.
 - 주소는 hello@wewantpeace.live 만 씁니다(개인 메일 주소는 넣지 않음).
+
+## 15. 12-15: 주간 브리핑 화면 4건 (다른 세션 요청, PR #48 이식용)
+
+1. #brief 나라 고르기: 실제 목록은 20곳이라 칩 20개를 늘어놓으면 폭 412px 미만 휴대폰에서 카드가 넘칩니다.
+   - 메일 "받는 사람" 칸처럼 한 칸으로 바꿨습니다. 고른 나라는 칸 안의 검은 태그(× 로 빼기), 그 뒤에 "+ Add" 목록.
+   - 목록은 지역별(Europe, Middle East, Africa, Asia, Americas)로 묶고, 이미 고른 나라는 목록에서 빠집니다.
+   - 최대 3곳. 3곳을 고르면 "+ Add" 가 사라지고 제목 옆 "3 of 3" 으로 알 수 있습니다. 빼면 다시 나타납니다.
+   - 0곳으로 보내면 "Pick at least one country." 를 제목 줄("Countries 0 of 3") 오른쪽에 빨간 글씨로. 줄을 새로 만들지 않아 칸이 밀리지 않습니다.
+   - 칸 높이는 예전 칩 줄과 거의 같아서(60 → 65px) 375×667 짧은 휴대폰에서도 한 화면에 다 들어갑니다.
+   - 키보드: 추가하면 다음 추가 칸으로, 3곳이 차면 마지막 × 로, × 로 빼면 추가 칸으로 초점이 갑니다. ×에는 "Remove Ukraine" 같은 읽기 이름.
+2. 동의 체크: 처음엔 비어 있습니다(EU 규정: 미리 체크 금지). 안 누르고 보내면 "Tick the box to continue." 오류. 이메일·나라·동의 오류는 한꺼번에 보여 주고 첫 오류 칸으로 초점.
+   - 오류 세 개가 한꺼번에 떠도 짧은 휴대폰(360×740, 375×667)에서 카드가 한 화면에 들어가게: 이메일 오류를 한 줄로 줄임("Enter an email like name@example.com."), 오류 글씨 13px, 휴대폰에서 오류가 있을 때만 칸 사이 간격 6px.
+   - 각 오류는 해당 칸에 aria-invalid + aria-describedby 로 묶었습니다(emErr, ccErr, okErr).
+3. #brief-ok: "확인 링크는 한 번만" 은 사실이 아니라 "Confirmation links work for 7 days. Sign up again and we’ll send a new one." 으로. 성공 쪽지의 Language 줄은 뺐습니다.
+4. #unsub 잘못된 링크: 새 상태 "This link doesn't work / It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account." 와 Account settings 링크 (쪽지 코드 NWS/OFF/VOID).
+- 검사 도구(check/run.js)에 이 상태들도 넣었습니다: brief!full(3곳), brief!submit(오류 전부), brief-ok!empty, unsub!empty.
