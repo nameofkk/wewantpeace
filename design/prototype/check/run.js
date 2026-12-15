@@ -32,7 +32,7 @@ const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
 const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,pages').split(',');
-const PAGES = (process.env.PAGES || ',issue,issue/7,issue/x,country/UA,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief-ok,brief-off,unsub,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
+const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
@@ -297,8 +297,16 @@ fs.mkdirSync(OUT, { recursive: true });
       await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
       for (const r of PAGES) {
         // 'page@plan' opens the page on that plan (the page's preview state), then goes back to Free
-        const [hh, pl] = r.split('@');
-        await p.evaluate(([h, pl]) => { window.__pg.set({ plan: pl || 'free' }); if (location.hash.slice(1) !== h) location.hash = h }, [hh, pl]); await p.waitForTimeout(600);
+        // 'page!state' also opens a preview state: empty/error/loading data, 'full' (3 countries picked), 'submit' (empty form, no countries, sent: every error shows; on a country page the weekly brief box)
+        const [r0, stt] = r.split('!'), [hh, pl] = r0.split('@');
+        await p.evaluate(([h, pl]) => { window.__pg.set({ plan: pl || 'free', data: 'ok' }); if (location.hash.slice(1) !== h) location.hash = h }, [hh, pl]); await p.waitForTimeout(600);
+        if (stt) {
+          await p.evaluate(st => {
+            if (['empty', 'error', 'loading'].includes(st)) window.__pg.set({ data: st });
+            else if (st === 'full') window.__pg.ui({ bcc: ['UA', 'RU', 'IL'] });
+            else if (st === 'submit') { window.__pg.ui({ bcc: [] }); const f = document.querySelector('#pg form[data-form]'); if (f) f.requestSubmit() }
+          }, stt); await p.waitForTimeout(400);
+        }
         const n = await p.evaluate(() => { const i = window.__pg.leaves(); return i.on ? i.n : 1 });
         for (let k = 0; k < n; k++) {
           if (n > 1) { await p.evaluate(k => window.__pg.go(k), k); await p.waitForTimeout(250) }
@@ -308,7 +316,7 @@ fs.mkdirSync(OUT, { recursive: true });
           const vs = await p.evaluate(() => { const o = document.documentElement.scrollHeight - innerHeight; return o > 2 ? [{ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + o + 'px' }] : [] });
           rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(lc, vs);
           rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
-          if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_').replace('@', '-')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
+          if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_').replace('@', '-').replace('!', '~')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
         }
       }
     }

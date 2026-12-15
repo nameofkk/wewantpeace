@@ -449,3 +449,107 @@ PR #42 사전(`WWPL10N.add`)에 넣을 영어 원문입니다.
 - 운영 선반·공유 (12-14 밤, PR #48): "What the widget shows", "Place", "The first place you follow, and its outlet count", "Pop-ups", "Verified alerts beside it, up to 5 a day on Free", "Share this story", "Share your invite link", "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.", "Friends who join with this link count toward your free month of Pro.", "Link to share", "Done", "X opens in a new tab with the link. Nothing is posted until you post it there." (X 자리에 Reddit, Telegram)
 
 (주의: "Simulate a new report" 와 "Simulated in this preview" 두 줄은 시안 전용입니다. 운영 화면에는 넣지 않습니다. 이식 지시문 1장 참고)
+
+---
+
+## 12. 12-15 새벽: Most verified 움직임, 전환 렉, 인트로 소리
+
+신혁님 지시(12-15 00:27~): "most verified 아직도 혼자 위아래로", "모든 전환 효과에서 렉, 내 컴 문제인가", "유리 가가린 글자 나올 때부터 서서히 페이드인해서 캐빈으로 들어가는 시점에 정상 소리", "start with sound 빼", "구석에 음소거 버튼".
+
+### Most verified 칸
+- 원인: 보드 칸의 "아래에 더 있음" 표시와 장 나누기 판단이 지구 화면의 반짝임(마우스를 따라 움직이던 빛)과 같은 박자로 다시 계산되며, 칸 높이가 1~2px 바뀌는 크기(1280×840, 1366×800, 1536×830 등)에서 장 나누기가 켜졌다 꺼졌다 했습니다.
+- 고친 것: 반짝임은 벽 위치만 보고 계산하고 카메라가 움직이는 동안은 멈춤. 장 나누기 판단은 벽 크기·항목 수·글자 수·글꼴 상태가 바뀔 때만 다시 함. 표시 문구·숨김은 값이 실제로 바뀔 때만 씀.
+- 확인: PC 5가지 폭 × 높이 720~860 (40가지 크기)에서 저절로 움직임 0건.
+
+### 전환 렉
+- 이 컨테이너에는 그래픽 카드가 없어 화면 그리기 자체가 느립니다. 그래서 "그리기를 끈 상태"로 페이지 자체의 일(스크립트·배치·칠하기)을 따로 재고, 그리기 때문에 생기는 부분은 원인별로 줄였습니다.
+- 인트로 글자 → 캐빈 → 지구, 홈 → 캐빈, 캐빈 → 홈: 페이지 자체의 일은 모든 장면이 17ms(초당 60장)로 매끄러움.
+- 인트로 글자 중 멈칫(60~66ms × 3번): 4096px 지구 사진 3장을 그래픽 카드에 넘기며 위아래를 뒤집는 일이 화면을 멈췄음. 사진을 화면 밖 일꾼이 먼저 풀고 뒤집게(createImageBitmap) 바꿔 18~31ms로 줄어 멈칫이 없어짐 (Safari·옛 Firefox는 예전 방식 유지).
+- 재질 준비(셰이더 컴파일): 그래픽 드라이버를 기다리던 자리(재질 하나에 60~300ms, 윈도에서 특히 김)를, 브라우저가 지원하면(KHR_parallel_shader_compile, 데스크톱 크롬·엣지·파이어폭스) 뒤에서 만들게 두고 다 된 뒤에 이어 받음. 이 컨테이너의 크롬은 이 기능이 없어 흉내 내어 확인함 (26개가 뒤에서 만들어지고 오류 0).
+- 카메라가 움직이는 동안만 3D 층을 1픽셀당 최대 1.4배로 그리고, 멈춘 뒤 0.15초에 원래 선명도로 돌아감. 선명한 화면(2배)에서 움직이는 장면의 그릴 픽셀이 절반 가까이 줄어듦. 벽 글자는 HTML이라 늘 선명함. 1.4배 이하 화면은 그대로.
+- 신문 장 넘김: 넘기는 종이 복사본에 따로 층을 줘서 매 장면마다 다시 칠하지 않게 함. 이 컨테이너에선 화면 합성(소프트웨어)이 대부분이라 숫자 차이는 작았고, 페이지 자체 스크립트는 장면당 약 8ms.
+- "내 컴 문제인가": 일부는 컴퓨터 사양(그래픽 성능·화면 해상도)에 따라 다르지만, 위 멈칫들은 페이지 쪽 원인이라 고쳤습니다.
+
+### 인트로 소리와 음소거 버튼
+- 가운데 "Start with sound" 단추는 뺐습니다.
+- 소리를 막지 않는 브라우저: 첫 글자가 나올 때부터 서서히 커져서 캐빈 창으로 넓어지는 순간 정상 크기.
+- 소리를 막는 브라우저(크롬 기본 설정 등): 브라우저 규칙상 누르기 전에는 소리를 낼 수 없습니다. 왼쪽 아래 음소거 버튼이 X 표시로 보이고, 누르면 그때부터 캐빈 들어가는 순간까지 서서히 커집니다. Skip·키보드도 같은 효과.
+- 버튼은 실제로 소리가 나는지를 보여 줍니다(물결 = 켜짐, X = 꺼짐). 누르면 보이는 대로 동작합니다(켜짐이면 끄기, 꺼짐이면 켜기).
+- 버그 하나 고침: 버튼을 누르는 순간 단추 공용 클릭음이 먼저 소리를 깨워서, 처음 누를 때 오히려 꺼지던 문제. 공용 클릭음이 이 버튼은 건너뛰고, 버튼은 엔진 상태가 아니라 보이는 표시대로 동작하게 함.
+- 확인: 막는 브라우저 + 클릭, 막지 않는 브라우저 + 두 번 클릭, Skip, 휴대폰 탭 모두 기대대로. 12가지 크기에서 Skip·글자와 겹침 0.
+
+### 언어 스레드에 넘길 새 영어 문구
+- 음소거 버튼: "Sound off. Turn sound on", "Sound on. Turn sound off"
+
+## 13. 12-15 새벽: 홈에서 캐빈으로 천천히 들어오기
+
+신혁님 지시(12-15 01시~): "홈페이지에서 엔터더캐빈으로 캐빈 들어갈 때도 뚝뚝 끊겨서 들어가짐", "확 갑자기 들어가는 거 말고 천천히 밖에서 안으로 들어와지는 연출", "sign up 같은 거 눌러서 캐빈 안으로 들어와질 때도 똑같음", "천천히 들어와서 딱 제자리 들어와서 태블릿 들게".
+
+### 끊겨 보이던 원인
+- 홈 화면의 카메라는 캐빈 뒷벽(바깥쪽) 뒤에 있습니다. 예전 0.32초 이동은 시작부터 캐빈을 켜 둔 채 출발해서, 처음 0.15초 동안 화면이 뒷벽 바깥면(거의 검은 회색)으로 덮였습니다. 이게 "뚝" 하고 끊기는 느낌의 정체.
+- 이동 중간에 선반 벽이 켜지며 한 장면이 50ms 걸리던 것, 도착 0.8초 뒤 명판 글자를 다시 그리던 것(48ms + 큰 그림 4장 올리기)도 함께 끊김을 만들었습니다.
+
+### 새 입장 연출 (약 2.8초)
+1. 0.95초: 캐빈을 숨긴 채 카메라가 지구 쪽으로 미끄러져 창 바깥 유리 바로 앞까지 갑니다. 지구가 가운데로 오며 커집니다.
+2. 1.85초: 그 자리에서 캐빈이 켜지고, 카메라가 창을 지나 안쪽 제자리로 천천히 물러납니다. 창틀이 화면 가장자리에서 밀려 들어오고, 끝은 부드럽게 멈춥니다.
+3. 제자리에 멈춘 뒤 위 메뉴·왼쪽 버튼·티커가 차례로 떠오르고 화면 켜지는 작은 소리.
+- Enter the cabin, 로고, Board·Console 같은 벽, 이야기·나라 링크, 신문(#list) 모두 같은 길로 들어옵니다. 벽으로 가는 경우는 제자리에 선 뒤 그 벽으로 0.6초 이동.
+- Sign up·Log in: 제자리에 완전히 멈춘 뒤에 태블릿을 손에 듭니다.
+- 움직임 줄이기 설정을 켠 사람은 전체가 약 1초로 짧아집니다.
+
+### 태블릿 첫 등장 멈춤 (1.5초 → 사라짐)
+- 원인: 태블릿 든 손(3D 피부·소매·패치·셰이더)을 처음 누르는 순간 만들어서, 태블릿이 뜨는 그 순간 화면이 1.5초 멈췄습니다 (이 컨테이너 기준).
+- 고친 것: 홈에 들어오고 3초 뒤부터, 화면이 쉬는 틈에 몇 ms씩 70여 번에 나눠 미리 만듭니다. Sign up·Log in 위에 마우스를 올리거나 입장이 이미 태블릿으로 향하면 서둘러 만듭니다. 휴대폰(손이 안 나오는 화면)은 만들지 않습니다.
+- 확인: 그래픽 카드가 빠른 경우를 흉내 낸 측정에서 홈 도착 약 3초 뒤 준비 완료, 태블릿 등장 순간 가장 긴 장면 0.1초 수준. 홈에 들어오자마자 0.5초 만에 Log in을 눌러도 멈춤 없음. 손 모양은 예전과 같음(같은 난수 순서).
+
+### 캐빈에서 홈으로 나가기
+- 인트로처럼 캐빈 마지막 장면을 겹쳐 0.6초 동안 서서히 사라지게 하고, 그 아래에서 카메라가 홈 자리로 1.25초 물러납니다. 검게 끊기는 장면 없음.
+- 위 메뉴가 먼저, 홈 글자는 지구가 글자 자리에서 비켜난 뒤 떠오르게 0.25초 늦췄습니다.
+
+## 14. 12-15: 계정 삭제 종이에 메일 주소와 보내기 버튼 (다른 세션 요청, PR #48 이식용)
+
+- 문제: /account-deletion 종이의 "방법 2. 이메일로 삭제 요청" 본문이 "아래 주소로 보내 주세요"라고 하는데 주소와 버튼이 없었습니다. 구글 플레이가 요구하는 공개 페이지라 꼭 있어야 합니다. 옛 사이트에는 버튼이 있습니다.
+- 고친 것 (pages.html): 본문 바로 아래에 채워 쓴 전달 쪽지 모양 칸.
+  - 받는 곳: hello@wewantpeace.live (크게, 바로 옆에 "주소 복사")
+  - 제목: 계정 삭제 요청 (위원트피스) / Account deletion request (WeWantPeace)
+  - 보내는 곳: 가입할 때 쓴 이메일 주소
+  - 검은 버튼 "삭제 요청 메일 보내기": 메일 앱이 열리며 받는 곳·제목이 채워집니다(mailto). 메일 앱이 없는 기기에서도 주소가 글자로 보이고 복사됩니다.
+  - 장 나누기에서 이 칸은 절대 둘로 쪼개지지 않습니다. PC에서는 주소 줄과 버튼을 옆으로 놓아 낮게, 휴대폰에서는 라벨과 값을 한 줄에 놓아 짧게.
+- 캐빈 안 바인더(약관 묶음)의 같은 종이에도 주소 아래에 같은 버튼과 제목 줄을 넣었습니다.
+- 주소는 hello@wewantpeace.live 만 씁니다(개인 메일 주소는 넣지 않음).
+
+## 15. 12-15: 주간 브리핑 화면 4건 (다른 세션 요청, PR #48 이식용)
+
+1. #brief 나라 고르기: 실제 목록은 20곳이라 칩 20개를 늘어놓으면 폭 412px 미만 휴대폰에서 카드가 넘칩니다.
+   - 메일 "받는 사람" 칸처럼 한 칸으로 바꿨습니다. 고른 나라는 칸 안의 검은 태그(× 로 빼기), 그 뒤에 "+ Add" 목록.
+   - 목록은 지역별(Europe, Middle East, Africa, Asia, Americas)로 묶고, 이미 고른 나라는 목록에서 빠집니다.
+   - 최대 3곳. 3곳을 고르면 "+ Add" 가 사라지고 제목 옆 "3 of 3" 으로 알 수 있습니다. 빼면 다시 나타납니다.
+   - 0곳으로 보내면 "Pick at least one country." 를 제목 줄("Countries 0 of 3") 오른쪽에 빨간 글씨로. 줄을 새로 만들지 않아 칸이 밀리지 않습니다.
+   - 칸 높이는 예전 칩 줄과 거의 같아서(60 → 65px) 375×667 짧은 휴대폰에서도 한 화면에 다 들어갑니다.
+   - 키보드: 추가하면 다음 추가 칸으로, 3곳이 차면 마지막 × 로, × 로 빼면 추가 칸으로 초점이 갑니다. ×에는 "Remove Ukraine" 같은 읽기 이름.
+2. 동의 체크: 처음엔 비어 있습니다(EU 규정: 미리 체크 금지). 안 누르고 보내면 "Tick the box to continue." 오류. 이메일·나라·동의 오류는 한꺼번에 보여 주고 첫 오류 칸으로 초점.
+   - 오류 세 개가 한꺼번에 떠도 짧은 휴대폰(360×740, 375×667)에서 카드가 한 화면에 들어가게: 이메일 오류를 한 줄로 줄임("Enter an email like name@example.com."), 오류 글씨 13px, 휴대폰에서 오류가 있을 때만 칸 사이 간격 6px.
+   - 각 오류는 해당 칸에 aria-invalid + aria-describedby 로 묶었습니다(emErr, ccErr, okErr).
+3. #brief-ok: "확인 링크는 한 번만" 은 사실이 아니라 "Confirmation links work for 7 days. Sign up again and we’ll send a new one." 으로. 성공 쪽지의 Language 줄은 뺐습니다.
+4. #unsub 잘못된 링크: 새 상태 "This link doesn't work / It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account." 와 Account settings 링크 (쪽지 코드 NWS/OFF/VOID).
+- 검사 도구(check/run.js)에 이 상태들도 넣었습니다: brief!full(3곳), brief!submit(오류 전부), brief-ok!empty, unsub!empty.
+
+## 16. 12-15: 이슈 상세·나라·주간 리포트를 서버에 있는 것만으로 (다른 세션 요청, PR #48 11509e8·abbc90c)
+
+시안(표본 모드)이 운영 모드와 같은 내용을 보여 주게 맞췄습니다. 서버에 없는 것은 시안에서도 뺐습니다.
+
+1. 이슈 상세 "Why it matters / AI summary"(문장별 출처 AI 요약) 칸을 뺐습니다. 서버에 없음(D10과 같은 이유).
+2. Cross-checks(Pro): "Satellite fire, within 100 km and 24 h (NASA FIRMS)" 한 줄만. 값은 "None" 또는 "2 detections, nearest 14 km" 꼴(표본 값). 야간 조명·Copernicus 줄은 뺐습니다(수집 안 함). 잠금 문구는 "Pro checks each story against satellite fire detection near the place."
+   - Industry impact(Business) 표본 값을 서버 단어(High·Medium·Low)로, 설명을 "From trade data for the countries involved"로.
+   - 값이 길면("2 detections, nearest 14 km") 이름을 좁게 짜부라뜨리지 않고 값이 이름 아래 오른쪽으로 내려갑니다(.sigs 줄을 flex-wrap 으로). 짧은 값(High, None)은 한 줄 그대로.
+3. 순위: 지금 순위만. 이슈 상세 칸 제목 "Ukraine now", 값 "Rank 2 of 5"(순위 밖이면 "Not in the top 5"). "Updated 6 min ago" 줄도 뺐습니다.
+   - 나라 페이지 "Where it ranks / now": 30일 선 대신 "The rank over time shows here once 30 days are kept." 한 줄. 30일 기록은 배포하고 약 37일 뒤부터 쌓입니다.
+   - 이야기 없는 나라: "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own." "1 story is held back" 표본 줄은 뺐습니다.
+4. 나라 페이지 주간 브리프 칸에 /brief 와 같은 동의 체크칸(미리 체크 안 함). 이메일·동의 오류 문구도 /brief 와 같게("Enter an email like name@example.com.", "Tick the box to continue."), aria-invalid + aria-describedby(subEmErr, subOkErr), 보내기 실패는 보낸 뒤에만 "Couldn’t send just now. Try again in a minute."
+5. 주간 리포트: 서버에 있는 것만. Top stories(by impact, 최대 8개, 나라·주제), This week(weekly email, "Written by AI for the weekly email, from that week's stories."), Totals(Reports read, Made), Download PDF.
+   - 순위 변동 두 칸, 이번 주 정정, 문장별 출처 AI 요약, "Stories verified", "2 pages, about 300 KB" 는 뺐습니다. 점수 줄("tension 60/100")은 어디에도 없습니다.
+   - 잠금 화면 목록도 3가지로: Top stories of the week / The week's summary from the weekly email / PDF to keep or share at work.
+6. 없는 이야기 화면 버튼: "Ukraine country file" → "Back to the globe"(/v2).
+7. region 과 place 가 같으면(예: Colombia, Colombia) 한 번만. 지도 설명도 "Shown for the whole country." 한 번만. 캐빈 태블릿 이야기 머리줄에도 같은 처리.
+8. "Added by readers" 목록과 "N reports under review" 숫자는 뺐습니다(공개 목록 API 없음).
+- 검사 도구로 issue, issue@pro, issue@business, issue/7, issue/x, country/UA, country/UA!submit(오류 전부), country/UA!empty, country/CO, weekly, weekly@business 를 12가지 크기에서 확인합니다.

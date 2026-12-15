@@ -74,6 +74,12 @@ body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
 /* owner 12-14 night ("cut the home page lag to 0.1 s"): on the home page the walls are not drawn but keep the layout they had in the
    intro, so stepping into the cabin does not lay out and page-fit all three walls again in the middle of the camera move */
 @supports (content-visibility:hidden){body:not(.cabin) #css3d{display:block;content-visibility:hidden}}
+/* entering from the home page (owner 12-15: "come in slowly, from outside to inside, settle in place, then the tablet"): the cabin's own
+   controls wait until the camera has settled in the seat and then come up (body.entering); while the eye is still outside the glass the
+   cabin's 3D panels are not drawn at all (body.ent1) */
+body.entering .top,body.entering .rail,body.entering .tabs,body.entering .hud,body.entering .tkx,body.entering #labels,body.entering #wLab{opacity:0!important;pointer-events:none!important}
+body.ent1 #css3d{opacity:0}
+@supports (content-visibility:hidden){body.ent1 #css3d{content-visibility:hidden}}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
 #flat{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #flat .wall{pointer-events:auto}
@@ -130,6 +136,16 @@ body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!importan
 #inSkip kbd{font:500 11px/1 var(--mono,monospace);padding:4px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;color:var(--dim)}
 #inSkip i{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(233,238,245,.45)}
 @media (hover:none){#inSkip kbd{display:none}#inSkip{padding-right:15px}}
+/* the mute key in the corner across from Skip (owner 12-15): a crossed speaker while no sound comes out (switched off, or the browser still
+   holding the page silent until a first tap), the speaker with its waves while it plays; a press switches the sound on or off */
+#inMute{position:fixed;z-index:31;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line2);background:rgba(8,12,19,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer}
+#inMute:hover{background:rgba(20,26,36,.75);border-color:rgba(233,238,245,.4)}
+#inMute:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#inMute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#inMute .sp{fill:currentColor;stroke:none}
+#inMute .x,#inMute[aria-pressed=true] .x{display:none}
+#inMute[aria-pressed=false] .w1,#inMute[aria-pressed=false] .w2{display:none}
+#inMute[aria-pressed=false] .x{display:inline}
 #inCap{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}
 #inCap[hidden]{display:none}
 .st .hrep{margin:6px 0 0;text-align:center;font-size:13px}
@@ -1422,6 +1438,9 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .npov .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
 .npov-bk>.paper::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))}
 .npov .npgh{opacity:.075;filter:blur(.35px) grayscale(1);background:none!important}
+/* lag (12-15): the fold moves every frame. The copied page and its back each get their own layer, drawn once when the turn starts, so a frame
+   only moves the clip edge and the shading strips instead of repainting a whole page of print */
+.npov-fr>*,.npov-bk>*,.npov-cl>*,.npov-bk{will-change:transform}
 /* the sheet's own folds go with it */
 .npov-fr::after,.npov-bk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px)),linear-gradient(180deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px))}
 .nhand{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;visibility:hidden;isolation:isolate;transform-origin:0 0;will-change:transform}
@@ -2373,6 +2392,7 @@ body.fdon #ckb{visibility:hidden}
 .fdbtn{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;color:#1b3f88;font:600 13.5px/1.2 var(--ui);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .fdend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:4px}
 .fdend .fdbtn,.fdend a{min-height:36px;display:inline-flex;align-items:center}
+.fdsub{font-size:13px;line-height:1.4;color:#45484d}.fdml{padding-bottom:12px}
 .fdend .fdgo{padding:0 14px;border:1px solid #1d1f23;border-radius:6px;background:#1d1f23;color:#f4f2ec;text-decoration:none}
 /* the side tabs: coloured laminated tabs on the right edge, staggered down the book; the open one lies flush with the page, the others sit a
    little lower in the stack and in its shade. Their front edges are rubbed lighter where a thumb pulls them */
