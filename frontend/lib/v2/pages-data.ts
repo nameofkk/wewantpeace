@@ -17,7 +17,8 @@ export type V2PageKey =
   | "brief-ok" // /brief/confirm
   | "brief-off" // /brief/unsubscribe
   | "unsub" // /unsubscribe (회원 주간 메일)
-  | "archive"; // /newsletter
+  | "archive" // /newsletter
+  | "api"; // /api-docs
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
