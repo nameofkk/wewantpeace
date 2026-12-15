@@ -533,3 +533,23 @@ PR #42 사전(`WWPL10N.add`)에 넣을 영어 원문입니다.
 3. #brief-ok: "확인 링크는 한 번만" 은 사실이 아니라 "Confirmation links work for 7 days. Sign up again and we’ll send a new one." 으로. 성공 쪽지의 Language 줄은 뺐습니다.
 4. #unsub 잘못된 링크: 새 상태 "This link doesn't work / It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account." 와 Account settings 링크 (쪽지 코드 NWS/OFF/VOID).
 - 검사 도구(check/run.js)에 이 상태들도 넣었습니다: brief!full(3곳), brief!submit(오류 전부), brief-ok!empty, unsub!empty.
+
+## 16. 12-15: 이슈 상세·나라·주간 리포트를 서버에 있는 것만으로 (다른 세션 요청, PR #48 11509e8·abbc90c)
+
+시안(표본 모드)이 운영 모드와 같은 내용을 보여 주게 맞췄습니다. 서버에 없는 것은 시안에서도 뺐습니다.
+
+1. 이슈 상세 "Why it matters / AI summary"(문장별 출처 AI 요약) 칸을 뺐습니다. 서버에 없음(D10과 같은 이유).
+2. Cross-checks(Pro): "Satellite fire, within 100 km and 24 h (NASA FIRMS)" 한 줄만. 값은 "None" 또는 "2 detections, nearest 14 km" 꼴(표본 값). 야간 조명·Copernicus 줄은 뺐습니다(수집 안 함). 잠금 문구는 "Pro checks each story against satellite fire detection near the place."
+   - Industry impact(Business) 표본 값을 서버 단어(High·Medium·Low)로, 설명을 "From trade data for the countries involved"로.
+   - 값이 길면("2 detections, nearest 14 km") 이름을 좁게 짜부라뜨리지 않고 값이 이름 아래 오른쪽으로 내려갑니다(.sigs 줄을 flex-wrap 으로). 짧은 값(High, None)은 한 줄 그대로.
+3. 순위: 지금 순위만. 이슈 상세 칸 제목 "Ukraine now", 값 "Rank 2 of 5"(순위 밖이면 "Not in the top 5"). "Updated 6 min ago" 줄도 뺐습니다.
+   - 나라 페이지 "Where it ranks / now": 30일 선 대신 "The rank over time shows here once 30 days are kept." 한 줄. 30일 기록은 배포하고 약 37일 뒤부터 쌓입니다.
+   - 이야기 없는 나라: "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own." "1 story is held back" 표본 줄은 뺐습니다.
+4. 나라 페이지 주간 브리프 칸에 /brief 와 같은 동의 체크칸(미리 체크 안 함). 이메일·동의 오류 문구도 /brief 와 같게("Enter an email like name@example.com.", "Tick the box to continue."), aria-invalid + aria-describedby(subEmErr, subOkErr), 보내기 실패는 보낸 뒤에만 "Couldn’t send just now. Try again in a minute."
+5. 주간 리포트: 서버에 있는 것만. Top stories(by impact, 최대 8개, 나라·주제), This week(weekly email, "Written by AI for the weekly email, from that week's stories."), Totals(Reports read, Made), Download PDF.
+   - 순위 변동 두 칸, 이번 주 정정, 문장별 출처 AI 요약, "Stories verified", "2 pages, about 300 KB" 는 뺐습니다. 점수 줄("tension 60/100")은 어디에도 없습니다.
+   - 잠금 화면 목록도 3가지로: Top stories of the week / The week's summary from the weekly email / PDF to keep or share at work.
+6. 없는 이야기 화면 버튼: "Ukraine country file" → "Back to the globe"(/v2).
+7. region 과 place 가 같으면(예: Colombia, Colombia) 한 번만. 지도 설명도 "Shown for the whole country." 한 번만. 캐빈 태블릿 이야기 머리줄에도 같은 처리.
+8. "Added by readers" 목록과 "N reports under review" 숫자는 뺐습니다(공개 목록 API 없음).
+- 검사 도구로 issue, issue@pro, issue@business, issue/7, issue/x, country/UA, country/UA!submit(오류 전부), country/UA!empty, country/CO, weekly, weekly@business 를 12가지 크기에서 확인합니다.
