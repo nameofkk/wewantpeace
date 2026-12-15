@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: "Live War Map & Conflict Tracker | WeWantPeace",
     template: "%s | WeWantPeace",
   },
-  description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
+  description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
   keywords: [
     "분쟁 모니터링", "국제 안보", "긴장도 순위", "실시간 뉴스", "위기 분석",
     "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협",
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "WeWantPeace",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
+    description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
     images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts worldwide in real time. Live map, country tension ranking, AI analysis & alerts",
+    description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
     images: [{ url: `${SITE_URL}/og-image.png?v=5` }],
   },
   appleWebApp: {
@@ -220,7 +220,7 @@ export default function RootLayout({
                     "Push alerts for the countries you follow",
                     "Interactive global crisis map",
                     "Multi-source news aggregation (RSS, Telegram)",
-                    "Bilingual interface (Korean/English)",
+                    "Interface in 10 languages (English, Korean, Chinese, Spanish, Arabic, Portuguese, French, Japanese, Russian, Indonesian)",
                   ],
                   "screenshot": "https://www.wewantpeace.live/og-image.png?v=5",
                   "publisher": {

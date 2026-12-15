@@ -27,37 +27,37 @@ const SITE = "https://www.wewantpeace.live";
 const META_KO = {
   lang: "ko",
   title: "실시간 전쟁 지도 · 분쟁 뉴스 트래커 | WeWantPeace",
-  desc: "전쟁·분쟁이 내 삶에 미치는 영향을 실시간 추적. 나라별 긴장도 순위, AI 분석, 분쟁 지도",
+  desc: "전 세계 전쟁·분쟁 소식을 지구본과 매일 브리프로 봅니다. 독립 매체 세 곳이 확인한 변화만 출처와 함께 보여 줍니다.",
   ogTitle: "실시간 전쟁 지도 · 분쟁 뉴스 트래커 | WeWantPeace",
-  ogDesc: "전쟁·분쟁이 내 삶에 미치는 영향을 실시간 추적. 나라별 긴장도 순위, AI 분석, 분쟁 지도",
+  ogDesc: "전 세계 전쟁·분쟁 소식을 지구본과 매일 브리프로 봅니다. 독립 매체 세 곳이 확인한 변화만 출처와 함께 보여 줍니다.",
   h1: "실시간 전쟁 지도 · 분쟁 뉴스 트래커",
-  body: `<p>전 세계 전쟁·분쟁이 내 삶에 미치는 영향을 실시간으로 추적하세요.</p>
+  body: `<p>독립 매체들이 확인한 분쟁·안보 변화를 장소별로 봅니다.</p>
 <ul>
-<li>긴장도 순위: 나라별 긴장도 순위, 15분마다 갱신</li>
-<li>리스크 레이더: 군사·에너지·무역·식량·금융 5축 위험 평가</li>
-<li>시장 스냅샷: 원유·금·가스 가격 및 환율과 분쟁 연계 분석</li>
-<li>글로벌 분쟁 지도: 히트맵 + 실시간 마커</li>
-<li>관심 국가 알림: 팔로우한 나라의 새 소식을 푸시 알림으로</li>
+<li>지구본: 장소별로 확인된 변화와 그 소식을 보도한 매체</li>
+<li>매일 브리프: 오늘 확인된 소식을 보도한 독립 매체 수 순서로</li>
+<li>알림: 팔로우한 곳의 소식을 매체 세 곳이 확인하면 푸시 알림. 확인 전 빠른 알림은 선택</li>
+<li>주간 브리프 메일: 계정 없이 구독</li>
+<li>계산법: 확인·순위 기준과 모든 정정 기록</li>
 </ul>`,
-  nav: `<a href="${SITE}/home">대시보드</a> <a href="${SITE}/tension">긴장도 순위</a> <a href="${SITE}/feed">분쟁 피드</a> <a href="${SITE}/map">글로벌 지도</a>`,
+  nav: `<a href="${SITE}/brief">주간 브리프</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보처리방침</a>`,
 };
 
 const META_EN = {
   lang: "en",
   title: "Live War Map &amp; Conflict Tracker | WeWantPeace",
-  desc: "Track wars &amp; conflicts worldwide in real time. Live map, country tension ranking, AI analysis &amp; alerts",
+  desc: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
   ogTitle: "Live War Map &amp; Conflict Tracker | WeWantPeace",
-  ogDesc: "Track wars &amp; conflicts worldwide in real time. Live map, country tension ranking, AI analysis &amp; alerts",
+  ogDesc: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
   h1: "Live War Map &amp; Conflict Tracker",
-  body: `<p>Track how war and conflict impact your daily life in real time.</p>
+  body: `<p>See which conflict and security changes independent outlets have confirmed, and where.</p>
 <ul>
-<li>Tension ranking: countries ranked by tension, updated every 15 minutes</li>
-<li>Risk Radar: Military, Energy, Trade, Food, Finance - 5-axis risk assessment</li>
-<li>Market Snapshot: Oil, gold, gas prices and exchange rates linked to conflicts</li>
-<li>Global Conflict Map: Heatmap + real-time markers</li>
-<li>Alerts: push notifications for the countries you follow</li>
+<li>Globe: confirmed changes by place, with the outlets that reported each one</li>
+<li>Daily brief: today's confirmed stories, ranked by how many independent outlets report them</li>
+<li>Alerts: push alerts for the places you follow, sent once 3 outlets agree. Fast alerts before that are optional</li>
+<li>Weekly brief by email, no account needed</li>
+<li>Method: how stories are checked and ranked, with every correction on record</li>
 </ul>`,
-  nav: `<a href="${SITE}/home">Dashboard</a> <a href="${SITE}/tension">Tension Ranking</a> <a href="${SITE}/feed">Conflict Feed</a> <a href="${SITE}/map">Global Map</a>`,
+  nav: `<a href="${SITE}/brief">Weekly brief</a> <a href="${SITE}/upgrade">Plans</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">Terms</a> <a href="${SITE}/privacy">Privacy</a>`,
 };
 
 const BOT_META: Record<AppLang, HomeMeta> = {
