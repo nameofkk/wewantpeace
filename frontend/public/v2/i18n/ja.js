@@ -328,6 +328,7 @@ WWPL10N.add("ja", {
   "Free. 2 countries, 5 alerts a day": "無料。2か国、1日5件の通知",
   "Fri": "金",
   "Friday": "金曜日",
+  "Friends who join with this link count toward your free month of Pro.": "このリンクから参加した友だちは、Pro無料1か月の人数に数えられます。",
   "Gaza City": "ガザ市",
   "Gaza Civil Defence": "ガザ民間防衛隊",
   "Gaza Strip": "ガザ地区",
@@ -429,6 +430,7 @@ WWPL10N.add("ja", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "リンクをコピーしました。どこに貼り付けてもプレビューカードが表示されます。",
   "Link preview": "リンクのプレビュー",
   "Link sent for checking.": "リンクを送りました。確認後に反映します。",
+  "Link to share": "共有するリンク",
   "Link to the report": "報道へのリンク",
   "List": "リスト",
   "List view": "リスト表示",
@@ -596,11 +598,13 @@ WWPL10N.add("ja", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "レイヤーを選んでください。オンの間は、出典がガラスに表示されたままになります。",
   "Pick what is wrong.": "間違っている部分を選んでください。",
   "Ping replies": "ping応答",
+  "Place": "場所",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "直近7日間にその国の変化を確認した独立メディアの数で順位を決めます。横の線は、その7日間をその国自身の30日間の範囲と比べて表示します。",
   "Places are ranked by verified reporting. We do not give countries a score.": "順位は確認された報道で決めます。国に点数は付けません。",
   "Plan": "プラン",
   "Plans": "プラン",
   "Pokrovsk": "ポクロウシク",
+  "Pop-ups": "ポップアップ",
   "Position given by EASA": "EASAが示した位置",
   "Post": "投稿",
   "Post on X": "Xに投稿",
@@ -700,6 +704,7 @@ WWPL10N.add("ja", {
   "Share again": "もう一度共有",
   "Share card": "共有カード",
   "Share this story": "このニュースを共有",
+  "Share your invite link": "招待リンクを共有",
   "Shelf": "棚",
   "Shelling": "砲撃",
   "shelling": "砲撃",
@@ -774,6 +779,7 @@ WWPL10N.add("ja", {
   "The board": "掲示板",
   "The brief": "ブリーフィング",
   "The console": "コンソール",
+  "The first place you follow, and its outlet count": "最初にフォローした場所とそのメディア数",
   "the GDELT Project": "GDELTプロジェクト",
   "The globe is taking a while.": "地球儀の表示に時間がかかっています。",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "地球儀は直近24時間を表示します。7日前までは無料、30日はPro、90日はPro+です。",
@@ -794,6 +800,7 @@ WWPL10N.add("ja", {
   "Then back to Free. Nothing is charged.": "その後は無料プランに戻ります。料金はかかりません。",
   "This deletes": "ウェブとアプリから",
   "This is the last step. It deletes": "これが最後の手順です。削除するアカウント：",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "リンクにはこのプレビューがメディア数とともに表示されます。リンクを知っている人は誰でも、このニュースと情報源を開けます。",
   "This is the window": "ここは窓です",
   "Thu": "木",
   "Thursday": "木曜日",
@@ -850,6 +857,7 @@ WWPL10N.add("ja", {
   "Verified": "確認済み",
   "verified": "確認済み",
   "Verified alerts": "確認済みの通知",
+  "Verified alerts beside it, up to 5 a day on Free": "横に出る確認済みの通知。無料は1日5件まで",
   "Verified alerts off. The brief and the globe still update.": "確認済みの通知をオフにしました。ブリーフィングと地球儀は引き続き更新されます。",
   "Verified alerts on. At most 5 a day, never the same event twice.": "確認済みの通知をオンにしました。1日5件まで、同じ出来事は二度送りません。",
   "Verified at 3": "3社で確認済み",
@@ -899,6 +907,7 @@ WWPL10N.add("ja", {
   "What is wrong": "何が間違っていますか",
   "What should it say?": "どう直すべきですか？",
   "What the globe draws": "地球儀が描くもの",
+  "What the widget shows": "ウィジェットの表示内容",
   "What this means": "これの意味",
   "WhatsApp": "WhatsApp",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "7日間が終わると無料プランに戻ります。プランを選ばない限り料金はかかりません。",
@@ -1739,6 +1748,14 @@ WWPL10N.add("ja", {
   [
    "^Copy this link: (.+)$",
    "このリンクをコピーしてください：$1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "$1が新しいタブでリンク付きで開きます。そこで投稿するまで何も投稿されません。"
+  ],
+  [
+   "^Link preview: (.+)$",
+   "リンクのプレビュー：$1"
   ]
  ],
  "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"

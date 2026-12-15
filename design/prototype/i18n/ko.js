@@ -327,6 +327,7 @@ WWPL10N.add("ko", {
   "Free. 2 countries, 5 alerts a day": "무료. 나라 2곳, 하루 알림 5건",
   "Fri": "금",
   "Friday": "금요일",
+  "Friends who join with this link count toward your free month of Pro.": "이 링크로 가입한 친구는 Pro 무료 한 달에 더해집니다.",
   "Gaza City": "가자시티",
   "Gaza Civil Defence": "가자 민방위",
   "Gaza Strip": "가자지구",
@@ -428,6 +429,7 @@ WWPL10N.add("ko", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "링크를 복사했습니다. 어디에 붙여 넣어도 미리보기 카드가 함께 보입니다.",
   "Link preview": "링크 미리보기",
   "Link sent for checking.": "링크를 보냈습니다. 확인 뒤 반영합니다.",
+  "Link to share": "공유할 링크",
   "Link to the report": "보도 링크",
   "List": "목록",
   "List view": "목록 보기",
@@ -595,11 +597,13 @@ WWPL10N.add("ko", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "레이어를 고르세요. 켜 둔 동안에는 출처가 유리에 계속 표시됩니다.",
   "Pick what is wrong.": "틀린 부분을 고르세요.",
   "Ping replies": "핑 응답",
+  "Place": "장소",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "최근 7일 동안 그 나라의 변화를 확인한 독립 매체가 몇 곳인지로 순위를 매깁니다. 옆의 선은 그 7일을 그 나라의 30일 범위와 비교해 보여 줍니다.",
   "Places are ranked by verified reporting. We do not give countries a score.": "순위는 확인된 보도로 매깁니다. 나라에 점수를 매기지 않습니다.",
   "Plan": "플랜",
   "Plans": "요금제",
   "Pokrovsk": "포크로우스크",
+  "Pop-ups": "팝업",
   "Position given by EASA": "EASA가 준 위치",
   "Post": "올리기",
   "Post on X": "X에 올리기",
@@ -699,6 +703,7 @@ WWPL10N.add("ko", {
   "Share again": "다시 공유",
   "Share card": "공유 카드",
   "Share this story": "이 소식 공유",
+  "Share your invite link": "초대 링크 공유하기",
   "Shelf": "선반",
   "Shelling": "포격",
   "shelling": "포격",
@@ -773,6 +778,7 @@ WWPL10N.add("ko", {
   "The board": "게시판",
   "The brief": "브리핑",
   "The console": "콘솔",
+  "The first place you follow, and its outlet count": "처음 팔로우한 곳과 그곳의 매체 수",
   "the GDELT Project": "GDELT 프로젝트",
   "The globe is taking a while.": "지구본을 그리는 데 시간이 걸리고 있습니다.",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "지구본은 최근 24시간을 보여 줍니다. 7일 전까지는 무료이고, 30일은 Pro, 90일은 Pro+입니다.",
@@ -793,6 +799,7 @@ WWPL10N.add("ko", {
   "Then back to Free. Nothing is charged.": "그 뒤 무료로 돌아갑니다. 결제되지 않습니다.",
   "This deletes": "웹과 앱에서",
   "This is the last step. It deletes": "마지막 단계입니다. 삭제할 계정:",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "링크를 보내면 이 미리보기가 매체 수와 함께 보입니다. 링크가 있으면 누구나 이 소식과 출처를 열 수 있습니다.",
   "This is the window": "여기는 창문입니다",
   "Thu": "목",
   "Thursday": "목요일",
@@ -849,6 +856,7 @@ WWPL10N.add("ko", {
   "Verified": "확인됨",
   "verified": "확인됨",
   "Verified alerts": "확인된 알림",
+  "Verified alerts beside it, up to 5 a day on Free": "옆에 뜨는 확인된 알림, 무료는 하루 5건까지",
   "Verified alerts off. The brief and the globe still update.": "확인된 알림을 껐습니다. 브리핑과 지구본은 계속 업데이트됩니다.",
   "Verified alerts on. At most 5 a day, never the same event twice.": "확인된 알림을 켰습니다. 하루 5건까지, 같은 사건은 두 번 보내지 않습니다.",
   "Verified at 3": "3곳이면 확인됨",
@@ -898,6 +906,7 @@ WWPL10N.add("ko", {
   "What is wrong": "무엇이 틀렸나요",
   "What should it say?": "어떻게 고쳐야 하나요?",
   "What the globe draws": "지구본이 그리는 것",
+  "What the widget shows": "위젯에 보이는 것",
   "What this means": "무슨 뜻인가요",
   "WhatsApp": "왓츠앱",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "7일이 지나면 무료로 돌아갑니다. 직접 요금제를 고르지 않으면 결제되지 않습니다.",
@@ -1738,6 +1747,14 @@ WWPL10N.add("ko", {
   [
    "^Copy this link: (.+)$",
    "이 링크를 복사하세요: $1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "새 탭에 $1 공유 화면이 링크와 함께 열립니다. 거기서 직접 올리기 전에는 아무것도 게시되지 않습니다."
+  ],
+  [
+   "^Link preview: (.+)$",
+   "링크 미리보기: $1"
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}"

@@ -328,6 +328,7 @@ WWPL10N.add("zh", {
   "Free. 2 countries, 5 alerts a day": "免费。2 个国家，每天 5 条提醒",
   "Fri": "周五",
   "Friday": "星期五",
+  "Friends who join with this link count toward your free month of Pro.": "通过这个链接加入的朋友都会计入你的一个月免费 Pro。",
   "Gaza City": "加沙城",
   "Gaza Civil Defence": "加沙民防部门",
   "Gaza Strip": "加沙地带",
@@ -429,6 +430,7 @@ WWPL10N.add("zh", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "链接已复制。粘贴到任何地方，都会带上预览卡片。",
   "Link preview": "链接预览",
   "Link sent for checking.": "链接已提交审核。",
+  "Link to share": "要分享的链接",
   "Link to the report": "报道链接",
   "List": "列表",
   "List view": "列表视图",
@@ -596,11 +598,13 @@ WWPL10N.add("zh", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "选择一个图层。图层开启期间，其来源会一直印在玻璃上。",
   "Pick what is wrong.": "请选择哪里有误。",
   "Ping replies": "ping 回复",
+  "Place": "地点",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "地点按最近 7 天内确认其变化的独立媒体数量排名。旁边的线条把这 7 天与该国自身 30 天的范围作对比。",
   "Places are ranked by verified reporting. We do not give countries a score.": "地点按已确认的报道排名。我们不给国家打分。",
   "Plan": "方案",
   "Plans": "方案",
   "Pokrovsk": "波克罗夫斯克",
+  "Pop-ups": "弹出通知",
   "Position given by EASA": "EASA 给出的位置",
   "Post": "发布",
   "Post on X": "发布到 X",
@@ -700,6 +704,7 @@ WWPL10N.add("zh", {
   "Share again": "再次分享",
   "Share card": "分享卡片",
   "Share this story": "分享这条消息",
+  "Share your invite link": "分享你的邀请链接",
   "Shelf": "架子",
   "Shelling": "炮击",
   "shelling": "炮击",
@@ -774,6 +779,7 @@ WWPL10N.add("zh", {
   "The board": "公告板",
   "The brief": "简报",
   "The console": "控制台",
+  "The first place you follow, and its outlet count": "你关注的第一个地点及其媒体数",
   "the GDELT Project": "GDELT 项目",
   "The globe is taking a while.": "地球仪加载需要一些时间。",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "地球仪显示最近 24 小时。往前 7 天免费；30 天是 Pro，90 天是 Pro+。",
@@ -794,6 +800,7 @@ WWPL10N.add("zh", {
   "Then back to Free. Nothing is charged.": "之后回到免费版。不会收费。",
   "This deletes": "将在网页和应用中删除",
   "This is the last step. It deletes": "这是最后一步，将删除",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "这是链接显示的预览，附有媒体数。拿到链接的人都能打开这条消息和它的来源。",
   "This is the window": "这是舷窗",
   "Thu": "周四",
   "Thursday": "星期四",
@@ -850,6 +857,7 @@ WWPL10N.add("zh", {
   "Verified": "已确认",
   "verified": "已确认",
   "Verified alerts": "已确认提醒",
+  "Verified alerts beside it, up to 5 a day on Free": "旁边弹出的已确认提醒，免费版每天最多 5 条",
   "Verified alerts off. The brief and the globe still update.": "已确认提醒已关闭。简报和地球仪仍会更新。",
   "Verified alerts on. At most 5 a day, never the same event twice.": "已确认提醒已开启。每天最多 5 条，同一事件不会发两次。",
   "Verified at 3": "3 家即确认",
@@ -899,6 +907,7 @@ WWPL10N.add("zh", {
   "What is wrong": "哪里有误",
   "What should it say?": "应该怎么写？",
   "What the globe draws": "地球仪上画的是什么",
+  "What the widget shows": "小组件显示的内容",
   "What this means": "这是什么意思",
   "WhatsApp": "WhatsApp",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "7 天结束后会回到免费版。除非你选择套餐，否则不会收费。",
@@ -1739,6 +1748,14 @@ WWPL10N.add("zh", {
   [
    "^Copy this link: (.+)$",
    "请复制此链接：$1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "$1 会在新标签页中打开并带上链接。在那里发布之前，不会发出任何内容。"
+  ],
+  [
+   "^Link preview: (.+)$",
+   "链接预览：$1"
   ]
  ],
  "css": "/* 중국어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 중국어 글꼴로 */\nhtml:lang(zh) #v2root, html:lang(zh) body{line-break:strict}\nhtml:lang(zh){--ui:\"Inter\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"PingFang SC\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",\"Noto Sans SC\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(zh) body .lnt .t span, html:lang(zh) body .ck a{white-space:nowrap}html:lang(zh) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(zh) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(zh) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(zh) body #layCredL a~a, html:lang(zh) body #dEdT{white-space:nowrap}\n/* 한자는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(zh) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(zh) body .pn.pgc>.ph b::after{content:\"（续）\"}"

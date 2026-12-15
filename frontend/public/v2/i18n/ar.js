@@ -328,6 +328,7 @@ WWPL10N.add("ar", {
   "Free. 2 countries, 5 alerts a day": "مجاني. دولتان، 5 تنبيهات يوميًا",
   "Fri": "الجمعة",
   "Friday": "الجمعة",
+  "Friends who join with this link count toward your free month of Pro.": "الأصدقاء الذين ينضمون عبر هذا الرابط يُحتسبون نحو شهرك المجاني من Pro.",
   "Gaza City": "مدينة غزة",
   "Gaza Civil Defence": "الدفاع المدني في غزة",
   "Gaza Strip": "قطاع غزة",
@@ -429,6 +430,7 @@ WWPL10N.add("ar", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "تم نسخ الرابط. الصقه في أي مكان؛ وستظهر معه بطاقة المعاينة.",
   "Link preview": "معاينة الرابط",
   "Link sent for checking.": "أُرسل الرابط للتحقق.",
+  "Link to share": "رابط للمشاركة",
   "Link to the report": "رابط التقرير",
   "List": "قائمة",
   "List view": "عرض القائمة",
@@ -596,11 +598,13 @@ WWPL10N.add("ar", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "اختر طبقة. ما دامت مفعّلة، يبقى مصدرها مطبوعًا على الزجاج.",
   "Pick what is wrong.": "اختر ما هو خاطئ.",
   "Ping replies": "ردود ping",
+  "Place": "المكان",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "تُرتَّب الأماكن حسب عدد وسائل الإعلام المستقلة التي أكدت تغييراتها في آخر 7 أيام. يقارن الخط بجانب كل منها هذه الأيام السبعة بالنطاق المعتاد للبلد نفسه خلال 30 يومًا.",
   "Places are ranked by verified reporting. We do not give countries a score.": "تُرتَّب الأماكن حسب التغطية المؤكدة. لا نعطي الدول درجات.",
   "Plan": "الخطة",
   "Plans": "الخطط",
   "Pokrovsk": "بوكروفسك",
+  "Pop-ups": "النوافذ المنبثقة",
   "Position given by EASA": "موقع حددته EASA",
   "Post": "نشر",
   "Post on X": "النشر على X",
@@ -700,6 +704,7 @@ WWPL10N.add("ar", {
   "Share again": "المشاركة مجددًا",
   "Share card": "بطاقة المشاركة",
   "Share this story": "شارك هذا الخبر",
+  "Share your invite link": "شارك رابط الدعوة الخاص بك",
   "Shelf": "الرف",
   "Shelling": "قصف",
   "shelling": "قصف",
@@ -774,6 +779,7 @@ WWPL10N.add("ar", {
   "The board": "اللوحة",
   "The brief": "الموجز",
   "The console": "لوحة التحكم",
+  "The first place you follow, and its outlet count": "أول مكان تتابعه وعدد وسائل الإعلام التي تغطيه",
   "the GDELT Project": "مشروع GDELT",
   "The globe is taking a while.": "الكرة الأرضية تستغرق وقتًا.",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "تعرض الكرة الأرضية آخر 24 ساعة. العودة 7 أيام مجانية؛ و30 يومًا مع Pro و90 يومًا مع Pro+.",
@@ -794,6 +800,7 @@ WWPL10N.add("ar", {
   "Then back to Free. Nothing is charged.": "ثم تعود إلى الخطة المجانية. لا يُخصم أي مبلغ.",
   "This deletes": "سيُحذف",
   "This is the last step. It deletes": "هذه هي الخطوة الأخيرة. سيُحذف",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "هذه هي المعاينة التي يعرضها الرابط، مع عدد وسائل الإعلام. يمكن لأي شخص لديه الرابط فتح الخبر ومصادره.",
   "This is the window": "هذه هي النافذة",
   "Thu": "الخميس",
   "Thursday": "الخميس",
@@ -850,6 +857,7 @@ WWPL10N.add("ar", {
   "Verified": "مؤكد",
   "verified": "مؤكد",
   "Verified alerts": "تنبيهات مؤكدة",
+  "Verified alerts beside it, up to 5 a day on Free": "تنبيهات مؤكدة بجانبها، حتى 5 يوميًا في الخطة المجانية",
   "Verified alerts off. The brief and the globe still update.": "تم إيقاف التنبيهات المؤكدة. يستمر تحديث الموجز والكرة الأرضية.",
   "Verified alerts on. At most 5 a day, never the same event twice.": "تم تفعيل التنبيهات المؤكدة. 5 يوميًا كحد أقصى، ولا يتكرر الحدث نفسه مرتين.",
   "Verified at 3": "مؤكد عند 3",
@@ -899,6 +907,7 @@ WWPL10N.add("ar", {
   "What is wrong": "ما الخطأ",
   "What should it say?": "ماذا يجب أن يقول؟",
   "What the globe draws": "ما الذي ترسمه الكرة الأرضية",
+  "What the widget shows": "ما تعرضه الأداة",
   "What this means": "ماذا يعني هذا",
   "WhatsApp": "WhatsApp",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "عند انتهاء الأيام السبعة تعود إلى الخطة المجانية. لا يُخصم شيء ما لم تختر خطة.",
@@ -1755,6 +1764,14 @@ WWPL10N.add("ar", {
   [
    "^Copy this link: (.+)$",
    "انسخ هذا الرابط: $1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "سيُفتح $1 في علامة تبويب جديدة مع الرابط. لن يُنشر شيء حتى تنشره أنت هناك."
+  ],
+  [
+   "^Link preview: (.+)$",
+   "معاينة الرابط: $1"
   ]
  ],
  "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ar) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ar) body #layCredL a~a, html:lang(ar) body #dEdT{white-space:nowrap}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"

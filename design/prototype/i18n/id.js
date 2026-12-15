@@ -328,6 +328,7 @@ WWPL10N.add("id", {
   "Free. 2 countries, 5 alerts a day": "Gratis. 2 negara, 5 peringatan sehari",
   "Fri": "Jum",
   "Friday": "Jumat",
+  "Friends who join with this link count toward your free month of Pro.": "Teman yang bergabung lewat tautan ini dihitung untuk sebulan Pro gratis Anda.",
   "Gaza City": "Kota Gaza",
   "Gaza Civil Defence": "Pertahanan Sipil Gaza",
   "Gaza Strip": "Jalur Gaza",
@@ -429,6 +430,7 @@ WWPL10N.add("id", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "Tautan disalin. Tempel di mana saja; kartu pratinjaunya ikut.",
   "Link preview": "Pratinjau tautan",
   "Link sent for checking.": "Tautan dikirim untuk diperiksa.",
+  "Link to share": "Tautan untuk dibagikan",
   "Link to the report": "Tautan ke laporan",
   "List": "Daftar",
   "List view": "Tampilan daftar",
@@ -596,11 +598,13 @@ WWPL10N.add("id", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "Pilih lapisan. Selama aktif, sumbernya tetap tercetak di kaca.",
   "Pick what is wrong.": "Pilih yang salah.",
   "Ping replies": "Balasan ping",
+  "Place": "Tempat",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "Tempat diperingkat menurut jumlah media independen yang mengonfirmasi perubahannya dalam 7 hari terakhir. Garis di sampingnya membandingkan 7 hari itu dengan rentang 30 hari negara itu sendiri.",
   "Places are ranked by verified reporting. We do not give countries a score.": "Tempat diperingkat menurut pemberitaan terverifikasi. Kami tidak memberi skor pada negara.",
   "Plan": "Paket",
   "Plans": "Paket",
   "Pokrovsk": "Pokrovsk",
+  "Pop-ups": "Pop-up",
   "Position given by EASA": "Posisi dari EASA",
   "Post": "Kirim",
   "Post on X": "Kirim ke X",
@@ -700,6 +704,7 @@ WWPL10N.add("id", {
   "Share again": "Bagikan lagi",
   "Share card": "Kartu bagikan",
   "Share this story": "Bagikan berita ini",
+  "Share your invite link": "Bagikan tautan undangan Anda",
   "Shelf": "Rak",
   "Shelling": "Penembakan artileri",
   "shelling": "penembakan artileri",
@@ -774,6 +779,7 @@ WWPL10N.add("id", {
   "The board": "Papan",
   "The brief": "Ringkasan",
   "The console": "Konsol",
+  "The first place you follow, and its outlet count": "Tempat pertama yang Anda ikuti dan jumlah medianya",
   "the GDELT Project": "Proyek GDELT",
   "The globe is taking a while.": "Globe butuh waktu.",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "Globe menampilkan 24 jam terakhir. Mundur 7 hari gratis; 30 hari dengan Pro dan 90 hari dengan Pro+.",
@@ -794,6 +800,7 @@ WWPL10N.add("id", {
   "Then back to Free. Nothing is charged.": "Lalu kembali ke Gratis. Tidak ada biaya.",
   "This deletes": "Ini menghapus",
   "This is the last step. It deletes": "Ini langkah terakhir. Yang dihapus:",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "Ini pratinjau yang ditampilkan tautan, dengan jumlah medianya. Siapa pun yang memiliki tautan bisa membuka berita ini dan sumbernya.",
   "This is the window": "Ini jendelanya",
   "Thu": "Kam",
   "Thursday": "Kamis",
@@ -850,6 +857,7 @@ WWPL10N.add("id", {
   "Verified": "Terverifikasi",
   "verified": "terverifikasi",
   "Verified alerts": "Peringatan terverifikasi",
+  "Verified alerts beside it, up to 5 a day on Free": "Peringatan terverifikasi di sampingnya, hingga 5 sehari di Gratis",
   "Verified alerts off. The brief and the globe still update.": "Peringatan terverifikasi dimatikan. Ringkasan dan globe tetap diperbarui.",
   "Verified alerts on. At most 5 a day, never the same event twice.": "Peringatan terverifikasi dinyalakan. Paling banyak 5 sehari, kejadian yang sama tidak dikirim dua kali.",
   "Verified at 3": "Terverifikasi di 3",
@@ -899,6 +907,7 @@ WWPL10N.add("id", {
   "What is wrong": "Apa yang salah",
   "What should it say?": "Seharusnya tertulis apa?",
   "What the globe draws": "Apa yang digambar globe",
+  "What the widget shows": "Yang ditampilkan widget",
   "What this means": "Apa artinya",
   "WhatsApp": "WhatsApp",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "Setelah 7 hari berakhir, Anda kembali ke Gratis. Tidak ada biaya kecuali Anda memilih paket.",
@@ -1739,6 +1748,14 @@ WWPL10N.add("id", {
   [
    "^Copy this link: (.+)$",
    "Salin tautan ini: $1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "$1 terbuka di tab baru dengan tautan. Tidak ada yang diposting sampai Anda mempostingnya di sana."
+  ],
+  [
+   "^Link preview: (.+)$",
+   "Pratinjau tautan: $1"
   ]
  ],
  "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"

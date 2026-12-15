@@ -328,6 +328,7 @@ WWPL10N.add("pt", {
   "Free. 2 countries, 5 alerts a day": "Grátis. 2 países, 5 alertas por dia",
   "Fri": "sex",
   "Friday": "sexta-feira",
+  "Friends who join with this link count toward your free month of Pro.": "Amigos que entrarem com este link contam para seu mês grátis de Pro.",
   "Gaza City": "Cidade de Gaza",
   "Gaza Civil Defence": "Defesa Civil de Gaza",
   "Gaza Strip": "Faixa de Gaza",
@@ -429,6 +430,7 @@ WWPL10N.add("pt", {
   "Link copied. Paste it anywhere; the preview card comes with it.": "Link copiado. Cole onde quiser; o cartão de prévia vai junto.",
   "Link preview": "Prévia do link",
   "Link sent for checking.": "Link enviado para verificação.",
+  "Link to share": "Link para compartilhar",
   "Link to the report": "Link para a reportagem",
   "List": "Lista",
   "List view": "Visualização em lista",
@@ -596,11 +598,13 @@ WWPL10N.add("pt", {
   "Pick a layer. While it is on, its source stays printed on the glass.": "Escolha uma camada. Enquanto estiver ligada, a fonte fica impressa no vidro.",
   "Pick what is wrong.": "Escolha o que está errado.",
   "Ping replies": "Respostas de ping",
+  "Place": "Local",
   "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.": "Os lugares são classificados por quantos veículos independentes confirmaram suas mudanças nos últimos 7 dias. A linha ao lado mostra esses 7 dias em relação à faixa de 30 dias do próprio país.",
   "Places are ranked by verified reporting. We do not give countries a score.": "Os lugares são classificados por reportagens verificadas. Não damos nota aos países.",
   "Plan": "Plano",
   "Plans": "Planos",
   "Pokrovsk": "Pokrovsk",
+  "Pop-ups": "Pop-ups",
   "Position given by EASA": "Posição dada pela EASA",
   "Post": "Publicar",
   "Post on X": "Publicar no X",
@@ -700,6 +704,7 @@ WWPL10N.add("pt", {
   "Share again": "Compartilhar de novo",
   "Share card": "Cartão compartilhável",
   "Share this story": "Compartilhar esta notícia",
+  "Share your invite link": "Compartilhe seu link de convite",
   "Shelf": "Prateleira",
   "Shelling": "Bombardeio",
   "shelling": "bombardeio",
@@ -774,6 +779,7 @@ WWPL10N.add("pt", {
   "The board": "O mural",
   "The brief": "O resumo",
   "The console": "O console",
+  "The first place you follow, and its outlet count": "O primeiro local que você segue e o número de veículos",
   "the GDELT Project": "o Projeto GDELT",
   "The globe is taking a while.": "O globo está demorando.",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is Pro+.": "O globo mostra as últimas 24 horas. Voltar 7 dias é grátis; 30 dias é Pro e 90 dias é Pro+.",
@@ -794,6 +800,7 @@ WWPL10N.add("pt", {
   "Then back to Free. Nothing is charged.": "Depois volta ao Grátis. Nada é cobrado.",
   "This deletes": "Isso exclui",
   "This is the last step. It deletes": "Esta é a última etapa. Será excluída a conta",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "Esta é a prévia que o link mostra, com o número de veículos. Qualquer pessoa com o link pode abrir a notícia e as fontes.",
   "This is the window": "Esta é a janela",
   "Thu": "qui",
   "Thursday": "quinta-feira",
@@ -850,6 +857,7 @@ WWPL10N.add("pt", {
   "Verified": "Verificado",
   "verified": "verificado",
   "Verified alerts": "Alertas verificados",
+  "Verified alerts beside it, up to 5 a day on Free": "Alertas verificados ao lado, até 5 por dia no Grátis",
   "Verified alerts off. The brief and the globe still update.": "Alertas verificados desligados. O resumo e o globo continuam atualizando.",
   "Verified alerts on. At most 5 a day, never the same event twice.": "Alertas verificados ligados. No máximo 5 por dia, nunca o mesmo evento duas vezes.",
   "Verified at 3": "Verificado com 3",
@@ -899,6 +907,7 @@ WWPL10N.add("pt", {
   "What is wrong": "O que está errado",
   "What should it say?": "O que deveria dizer?",
   "What the globe draws": "O que o globo desenha",
+  "What the widget shows": "O que o widget mostra",
   "What this means": "O que isso significa",
   "WhatsApp": "WhatsApp",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "Quando os 7 dias acabarem, você volta ao Grátis. Nada é cobrado, a menos que você escolha um plano.",
@@ -1771,6 +1780,14 @@ WWPL10N.add("pt", {
   [
    "^Copy this link: (.+)$",
    "Copie este link: $1"
+  ],
+  [
+   "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
+   "O $1 abre em uma nova aba com o link. Nada é publicado até você publicar lá."
+  ],
+  [
+   "^Link preview: (.+)$",
+   "Prévia do link: $1"
   ]
  ],
  "css": "/* 포르투갈어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(pt) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(pt) body .lnt .t span, html:lang(pt) body .ck a{white-space:nowrap}html:lang(pt) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(pt) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(pt) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(pt) body #layCredL a~a, html:lang(pt) body #dEdT{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(pt) body .pn.pgc>.ph b::after{content:\", continuação\"}"
