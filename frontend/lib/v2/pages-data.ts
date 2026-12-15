@@ -18,7 +18,9 @@ export type V2PageKey =
   | "brief-off" // /brief/unsubscribe
   | "unsub" // /unsubscribe (회원 주간 메일)
   | "archive" // /newsletter
-  | "api"; // /api-docs
+  | "api" // /api-docs
+  | "issue" // /issues/{id}
+  | "country"; // /issues/country/{code}
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
@@ -39,6 +41,10 @@ export interface V2PageInput {
   api: string;
   /** 분석 이벤트 (옛 페이지와 같은 이름: brief_subscribe) */
   track?: (name: string, props?: Record<string, string>) => void;
+  /** 이슈·나라 페이지의 이야기·순위 (lib/v2/pages-feed.ts). 오는 동안 시안은 불러오는 중 장을 그린다 */
+  feed?: Promise<unknown>;
+  /** 로그인한 사람으로 서버 읽기 (Pro 교차 확인 /issues/{id}/signals, Business 산업 영향 /impact/sector/{id}) */
+  get?: (path: string) => Promise<unknown>;
 }
 
 const DEL_KEYS = [

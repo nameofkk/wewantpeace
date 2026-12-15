@@ -12,7 +12,9 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { WWP_API } from "@/lib/v2/bridge";
 import { trackEvent } from "@/lib/analytics";
+import { API_BASE } from "@/lib/api";
 import { pageInput, type V2PageInput, type V2PageKey } from "@/lib/v2/pages-data";
+import type { IssueDetail } from "@/lib/v2/pages-feed";
 
 declare global {
   interface Window {
@@ -29,6 +31,23 @@ const V = "1";
 // 옛 화면의 로딩 스플래시는 숨긴다 (시안 페이지는 바로 그려진다)
 const WAIT_CSS = "html:has(#wwpPages) #__splash,html:has(#wwpPages) #react-splash{display:none!important}";
 
+/** 로그인한 사람으로 서버 읽기. 로그인 안 했으면 토큰 없이 (서버가 401·403 으로 답하고, 시안은 그 칸을 잠금으로 둔다) */
+async function authGet(path: string): Promise<unknown> {
+  const { waitForAuth, getIdToken } = await import("@/lib/auth");
+  await waitForAuth();
+  const token = await getIdToken().catch(() => null);
+  const res = await fetch(`${API_BASE}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) throw Object.assign(new Error(`${path} ${res.status}`), { status: res.status });
+  return res.json();
+}
+
+/** 이슈·나라 페이지의 데이터. 화면 스크립트와 함께 받기 시작한다 */
+async function feedFor(k: V2PageKey, a: string | undefined, lang: "ko" | "en", seed?: IssueDetail | null) {
+  if (k !== "issue" && k !== "country") return undefined;
+  const { issueFeed, countryFeed } = await import("@/lib/v2/pages-feed");
+  return k === "issue" ? issueFeed(a || "", lang, seed) : countryFeed(a || "", lang);
+}
+
 function loadScript(src: string): Promise<void> {
   return new Promise((ok, bad) => {
     const el = document.createElement("script");
@@ -40,7 +59,20 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
-export function V2Pages({ k, a, errRef, retry }: { k: V2PageKey; a?: string; errRef?: string; retry?: () => void }) {
+export function V2Pages({
+  k,
+  a,
+  errRef,
+  retry,
+  seed,
+}: {
+  k: V2PageKey;
+  a?: string;
+  errRef?: string;
+  retry?: () => void;
+  /** 이슈 페이지: 서버가 이미 받아 둔 그 이슈 (새로 받기에 실패해도 그린다) */
+  seed?: IssueDetail | null;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,11 +80,16 @@ export function V2Pages({ k, a, errRef, retry }: { k: V2PageKey; a?: string; err
     if (window.__wwpPagesAt) return;
     window.__wwpPagesAt = location.pathname;
     const lang = document.documentElement.dataset.lang || "en";
+    // 이야기 제목·나라 이름 언어는 캐빈(V2App)과 같은 규칙
+    const feed = feedFor(k, a, lang === "ko" ? "ko" : "en", seed);
+    feed?.catch((e) => console.error("[v2 pages] feed", e));
     window.WWP_PAGE = pageInput(k, lang, {
       a,
       ref: errRef,
       retry,
       track: (name, props) => void trackEvent(name, props),
+      feed,
+      get: authGet,
     });
     window.WWP_API = WWP_API;
     const fonts = () => {
@@ -70,7 +107,7 @@ export function V2Pages({ k, a, errRef, retry }: { k: V2PageKey; a?: string; err
         if (root.current && window.__wwpPages) window.__wwpPages(root.current);
       })
       .catch((e) => console.error("[v2 pages]", e));
-  }, [k, a, errRef, retry]);
+  }, [k, a, errRef, retry, seed]);
 
   // 다른 화면으로 옮겨 가면(앱 안 이동) 시안이 붙인 전역 이벤트가 남지 않게 그 주소를 새로 연다
   useEffect(

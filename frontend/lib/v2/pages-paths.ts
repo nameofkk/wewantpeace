@@ -6,8 +6,10 @@
  * 페이지를 하나 옮길 때마다 여기에 더한다.
  */
 const PREFIXES = ["/api-docs"];
+// 이슈 상세 /issues/{id} 와 나라 /issues/country/{code}. 토스 앱용 /issues/view·/issues/country-view 는 옛 틀 그대로
+const PATTERNS = [/^\/issues\/country\/[^/]+\/?$/, /^\/issues\/(?!view\/?$|country-view\/?$|country\/?$)[^/]+\/?$/];
 
 export function v2OwnsPage(path: string | null): boolean {
   if (!path) return false;
-  return PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
+  return PREFIXES.some((p) => path === p || path.startsWith(p + "/")) || PATTERNS.some((r) => r.test(path));
 }
