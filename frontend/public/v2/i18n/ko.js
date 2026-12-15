@@ -178,6 +178,7 @@ WWPL10N.add("ko", {
   "Cookies accepted": "쿠키에 동의했습니다",
   "Cookies rejected": "쿠키를 거부했습니다",
   "Copernicus Emergency Management Service (© European Union, 2012-2026)": "Copernicus Emergency Management Service (© European Union, 2012-2026)",
+  "Copy": "복사",
   "Copy link": "링크 복사",
   "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "여기서는 복사가 막혀 있습니다. 링크를 선택해 두었으니 Ctrl+C(맥은 Cmd+C)를 누르세요.",
   "Correction": "정정",
@@ -923,6 +924,7 @@ WWPL10N.add("ko", {
   "Wrong country": "나라가 틀림",
   "Wrong place": "장소가 틀림",
   "Wrong topic": "주제가 틀림",
+  "X": "X",
   "Yearly": "연간",
   "yearly": "연간",
   "You": "나",
@@ -1750,7 +1752,7 @@ WWPL10N.add("ko", {
   ],
   [
    "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
-   "새 탭에 $1 공유 화면이 링크와 함께 열립니다. 거기서 직접 올리기 전에는 아무것도 게시되지 않습니다."
+   "새 탭에 $t1 공유 화면이 링크와 함께 열립니다. 거기서 직접 올리기 전에는 아무것도 게시되지 않습니다."
   ],
   [
    "^Link preview: (.+)$",
