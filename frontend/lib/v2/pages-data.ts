@@ -20,7 +20,8 @@ export type V2PageKey =
   | "archive" // /newsletter
   | "api" // /api-docs
   | "issue" // /issues/{id}
-  | "country"; // /issues/country/{code}
+  | "country" // /issues/country/{code}
+  | "weekly"; // /reports/weekly (Business)
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
@@ -43,7 +44,7 @@ export interface V2PageInput {
   track?: (name: string, props?: Record<string, string>) => void;
   /** 이슈·나라 페이지의 이야기·순위 (lib/v2/pages-feed.ts). 오는 동안 시안은 불러오는 중 장을 그린다 */
   feed?: Promise<unknown>;
-  /** 로그인한 사람으로 서버 읽기 (Pro 교차 확인 /issues/{id}/signals, Business 산업 영향 /impact/sector/{id}) */
+  /** 로그인한 사람으로 서버 읽기 (Pro 교차 확인 /issues/{id}/signals, Business 산업 영향 /impact/sector/{id}, 주간 리포트 /impact/weekly-report·weekly-pdf) */
   get?: (path: string) => Promise<unknown>;
 }
 
