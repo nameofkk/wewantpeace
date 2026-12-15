@@ -1870,13 +1870,16 @@ const fdPara=t=>esc(t).replace(/\{\{CONTACT\}\}/g,'<a href="mailto:hello@wewantp
 const fdArts=(k,ko)=>{if(k!=='deletion')return(LEGAL[FDOC[k].key+(ko?'_KO':'_EN')]||[]).map(a=>({t:a.title,c:a.content}));
  const D=LEGAL[ko?'DEL_KO':'DEL_EN']||{};
  return[{t:'',c:D.intro||''},{t:D.app_title,c:ko?'1) 위원트피스 앱 또는 www.wewantpeace.live 에 로그인합니다.\n2) 오른쪽 위 계정(Account)을 누르고 맨 아래 ‘계정 삭제’를 누릅니다.\n3) 지워지는 것과 남는 것을 확인한 뒤 삭제를 확정합니다.':'1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Tap Account at the top right, then Delete account at the bottom.\n3) Check what is deleted and what is kept, then confirm.'},
-  {t:D.email_title,c:(D.email_steps||'')+'\n{{CONTACT}}'},{t:D.deleted_title,c:D.deleted},{t:D.retained_title,c:D.retained}].filter(a=>a.c)};
+  {t:D.email_title,c:(D.email_steps||'')+'\n{{CONTACT}}',mail:1},{t:D.deleted_title,c:D.deleted},{t:D.retained_title,c:D.retained}].filter(a=>a.c)};
+/* the email route: a send button with the subject written out, under the printed address */
+const fdMail=ko=>{const D=LEGAL[ko?'DEL_KO':'DEL_EN']||{},sub=ko?'계정 삭제 요청 (위원트피스)':'Account deletion request (WeWantPeace)';
+ return `<div class="fdu fdend fdml"><a class="fdbtn fdgo" href="mailto:hello@wewantpeace.live?subject=${encodeURIComponent(sub)}">${esc(D.email_button||(ko?'삭제 요청 메일 보내기':'Send deletion request email'))}</a><span class="fdsub">${ko?'제목':'Subject'}: ${esc(sub)}</span></div>`};
 const fdUnits=()=>{const k=FD.k,ko=FD.lg==='ko',d=FDOC[k],U=[];
  const ttl=k==='deletion'?((LEGAL[ko?'DEL_KO':'DEL_EN']||{}).title||d.t[ko?1:0]):d.t[ko?1:0];
  U.push(`<div class="fdu fdhd"><span class="fdkk">${ko?'문서':'Documents'}</span><h3>${esc(ttl)}</h3><p class="fdmeta"><span>${ko?'시행일':'Effective'} ${k==='deletion'?'<b class="num">13 Dec 2026</b>':`<span class="fdblank">${ko?'날짜 필요':'date needed'}</span>`}</span><span>${k==='deletion'?'Rev A':'Basic'}</span></p><p class="fdnote">${ko?'한국어판과 영어판이 다르면 한국어판을 따릅니다.':'If the English and Korean versions differ, the Korean version applies.'}</p>`
   +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
  /* list lines (•, -, ①…) inside one article sit close together; the gap after the article stays */
- fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`))});
+ fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`));if(a.mail)U.push(fdMail(ko))});
  U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}<a href="/v2/pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a><a href="/v2/pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);
  return U};
 const fdDraw=()=>{const ko=FD.lg==='ko',d=FDOC[FD.k];

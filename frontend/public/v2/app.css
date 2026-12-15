@@ -2392,6 +2392,7 @@ body.fdon #ckb{visibility:hidden}
 .fdbtn{display:inline-flex;align-items:center;min-height:32px;padding:0;border:0;background:none;color:#1b3f88;font:600 13.5px/1.2 var(--ui);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .fdend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-top:4px}
 .fdend .fdbtn,.fdend a{min-height:36px;display:inline-flex;align-items:center}
+.fdsub{font-size:13px;line-height:1.4;color:#45484d}.fdml{padding-bottom:12px}
 .fdend .fdgo{padding:0 14px;border:1px solid #1d1f23;border-radius:6px;background:#1d1f23;color:#f4f2ec;text-decoration:none}
 /* the side tabs: coloured laminated tabs on the right edge, staggered down the book; the open one lies flush with the page, the others sit a
    little lower in the stack and in its shade. Their front edges are rubbed lighter where a thumb pulls them */
