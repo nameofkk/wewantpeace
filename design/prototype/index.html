@@ -5572,7 +5572,7 @@ const shSend=()=>{if(SH.busy)return;const a=APPS[SH.app];
  later(()=>{SH.stage='sent';shDraw();toast(`Posted on ${a.n}. The link preview shows ${inv?'the invite card':`${s.n} ${s.n===1?'outlet':'outlets'}`}.`,{ic:'ok'});later(()=>{const l=$('#pLk');if(l){l.textContent=SH.app==='x'?'1 like':'1 upvote';l.classList.add('tick')}},1600)},800)};
 /* on the live site the shelf shows the reader's own numbers, read from the server: friends who joined (GET /me/referral, counted toward the next
    month of Pro) and links that held up (GET /verification/me). Signed out, or with no answer, those lines stay hidden. Weekly briefs read in a row
-   has no server count yet, so that panel is hidden there. The prototype keeps its sample numbers */
+   has no server count yet, so that panel is hidden there, and the CSS then shows "What the widget shows" (.wkey) in its place. The prototype keeps its sample numbers */
 {const sk=$('#addW').closest('.plc').querySelector('.pn.sp'),bn=$('#bdgN'),bd=bn&&bn.closest('.bdg'),ivN=$('#invN'),ivP=$('#invP'),off=()=>{[bd,ivN,ivP].forEach(x=>{if(x)x.hidden=true})};
  if(SITE){if(sk)sk.hidden=true;off()}
  HK.mine=()=>{const a=API();if(!SITE||!a)return;if(!AU.user){AU.ref=null;off();return}
@@ -5586,21 +5586,18 @@ const copyLink=async()=>{const u=shUrl();let ok=false;try{await navigator.clipbo
  if(ok)toast('Link copied. Paste it anywhere; the preview card comes with it.',{ic:'ok'});else{const f=$('#shUrl');if(f&&vis(f)){f.focus();f.select()}toast('Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.',{ic:'info',ms:6500})}};
 const shFit=()=>{const o=$('#share');if(!o.classList.contains('on'))return;const nar=innerWidth<900,c=$('#shc'),aw=nar?innerWidth-56:440,ah=nar?innerHeight-c.offsetHeight-92:Math.min(innerHeight-90,740),k=Math.max(.5,Math.min(1.08,aw/312,ah/660));const w=$('.shp');w.style.width=(312*k).toFixed(1)+'px';w.style.height=(660*k).toFixed(1)+'px';$('#sph').style.transform=`scale(${k.toFixed(4)})`};
 addEventListener('resize',shFit);
-/* on the live site a share goes out for real: X, Reddit or Telegram open with the real link, More apps uses the device's own share sheet
-   (or copies the link). The phone above, its made-up chat and the "Sent to" receipts are the prototype's picture of that and are not used there.
-   An invite uses the reader's own link from GET /me/referral */
+/* on the live site a share goes out for real through HK.shareOut (the design's: X, Reddit or Telegram open in a new tab with a note, More apps
+   uses the device's own share sheet, and without one a small sheet shows the link preview and the link to copy). The phone above, its made-up chat
+   and the "Sent to" receipts are the prototype's picture of that and are not used there. An invite uses the reader's own link from GET /me/referral
+   and has no preview picture; a story passes its link preview (WWPH.og on /v2) */
 const liveShare=(i,app,kind)=>{const a=API(),inv=kind==='invite',T=x=>window.WWPL10N&&WWPL10N.t?WWPL10N.t(x):x;
- const out=(url,text,title)=>{text=T(text);title=T(title);const u=encodeURIComponent(url),t=encodeURIComponent(text),to={x:`https://x.com/intent/tweet?text=${t}&url=${u}`,rd:`https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(title)}`,tg:`https://t.me/share/url?url=${u}&text=${t}`}[app];
-  if(a&&a.track)a.track(inv?'invite_share':'issue_share',{method:app||'sheet'});
-  if(to){window.open(to,'_blank','noopener');return}
-  if(navigator.share){navigator.share({title,text,url}).catch(()=>{});return}
-  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied. Paste it anywhere; the preview card comes with it.',{ic:'ok'}),()=>toast(`Copy this link: ${url}`,{ic:'info',ms:9000}))};
+ const out=(url,text,title,og)=>{if(a&&a.track)a.track(inv?'invite_share':'issue_share',{method:app||'sheet'});HK.shareOut(app,url,T(text),T(title),og)};
  if(inv){if(!AU.user){toast('Log in to get your invite link.',{ic:'info',link:['Log in','#login']});return}
   const go=u=>out(u,'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.',app==='rd'?'A news globe that only shows changes three outlets agree on':'Join me on WeWantPeace');
   if(AU.ref){go(AU.ref);return}
   a.referral().then(r=>{const d=r&&r.ok&&r.data;if(!d||!d.referral_url){toast(aErr(r||{}),{ic:'info'});return}AU.ref=d.referral_url;go(AU.ref)});return}
  const s=S[i==null||i<0?shI:i];if(!s)return;
- out(`https://www.wewantpeace.live/issues/${encodeURIComponent(s.id)}?ref=share&ch=${app||'link'}`,s.ver?`${s.place}: ${s.h}. Verified by ${s.n} independent outlets.`:`${s.place}: ${s.h}. Unconfirmed so far, ${s.n} outlet${s.n>1?'s':''}.`,`${s.place}: ${s.h}`)};
+ out(`https://www.wewantpeace.live/issues/${encodeURIComponent(s.id)}?ref=share&ch=${app||'link'}`,s.ver?`${s.place}: ${s.h}. Verified by ${s.n} independent outlets.`:`${s.place}: ${s.h}. Unconfirmed so far, ${s.n} outlet${s.n>1?'s':''}.`,`${s.place}: ${s.h}`,window.WWPH?WWPH.og(s):'')};
 const shareOpen=(i,app,kind)=>{if(SITE){liveShare(i,app,kind);return}SH.kind=kind||'story';SH.i=i==null||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
 $('#share').addEventListener('click',e=>{const ap=e.target.closest('[data-app]');if(ap){pick(ap.dataset.app,ap.dataset.to);requestAnimationFrame(shFit);return}
  const p=e.target.closest('[data-p]');if(!p)return;const k=p.dataset.p;
