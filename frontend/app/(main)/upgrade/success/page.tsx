@@ -27,11 +27,24 @@ function UpgradeSuccessContent() {
   const [showButtons, setShowButtons] = useState(false);
 
   useEffect(() => {
+    // 새 화면(/v2)에서 연 웹 결제(Dodo)는 캐빈 영수증(#paid)으로 돌려보낸다. 표시는 /v2 가 결제 직전에 남긴다.
+    // 결제 결과(status)를 넘기면 /v2 가 서버에 요금제가 켜질 때까지 확인하고 영수증 도장을 찍는다.
+    // 이 페이지는 그대로 둔다: 앱·토스 결제와 표시가 없는 옛 화면 결제는 지금처럼 여기서 끝난다.
+    let fromV2 = false;
+    try {
+      const at = Number(localStorage.getItem("wwp-v2-checkout") || 0);
+      fromV2 = at > 0 && Date.now() - at < 3 * 60 * 60 * 1000;
+    } catch {}
+    if (fromV2) {
+      const st = searchParams.get("status") || "";
+      window.location.replace(`/v2?pay=${encodeURIComponent(st)}#paid`);
+      return;
+    }
     requestAnimationFrame(() => setShow(true));
     const t1 = setTimeout(() => setShowFeatures(true), 400);
     const t2 = setTimeout(() => setShowButtons(true), 700);
     return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
+  }, [searchParams]);
 
   const features = [
     {

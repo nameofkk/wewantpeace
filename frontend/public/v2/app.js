@@ -665,10 +665,15 @@ const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
 /* the received stamp: double rule, the words and the date band, in violet-blue ink. The noise mask leaves the small gaps a rubber stamp leaves */
 const stampSVG=dt=>`<svg viewBox="0 0 150 84"><defs><filter id="stInk" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="i"/><feTurbulence type="turbulence" baseFrequency=".05" numOctaves="1" seed="4" result="w"/><feDisplacementMap in="i" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#stInk)" fill="none" stroke="#3b3f9c"><rect x="3" y="3" width="144" height="78" rx="7" stroke-width="3.2"/><rect x="8.5" y="8.5" width="133" height="67" rx="3.5" stroke-width="1.3"/><g fill="#3b3f9c" stroke="none" text-anchor="middle" style="font-family:var(--ui)"><text x="75" y="22.5" font-size="10" font-weight="700" textLength="74" lengthAdjust="spacing">PAYMENT</text><text x="75" y="45" font-size="22" font-weight="800" textLength="118" lengthAdjust="spacingAndGlyphs">RECEIVED</text><text x="75" y="64.5" font-size="11.5" font-weight="700" textLength="96" lengthAdjust="spacing">${dt}</text></g><path d="M15 51.5H135M15 69H135" stroke-width="1.3"/></g></svg>`;
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
+ /* back from the payment page before the payment provider has told the server: say so, and keep asking (HK.payWait below) */
+ if(st==='paid'&&!p&&SITE){const late=AU.payWait==='late';
+  return late?`<h3>Still confirming your payment</h3><p class="pdsub">Dodo Payments has not confirmed the payment to us yet. If you were charged, your plan switches on by itself once they do, so you do not need to pay again.</p><div class="tact"><button type="button" class="tbtn sm solid" data-paychk>Check again</button><a class="tbtn sm" href="#plans">Plans</a></div><p class="legal">Still on Free after an hour? Write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a> with the email on your receipt.</p>`
+   :`<h3>Confirming your payment</h3><p class="pdsub"><span class="spin" aria-hidden="true"></span> Waiting for Dodo Payments to confirm it. This usually takes a few seconds.</p><p class="legal">Keep this page open. Your receipt appears here.</p>`}
  if(st==='paid'&&p){const ps=!!AU.pass,cy=AU.cycle,life=!ps&&cy==='l',amt=ps?PRC.pass.m:PRC.pro[cy]||PRC.pro.m,now=Date.now(),dt=fmtD(now),d=AU.stD||0,nw=AU.stNew;
-  /* the dates on the receipt count from the day it was paid: a month or a year on, or 30 days for the pass. The account screen then shows the same date */
+  /* the dates on the receipt count from the day it was paid: a month or a year on, or 30 days for the pass. The account screen then shows the same date.
+     On the live site the server's renewal date is used as it is */
   const pd=new Date(now),Y=pd.getUTCFullYear(),M=pd.getUTCMonth(),dd=pd.getUTCDate(),add=(y,m)=>fmtD(Date.UTC(y,m,Math.min(dd,new Date(Date.UTC(y,m+1,0)).getUTCDate()))),
-   nx=nw||!AU.renew?(ps?fmtD(now+30*864e5):cy==='y'?add(Y+1,M):add(Y,M+1)):AU.renew;if(nw&&!life)AU.renew=nx;
+   nx=(nw&&!SITE)||!AU.renew?(ps?fmtD(now+30*864e5):cy==='y'?add(Y+1,M):add(Y,M+1)):AU.renew;if(nw&&!life&&!SITE)AU.renew=nx;
   const rows=[['Plan',ps?'Travel pass (30 days)':'Pro, '+({y:'yearly',l:'for life'}[cy]||'monthly')],[ps?'Ends':life?'Renews':'Next charge',life?'Never':`<span class="num">${nx}</span>`],['Paid with',so?so[1]:'Card (Dodo Payments)']];
   if(!API())rows.push(['Receipt','<span class="num">WWP-7Q2K-31</span> (sample)']);
   if(nw){AU.stNew=0;setTimeout(()=>ibSnd('thunk'),d+170)}
@@ -699,7 +704,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
  return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div>${HAS('pricing.sendCheckin')?'<div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div>':''}<div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="/v2/pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="/v2/pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="/v2/pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="/v2/pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
- $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
+ $('#tMode').textContent=ac?(st==='paid'&&!AU.plan&&SITE?'Confirming payment':ACM[st]||ACM[0]):st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
  const ac0=ac&&(st===0||st==='set'||st==='mkt'||st==='paid');const ts=$('#tSteps');ts.hidden=ac0;ts.innerHTML=L.map((n,k)=>`<li class="${st==='done'||st==='gone'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
  const tf=$('#tFree');tf.className='tfree'+(ac0?' acs':'');wA.classList.toggle('sset',ac&&(st==='set'||st==='mkt'));wA.classList.toggle('spaid',ac&&st==='paid');tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
  let h='';
@@ -1405,6 +1410,7 @@ wA.addEventListener('click',e=>{const t=e.target;
  const dn=t.closest('[data-done]');if(dn){const a=API();if(!a){AU.step='done';drawAuth();return}
   const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'};busy(dn,'Saving');
   Promise.all(AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')}))).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
+ if(t.closest('[data-paychk]')){HK.payChk&&HK.payChk();return}
  if(t.closest('[data-ckopen]')){ckOpen();return}
  if(t.closest('[data-adel]')){AU.step='del1';drawAuth();return}
  if(t.closest('[data-akeep]')){AU.step=0;drawAuth();return}
@@ -1425,6 +1431,19 @@ const momReplay=()=>{if(!MOM)return;const a=API(),run=(rg,ts)=>{const b=$(`#tm b
   toast(`Replaying a shared moment: the globe as it was at ${w}${rg?`, with the last ${rg} days`:''}.`,{ic:'ok',ms:6500})};
  if(a&&a.pricing&&a.pricing.moment)a.pricing.moment(MOM.sl).then(r=>{const d=r&&r.ok&&r.data||{};run(+d.range_days||MOM.rg,d.ts?new Date(d.ts):MOM.ts)},()=>run(MOM.rg,MOM.ts));else run(MOM.rg,MOM.ts)};
 if(MOM)setTimeout(momReplay,1800);
+/* back from the payment page: /upgrade/success sends a web checkout started here to ?pay=<status>#paid (frontend app/(main)/upgrade/success).
+   The plan switches on when Dodo Payments' webhook reaches the server, which can come a few seconds after the person does. Until then the
+   receipt tablet says it is confirming and asks the server again every 3 s for 90 s; the stamp lands once the plan is really on.
+   A failed or cancelled payment goes back to the plans with a note. The prototype has no server and skips all of this */
+{const a=API(),q=new URLSearchParams(location.search),ps=q.get('pay');
+ if(a&&ps!=null){try{localStorage.removeItem('wwp-v2-checkout')}catch(e){}q.delete('pay');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  if(/^(failed|cancelled|canceled|expired|declined)$/i.test(ps)){location.hash='plans';setTimeout(()=>toast('The payment did not go through, so nothing was charged. You can try again here.',{ic:'info',ms:9000}),900)}
+  else{let t0=Date.now(),busy=0;AU.payWait=1;
+   const show=()=>{if(location.hash!=='#paid'||!AU.user)return;if(AU.step!=='paid'){AU.step=0;acGo('paid')}else drawAuth()},
+   tick=()=>{if(busy)return;busy=1;a.session().then(r=>{busy=0;if(r&&r.ok)applySess(r.data);
+    if(AU.plan){AU.payWait=null;if(location.hash==='#paid'){if(AU.step==='paid'){AU.stNew=1;AU.stD=RM?0:260;drawAuth()}else{AU.step=0;acGo('paid')}}return}
+    if(Date.now()-t0<9e4){show();setTimeout(tick,3000)}else{AU.payWait='late';show()}},()=>{busy=0;if(Date.now()-t0<9e4)setTimeout(tick,3000);else{AU.payWait='late';show()}})};
+   HK.payChk=()=>{t0=Date.now();AU.payWait=1;show();tick()};tick()}}}
 {const a=API();if(a)a.session().then(r=>{if(!r.ok)return;applySess(r.data);if(AU.need&&/^#(signup|login)$/.test(location.hash)){AU.mode='signup';AU.step=1;drawAuth()}})}
 const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user=AU.user||{email:AU.email||'you@example.com'};if(first&&!API())fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
  let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
@@ -2004,10 +2023,10 @@ const drawBuy=()=>{if(byK==='pass'){drawPass();return}const nm='Pro',p=PRC[byK][
 /* the travel pass: one payment for 30 days of Pro, sold on the web only */
 const drawPass=()=>{$('#byC').innerHTML=`<h2 id="byH">Travel pass</h2><div class="byr"><div class="byp"><b class="num roll"><span>$${PRC.pass.m}</span></b><span>once</span></div><div class="byt"><b>Pro until ${D_T30}</b><span>One payment. It does not renew, and there is nothing to cancel.</span></div></div><ul class="byg">${GETS.pass.map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col"><button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-x>Not now</button></div>`};
 const buyPass=()=>{if(!AU.user){AU.pend='pass';location.hash='signup';toast('Create a free account first. The pass attaches to it.',{ic:'info'});return}if(AU.plan){toast(AU.pass?`Your travel pass runs until ${AU.renew||D_T30}.`:'You already have Pro, so a travel pass adds nothing.',{ic:'info'});return}
- const a=API();if(a&&a.buyPass){a.buyPass('plans').then(r=>{if(r&&!r.ok&&r.code!=='cancelled')toast(aErr(r),{ic:'info'})});return}
+ const a=API();if(a&&a.buyPass){try{localStorage.setItem('wwp-v2-checkout',String(Date.now()))}catch(e){}a.buyPass('plans').then(r=>{if(r&&!r.ok&&r.code!=='cancelled')toast(aErr(r),{ic:'info'})});return}
  byK='pass';byC='l';byNow=0;drawBuy();sheetOpen('#buyOv')};
 const buy=k=>{if(!AU.user){AU.pend=k;location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}
- const a=API();if(a){a.checkout(k,bill,'plans').then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
+ const a=API();if(a){try{localStorage.setItem('wwp-v2-checkout',String(Date.now()))}catch(e){}a.checkout(k,bill,'plans').then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
  byK=k;byC=bill;byNow=0;drawBuy();sheetOpen('#buyOv')};
 const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}const a=API();if(a&&!AU.pass&&AU.tier!=='business'){a.manage();return}drawManage();sheetOpen('#buyOv')};
 const drawManage=conf=>{if(AU.tier==='business'||AU.pass){$('#byC').innerHTML=`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${AU.pass?'Travel pass':'Business'}</b><span>${AU.pass?'30 days of Pro':'for your team'}</span></div><div class="byt">${AU.pass?`<b>Ends on ${AU.renew||D_T30}</b><span>It does not renew, so there is nothing to cancel.</span>`:'<b>Set up with us</b><span>To change seats or billing, write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a>.</span>'}</div></div><div class="fba col"><button class="tbtn" data-x>Close</button></div>`;return}
