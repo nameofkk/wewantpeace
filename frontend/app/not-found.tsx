@@ -4,8 +4,10 @@ import Link from "next/link";
 import { Home, AlertTriangle } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t } from "@/lib/i18n";
+import { V2_HOME } from "@/lib/v2-home";
+import { V2Pages } from "@/components/v2/V2Pages";
 
-export default function NotFound() {
+function OldNotFound() {
   const lang = useAppStore((s) => s.lang);
 
   return (
@@ -25,4 +27,9 @@ export default function NotFound() {
       </Link>
     </div>
   );
+}
+
+// 첫 화면 전환 스위치가 켜지면 새 디자인의 404(디자인 시안 pages.html#notfound)로 (지시문 5-1)
+export default function NotFound() {
+  return V2_HOME ? <V2Pages k="notfound" /> : <OldNotFound />;
 }
