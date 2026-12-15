@@ -1,11 +1,23 @@
 /**
- * 남는 페이지(약관·개인정보·환불·계정 삭제·404·오류)를 디자인 시안(public/v2/pages.js)으로 그릴 때 넘기는 실제 값.
+ * 남는 페이지(약관·개인정보·환불·계정 삭제·404·오류·주간 브리프·메일 해지·지난 메일)를 디자인 시안(public/v2/pages.js)으로 그릴 때 넘기는 실제 값.
  * 글은 지금 옛 페이지가 쓰는 것과 같은 곳(lib/legal-data.ts, lib/i18n.ts)에서 가져온다. 그래서 약관을 고치면 두 모양 모두 바뀐다.
  */
 import * as LD from "@/lib/legal-data";
 import { t } from "@/lib/i18n";
+import { API_BASE } from "@/lib/api";
 
-export type V2PageKey = "terms" | "privacy" | "refund" | "deletion" | "notfound" | "error";
+export type V2PageKey =
+  | "terms"
+  | "privacy"
+  | "refund"
+  | "deletion"
+  | "notfound"
+  | "error"
+  | "brief" // /brief
+  | "brief-ok" // /brief/confirm
+  | "brief-off" // /brief/unsubscribe
+  | "unsub" // /unsubscribe (회원 주간 메일)
+  | "archive"; // /newsletter
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
@@ -22,6 +34,10 @@ export interface V2PageInput {
   ref?: string;
   /** 오류 페이지 "Try again" */
   retry?: () => void;
+  /** 서버 주소. 브리프 신청·확인·해지, 주간 메일 해지·언어, 지난 메일 목록이 부른다 (backend briefs.py, newsletter.py) */
+  api: string;
+  /** 분석 이벤트 (옛 페이지와 같은 이름: brief_subscribe) */
+  track?: (name: string, props?: Record<string, string>) => void;
 }
 
 const DEL_KEYS = [
@@ -75,6 +91,7 @@ export function pageInput(k: V2PageKey, lang: string, extra: Partial<V2PageInput
       DEL_EN: deletion("en"),
     },
     contact: LD.CONTACT_EMAIL,
+    api: API_BASE,
     phone,
     tel,
     dates: { terms: effective("terms_date"), privacy: effective("privacy_date"), refund: effective("refund_date") },

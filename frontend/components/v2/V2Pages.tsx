@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 남는 페이지(약관·개인정보·환불·계정 삭제·404·오류)를 새 디자인으로 그리는 껍데기 (지시문 5-1).
+ * 남는 페이지(약관·개인정보·환불·계정 삭제·404·오류·주간 브리프·메일 해지·지난 메일)를 새 디자인으로 그리는 껍데기 (지시문 5-1).
  *
  * 화면은 디자인 시안 design/prototype/pages.html 을 그대로 옮긴 public/v2/pages.js·pages.css 가 그린다
  * (scripts/sync_v2.py → sync_v2_pages.py 가 만든다. 디자인 수정은 시안에서).
@@ -9,7 +9,9 @@
  * 첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜졌을 때만 쓰인다. 꺼지면 옛 페이지 그대로.
  */
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { WWP_API } from "@/lib/v2/bridge";
+import { trackEvent } from "@/lib/analytics";
 import { pageInput, type V2PageInput, type V2PageKey } from "@/lib/v2/pages-data";
 
 declare global {
@@ -46,7 +48,12 @@ export function V2Pages({ k, a, errRef, retry }: { k: V2PageKey; a?: string; err
     if (window.__wwpPagesAt) return;
     window.__wwpPagesAt = location.pathname;
     const lang = document.documentElement.dataset.lang || "en";
-    window.WWP_PAGE = pageInput(k, lang, { a, ref: errRef, retry });
+    window.WWP_PAGE = pageInput(k, lang, {
+      a,
+      ref: errRef,
+      retry,
+      track: (name, props) => void trackEvent(name, props),
+    });
     window.WWP_API = WWP_API;
     const fonts = () => {
       for (const f of window.__WWP_PAGES_FONTS || []) {
@@ -84,4 +91,10 @@ export function V2Pages({ k, a, errRef, retry }: { k: V2PageKey; a?: string; err
       <div ref={root} id="wwpPages" />
     </>
   );
+}
+
+/** 한 layout 이 여러 주소를 맡을 때(/brief, /brief/confirm, /brief/unsubscribe) 주소로 페이지를 고른다 */
+export function V2PagesByPath({ map, fallback }: { map: Record<string, V2PageKey>; fallback: V2PageKey }) {
+  const path = (usePathname() || "/").replace(/\/+$/, "") || "/";
+  return <V2Pages k={map[path] ?? fallback} />;
 }
