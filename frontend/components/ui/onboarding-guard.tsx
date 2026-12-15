@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth, getFirebaseAuth } from "@/lib/auth";
 import { markOnboardingDone } from "@/lib/utils";
 import { SplashScreen } from "./splash-screen";
+import { V2_HOME } from "@/lib/v2-home";
 
 /** 공유 링크로 접근 가능한 경로들.
  * /brief 는 스레드 댓글·메일 확인 링크로 처음 들어오는 사람이 대부분이라
@@ -74,7 +75,9 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    if (!done && !isOnboardingPage && !isAdminPage && !isV2Page(pathname)) {
+    // 첫 화면 전환(캐빈이 /) 뒤에는 옛 온보딩이 은퇴한다(/onboarding 은 / 로 이동, lib/v2-retired.ts).
+    // 캐빈만 써 온 사람은 onboarding_done 이 없으니, 여기서 보내면 /refund·/upgrade 같은 남는 페이지가 첫 화면으로 튕긴다
+    if (!done && !isOnboardingPage && !isAdminPage && !isV2Page(pathname) && !V2_HOME) {
       router.replace("/onboarding");
     }
     setChecked(true);
