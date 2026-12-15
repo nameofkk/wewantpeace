@@ -76,6 +76,9 @@ body.cabin #gl{touch-action:none}
 #css3d .wall::-webkit-scrollbar,#css3d .wall *::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){#css3d .wall::after{transition:none}}
 body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
+/* owner 12-14 night ("cut the home page lag to 0.1 s"): on the home page the walls are not drawn but keep the layout they had in the
+   intro, so stepping into the cabin does not lay out and page-fit all three walls again in the middle of the camera move */
+@supports (content-visibility:hidden){body:not(.cabin) #css3d{display:block;content-visibility:hidden}}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
 #flat{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #flat .wall{pointer-events:auto}
@@ -104,7 +107,7 @@ body.home::after{transition:opacity .9s ease}
 body.intro::after{opacity:0!important}
 /* the window is the real cabin window: the console under it (a 3D page panel) stays in view, then fades with the frame.
    The control strip that sits over it in the cabin is an app control, so it waits for the cabin */
-body.intro #css3d{display:block!important;z-index:2}
+body.intro #css3d{display:block!important;z-index:2;content-visibility:visible}
 body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!important}
 #intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(6vw,20px) max(84px,calc(env(safe-area-inset-bottom,0px) + 76px));background:rgba(4,7,12,0);transition:background-color .26s ease,opacity .5s ease;cursor:default}
 #intro[hidden]{display:none}
@@ -764,6 +767,15 @@ body.reading .hud{display:none!important}
 .scard img{display:block;width:100%;height:100%;object-fit:cover}
 .sp{padding:11px 14px;font-size:13px;color:var(--dim)}
 .sp b{color:var(--ink);font-weight:500;display:block;margin-bottom:3px}
+/* the widget key stands in for the weekly-brief run on the live site, which has no server count for it yet and hides that panel (PR #48);
+   it names the parts of the laptop widget drawn above the card that the picture does not spell out (its update time is written on it) */
+.plc .wkey{display:none}
+.plc .pn.sp[hidden]+.wkey{display:block}
+.wkey dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:5px 0 1px}
+.wkey dt{color:var(--ink);font-weight:500}
+.wkey dd{margin:0}
+.lkog{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;border:1px solid var(--line2);margin:0 0 12px;background:#000}
+.fba.lkap{justify-content:flex-start}.fba.lkap [data-x]{margin-left:auto}
 .prog{display:flex;gap:4px;margin:7px 0}
 .prog i{flex:1;height:5px;border-radius:3px;background:var(--line2)}
 .prog i.f{background:var(--ink)}
@@ -3818,6 +3830,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="plank" aria-hidden="true"><span>Laptop</span><span>Phone</span><span>Link preview</span><i class="br l"></i><i class="br r"></i><i class="cord"></i></div>
   <div class="plc"><i class="straps" aria-hidden="true"></i><b>Desktop widget</b><span id="wNote">Free includes one widget; more come with Pro.</span><div class="acts"><button class="btn sm" id="addW">Add a widget</button><a class="btn sm" href="#widgets" data-wg="desk">Preview</a></div>
    <div class="pn sp"><b>Weekly briefs read: <span class="num">3</span> in a row</b>Miss a week and the run keeps going once. No guilt either way.<div class="prog"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+   <div class="pn sp wkey"><b>What the widget shows</b><dl><dt>Place</dt><dd>The first place you follow, and its outlet count</dd><dt>Pop-ups</dt><dd>Verified alerts beside it, up to 5 a day on Free</dd></dl></div>
    <div class="pn sp"><b>Help verify</b>Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.<div class="bdg"><svg viewBox="0 0 42 42" aria-hidden="true"><defs><linearGradient id="bdR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".35" stop-color="#c9a24f"/><stop offset=".7" stop-color="#8a6a28"/><stop offset="1" stop-color="#5b4418"/></linearGradient><radialGradient id="bdE" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#2f5d8c"/><stop offset=".7" stop-color="#1b3a5c"/><stop offset="1" stop-color="#11263d"/></radialGradient></defs><circle cx="21" cy="21" r="19.5" fill="url(#bdR)"/><circle cx="21" cy="21" r="19.5" fill="none" stroke="#3d2d0f" stroke-width=".8" opacity=".6"/><circle cx="21" cy="21" r="15.6" fill="#4a3810"/><circle cx="21" cy="21" r="15" fill="url(#bdE)"/><circle cx="21" cy="21" r="8.2" fill="none" stroke="#e8d7a8" stroke-width="1.3"/><path d="M12.8 21h16.4M21 12.8c-3 2.3-3 14.1 0 16.4M21 12.8c3 2.3 3 14.1 0 16.4" fill="none" stroke="#e8d7a8" stroke-width="1"/><path d="m26.2 25.6 2.4 2.5 5-6" fill="none" stroke="#f2c25a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 15.5A14 14 0 0 1 17 7.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/><path d="M24 30.5 30.5 23.2" stroke="#fff" stroke-width=".35" opacity=".35"/><circle cx="7.2" cy="25" r=".7" fill="#fff6d8" opacity=".7"/></svg><span><b>Contributor badge</b><span class="num" id="bdgN">2</span> links held up</span></div><div class="acts"><button class="btn sm" data-fb="src">Add a link</button><button class="btn sm" data-fb="bad">Flag a mistake</button></div></div></div>
   <div class="plc"><i class="straps" aria-hidden="true"></i><b>Phone widgets</b><span>Home screen, lock screen and the Dynamic Island, with the same outlet counts.</span><div class="acts"><a class="btn sm" href="#widgets" data-wg="home">See every widget</a></div>
    <div class="pn sp gapp"><span class="qr"><svg viewBox="-2 -2 41 41" role="img" aria-label="QR code for the WeWantPeace Android app on Google Play" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM10 0h2v1h-2zM16 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM25 0h3v1h-3zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h3v1h-3zM20 1h1v1h-1zM22 1h1v1h-1zM25 1h3v1h-3zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h2v1h-2zM16 2h2v1h-2zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h2v1h-2zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h2v1h-2zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h2v1h-2zM22 4h2v1h-2zM25 4h4v1h-4zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h2v1h-2zM14 5h1v1h-1zM16 5h6v1h-6zM24 5h5v1h-5zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM24 8h6v1h-6zM31 8h1v1h-1zM1 9h1v1h-1zM3 9h3v1h-3zM9 9h3v1h-3zM13 9h3v1h-3zM19 9h5v1h-5zM25 9h1v1h-1zM28 9h3v1h-3zM36 9h1v1h-1zM1 10h1v1h-1zM3 10h4v1h-4zM10 10h3v1h-3zM16 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM30 10h1v1h-1zM35 10h2v1h-2zM0 11h4v1h-4zM5 11h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM32 11h2v1h-2zM0 12h2v1h-2zM5 12h3v1h-3zM11 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h2v1h-2zM28 12h4v1h-4zM33 12h1v1h-1zM35 12h2v1h-2zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h2v1h-2zM12 13h3v1h-3zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h1v1h-1zM29 13h3v1h-3zM34 13h3v1h-3zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h2v1h-2zM10 14h1v1h-1zM12 14h1v1h-1zM16 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM30 14h3v1h-3zM34 14h1v1h-1zM36 14h1v1h-1zM2 15h3v1h-3zM8 15h2v1h-2zM11 15h9v1h-9zM23 15h4v1h-4zM28 15h1v1h-1zM32 15h1v1h-1zM5 16h2v1h-2zM9 16h3v1h-3zM14 16h2v1h-2zM18 16h2v1h-2zM22 16h3v1h-3zM28 16h3v1h-3zM33 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM13 17h4v1h-4zM18 17h3v1h-3zM26 17h1v1h-1zM28 17h3v1h-3zM32 17h1v1h-1zM34 17h3v1h-3zM0 18h9v1h-9zM12 18h1v1h-1zM14 18h3v1h-3zM21 18h1v1h-1zM24 18h1v1h-1zM28 18h2v1h-2zM33 18h4v1h-4zM1 19h3v1h-3zM8 19h3v1h-3zM12 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h2v1h-2zM34 19h2v1h-2zM0 20h1v1h-1zM2 20h2v1h-2zM5 20h2v1h-2zM8 20h1v1h-1zM13 20h4v1h-4zM20 20h2v1h-2zM23 20h4v1h-4zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM8 21h2v1h-2zM13 21h2v1h-2zM16 21h1v1h-1zM20 21h3v1h-3zM24 21h2v1h-2zM28 21h4v1h-4zM33 21h1v1h-1zM35 21h2v1h-2zM1 22h2v1h-2zM6 22h3v1h-3zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM25 22h1v1h-1zM29 22h2v1h-2zM35 22h2v1h-2zM1 23h5v1h-5zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h4v1h-4zM17 23h1v1h-1zM19 23h7v1h-7zM28 23h3v1h-3zM35 23h2v1h-2zM0 24h1v1h-1zM4 24h6v1h-6zM12 24h1v1h-1zM14 24h2v1h-2zM20 24h1v1h-1zM22 24h2v1h-2zM25 24h3v1h-3zM29 24h2v1h-2zM33 24h1v1h-1zM35 24h1v1h-1zM1 25h1v1h-1zM4 25h2v1h-2zM7 25h2v1h-2zM10 25h2v1h-2zM13 25h5v1h-5zM20 25h2v1h-2zM24 25h1v1h-1zM29 25h2v1h-2zM33 25h4v1h-4zM0 26h1v1h-1zM2 26h1v1h-1zM6 26h3v1h-3zM11 26h1v1h-1zM13 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h4v1h-4zM33 26h1v1h-1zM36 26h1v1h-1zM1 27h3v1h-3zM7 27h2v1h-2zM10 27h4v1h-4zM15 27h1v1h-1zM17 27h2v1h-2zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h3v1h-3zM6 28h2v1h-2zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM20 28h3v1h-3zM24 28h1v1h-1zM26 28h7v1h-7zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h2v1h-2zM35 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM13 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM25 30h1v1h-1zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h2v1h-2zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h3v1h-3zM15 31h6v1h-6zM22 31h1v1h-1zM27 31h2v1h-2zM32 31h3v1h-3zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h5v1h-5zM23 32h1v1h-1zM25 32h2v1h-2zM28 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h5v1h-5zM14 33h6v1h-6zM21 33h1v1h-1zM24 33h1v1h-1zM31 33h2v1h-2zM34 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM19 34h1v1h-1zM22 34h1v1h-1zM28 34h2v1h-2zM31 34h6v1h-6zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h3v1h-3zM16 35h1v1h-1zM19 35h4v1h-4zM25 35h4v1h-4zM31 35h1v1h-1zM0 36h7v1h-7zM8 36h2v1h-2zM13 36h1v1h-1zM15 36h3v1h-3zM20 36h3v1h-3zM24 36h2v1h-2zM27 36h4v1h-4zM35 36h2v1h-2z" fill="#111"/></svg></span><span><b>Android app</b>Scan, or <a href="https://play.google.com/store/apps/details?id=com.wewantpeace.app" target="_blank" rel="noopener">open Google Play</a>. iPhone app planned.</span></div></div>
@@ -5323,6 +5336,15 @@ const unfollow=(cc,quiet)=>{const i=fol.indexOf(cc);if(i<0)return;syncFol(cc,fal
 let TL={k:''};
 const tlO=()=>$('#tlOv'),tlShut=()=>sheetClose(tlO());
 const copyLnk=()=>{const i=$('#lnkI');if(!i)return;const ok=()=>toast('Link copied.',{ic:'ok'}),no=()=>{i.select();toast('Select the link and copy it.',{ic:'info'})};try{navigator.clipboard.writeText(i.value).then(ok,no)}catch(x){no()}};
+/* live site share (PR #48: its liveShare hands the real link here, the prototype keeps the phone picture). X, Reddit and Telegram open in a new tab
+   and a note here says so; More apps uses the device's own share sheet, and where a browser has none (most desktop browsers) a small sheet
+   shows the link preview and the link to copy, with the three apps beside it. Nothing here claims a post was made: only the person's tab can */
+const LSA={x:'X',rd:'Reddit',tg:'Telegram'};
+HK.shareOut=(app,url,text,title,og)=>{const u=encodeURIComponent(url),t=encodeURIComponent(text),to={x:`https://x.com/intent/tweet?text=${t}&url=${u}`,rd:`https://www.reddit.com/submit?url=${u}&title=${encodeURIComponent(title)}`,tg:`https://t.me/share/url?url=${u}&text=${t}`}[app];
+ if(to){window.open(to,'_blank','noopener');toast(`${LSA[app]} opens in a new tab with the link. Nothing is posted until you post it there.`,{ic:'ok',ms:5200});return}
+ if(navigator.share){navigator.share({title,text,url}).catch(()=>{});return}
+ TL={k:'link',url,text,title,og:og||null};drawLink();sheetOpen('#tlOv')};
+const drawLink=()=>{const st=!!TL.og;$('#tlC').innerHTML=`<h2 id="tlH">${st?'Share this story':'Share your invite link'}</h2>${st?`<img class="lkog" src="${esc(TL.og)}" width="1200" height="630" alt="Link preview: ${esc(TL.title)}">`:''}<p class="fbp">${st?'This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.':'Friends who join with this link count toward your free month of Pro.'}</p>${lnkBox(TL.url,'Link to share')}<div class="fba lkap">${Object.keys(LSA).map(k=>`<button type="button" class="tbtn" data-lso="${k}">${LSA[k]}</button>`).join('')}<button type="button" class="tbtn solid" data-x>Done</button></div>`};
 const lnkBox=(u,lbl)=>`<div class="lnk"><input id="lnkI" readonly value="${esc(u)}" aria-label="${lbl}"><button type="button" class="tbtn" data-copy>Copy</button></div>`;
 const rnd6=()=>Math.random().toString(36).slice(2,8);
 /* sample GeoNames rows for the prototype: geonameid, name, country code, country, population. The site asks WWP_API.pricing.searchPlaces */
@@ -5434,6 +5456,7 @@ const icsGo=b=>{const f=$('#icF').files[0],u=$('#icU').value.trim(),er=$('#tlErr
 tlO().addEventListener('click',e=>{const t=e.target;
  if(t.closest('a[href^="#"]')){tlShut();return}
  if(t.closest('[data-copy]')){copyLnk();return}
+ const lo=t.closest('[data-lso]');if(lo&&TL.k==='link'){const L=TL;tlShut();HK.shareOut(lo.dataset.lso,L.url,L.text,L.title,L.og);return}
  const pt=t.closest('[data-pt]');if(pt){if(PK.t===pt.dataset.pt)return;PK.t=pt.dataset.pt;PK.q='';drawPick();pickSearch();return}
  const ri=t.closest('#plR [data-i]');if(ri){PK.sel=PK.res[+ri.dataset.i];$$('#plR [data-i]').forEach(x=>x.setAttribute('aria-pressed',x===ri));$('#plAdd').disabled=false;$('#plErr').textContent='';return}
  const rr=t.closest('#plRad [data-r]');if(rr){PK.r=+rr.dataset.r;$$('#plRad [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===rr));return}
@@ -5874,7 +5897,7 @@ const spin=new T.Group();earthG.add(spin);
 const v3=(lat,lon,r)=>{const la=lat*Math.PI/180,ph=(lon+180)*Math.PI/180;return new T.Vector3(-Math.cos(ph)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(ph)*Math.cos(la)*r)};
 /* key light from the viewer's upper left: the face you look at is in daylight and the night edge, with its city lights, runs down the right side */
 const SUNW=new T.Vector3(-.62,.36,.7).normalize();
-const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true};
+const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true;if(window.__warm)__warm(200)};
 /* the failure banner sits 10px under the lowest thing fixed along the top: the bar, and in the cabin on a phone the ticker under it */
 const skPos=()=>{const s=$('#skel');if(!s.classList.contains('fail'))return;let y=0;[$('header.top'),$('#tkx')].forEach(e=>{if(!e)return;const c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.display!=='none'&&c.visibility!=='hidden'&&r.height&&r.top<innerHeight/3)y=Math.max(y,r.bottom)});s.style.setProperty('--skt',Math.round(y+10)+'px')};
 const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t}<a class="btn sm solid" href="#list">Open the list view</a>`;skPos()};
@@ -5990,7 +6013,7 @@ const glows=Object.entries(CEN).map(([cc,[la,lo,sz]])=>{const g=onSurf(la,lo,ER*
 /* labels */
 const grp=[];S.forEach((s,i)=>{const g=grp.find(g=>Math.hypot(S[g[0]].lat-s.lat,S[g[0]].lon-s.lon)<2.5);g?g.push(i):grp.push([i])});
 $('#labels').innerHTML=grp.map(g=>`<span class="lb off" data-i="${g[0]}"></span>`).join('');
-const lbs=[...$('#labels').children];
+const lbs=[...$('#labels').children];{const lbClr=()=>lbs.forEach(l=>{l._w=0});addEventListener('resize',lbClr);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lbClr);setInterval(lbClr,4000)};
 const grpOrd=grp.map((g,k)=>k).sort((p,q)=>Math.max(...grp[q].map(i=>S[i].n))-Math.max(...grp[p].map(i=>S[i].n)));
 addEventListener('wwp-range',()=>{if(cardI>=0&&!shown(cardI))closeCard()});
 
@@ -6121,7 +6144,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
     const im=h.getImageData(0,0,PW,PH),d=im.data;for(let i=0;i<d.length;i+=4){const v=d[i];d[i]=208;d[i+1]=226;d[i+2]=255;d[i+3]=v}h.putImageData(im,0,0)}
    for(const t of[tx,tb,trg,tgw,thl])t.needsUpdate=true};
   const tx=new T.CanvasTexture(col),tb=new T.CanvasTexture(bmp),trg=new T.CanvasTexture(rgh),tgw=new T.CanvasTexture(glw),thl=new T.CanvasTexture(hal);if(T.sRGBEncoding)tx.encoding=T.sRGBEncoding;for(const t of[tx,tb,trg])t.anisotropy=8;
-  draw();if(document.fonts&&document.fonts.load)document.fonts.load('600 80px Inter').then(draw).catch(()=>{});
+  let LD=[Math.SQRT1_2,Math.SQRT1_2];draw();if(document.fonts&&document.fonts.load)document.fonts.load('600 80px Inter').then(()=>draw(...LD)).catch(()=>{});
   const face=new T.MeshStandardMaterial({map:tx,bumpMap:tb,bumpScale:.006,roughnessMap:trg,roughness:1,metalness:.5,emissiveMap:tgw,emissive:new T.Color(0xd4e6ff),emissiveIntensity:0}),edge=new T.MeshStandardMaterial({color:0xa9b0b7,roughness:.35,metalness:.75});
   /* where it goes: the frame faces that the camera actually shows on this screen. On a laptop that is the lower-right diagonal face,
      mirroring the W1 placard on the lower left; where the console or the zoom dial would cover it, the right-hand face; on a phone the frame
@@ -6138,13 +6161,13 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
   const CAND=[...[.12,.2,.28].map(k=>({k:'recess',p:[0,rcy-k,CZ0+.2],r:[.36,0,0],sh:0})),{k:'side',p:[d1,WY+.02,nz],r:[0,0,Math.PI/2],sh:1},
    ...[[.12,1],[.22,1],[.28,.7]].map(([t,sc])=>({k:'upper',s:sc,p:[urc[0]+u*t,urc[1]-u*t,nz],r:[0,0,-Math.PI/4],sh:1})),{k:'face',p:[lrc[0]+u*.22,lrc[1]+u*.22,nz],r:[0,0,Math.PI/4],sh:1}];
   const brkL=k=>{for(const b of brk.children){b.scale.y=1+(k-.12)/.1;b.position.y=NH/2+.05*b.scale.y}};
-  let cur=null;let lit='';const apply=c=>{G.position.set(...c.p);G.rotation.set(...c.r);G.scale.setScalar(c.s||1);const rz=c.r[2],vx=Math.cos(-rz)-Math.sin(-rz)*-1,vy=Math.sin(-rz)+Math.cos(-rz)*-1,vl=Math.hypot(vx,vy),key=rz.toFixed(3);sh.position.set(vx/vl*.012,vy/vl*.012,-.0035);if(key!==lit&&c===cur){lit=key;draw(vx/vl,-vy/vl)}sh.visible=!!c.sh;brk.visible=!c.sh;if(!c.sh)brkL(rcy-c.p[1]);G.updateMatrixWorld(true)};
+  let cur=null;let lit='0.000';const apply=c=>{G.position.set(...c.p);G.rotation.set(...c.r);G.scale.setScalar(c.s||1);const rz=c.r[2],vx=Math.cos(-rz)-Math.sin(-rz)*-1,vy=Math.sin(-rz)+Math.cos(-rz)*-1,vl=Math.hypot(vx,vy),key=rz.toFixed(3);sh.position.set(vx/vl*.012,vy/vl*.012,-.0035);if(key!==lit&&c===cur){lit=key;LD=[vx/vl,-vy/vl];const ld=LD;(window.requestIdleCallback||setTimeout)(()=>{if(ld===LD)draw(...LD)},{timeout:600})}sh.visible=!!c.sh;brk.visible=!c.sh;if(!c.sh)brkL(rcy-c.p[1]);G.updateMatrixWorld(true)};
   const box=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height&&getComputedStyle(e).display!=='none'?r:null};
   const fits=c=>{apply(c);const tb=box($('.top')),tk=box($('#tkx')),cn=box($('#wCons')),zm=box($('#zoomC')),rl=box($('#rail'));const top=Math.max(tb?tb.bottom:0,tk&&tk.top<90?tk.bottom:0)+4,bot=(cn&&cn.top>innerHeight*.4?cn.top:innerHeight)-4;
    const pts=[[-NW/2,-NH/2],[NW/2,-NH/2],[NW/2,NH/2],[-NW/2,NH/2],[0,0]].map(([x,y])=>{const v=new T.Vector3(x,y,0).applyMatrix4(np.matrixWorld).project(cam);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight,v.z]});
    const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),L=Math.min(...xs),R=Math.max(...xs),Tp=Math.min(...ys),B=Math.max(...ys);c.bb=[L,Tp,R,B,top,bot].map(Math.round);
    if(pts.some(q=>q[2]>1)||L<8||R>innerWidth-8||Tp<top||B>bot)return false;for(const o of[zm,rl])if(o&&L<o.right+6&&R>o.left-6&&Tp<o.bottom+6&&B>o.top-6)return false;return true};
-  const place=()=>{if(!(mode==='cabin'&&view==='window'))return;if(cur&&fits(cur))return;cur=CAND.find(fits)||(cam.aspect<1?CAND[1]:CAND[3]);apply(cur)};
+  const place=()=>{if(!(mode==='cabin'&&view==='window')||tw)return;if(cur&&fits(cur))return;cur=CAND.find(fits)||(cam.aspect<1?CAND[1]:CAND[3]);apply(cur)};
   apply(CAND[0]);addEventListener('resize',()=>{cur=null;setTimeout(place,400)});setInterval(place,900);
   /* owner 12-14 evening: the light sweeping left to right looked cheap. Now the press works like an illuminated door sill plate:
      the plate gives 1 mm, a relay ticks, the backlight behind the engraving rises over 0.3 s, holds about a second and fades over 1.2 s.
@@ -6224,22 +6247,23 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
   for(let i=0;i<220;i++){g.fillStyle=`rgba(210,250,245,${(.06+rn()*.1).toFixed(2)})`;g.fillRect(rn()*N,rn()*N,1,1+rn()*2)}return[c,h]})();
  /* trouser cloth: one non-repeating map around the whole leg. 3/1 cotton twill, double-stitched in- and outseams at the sides, a turned hem stitched 22 mm up,
     the knee rubbed paler, lint in the folds. Height map carries the twill wale, the seam ridges and the stitch dents */
- const[pC,pH]=(()=>{const N=1024,c=cv(N,N,()=>{}),h=cv(N,N,()=>{}),g=c.getContext('2d'),q=h.getContext('2d');g.fillStyle='#34415b';g.fillRect(0,0,N,N);q.fillStyle='#808080';q.fillRect(0,0,N,N);
+ const pantTex=full=>{const N=1024,c=cv(N,N,()=>{}),h=cv(N,N,()=>{}),g=c.getContext('2d'),q=h.getContext('2d');g.fillStyle='#34415b';g.fillRect(0,0,N,N);q.fillStyle='#808080';q.fillRect(0,0,N,N);
   for(let i=-N;i<N;i+=5){g.strokeStyle='rgba(0,0,0,.20)';g.lineWidth=1.6;g.beginPath();g.moveTo(i,N);g.lineTo(i+N*.62,0);g.stroke();g.strokeStyle='rgba(190,205,235,.07)';g.lineWidth=1.2;g.beginPath();g.moveTo(i+2.5,N);g.lineTo(i+2.5+N*.62,0);g.stroke();
    q.strokeStyle='#5a5a5a';q.lineWidth=1.8;q.beginPath();q.moveTo(i,N);q.lineTo(i+N*.62,0);q.stroke();q.strokeStyle='#b4b4b4';q.lineWidth=1.4;q.beginPath();q.moveTo(i+2.5,N);q.lineTo(i+2.5+N*.62,0);q.stroke()}
   /* slub: uneven yarn shows as short pale and dark streaks along the weft */
   for(let i=0;i<900;i++){const x=rn()*N,y=rn()*N,l=6+rn()*26;g.fillStyle=rn()<.5?`rgba(150,170,210,${(.05+rn()*.06).toFixed(2)})`:`rgba(0,0,0,${(.05+rn()*.06).toFixed(2)})`;g.fillRect(x,y,l,1.4)}
   /* knee rub at the front (u .5), near the top of the map */
-  const kr=g.createRadialGradient(N*.5,N*.12,10,N*.5,N*.12,N*.2);kr.addColorStop(0,'rgba(170,185,215,.16)');kr.addColorStop(1,'rgba(170,185,215,0)');g.fillStyle=kr;g.fillRect(0,0,N,N*.4);
+  if(full){const kr=g.createRadialGradient(N*.5,N*.12,10,N*.5,N*.12,N*.2);kr.addColorStop(0,'rgba(170,185,215,.16)');kr.addColorStop(1,'rgba(170,185,215,0)');g.fillStyle=kr;g.fillRect(0,0,N,N*.4)}
   /* in- and outseams at u .25 and .75: a raised welt, its shadow, two rows of stitches in a slightly lighter thread */
   for(const u of[.25,.75]){const x=u*N;g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x+5,0,4,N);g.fillStyle='rgba(185,200,230,.10)';g.fillRect(x-4,0,7,N);q.fillStyle='#d0d0d0';q.fillRect(x-5,0,10,N);q.fillStyle='#3a3a3a';q.fillRect(x+5,0,3,N);
    for(const o of[-4,3])for(let y=0;y<N;y+=9){g.fillStyle='rgba(150,165,198,.85)';g.fillRect(x+o,y,1.8,5.5);q.fillStyle='#262626';q.fillRect(x+o,y+5.5,1.6,3.5)}}
   /* turned hem at the bottom: the fold edge is worn paler, a stitch row 22 mm up (about 50 px at 0.45 mm/px) */
-  const hm=g.createLinearGradient(0,N-30,0,N);hm.addColorStop(0,'rgba(0,0,0,0)');hm.addColorStop(1,'rgba(180,195,225,.22)');g.fillStyle=hm;g.fillRect(0,N-30,N,30);
-  for(let x=0;x<N;x+=9){g.fillStyle='rgba(150,165,198,.9)';g.fillRect(x,N-50,5.5,1.9);q.fillStyle='#262626';q.fillRect(x+5.5,N-50,3.5,1.6)}q.fillStyle='#d8d8d8';q.fillRect(0,N-48,N,40);
+  if(full){const hm=g.createLinearGradient(0,N-30,0,N);hm.addColorStop(0,'rgba(0,0,0,0)');hm.addColorStop(1,'rgba(180,195,225,.22)');g.fillStyle=hm;g.fillRect(0,N-30,N,30);
+  for(let x=0;x<N;x+=9){g.fillStyle='rgba(150,165,198,.9)';g.fillRect(x,N-50,5.5,1.9);q.fillStyle='#262626';q.fillRect(x+5.5,N-50,3.5,1.6)}q.fillStyle='#d8d8d8';q.fillRect(0,N-48,N,40)}
   /* lint and a couple of pale threads */
   for(let i=0;i<160;i++){g.fillStyle=`rgba(220,225,235,${(.12+rn()*.18).toFixed(2)})`;const x=rn()*N,y=rn()*N;g.fillRect(x,y,1+rn()*2,1+rn()*2)}
-  return[c,h]})();
+  return[c,h]};
+ const[pC,pH]=pantTex(1);
  /* webbing: tight twill weave across, two stitch rows, edges fraying into loose fibres (alpha), a grey patch where toes push */
  const[wC,wA]=(()=>{const W=256,H=128,c=cv(W,H,()=>{}),a=cv(W,H,()=>{}),g=c.getContext('2d'),q=a.getContext('2d');g.fillStyle='#d6d3ca';g.fillRect(0,0,W,H);
   for(let x=-H;x<W;x+=3){g.strokeStyle='rgba(0,0,0,.17)';g.lineWidth=1.1;g.beginPath();g.moveTo(x,H);g.lineTo(x+H*.5,0);g.stroke();g.strokeStyle='rgba(255,255,255,.1)';g.lineWidth=.8;g.beginPath();g.moveTo(x+1.5,H);g.lineTo(x+1.5+H*.5,0);g.stroke()}
@@ -6256,6 +6280,8 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
  const cuffM=new T.MeshStandardMaterial({map:tx(rC,5,1.6,1),bumpMap:tx(rH,5,1.6),bumpScale:.002,roughness:.98,metalness:0,vertexColors:true});
  const fuzzM=new T.MeshStandardMaterial({color:0x6cb8ad,alphaMap:tx(fuzz,6,6),transparent:true,opacity:.32,depthWrite:false,roughness:1,metalness:0});
  const pantM=new T.MeshStandardMaterial({map:tx(pC,1,1,1),bumpMap:tx(pH,1,1),bumpScale:.0011,roughness:.88,metalness:0,vertexColors:true});
+ /* the upper thigh up to the hip crease: the same cloth without the hem and the knee rub, its own seed so no other texture changes */
+ const pantM2=(()=>{const s0=sd;sd=29;const[c,h]=pantTex(0);sd=s0;return new T.MeshStandardMaterial({map:tx(c,1,1,1),bumpMap:tx(h,1,1),bumpScale:.0011,roughness:.88,metalness:0,vertexColors:true})})();
  const strapM=new T.MeshStandardMaterial({map:tx(wC,1,1,1),alphaMap:tx(wA,1,1),bumpMap:tx(wC,1,1),bumpScale:.0004,alphaTest:.5,roughness:.92,metalness:0,side:T.DoubleSide});strapM.map.wrapT=strapM.alphaMap.wrapT=strapM.bumpMap.wrapT=T.ClampToEdgeWrapping;
  const pc=cv(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){const v=110+rn()*40|0;g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();g.arc(rn()*w,rn()*h,1+rn()*2.2,0,7);g.fill()}}),
   cm=cv(256,256,(g,w,h)=>{g.fillStyle='#2b56a2';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${rn()<.5?'255,255,255':'0,0,20'},${(rn()*.05).toFixed(3)})`;g.fillRect(rn()*w,rn()*h,2,2)}
@@ -6296,11 +6322,23 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
  const L1=.44,L2=.45,hemY=.085,gs=(y,c,w)=>Math.exp(-(((y-c)/w)**2)),da=(a,c)=>((a-c)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,fr=(a,w)=>gs(da(a,Math.PI),0,w);
  /* lathe angle a: 0 faces back (+z), pi faces the console. Seams sit at the sides (a = +-pi/2) */
  const seamR=a=>.012*(gs(Math.abs(a),Math.PI/2,.05)),lump=(y,a)=>.012*Math.sin(a*2+y*7)+.008*Math.sin(a*5-y*11);
- const thighG=seg([[-.03,.066],[.06,.071],[.2,.079],[.33,.087],[L1+.05,.094]],(y,a)=>{let f=lump(y,a)+seamR(a);
-  /* pull folds fanning up the front of the thigh from the bent knee */
-  for(const[c,o]of[[.1,-.5],[.15,.3],[.21,-.1]])f+=.045*gs(y-.25*da(a,Math.PI+o),c,.012)*fr(a-o*.2,1.1);
-  /* the knee bags out a little in front */
-  f+=.04*gs(y,0,.06)*fr(a,.9);return f});
+ /* owner 12-14: on a tall tablet the camera stands back to fit the console, so the view reaches the hips, and the thighs used to end there in a cut ring.
+    Now each thigh is one piece of cloth from the knee past the hip joint toward the body, long enough to leave through the bottom edge of any view,
+    as your own thighs do when you look down. Past the hip it bends by a bone (skinning) to run back nearly level, low like a lap, so it never rises into
+    the window view, and parallel rather than on toward the middle, where the two would cross; one surface, so there is no joint to open. Shallow folds slant across it where the cloth bunches at the hip crease, a different set on each leg */
+ const extFold={'-1':[[.03,.6,.008,.07],[.078,2.4,.01,.05],[.135,4.2,.012,.06]],'1':[[.046,3.1,.009,.06],[.098,5.0,.011,.07],[.155,.9,.012,.045]]};
+ const thighG=side=>{const hj=y=>Math.min(1,Math.max(0,(y-L1-.01)/.05));
+  const g=seg([[-.03,.066],[.06,.071],[.2,.079],[.33,.087],[L1,.093],[L1+.08,.098],[L1+.24,.101],[L1+.6,.102]],(y,a)=>{const k=hj(y);let f=lump(y+side*.07*k,a)+seamR(a);
+   /* pull folds fanning up the front of the thigh from the bent knee */
+   for(const[c,o]of[[.1,-.5],[.15,.3],[.21,-.1]])f+=.045*gs(y-.25*da(a,Math.PI+o),c,.012)*fr(a-o*.2,1.1);
+   /* the knee bags out a little in front */
+   f+=.04*gs(y,0,.06)*fr(a,.9);
+   for(const[c,ph,w,m]of extFold[side])f+=k*m*gs(y-L1,c+.03*Math.sin(a+ph),w)*(.3+.7*Math.max(0,Math.sin(a*2+ph)));return f});
+  /* the cloth keeps one map height per .52 m all the way up; weights hand the part past the hip to the second bone over 16 cm */
+  const p=g.attributes.position,uv=g.attributes.uv,si=[],sw=[];
+  for(let i=0;i<p.count;i++){const y=p.getY(i),t=Math.min(1,Math.max(0,(y-L1+.06)/.16)),w=t*t*(3-2*t);uv.setY(i,side*.13+(y+.03)/.52);si.push(0,1,0,0);sw.push(1-w,w,0,0)}
+  g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));return g};
+ const pantMS=pantM2.clone();pantMS.skinning=true;
  const shinG=seg([[hemY,.066],[hemY+.022,.065],[.15,.064],[.25,.065],[.35,.067],[L2+.03,.066]],(y,a)=>{let f=lump(y,a)+seamR(a);
   /* folds stacked over the ankle where the leg rides up: tilted rings, each one a little off round */
   for(const[c,t,ph,w]of[[.118,.012,.4,.008],[.148,.016,2.1,.009],[.183,.013,4.0,.01],[.222,.01,5.2,.011]])f+=.16*gs(y,c+t*Math.sin(a+ph),w*.85)*(.55+.45*Math.sin(a*2+ph));
@@ -6313,7 +6351,8 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
  const kneeG=new T.SphereGeometry(.064,32,20);{const c=[];for(let i=0;i<kneeG.attributes.position.count;i++)c.push(1,1,1);kneeG.setAttribute('color',new T.Float32BufferAttribute(c,3))}
  const legs=[-1,1].map(side=>{const piv=new T.Group(),foot=new T.Mesh(FG,sockM),fz=new T.Mesh(FG,fuzzM);foot.scale.x=side>0?1:-1;foot.position.set(0,0,.058);fz.scale.set(foot.scale.x*1.035,1.04,1.02);fz.position.copy(foot.position);piv.add(foot,fz);
   piv.position.set(side*.17,Y+.007,-.54);piv.userData.yaw=-side*.14;G.add(piv);
-  const thigh=new T.Mesh(thighG,pantM),shin=new T.Mesh(shinG,pantM),cuff=new T.Mesh(cuffG,cuffM),knee=new T.Mesh(kneeG,pantM);G.add(thigh,shin,cuff,knee);
+  const thigh=new T.SkinnedMesh(thighG(side),pantMS),b0=new T.Bone(),b1=new T.Bone(),shin=new T.Mesh(shinG,pantM),cuff=new T.Mesh(cuffG,cuffM),knee=new T.Mesh(kneeG,pantM);
+  b1.position.y=L1;b0.add(b1);thigh.add(b0);thigh.updateMatrixWorld(true);thigh.bind(new T.Skeleton([b0,b1]));G.add(thigh,shin,cuff,knee);
   /* foot restraint as in NASA photo iss061e026260: a blue moulded cradle with raised sides clamped to the handrail, a grey webbing loop over the forefoot
      anchored in black clips on the side walls, a black cam buckle on the outer side and the loose tail of the strap floating up out of it */
   const st=new T.Group();st.position.set(side*.17,Y,-.54);G.add(st);
@@ -6341,7 +6380,7 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
   const tp=[[0,0,0],[.014,.006,.006],[.032,.012,.016],[.05,.02,.03],[.064,.03,.048],[.074,.042,.066]].map(([x,y,z])=>new T.Vector3(bp.x+side*(.01+x),bp.y+.004+y,z));
   const tl=new T.Mesh(ribbon(tp,.0135,side*.9),strapM);tl.rotation.y=side*.1;li.add(tl);
   const sh2=new T.Mesh(new T.PlaneGeometry(.15,.34),blobM);sh2.rotation.x=-Math.PI/2;sh2.rotation.z=-piv.userData.yaw;sh2.position.set(side*.17+.02,Y+.002,-.43);G.add(sh2);
-  return{side,piv,lg,thigh,shin,cuff,knee,hip:new T.Vector3(side*.1,Y+.86,0),A:new T.Vector3(),K:new T.Vector3()}});
+  return{side,piv,lg,thigh,b1,shin,cuff,knee,hip:new T.Vector3(side*.1,Y+.86,0),A:new T.Vector3(),K:new T.Vector3()}});
  /* the handrail the plates clamp to, standoffs, a seat track, floor seams with fasteners: all in perspective because they are in the room */
  {const r=new T.Mesh(new T.CylinderGeometry(.016,.016,1.0,14),blueM);r.rotation.z=Math.PI/2;r.position.set(0,Y+.025,-.66);G.add(r);for(const x of[-.5,.5]){const so=new T.Mesh(new T.BoxGeometry(.04,.034,.05),steelM);so.position.set(x,Y+.017,-.66);G.add(so)}
   const tr=new T.Mesh(new T.BoxGeometry(2.3,.006,.03),trackM);tr.position.set(0,Y+.003,-.34);cabin.add(tr);
@@ -6353,7 +6392,7 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
  {const k=1.35;G.scale.setScalar(k);G.position.set(0,Y*(1-k),-.6*(1-k))}
  /* a ceiling lamp up and to the left lights the floor at your feet */
  {const sl=new T.SpotLight(0xe8eef6,1.15,6,.42,.7,1.4);sl.position.set(-1.05,CY1-.3,.15);sl.target.position.set(.05,Y,-.5);cabin.add(sl,sl.target)}
- const up=new T.Vector3(0,1,0),d=new T.Vector3(),n=new T.Vector3(),pv=new T.Vector3(),pole=new T.Vector3();
+ const up=new T.Vector3(0,1,0),d=new T.Vector3(),n=new T.Vector3(),pv=new T.Vector3(),pole=new T.Vector3(),eb=new T.Vector3(),qb=new T.Quaternion(),qi=new T.Quaternion(),LAP=new T.Vector3(0,.3,1).normalize();
  const aim=(m,P,Q)=>{m.position.copy(P);d.subVectors(Q,P).normalize();m.quaternion.setFromUnitVectors(up,d)};
  const ANK=new T.Vector3(0,.075,.13);
  const bump=(t,P,o,w)=>{const ph=((t+o)%P+P)%P;return ph<w?Math.sin(Math.PI*ph/w)**2:0};
@@ -6363,7 +6402,10 @@ const LEGS=(()=>{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.w
    const H=pv.copy(L.hip);H.x+=sway;const dd=Math.min(H.distanceTo(L.A),(L1+L2)*.998);n.subVectors(L.A,H).normalize();
    const ka=RM?0:.2*Math.sin(t*.53+sg*1.9)+.09*Math.sin(t*1.21+sg);pole.set(sg*.42,.12,-1).normalize().applyAxisAngle(n,ka);pole.addScaledVector(n,-pole.dot(n)).normalize();
    const a=(L1*L1-L2*L2+dd*dd)/(2*dd),h=Math.sqrt(Math.max(0,L1*L1-a*a));L.K.copy(H).addScaledVector(n,a).addScaledVector(pole,h);
-   aim(L.thigh,L.K,H);aim(L.shin,L.A,L.K);aim(L.cuff,L.A,L.K);L.knee.position.copy(L.K)}};
+   aim(L.thigh,L.K,H);
+   /* past the hip: back and a little up, level with the hip, as a turn of the hip bone in the thigh's own frame */
+   eb.copy(LAP);qb.setFromUnitVectors(d,eb);qi.copy(L.thigh.quaternion).invert();L.b1.quaternion.copy(qi).multiply(qb).multiply(L.thigh.quaternion);
+   aim(L.shin,L.A,L.K);aim(L.cuff,L.A,L.K);L.knee.position.copy(L.K)}};
  upd(0);return{upd,G}})();
 cabin.add(new T.AmbientLight(0x9fb2c8,.1));cabin.add(new T.HemisphereLight(0xb8c8dc,0x06090e,.22));
 for(const x of[-1.1,1.1]){const p=new T.PointLight(0xe6eef8,.6,7,2);p.position.set(x,CY1-.25,MZ);cabin.add(p)}
@@ -6620,6 +6662,10 @@ let preH=null;addEventListener('hashchange',()=>{if(preH&&preH===location.hash){
 {const CV=['window','board','console','shelf'];
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.key[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const to=a.getAttribute('href'),cur=location.hash||'#home';if(mode!=='cabin'||paperOn||to===cur||!CV.includes(to.slice(1))||!CV.includes(cur.slice(1)))return;
+  e.preventDefault();lastHash=cur;preH=to;location.hash=to;route()});
+ /* the same from the home page into the cabin ("Enter the cabin", owner 12-14 night: "cut the home page lag to 0.1 s") */
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#home a[href^="#"],header.top a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const to=a.getAttribute('href'),cur=location.hash||'#home';if(mode!=='home'||IN.ph||paperOn||to===cur||!CV.includes(to.slice(1)))return;
   e.preventDefault();lastHash=cur;preH=to;location.hash=to;route()})}
 /* the sound engine builds its background only while the camera is still (sound.js asks this) */
 window.WWPBusy=()=>!!tw;
@@ -6663,10 +6709,10 @@ const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:h
  const dist=cam.position.distanceTo(earthG.position);cdir.copy(cam.position).sub(earthG.position).normalize();const lim=Math.max(W<600?.4:0,Math.min(.92,ER/dist+.08));
  grpOrd.forEach(k=>{const g=grp[k],lb=lbs[k],vis=g.filter(i=>pins[i].c>0&&lblOK(i));if(!vis.length){lb.classList.add('off');return}
   const i0=vis.reduce((a,b)=>S[b].n>S[a].n?b:a),P=pins[i0],txt=vis.length>1?`${sevH(i0)}${esc(S[i0].lb)}<span class="n">${vis.length} stories</span>`:`${sevH(i0)}${esc(S[i0].lb)}<span class="n num">${P.c}</span>`;
-  if(lb._t!==txt){const grew=lb._t&&P.c>(lb._c||0)&&!lb.classList.contains('off');lb.innerHTML=txt;lb._t=txt;if(grew){lb.classList.remove('tick');void lb.offsetWidth;lb.classList.add('tick')}}lb._c=P.c;
-  lb.dataset.i=i0;lb.classList.toggle('u',vis.length===1&&!P.v);lb.classList.toggle('sel',vis.includes(cardI));
+  if(lb._t!==txt){const grew=lb._t&&P.c>(lb._c||0)&&!lb.classList.contains('off');lb.innerHTML=txt;lb._t=txt;lb._w=0;if(grew){lb.classList.remove('tick');void lb.offsetWidth;lb.classList.add('tick')}}lb._c=P.c;
+  lb.dataset.i=i0;const u1=vis.length===1&&!P.v,s1=vis.includes(cardI);if(lb._u!==u1||lb._s!==s1){lb._u=u1;lb._s=s1;lb.classList.toggle('u',u1);lb.classList.toggle('sel',s1);lb._w=0}
   tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld);const f=tmp.clone().sub(earthG.position).normalize().dot(cdir);tmp.project(cam);
-  const w=lb.offsetWidth||80,h=lb.offsetHeight||22,x=Math.max(w/2+6,Math.min(W-w/2-6,(tmp.x+1)/2*W)),minY=topB+6+1.2*h;let y=Math.max(minY,(1-tmp.y)/2*H);
+  if(!lb._w){lb._w=lb.offsetWidth;lb._h=lb.offsetHeight}const w=lb._w||80,h=lb._h||22,x=Math.max(w/2+6,Math.min(W-w/2-6,(tmp.x+1)/2*W)),minY=topB+6+1.2*h;let y=Math.max(minY,(1-tmp.y)/2*H);
   /* a label never sits on the top bar, on the text beside the globe, on the HUD, or on another label */
   const bad=yy=>{const Lx=x-w/2-4,R=x+w/2+4,Tp=yy-1.2*h-4,B=yy-.2*h+4;return placed.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-yy)<h+3)||AV.some(a=>Lx<a.right&&R>a.left&&Tp<a.bottom&&B>a.top)||yy>H-8};
   let ok=f>=lim&&tmp.z<1;if(ok&&bad(y)){if(y-h-4>=minY&&!bad(y-h-4))y-=h+4;else if(!bad(y+h+4))y+=h+4;else ok=false}
@@ -7106,7 +7152,7 @@ const legsOn=()=>{if(!LGP)LGP=[viewPose('console').p,winPose().p,viewPose('board
    couple of seconds) gets the 3D layer a step softer each time, down to one pixel per CSS pixel. Wall text is HTML and stays sharp */
 let fpE=16,fpN=0,prNow=rd.getPixelRatio();
 rd.setAnimationLoop(()=>{const rawD=clk3.getDelta(),dt=Math.min(rawD,.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
- if(!document.hidden&&rawD<.5){fpE+=(rawD*1000-fpE)*.05;if(++fpN>90){fpN=0;if(fpE>26&&prNow>1){prNow=Math.max(1,prNow-.25);rd.setPixelRatio(prNow);rd.setSize(innerWidth,innerHeight,false)}}}
+ if(!document.hidden&&rawD<.5){fpE+=(rawD*1000-fpE)*.05;if(++fpN>90){fpN=0;if(fpE>22&&prNow>1){prNow=Math.max(1,prNow-.25);rd.setPixelRatio(prNow);rd.setSize(innerWidth,innerHeight,false)}}}
  if(mode==='home'&&act===3&&t-tourT>2.8)nextTour();
  const free=mode==='cabin'||act===0||act===8;if(!drag&&idle>3&&free)ty+=dt*.035;
  const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
@@ -7129,6 +7175,42 @@ rd.setAnimationLoop(()=>{const rawD=clk3.getDelta(),dt=Math.min(rawD,.05),t=clk3
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
  drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin'){LEGS.G.visible=legsOn();if(LEGS.G.visible)LEGS.upd(t)}else LEGS.G.visible=true;CFACE.upd(dt);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
 HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
+/* warm-up (owner 12-14 night: "cut the home page lag to 0.1 s"). The first frame that shows something new used to stop the page: the
+   graphics card compiled that material's program and took its pictures in (the 4K earth photos took a third of a second here, right
+   after a skip or a click). Now every material in the scene is compiled, and every picture handed to the card, ahead of time: a few at a
+   time, in idle moments, while the intro text is up, the home page is still, or the cabin camera rests. Never during a camera move */
+{const done=new WeakSet(),TK=['map','bumpMap','roughnessMap','metalnessMap','normalMap','emissiveMap','alphaMap','aoMap','lightMap','displacementMap','specularMap'];
+ const texOf=m=>TK.map(k=>m[k]).concat(m.uniforms?Object.values(m.uniforms).map(u=>u&&u.value):[]).filter(t=>t&&t.isTexture&&!t.isCubeTexture&&!(t.isDataTexture&&!t.image));
+ /* compile one object at a time against the scene's own lights (the cabin's lights count only while the cabin is shown, so it is shown
+    for the length of the call; nothing is drawn in between) */
+ const FK={isScene:true,o:null,get fog(){return sc.fog},get environment(){return sc.environment},overrideMaterial:null,traverseVisible:f=>sc.traverseVisible(f),traverse:f=>{if(FK.o)f(FK.o)}};
+ const ric=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1000}):setTimeout(f,50);
+ const still=()=>!tw&&!document.hidden&&!(IN.on&&IN.ph>=2)&&!IN.grab;
+ /* a queue worked through in idle moments: each moment takes as many items as fit (most are quick: a program already made for
+    another material of the same kind), a photo is first decoded off the main thread */
+ const Q=[],qd=new WeakSet(),ks=new Set();let on=false;
+ /* most of the scene's thousand-odd materials are copies of a few kinds (a pin, a label, a panel); the graphics card needs one program
+    per kind, so only the first of each kind is compiled here and the rest find that program ready when they are drawn */
+ const kind=(o,m)=>m.isShaderMaterial?['S',m.vertexShader,m.fragmentShader,JSON.stringify(m.defines||{}),m.side,!!m.fog].join('|'):
+  [m.type,...TK.map(k=>m[k]?(m[k].encoding||1):0),m.envMap?1:0,m.vertexColors,m.flatShading,m.side,m.alphaTest>0,m.fog,m.sizeAttenuation,m.toneMapped,m.dithering,m.wireframe,
+   o.isSkinnedMesh,o.isInstancedMesh,o.isPoints,o.isLine,o.isSprite,!!(o.geometry&&o.geometry.attributes&&o.geometry.attributes.tangent),!!(o.geometry&&o.geometry.attributes&&o.geometry.attributes.color),
+   m.customProgramCacheKey?m.customProgramCacheKey():'',String(m.onBeforeCompile)].join('|');
+ const step=d=>{on=false;if(!Q.length)return;if(!still()){setTimeout(go,150);return}
+  const end=performance.now()+Math.max(3,Math.min(12,d&&d.timeRemaining?d.timeRemaining()-1:8));
+  while(Q.length&&performance.now()<end){const j=Q.shift();
+   if(j.t){const t=j.t,im=t.image;if(!im||done.has(t))continue;if(im.tagName==='IMG'){if(!im.complete||!im.naturalWidth)continue;if(im.decode&&!j.dec){j.dec=1;im.decode().catch(()=>{}).then(()=>{Q.unshift(j);go()});continue}}
+    rd.initTexture(t);done.add(t)}
+   else if(j.ms.some(m=>!done.has(m))){const k=j.ms.map(m=>kind(j.o,m)).join('&');if(ks.has(k)){j.ms.forEach(m=>done.add(m));continue}ks.add(k);const v=cabin.visible;cabin.visible=true;FK.o=j.o;try{rd.compile(FK,cam)}catch(x){}finally{FK.o=null;cabin.visible=v}j.ms.forEach(m=>done.add(m))}}
+  go()};
+ const go=()=>{if(!on&&Q.length){on=true;ric(step)}};
+ const warm=()=>{const sm=new Set(),st=new Set(),q=Q.length;
+  [earthG,cabin,sc].forEach(G=>G.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];let need=false;
+   for(const m of ms){if(!done.has(m)&&!sm.has(m)){sm.add(m);need=true}for(const t of texOf(m))if(!st.has(t)&&t.version>0&&!done.has(t)&&!qd.has(t)){st.add(t);qd.add(t);Q.push({t})}}
+   if(need&&!qd.has(o)){qd.add(o);Q.push({o,ms})}}));
+  if(Q.length>q)go()};
+ let wt=0;const soon=ms=>{clearTimeout(wt);wt=setTimeout(warm,ms)};window.__warm=soon;
+ /* at the start, after each earth picture arrives, and after each change of place (a material can appear with a new view) */
+ soon(900);addEventListener('hashchange',()=>soon(1600))}
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 {const h0=location.hash.slice(1);if((!h0||h0==='home')&&mode==='home')inStart()}
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */

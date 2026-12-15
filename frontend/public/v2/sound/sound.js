@@ -72,17 +72,103 @@
     for (i = 0; i < n; i++) out[i] = re[i] * g;
     return out;
   }
-  // a generated room tail for the tones (noise with a falling decay, darker as it fades); ours, no file
-  function roomIR(ctx, secs, rand) {
-    var sr = ctx.sampleRate, n = Math.floor(secs * sr), b = ctx.createBuffer(2, n, sr);
-    for (var c = 0; c < 2; c++) {
-      var d = b.getChannelData(c), lp = 0;
-      for (var i = 0; i < n; i++) {
-        var t = i / sr, k = 0.08 + 0.85 * Math.exp(-t / (secs * 0.18));   // low-pass coefficient closes as the tail dies
-        lp += k * ((rand() * 2 - 1) - lp);
-        d[i] = lp * Math.exp(-6.9 * t / secs) * (t < 0.03 ? t / 0.03 : 1);
+  /* the background made ahead (owner 12-14 night: "fade-in takes too long; when you enter the cabin from the video the music
+     has to play properly"). Building the air noise and the room tails took about 150 ms of script, so the background used to wait
+     until the first tap and then until the camera stopped, and only then faded in over 7 s. Now the numbers are made while the
+     page is idle, a few milliseconds per slice, before anyone taps; the tap only copies them into sound and starts at once */
+  var PRE = { sr: 48000, bsr: 48000, n: 1 << 18, bed: null, ir: {}, done: false, jobs: null, run: false, urgent: false, cb: [] };
+  // one channel of the NC-50 air as a resumable job: fill the spectrum, bit-reverse, 18 FFT stages, scale
+  function noiseJob(n, sr, rand, out) {
+    var re = new Float64Array(n), im = new Float64Array(n), ph = 0, k = 1, i = 1, j = 0, l = 2, blk = 0, kk = 0, cr = 1, ci = 0, s = 0;
+    return function (budget) {
+      var t0 = Date.now();
+      while (Date.now() - t0 < budget) {
+        if (ph === 0) {        // the spectrum (the same as cabinNoise)
+          for (var e = Math.min(n / 2, k + 4096); k < e; k++) {
+            var f = k * sr / n, lvl = ncLevel(f) - 10 * Math.log10(f), hp = f < 45 ? Math.pow(f / 45, 4) : 1, amp = db(lvl) * hp, a = rand() * 2 * Math.PI;
+            re[k] = amp * Math.cos(a); im[k] = amp * Math.sin(a); re[n - k] = re[k]; im[n - k] = -im[k];
+          }
+          if (k >= n / 2) ph = 1;
+        } else if (ph === 1) { // bit reversal
+          for (var e2 = Math.min(n, i + 16384); i < e2; i++) { var bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { var x = re[i]; re[i] = re[j]; re[j] = x; x = im[i]; im[i] = im[j]; im[j] = x; } }
+          if (i >= n) { ph = 2; l = 2; blk = 0; kk = 0; cr = 1; ci = 0; }
+        } else if (ph === 2) { // butterflies, inverse transform, resumable inside a stage
+          var ang = 2 * Math.PI / l, wr = Math.cos(ang), wi = Math.sin(ang), h = l / 2, cnt = 0;
+          while (cnt < 8192 && l <= n) {
+            var A = blk + kk, B = A + h, tr = re[B] * cr - im[B] * ci, ti = re[B] * ci + im[B] * cr;
+            re[B] = re[A] - tr; im[B] = im[A] - ti; re[A] += tr; im[A] += ti;
+            var nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr; cnt++;
+            if (++kk >= h) { kk = 0; cr = 1; ci = 0; blk += l; if (blk >= n) { blk = 0; l <<= 1; if (l > n) break; ang = 2 * Math.PI / l; wr = Math.cos(ang); wi = Math.sin(ang); h = l / 2; } }
+          }
+          if (l > n) ph = 3;
+        } else {               // 1/n of the inverse, then RMS 0.25 (-12 dBFS) as cabinNoise does
+          for (var q = 0; q < n; q++) s += (re[q] / n) * (re[q] / n);
+          var g = 0.25 / Math.sqrt(s / n);
+          for (q = 0; q < n; q++) out[q] = re[q] / n * g;
+          return true;
+        }
       }
+      return false;
+    };
+  }
+  function irJob(secs, sr, rand, d, c) {
+    var n = d.length, i = 0;
+    return function (budget) { var t0 = Date.now(); while (i < n && Date.now() - t0 < budget) { var e = Math.min(n, i + 8192); irData(secs, sr, rand, c, d, i, e); i = e; } if (i >= n) { delete d.st; return true; } return false; };
+  }
+  // the two room tails at one rate. A convolver takes only a buffer at its context's own rate, so when the context turns out to run
+  // at another rate (44.1 kHz on many computers) the tails are made again at that rate; a tail at the old rate stops where it is
+  function irFor(sr) {
+    var jobs = [];
+    [6, 1.6].forEach(function (secs, k) {
+      var old = PRE.ir[secs]; if (old && old.sr === sr) return; if (old) old.dead = true;
+      var ch = [new Float32Array(Math.floor(secs * sr)), new Float32Array(Math.floor(secs * sr))], rr = rng(k ? 777 : 4242), o = PRE.ir[secs] = { sr: sr, ch: ch, done: false };
+      var j0 = irJob(secs, sr, rr, ch[0], 0), j1 = irJob(secs, sr, rr, ch[1], 1);
+      jobs.push(function (b) { return o.dead || j0(b); }, function (b) { return o.dead || j1(b); }, function () { o.done = true; return true; });
+    });
+    return jobs;
+  }
+  function prepare() {
+    if (PRE.jobs) return;
+    var sr = PRE.bsr = PRE.sr, n = PRE.n, r = rng(20261214), bed = [new Float32Array(n), new Float32Array(n)];
+    PRE.jobs = [noiseJob(n, sr, r, bed[0]), noiseJob(n, sr, r, bed[1]), function () { PRE.bed = bed; return true; }].concat(irFor(sr));
+    run();
+  }
+  // made ahead in idle moments, a few ms at a time; PRE.done once the air and both tails at the context's rate are ready
+  function run() {
+    if (PRE.run) return; PRE.run = true; PRE.done = false;
+    var ric = function (f) { if (W.requestIdleCallback) W.requestIdleCallback(f, { timeout: 250 }); else setTimeout(f, 30); };
+    var step = function (dl) {
+      // an idle moment gives up to 8 ms; when the page is never idle the callback comes on its timeout and takes 6 ms anyway
+      var budget = PRE.urgent ? 12 : dl && dl.didTimeout ? 6 : Math.max(2, Math.min(8, dl && dl.timeRemaining ? dl.timeRemaining() - 1 : 6));
+      while (PRE.jobs.length && budget > 0) { var t0 = Date.now(); if (PRE.jobs[0](budget)) PRE.jobs.shift(); budget -= Date.now() - t0 + 0.5; }
+      if (PRE.jobs.length) { if (PRE.urgent) setTimeout(step, 0); else ric(step); return; }
+      PRE.run = false; PRE.done = !!PRE.bed; var cb = PRE.cb; PRE.cb = []; cb.forEach(function (f) { try { f(); } catch (e) { } });
+    };
+    ric(step);
+  }
+  // the context's real rate, known once it exists (made on the first mouse move or touch, before the tap)
+  function rateIs(sr) {
+    if (!sr || sr === PRE.sr) return; PRE.sr = sr;
+    if (!PRE.jobs) return;                       // not started yet: prepare() makes everything at this rate
+    var more = irFor(sr); if (!more.length) return;
+    PRE.jobs = PRE.jobs.concat(more); run();
+  }
+  // a generated room tail for the tones (noise with a falling decay, darker as it fades); ours, no file
+  function irData(secs, sr, rand, c, d, from, to) {
+    // exp(-t/(secs*0.18)) and exp(-6.9 t/secs) by running products: the same curve, a fraction of the time
+    var q1 = Math.exp(-1 / (sr * secs * 0.18)), q2 = Math.exp(-6.9 / (sr * secs)), st = d.st || (d.st = [0, 1, 1]);
+    for (var i = from; i < to; i++) {
+      var t = i / sr, k = 0.08 + 0.85 * st[1];                            // low-pass coefficient closes as the tail dies
+      st[0] += k * ((rand() * 2 - 1) - st[0]);
+      d[i] = st[0] * st[2] * (t < 0.03 ? t / 0.03 : 1);
+      st[1] *= q1; st[2] *= q2;
     }
+  }
+  function roomIR(ctx, secs, rand) {
+    var sr = ctx.sampleRate, n = Math.floor(secs * sr), b = ctx.createBuffer(2, n, sr), pre = PRE.ir[secs];
+    // a convolver needs its own rate, so the copy made ahead counts only when the rates match
+    if (pre && pre.sr === sr && pre.done) { b.copyToChannel ? (b.copyToChannel(pre.ch[0], 0), b.copyToChannel(pre.ch[1], 1)) : (b.getChannelData(0).set(pre.ch[0]), b.getChannelData(1).set(pre.ch[1])); return b; }
+    for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); irData(secs, sr, rand, c, d, 0, n); delete d.st; }
     return b;
   }
 
@@ -278,14 +364,14 @@
     var bedOn = false, bedNodes = [];
     E.startBed = function (when, durHint) {
       if (bedOn) return; bedOn = true;
-      var t = Math.max(when || 0, ctx.currentTime), sr = ctx.sampleRate, n = 1 << 18;
-      var b = ctx.createBuffer(2, n, sr);
-      b.copyToChannel ? (b.copyToChannel(cabinNoise(n, sr, rand), 0), b.copyToChannel(cabinNoise(n, sr, rand), 1))
-        : (b.getChannelData(0).set(cabinNoise(n, sr, rand)), b.getChannelData(1).set(cabinNoise(n, sr, rand)));
+      var t = Math.max(when || 0, ctx.currentTime), sr = ctx.sampleRate, n = 1 << 18, ready = !durHint && PRE.done && PRE.bed;
+      if (ready) { sr = PRE.bsr; n = PRE.n; }
+      var b = ctx.createBuffer(2, n, sr), c0 = ready ? PRE.bed[0] : cabinNoise(n, sr, rand), c1 = ready ? PRE.bed[1] : cabinNoise(n, sr, rand);
+      b.copyToChannel ? (b.copyToChannel(c0, 0), b.copyToChannel(c1, 1)) : (b.getChannelData(0).set(c0), b.getChannelData(1).set(c1));
       // two copies at slightly different speeds drift against each other, so the ~6 s loop never lines up again
-      [[1, 0, 0.75], [0.99731, n / sr * 0.47, 0.6]].forEach(function (L) {
+      [[1, 0, 0.75], [0.99731, b.duration * 0.47, 0.6]].forEach(function (L) {
         var s = ctx.createBufferSource(), g = ctx.createGain();
-        s.buffer = b; s.loop = true; s.playbackRate.value = L[0]; g.gain.value = L[2];
+        s.buffer = b; s.loop = true; s.playbackRate.value = L[0]; g.gain.value = L[2];   // L[1] is in seconds of this buffer
         s.connect(g); g.connect(bedBus); s.start(t, L[1]); bedNodes.push(s, g);
       });
       // fans also hum: blade tones near 200 and 400 Hz and a small avionics whine, each drifting a little
@@ -293,13 +379,13 @@
       var end = t + (durHint || 3600);
       hum.forEach(function (h) {
         var os = ctx.createOscillator(), g = ctx.createGain();
-        os.frequency.setValueAtTime(h[0], t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h[1], t + 3);
+        os.frequency.setValueAtTime(h[0], t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h[1], t + 1.5);
         // a slow random walk in fan speed (well under 1%), scheduled ahead
         var horizon = Math.min(end, t + (durHint ? durHint : 600));
         for (var tt = t + 4 + rand() * 4; tt < horizon; tt += 5 + rand() * 9) os.frequency.setTargetAtTime(h[0] * (1 + (rand() - 0.5) * 0.008), tt, 2.5);
         os.connect(g); g.connect(bedBus); os.start(t); bedNodes.push(os, g);
       });
-      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(BED, t + 2.5);
+      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(BED, t + 1.2);
     };
     E.stopBed = function (when) {
       if (!bedOn) return; bedOn = false;
@@ -426,23 +512,30 @@
         var p = V[0], k = Math.ceil((from - toneT0 - V[1]) / p); if (k < 0) k = 0;
         for (var tt = toneT0 + V[1] + k * p; tt < to; tt += p) {
           // the deterministic coin per (voice, cycle) keeps silence at least twice as long as sound on each loop
-          var r = rng(((vi + 1) * 7919 + Math.round((tt - toneT0) * 10)) >>> 0)();
-          if (tt >= from && r < 0.78) voiceNote(tt, V[2], V[3], V[4]);
+          var r = rng(((vi + 1) * 7919 + Math.round((tt - toneT0) * 10)) >>> 0)(), first = tt - toneT0 < V[1] + 0.5;
+          if (tt >= from && (first || r < 0.78)) voiceNote(tt, V[2], V[3], V[4]);
         }
       });
     }
+    function toneChain() {
+      if (rev) return;
+      rev = ctx.createConvolver(); rev.buffer = roomIR(ctx, 6, rng(4242));
+      var dry = ctx.createGain(), wet = ctx.createGain(), hp = ctx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 150;          // nothing a phone speaker cannot play
+      toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
+      dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
+    }
+    // handing a room tail to a convolver costs about 30 ms (6 s tail) and 9 ms (1.6 s) of script while the browser cuts it into
+    // blocks. The live player does it in idle moments before the tap, one tail per moment, so the tap that starts the music does not pay it
+    E.warm = function (k) { if (k) machNode(); else toneChain(); };
     E.startTones = function (when, durHint) {
       if (toneOn) return; toneOn = true;
       var t = Math.max(when || 0, ctx.currentTime);
       toneRand = rng((opt.seed || 20261213) + 99);
-      if (!rev) {
-        rev = ctx.createConvolver(); rev.buffer = roomIR(ctx, 6, rng(4242));
-        var dry = ctx.createGain(), wet = ctx.createGain(), hp = ctx.createBiquadFilter();
-        hp.type = 'highpass'; hp.frequency.value = 150;          // nothing a phone speaker cannot play
-        toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
-        dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
-      }
-      toneT0 = t; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(TONE, t);
+      toneChain();
+      // owner 12-14 night: the music has to be there when you step into the cabin. The loops start 2.9 s in, so the first voice
+      // (D5, entering at 3.1 s) sings 0.2 s after the start and the next ones follow at about 4, 7 and 12 s
+      toneT0 = durHint ? t : t - 2.9; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(TONE, t);
       if (durHint) { scheduleTones(t, t + durHint); return; }   // offline render: schedule it all at once
       schedUntil = t;
       var tick = function () { var now = ctx.currentTime; if (schedUntil < now + 8) { scheduleTones(schedUntil, now + 12); schedUntil = now + 12; } };
@@ -500,6 +593,7 @@
     audioSession(Player.sessionType || 'playback');
     var ctx = new AC({ latencyHint: 'interactive' });
     eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates, small: SMALL });
+    rateIs(ctx.sampleRate); warmLater();
     eng.out.gain.value = S.on ? Math.min(1, S.vol * S.vol * (SMALL ? 1 / 0.36 : 1)) : 0;   // straight to the level, so the first clicks are not louder than later ones
     if (!faded && eng.amb) eng.amb.gain.value = 0.0001;   // the background waits for fadeIn()
     return eng;
@@ -537,8 +631,8 @@
     setOn: function (on) {
       S.on = !!on; save();
       keepAlive(S.on);
-      if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); fadeIn(); }
-      applyVol(); syncLayers(); emit();
+      if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); fadeIn(); prepare(); }
+      applyVol(); if (S.on && !PRE.done) startLayers(); else syncLayers(); emit();
     },
     toggle: function () { Player.setOn(!S.on); return S.on; },
     setVolume: function (v) { S.vol = Math.max(0, Math.min(1, v)); save(); applyVol(0.1); emit(); },
@@ -573,21 +667,44 @@
       primed = true;
       try { var b = e.ctx.createBuffer(1, 1, e.ctx.sampleRate), src = e.ctx.createBufferSource(); src.buffer = b; src.connect(e.ctx.destination); src.start(0); } catch (x) { }
     }
-    var go = function () { applyVol(1.5); fadeIn(); syncLayersSoon(); };
+    var go = function () { applyVol(1.5); fadeIn(); startLayers(); };
     if (e.ctx.state !== 'running') { var r = e.ctx.resume(); if (r && r.then) r.then(go, function () { }); } else if (!faded) go();
   }
-  // the first time the background starts on a visit it comes up slowly (owner 12-14: sound right on entry startles people):
-  // the air, machinery and tones rise over about seven seconds, while the clicks of the controls play at once
+  // once the tails at this context's rate are ready, the convolvers take them in two idle moments (see E.warm)
+  var warmed = false;
+  function warmLater() {
+    if (warmed || !eng || !eng.warm) return;
+    if (!PRE.done) { PRE.cb.push(warmLater); return; }
+    warmed = true;
+    var ric = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 1200 }); } : function (f) { setTimeout(f, 60); };
+    ric(function () { try { eng.warm(0); } catch (e) { } ric(function () { try { eng.warm(1); } catch (e) { } }); });
+  }
+  // the background starts with the tap when it was made ahead; if the page has not had an idle moment yet, it is finished now
+  // (in 12 ms slices) and starts the moment it is done, instead of waiting for the camera to stop
+  function startLayers() {
+    if (PRE.done) { syncLayers(); return; }
+    PRE.urgent = true; prepare(); PRE.cb.push(function () { if (eng && S.on && !D.hidden) syncLayers(); });
+  }
+  // the audio context is made before the tap that starts it: on the first touchstart on a phone, or the first mouse move on a
+  // computer (allowed; it just stays paused), so the tap that follows only wakes it. Making it inside the tap cost about 30 ms
+  // before the page could answer the tap
+  function early(ev) { if (S.on && !eng && (!ev || ev.type !== 'pointerdown' || ev.pointerType !== 'mouse')) { ensure(); if (eng) D.removeEventListener('pointermove', early, true); } }
+  // the first time the background starts on a visit it comes up softly instead of all at once (owner 12-14: sound right on entry
+  // startles people), but quickly (owner 12-14 night: the seven-second fade was too slow): full level about 1.2 s after the tap,
+  // while the clicks of the controls play at once
   var faded = false;
   function fadeIn() {
     if (faded || !eng || !eng.amb) return; faded = true;
     var g = eng.amb.gain, t = eng.ctx.currentTime;
-    // a curve even in loudness: from -48 dB it rises fast at first and settles softly at full level after seven seconds
-    var n = 64, c = new Float32Array(n); for (var i = 0; i < n; i++) { var u = i / (n - 1); c[i] = Math.pow(10, -48 * (1 - u) * (1 - u) / 20); } c[0] = 0.0001; c[n - 1] = 1;
-    g.cancelScheduledValues(t); g.setValueAtTime(0.0001, t);
-    try { g.setValueCurveAtTime(c, t + 0.3, 7); } catch (x) { g.setTargetAtTime(1, t + 0.3, 2.2); }
+    // a curve even in loudness: from -36 dB it rises fast at first and settles softly at full level
+    var n = 48, c = new Float32Array(n); for (var i = 0; i < n; i++) { var u = i / (n - 1); c[i] = Math.pow(10, -36 * (1 - u) * (1 - u) / 20); } c[0] = 0.016; c[n - 1] = 1;
+    g.cancelScheduledValues(t); g.setValueAtTime(0.016, t);
+    try { g.setValueCurveAtTime(c, t + 0.02, 1.2); } catch (x) { g.setTargetAtTime(1, t + 0.02, 0.35); }
   }
   if (D) {
+    D.addEventListener('touchstart', early, { capture: true, passive: true });
+    D.addEventListener('pointerdown', early, true);
+    D.addEventListener('pointermove', early, { capture: true, passive: true });
     D.addEventListener('pointerdown', unlock, true);
     D.addEventListener('pointerup', unlock, true);
     D.addEventListener('touchend', unlock, true);
@@ -709,5 +826,8 @@
     }
   };
 
+  // the background is made ahead while the page is idle, so the first tap can start it at once
+  if (S.on && D) { var pp = function () { setTimeout(prepare, 600); }; if (D.readyState === 'complete') pp(); else W.addEventListener('load', pp); }
+  Player.prepared = function () { return PRE.done; };
   W.WWPSound = Player;
 })(window);

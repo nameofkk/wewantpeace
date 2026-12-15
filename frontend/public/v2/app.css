@@ -71,6 +71,9 @@ body.cabin #gl{touch-action:none}
 #css3d .wall::-webkit-scrollbar,#css3d .wall *::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){#css3d .wall::after{transition:none}}
 body:not(.cabin) #css3d,body:not(.cabin) #flat{display:none}
+/* owner 12-14 night ("cut the home page lag to 0.1 s"): on the home page the walls are not drawn but keep the layout they had in the
+   intro, so stepping into the cabin does not lay out and page-fit all three walls again in the middle of the camera move */
+@supports (content-visibility:hidden){body:not(.cabin) #css3d{display:block;content-visibility:hidden}}
 /* once the camera arrives, the wall lies flat at the same place on screen, so text is sharp and panels scroll like a page */
 #flat{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #flat .wall{pointer-events:auto}
@@ -99,7 +102,7 @@ body.home::after{transition:opacity .9s ease}
 body.intro::after{opacity:0!important}
 /* the window is the real cabin window: the console under it (a 3D page panel) stays in view, then fades with the frame.
    The control strip that sits over it in the cabin is an app control, so it waits for the cabin */
-body.intro #css3d{display:block!important;z-index:2}
+body.intro #css3d{display:block!important;z-index:2;content-visibility:visible}
 body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!important}
 #intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(6vw,20px) max(84px,calc(env(safe-area-inset-bottom,0px) + 76px));background:rgba(4,7,12,0);transition:background-color .26s ease,opacity .5s ease;cursor:default}
 #intro[hidden]{display:none}
@@ -759,6 +762,15 @@ body.reading .hud{display:none!important}
 .scard img{display:block;width:100%;height:100%;object-fit:cover}
 .sp{padding:11px 14px;font-size:13px;color:var(--dim)}
 .sp b{color:var(--ink);font-weight:500;display:block;margin-bottom:3px}
+/* the widget key stands in for the weekly-brief run on the live site, which has no server count for it yet and hides that panel (PR #48);
+   it names the parts of the laptop widget drawn above the card that the picture does not spell out (its update time is written on it) */
+.plc .wkey{display:none}
+.plc .pn.sp[hidden]+.wkey{display:block}
+.wkey dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:5px 0 1px}
+.wkey dt{color:var(--ink);font-weight:500}
+.wkey dd{margin:0}
+.lkog{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px;border:1px solid var(--line2);margin:0 0 12px;background:#000}
+.fba.lkap{justify-content:flex-start}.fba.lkap [data-x]{margin-left:auto}
 .prog{display:flex;gap:4px;margin:7px 0}
 .prog i{flex:1;height:5px;border-radius:3px;background:var(--line2)}
 .prog i.f{background:var(--ink)}
