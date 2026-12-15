@@ -66,6 +66,7 @@ def main() -> None:
         sys.exit(f"[sync_v2] 인라인 스크립트는 1개여야 하는데 {len(scripts)}개입니다.")
     js = scripts[0]
     js = must_sub(r"L\.load\('tex/'\+f", "L.load('/v2/tex/'+f", js, 1, "지구 텍스처 로더")
+    js = must_sub(r"fetch\('tex/'\+f\)", "fetch('/v2/tex/'+f)", js, 1, "지구 텍스처 미리 풀기(createImageBitmap)")
     # 링크 미리보기 그림: 시안은 예시 og-<n>.jpg, 운영은 이슈별 /issues/{id}/og
     js = must_sub(r'src="tex/og-\$\{S\.indexOf\(s\)\}\.jpg"', 'src="${WWPH.og(s)}"', js, 1, "공유 카드 그림")
     js = must_sub(r'src="tex/og-\$\{SH\.i\}\.jpg"', 'src="${WWPH.og(S[SH.i])}"', js, 3, "폰 공유 미리보기 그림")

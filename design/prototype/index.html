@@ -135,6 +135,16 @@ body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!importan
 #inSkip kbd{font:500 11px/1 var(--mono,monospace);padding:4px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;color:var(--dim)}
 #inSkip i{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(233,238,245,.45)}
 @media (hover:none){#inSkip kbd{display:none}#inSkip{padding-right:15px}}
+/* the mute key in the corner across from Skip (owner 12-15): a crossed speaker while no sound comes out (switched off, or the browser still
+   holding the page silent until a first tap), the speaker with its waves while it plays; a press switches the sound on or off */
+#inMute{position:fixed;z-index:31;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line2);background:rgba(8,12,19,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer}
+#inMute:hover{background:rgba(20,26,36,.75);border-color:rgba(233,238,245,.4)}
+#inMute:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#inMute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#inMute .sp{fill:currentColor;stroke:none}
+#inMute .x,#inMute[aria-pressed=true] .x{display:none}
+#inMute[aria-pressed=false] .w1,#inMute[aria-pressed=false] .w2{display:none}
+#inMute[aria-pressed=false] .x{display:inline}
 #inCap{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}
 #inCap[hidden]{display:none}
 .st .hrep{margin:6px 0 0;text-align:center;font-size:13px}
@@ -1427,6 +1437,9 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .npov .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
 .npov-bk>.paper::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))}
 .npov .npgh{opacity:.075;filter:blur(.35px) grayscale(1);background:none!important}
+/* lag (12-15): the fold moves every frame. The copied page and its back each get their own layer, drawn once when the turn starts, so a frame
+   only moves the clip edge and the shading strips instead of repainting a whole page of print */
+.npov-fr>*,.npov-bk>*,.npov-cl>*,.npov-bk{will-change:transform}
 /* the sheet's own folds go with it */
 .npov-fr::after,.npov-bk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px)),linear-gradient(180deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px))}
 .nhand{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;visibility:hidden;isolation:isolate;transform-origin:0 0;will-change:transform}
@@ -3559,6 +3572,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <blockquote lang="en"><p id="inQ"></p></blockquote>
   <figcaption id="inC"><b>Yuri Gagarin, <span class="nw">the first person</span> <span class="nw">in space</span></b>Written after his flight <span class="nw">on Vostok 1,</span> <span class="nw">12 April 1961</span><span class="iru" lang="ru"><span class="nw">Облетев Землю в&nbsp;корабле-спутнике,</span> <span class="nw">я&nbsp;увидел, как прекрасна наша планета.</span> <span class="nw">Люди, будем хранить и&nbsp;приумножать эту красоту,</span> <span class="nw">а&nbsp;не&nbsp;разрушать&nbsp;её!</span></span></figcaption>
  </figure>
+ <button type="button" id="inMute" data-snd-off aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></button>
  <button type="button" id="inSkip">Skip intro<kbd>Esc</kbd><i aria-hidden="true"></i></button>
 </div>
 <div id="css3d"></div>
@@ -5904,7 +5918,16 @@ const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t}<
 addEventListener('resize',()=>setTimeout(skPos,200));addEventListener('hashchange',()=>{skPos();setTimeout(skPos,700)});
 const fail=()=>{failed++;skelList('The satellite imagery did not load.')};
 setTimeout(()=>{if(!$('#skel').hidden&&!failed)skelList('The globe is taking a while.')},12000);
-const tex=f=>{const t=L.load('tex/'+f,done,undefined,fail);t.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());return t};
+/* lag (12-15): handing a 4096 px earth photo to the graphics card took 60 ms each on the main thread (three of them, while the intro letters
+   were up), most of it turning the picture upside down for WebGL. Where the browser can (Chrome, Edge, Firefox 98+), the photo is decoded and
+   flipped off the main thread first (createImageBitmap), so the hand-over is a plain copy. Safari and old Firefox ignore those options and
+   keep the plain loader, as does any photo that fails this way */
+const BMP=typeof createImageBitmap==='function'&&typeof fetch==='function'&&!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)&&!(/firefox\/(\d+)/i.test(navigator.userAgent)&&+RegExp.$1<98);
+const tex=f=>{const t=new T.Texture();t.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
+ const plain=()=>{const t2=L.load('tex/'+f,()=>{t.image=t2.image;t.flipY=true;t.needsUpdate=true;done()},undefined,fail)};
+ if(!BMP){plain();return t}
+ t.flipY=false;fetch('tex/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:'none'})).then(bm=>{t.image=bm;t.needsUpdate=true;done()},plain);
+ return t};
 const day=tex(small?'earth_atmos_2048.jpg':'earth-blue-marble.jpg'),night=tex(small?'earth_lights_2048.png':'earth-night.jpg'),bump=tex('earth-topology.png'),water=tex('earth-water.png'),cloud=tex(small?'clouds-2048.jpg':'clouds-4096.jpg');
 const U={day:{value:day},night:{value:night},bump:{value:bump},water:{value:water},sun:{value:new T.Vector3()},dim:{value:1},nl:{value:0}};
 /* night side shows city lights (red channel, so the dark blue sea of the night map stays dark) over a faint moonlit surface */
@@ -7112,7 +7135,7 @@ let inPn=null;const inPane=o=>{inPn=inPn||cabin.getObjectByName('pane');if(inPn)
 const inCam=()=>{inC.set(0,WY,CZ0+winD());cam.position.copy(inC);cam.quaternion.copy(IDQ);vo.x=vo.y=0;camFov=IN.fov;inUni();
  const f0=inFovN(),f1=cabFov();inPane(.06+.94*smooth(clamp((IN.fov-f0)/Math.max(1e-3,f1-f0))))};
 const inTick=t=>{const e=t-IN.t0,sk=$('#inSkip');
- if(IN.ph===4)return;
+ if(IN.ph===4)return;inMuteSync();
  if(IN.ph===1){if(e>=IN.qe-.25&&!IN.cOn){IN.cOn=1;$('#inC').classList.add('on')}
   if(e>=IN.qe+1.3){if(failed||RM){inEnd(true);return}if(loaded<need&&e<IN.qe+10)return;IN.ph=2;IN.tb=e;$('#intro').classList.add('out')}}
  if(IN.ph>=2){const b=e-IN.tb;IN.th=inTh0()*(1-EZ.io(clamp(b/4.4)));IN.fov=lerp(inFovN(),cabFov(),EZ.io(clamp((b-.25)/3.3)));
@@ -7123,12 +7146,13 @@ const inGrab=()=>{IN.grab=0;const c=$('#inCap'),src=rd.domElement;c.width=src.wi
  IN.tm.push(setTimeout(()=>{IN.on=false;document.body.classList.remove('intro','inwin','inout');act=-1;onScroll();run([{...homePose(homeTarget(innerWidth,innerHeight)),dur:1.6,e:EZ.io}])},820));
  IN.tm.push(setTimeout(inDone,1700))};
 const inKey=e=>{if(!IN.ph)return;if(['Escape','Enter',' ','ArrowDown','PageDown','End'].includes(e.key)){if(e.key===' '||e.key.startsWith('Page')||e.key==='ArrowDown'||e.key==='End')e.preventDefault();inEnd(true)}};
-const inAny=()=>{if(IN.ph&&IN.ph<3)inEnd(true)};
+const inAny=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#inSkip,#inMute'))return;if(IN.ph&&IN.ph<3)inEnd(true)};
 const inOff=()=>{removeEventListener('keydown',inKey,true);removeEventListener('wheel',inAny);removeEventListener('touchmove',inAny)};
-const inDone=()=>{IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=0;IN.on=false;IN.th=0;IN.grab=0;IN.win=0;inUni();inPane(1);inOff();document.body.classList.remove('intro','inwin','inout');
+const inSndEnd=()=>{const P=window.WWPSound;if(P&&P.fadeSoon)P.fadeSoon(1.2)};
+const inDone=()=>{inSndEnd();IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=0;IN.on=false;IN.th=0;IN.grab=0;IN.win=0;inUni();inPane(1);inOff();document.body.classList.remove('intro','inwin','inout');
  const ov=$('#intro'),c=$('#inCap');ov.hidden=true;ov.classList.remove('out','gone','dip');c.hidden=true;$('#inC').classList.remove('on');$('#inQ').textContent=''};
 /* skip: a quick dip to the night sky, everything reset behind it, then the home page fades up */
-const inEnd=()=>{if(!IN.ph||IN.ph===9)return;IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=9;const ov=$('#intro');ov.classList.add('dip');
+const inEnd=()=>{if(!IN.ph||IN.ph===9)return;inSndEnd();IN.tm.forEach(clearTimeout);IN.tm=[];IN.ph=9;const ov=$('#intro');ov.classList.add('dip');
  IN.tm.push(setTimeout(()=>{IN.on=false;IN.th=0;IN.grab=0;inUni();inPane(1);cabin.visible=false;$('#inCap').hidden=true;document.body.classList.remove('intro','inwin','inout');act=-1;onScroll();snap(homePose(homeTarget(innerWidth,innerHeight)));ov.classList.add('gone')},280));
  IN.tm.push(setTimeout(inDone,820))};
 const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home')return;
@@ -7136,9 +7160,23 @@ const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home')return;
  let d=.7,h='';INL.forEach(ln=>{h+='<span class="ln">';ln.split(' ').forEach((w,k)=>{h+=(k?' ':'')+'<span class="w">'+[...w].map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=.019+(ch===','?.2:/[.!]/.test(ch)?.46:0);return x}).join('')+'</span>';d+=.028});h+='</span> '});
  const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
  $('#inC').classList.remove('on');$('#inCap').hidden=true;ov.classList.remove('out','gone','dip');ov.hidden=false;document.body.classList.add('intro');
- addEventListener('keydown',inKey,true);addEventListener('wheel',inAny,{passive:true});addEventListener('touchmove',inAny,{passive:true})};
+ addEventListener('keydown',inKey,true);addEventListener('wheel',inAny,{passive:true});addEventListener('touchmove',inAny,{passive:true});
+ /* sound from the first words (owner 12-15: "fade in slowly from when the words appear, so it plays at its normal level when the view comes into the cabin";
+    no start button). The cabin sound rises over the words and reaches full level as the view pulls back into the cabin (IN.qe + 1.3 s, when the zoom
+    starts). A browser that lets the page play sound starts it with the words. Most keep a page silent until its first tap, click or key: then the
+    first one starts it, and the fade is timed to end at the same moment if the words are still on (a tap on the words does not skip them) */
+ const left=inLeft;
+ const ask=(n=0)=>{if(IN.ph!==1)return;const P=window.WWPSound;if(!P||!P.tryStart){if(n<40)setTimeout(()=>ask(n+1),50);return}
+  if(!sndOn())return;P.fadeSec=left;P.tryStart(ok=>{if(ok&&IN.ph===1)P.introStart(left())})};
+ ask()};
 $('#inSkip').addEventListener('click',e=>{e.stopPropagation();inEnd(true)});
-$('#intro').addEventListener('pointerdown',e=>{if(e.target.closest('#inSkip'))return;inAny()});
+/* the mute key: its own press does not wake the sound first (data-snd-off), so it reads what is coming out and flips it; switched on during the words,
+   the sound still rises to full level by the time the view comes into the cabin */
+const inLeft=()=>IN.ph===1?Math.max(1.2,IN.qe+1.3-(tNow-IN.t0)):1.2;
+const inMuteSync=()=>{const b=$('#inMute'),P=window.WWPSound,on=!!(P&&P.running&&P.running());if(b._on!==on){b._on=on;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Sound on. Turn sound off':'Sound off. Turn sound on')}};
+$('#inMute').addEventListener('click',e=>{e.stopPropagation();const P=window.WWPSound,b=e.currentTarget;if(!P||!P.state)return;
+ /* act on what the key shows, not on the engine: the press itself can wake the audio before this runs */
+ if(b._on)sndSet(false,false);else if(!P.state.on){P.fadeSec=inLeft;sndSet(true,true)}else P.introStart(inLeft());inMuteSync();setTimeout(inMuteSync,200)});
 $('#inRe').addEventListener('click',()=>{scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(inStart))});
 window.__in={start:inStart,end:inEnd,at:()=>({ph:IN.ph,e:tNow-IN.t0,qe:IN.qe}),hold:(th,fov)=>{IN.ph=4;IN.on=true;IN.th=th;IN.fov=fov||cabFov();cabin.visible=true;document.body.classList.add('intro');$('#intro').hidden=true}};
 const size=()=>{rd.setSize(innerWidth,innerHeight,false);css.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;earthG.position.z=ecZ();measure();unsettle();layout();tkW=0;
@@ -7150,9 +7188,14 @@ let LGP=null;addEventListener('resize',()=>{LGP=null});
 const legsOn=()=>{if(!LGP)LGP=[viewPose('console').p,winPose().p,viewPose('board').p,viewPose('shelf').p];const c=cam.position,d=LGP.map(p=>c.distanceTo(p));return Math.min(d[0],d[1])<=Math.min(d[2],d[3])};
 /* the globe and the cabin draw at screen sharpness; a machine that cannot keep up (frames slower than about 38 a second over a
    couple of seconds) gets the 3D layer a step softer each time, down to one pixel per CSS pixel. Wall text is HTML and stays sharp */
-let fpE=16,fpN=0,prNow=rd.getPixelRatio();
+/* lag (12-15): while the camera is moving (a wall change, the intro widening to the window and flying out), the 3D layer draws at most 1.4
+   pixels per CSS pixel and goes back to full sharpness 0.15 s after it stops; a moving picture does not show the difference, and on a sharp
+   screen that is about half the pixels to draw in exactly the frames that lagged. Screens at 1.4 or less are unchanged */
+let fpE=16,fpN=0,prNow=rd.getPixelRatio();const MV={on:false,off:0},mvR=()=>Math.min(prNow,1.4),
+ setPR=r=>{if(Math.abs(rd.getPixelRatio()-r)>.01){rd.setPixelRatio(r);rd.setSize(innerWidth,innerHeight,false)}};
 rd.setAnimationLoop(()=>{const rawD=clk3.getDelta(),dt=Math.min(rawD,.05),t=clk3.elapsedTime;tNow=t;idle+=dt;
- if(!document.hidden&&rawD<.5){fpE+=(rawD*1000-fpE)*.05;if(++fpN>90){fpN=0;if(fpE>22&&prNow>1){prNow=Math.max(1,prNow-.25);rd.setPixelRatio(prNow);rd.setSize(innerWidth,innerHeight,false)}}}
+ if(!document.hidden&&rawD<.5){fpE+=(rawD*1000-fpE)*.05;if(++fpN>90){fpN=0;if(fpE>22&&prNow>1){prNow=Math.max(1,prNow-.25);setPR(MV.on?mvR():prNow)}}}
+ {const mv=!!tw||(IN.on&&IN.ph>=2&&IN.ph<4);if(mv){MV.off=t;if(!MV.on){MV.on=true;setPR(mvR())}}else if(MV.on&&t-MV.off>.15){MV.on=false;setPR(prNow)}}
  if(mode==='home'&&act===3&&t-tourT>2.8)nextTour();
  const free=mode==='cabin'||act===0||act===8;if(!drag&&idle>3&&free)ty+=dt*.035;
  const rr=drag?9:mode==='home'?3.2:6;ry+=(ty-ry)*Math.min(1,dt*rr);rx+=(tx-rx)*Math.min(1,dt*rr);
@@ -7174,7 +7217,7 @@ rd.setAnimationLoop(()=>{const rawD=clk3.getDelta(),dt=Math.min(rawD,.05),t=clk3
  const w4=mode==='home'?(steps[4]._o||0):0;glows.forEach(G=>{G.m.opacity=fol.includes(G.cc)?w4*.75*(.8+.2*Math.sin(t*1.6)):0});
  rip.forEach(R=>{if(!R.g.visible)return;const q=(t-R.t0)/R.dur;if(q>=1){R.g.visible=false;return}R.m.scale.setScalar(.02+q*R.max);R.m.material.opacity=Math.pow(1-q,1.6)*.9});
  drawLabels();drawWF();drawLF();placeCard();warUpd(t,dt);placeEv();layUpd(t,dt);placeLay();drawRing();if(mode==='cabin'){LEGS.G.visible=legsOn();if(LEGS.G.visible)LEGS.upd(t)}else LEGS.G.visible=true;CFACE.upd(dt);rd.render(sc,cam);if(IN.grab)inGrab();if(mode==='cabin'){wallVis();css.render(sc,cam);amb(t)}else if(IN.on&&IN.ph!==3&&cabin.visible){wallVis();css.render(sc,cam)}});
-HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
+HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';HK.moving=()=>!!tw;
 /* warm-up (owner 12-14 night: "cut the home page lag to 0.1 s"). The first frame that shows something new used to stop the page: the
    graphics card compiled that material's program and took its pictures in (the 4K earth photos took a third of a second here, right
    after a skip or a click). Now every material in the scene is compiled, and every picture handed to the card, ahead of time: a few at a
@@ -7195,12 +7238,22 @@ HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';
   [m.type,...TK.map(k=>m[k]?(m[k].encoding||1):0),m.envMap?1:0,m.vertexColors,m.flatShading,m.side,m.alphaTest>0,m.fog,m.sizeAttenuation,m.toneMapped,m.dithering,m.wireframe,
    o.isSkinnedMesh,o.isInstancedMesh,o.isPoints,o.isLine,o.isSprite,!!(o.geometry&&o.geometry.attributes&&o.geometry.attributes.tangent),!!(o.geometry&&o.geometry.attributes&&o.geometry.attributes.color),
    m.customProgramCacheKey?m.customProgramCacheKey():'',String(m.onBeforeCompile)].join('|');
+ /* lag (12-15): compiling waited for the graphics driver right here, 60 to 300 ms a material (most on Windows), and that wait froze the intro
+    letters. Browsers that can compile in the background (KHR_parallel_shader_compile: desktop Chrome, Edge, Firefox) now get each program
+    started and left to build; three.js asks for its uniforms only once the driver reports it finished, a later idle moment. Others work as before */
+ const gl=rd.getContext(),PCX=gl.getExtension('KHR_parallel_shader_compile'),WAIT={},gp=gl.getProgramParameter.bind(gl);let GATE=false,PEND=null;
+ if(PCX){rd.debug.checkShaderErrors=false;gl.getProgramParameter=function(p,n){if(GATE&&n===35718&&!gp(p,37297)){PEND=p;throw WAIT}return gp(p,n)}}
+ const cmp=j=>{const v=cabin.visible;cabin.visible=true;FK.o=j.o;PEND=null;GATE=!!PCX;
+  try{rd.compile(FK,cam)}catch(x){}finally{GATE=false;FK.o=null;cabin.visible=v}
+  if(PEND){j.pg=PEND;Q.push(j)}else{j.pg=null;j.ms.forEach(m=>done.add(m))}};
  const step=d=>{on=false;if(!Q.length)return;if(!still()){setTimeout(go,150);return}
-  const end=performance.now()+Math.max(3,Math.min(12,d&&d.timeRemaining?d.timeRemaining()-1:8));
-  while(Q.length&&performance.now()<end){const j=Q.shift();
-   if(j.t){const t=j.t,im=t.image;if(!im||done.has(t))continue;if(im.tagName==='IMG'){if(!im.complete||!im.naturalWidth)continue;if(im.decode&&!j.dec){j.dec=1;im.decode().catch(()=>{}).then(()=>{Q.unshift(j);go()});continue}}
+  const end=performance.now()+Math.max(3,Math.min(12,d&&d.timeRemaining?d.timeRemaining()-1:8));let wait=0;
+  while(Q.length&&performance.now()<end&&wait<Q.length){const j=Q.shift();
+   if(j.t){wait=0;const t=j.t,im=t.image;if(!im||done.has(t))continue;if(im.tagName==='IMG'){if(!im.complete||!im.naturalWidth)continue;if(im.decode&&!j.dec){j.dec=1;im.decode().catch(()=>{}).then(()=>{Q.unshift(j);go()});continue}}
     rd.initTexture(t);done.add(t)}
-   else if(j.ms.some(m=>!done.has(m))){const k=j.ms.map(m=>kind(j.o,m)).join('&');if(ks.has(k)){j.ms.forEach(m=>done.add(m));continue}ks.add(k);const v=cabin.visible;cabin.visible=true;FK.o=j.o;try{rd.compile(FK,cam)}catch(x){}finally{FK.o=null;cabin.visible=v}j.ms.forEach(m=>done.add(m))}}
+   else if(j.pg){if(!gp(j.pg,37297)){Q.push(j);wait++;continue}wait=0;cmp(j)}
+   else if(j.ms.some(m=>!done.has(m))){wait=0;const k=j.ms.map(m=>kind(j.o,m)).join('&');if(ks.has(k)){j.ms.forEach(m=>done.add(m));continue}ks.add(k);cmp(j)}}
+  if(Q.length&&wait>=Q.length){setTimeout(go,60);return}
   go()};
  const go=()=>{if(!on&&Q.length){on=true;ric(step)}};
  const warm=()=>{const sm=new Set(),st=new Set(),q=Q.length;
@@ -7217,18 +7270,16 @@ cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
 }
-/* the cabin lamp stays put and you move: laminate, glass and vinyl catch it where you point. At rest the glint holds still
-   (owner, 12-14: "Most verified keeps moving on its own"), and nothing is restyled unless the glint or the wall really moved.
+/* the cabin lamp stays put: laminate, glass and vinyl catch it at a fixed place on screen, so the glint shifts only when the wall itself
+   moves on screen. It does not follow the mouse and never drifts back by itself (owner, 12-14 and 12-15: "Most verified keeps moving on
+   its own, up and down"); nothing is restyled while the camera moves, only once the wall has come to rest.
    --lx/--ly are registered as non-inherited, so only the glossy element itself restyles */
 {const WL=['wBoard','wCons','wShelf'].map(id=>document.getElementById(id)).filter(Boolean),GL='.pn,.tkr,.rdo>b',RM=matchMedia('(prefers-reduced-motion: reduce)');
- let px=0,py=0,pt=-1e9,cx=null,cy=null,last=0;const els=new Map(),done=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
- addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;pt=performance.now()}},{passive:true});
- const tick=t=>{requestAnimationFrame(tick);if(t-last<70||document.hidden)return;last=t;
-  for(const w of WL){const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth||!w.classList.contains('on'))continue;
-   let tx,ty;if(t-pt<2500&&px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom){tx=px;ty=py}
-   else{tx=r.left+r.width*.32;ty=r.top+Math.min(r.height,innerHeight)*.16}
-   if(cx===null){cx=tx;cy=ty}cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;if(Math.abs(tx-cx)<.5)cx=tx;if(Math.abs(ty-cy)<.5)cy=ty;
-   const key=[cx,cy,r.left,r.top,r.width,r.height].map(v=>v.toFixed(1)).join();if(done.get(w)===key)continue;done.set(w,key);
+ let last=0;const els=new Map(),done=new Map();WL.forEach(w=>els.set(w,[...w.querySelectorAll(GL)]));
+ const tick=t=>{requestAnimationFrame(tick);if(t-last<150||document.hidden||HK.moving&&HK.moving())return;last=t;
+  for(const w of WL){if(!w.classList.contains('on'))continue;const r=w.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
+   const cx=r.left+r.width*.32,cy=r.top+Math.min(r.height,innerHeight)*.16;
+   const key=[r.left,r.top,r.width,r.height].map(v=>v.toFixed(0)).join();if(done.get(w)===key)continue;done.set(w,key);
    for(const el of els.get(w)){const b=el.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)continue;el.style.setProperty('--lx',((cx-b.left)/b.width).toFixed(3));el.style.setProperty('--ly',((cy-b.top)/b.height).toFixed(3))}}};
  requestAnimationFrame(tick)}
 /* WIDGETS: every surface the app reaches outside the site, drawn with today's stories. It is a simulation and says so on the sheet */
@@ -7342,15 +7393,15 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const left=pb=>{const r=pb.getBoundingClientRect().bottom-4;return list(pb).filter(e=>e.getBoundingClientRect().bottom>r+2).length};
  /* at the bottom the key stays where it is and reads "Back to top": if it went away the footer would shrink, the list would grow and jump (owner, 12-14: "scroll to the end and it comes back up") */
  /* the end is read from the scroll position alone: item boxes are only counted for the label, since a wall still tilted in 3D reports skewed boxes */
- const set=(pb,k)=>{const end=pb.scrollTop+pb.clientHeight>=pb.scrollHeight-6,n=end?0:left(pb);if(pb.classList.contains('end')!==end)pb.classList.toggle('end',end);k.hidden=false;if(k.classList.contains('at')!==end)k.classList.toggle('at',end);
-  const f=k.parentElement;if(f.classList.contains('pbf')&&f.classList.contains('off'))f.classList.remove('off');const tx=end?'Back to top':n===1?'1 more below':n>1?n+' more below':'More below';if(k.lastChild.textContent!==tx)k.lastChild.textContent=tx};
+ const set=(pb,k)=>{const end=pb.scrollTop+pb.clientHeight>=pb.scrollHeight-6,n=end?0:left(pb);if(pb.classList.contains('end')!==end)pb.classList.toggle('end',end);if(k.hidden)k.hidden=false;if(k.classList.contains('at')!==end)k.classList.toggle('at',end);
+  const f=k.parentElement;if(f.classList.contains('pbf')&&f.classList.contains('off'))f.classList.remove('off');const tx=end?'Back to top':n===1?'1 more below':n>1?n+' more below':'More below';if(k.lastChild.textContent.replace(/\u00a0/g,' ')!==tx)k.lastChild.textContent=tx};
  const cue=()=>{document.querySelectorAll('.wall .pb').forEach(pb=>{const pn=pb.closest('.pn');if(!pn)return;let k=pn.querySelector('.pbm');
   const vis=pb.offsetParent&&pb.clientHeight>40,ov=vis&&getComputedStyle(pb).overflowY!=='visible'&&pb.scrollHeight>pb.clientHeight+4&&!pb.classList.contains('pgd');
-  pb.classList.toggle('ovf',!!ov);if(!ov){if(k){k.hidden=true;const f=k.parentElement;if(f.classList.contains('pbf'))f.classList.add('off')}return}
+  pb.classList.toggle('ovf',!!ov);if(!ov){if(k){if(!k.hidden)k.hidden=true;const f=k.parentElement;if(f.classList.contains('pbf')&&!f.classList.contains('off'))f.classList.add('off')}return}
   if(!k){let f=pb.nextElementSibling;if(!f||!f.classList.contains('pf')){f=document.createElement('div');f.className='pf pbf';pb.after(f)}else{const w=document.createElement('span');w.className='pft2';w.append(...f.childNodes);f.appendChild(w)}f.classList.add('pbx');
    k=document.createElement('button');k.type='button';k.className='pbm';k.innerHTML=DN+'<span></span>';f.appendChild(k);
    k.addEventListener('click',()=>{const bh=RMm.matches?'auto':'smooth';if(k.classList.contains('at'))pb.scrollTo({top:0,behavior:bh});else pb.scrollBy({top:Math.max(60,pb.clientHeight*.8),behavior:bh})});
-   pb.addEventListener('scroll',()=>set(pb,k),{passive:true})}
+   pb.addEventListener('scroll',()=>{if(pb.classList.contains('ovf'))set(pb,k)},{passive:true})}
   set(pb,k)})};
  addEventListener('resize',()=>setTimeout(cue,450));setInterval(cue,1200);setTimeout(cue,800)}
 /* the paper rule: nothing scrolls inside a panel or a wall. A list longer than its panel shows a page at a time,
@@ -7374,8 +7425,12 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  const slide=(els,d)=>{if(RMq.matches||!d)return;els.forEach(e=>{e.classList.remove('pgin');e.style.setProperty('--pgd',(d>0?14:-14)+'px');void e.offsetWidth;e.classList.add('pgin')})};
  /* one panel on a large screen: its list is paged inside the box it already has */
  const PS=new Map();
- /* a panel that only scrolls keeps its scroll position through a re-fit (the trial pages below reset it) */
- const pbFit=pb=>{const y=pb.scrollTop;pbFit0(pb);if(!pb.classList.contains('pgd')&&pb.scrollTop!==y)pb.scrollTop=y};
+ /* a panel that only scrolls keeps its scroll position through a re-fit (the trial pages below reset it).
+    The choice between paging and scrolling is made once for a wall size and a content, and kept: the footer keys it adds
+    (page keys here, "more below" in the block above) change the list's height, and re-deciding on that height flipped the panel
+    between the two every second or so at some window sizes (owner, 12-15: "Most verified goes up and down on its own") */
+ const fitKey=pb=>{const w=pb.closest('.wall');return[w?w.clientWidth:0,w?w.clientHeight:0,pb.children.length,pb.textContent.length,document.fonts?document.fonts.status:''].join('|')};
+ const pbFit=pb=>{const k=fitKey(pb),s0=PS.get(pb);if(s0&&s0.key===k)return;const y=pb.scrollTop;pbFit0(pb);if(!pb.classList.contains('pgd')&&pb.scrollTop!==y)pb.scrollTop=y;PS.get(pb).key=k};
  const pbFit0=pb=>{const pn=pb.closest('.pn');if(!pn)return;let st=PS.get(pb);if(!st){st={p:0};PS.set(pb,st)}
   const bx=box(pb);bx.dataset.pgbox='';bx.querySelectorAll(':scope>.pgx').forEach(e=>e.classList.remove('pgx'));pb.classList.remove('pgd');pn.classList.remove('pgfx');
   const old=pn.querySelector('.pgr');if(old){const f=old.parentElement;old.remove();if(f.classList.contains('pgf'))f.remove();else{const t=f.querySelector(':scope>.pft');if(t)t.replaceWith(...t.childNodes)}}
@@ -7516,7 +7571,7 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
  /* keep it right when a wall is resized or a list is redrawn */
  const PB=()=>WL.flatMap(w=>[...w.querySelectorAll('.pn>.pb')]);
  /* on a phone only the board turns into pages (owner, 12-14); the console and the shelf read on as one scrolling wall */
- let due=0;const all=()=>{due=0;WL.forEach(w=>{if(w.classList.contains('m')){if(w.id==='wBoard'){if(BA)BA.refit=1;else wFit(w)}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true}}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true;PB().filter(pb=>w.contains(pb)).forEach(pbFit)}});OVB.forEach(ovFit)};
+ let due=0;const all=()=>{due=0;WL.forEach(w=>{if(w.classList.contains('m')){if(w.id==='wBoard'){if(BA)BA.refit=1;else wFit(w)}else{wReset(w);const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true}}else{if(w.classList.contains('pgd')||w.querySelector('.pgc,.pgnf')){wReset(w);PS.forEach(st=>{st.key=null})}const pg=w.querySelector(':scope>.pgw');if(pg)pg.hidden=true;PB().filter(pb=>w.contains(pb)).forEach(pbFit)}});OVB.forEach(ovFit)};
  const soon=()=>{if(!due)due=requestAnimationFrame(all)};
  const ro=new ResizeObserver(soon);WL.forEach(w=>ro.observe(w));OVB.forEach(o=>ro.observe(o));PB().forEach(pb=>ro.observe(pb));
  /* the copies a card turn puts into the wall come and go without changing what is on it */

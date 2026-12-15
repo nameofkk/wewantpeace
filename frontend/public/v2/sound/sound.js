@@ -661,6 +661,7 @@
   function unlock(ev) {
     if (!S.on) return;
     if (ev && ev.type === 'pointerdown' && ev.pointerType !== 'mouse') return;
+    if (ev && ev.target && ev.target.closest && ev.target.closest('[data-snd-off]')) return;
     keepAlive(true);
     var e = ensure(); if (!e) return;
     if (!primed) {   // older iPhones open the audio path only once a sound starts inside the gesture: one silent sample
@@ -695,11 +696,11 @@
   var faded = false;
   function fadeIn() {
     if (faded || !eng || !eng.amb) return; faded = true;
-    var g = eng.amb.gain, t = eng.ctx.currentTime;
+    var g = eng.amb.gain, t = eng.ctx.currentTime, fs = typeof Player.fadeSec === 'function' ? Player.fadeSec() : Player.fadeSec, d = fs > 0 ? fs : 1.2;
     // a curve even in loudness: from -36 dB it rises fast at first and settles softly at full level
     var n = 48, c = new Float32Array(n); for (var i = 0; i < n; i++) { var u = i / (n - 1); c[i] = Math.pow(10, -36 * (1 - u) * (1 - u) / 20); } c[0] = 0.016; c[n - 1] = 1;
     g.cancelScheduledValues(t); g.setValueAtTime(0.016, t);
-    try { g.setValueCurveAtTime(c, t + 0.02, 1.2); } catch (x) { g.setTargetAtTime(1, t + 0.02, 0.35); }
+    try { g.setValueCurveAtTime(c, t + 0.02, d); } catch (x) { g.setTargetAtTime(1, t + 0.02, d * 0.3); }
   }
   if (D) {
     D.addEventListener('touchstart', early, { capture: true, passive: true });
@@ -731,7 +732,7 @@
 
     root.addEventListener('click', function (e) {
       var el = e.target.closest && e.target.closest('button, a, [role=switch]'); if (!el) return;
-      if (el.matches('[data-sound-toggle]')) return;
+      if (el.matches('[data-sound-toggle], [data-snd-off]')) return;
       if (el.matches('.key')) return P('key');
       if (el.matches('.knob')) { if (el.dataset.pro) P('thunk'); else { P('detent'); setTimeout(function () { P('detent'); }, 70); } return; }
       if (el.closest('.tmsl')) {
@@ -829,5 +830,29 @@
   // the background is made ahead while the page is idle, so the first tap can start it at once
   if (S.on && D) { var pp = function () { setTimeout(prepare, 600); }; if (D.readyState === 'complete') pp(); else W.addEventListener('load', pp); }
   Player.prepared = function () { return PRE.done; };
+  /* the opening (owner 12-15: "from the first words, fade in slowly, so the sound is at its normal level when the view comes into the cabin").
+     tryStart says, without a tap, whether this browser lets the page start sound now (most keep a page silent until its first tap or key);
+     fadeSec, set by the page before the first tap, is the length of the first fade (seconds, or a function giving them at that moment);
+     running says whether sound is actually coming out (on, and the browser has let it start); introStart starts the background with that fade (from a tap,
+     or when tryStart said yes); fadeSoon brings a long fade still under way up to full level within sec (the opening skipped or ended) */
+  Player.fadeSec = 0;
+  Player.tryStart = function (cb) {
+    if (!S.on || !D || D.hidden) { cb(false); return; }
+    var e = ensure(); if (!e) { cb(false); return; }
+    if (e.ctx.state === 'running') { cb(true); return; }
+    var done = false, end = function () { if (done) return; done = true; cb(e.ctx.state === 'running'); };
+    try { var r = e.ctx.resume(); if (r && r.then) r.then(end, function () { }); } catch (x) { }
+    setTimeout(end, 400);
+  };
+  Player.running = function () { return !!(S.on && eng && eng.ctx.state === 'running'); };
+  Player.introStart = function (sec) { if (!S.on) return; if (sec > 0) Player.fadeSec = sec; unlock(); };
+  Player.fadeSoon = function (sec) {
+    Player.fadeSec = 0;
+    if (!eng || !eng.amb || !faded) return;
+    var g = eng.amb.gain, t = eng.ctx.currentTime, v = g.value;
+    if (v >= 0.98) return;
+    if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(0); g.setValueAtTime(v, t); }
+    g.linearRampToValueAtTime(1, t + (sec || 1.2));
+  };
   W.WWPSound = Player;
 })(window);

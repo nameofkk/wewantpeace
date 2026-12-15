@@ -130,6 +130,16 @@ body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!importan
 #inSkip kbd{font:500 11px/1 var(--mono,monospace);padding:4px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;color:var(--dim)}
 #inSkip i{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:rgba(233,238,245,.45)}
 @media (hover:none){#inSkip kbd{display:none}#inSkip{padding-right:15px}}
+/* the mute key in the corner across from Skip (owner 12-15): a crossed speaker while no sound comes out (switched off, or the browser still
+   holding the page silent until a first tap), the speaker with its waves while it plays; a press switches the sound on or off */
+#inMute{position:fixed;z-index:31;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px));display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line2);background:rgba(8,12,19,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer}
+#inMute:hover{background:rgba(20,26,36,.75);border-color:rgba(233,238,245,.4)}
+#inMute:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#inMute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#inMute .sp{fill:currentColor;stroke:none}
+#inMute .x,#inMute[aria-pressed=true] .x{display:none}
+#inMute[aria-pressed=false] .w1,#inMute[aria-pressed=false] .w2{display:none}
+#inMute[aria-pressed=false] .x{display:inline}
 #inCap{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;pointer-events:none;opacity:1;transition:opacity .8s ease}
 #inCap[hidden]{display:none}
 .st .hrep{margin:6px 0 0;text-align:center;font-size:13px}
@@ -1422,6 +1432,9 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .npov .paper{position:absolute;inset:0;height:100%;margin:0;animation:none!important;overflow:hidden}
 .npov-bk>.paper::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.05))}
 .npov .npgh{opacity:.075;filter:blur(.35px) grayscale(1);background:none!important}
+/* lag (12-15): the fold moves every frame. The copied page and its back each get their own layer, drawn once when the turn starts, so a frame
+   only moves the clip edge and the shading strips instead of repainting a whole page of print */
+.npov-fr>*,.npov-bk>*,.npov-cl>*,.npov-bk{will-change:transform}
 /* the sheet's own folds go with it */
 .npov-fr::after,.npov-bk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px)),linear-gradient(180deg,transparent calc(50% - 16px),rgba(26,26,24,.05) calc(50% - 1px),rgba(255,255,255,.34) 50%,rgba(26,26,24,.035) calc(50% + 2px),transparent calc(50% + 18px))}
 .nhand{position:fixed;left:0;top:0;z-index:45;width:0;height:0;pointer-events:none;visibility:hidden;isolation:isolate;transform-origin:0 0;will-change:transform}
