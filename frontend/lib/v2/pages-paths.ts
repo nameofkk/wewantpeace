@@ -5,7 +5,7 @@
  * 옛 틀(하단 탭·새 소식 띠·환영 창·설치 안내·아래 여백)을 그리지 않는다 (지시문 5-4: 옛 부품 은퇴).
  * 페이지를 하나 옮길 때마다 여기에 더한다.
  */
-const PREFIXES = ["/api-docs", "/reports/weekly"];
+const PREFIXES = ["/api-docs", "/reports/weekly", "/upgrade"];
 // 이슈 상세 /issues/{id} 와 나라 /issues/country/{code}. 토스 앱용 /issues/view·/issues/country-view 는 옛 틀 그대로
 const PATTERNS = [/^\/issues\/country\/[^/]+\/?$/, /^\/issues\/(?!view\/?$|country-view\/?$|country\/?$)[^/]+\/?$/];
 

@@ -21,7 +21,8 @@ export type V2PageKey =
   | "api" // /api-docs
   | "issue" // /issues/{id}
   | "country" // /issues/country/{code}
-  | "weekly"; // /reports/weekly (Business)
+  | "weekly" // /reports/weekly (Business)
+  | "upgrade"; // /upgrade (요금제·결제)
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
@@ -46,6 +47,12 @@ export interface V2PageInput {
   feed?: Promise<unknown>;
   /** 로그인한 사람으로 서버 읽기 (Pro 교차 확인 /issues/{id}/signals, Business 산업 영향 /impact/sector/{id}, 주간 리포트 /impact/weekly-report·weekly-pdf) */
   get?: (path: string) => Promise<unknown>;
+  /** 요금제 페이지: 웹 결제창(bridge.checkout·buyPass·startTrial·restore, window.WWP_API)으로 안 되는 결제 (lib/v2/store-buy.ts) */
+  pay?: {
+    app: (source?: string) => Promise<unknown>;
+    toss: (cycle: string) => Promise<unknown>;
+    promo: (code: string) => Promise<unknown>;
+  };
 }
 
 const DEL_KEYS = [
