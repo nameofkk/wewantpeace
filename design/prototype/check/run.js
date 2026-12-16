@@ -295,6 +295,8 @@ fs.mkdirSync(OUT, { recursive: true });
         const act = (fn, arg) => p.evaluate(fn, arg);
         await act(() => { const q = s => document.querySelector('#wAuth ' + s); q('#tEmail').value = 'mina.park@example.com'; q('#tPw').value = 'correct horse'; q('#tForm [type=submit]').click() });
         await p.waitForTimeout(1500);
+        // 큰 화면에서 여러 화면을 연달아 그린 뒤엔 다음 단계가 늦게 뜰 수 있어, 닉네임 칸이 생길 때까지 기다립니다
+        await p.waitForSelector('#tNick', { state: 'attached', timeout: 15000 }).catch(() => {});
         await act(() => { const n = document.querySelector('#tNick'); n.value = 'mina_park'; n.dispatchEvent(new Event('input', { bubbles: true })) });
         await snap('signup-profile', 1200);
         await act(() => { document.querySelector('#tYear').value = '1994'; const all = document.querySelector('#wAuth [data-all]'); all.click(); document.querySelector('#tProf [type=submit]').click() });
