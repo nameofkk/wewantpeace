@@ -31,9 +31,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,range,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -166,6 +166,31 @@ fs.mkdirSync(OUT, { recursive: true });
           }
         }
         await p.evaluate(() => window.__fd.close()); await p.waitForTimeout(500);
+        continue;
+      }
+      // 주간 리포트 (2026-12-16 신혁님 "1 ㄱㄱ": 업링크 프린터 = 주간 리포트 출력). Pro 는 Business 안내 종이 한 장, Business 는 리포트를 장마다
+      // 넘기며 글자 검사, 종이 밖으로 넘쳐 잘리는 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다. 종이가 슬롯에서 다 나온 뒤에 잽니다
+      if (v === 'weekly') {
+        const fin = async () => { await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
+          await p.waitForFunction(() => !window.__ib.st().busy, null, { timeout: 7000 }).catch(() => {}); await p.waitForTimeout(150) };
+        for (const pl of ['pro', 'business']) {
+          await p.evaluate(pl => { location.hash = 'window'; window.__au.sign(pl, pl === 'pro' ? 'play' : undefined) }, pl); await p.waitForTimeout(1500);
+          await p.evaluate(() => { location.hash = 'weekly-report' }); await p.waitForTimeout(1200); await fin();
+          const n = await p.evaluate(() => window.__ib.st().P.length);
+          for (let k = 0; k < n; k++) {
+            if (k) { await p.evaluate(() => document.querySelector('[data-ibpg="1"]').click()); await p.waitForTimeout(450); await fin() }
+            const pk = await p.evaluate(([k, n, pl]) => {
+              const out = [], el = '#ovInbox ' + pl + ' page ' + (k + 1) + '/' + n, tx = document.querySelector('#ibTx'), fd = document.querySelector('.ibfd'), pap = document.querySelector('#ibPap');
+              const o = tx.scrollHeight - tx.clientHeight; if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the paper' });
+              const fill = pap.getBoundingClientRect().height / fd.clientHeight; if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
+              if (!document.querySelector('#ovInbox').classList.contains('on')) out.push({ kind: 'closed', el, text: 'the printer did not open on #weekly-report' });
+              return out }, [k, n, pl]);
+            const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+            rep[sz + ' weekly ' + pl + ' page ' + (k + 1) + '/' + n] = r.concat(pk);
+            if (r.length || pk.length || !k) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-weekly-${pl}-p${k + 1}.png`) });
+          }
+        }
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(800);
         continue;
       }
       await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);

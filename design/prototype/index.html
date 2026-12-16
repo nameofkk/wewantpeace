@@ -2319,6 +2319,17 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .ibtk path{fill:none;stroke:#4a4c52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88;stroke-dasharray:60;stroke-dashoffset:0}
 .ibtk.draw path{animation:ibTk .42s cubic-bezier(.5,0,.3,1) both}
 @keyframes ibTk{from{stroke-dashoffset:60}}
+/* weekly report lines: the date range under the header, the section label, the AI summary and its note, the end line */
+.iblh .ibwk{flex-basis:100%}
+.ibsec{margin:2px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibm .ibsp{font-size:15px;line-height:1.55}
+.ibuv{padding:0 5px;border:1.4px dashed currentColor}
+/* a story's last line: its outlet count on the left, the printed key on the right (wraps under it when the strip is narrow) */
+.ibact.ibfoot{justify-content:space-between;margin-top:0}
+/* the slips printed instead of a report (signed out, another plan, no connection) set their lines like a report block */
+.ibempty .ibpl{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ibempty .ibhl{margin:0 0 6px;font-weight:700;line-height:1.35}.ibempty .ibbd{margin:0}
+.ibnt{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#4a4436}
+.ibeot{margin:14px 0 2px;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .ibempty{padding:22px 0 6px}
 .ibempty .ibhl{font-size:17px}
 .ibS{display:none}
@@ -2332,7 +2343,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibhd{padding:8px 10px 0}.ibtop{padding:0 2px 0 8px;gap:8px;min-height:36px}.ibkey{height:34px}.ibkey.ibsq{width:38px}.ibhd .x{width:34px;height:34px}.ibplate{padding:5px 12px 6px;gap:8px}.ibplate span{display:none}
  .ibkeys{padding:6px 2px 8px 8px;gap:8px}.ibpgr .num{min-width:84px}.ibkey{padding:0 11px}
  .ibslot{margin:0 12px}.ibfd{margin-left:8px;margin-right:8px;padding:0 6px 20px}
- .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibbd{font-size:13px;line-height:1.45}
+ .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibsp{font-size:14px;line-height:1.5}.ibeot{margin-top:10px}.ibm .ibbd{font-size:13px;line-height:1.45}
  .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}
@@ -3787,8 +3798,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 
 <div class="ov" id="ovInbox" role="dialog" aria-labelledby="ibH"><div class="ibprn">
  <div class="ibhd"><i class="ibscr s1"></i><i class="ibscr s2"></i><i class="ibscr s3"></i><i class="ibscr s4"></i>
-  <div class="ibtop"><div class="ibplate"><h2 id="ibH">Alerts</h2><span>UPLINK PRINTER TAGS-2</span></div><span class="ibled" aria-hidden="true"><i class="on" id="ibRcv"></i>RCV</span><button class="x" data-close aria-label="Close">×</button></div>
-  <div class="ibkeys"><button type="button" class="ibkey" data-ibread>Mark all read</button><span class="ibpgr" id="ibPg"><button type="button" class="ibkey ibsq" data-ibpg="-1" aria-label="Previous page">‹</button><span class="num" id="ibPgN" aria-live="polite">Page 1 of 1</span><button type="button" class="ibkey ibsq" data-ibpg="1" aria-label="Next page">›</button></span></div>
+  <div class="ibtop"><div class="ibplate"><h2 id="ibH">Weekly report</h2><span>UPLINK PRINTER TAGS-2</span></div><span class="ibled" aria-hidden="true"><i class="on" id="ibRcv"></i>RCV</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="ibkeys"><button type="button" class="ibkey" data-ibpdf hidden>Download PDF</button><span class="ibpgr" id="ibPg"><button type="button" class="ibkey ibsq" data-ibpg="-1" aria-label="Previous page">‹</button><span class="num" id="ibPgN" aria-live="polite">Page 1 of 1</span><button type="button" class="ibkey ibsq" data-ibpg="1" aria-label="Next page">›</button></span></div>
   <div class="ibslot"><i class="ibbar"></i></div>
  </div>
  <div class="ibfd"><div class="ibpap" id="ibPap"><i class="ibcr"></i><div class="ibptx" id="ibTx"></div></div></div>
@@ -3866,7 +3877,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div class="pn scope"><div class="ph"><b>Scope</b><span title="Each dot is a story, at the hour of its latest report"><span class="lbl-l">Each dot is a story, at the hour of its latest report</span><span class="lbl-s">Dots: stories by hour</span></span></div><div class="pb"><div class="radar" id="radar" role="img" aria-label="Stories placed by the hour of their latest report"><i class="sweep" id="sweep"></i></div><div class="rdo"><span>Next brief in</span><b id="cdS">--:--:--</b><span>at 07:00 UTC</span><div class="lt"><span>Latest report</span><b id="ltR"></b></div></div></div></div>
   <div class="pn"><div class="ph"><b>Email</b><span>In your language</span></div><div class="pb">
    <div class="sw"><span>Weekly brief<small>Monday mornings: what got worse or eased in the places you follow. Free</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Weekly brief" data-on="Weekly brief on. It arrives on Monday mornings, in your language." data-off="Weekly brief off. You can turn it back on here any time."></button><i class="tgl" aria-hidden="true"></i></span></div>
-   <div class="sw"><span>Daily edition<small>Every morning, <span id="dEdT">07:00 your time</span>. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 your time." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div></div></div>
+   <div class="sw"><span>Daily edition<small>Every morning, <span id="dEdT">07:00 your time</span>. Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Daily edition" data-pro="Daily email editions are part of Pro." data-on="Daily edition on. It arrives at 07:00 your time." data-off="Daily edition off."></button><i class="tgl" aria-hidden="true"></i></span></div>
+   <div class="sw"><span>Weekly report<small>The last 7 days on the printer beside you: top stories and the weekly email's summary. Business</small></span><a class="tbtn sm" href="#weekly-report">Print</a></div></div></div>
   <div class="pn"><div class="ph"><b><span class="lbl-l">Next alert, preview</span><span class="lbl-s">Next alert</span></b><span class="num">1 of 5 today</span></div><div class="pb"><div class="notif" id="nPrev"></div><div class="upsell" id="backUp"><span>You opened yesterday's alert. Pro sends up to 50 a day, with quiet hours.</span><a class="btn sm solid" href="#plans">Try 7 days free</a></div></div></div>
  </div>
  <div class="wall shelf hw" id="wShelf"><i class="scan"></i><i class="lightbar" aria-hidden="true"></i>
@@ -4181,7 +4193,7 @@ $('#ovPlans').addEventListener('click',e=>{const b=e.target.closest('[data-acct]
    server has one; until then it opens an email to hello@ with the same text and says so plainly. The prototype only simulates the send */
 const isBz=h=>/^business(-[a-z]+)?$/.test(h||'');
 const BZ={on:false,t:'ask',from:'plans',s:1,v:{int:[]},st:'',miss:[],ref:'',at:0,go:0};
-const BZFR={plans:'',history:'You came here from 90 days of history.',places:'You came here from the place limit.'};
+const BZFR={plans:'',history:'You came here from 90 days of history.',places:'You came here from the place limit.',weekly:'You came here from the weekly report.'};
 const BZINT=[['place_alerts','Alerts for places'],['team_alerts','Alerts to a team'],['sector_analysis','Industry impact'],['checkin_broadcast','Check-ins and team notices'],['csv','CSV export'],['api','API']];
 const BZSZ=[['','Choose'],['1-2','1 or 2'],['3-10','3 to 10'],['11-50','11 to 50'],['51+','More than 50']];
 const BZMAIL='hello@wewantpeace.live';
@@ -4246,7 +4258,7 @@ $('#bizCta').addEventListener('click',()=>{if(BZ.on)bzClose();else bzOpen('plans
 let view='window',paperOn=false;
 const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'||isBz(h)?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
-const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='printer');if(window.__ib)h==='printer'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');const wr=h==='weekly-report'||h==='printer';$('#ovInbox').classList.toggle('on',wr);if(window.__ib)wr?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
 const markSigned=()=>{const u=AU.user;HK.lamp&&HK.lamp();$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
@@ -4598,7 +4610,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>They drop down under the ALERTS lamp at the top</small></span><a class="tbtn sm" href="#inbox">Show</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>They drop down under the ALERTS lamp at the top</small></span><a class="tbtn sm" href="#inbox">Show</a></div><div class="arow"><span><b>Weekly report</b><small>${AU.tier==='business'?'Prints on the printer beside the console':'The last 7 days on one page. Business'}</small></span><a class="tbtn sm" href="#weekly-report">Print</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
@@ -5653,12 +5665,14 @@ $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr')
  const note=$('#fbM').value.trim(),ki=[...document.querySelectorAll('#fbR .chip')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
  (fbK==='help'?(a.feedback?a.feedback(note):Promise.resolve({ok:false,code:'server'})):fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
 
-/* uplink printer: parked on 12-16 (owner: alerts go back to the line under the lamp; where the printer belongs is still to decide). #printer opens it.
-   Each alert prints on the uplink printer beside the console. A page that would run past the paper is cut into
-   pages of even length; turning a page tears the strip at the bar and the printer feeds the next one out of the slot. */
-const IB={L:null,pg:0,P:[],on:false,busy:false,err:''};
-try{IB.noPush=localStorage.getItem('wwp_ibpush')==='hide'}catch(e){}
-const ibCap=()=>AU.tier==='business'?200:AU.plan?50:5;
+/* uplink printer = the weekly report (owner, 12-16: the printer is for the weekly report printout).
+   What the server's weekly report has (GET /impact/weekly-report, top plan only, shown as Business): the last 7 days up to the moment
+   it is asked for, the top stories, how many reports came in, and the weekly email's summary written by AI. Its fallback line carries a
+   tension score, so that line is never printed. No ranks, corrections or per-sentence sources. The PDF (GET /impact/weekly-pdf) is
+   offered only when the server says the file exists. A page that would run past the paper is cut into pages of even length; turning a
+   page tears the strip at the bar and the printer feeds the next one out of the slot.
+   The alert data (IB.L, ibLoad, ibSample) stays here because the message line under the ALERTS lamp reads it. */
+const IB={L:null,pg:0,P:[],on:false,busy:false,err:'',R:null,pdf:null};
 const ibT=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase()+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' UTC'};
 const ibSnd=(n,o)=>{if(window.WWPSound&&WWPSound.play)try{WWPSound.play(n,o)}catch(e){}};
 /* the prototype's sample log: the newest verified story, a fast alert on a story still being checked, two read ones, and one whose story was merged */
@@ -5673,28 +5687,35 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
 const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.alerts){IB.L=ibSample();return Promise.resolve()}
  return a.alerts().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
   IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
-const TICK='<svg class="ibtk" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 16c3 1 6 4 9 9 5-9 13-17 24-22"/></svg>';
 /* on a phone the stamp drops the date when it is the same day as the log header */
 const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};
-const ibMsg=n=>{const s=n.s||(n.i>=0?S[n.i]:null),kind=n.k==='v'||n.k==='g'?'Verified<span class="ibL"> alert</span>':n.k==='f'?'<b class="ibinv">Fast<span class="ibL"> alert</span></b> <span class="ibL">not yet verified</span><span class="ibS">unverified</span>':'Notice';
- let b='';
- if((n.k==='v'||n.k==='f')&&s){const o=s.outlets&&s.outlets[0];
-  b=`<p class="ibpl">${whr(s)}</p><p class="ibhl">${esc(s.h)}</p><p class="ibbd">${n.k==='v'?`${s.n} independent outlets. ${esc(s.why)}`:`${s.n} outlet${s.n===1?'':'s'} so far. You turned on fast alerts, so this came before checking.`}</p>`
-   +`<div class="ibact"><a class="ibbtn" ${n.w!=null?`href="#window" data-ibwar="${n.w}"`:`href="#story-${n.i}"`} data-ibopen="${n.id}">[ ${n.w!=null?'Open on the globe':'Open story'} ]</a>${o?`<a class="ibbtn" href="${esc(o.u)}" target="_blank" rel="noopener" data-ibopen="${n.id}" aria-label="Read at ${esc(o.n)}">[&nbsp;<span class="ibL">Read at&nbsp;</span><span class="ibo">${esc(o.n)}</span>&nbsp;↗&nbsp;]</a>`:''}<span class="ibuse" role="group" aria-label="Was this alert useful?"><span>Useful?</span><button type="button" class="ibbtn" data-ibfb="up" aria-pressed="${n.fb==='up'}">[ Yes ]</button><button type="button" class="ibbtn" data-ibfb="dn" aria-pressed="${n.fb==='dn'}">[ No ]</button></span></div>`}
-   
- else if(n.k==='g')b=`<p class="ibhl">${esc(n.h)}</p><p class="ibbd">This story was merged into another one, so this alert can't open it.</p><div class="ibact"><a class="ibbtn" href="#board">[ See today's stories ]</a></div>`;
- else b=`<p class="ibhl">${esc(n.h||'')}</p>${n.b?`<p class="ibbd">${esc(n.b)}</p>`:''}`;
- return`<article class="ibm" data-id="${n.id}"><div class="ibmh">${n.r?'':'<b class="ibinv">New</b>'}<span>MSG ${String(n.id).padStart(4,'0')}</span><span>${kind}</span><span class="ibtm">${ibTs(n.t)}</span></div>${b}${n.r?TICK:''}</article>`};
-const ibHead=()=>{const L=IB.L||[],cap=ibCap(),today=L.filter(n=>+CAP-n.t<864e5&&n.k!=='n'&&n.k!=='g').length,push=typeof Notification!=='undefined'&&Notification.permission==='granted';
- return`<div class="iblh"><span>WWP uplink / Alerts log</span><span>${ibT(+CAP)}</span><span class="ibcap" aria-label="${today} of ${cap} alerts today">${cap<=5?Array.from({length:cap},(_,k)=>`<i class="${k<today?'on':''}"></i>`).join(''):''}<span>${today} of ${cap} alerts today</span></span></div>`
-  +(push||IB.noPush?'':`<div class="ibnote"><p>Push is off on this device. Alerts still print here.</p><a class="ibbtn" href="#console">[ Turn on push ]</a><button type="button" class="ibbtn" data-ibhide>[ Hide ]</button></div>`)};
-const ibDraw=()=>{const tx=$('#ibTx'),L=IB.L||[];
- if(!AU.user){tx.innerHTML=`<div class="iblh"><span>WWP uplink / Alerts log</span><span>${ibT(+CAP)}</span></div><div class="ibempty"><p class="ibpl">No account on this terminal</p><p class="ibhl">Log in to get your alerts here.</p><p class="ibbd">Alerts for the places you follow print on this strip, and you can mark them read or tell us if they were useful.</p><div class="ibact"><a class="ibbtn" href="#login">[ Log in ]</a><a class="ibbtn" href="#signup">[ Create an account ]</a></div></div>`}
- else if(IB.err)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">Printer could not reach the log</p><p class="ibbd">${esc(IB.err)}</p><div class="ibact"><button type="button" class="ibbtn" data-ibretry>[ Try again ]</button></div></div>`;
- else if(!L.length)tx.innerHTML=ibHead()+`<div class="ibempty"><p class="ibpl">No alerts yet</p><p class="ibhl">When a place you follow has a verified change, it prints here.</p><div class="ibact"><a class="ibbtn" href="#console">[ Choose places ]</a></div></div>`;
- else tx.innerHTML=ibHead()+`<div class="ibcont" hidden></div>`+L.map(ibMsg).join('');
- const un=AU.user?L.filter(n=>!n.r).length:0,mk=$('[data-ibread]');mk.hidden=!AU.user;mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';ibPages();window.__lamp&&__lamp()};
-/* even pages: as few as the paper needs, then the same number of alerts on each, so no page ends half empty */
+const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
+const isBizU=()=>!!AU.user&&AU.tier==='business';
+/* the prototype's report: the 8 stories with the most outlets, the summary written for the weekly email, and a made-up count (sample) */
+const wrSample=()=>{const c=+CAP,top=S.map((s,i)=>[s,i]).sort((a,b)=>b[0].n-a[0].n).slice(0,8);
+ return{ws:c-7*864e5,we:c,made:c,smp:1,ev:(D.events24||0)*7,
+  sum:"A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.",
+  top:top.map(([s,i])=>({i,s,h:s.h,topic:s.topic,cc:s.cc}))}};
+const wrLoad=()=>{const a=API();IB.err='';IB.pdf=null;if(!a||!a.weeklyReport){IB.R=wrSample();return Promise.resolve()}
+ return Promise.all([a.weeklyReport(),a.weeklyPdf?a.weeklyPdf().catch(()=>null):null]).then(([r,f])=>{if(!r.ok){IB.err=aErr(r);IB.R=null;return}
+  const d=r.data||{},hl=String(d.highlight||'');IB.pdf=f&&f.ok&&f.data&&f.data.available&&f.data.url?f.data.url:'';
+  IB.R={ws:Date.parse(d.week_start),we:Date.parse(d.week_end),made:Date.parse(d.generated_at)||+CAP,ev:d.total_events||0,sum:/\/100|긴장도|tension/i.test(hl)?'':hl,
+   top:(d.top_issues||[]).slice(0,8).map(x=>{const i=S.findIndex(s=>s.id===x.cluster_id);return{i,s:i>=0?S[i]:null,h:x.title,topic:x.topic,cc:(x.country_codes||[])[0]||''}})}})};
+const wrHead=R=>`<div class="iblh"><span>WWP uplink / Weekly report</span><span>${R?'Printed ':''}${ibT(R?R.made:+CAP)}</span>${R?`<span class="ibwk">Last 7 days: ${ibT(R.ws).replace(' UTC','')} to ${ibT(R.we)}</span>`:''}</div>`;
+const wrStory=(x,first)=>{const s=x.s,lb=TOPW[x.topic]||x.topic||'';
+ return`<article class="ibm">${first?'<p class="ibsec"><b class="ibinv">Top stories</b> by impact</p>':''}<div class="ibmh"><span>${esc(lb)}</span>${s&&!s.ver?'<span class="ibuv">Not yet verified</span>':''}${s&&s.t?`<span class="ibtm">${ibTs(s.t)}</span>`:''}</div>`
+  +`<p class="ibpl">${s?whr(s):esc(NM[x.cc]||x.cc)}</p><p class="ibhl">${esc(x.h)}</p>`
+  +(s||x.i>=0?`<div class="ibact ibfoot">${s?`<span class="ibbd">${s.n} ${s.ver?'independent outlets':`outlet${s.n===1?'':'s'} so far`}.</span>`:''}${x.i>=0?`<a class="ibbtn" href="#story-${x.i}">[ Open story ]</a>`:''}</div>`:'')+`</article>`};
+const wrDraw=()=>{const tx=$('#ibTx'),R=IB.R,pk=$('[data-ibpdf]');
+ if(!AU.user)tx.innerHTML=wrHead(null)+`<div class="ibempty"><p class="ibpl">No account on this terminal</p><p class="ibhl">Log in to print the weekly report.</p><p class="ibbd">The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.</p><div class="ibact"><a class="ibbtn" href="#login">[ Log in ]</a><a class="ibbtn" href="#business-weekly">[ See Business ]</a></div></div>`;
+ else if(!isBizU())tx.innerHTML=wrHead(null)+`<div class="ibempty"><p class="ibpl">Your plan: ${PLN()}</p><p class="ibhl">The weekly report is part of the Business plan.</p><p class="ibbd">It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.</p><div class="ibact"><a class="ibbtn" href="#business-weekly">[ See Business ]</a><a class="ibbtn" href="pages.html#archive" target="_blank" rel="noopener">[ Read past weekly emails ]</a></div></div>`;
+ else if(IB.err||!R)tx.innerHTML=wrHead(null)+`<div class="ibempty"><p class="ibpl">Printer could not reach the report</p><p class="ibbd">${esc(IB.err||'Try again in a moment.')}</p><div class="ibact"><button type="button" class="ibbtn" data-ibretry>[ Try again ]</button></div></div>`;
+ else tx.innerHTML=wrHead(R)+`<div class="ibcont" hidden></div>`
+  +`<article class="ibm"><p class="ibsec"><b class="ibinv">This week</b> from the weekly email</p>${R.sum?`<p class="ibbd ibsp">${esc(R.sum)}</p><p class="ibnt">Written by AI for the weekly email, from that week's stories.</p>`:'<p class="ibbd ibsp">No summary yet. It prints here once the weekly email is written.</p>'}</article>`
+  +(R.top.length?R.top.map((x,k)=>wrStory(x,!k)).join(''):'<article class="ibm"><p class="ibbd">No major stories in these 7 days.</p></article>')
+  +`<article class="ibm"><p class="ibsec"><b class="ibinv">Totals</b></p><p class="ibbd">${(R.ev||0).toLocaleString('en-US')} reports read in these 7 days${R.smp?' (sample)':''}.</p><p class="ibeot">End of report</p></article>`;
+ pk.hidden=!(isBizU()&&R&&!IB.err);pk.disabled=IB.pdf==='';pk.textContent=IB.pdf===''?'PDF not ready':'Download PDF';ibPages()};
+/* even pages: as few as the paper needs, then the same number of blocks on each, so no page ends half empty */
 const ibPages=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],hd=[...tx.querySelectorAll('.iblh,.ibnote')],ct=tx.querySelector('.ibcont');
  M.forEach(m=>m.hidden=false);hd.forEach(h=>h.hidden=false);if(ct)ct.hidden=true;
  const fd=tx.closest('.ibfd'),pp=tx.parentElement,cs=getComputedStyle(fd),cp=getComputedStyle(pp),av=fd.clientHeight-parseFloat(cs.paddingBottom)-parseFloat(cp.paddingTop)-parseFloat(cp.paddingBottom)-2,hH=hd.reduce((a,h)=>a+h.offsetHeight+parseFloat(getComputedStyle(h).marginBottom),0),cH=22,hs=M.map(m=>m.offsetHeight);
@@ -5707,32 +5728,27 @@ const ibPages=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],hd=[..
   if(B[N-1][m]){const E=[];let j=m;for(let p=N-1;p>=0;p--){const i=p?B[p][j][1]:0;E.unshift([...Array(j-i).keys()].map(k=>k+i));j=i}P=E}}
  IB.P=P;IB.pg=Math.min(IB.pg,P.length-1);ibShow()};
 const ibShow=()=>{const tx=$('#ibTx'),M=[...tx.querySelectorAll('.ibm')],P=IB.P,k=IB.pg,ct=tx.querySelector('.ibcont');
- M.forEach((m,j)=>m.hidden=!P[k].includes(j));tx.querySelectorAll('.iblh,.ibnote').forEach(h=>h.hidden=k>0);if(ct){ct.hidden=!k;ct.textContent=`Alerts log, continued. Page ${k+1}`}
+ M.forEach((m,j)=>m.hidden=!P[k].includes(j));tx.querySelectorAll('.iblh,.ibnote').forEach(h=>h.hidden=k>0);if(ct){ct.hidden=!k;ct.textContent=`Weekly report, continued. Page ${k+1}`}
  $('#ibPg').hidden=P.length<2;$('#ibPgN').textContent=`Page ${k+1} of ${P.length}`;$('[data-ibpg="-1"]').disabled=!k;$('[data-ibpg="1"]').disabled=k>=P.length-1;
  /* every page is its own piece of paper: its creases, where the grime sits and the tear's tooth line differ */
- const pap=$('#ibPap'),sd=(IB.P.length*7+k*13+(IB.L&&IB.L.length||0))%997;let s=sd*9301+49297;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const pap=$('#ibPap'),sd=(IB.P.length*7+k*13+M.length)%997;let s=sd*9301+49297;const r=()=>(s=(s*16807)%2147483647)/2147483647;
  pap.style.setProperty('--cp',`url(tex/paper-crease-${Math.floor(r()*4)}.webp)`);pap.style.setProperty('--cx',-Math.floor(r()*900)+'px');pap.style.setProperty('--cy',-Math.floor(r()*900)+'px');
  pap.style.setProperty('--gp',`url(tex/paper-grip-${Math.floor(r()*3)}.webp)`);pap.style.setProperty('--gx',(40+r()*45).toFixed(0)+'%');pap.style.setProperty('--tx0',Math.floor(r()*9)+'px');
  let x=0,d='M0 0H360V2';const pts=[];while(x<360){const w=4+r()*7,y=3+r()*4;pts.push(`L${(360-x-w/2).toFixed(1)} ${y.toFixed(1)}L${Math.max(0,360-x-w).toFixed(1)} ${(1+r()*1.4).toFixed(1)}`);x+=w}d+=pts.join('')+'Z';
  pap.style.setProperty('--tm',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 7' preserveAspectRatio='none'><path d='${d}'/></svg>`)}")`);pap.style.setProperty('--tw','360px')};
 const ibFeed=()=>{const pap=$('#ibPap'),led=$('#ibRcv');if(RM)return;const n=Math.round(14+pap.offsetHeight/40);pap.style.setProperty('--fs',n);pap.style.setProperty('--fd',(n/15).toFixed(2)+'s');
  pap.classList.remove('feed','tear');void pap.offsetWidth;pap.classList.add('feed');led.classList.add('blink');ibSnd('print',{lines:n});clearTimeout(IB.ft);IB.ft=setTimeout(()=>{led.classList.remove('blink');pap.classList.remove('feed');IB.busy=false},n/15*1000+60)};
-const ibOpen=()=>{if(IB.on)return;IB.on=true;IB.pg=0;IB.busy=true;const tx=$('#ibTx');tx.innerHTML='';
- (AU.user?ibLoad():Promise.resolve()).then(()=>{if(!IB.on)return;ibDraw();ibFeed();if(RM)IB.busy=false})};
+const ibOpen=()=>{if(IB.on)return;IB.on=true;IB.pg=0;IB.busy=true;$('#ibTx').innerHTML='';
+ (isBizU()?wrLoad():Promise.resolve()).then(()=>{if(!IB.on)return;wrDraw();ibFeed();if(RM)IB.busy=false})};
 const ibGo=d=>{if(IB.busy)return;const k=IB.pg+d;if(k<0||k>=IB.P.length)return;IB.busy=true;const pap=$('#ibPap');
  if(RM){IB.pg=k;ibShow();IB.busy=false;return}
  ibSnd('tear');pap.classList.remove('feed');pap.classList.add('tear');setTimeout(()=>{IB.pg=k;ibShow();ibFeed()},360)};
-const ibRead=(ids,draw)=>{(IB.L||[]).forEach(n=>{if(!ids.includes(n.id)||n.r)return;n.r=1;const el=$(`#ibTx .ibm[data-id="${n.id}"]`);if(el&&!el.querySelector('.ibtk')){el.insertAdjacentHTML('beforeend',TICK);if(draw){const t=el.lastElementChild;t.classList.add('draw');t.style.animationDelay='0s';t.firstElementChild.style.animationDelay=(draw-1)*.12+'s';draw++}}});
- const un=(IB.L||[]).filter(n=>!n.r).length,mk=$('[data-ibread]');mk.disabled=!un;mk.textContent=un?'Mark all read':'All read';window.__lamp&&__lamp()};
 $('#ovInbox').addEventListener('click',e=>{const t=e.target;
  const pg=t.closest('[data-ibpg]');if(pg){ibGo(+pg.dataset.ibpg);return}
- if(t.closest('[data-ibread]')){const ids=(IB.L||[]).filter(n=>!n.r).map(n=>n.id);if(!ids.length)return;ibRead(ids,1);ibSnd('paper_slide',{db:-6});const a=API();if(a&&a.markAllRead)a.markAllRead();toast(`Marked ${ids.length} alert${ids.length>1?'s':''} as read.`);return}
- const op=t.closest('[data-ibopen]');if(op){const id=+op.dataset.ibopen,nn=(IB.L||[]).find(x=>x.id===id);ibRead([id],1);const a=API();if(a&&a.markRead&&!(nn&&nn.loc))a.markRead(id);if(op.dataset.ibwar!=null){const w=+op.dataset.ibwar;setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},900)}return}
- const fb=t.closest('[data-ibfb]');if(fb){const m=fb.closest('.ibm'),id=+m.dataset.id,n=(IB.L||[]).find(x=>x.id===id),v=fb.dataset.ibfb;if(!n||n.fb===v)return;n.fb=v;m.querySelectorAll('[data-ibfb]').forEach(b=>b.setAttribute('aria-pressed',b===fb));const a=API();if(a&&a.alertFeedback)a.alertFeedback(id,v==='up');ibSnd('paper_slide',{db:-8});toast(v==='up'?'Thanks. Alerts like this one keep coming.':'Thanks. We use this to decide what is worth an alert.');return}
- if(t.closest('[data-ibhide]')){IB.noPush=true;try{localStorage.setItem('wwp_ibpush','hide')}catch(x){}const nt=t.closest('.ibnote');if(nt)nt.remove();ibPages();return}
+ if(t.closest('[data-ibpdf]')){if(IB.pdf){window.open(IB.pdf,'_blank','noopener');return}toast('The PDF downloads in the real app.');return}
  if(t.closest('[data-ibretry]')){IB.on=false;ibOpen()}});
-addEventListener('resize',()=>{if(IB.on&&IB.L)requestAnimationFrame(ibPages)});
-window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(location.hash==='#printer')requestAnimationFrame(ibOpen);
+addEventListener('resize',()=>{if(IB.on&&$('#ibTx').firstChild)requestAnimationFrame(ibPages)});
+window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(/^#(weekly-report|printer)$/.test(location.hash))requestAnimationFrame(ibOpen);
 /* alerts lamp in the cabin's top bar (owner 12-14 night: "why is there no Alert in the top bar on a PC?"). The same lamp as pages.html (#97),
    after MIL-STD-411F and the Shuttle caution and warning panel. It shows only for a signed-in person: alerts need an account and places to follow.
    Unread alerts light it; a new one flashes it at about 3 Hz for 7 cycles (well under 5 s, WCAG 2.2.2), then it holds steady. A new alert drops
@@ -6770,7 +6786,7 @@ const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();
 const route=()=>{let h=location.hash.slice(1)||'home';
  if(paperOn&&!['list','plans','method','widgets'].includes(h)&&!isBz(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
  if(h==='plans'||h==='method'||h==='widgets'||isBz(h)){if(mode)return;h='home'}
- if(h==='printer')h='console';
+ if(h==='printer'||h==='weekly-report')h='console';
  if(h==='inbox'){if(!AU.user)h='login';else{h=mode==='cabin'&&view!=='access'?view:mode==='cabin'?under:'window';ovS=ovS.filter(x=>x!=='inbox');history.replaceState(null,'','#'+h);setTimeout(cwOpen,mode==='cabin'?380:1600)}}
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
@@ -6794,7 +6810,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','printer','business','business-plans','business-history','business-places'];
+let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','printer','weekly-report','business','business-plans','business-history','business-places','business-weekly'];
 const isSt=h=>/^(story-\d+|place-[A-Z]{2})$/.test(h||'');
 const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
@@ -7231,7 +7247,7 @@ const shelfFx=()=>{NEWS.sh=0;keyNw('shelf',false);const e=DEMO,re=k=>{k.classLis
  $$('.dwg .dt').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector(':scope>span .num'),u=d.querySelector('small:last-child');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(u)u.innerHTML='Updated <span class="num">now</span>';re(d)})};
 const alertFx=()=>{if(!AU.user||!fol.some(c=>pCC(c)==='UA'))return;const e=DEMO,w=WE.indexOf(e),go=()=>{IB.L=(IB.L||[]).filter(n=>!n.loc);const L=IB.L;
  L.unshift({id:Math.max(413,...L.map(n=>+n.id||0))+1,k:'v',i:-1,w,loc:1,t:CAPms,r:0,s:{place:e.land,region:e.place,h:`Drone strike reported in ${e.place}`,n:e.n,why:'This report is simulated for the design preview.',outlets:[]}});
- if(IB.on){ibDraw();ibFeed()}HK.lampNew&&HK.lampNew();HK.sent=(HK.sent||1)+1;const sn=$('#sentN');if(sn){sn.textContent=sn.textContent.replace(/^\d+/,HK.sent);sn.classList.remove('tick');void sn.offsetWidth;sn.classList.add('tick')}};
+ HK.lampNew&&HK.lampNew();HK.sent=(HK.sent||1)+1;const sn=$('#sentN');if(sn){sn.textContent=sn.textContent.replace(/^\d+/,HK.sent);sn.classList.remove('tick');void sn.offsetWidth;sn.classList.add('tick')}};
  if(IB.L)go();else ibLoad().then(go)};
 HK.news=(st,e)=>{if(st===1){NEWS.tk=1;tkLine();if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}return}
  FRESH.on=1;FRESH.e=e;FRESH.t=CAPms;FRESH.w=WE.indexOf(e);FRESH.seen=0;FRESH.pend=1;if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}

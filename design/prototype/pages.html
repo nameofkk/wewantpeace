@@ -766,16 +766,17 @@ const inbox=()=>{if(!signed())return needLogin('your alerts','WWP alerts log','A
  return sheet({nar:true,book:'WWP alerts log',code:'ALRT/ME/FIN',tab:'ALERTS',tc:'#a03b2b',body})};
 /* ---------- weekly report ---------- */
 /* what the server's weekly report has: top_issues, total_events, the weekly email's intro (written by AI) and a PDF.
-   No rank changes, no corrections list, no per-sentence sources, and never a scored line such as "tension 60/100" */
+   No rank changes, no corrections list, no per-sentence sources, and never a scored line such as "tension 60/100".
+   It covers the last 7 days up to the moment it is asked for, and is made then (week_start = now - 7 days, generated_at = now) */
 const weekly=()=>{if(!signed())return needLogin('the weekly report','WWP weekly report','WKLY/50/FIN');if(ST.data==='loading')return skel('WWP weekly report','WKLY/50/…');
- const locked=!isBiz();const ws='2026-12-07T00:00:00Z',we='2026-12-13T00:00:00Z',wk=`<div class="pl">Week 50, ${dshort(ws)} to ${d8(we)}</div>`;
+ const locked=!isBiz();const we=new Date(NOW).toISOString(),ws=new Date(NOW-7*864e5).toISOString(),wk=`<div class="pl">Last 7 days, ${dshort(ws)} to ${d8(we)}</div>`;
  if(locked)return sheet({book:'WWP weekly report',code:'WKLY/50/FIN',tab:'WEEKLY',tc:'#3e6b9a',body:`${wk}<h1 id="h1">The weekly report is part of the Business plan</h1><p class="lede">The week's top stories and its summary on one page, with a PDF to keep.</p><div class="lock" style="margin:16px 0"><p class="note" style="margin:0 0 10px">What it has:</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px"><li>Top stories of the week</li><li>The week's summary from the weekly email</li><li>PDF to keep or share at work</li></ul></div><div class="acts">${toBiz('weekly','See Business','b s')}<a class="tl" href="#archive">Read past weekly emails for free</a></div>`});
  const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
  const top=S.map((s,i)=>[s,i]).sort((a,b)=>b[0].n-a[0].n).slice(0,8);
- const body=`${wk}<h1 id="h1">Week 50 report</h1>
+ const body=`${wk}<h1 id="h1">Weekly report</h1>
  <section class="ai" style="margin-top:12px"><h2>This week<small>weekly email</small></h2><p>A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.</p><p class="note">Written by AI for the weekly email, from that week's stories.</p></section>
  <section><h2>Top stories<small>by impact</small></h2><ul class="rows">${top.map(([s,i])=>`<li><a href="#issue/${i}">${esc(s.h)}</a><div class="m"><span>${esc(s.place)}</span><span>${esc(TOPW[s.topic]||s.topic||'')}</span></div></li>`).join('')||'<li class="note">No major stories this week.</li>'}</ul></section>
- <section><h2>Totals</h2><dl class="kv"><dt>Reports read</dt><dd class="num">${(W.events24*7).toLocaleString('en-US')} (sample)</dd><dt>Made</dt><dd><span class="num">${hm('2026-12-14T06:00:00Z')} UTC</span>, 14 Dec 2026</dd></dl></section>
+ <section><h2>Totals</h2><dl class="kv"><dt>Reports read</dt><dd class="num">${(W.events24*7).toLocaleString('en-US')} (sample)</dd><dt>Made</dt><dd><span class="num">${hm(we)} UTC</span>, ${d8(we)}, when the page was opened</dd></dl></section>
  <div class="acts" style="margin-top:20px"><button class="b s" data-pdf>Download PDF</button></div>`;
  return sheet({book:'WWP weekly report / week 50',code:'WKLY/50/FIN',tab:'WEEKLY',tc:'#3e6b9a',body})};
 /* ---------- legal manual ---------- */
