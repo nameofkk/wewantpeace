@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo-eye.png" alt="WeWantPeace" width="80" />
+  <img src="docs/images/logo-mark.png" alt="WeWantPeace" width="80" />
 </p>
 
 <h1 align="center">WeWantPeace</h1>

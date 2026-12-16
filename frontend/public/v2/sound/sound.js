@@ -1,6 +1,6 @@
 /* WeWantPeace cabin sound
  *
- * - Off until the person turns it on. Nothing plays before a tap or key press (browser autoplay rules).
+ * - On by default (owner's call, 2026-12-14). Nothing plays before a tap or key press (browser autoplay rules).
  * - Two layers of background, both made live in the browser, so there is no music file to download
  *   and the background never repeats:
  *     1. cabin air: ventilation noise shaped to NASA's NC-50 module limit (ISS requirement),
@@ -9,7 +9,7 @@
  *        Music for Airports "2/1"), so the pattern does not come back in any listening session
  * - Control sounds are real recordings of the same kind of object as each control in the cabin
  *   design (metal toggle, red safety cover, mechanical key, rotary switch, console fader, plastic
- *   card, newspaper, velcro strap). Sources: Freesound, CC0 or CC BY only, listed per file in
+ *   card, newspaper, flight-suit sleeves). Sources: Freesound, CC0 or CC BY only, listed per file in
  *   sfx/credits.json (CC BY ones need the credit line shown on the about page). Each control has
  *   several real takes and a different one plays each time. Screen sounds are synthesized here.
  * - Pauses when the tab is hidden. Every sound has a visible counterpart on screen.
@@ -72,17 +72,103 @@
     for (i = 0; i < n; i++) out[i] = re[i] * g;
     return out;
   }
-  // a generated room tail for the tones (noise with a falling decay, darker as it fades); ours, no file
-  function roomIR(ctx, secs, rand) {
-    var sr = ctx.sampleRate, n = Math.floor(secs * sr), b = ctx.createBuffer(2, n, sr);
-    for (var c = 0; c < 2; c++) {
-      var d = b.getChannelData(c), lp = 0;
-      for (var i = 0; i < n; i++) {
-        var t = i / sr, k = 0.08 + 0.85 * Math.exp(-t / (secs * 0.18));   // low-pass coefficient closes as the tail dies
-        lp += k * ((rand() * 2 - 1) - lp);
-        d[i] = lp * Math.exp(-6.9 * t / secs) * (t < 0.03 ? t / 0.03 : 1);
+  /* the background made ahead (owner 12-14 night: "fade-in takes too long; when you enter the cabin from the video the music
+     has to play properly"). Building the air noise and the room tails took about 150 ms of script, so the background used to wait
+     until the first tap and then until the camera stopped, and only then faded in over 7 s. Now the numbers are made while the
+     page is idle, a few milliseconds per slice, before anyone taps; the tap only copies them into sound and starts at once */
+  var PRE = { sr: 48000, bsr: 48000, n: 1 << 18, bed: null, ir: {}, done: false, jobs: null, run: false, urgent: false, cb: [] };
+  // one channel of the NC-50 air as a resumable job: fill the spectrum, bit-reverse, 18 FFT stages, scale
+  function noiseJob(n, sr, rand, out) {
+    var re = new Float64Array(n), im = new Float64Array(n), ph = 0, k = 1, i = 1, j = 0, l = 2, blk = 0, kk = 0, cr = 1, ci = 0, s = 0;
+    return function (budget) {
+      var t0 = Date.now();
+      while (Date.now() - t0 < budget) {
+        if (ph === 0) {        // the spectrum (the same as cabinNoise)
+          for (var e = Math.min(n / 2, k + 4096); k < e; k++) {
+            var f = k * sr / n, lvl = ncLevel(f) - 10 * Math.log10(f), hp = f < 45 ? Math.pow(f / 45, 4) : 1, amp = db(lvl) * hp, a = rand() * 2 * Math.PI;
+            re[k] = amp * Math.cos(a); im[k] = amp * Math.sin(a); re[n - k] = re[k]; im[n - k] = -im[k];
+          }
+          if (k >= n / 2) ph = 1;
+        } else if (ph === 1) { // bit reversal
+          for (var e2 = Math.min(n, i + 16384); i < e2; i++) { var bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { var x = re[i]; re[i] = re[j]; re[j] = x; x = im[i]; im[i] = im[j]; im[j] = x; } }
+          if (i >= n) { ph = 2; l = 2; blk = 0; kk = 0; cr = 1; ci = 0; }
+        } else if (ph === 2) { // butterflies, inverse transform, resumable inside a stage
+          var ang = 2 * Math.PI / l, wr = Math.cos(ang), wi = Math.sin(ang), h = l / 2, cnt = 0;
+          while (cnt < 8192 && l <= n) {
+            var A = blk + kk, B = A + h, tr = re[B] * cr - im[B] * ci, ti = re[B] * ci + im[B] * cr;
+            re[B] = re[A] - tr; im[B] = im[A] - ti; re[A] += tr; im[A] += ti;
+            var nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr; cnt++;
+            if (++kk >= h) { kk = 0; cr = 1; ci = 0; blk += l; if (blk >= n) { blk = 0; l <<= 1; if (l > n) break; ang = 2 * Math.PI / l; wr = Math.cos(ang); wi = Math.sin(ang); h = l / 2; } }
+          }
+          if (l > n) ph = 3;
+        } else {               // 1/n of the inverse, then RMS 0.25 (-12 dBFS) as cabinNoise does
+          for (var q = 0; q < n; q++) s += (re[q] / n) * (re[q] / n);
+          var g = 0.25 / Math.sqrt(s / n);
+          for (q = 0; q < n; q++) out[q] = re[q] / n * g;
+          return true;
+        }
       }
+      return false;
+    };
+  }
+  function irJob(secs, sr, rand, d, c) {
+    var n = d.length, i = 0;
+    return function (budget) { var t0 = Date.now(); while (i < n && Date.now() - t0 < budget) { var e = Math.min(n, i + 8192); irData(secs, sr, rand, c, d, i, e); i = e; } if (i >= n) { delete d.st; return true; } return false; };
+  }
+  // the two room tails at one rate. A convolver takes only a buffer at its context's own rate, so when the context turns out to run
+  // at another rate (44.1 kHz on many computers) the tails are made again at that rate; a tail at the old rate stops where it is
+  function irFor(sr) {
+    var jobs = [];
+    [6, 1.6].forEach(function (secs, k) {
+      var old = PRE.ir[secs]; if (old && old.sr === sr) return; if (old) old.dead = true;
+      var ch = [new Float32Array(Math.floor(secs * sr)), new Float32Array(Math.floor(secs * sr))], rr = rng(k ? 777 : 4242), o = PRE.ir[secs] = { sr: sr, ch: ch, done: false };
+      var j0 = irJob(secs, sr, rr, ch[0], 0), j1 = irJob(secs, sr, rr, ch[1], 1);
+      jobs.push(function (b) { return o.dead || j0(b); }, function (b) { return o.dead || j1(b); }, function () { o.done = true; return true; });
+    });
+    return jobs;
+  }
+  function prepare() {
+    if (PRE.jobs) return;
+    var sr = PRE.bsr = PRE.sr, n = PRE.n, r = rng(20261214), bed = [new Float32Array(n), new Float32Array(n)];
+    PRE.jobs = [noiseJob(n, sr, r, bed[0]), noiseJob(n, sr, r, bed[1]), function () { PRE.bed = bed; return true; }].concat(irFor(sr));
+    run();
+  }
+  // made ahead in idle moments, a few ms at a time; PRE.done once the air and both tails at the context's rate are ready
+  function run() {
+    if (PRE.run) return; PRE.run = true; PRE.done = false;
+    var ric = function (f) { if (W.requestIdleCallback) W.requestIdleCallback(f, { timeout: 250 }); else setTimeout(f, 30); };
+    var step = function (dl) {
+      // an idle moment gives up to 8 ms; when the page is never idle the callback comes on its timeout and takes 6 ms anyway
+      var budget = PRE.urgent ? 12 : dl && dl.didTimeout ? 6 : Math.max(2, Math.min(8, dl && dl.timeRemaining ? dl.timeRemaining() - 1 : 6));
+      while (PRE.jobs.length && budget > 0) { var t0 = Date.now(); if (PRE.jobs[0](budget)) PRE.jobs.shift(); budget -= Date.now() - t0 + 0.5; }
+      if (PRE.jobs.length) { if (PRE.urgent) setTimeout(step, 0); else ric(step); return; }
+      PRE.run = false; PRE.done = !!PRE.bed; var cb = PRE.cb; PRE.cb = []; cb.forEach(function (f) { try { f(); } catch (e) { } });
+    };
+    ric(step);
+  }
+  // the context's real rate, known once it exists (made on the first mouse move or touch, before the tap)
+  function rateIs(sr) {
+    if (!sr || sr === PRE.sr) return; PRE.sr = sr;
+    if (!PRE.jobs) return;                       // not started yet: prepare() makes everything at this rate
+    var more = irFor(sr); if (!more.length) return;
+    PRE.jobs = PRE.jobs.concat(more); run();
+  }
+  // a generated room tail for the tones (noise with a falling decay, darker as it fades); ours, no file
+  function irData(secs, sr, rand, c, d, from, to) {
+    // exp(-t/(secs*0.18)) and exp(-6.9 t/secs) by running products: the same curve, a fraction of the time
+    var q1 = Math.exp(-1 / (sr * secs * 0.18)), q2 = Math.exp(-6.9 / (sr * secs)), st = d.st || (d.st = [0, 1, 1]);
+    for (var i = from; i < to; i++) {
+      var t = i / sr, k = 0.08 + 0.85 * st[1];                            // low-pass coefficient closes as the tail dies
+      st[0] += k * ((rand() * 2 - 1) - st[0]);
+      d[i] = st[0] * st[2] * (t < 0.03 ? t / 0.03 : 1);
+      st[1] *= q1; st[2] *= q2;
     }
+  }
+  function roomIR(ctx, secs, rand) {
+    var sr = ctx.sampleRate, n = Math.floor(secs * sr), b = ctx.createBuffer(2, n, sr), pre = PRE.ir[secs];
+    // a convolver needs its own rate, so the copy made ahead counts only when the rates match
+    if (pre && pre.sr === sr && pre.done) { b.copyToChannel ? (b.copyToChannel(pre.ch[0], 0), b.copyToChannel(pre.ch[1], 1)) : (b.getChannelData(0).set(pre.ch[0]), b.getChannelData(1).set(pre.ch[1])); return b; }
+    for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); irData(secs, sr, rand, c, d, 0, n); delete d.st; }
     return b;
   }
 
@@ -92,34 +178,50 @@
     toggle_on: [-3, 0.02], toggle_off: [-5, 0.02], guard_lift: [-10, 0.02], guard_close: [-4, 0.02],
     key: [-8, 0.03], pushbtn: [-12, 0.03], detent: [-19, 0.03], thunk: [-6, 0.02], fader_slide: [-18, 0.02],
     paper_slide: [-13, 0.02], paper_flap1: [-14, 0.03], paper_flap2: [-16, 0.03],
-    card: [-14, 0.03], strap: [-12, 0.02], setdown: [-6, 0.02]
+    card: [-14, 0.03], lift: [-13, 0.02], setdown: [-6, 0.02]
   };
   var MBANK = {"creak":[["m_creak_a1.mp3",0.0],["m_creak_a2.mp3",0.0],["m_creak_a3.mp3",0.0],["m_creak_b1.mp3",0.0],["m_creak_b2.mp3",0.0],["m_creak_b3.mp3",0.0],["m_creak_c1.mp3",0.0]],"valve":[["m_valve_a1.mp3",2.0],["m_valve_b1.mp3",2.0]],"pump":[["m_pump_a1.mp3",0.0]],"relay":[["m_relay_a1.mp3",0.0],["m_relay_a2.mp3",0.0],["m_relay_a3.mp3",0.0],["m_relay_a4.mp3",0.0]],"motor":[["m_motor_a1.mp3",2.0],["m_motor_a2.mp3",2.0],["m_motor_a3.mp3",2.0],["m_motor_b1.mp3",2.0],["m_motor_b2.mp3",2.0]],"fan":[["m_fan_a1.mp3",0.0],["m_fan_b1.mp3",0.0]]};   // station machinery takes: [file, level trim dB]
   var GROUPS = {
     toggle: ['toggle_on', 'toggle_off'], guard: ['guard_lift', 'guard_close'], key: ['key'], pushbtn: ['pushbtn'],
     detent: ['detent'], thunk: ['thunk'], fader: ['fader_slide'], card: ['card'],
-    paper: ['paper_slide', 'paper_flap1', 'paper_flap2'], strap: ['strap'], setdown: ['setdown']
+    paper: ['paper_slide', 'paper_flap1', 'paper_flap2'], lift: ['lift'], setdown: ['setdown']
   };
   var GROUP_OF = {}; Object.keys(GROUPS).forEach(function (g) { GROUPS[g].forEach(function (n) { GROUP_OF[n] = g; }); });
   // the recording each control uses (chosen on the review page, 2026-12-13)
-  var PICK_DEFAULT = { toggle: 'a', guard: 'a', key: 'a', pushbtn: 'a', detent: 'b', thunk: 'a', fader: 'a', card: 'a', paper: 'a', strap: 'a', setdown: 'a' };
+  var PICK_DEFAULT = { toggle: 'a', guard: 'a', key: 'a', pushbtn: 'a', detent: 'b', thunk: 'a', fader: 'a', card: 'a', paper: 'a', lift: 'a', setdown: 'a' };
   var PICK = {}; for (var pk in PICK_DEFAULT) PICK[pk] = PICK_DEFAULT[pk];
   // sound: { candidate: [[file, level trim dB], ...] } -- generated by the cutting script
-  var BANK = {"toggle_on":{"a":[["toggle_on_a1",3.9],["toggle_on_a2",3.9],["toggle_on_a3",3.9]]},"toggle_off":{"a":[["toggle_off_a1",1.9],["toggle_off_a2",1.9],["toggle_off_a3",1.9]]},"guard_lift":{"a":[["guard_lift_a1",0.0]]},"guard_close":{"a":[["guard_close_a1",0.0]]},"key":{"a":[["key_a1",0.0],["key_a21",0.0]]},"pushbtn":{"a":[["pushbtn_a1",0.1],["pushbtn_a2",0.1],["pushbtn_a3",0.1]]},"detent":{"b":[["detent_b1",0.2],["detent_b2",0.2],["detent_b3",0.2]]},"thunk":{"a":[["thunk_a1",0.0],["thunk_a2",0.0],["thunk_a3",0.0]]},"fader_slide":{"a":[["fader_slide_a1",0.5],["fader_slide_a2",0.5],["fader_slide_a3",0.5]]},"card":{"a":[["card_a1",4.8],["card_a2",4.8],["card_a3",4.8]]},"paper_slide":{"a":[["paper_slide_a1",0.8]]},"paper_flap1":{"a":[["paper_flap1_a1",2.2]]},"paper_flap2":{"a":[["paper_flap2_a1",1.8]]},"strap":{"a":[["strap_a1",0.0]]},"setdown":{"a":[["setdown_a1",0.0]]}};
-  var SYN = ['glass', 'glass_close', 'confirm', 'zoom_in', 'zoom_out', 'hud_on', 'hud_off', 'fader', 'chime', 'incoming'];
+  var BANK = {"toggle_on":{"a":[["toggle_on_a1",3.9],["toggle_on_a2",3.9],["toggle_on_a3",3.9]]},"toggle_off":{"a":[["toggle_off_a1",1.9],["toggle_off_a2",1.9],["toggle_off_a3",1.9]]},"guard_lift":{"a":[["guard_lift_a1",0.0]]},"guard_close":{"a":[["guard_close_a1",0.0]]},"key":{"a":[["key_a1",0.0],["key_a21",0.0]]},"pushbtn":{"a":[["pushbtn_a1",0.1],["pushbtn_a2",0.1],["pushbtn_a3",0.1]]},"detent":{"b":[["detent_b1",0.2],["detent_b2",0.2],["detent_b3",0.2]]},"thunk":{"a":[["thunk_a1",0.0],["thunk_a2",0.0],["thunk_a3",0.0]]},"fader_slide":{"a":[["fader_slide_a1",0.5],["fader_slide_a2",0.5],["fader_slide_a3",0.5]]},"card":{"a":[["card_a1",4.8],["card_a2",4.8],["card_a3",4.8]]},"paper_slide":{"a":[["paper_slide_a1",0.8]]},"paper_flap1":{"a":[["paper_flap1_a1",2.2]]},"paper_flap2":{"a":[["paper_flap2_a1",1.8]]},"lift":{"a":[["lift_a1",0.0]]},"setdown":{"a":[["setdown_a1",0.0]]}};
+  var SYN = ['glass', 'glass_close', 'confirm', 'zoom_in', 'zoom_out', 'hud_on', 'hud_off', 'fader', 'chime', 'incoming', 'print', 'tear'];
 
   function createEngine(ctx, opt) {
     opt = opt || {};
-    var base = opt.base || BASE, rand = rng(opt.seed || 20261213), E = {};
-    var out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+    var base = opt.base || BASE, rand = rng(opt.seed || 20261213), E = {}, small = !!opt.small;
+    // a last limiter, so nothing reaches the speaker above about -1.5 dBFS (matters on phones, where the clicks go up 9 dB)
+    var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.08;
+    lim.connect(ctx.destination);
+    var out = ctx.createGain(); out.gain.value = 1; out.connect(lim);
     // a gentle limiter so stacked sounds never clip
     var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.15;
     comp.connect(out);
     var sfxBus = ctx.createGain(), bedBus = ctx.createGain(), toneBus = ctx.createGain(), room = ctx.createGain(), machBus = ctx.createGain();
-    sfxBus.connect(comp); bedBus.connect(room); room.connect(comp); toneBus.connect(comp); machBus.connect(room);
+    // Phone and tablet speakers play almost nothing below about 300 Hz and are held at arm's length. Measured 2026-12-14 at the
+    // default volume: clicks peaked at -13 to -33 dBFS and the cabin air above 400 Hz sat at -57 dBFS, so on a phone it all
+    // sounded like silence. On those screens the clicks go 9 dB hotter into the compressor and the air loses its rumble,
+    // keeps its hiss and comes up 10 dB.
+    var BED = db(small ? -8 : -18), TONE = db(small ? -2 : -6);
+    // the background (cabin air, machinery, tones) passes through its own fader, so it can fade in on its own while clicks stay immediate
+    var amb = ctx.createGain(); amb.gain.value = 1; amb.connect(comp);
+    sfxBus.connect(comp); bedBus.connect(room); toneBus.connect(amb); machBus.connect(room);
+    if (small) {
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 220; hp.Q.value = 0.7;
+      var hs = ctx.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 1500; hs.gain.value = 6;
+      room.connect(hp); hp.connect(hs); hs.connect(amb);
+      sfxBus.gain.value = db(9);
+    } else room.connect(amb);
     machBus.gain.value = 0;
-    bedBus.gain.value = db(-18); toneBus.gain.value = db(-6);
-    E.ctx = ctx; E.out = out; E.buses = { sfx: sfxBus, bed: bedBus, tone: toneBus, room: room, mach: machBus };
+    bedBus.gain.value = BED; toneBus.gain.value = TONE;
+    E.ctx = ctx; E.out = out; E.amb = amb; E.buses = { sfx: sfxBus, bed: bedBus, tone: toneBus, room: room, mach: machBus };
     var buf = {}, last = {};
     function load(f) {
       if (buf[f] !== undefined) return buf[f] && buf[f].then ? buf[f] : Promise.resolve();
@@ -228,6 +330,25 @@
           });
           break;
         }
+        case 'print': {    // the uplink printer: its stepper advances the paper one line at a time (a buzzy step and the
+          //               roller's tick), about 14 lines a second, with the head's soft hiss under each line
+          var n = Math.max(1, Math.min(40, o.lines || 12)), gap = 1 / 14;
+          for (var li = 0; li < n; li++) {
+            var tt = t + li * gap * (0.94 + rand() * 0.12);
+            burst(tt, 0.018, 0.16 * v, 'bandpass', 2300 + rand() * 300, 2.2);
+            tone(tt, 410 + rand() * 20, 0.03, 0.035 * v, 'square', 0.002);
+            burst(tt + 0.02, 0.045, 0.03 * v, 'highpass', 5200, 0.7);
+          }
+          break;
+        }
+        case 'tear': {     // the printout torn off against the serrated bar: a quick rising rip of paper fibre, then the bar's tick
+          var r = burst(t, 0.22, 0.0001, 'bandpass', 1800, 0.6);
+          r.gain.gain.cancelScheduledValues(t); r.gain.gain.setValueAtTime(0, t); r.gain.gain.linearRampToValueAtTime(0.22 * v, t + 0.03);
+          r.gain.gain.linearRampToValueAtTime(0.12 * v, t + 0.15); r.gain.gain.linearRampToValueAtTime(0, t + 0.22);
+          r.filter.frequency.setValueAtTime(1300, t); r.filter.frequency.linearRampToValueAtTime(3400, t + 0.2);
+          burst(t + 0.21, 0.02, 0.12 * v, 'bandpass', 2600, 2);
+          break;
+        }
         case 'incoming': { // a report arriving on the strip: Quindar intro 2525 Hz and outro 2475 Hz (250 ms each),
           //               kept very quiet, with a moment of band-limited line hiss between them
           var q = function (tt, f) { var os = ctx.createOscillator(), g = ctx.createGain(); os.frequency.value = f; g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(0.04 * v, tt + 0.005); g.gain.setValueAtTime(0.04 * v, tt + 0.245); g.gain.linearRampToValueAtTime(0, tt + 0.25); os.connect(g); g.connect(sfxBus); os.start(tt); os.stop(tt + 0.3); };
@@ -243,14 +364,14 @@
     var bedOn = false, bedNodes = [];
     E.startBed = function (when, durHint) {
       if (bedOn) return; bedOn = true;
-      var t = Math.max(when || 0, ctx.currentTime), sr = ctx.sampleRate, n = 1 << 18;
-      var b = ctx.createBuffer(2, n, sr);
-      b.copyToChannel ? (b.copyToChannel(cabinNoise(n, sr, rand), 0), b.copyToChannel(cabinNoise(n, sr, rand), 1))
-        : (b.getChannelData(0).set(cabinNoise(n, sr, rand)), b.getChannelData(1).set(cabinNoise(n, sr, rand)));
+      var t = Math.max(when || 0, ctx.currentTime), sr = ctx.sampleRate, n = 1 << 18, ready = !durHint && PRE.done && PRE.bed;
+      if (ready) { sr = PRE.bsr; n = PRE.n; }
+      var b = ctx.createBuffer(2, n, sr), c0 = ready ? PRE.bed[0] : cabinNoise(n, sr, rand), c1 = ready ? PRE.bed[1] : cabinNoise(n, sr, rand);
+      b.copyToChannel ? (b.copyToChannel(c0, 0), b.copyToChannel(c1, 1)) : (b.getChannelData(0).set(c0), b.getChannelData(1).set(c1));
       // two copies at slightly different speeds drift against each other, so the ~6 s loop never lines up again
-      [[1, 0, 0.75], [0.99731, n / sr * 0.47, 0.6]].forEach(function (L) {
+      [[1, 0, 0.75], [0.99731, b.duration * 0.47, 0.6]].forEach(function (L) {
         var s = ctx.createBufferSource(), g = ctx.createGain();
-        s.buffer = b; s.loop = true; s.playbackRate.value = L[0]; g.gain.value = L[2];
+        s.buffer = b; s.loop = true; s.playbackRate.value = L[0]; g.gain.value = L[2];   // L[1] is in seconds of this buffer
         s.connect(g); g.connect(bedBus); s.start(t, L[1]); bedNodes.push(s, g);
       });
       // fans also hum: blade tones near 200 and 400 Hz and a small avionics whine, each drifting a little
@@ -258,13 +379,13 @@
       var end = t + (durHint || 3600);
       hum.forEach(function (h) {
         var os = ctx.createOscillator(), g = ctx.createGain();
-        os.frequency.setValueAtTime(h[0], t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h[1], t + 3);
+        os.frequency.setValueAtTime(h[0], t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(h[1], t + 1.5);
         // a slow random walk in fan speed (well under 1%), scheduled ahead
         var horizon = Math.min(end, t + (durHint ? durHint : 600));
         for (var tt = t + 4 + rand() * 4; tt < horizon; tt += 5 + rand() * 9) os.frequency.setTargetAtTime(h[0] * (1 + (rand() - 0.5) * 0.008), tt, 2.5);
         os.connect(g); g.connect(bedBus); os.start(t); bedNodes.push(os, g);
       });
-      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(db(-18), t + 2.5);
+      bedBus.gain.cancelScheduledValues(t); bedBus.gain.setValueAtTime(0, t); bedBus.gain.linearRampToValueAtTime(BED, t + 1.2);
     };
     E.stopBed = function (when) {
       if (!bedOn) return; bedOn = false;
@@ -391,23 +512,30 @@
         var p = V[0], k = Math.ceil((from - toneT0 - V[1]) / p); if (k < 0) k = 0;
         for (var tt = toneT0 + V[1] + k * p; tt < to; tt += p) {
           // the deterministic coin per (voice, cycle) keeps silence at least twice as long as sound on each loop
-          var r = rng(((vi + 1) * 7919 + Math.round((tt - toneT0) * 10)) >>> 0)();
-          if (tt >= from && r < 0.78) voiceNote(tt, V[2], V[3], V[4]);
+          var r = rng(((vi + 1) * 7919 + Math.round((tt - toneT0) * 10)) >>> 0)(), first = tt - toneT0 < V[1] + 0.5;
+          if (tt >= from && (first || r < 0.78)) voiceNote(tt, V[2], V[3], V[4]);
         }
       });
     }
+    function toneChain() {
+      if (rev) return;
+      rev = ctx.createConvolver(); rev.buffer = roomIR(ctx, 6, rng(4242));
+      var dry = ctx.createGain(), wet = ctx.createGain(), hp = ctx.createBiquadFilter();
+      hp.type = 'highpass'; hp.frequency.value = 150;          // nothing a phone speaker cannot play
+      toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
+      dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
+    }
+    // handing a room tail to a convolver costs about 30 ms (6 s tail) and 9 ms (1.6 s) of script while the browser cuts it into
+    // blocks. The live player does it in idle moments before the tap, one tail per moment, so the tap that starts the music does not pay it
+    E.warm = function (k) { if (k) machNode(); else toneChain(); };
     E.startTones = function (when, durHint) {
       if (toneOn) return; toneOn = true;
       var t = Math.max(when || 0, ctx.currentTime);
       toneRand = rng((opt.seed || 20261213) + 99);
-      if (!rev) {
-        rev = ctx.createConvolver(); rev.buffer = roomIR(ctx, 6, rng(4242));
-        var dry = ctx.createGain(), wet = ctx.createGain(), hp = ctx.createBiquadFilter();
-        hp.type = 'highpass'; hp.frequency.value = 150;          // nothing a phone speaker cannot play
-        toneIn = ctx.createGain(); toneIn.connect(hp); hp.connect(dry); hp.connect(rev); rev.connect(wet);
-        dry.gain.value = 0.55; wet.gain.value = 0.5; dry.connect(toneBus); wet.connect(toneBus);
-      }
-      toneT0 = t; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(db(-6), t);
+      toneChain();
+      // owner 12-14 night: the music has to be there when you step into the cabin. The loops start 2.9 s in, so the first voice
+      // (D5, entering at 3.1 s) sings 0.2 s after the start and the next ones follow at about 4, 7 and 12 s
+      toneT0 = durHint ? t : t - 2.9; toneBus.gain.cancelScheduledValues(t); toneBus.gain.setValueAtTime(TONE, t);
       if (durHint) { scheduleTones(t, t + durHint); return; }   // offline render: schedule it all at once
       schedUntil = t;
       var tick = function () { var now = ctx.currentTime; if (schedUntil < now + 8) { scheduleTones(schedUntil, now + 12); schedUntil = now + 12; } };
@@ -424,24 +552,55 @@
   }
 
   /* ---------- the live player ---------- */
-  var S = { on: false, vol: 0.6, bed: true, tones: true, mach: true };
+  // on by default (owner's call, 12-14); browsers still keep it silent until the first tap or key, then unlock() wakes it
+  var S = { on: true, vol: 0.6, bed: true, tones: true, mach: true };
   try { var saved = JSON.parse(W.localStorage.getItem(LS) || 'null'); if (saved) for (var k in S) if (k in saved) S[k] = saved[k]; } catch (e) { }
   function save() { try { W.localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
   var eng = null, room = 'window', listeners = [];
   function emit() { listeners.forEach(function (f) { try { f(S); } catch (e) { } }); }
-  function audioSession(type) { try { if (W.navigator.audioSession) W.navigator.audioSession.type = type; } catch (e) { } }
+  // a phone or tablet: touch is the main input and nothing hovers (a laptop with a touch screen still hovers)
+  var mq = function (q) { try { return W.matchMedia(q).matches; } catch (e) { return false; } };
+  var SMALL = mq('(pointer: coarse)') && !mq('(hover: hover)');
+  var NAV = W.navigator || {};
+  var IOS = /iP(hone|ad|od)/.test(NAV.userAgent || '') || (NAV.platform === 'MacIntel' && NAV.maxTouchPoints > 1);
+  function audioSession(type) { try { if (NAV.audioSession) NAV.audioSession.type = type; } catch (e) { } }
+  // iPhone and iPad play Web Audio as "ambient" sound: the silent switch mutes it, and the Audio Session API (Safari 17+) is not
+  // honoured in every web view or frame, such as a page shown inside another app. A playing <audio> element moves the page to
+  // media playback, which plays with the switch on (the way video on the web does). So on iOS a loop of silence plays while
+  // the cabin sound is on, started from the tap. It also pauses music from other apps, as video does.
+  var keep = null;
+  function silentWav() {
+    var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = function (o, t) { for (var i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+    for (var i = 0; i < n; i++) b[44 + i] = 128;
+    var s = ''; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return 'data:audio/wav;base64,' + W.btoa(s);
+  }
+  function keepAlive(on) {
+    if (!IOS || !D) return;
+    try {
+      if (on) {
+        if (!keep) { keep = D.createElement('audio'); keep.setAttribute('playsinline', ''); keep.setAttribute('x-webkit-airplay', 'deny'); keep.preload = 'auto'; keep.loop = true; keep.src = silentWav(); }
+        if (keep.paused) { var p = keep.play(); if (p && p.catch) p.catch(function () { }); }
+      } else if (keep && !keep.paused) keep.pause();
+    } catch (e) { }
+  }
   function ensure() {
     if (eng) return eng;
     var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
-    // "ambient" mixes with the person's own music and follows the iPhone silent switch (Audio Session API, Safari 17+)
-    audioSession(Player.sessionType || 'ambient');
+    // "playback" plays with the iPhone silent switch on (Audio Session API, Safari 17+); "ambient" would follow the switch
+    audioSession(Player.sessionType || 'playback');
     var ctx = new AC({ latencyHint: 'interactive' });
-    eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates });
-    applyVol(0);
+    eng = createEngine(ctx, { base: BASE, seed: (Date.now() & 0xffffff), allCandidates: !!Player.allCandidates, small: SMALL });
+    rateIs(ctx.sampleRate); warmLater();
+    eng.out.gain.value = S.on ? Math.min(1, S.vol * S.vol * (SMALL ? 1 / 0.36 : 1)) : 0;   // straight to the level, so the first clicks are not louder than later ones
+    if (!faded && eng.amb) eng.amb.gain.value = 0.0001;   // the background waits for fadeIn()
     return eng;
   }
+  // phones: the hardware volume keys already set the level, so the default slider position plays at full scale there
   function applyVol(ramp) {
-    if (!eng) return; var t = eng.ctx.currentTime, g = S.on ? S.vol * S.vol : 0;
+    if (!eng) return; var t = eng.ctx.currentTime, g = S.on ? Math.min(1, S.vol * S.vol * (SMALL ? 1 / 0.36 : 1)) : 0;
     eng.out.gain.cancelScheduledValues(t); eng.out.gain.setValueAtTime(eng.out.gain.value, t); eng.out.gain.linearRampToValueAtTime(g, t + (ramp == null ? 0.25 : ramp));
   }
   function syncLayers() {
@@ -450,16 +609,30 @@
     if (S.on && S.bed && S.mach && !D.hidden) eng.startMach(); else eng.stopMach();
     if (S.on && S.tones && !D.hidden) eng.startTones(); else eng.stopTones();
   }
+  // building the air, machinery and tone buffers takes about 150 ms of script. On the first gesture they start a moment later,
+  // one layer per idle moment, so the click that woke the sound (usually a camera move) is not held up (owner 12-14: no lag on screen changes)
+  var soft = 0;
+  function syncLayersSoon() {
+    var id = ++soft, ric = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 1500 }); } : function (f) { setTimeout(f, 40); };
+    var steps = [
+      function () { if (S.on && S.bed && !D.hidden) { eng.startBed(); eng.setRoom(room); } },
+      function () { if (S.on && S.bed && S.mach && !D.hidden) eng.startMach(); },
+      function () { if (S.on && S.tones && !D.hidden) eng.startTones(); }];
+    // the page may say it is busy (a camera move in the cabin): wait for it to be still, so the build never lands mid-move
+    var next = function () { if (id !== soft || !eng) return; if (W.WWPBusy && W.WWPBusy()) { setTimeout(function () { ric(next); }, 250); return; } var f = steps.shift(); if (!f) { syncLayers(); return; } f(); ric(next); };
+    setTimeout(function () { ric(next); }, 700);
+  }
   var Player = {
     createEngine: createEngine,
     state: S,
-    sessionType: 'ambient',
+    sessionType: 'playback', small: SMALL, ios: IOS,
     onChange: function (f) { listeners.push(f); },
     // call only from a click or key handler
     setOn: function (on) {
       S.on = !!on; save();
-      if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); }
-      applyVol(); syncLayers(); emit();
+      keepAlive(S.on);
+      if (S.on) { var e = ensure(); if (!e) return; if (e.ctx.state !== 'running') e.ctx.resume(); fadeIn(); prepare(); }
+      applyVol(); if (S.on && !PRE.done) startLayers(); else syncLayers(); emit();
     },
     toggle: function () { Player.setOn(!S.on); return S.on; },
     setVolume: function (v) { S.vol = Math.max(0, Math.min(1, v)); save(); applyVol(0.1); emit(); },
@@ -481,17 +654,68 @@
   var LSP = 'wwp.sound.pick.v1';
   function savePicks() { try { W.localStorage.setItem(LSP, JSON.stringify(PICK)); } catch (e) { } }
   try { var sp = JSON.parse(W.localStorage.getItem(LSP) || 'null'); if (sp) for (var g in sp) if (GROUPS[g] && BANK[GROUPS[g][0]][sp[g]]) PICK[g] = sp[g]; } catch (e) { }
-  // on the person's first tap, wake the context if they had sound on last time (browsers block it before a gesture)
-  function unlock() {
-    if (S.on) { var e = ensure(); if (e && e.ctx.state !== 'running') e.ctx.resume().then(function () { applyVol(1.5); syncLayers(); }); }
+  // on the person's first tap, wake the context if they had sound on last time (browsers block it before a gesture).
+  // Only events that count as a gesture start audio: on a phone that is touchend or click, not pointerdown (Chrome and Safari
+  // both ignore a touch pointerdown), so a touch pointerdown is skipped here and the context is made inside the real gesture.
+  var primed = false;
+  function unlock(ev) {
+    if (!S.on) return;
+    if (ev && ev.type === 'pointerdown' && ev.pointerType !== 'mouse') return;
+    if (ev && ev.target && ev.target.closest && ev.target.closest('[data-snd-off]')) return;
+    keepAlive(true);
+    var e = ensure(); if (!e) return;
+    if (!primed) {   // older iPhones open the audio path only once a sound starts inside the gesture: one silent sample
+      primed = true;
+      try { var b = e.ctx.createBuffer(1, 1, e.ctx.sampleRate), src = e.ctx.createBufferSource(); src.buffer = b; src.connect(e.ctx.destination); src.start(0); } catch (x) { }
+    }
+    var go = function () { applyVol(1.5); fadeIn(); startLayers(); };
+    if (e.ctx.state !== 'running') { var r = e.ctx.resume(); if (r && r.then) r.then(go, function () { }); } else if (!faded) go();
+  }
+  // once the tails at this context's rate are ready, the convolvers take them in two idle moments (see E.warm)
+  var warmed = false;
+  function warmLater() {
+    if (warmed || !eng || !eng.warm) return;
+    if (!PRE.done) { PRE.cb.push(warmLater); return; }
+    warmed = true;
+    var ric = W.requestIdleCallback ? function (f) { W.requestIdleCallback(f, { timeout: 1200 }); } : function (f) { setTimeout(f, 60); };
+    ric(function () { try { eng.warm(0); } catch (e) { } ric(function () { try { eng.warm(1); } catch (e) { } }); });
+  }
+  // the background starts with the tap when it was made ahead; if the page has not had an idle moment yet, it is finished now
+  // (in 12 ms slices) and starts the moment it is done, instead of waiting for the camera to stop
+  function startLayers() {
+    if (PRE.done) { syncLayers(); return; }
+    PRE.urgent = true; prepare(); PRE.cb.push(function () { if (eng && S.on && !D.hidden) syncLayers(); });
+  }
+  // the audio context is made before the tap that starts it: on the first touchstart on a phone, or the first mouse move on a
+  // computer (allowed; it just stays paused), so the tap that follows only wakes it. Making it inside the tap cost about 30 ms
+  // before the page could answer the tap
+  function early(ev) { if (S.on && !eng && (!ev || ev.type !== 'pointerdown' || ev.pointerType !== 'mouse')) { ensure(); if (eng) D.removeEventListener('pointermove', early, true); } }
+  // the first time the background starts on a visit it comes up softly instead of all at once (owner 12-14: sound right on entry
+  // startles people), but quickly (owner 12-14 night: the seven-second fade was too slow): full level about 1.2 s after the tap,
+  // while the clicks of the controls play at once
+  var faded = false;
+  function fadeIn() {
+    if (faded || !eng || !eng.amb) return; faded = true;
+    var g = eng.amb.gain, t = eng.ctx.currentTime, fs = typeof Player.fadeSec === 'function' ? Player.fadeSec() : Player.fadeSec, d = fs > 0 ? fs : 1.2;
+    // a curve even in loudness: from -36 dB it rises fast at first and settles softly at full level
+    var n = 48, c = new Float32Array(n); for (var i = 0; i < n; i++) { var u = i / (n - 1); c[i] = Math.pow(10, -36 * (1 - u) * (1 - u) / 20); } c[0] = 0.016; c[n - 1] = 1;
+    g.cancelScheduledValues(t); g.setValueAtTime(0.016, t);
+    try { g.setValueCurveAtTime(c, t + 0.02, d); } catch (x) { g.setTargetAtTime(1, t + 0.02, d * 0.3); }
   }
   if (D) {
+    D.addEventListener('touchstart', early, { capture: true, passive: true });
+    D.addEventListener('pointerdown', early, true);
+    D.addEventListener('pointermove', early, { capture: true, passive: true });
     D.addEventListener('pointerdown', unlock, true);
+    D.addEventListener('pointerup', unlock, true);
+    D.addEventListener('touchend', unlock, true);
+    D.addEventListener('click', unlock, true);
     D.addEventListener('keydown', unlock, true);
     D.addEventListener('visibilitychange', function () {
+      if (D.hidden) keepAlive(false); else if (S.on && eng) keepAlive(true);
       if (!eng) return;
       if (D.hidden) { eng.stopBed(); eng.stopTones(); eng.stopMach(); setTimeout(function () { if (D.hidden && eng) eng.ctx.suspend(); }, 900); }
-      else if (S.on) eng.ctx.resume().then(syncLayers);
+      else if (S.on) eng.ctx.resume().then(syncLayers, function () { });
     });
   }
 
@@ -508,7 +732,7 @@
 
     root.addEventListener('click', function (e) {
       var el = e.target.closest && e.target.closest('button, a, [role=switch]'); if (!el) return;
-      if (el.matches('[data-sound-toggle]')) return;
+      if (el.matches('[data-sound-toggle], [data-snd-off]')) return;
       if (el.matches('.key')) return P('key');
       if (el.matches('.knob')) { if (el.dataset.pro) P('thunk'); else { P('detent'); setTimeout(function () { P('detent'); }, 70); } return; }
       if (el.closest('.tmsl')) {
@@ -563,9 +787,9 @@
       else if (rv && q === '0') P('paper_slide', { rate: 1.15, db: -3 });
     }).observe(pf, { attributes: true, attributeFilter: ['class'] });
 
-    // the account tablet: unstrapped from the shelf, set back down
+    // the account tablet: lifted up in both hands (sleeves brush, palms close on the rubber bumpers), set back down
     var tab = D.getElementById('tab');
-    if (tab) { var tOn = tab.classList.contains('on'); new MutationObserver(function () { var on = tab.classList.contains('on'); if (on === tOn) return; tOn = on; P(on ? 'strap' : 'setdown'); }).observe(tab, { attributes: true, attributeFilter: ['class'] }); }
+    if (tab) { var tOn = tab.classList.contains('on'); new MutationObserver(function () { var on = tab.classList.contains('on'); if (on === tOn) return; tOn = on; P(on ? 'lift' : 'setdown'); }).observe(tab, { attributes: true, attributeFilter: ['class'] }); }
 
     // a new report on the incoming strip, at most once every 20 seconds, never in the first seconds
     var tk = D.getElementById('tk'), lastIn = 0;
@@ -603,5 +827,32 @@
     }
   };
 
+  // the background is made ahead while the page is idle, so the first tap can start it at once
+  if (S.on && D) { var pp = function () { setTimeout(prepare, 600); }; if (D.readyState === 'complete') pp(); else W.addEventListener('load', pp); }
+  Player.prepared = function () { return PRE.done; };
+  /* the opening (owner 12-15: "from the first words, fade in slowly, so the sound is at its normal level when the view comes into the cabin").
+     tryStart says, without a tap, whether this browser lets the page start sound now (most keep a page silent until its first tap or key);
+     fadeSec, set by the page before the first tap, is the length of the first fade (seconds, or a function giving them at that moment);
+     running says whether sound is actually coming out (on, and the browser has let it start); introStart starts the background with that fade (from a tap,
+     or when tryStart said yes); fadeSoon brings a long fade still under way up to full level within sec (the opening skipped or ended) */
+  Player.fadeSec = 0;
+  Player.tryStart = function (cb) {
+    if (!S.on || !D || D.hidden) { cb(false); return; }
+    var e = ensure(); if (!e) { cb(false); return; }
+    if (e.ctx.state === 'running') { cb(true); return; }
+    var done = false, end = function () { if (done) return; done = true; cb(e.ctx.state === 'running'); };
+    try { var r = e.ctx.resume(); if (r && r.then) r.then(end, function () { }); } catch (x) { }
+    setTimeout(end, 400);
+  };
+  Player.running = function () { return !!(S.on && eng && eng.ctx.state === 'running'); };
+  Player.introStart = function (sec) { if (!S.on) return; if (sec > 0) Player.fadeSec = sec; unlock(); };
+  Player.fadeSoon = function (sec) {
+    Player.fadeSec = 0;
+    if (!eng || !eng.amb || !faded) return;
+    var g = eng.amb.gain, t = eng.ctx.currentTime, v = g.value;
+    if (v >= 0.98) return;
+    if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(0); g.setValueAtTime(v, t); }
+    g.linearRampToValueAtTime(1, t + (sec || 1.2));
+  };
   W.WWPSound = Player;
 })(window);

@@ -135,15 +135,15 @@
   ]
  },
  {
-  "id": "536231",
-  "title": "Velcro Pull 01",
-  "author": "Rudmer_Rotteveel",
-  "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/536231/",
+  "id": "188222",
+  "title": "fabric movement suit",
+  "author": "Yuval",
+  "url": "https://freesound.org/people/Yuval/sounds/188222/",
   "license": "CC0 1.0",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "desc": "Velcro being pulled. This is one of 4 velcro pulls in the same sound pack. CC0, so no need to give credit. If you want, let me know what you used the sounds for as I really like hearing about other people's projects :)",
+  "desc": "Fabric movement of a suit.",
   "used": [
-   "strap: 0.02-0.64 s"
+   "lift: 2.95-3.55 s (filtered to a dull sleeve swish; the palm-on-rubber grip at the end is synthesized)"
   ]
  },
  {

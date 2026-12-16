@@ -540,7 +540,7 @@ export const translations = {
     login_terms_optional: "[선택]",
     login_terms_label: "이용약관 동의",
     login_privacy_label: "개인정보처리방침 동의",
-    login_marketing_label: "마케팅 정보 수신 동의 (선택)",
+    login_marketing_label: "광고성 정보 이메일 수신 동의: 주간 브리핑, 제품 소식, 혜택 (선택)",
     login_google_complete: "가입 완료",
     login_back_to_login: "로그인으로 돌아가기",
     login_back_link_text: "다른 계정으로 시도하려면",
@@ -1675,7 +1675,7 @@ export const translations = {
     weekly_pdf_section_country_risk: "국가별 위기 수준",
 
     // 마케팅 수신 동의
-    marketing_consent_label: "마케팅 정보 수신 동의 (선택)",
+    marketing_consent_label: "광고성 정보 이메일 수신 동의: 주간 브리핑, 제품 소식, 혜택 (선택)",
     marketing_consent_desc: "뉴스레터 등 마케팅 정보를 이메일로 받아보세요. 언제든 설정에서 해제할 수 있습니다.",
     settings_marketing_toggle: "마케팅 수신 동의",
     settings_marketing_desc: "뉴스레터 등 마케팅 정보를 이메일로 수신합니다. 언제든 해제할 수 있습니다.",
@@ -2306,7 +2306,7 @@ export const translations = {
     login_terms_optional: "[Optional]",
     login_terms_label: "Terms of Service",
     login_privacy_label: "Privacy Policy",
-    login_marketing_label: "Marketing communications (optional)",
+    login_marketing_label: "Marketing emails: weekly brief, product news and offers (optional)",
     login_google_complete: "Complete Sign Up",
     login_back_to_login: "Back to Login",
     login_back_link_text: "Want to use a different account?",
@@ -3441,7 +3441,7 @@ export const translations = {
     weekly_pdf_section_country_risk: "Country Risk Levels",
 
     // Marketing consent
-    marketing_consent_label: "Marketing opt-in (optional)",
+    marketing_consent_label: "Marketing emails: weekly brief, product news and offers (optional)",
     marketing_consent_desc: "Receive newsletters and marketing emails. You can opt out anytime in settings.",
     settings_marketing_toggle: "Marketing opt-in",
     settings_marketing_desc: "Receive newsletters and marketing emails. You can opt out anytime.",

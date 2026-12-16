@@ -159,7 +159,7 @@ export function V2App() {
   }, [lang, attempt]);
 
   // 캐빈 소리(효과음·배경음·기계음): 화면이 다 뜬 뒤 따로 불러 한 번만 연결한다.
-  // 기본은 꺼짐이라 사용자가 켜야 소리가 나고, 못 불러와도 화면에는 영향 없음
+  // 기본은 켜짐(12-14 신혁님 결정). 브라우저 규칙상 첫 터치·클릭·키 입력 뒤부터 소리가 나고, 못 불러와도 화면에는 영향 없음
   useEffect(() => {
     if (phase !== "ready" || window.WWPSound) return;
     loadScript(`/v2/sound/sound.js?v=${V}`)

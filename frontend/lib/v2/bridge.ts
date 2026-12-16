@@ -43,6 +43,7 @@ export interface V2Session {
   store: string | null; // 결제한 곳: dodopayments · google · apple · toss
   follows: string[]; // 국가 코드
   marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
+  marketingAt: string | null; // 동의한 날 (ISO). 설정 화면에 '동의한 날'로 보여 줍니다 (정보통신망법 제50조)
   platform: string; // web · android-twa · android-native · ios-native · ios-app · toss
   // 요금제 개편(2026-12-14): plan 은 시안 호환용(업무용도 "pro"), 실제 등급은 tier. pass 는 여행 패스(30일, 자동 갱신 없음)
   tier: "free" | "pro" | "business";
@@ -220,6 +221,7 @@ async function session(): Promise<V2Result<V2Session>> {
     store: null,
     follows: [],
     marketing: false,
+    marketingAt: null,
     platform: plat,
     tier: "free",
     pass: false,
@@ -268,6 +270,7 @@ async function session(): Promise<V2Result<V2Session>> {
     store: s?.platform ?? null,
     follows,
     marketing: !!me.data.marketing_agreed_at,
+    marketingAt: me.data.marketing_agreed_at ?? null,
     tier: TIER_IN[rawPlan] ?? "free",
     pass,
   };
@@ -425,6 +428,11 @@ async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Re
       return fail(firebaseCode(e));
     }
   }
+  // 웹 결제 구독은 계정을 지우면서 같이 해지한다 (Medium·Notion 처럼). 활성 구독이 없으면 404 라 그냥 넘어간다.
+  // 스토어(Google Play·App Store) 구독은 서버가 store_cancel_required 를 돌려주고 아무것도 바꾸지 않는다: 화면에서 스토어 해지를 먼저 안내한다.
+  // 주의: 지금 서버의 /subscriptions/cancel 은 DB 표시만 바꾸고 Dodo 쪽 구독은 해지하지 않는다(별도 작업으로 고칠 것).
+  const c = await call<{ status?: string }>("/subscriptions/cancel", { method: "POST", auth: true, body: { reason: "account_deleted" } });
+  if (!c.ok && c.code !== "notfound") return c;
   const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
   if (!r.ok) return r;
   try {
@@ -470,6 +478,66 @@ async function unfollow(cc: string): Promise<V2Result> {
 async function setMarketing(on: boolean): Promise<V2Result> {
   const r = await call("/me", { method: "PATCH", auth: true, body: { marketing_agreed_at: on ? "now" : "" } });
   return r.ok ? ok(null) : r;
+}
+
+/** 설정 화면의 별명 바꾸기 (서버는 같은 별명이 있으면 409 → "taken") */
+async function setNickname(nick: string): Promise<V2Result> {
+  const n = nick.trim();
+  if (!/^[A-Za-z0-9_가-힣]{2,20}$/.test(n)) return fail("invalid");
+  const r = await call("/me", { method: "PATCH", auth: true, body: { nickname: n } });
+  return r.ok ? ok(null) : r;
+}
+
+/** 서비스가 지원하는 10개 언어 (frontend/lib/languages.ts LANGUAGES, backend SUPPORTED_LANGS 와 같은 목록) */
+const V2_LANGS = ["en", "ko", "zh", "es", "ar", "pt", "fr", "ja", "ru", "id"] as const;
+type V2Lang = (typeof V2_LANGS)[number];
+
+/** 화면·알림·주간 메일 언어. 설정에서 직접 고른 값이라 language_source 는 "chosen"
+ *  (그 필드를 모르는 서버는 무시함). worker 의 push_service·weekly/send 가 language 를 읽음 */
+async function setLanguage(lang: V2Lang): Promise<V2Result> {
+  if (!(V2_LANGS as readonly string[]).includes(lang)) return fail("invalid");
+  const r = await call("/me/preferences", { method: "PATCH", auth: true, body: { language: lang, language_source: "chosen" } });
+  return r.ok ? ok(null) : r;
+}
+
+/** 설정 화면 "Send feedback" — 옛 설정 화면과 같은 POST /auth/feedback */
+async function feedback(message: string): Promise<V2Result> {
+  const m = message.trim();
+  if (!m) return fail("invalid");
+  const r = await call("/auth/feedback", { method: "POST", auth: true, body: { message: m.slice(0, 1000) } });
+  return r.ok ? ok(null) : r;
+}
+
+/* ── 알림함 (콘솔 옆 업링크 프린터) ───────────────────────── */
+type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string };
+/** 받은 알림 최근 30개 (새것 먼저) */
+async function alerts(): Promise<V2Result<V2Alert[]>> {
+  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30 } });
+}
+async function markRead(id: number): Promise<V2Result> {
+  const r = await call(`/me/notifications/${id}/read`, { method: "PATCH", auth: true });
+  return r.ok ? ok(null) : r;
+}
+async function markAllRead(): Promise<V2Result> {
+  const r = await call("/me/notifications/read-all", { method: "PATCH", auth: true });
+  return r.ok ? ok(null) : r;
+}
+/** 알림 아래 "Useful? Yes / No" */
+async function alertFeedback(id: number, useful: boolean): Promise<V2Result> {
+  const r = await call(`/me/notifications/${id}/feedback`, { method: "PATCH", auth: true, body: { feedback: useful ? "thumbs_up" : "thumbs_down" } });
+  return r.ok ? ok(null) : r;
+}
+
+/* ── 주간 리포트 (콘솔 옆 업링크 프린터가 찍음, 서버의 pro_plus = 화면의 Business) ── */
+type V2WeeklyIssue = { cluster_id: string; title: string; kscore: number; impact_score: number; country_codes: string[]; topic: string };
+type V2Weekly = { week_start: string; week_end: string; home_country: string; top_issues: V2WeeklyIssue[]; tension_summary: Record<string, unknown>; total_events: number; highlight: string; generated_at: string };
+/** 지난 7일(부른 순간까지) 주간 리포트. 화면은 highlight 가 긴장도 점수가 든 대체 문장이면 찍지 않음 */
+async function weeklyReport(): Promise<V2Result<V2Weekly>> {
+  return call<V2Weekly>("/impact/weekly-report", { auth: true });
+}
+/** 이번 주 PDF 가 실제로 있는지 (서버가 HEAD 로 확인한 뒤 available) */
+async function weeklyPdf(): Promise<V2Result<{ url: string | null; week: string; available: boolean }>> {
+  return call<{ url: string | null; week: string; available: boolean }>("/impact/weekly-pdf", { auth: true });
 }
 
 /* ── 요금제 ─────────────────────────────────────────────── */
@@ -708,6 +776,15 @@ export const WWP_API = {
   follow,
   unfollow,
   setMarketing,
+  setNickname,
+  setLanguage,
+  feedback,
+  alerts,
+  markRead,
+  markAllRead,
+  alertFeedback,
+  weeklyReport,
+  weeklyPdf,
   checkout,
   buyPass,
   startTrial,
