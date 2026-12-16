@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t } from "@/lib/i18n";
-import { REFUND_KO, REFUND_EN, CONTACT_EMAIL } from "@/lib/legal-data";
+import { REFUND_KO, REFUND_EN, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/legal-data";
 
 export default function RefundPage() {
   const lang = useAppStore((s) => s.lang);
@@ -41,6 +41,10 @@ export default function RefundPage() {
           {t(lang, "refund_contact")}:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
             {CONTACT_EMAIL}
+          </a>
+          {" · "}
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:underline">
+            {CONTACT_PHONE}
           </a>
           {" · "}
           <Link href="/terms" className="hover:underline">{t(lang, "refund_terms_link")}</Link>
