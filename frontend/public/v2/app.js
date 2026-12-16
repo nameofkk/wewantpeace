@@ -1813,8 +1813,8 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
  /* older read alerts over the past few days, so the line has more than one page to show (sample) */
  for(let j=3;j<9&&ver[j];j++)L.push({id:403-j,k:'v',i:ver[j][1],t:c-(17+j*9)*H,r:1});
  L.push({id:401,k:'g',h:'Strike reported near a Kharkiv rail yard',t:c-23*H,r:1});return L};
-const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.alerts){IB.L=ibSample();return Promise.resolve()}
- return a.alerts().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
+const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=ibSample();return Promise.resolve()}
+ return a.inbox().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
   IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
 /* on a phone the stamp drops the date when it is the same day as the log header */
 const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};

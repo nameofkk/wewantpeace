@@ -959,7 +959,9 @@ WWPL10N.add("ko", {
   "Zoom out": "축소",
   "Zoom out (−)": "축소 (−)",
   "Zoom the globe": "지구본 확대·축소",
-  "도핑연구소 (Dopinglab) · Representative": "도핑연구소 (Dopinglab) · 대표"
+  "도핑연구소 (Dopinglab) · Representative": "도핑연구소 (Dopinglab) · 대표",
+  "This layer is part of Pro.": "이 레이어는 Pro 기능입니다.",
+  "This layer is part of Pro. Log in first.": "이 레이어는 Pro 기능입니다. 먼저 로그인하세요."
  },
  "patterns": [
   [

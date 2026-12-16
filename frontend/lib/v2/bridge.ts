@@ -510,8 +510,8 @@ async function feedback(message: string): Promise<V2Result> {
 
 /* ── 알림함 (콘솔 옆 업링크 프린터) ───────────────────────── */
 type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string };
-/** 받은 알림 최근 30개 (새것 먼저) */
-async function alerts(): Promise<V2Result<V2Alert[]>> {
+/** 받은 알림 최근 30개 (새것 먼저). 이름이 inbox 인 까닭: alerts 는 #38 알림 설정(lib/v2/alerts.ts withAlerts)이 쓰는 이름 */
+async function inbox(): Promise<V2Result<V2Alert[]>> {
   return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30 } });
 }
 async function markRead(id: number): Promise<V2Result> {
@@ -779,7 +779,7 @@ export const WWP_API = {
   setNickname,
   setLanguage,
   feedback,
-  alerts,
+  inbox,
   markRead,
   markAllRead,
   alertFeedback,
