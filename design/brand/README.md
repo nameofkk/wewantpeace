@@ -30,7 +30,7 @@
 | 웹 앱(PWA) 아이콘 | `frontend/public/icons/icon-96/192/512.png`, `icon-maskable-192/512.png`, `icon-monochrome-512.png`, 알림 배지 `badge-96.png`. `manifest.json` 에 any·maskable·monochrome 으로 나눠 적음 |
 | 링크 공유 미리보기 | `frontend/public/og-image.png`, `og-image-twitter.png`, `icons/og-image.png` (주소 뒤 `?v=6` 으로 캐시 새로 고침) |
 | 이슈·나라 공유 그림 | `lib/server/og-card.tsx` 가 이미 줄 마크를 그림 (바꿀 것 없음) |
-| 메일·옛 화면 로고 | `frontend/public/logo-eye.png/.webp`, `logo.png/.webp` (이름 그대로, 그림만 새 마크) |
+| 메일·옛 화면 로고 | `frontend/public/logo-eye.png/.webp`, `logo.png/.webp` (이름 그대로, 그림만 새 마크). 옛 화면 머리줄 `LogoIcon` 은 정사각 `logo-mark.png`(510×510, logo-eye 에서 마크만 잘라 냄)를 씀 |
 | 토스 | `frontend/public/toss-logo.png` (600×600). 토스 콘솔의 앱 아이콘은 신혁님이 직접 올려야 함 |
 | Expo 앱 | `mobile/assets/icon.png`, `adaptive-icon.png`, `android-icon-foreground/background/monochrome.png`, `notification-icon.png`, `splash-icon.png`, `favicon.png`. `mobile/app.json` 시작 화면 배경 #04070C |
 | iOS | `ios/WeWantPeace/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` (저장소에 Xcode 프로젝트가 없어서 프로젝트에 추가하는 일이 남음) |
