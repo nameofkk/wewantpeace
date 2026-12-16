@@ -12,7 +12,7 @@ interface Props {
 }
 
 const SITE_URL = "https://www.wewantpeace.live";
-const SITE_DESC = "195개국 분쟁·안보 실시간 모니터링 플랫폼";
+const SITE_DESC = "오늘 세계에서 달라진 일과 그 일을 보도한 곳";
 
 // 링크 미리보기·검색 메타데이터는 영어가 기본 (2026-09-30).
 // 예전엔 ?lang=en 이 없으면 한국어였고, 스레드 답글 링크(?ref=threads)에 lang 이 없어
@@ -22,7 +22,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const isKo = searchParams.lang === "ko";
 
   if (!issue) {
-    const d = isKo ? SITE_DESC : "Real-time monitoring of conflicts across 195 countries";
+    const d = isKo ? SITE_DESC : "What changed in the world today, and who reported it";
     return {
       title: "WeWantPeace",
       description: d,

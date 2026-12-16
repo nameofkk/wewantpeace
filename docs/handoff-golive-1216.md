@@ -50,8 +50,11 @@
    - `design/prototype/pages.html` 1곳: 같은 방식.
    - `frontend/public/v2/app.js`, `frontend/public/v2/pages.html`: 손으로 고치지 말고, 시안 충돌을 푼 뒤 `python3 scripts/sync_v2.py` 를 다시 돌려 새로 만듭니다.
 2. **PR #49(장소 표기, 기준 main)**: 기사 장소를 "도시가 속한 실제 나라"로 붙이는 서버 규칙입니다. 디자인 쪽에서도 "Brussels, Russia" 처럼 기사가 다루는 나라가 붙는 문제를 넘겨 드렸는데(지시 기록 17·20장), #49 가 그 답입니다. 화면은 "작은 곳, 큰 곳" 순서(Kyiv, Ukraine), region 과 place 가 같으면 한 번만(Colombia) 씁니다.
-3. 2장 2번에서 정한 서버 PR 들.
-4. 다 합친 뒤 `cd frontend && npx tsc --noEmit` 과 `npm run build`, `node design/prototype/check/run.js golive` 로 0건 확인.
+3. **문구 PR 두 개와 겹치는 파일**
+   - PR #30(근거 없는 문구 정리, 기준 `claude/redesign-v2`): 내용은 12-16 에 이 브랜치에 더 새 문구로 모두 들어왔습니다(`layout.tsx`, `middleware.ts`, `page.tsx`, `llms.txt`, `manifest.json`, 이슈·나라·지도·긴장도 페이지 설명, 온보딩 "Play Store 1위"). 합치지 말고 닫으면 됩니다. 합치면 같은 줄에서 충돌이 납니다.
+   - PR #19(README·스토어 설명·라이선스, 기준 main): `docs/store-listing.md` 는 이 브랜치 판(새 디자인 기준으로 전부 새로 씀)을 쓰세요. README·README.ko·LICENSE 는 #19 를 따르되, README 의 옛 화면 사진(`docs/images/*.png`, KScore·긴장도 화면)은 새 스토어 그림(`docs/store-assets/2026-12/`)으로 바꾸는 것을 권합니다.
+4. 2장 2번에서 정한 서버 PR 들.
+5. 다 합친 뒤 `cd frontend && npx tsc --noEmit` 과 `npm run build`, `node design/prototype/check/run.js golive` 로 0건 확인.
 
 ## 4. 운영에서 거짓을 보여 주지 않게 막기 (정식 전환 전 필수)
 
@@ -85,7 +88,7 @@
 - 메일·옛 화면 로고 `logo-eye.png`, `logo.png`(이름 그대로, 그림만 새 마크), 옛 머리줄 `LogoIcon` 은 정사각 `logo-mark.png`.
 - 토스 로고, Expo 앱 아이콘·적응형 아이콘·알림 아이콘·시작 화면(`mobile/`), iOS `AppIcon-1024.png`, 안드로이드 TWA 리소스(옛 방식).
 - 스토어 그림: 구글 플레이 아이콘·대표 그림 1024×500·휴대폰 스크린샷 6장, 앱 스토어 아이콘·6.9형 스크린샷 6장.
-- 검색·AI 소개 문구에서 KScore·0~100 점수·Pro+·195개국 정리: `app/layout.tsx`(메타·구조화 데이터·FAQ), `middleware.ts` 검색 로봇용 HTML, `app/page.tsx` 숨김 소개, `public/llms.txt` 두 곳, `manifest.json` 바로가기 이름(지구본·상황판·신문), 스토어 설명(`docs/store-listing.md`, 개인 메일 대신 hello@).
+- 검색·AI 소개 문구에서 KScore·0~100 점수·Pro+·195개국 정리: `app/layout.tsx`(메타·구조화 데이터·FAQ), `middleware.ts` 검색 로봇용 HTML, `app/page.tsx` 숨김 소개, `public/llms.txt` 두 곳, `manifest.json` 바로가기 이름(지구본·상황판·신문), 스토어 설명(`docs/store-listing.md`, 개인 메일 대신 hello@), 이슈·나라 페이지 기본 설명, 옛 지도·긴장도 페이지 제목과 설명("Country ranking", 7일 확인 보도 기준), 온보딩의 "Play Store 뉴스 앱 1위" 줄(ko·en 문구까지 삭제).
 
 **남은 것**
 1. **신혁님이 직접**: Play Console·App Store Connect 에 아이콘·그림·설명 올리기(파일과 칸은 README 에), 토스 콘솔 앱 아이콘.
