@@ -6,6 +6,7 @@ import { Check, MapPin, Bell, Globe, ArrowRight } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t, type Lang } from "@/lib/i18n";
 import Link from "next/link";
+import { V2_HOME } from "@/lib/v2-home";
 
 export default function UpgradeSuccessPage() {
   return (
@@ -30,14 +31,15 @@ function UpgradeSuccessContent() {
     // 새 화면(/v2)에서 연 웹 결제(Dodo)는 캐빈 영수증(#paid)으로 돌려보낸다. 표시는 /v2 가 결제 직전에 남긴다.
     // 결제 결과(status)를 넘기면 /v2 가 서버에 요금제가 켜질 때까지 확인하고 영수증 도장을 찍는다.
     // 이 페이지는 그대로 둔다: 앱·토스 결제와 표시가 없는 옛 화면 결제는 지금처럼 여기서 끝난다.
-    let fromV2 = false;
+    // 첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜지면 옛 화면이 없으니 모든 결제(새 /upgrade 의 앱·토스 결제 포함)가 캐빈(/)으로 간다
+    let fromV2 = V2_HOME;
     try {
       const at = Number(localStorage.getItem("wwp-v2-checkout") || 0);
-      fromV2 = at > 0 && Date.now() - at < 3 * 60 * 60 * 1000;
+      fromV2 = fromV2 || (at > 0 && Date.now() - at < 3 * 60 * 60 * 1000);
     } catch {}
     if (fromV2) {
       const st = searchParams.get("status") || "";
-      window.location.replace(`/v2?pay=${encodeURIComponent(st)}#paid`);
+      window.location.replace(`${V2_HOME ? "/" : "/v2"}?pay=${encodeURIComponent(st)}#paid`);
       return;
     }
     requestAnimationFrame(() => setShow(true));

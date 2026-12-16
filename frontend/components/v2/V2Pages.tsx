@@ -48,6 +48,13 @@ async function feedFor(k: V2PageKey, a: string | undefined, lang: "ko" | "en", s
   return k === "issue" ? issueFeed(a || "", lang, seed) : countryFeed(a || "", lang);
 }
 
+/** 요금제 페이지의 앱·토스 결제와 프로모 코드. 그 페이지에서 누를 때만 불러온다 */
+const PAY: NonNullable<V2PageInput["pay"]> = {
+  app: (source) => import("@/lib/v2/store-buy").then((m) => m.appBuy(source)),
+  toss: (cycle) => import("@/lib/v2/store-buy").then((m) => m.tossBuy(cycle)),
+  promo: (code) => import("@/lib/v2/store-buy").then((m) => m.redeemPromo(code)),
+};
+
 function loadScript(src: string): Promise<void> {
   return new Promise((ok, bad) => {
     const el = document.createElement("script");
@@ -90,6 +97,7 @@ export function V2Pages({
       track: (name, props) => void trackEvent(name, props),
       feed,
       get: authGet,
+      pay: k === "upgrade" ? PAY : undefined,
     });
     window.WWP_API = WWP_API;
     const fonts = () => {
@@ -128,6 +136,12 @@ export function V2Pages({
       <div ref={root} id="wwpPages" />
     </>
   );
+}
+
+/** layout 이 맡은 주소 중 그 주소 하나만 새 디자인으로, 아래 주소는 원래 페이지로 (/upgrade 는 새 디자인, /upgrade/success 는 결제 복귀 처리) */
+export function V2PageAt({ path, k, children }: { path: string; k: V2PageKey; children: React.ReactNode }) {
+  const at = (usePathname() || "/").replace(/\/+$/, "") || "/";
+  return at === path ? <V2Pages k={k} /> : <>{children}</>;
 }
 
 /** 한 layout 이 여러 주소를 맡을 때(/brief, /brief/confirm, /brief/unsubscribe) 주소로 페이지를 고른다 */

@@ -749,25 +749,45 @@ const country=a=>{const cc=(a||'UA').toUpperCase();const nm=NM[cc]||(SITE?ccN(cc
 const PRICE={pro:{m:6.99,y:62.99,l:149.99},pass:5.99};
 const PERK={free:['Follow 2 places, each a country or a city with a radius','Up to 5 alerts a day','7 days of history','1 safety check-in contact','Sources and corrections on every story'],pro:['Follow 10 places, with trip dates','Up to 50 alerts a day, or a daily or weekly summary','Critical events arrive even past the daily limit','30 days of history, and links to share a moment','Import trips from 3 calendars','5 safety check-in contacts','The daily email edition']};
 const CYC={m:'a month',y:'a year',l:'once'};
-const upgrade=()=>{if(ST.data==='loading')return skel('WWP plans','PLAN/ALL/…');
- const c=UI.cyc||'m',app=ST.store!=='web',where=app?STORE[ST.store]:'Settings',eu=ST.region==='eea'&&!app,lock=eu&&!UI.eu?' disabled aria-describedby="euh"':'';
- const P=PRICE.pro[c],pEnd=d8(NOW+30*DAY),onPro=ST.plan==='pro'||ST.plan==='trial';
+/* the live site (/upgrade): the plan, the trial and where the visitor is come from the account (WWP_API.session, the cabin's bridge).
+   Web checkout, the 7 free days, the travel pass and restore go through the same bridge as the cabin's plans; inside the app the purchase goes
+   through Google Play or the App Store, and in Toss through a form post, as the old page did (WWP_PAGE.pay, frontend/lib/v2/store-buy.ts).
+   The app sells the monthly plan only, as before, so the app shows no billing switch. The sample note about where the visit came from never shows */
+const planOf=d=>!d||!d.user||d.needsProfile?'out':d.tier==='business'?'business':d.pass?'pass':d.status==='trial'?'trial':d.plan?'pro':'free',
+ storeOf=pf=>/^android/.test(pf||'')?'play':/^ios/.test(pf||'')?'apple':'web';
+const upSet=r=>{const d=r&&r.ok?r.data:null,pf=d&&d.platform||'web';UI.up=r&&r.ok?{d}:{err:1};UI.src='';
+ ST.plan=planOf(d);ST.store=storeOf(pf);UI.toss=pf==='toss';UI.trialUsed=!!(d&&d.trialEnd);UI.trialEnd=d&&d.trialEnd||null;UI.ends=d&&d.ends||null;UI.storeOwned=ST.store==='web'&&!!d&&d.store==='google'},
+ upLive=()=>{if(UI.up)return true;if(!UI.upGo){UI.upGo=1;const A=window.WWP_API;(A&&A.session?A.session():Promise.resolve(null)).then(r=>{upSet(r);redraw()},()=>{upSet(null);redraw()})}return false},
+ upDays=()=>SITE&&UI.trialEnd?Math.max(1,Math.ceil((dt(UI.trialEnd)-Date.now())/DAY)):5,
+ upDone=(r,cancel)=>{UI.paying=null;if(r&&r.ok){const go=r.go||r.data&&r.data.go;if(go){location.href=go;return}redraw();return}
+  if(r&&(r.auth||r.code==='auth'||r.code==='profile')){location.href='/v2#'+(r.code==='profile'?'signup':'login');return}
+  if(!(r&&r.cancelled))UI.fail=true;redraw()},
+ upBuy=k=>{if(UI.paying)return;const A=window.WWP_API||{},P=SITE.pay||{},c=ST.store!=='web'?'m':UI.cyc||'m',src=new URLSearchParams(location.search).get('source')||undefined;UI.paying=k;UI.fail=false;redraw();
+  const p=ST.store!=='web'?P.app&&P.app(src):UI.toss?P.toss&&P.toss(c):k==='pass'?A.buyPass&&A.buyPass('upgrade'):A.checkout&&A.checkout('pro',c,'upgrade');
+  Promise.resolve(p).then(r=>upDone(r||{ok:false}),()=>upDone({ok:false}))},
+ upTrial=()=>{const A=window.WWP_API||{};if(UI.paying||!A.startTrial)return;UI.paying='trial';UI.fail=false;redraw();
+  A.startTrial('upgrade').then(r=>{if(r&&r.ok&&r.data){UI.paying=null;toast('Pro is on for 7 days. No card needed.');UI.up=null;UI.upGo=0;redraw();return}if(r&&r.ok){UI.paying=null;UI.trialUsed=true;redraw();return}upDone(r)},()=>upDone({ok:false}))},
+ upRestore=()=>{const A=window.WWP_API||{};if(!A.restore)return;A.restore().then(r=>{if(!r||!r.ok){toast('Couldn’t save just now. Try again in a minute.');return}upSet(r);toast(ST.plan==='free'?'No purchases found for this account':'Purchases restored');redraw()},()=>toast('Couldn’t save just now. Try again in a minute.'))},
+ upPromo=code=>{if(!code){toast('Enter a code first');return}const P=SITE.pay||{};if(!P.promo)return;P.promo(code).then(r=>{if(r&&r.ok){location.reload();return}if(r&&r.auth){location.href='/v2#login';return}toast(r&&r.msg||'That code has expired')},()=>toast('Couldn’t save just now. Try again in a minute.'))};
+const upgrade=()=>{if(SITE&&!upLive())return skel('WWP plans','PLAN/ALL/…');if(SITE&&UI.up.err)return sheet({nar:true,book:'WWP plans',code:'PLAN/ALL/FIN',err:false,body:`<h1 id="h1">Couldn't load your plan</h1><p class="lede">Try again in a minute.</p><div class="acts"><button class="b s" data-retry>Try again</button></div>`});if(ST.data==='loading')return skel('WWP plans','PLAN/ALL/…');
+ const c=SITE&&ST.store!=='web'?'m':UI.cyc||'m',app=ST.store!=='web',where=app?STORE[ST.store]:'Settings',eu=ST.region==='eea'&&!app,lock=eu&&!UI.eu?' disabled aria-describedby="euh"':'';
+ const P=PRICE.pro[c],pEnd=SITE&&UI.ends?d8(UI.ends):d8(NOW+30*DAY),onPro=ST.plan==='pro'||ST.plan==='trial';
  const btn=k=>{if(!signed())return`<a class="b ${k==='pro'?'s':''}" href="/v2#signup">Create an account first</a>`;
   if(k==='free')return ST.plan==='free'?`<button class="b" disabled>Your plan</button>`:`<span class="note">${ST.plan==='pass'?'You go back to Free when the pass ends.':isBiz()?'Business includes everything in Pro.':'Your plan drops to Free if you cancel.'}</span>`;
   if(onPro||isBiz())return`<button class="b" disabled>${isBiz()?'Included in Business':'Your plan'}</button>`;
   if(UI.paying==='pro')return`<button class="b s" disabled>Opening ${app?STORE[ST.store]:'checkout'}</button>`;
   /* the 7 free days take no card, so they are not a payment and need no EU tick */
-  if(ST.plan==='free'&&c!=='l')return`<button class="b s" data-trial>Try Pro free for 7 days</button>`;
+  if(ST.plan==='free'&&c!=='l'&&!UI.trialUsed)return`<button class="b s" data-trial${UI.paying==='trial'?' disabled':''}>Try Pro free for 7 days</button>`;
   return`<button class="b s" data-buy="pro"${lock}>Get Pro</button>`};
- const disc=c==='l'?`Pro for life: one payment of <b class="num">${fmtUSD(P)}</b>. No renewal and nothing more to pay.`:`Pro, <b class="num">${fmtUSD(P)}</b> ${CYC[c]}. ${ST.plan==='free'?'You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan. ':''}Renews automatically until you cancel. Cancel any time in ${where}; you keep Pro until the end of the period you paid for.`;
- const pass=app?'':`<div class="box in" style="margin-top:14px"><div class="acts" style="justify-content:space-between;align-items:center"><div style="flex:1 1 300px"><h3 style="margin:0 0 4px">Travel pass, <span class="num">${fmtUSD(PRICE.pass)}</span> once</h3><p class="note" style="margin:0">Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.</p></div>${!signed()?`<a class="b" href="/v2#signup">Create an account first</a>`:ST.plan==='pass'?`<span class="note">Your pass runs until <span class="num">${pEnd}</span>.</span>`:onPro||isBiz()?`<span class="note">You already have Pro.</span>`:UI.paying==='pass'?`<button class="b" disabled>Opening checkout</button>`:`<button class="b" data-buy="pass"${lock}>Buy a travel pass</button>`}</div></div>`;
+ const disc=c==='l'?`Pro for life: one payment of <b class="num">${fmtUSD(P)}</b>. No renewal and nothing more to pay.`:`Pro, <b class="num">${fmtUSD(P)}</b> ${CYC[c]}. ${ST.plan==='free'&&!UI.trialUsed?'You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan. ':''}Renews automatically until you cancel. Cancel any time in ${where}; you keep Pro until the end of the period you paid for.`;
+ const pass=app||UI.toss?'':`<div class="box in" style="margin-top:14px"><div class="acts" style="justify-content:space-between;align-items:center"><div style="flex:1 1 300px"><h3 style="margin:0 0 4px">Travel pass, <span class="num">${fmtUSD(PRICE.pass)}</span> once</h3><p class="note" style="margin:0">Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.</p></div>${!signed()?`<a class="b" href="/v2#signup">Create an account first</a>`:ST.plan==='pass'?`<span class="note">Your pass runs until <span class="num">${pEnd}</span>.</span>`:onPro||isBiz()?`<span class="note">You already have Pro.</span>`:UI.paying==='pass'?`<button class="b" disabled>Opening checkout</button>`:`<button class="b" data-buy="pass"${lock}>Buy a travel pass</button>`}</div></div>`;
  const bizRow=app?'':`<p class="note" style="margin-top:12px">For a team, the Business plan adds industry impact, team alerts, Slack and Teams, CSV export and an API, from <span class="num">$49</span> a month for 3 people. <a class="tl nw" href="#business/plans">See Business</a></p>`;
  const body=`<div class="pl">Plans</div><h1 id="h1">Choose a plan</h1>
  ${UI.src!==''?`<p class="note">You came here from: adding a third place. <button class="tl" data-src>Hide</button></p>`:''}
- ${ST.plan==='trial'?`<div class="box in" style="margin:8px 0"><b>Pro trial: 5 days left.</b> After <span class="num">${d8(NOW+5*DAY)}</span> you go back to Free unless you choose a plan. Nothing is charged.</div>`:''}
+ ${ST.plan==='trial'?`<div class="box in" style="margin:8px 0"><b>Pro trial: ${upDays()} day${upDays()===1?'':'s'} left.</b> After <span class="num">${SITE&&UI.trialEnd?d8(UI.trialEnd):d8(NOW+5*DAY)}</span> you go back to Free unless you choose a plan. Nothing is charged.</div>`:''}
  ${ST.plan==='pass'?`<div class="box in" style="margin:8px 0"><b>Travel pass until <span class="num">${pEnd}</span>.</b> Then you go back to Free. Nothing renews.</div>`:''}
  ${UI.fail?`<div class="strip" role="alert"><span>Payment didn't go through. Nothing was charged.</span><button class="b sm" data-fail>Try again</button></div>`:''}
- <div class="acts" style="justify-content:space-between;margin-top:10px"><div class="seg" role="group" aria-label="Billing">${[['m','Monthly'],['y','Yearly'],['l','Lifetime']].map(([k,t])=>`<button data-cyc="${k}" aria-pressed="${c===k}">${t}</button>`).join('')}</div><span class="note">${c==='y'?'Yearly saves about 25%.':c==='l'?'Pay once, keep it.':'Prices in US dollars, tax added where it applies.'}</span></div>
+ ${SITE&&app?'':`<div class="acts" style="justify-content:space-between;margin-top:10px"><div class="seg" role="group" aria-label="Billing">${[['m','Monthly'],['y','Yearly'],['l','Lifetime']].map(([k,t])=>`<button data-cyc="${k}" aria-pressed="${c===k}">${t}</button>`).join('')}</div><span class="note">${c==='y'?'Yearly saves about 25%.':c==='l'?'Pay once, keep it.':'Prices in US dollars, tax added where it applies.'}</span></div>`}
  ${eu&&signed()?`<label class="euck"><input type="checkbox" data-eu${UI.eu?' checked':''}><span>Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.</span></label><p class="note" id="euh">${UI.eu?'Thanks. You can continue.':'Tick the box to continue. This is required in the EU, UK and Switzerland.'}</p>`:''}
  <div class="pgrid">${['free','pro'].map(k=>`<div class="pc${(k==='free'&&ST.plan==='free')||(k==='pro'&&onPro)?' cur':''}"><h3>${k==='free'?'Free':'Pro'}</h3><div class="pr num">${k==='free'?'$0':fmtUSD(P)} <small>${k==='free'?'':CYC[c]}</small></div><ul>${PERK[k].map(x=>`<li>${x}</li>`).join('')}</ul>${btn(k)}</div>`).join('')}</div>
  <p class="disc">${disc}</p>
@@ -1066,12 +1086,12 @@ document.addEventListener('click',e=>{const q=s=>{const x=e.target.closest(s);re
  if((b=q('[data-share]'))){if(SITE){shareLive();return}toast('Link copied: wewantpeace.live/issues/… with ?ref=share');return}
  if((b=q('[data-help]'))){UI.help=b.dataset.help;redraw();return}
  if((b=q('[data-cyc]'))){UI.cyc=b.dataset.cyc;redraw();return}
- if((b=q('[data-buy]'))){const k=b.dataset.buy;UI.paying=k;BOUGHT={k,c:UI.cyc||'m'};redraw();setTimeout(()=>{if(UI.fail){UI.paying=null;redraw();return}ST.plan=k==='pass'?'pass':'pro';save();location.hash='upgrade-done'},900);return}
- if((b=q('[data-trial]'))){ST.plan='trial';save();toast('Pro is on for 7 days. No card needed.');redraw();return}
+ if((b=q('[data-buy]'))){const k=b.dataset.buy;if(SITE){upBuy(k);return}UI.paying=k;BOUGHT={k,c:UI.cyc||'m'};redraw();setTimeout(()=>{if(UI.fail){UI.paying=null;redraw();return}ST.plan=k==='pass'?'pass':'pro';save();location.hash='upgrade-done'},900);return}
+ if((b=q('[data-trial]'))){if(SITE){upTrial();return}ST.plan='trial';save();toast('Pro is on for 7 days. No card needed.');redraw();return}
  if((b=q('[data-sel]'))&&!q('button,a,summary,input')){if(b.dataset.sel!=='free'){UI.sel=b.dataset.sel;redraw()}return}
  if((b=q('[data-fail]'))){UI.fail=false;redraw();return}
  if((b=q('[data-src]'))){UI.src='';redraw();return}
- if((b=q('[data-restore]'))){toast(ST.plan==='free'?'No purchases found for this account':'Purchases restored');return}
+ if((b=q('[data-restore]'))){if(SITE){upRestore();return}toast(ST.plan==='free'?'No purchases found for this account':'Purchases restored');return}
  if((b=q('[data-cancel]'))){UI.cancelled=true;toast('Plan cancelled. You keep it until the end of the period.');redraw();return}
  if((b=q('[data-keep]'))){UI.cancelled=false;toast('Your plan continues');redraw();return}
  if((b=q('[data-del]'))){const v=b.dataset.del;UI.del=v==='0'?0:+v;redraw();return}
@@ -1099,7 +1119,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
  if(SITE&&['report','source','sub'].includes(k)){helpLive(k,f,fd);return}
  if(k==='report'){UI.help='sent';redraw()}else if(k==='source'){UI.help='srcsent';redraw()}
  else if(k==='sub'){const em=String(fd.get('em')||'').trim();UI.subEm=em;UI.subOk=!!fd.get('ok');UI.subBad=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);UI.subNo=!UI.subOk;UI.subErr=false;if(UI.subBad||UI.subNo){redraw();const x=$(UI.subBad?'[data-form="sub"] [name="em"]':'[data-form="sub"] [name="ok"]');if(x)x.focus();return}if(ST.data==='error'){UI.subErr=true;redraw();return}UI.sub='sent';redraw()}
- else if(k==='promo'){toast(String(fd.get('code')||'').trim()?'That code has expired':'Enter a code first')}
+ else if(k==='promo'){if(SITE){upPromo(String(fd.get('code')||'').trim());return}toast(String(fd.get('code')||'').trim()?'That code has expired':'Enter a code first')}
  else if(k==='nick'){toast('Nickname saved')}
  else if(k==='fb'){UI.fb='sent';redraw()}
  else if(k==='del'){UI.del='done';redraw()}
@@ -1358,10 +1378,10 @@ if(SITE){const set=v=>{UI.bk=v;redraw()},bad=()=>set({bad:1}),q=p=>TOK?apiGet(p+
  else if(cur==='unsub')q('/newsletter/unsubscribe?token=').then(d=>{if(d.already_unsubscribed)UI.off='1';set({email:d.masked_email})},bad);
  else if(cur==='archive')apiGet('/newsletter/archive').then(d=>set({list:(d||[]).map(x=>({t:x.subject,u:SITE.api+'/newsletter/archive/'+x.id,d:d8(Date.parse(x.created_at))}))}),()=>{ST.data='error';bad()})}
 /* the live site: the account and its unread alerts come from the server (frontend/lib/v2/bridge.ts), the same as in the cabin */
-if(SITE&&window.WWP_API){const A=window.WWP_API,PL={pro:'pro',plus:'pro',pass:'pass',business:'business'};A.session().then(r=>{if(!r||!r.ok)return;const s=r.data,pf=s.platform||'';
- ST.plan=!s.user||s.needsProfile?'out':s.status==='trial'?'trial':PL[s.plan]||'free';fol=(s.follows||[]).slice();ST.store=/^android/.test(pf)?'play':/^ios/.test(pf)?'apple':'web';
+if(SITE&&window.WWP_API){const A=window.WWP_API;A.session().then(r=>{if(!r||!r.ok)return;const s=r.data;
+ ST.plan=planOf(s);fol=(s.follows||[]).slice();ST.store=storeOf(s.platform);
  if(['terms','privacy','refund','deletion','notfound','error','brief','brief-ok','brief-off','unsub','archive'].includes(cur))drawNav();else redraw();
- if(signed()&&A.alerts)A.alerts().then(x=>{if(!x||!x.ok)return;NT.length=0;x.data.forEach(n=>NT.push({k:'g',id:n.id,h:n.title,t:n.created_at,r:n.is_read?1:0}));drawNav()}).catch(()=>{})}).catch(()=>{})}
+ const ibx=A.inbox||A.alerts;if(signed()&&ibx)ibx().then(x=>{if(!x||!x.ok)return;NT.length=0;x.data.forEach(n=>NT.push({k:'g',id:n.id,h:n.title,t:n.created_at,r:n.is_read?1:0}));drawNav()}).catch(()=>{})}).catch(()=>{})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&LAMP.cw!=null&&!e.defaultPrevented)lampReset()});
 if(!SITE&&!navigator.webdriver)setTimeout(()=>{if(!LAMP.auto){LAMP.auto=1;arrive()}},5000);
 /* test hook: a line of text cut by a leaf edge, or a leaf taller than the window */
