@@ -216,7 +216,7 @@ body.home #accBtn{display:none}
 .top .pbi.zz .sg b{animation:pbiZ 480ms linear var(--zd,0ms) 1}
 .top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:pbiZG 480ms linear var(--zd,0ms) 1}
 .top .cw{position:absolute;top:calc(100% + 6px);right:max(4vw,16px,env(safe-area-inset-right,0px));z-index:21;width:min(440px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:5px;border-radius:6px;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,var(--grain) 0 0/90px 90px,linear-gradient(158deg,#30363e 0%,#1f2329 44%,#14171b 100%);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' preserveAspectRatio='none'%3E%3Ccircle cx='1.9' cy='37.3' r='0.41' fill='%23a89e89' fill-opacity='0.37'/%3E%3Ccircle cx='32.3' cy='37.6' r='0.30' fill='%238f8676' fill-opacity='0.44'/%3E%3Ccircle cx='6.8' cy='38.2' r='0.26' fill='%238f8676' fill-opacity='0.38'/%3E%3Ccircle cx='108.4' cy='38.9' r='0.22' fill='%23a89e89' fill-opacity='0.33'/%3E%3Ccircle cx='9.5' cy='38.4' r='0.29' fill='%23a89e89' fill-opacity='0.44'/%3E%3Ccircle cx='9.3' cy='38.5' r='0.30' fill='%23bdb39e' fill-opacity='0.53'/%3E%3Ccircle cx='8.1' cy='38.8' r='0.28' fill='%23a89e89' fill-opacity='0.56'/%3E%3Ccircle cx='54.0' cy='38.4' r='0.24' fill='%238f8676' fill-opacity='0.48'/%3E%3Ccircle cx='111.5' cy='38.5' r='0.34' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='10.1' cy='37.0' r='0.25' fill='%238f8676' fill-opacity='0.56'/%3E%3Ccircle cx='22.0' cy='38.4' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='5.6' cy='37.7' r='0.39' fill='%23a89e89' fill-opacity='0.34'/%3E%3Ccircle cx='58.0' cy='37.7' r='0.23' fill='%23a89e89' fill-opacity='0.39'/%3E%3Ccircle cx='109.0' cy='37.5' r='0.29' fill='%23bdb39e' fill-opacity='0.39'/%3E%3Ccircle cx='2.0' cy='38.6' r='0.36' fill='%238f8676' fill-opacity='0.49'/%3E%3Ccircle cx='6.4' cy='37.7' r='0.32' fill='%238f8676' fill-opacity='0.50'/%3E%3Ccircle cx='93.6' cy='38.0' r='0.29' fill='%238f8676' fill-opacity='0.33'/%3E%3Ccircle cx='6.4' cy='38.6' r='0.40' fill='%23bdb39e' fill-opacity='0.32'/%3E%3Ccircle cx='7.5' cy='37.4' r='0.26' fill='%23a89e89' fill-opacity='0.40'/%3E%3Ccircle cx='114.9' cy='37.8' r='0.29' fill='%23bdb39e' fill-opacity='0.55'/%3E%3Ccircle cx='117.7' cy='37.6' r='0.41' fill='%23bdb39e' fill-opacity='0.52'/%3E%3Ccircle cx='9.8' cy='38.0' r='0.35' fill='%238f8676' fill-opacity='0.58'/%3E%3Ccircle cx='3.3' cy='3.2' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='3.0' cy='2.8' r='0.26' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.7' cy='2.0' r='0.23' fill='%23a89e89' fill-opacity='.4'/%3E%3Ccircle cx='2.3' cy='2.8' r='0.24' fill='%23a89e89' fill-opacity='.4'/%3E%3Cpath d='M3 38.4c2.4-.6 4 .4 6.4-.2' fill='none' stroke='%23bdb39e' stroke-opacity='.28' stroke-width='.3'/%3E%3C/svg%3E") 0 100%/100% auto no-repeat,var(--grain) 0 0/90px 90px,linear-gradient(158deg,#30363e 0%,#1f2329 44%,#14171b 100%);
  box-shadow:inset 1px 1px 0 rgba(255,255,255,.15),inset -1px -1px 0 rgba(0,0,0,.7),0 0 0 1px #06080a,2px 4px 6px rgba(0,0,0,.5),6px 14px 28px rgba(0,0,0,.45);transform-origin:100% 0;animation:cwIn .22s cubic-bezier(.2,.7,.3,1)}
 .top .cw[hidden]{display:none}
 @keyframes cwIn{from{opacity:0;transform:translateY(-6px) scaleY(.92)}to{opacity:1;transform:none}}
@@ -226,10 +226,28 @@ body.home #accBtn{display:none}
 .top .cw .cw1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font:700 12px/1.25 'B612 Mono',var(--num);letter-spacing:.06em;color:#ffb83a;text-shadow:0 0 6px rgba(255,150,30,.35)}
 .top .cw .cw1 .cwt{padding:1px 5px;border:1px solid rgba(255,184,58,.7);border-radius:2px}
 .top .cw .cw3 .cwz{margin-left:auto;white-space:nowrap;color:#e9ddc3;font-weight:700}
+/* an alert already read: the legend is printed, not lit */
+.top .cw .cwg.rd .cw1{color:#d2b071;text-shadow:none}.top .cw .cwg.rd .cw1 .cwt{border-color:rgba(210,176,113,.55)}
+.top .cw .cw3 .cwrd{white-space:nowrap;color:#c3b597}
+/* the list: one glass display holding a page of messages, as an EICAS page (owner 12-16: 3 to 5 alerts a page, not one each).
+   Each message is a press target that opens its story; a hairline in the glass parts them */
+.top .cw .cwg.cwl{padding:2px 0}
+.top .cw .cwi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 10px 9px 12px;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top .cw .cwi+.cwi{box-shadow:inset 0 1px 0 #000,inset 0 2px 0 rgba(255,255,255,.045)}
+.top .cw .cwi:hover{background-color:rgba(255,236,200,.035)}
+.top .cw .cwi:active{background-color:rgba(255,236,200,.065)}
+.top .cw .cwi:focus-visible{outline:2px solid #e9b44c;outline-offset:-3px}
+.top .cw .cwi>svg{width:14px;height:14px;color:#ffd27a}.top .cw .cwi.rd>svg{color:#a99c80}
+.top .cw .cwi.rd .cw1{color:#d2b071;text-shadow:none}.top .cw .cwi.rd .cw1 .cwt{border-color:rgba(210,176,113,.55)}
+.top .cw .cwi .cw2{margin-top:5px}
+/* the legend box carries the state: VERIFIED solid, FAST (not yet verified) dashed */
+.top .cw .cwi .cwt.fa{border-style:dashed}
+/* a page key with nowhere to go sits unlit, not see-through */
+.top .cw .cwk.cwa[disabled]{opacity:1;color:rgba(238,241,244,.26);background:linear-gradient(#30353c,#25292e 60%,#212429);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 1px #07090b,0 1px 1px rgba(0,0,0,.5)}
 .top .cw .cw2{margin:6px 0 0;font:400 15px/1.35 'B612',var(--ui);color:#f6e8c8;overflow-wrap:anywhere}
 .top .cw .cw3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:3px 0 0;font:400 13px/1.3 'B612',var(--ui);color:#c3b597}
 @keyframes cwB{0%,100%{opacity:.18}14%,52%{opacity:1}70%{opacity:.28}}
-.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm{animation:cwB 340ms linear var(--fd,0ms) 7}
+.top .cw .cwi.fl .cw1 .cwt,.top .cw .cwi.fl .cw1 .cwm{animation:cwB 340ms linear var(--fd,0ms) 7}
 .top .cw .cwr{display:flex;align-items:center;gap:6px}.cw .cwr .cws{flex:1}
 .top .cw .cwq{min-width:40px;text-align:center;font:700 13px/1 'B612 Mono',var(--num);color:#e2d7bf}
 .top .cw .cwk{display:flex;align-items:center;justify-content:center;min-width:80px;min-height:40px;padding:0 12px;border:0;border-radius:3px;font:700 12px/1 'B612',var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef1f4;cursor:pointer;
@@ -244,7 +262,7 @@ body.home #accBtn{display:none}
 .top a.pbi[hidden],body.home .top a.pbi,body.v-access .top a.pbi{display:none}
 .top .cw{right:max(20px,env(safe-area-inset-right,0px))}
 body.home .top .cw,body.v-access .top .cw{display:none}
-@media (prefers-reduced-motion:reduce){.top .pbi .sg b,.top .pbi .sg::before,.top a.pbi::after,.top .pbi .lens::before{transition:none!important}.top .pbi.fl .lg b,.top .pbi.fl .lg::before,.top a.pbi.fl::after,.top .cw.fl .cw1 .cwt,.top .cw.fl .cw1 .cwm,.top .cw,.top .pbi.zz .sg b,.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.top .pbi .sg b,.top .pbi .sg::before,.top a.pbi::after,.top .pbi .lens::before{transition:none!important}.top .pbi.fl .lg b,.top .pbi.fl .lg::before,.top a.pbi.fl::after,.top .cw .cwi.fl .cw1 .cwt,.top .cw .cwi.fl .cw1 .cwm,.top .cw,.top .pbi.zz .sg b,.top .pbi.zz .sg::before,.top a.pbi.zz::after{animation:none!important}}
 .acc:focus-visible{outline:2px solid #e9b44c;outline-offset:2px}
 
 /* cabin menu: a strip of hardware keys; the current key sits pressed in, its lamp lit */
@@ -479,6 +497,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .slip b{color:#1b170f;font-weight:600}
 .slip .sn{display:flex;flex-wrap:wrap;gap:2px 10px;flex:1 1 auto;min-width:0}
 .slip .sn span{white-space:nowrap}
+/* the heading is two pieces ("Since you were last here," and the day and time) so a narrow phone moves the second piece down whole; it ran 3px past the right edge at 390px as one piece (#159) */
+.slip .sn>span:first-child{margin-right:-6px}
 .slip button{margin-left:auto;font:500 12.5px var(--ui);color:#f8f3e6;background:linear-gradient(180deg,#3b3f47,#24272d);border:1px solid #1a1c20;border-radius:3px;padding:5px 10px;min-height:32px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 1px rgba(0,0,0,.25)}
 .slip button:hover{background:linear-gradient(180deg,#464b54,#2b2e35)}
 .slip button:focus-visible{outline:2px solid #d79a2a;outline-offset:2px}
@@ -1637,6 +1657,21 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
  .c-side .nphf{aspect-ratio:16/9}
  .paper.npm .c-side .nphf{height:min(var(--npfh),56.25cqw)}
 }
+/* a short phone (SE, small Androids): the nameplate, folio and index shrink so the lead's kicker, headline and deck still open page 1; otherwise the front page
+   is only the masthead and the paper under it is bare (12-16, found while shooting the store screens at 390x694) */
+@media(max-width:600px) and (max-height:760px){
+ .paper{padding-top:10px}
+ .nhead{gap:6px;padding-bottom:6px}
+ .nname{font-size:clamp(32px,10.2vw,42px)}
+ .near.r{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 10px;padding:4px 8px}
+ .near.r p+p{padding-left:10px;border-left:1px solid var(--nh)}
+ .near.r b{font-size:16px}
+ .nfolio{padding:3px 2px 4px;font-size:12.5px;line-height:1.3}
+ .nidx{gap:5px 12px;padding:5px 0;font-size:12.5px}
+ .nidx .pq{height:28px;font-size:13px}
+ .c-lead h2{font-size:clamp(26px,7.4vw,31px)}
+ .ndeck{font-size:16px;line-height:1.35}
+}
 
 /* onboarding: a few notes that point at the real controls, never a modal */
 #coach{position:fixed;left:0;top:0;z-index:10;width:min(360px,calc(100vw - 24px));padding:16px 18px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(4,7,12,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity var(--t),transform var(--t),visibility 0s .28s}
@@ -1722,7 +1757,13 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
    the update, the lock-screen notice drops in, the laptop's notice slides in from the right */
 .tkw{position:relative}
 .tkf{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;overflow:hidden;visibility:hidden;pointer-events:none}
-.tkf>span{display:inline-flex;align-items:center;gap:14px;padding-left:6px}
+/* the line keeps its full width and scrolls: the page-wide min-width:0 let the flex row squeeze its parts until "New report", the time and
+   the place were drawn over each other on a phone (#159). Same order, size and spacing as the strip's regular messages, so the sign does not
+   change its letters when the interrupt ends */
+.tkf>span{display:inline-flex;flex:none;align-items:center;gap:12px;padding-left:12px}
+.tkf>span>*{flex:none}
+.board.hw .tkf>span{font:700 20px/1 Doto,var(--num)}
+.board.hw .tkf b{margin-right:8px}
 .tkr.int .tk{visibility:hidden}
 .tkr.int .tkf{visibility:visible}
 .tkr.int .tkf>span{animation:tkfB .5s steps(1,end) 0s 3,tkfS var(--tkd,.01s) linear 1.7s forwards}
@@ -2288,6 +2329,17 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .ibtk path{fill:none;stroke:#4a4c52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88;stroke-dasharray:60;stroke-dashoffset:0}
 .ibtk.draw path{animation:ibTk .42s cubic-bezier(.5,0,.3,1) both}
 @keyframes ibTk{from{stroke-dashoffset:60}}
+/* weekly report lines: the date range under the header, the section label, the AI summary and its note, the end line */
+.iblh .ibwk{flex-basis:100%}
+.ibsec{margin:2px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibm .ibsp{font-size:15px;line-height:1.55}
+.ibuv{padding:0 5px;border:1.4px dashed currentColor}
+/* a story's last line: its outlet count on the left, the printed key on the right (wraps under it when the strip is narrow) */
+.ibact.ibfoot{justify-content:space-between;margin-top:0}
+/* the slips printed instead of a report (signed out, another plan, no connection) set their lines like a report block */
+.ibempty .ibpl{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ibempty .ibhl{margin:0 0 6px;font-weight:700;line-height:1.35}.ibempty .ibbd{margin:0}
+.ibnt{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#4a4436}
+.ibeot{margin:14px 0 2px;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .ibempty{padding:22px 0 6px}
 .ibempty .ibhl{font-size:17px}
 .ibS{display:none}
@@ -2301,7 +2353,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibhd{padding:8px 10px 0}.ibtop{padding:0 2px 0 8px;gap:8px;min-height:36px}.ibkey{height:34px}.ibkey.ibsq{width:38px}.ibhd .x{width:34px;height:34px}.ibplate{padding:5px 12px 6px;gap:8px}.ibplate span{display:none}
  .ibkeys{padding:6px 2px 8px 8px;gap:8px}.ibpgr .num{min-width:84px}.ibkey{padding:0 11px}
  .ibslot{margin:0 12px}.ibfd{margin-left:8px;margin-right:8px;padding:0 6px 20px}
- .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibbd{font-size:13px;line-height:1.45}
+ .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibsp{font-size:14px;line-height:1.5}.ibeot{margin-top:10px}.ibm .ibbd{font-size:13px;line-height:1.45}
  .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}

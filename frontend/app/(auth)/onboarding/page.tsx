@@ -655,8 +655,6 @@ export default function OnboardingPage() {
                   <span className="ob-cta-shimmer" />{t(lang, "ob_hero_cta")} →
                 </button>
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_rank")}</span>
-                  <span className="w-[3px] h-[3px] rounded-full bg-border" />
                   <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_free")}</span>
                   <span className="w-[3px] h-[3px] rounded-full bg-border" />
                   <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_nologin")}</span>
@@ -1014,8 +1012,6 @@ export default function OnboardingPage() {
             {/* 히어로 풋터 */}
             {step === 0 && (
               <div className="flex items-center justify-center gap-2 mt-2">
-                <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_rank")}</span>
-                <span className="w-[3px] h-[3px] rounded-full bg-border" />
                 <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_free")}</span>
                 <span className="w-[3px] h-[3px] rounded-full bg-border" />
                 <span className="text-[10px] font-medium text-muted-foreground/50">{t(lang, "ob_hero_footer_nologin")}</span>

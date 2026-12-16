@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAppStore } from "@/lib/store";
 
-// logo-eye.png: 585×255px (눈만 크롭, 투명 배경)
-const RATIO = 585 / 255; // ≈ 2.294
+// logo-mark.png: 510×510 정사각 줄 마크 (2026-12-16 새 로고). logo-eye.png 는 메일이 쓰는 넓은 판이라 그대로 둠
+const RATIO = 1;
 
 export function LogoIcon({ height = 32, hideText = false }: { height?: number; hideText?: boolean }) {
   const [tapped, setTapped] = useState(false);
@@ -53,7 +53,7 @@ export function LogoIcon({ height = 32, hideText = false }: { height?: number; h
         <span className="logo-radar logo-radar--1" />
         <span className="logo-radar logo-radar--2" />
         <Image
-          src="/logo-eye.png"
+          src="/logo-mark.png"
           alt="WeWantPeace"
           fill
           sizes={`${width}px`}

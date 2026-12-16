@@ -489,6 +489,18 @@ async function alertFeedback(id: number, useful: boolean): Promise<V2Result> {
   return r.ok ? ok(null) : r;
 }
 
+/* ── 주간 리포트 (콘솔 옆 업링크 프린터가 찍음, 서버의 pro_plus = 화면의 Business) ── */
+type V2WeeklyIssue = { cluster_id: string; title: string; kscore: number; impact_score: number; country_codes: string[]; topic: string };
+type V2Weekly = { week_start: string; week_end: string; home_country: string; top_issues: V2WeeklyIssue[]; tension_summary: Record<string, unknown>; total_events: number; highlight: string; generated_at: string };
+/** 지난 7일(부른 순간까지) 주간 리포트. 화면은 highlight 가 긴장도 점수가 든 대체 문장이면 찍지 않음 */
+async function weeklyReport(): Promise<V2Result<V2Weekly>> {
+  return call<V2Weekly>("/impact/weekly-report", { auth: true });
+}
+/** 이번 주 PDF 가 실제로 있는지 (서버가 HEAD 로 확인한 뒤 available) */
+async function weeklyPdf(): Promise<V2Result<{ url: string | null; week: string; available: boolean }>> {
+  return call<{ url: string | null; week: string; available: boolean }>("/impact/weekly-pdf", { auth: true });
+}
+
 /* ── 요금제 ─────────────────────────────────────────────── */
 
 let dodoReady: Promise<typeof import("dodopayments-checkout").DodoPayments> | null = null;
@@ -653,6 +665,8 @@ export const WWP_API = {
   markRead,
   markAllRead,
   alertFeedback,
+  weeklyReport,
+  weeklyPdf,
   checkout,
   restore,
   manage,

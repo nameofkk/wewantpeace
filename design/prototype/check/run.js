@@ -31,9 +31,9 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -135,6 +135,18 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { const o = document.querySelector('#ovPlans [data-close]'); o && o.click() }); await p.waitForTimeout(800);
         continue;
       }
+      // 창문 조작판의 날짜 칸 (2026-12-16, 신혁님 휴대폰 캡처): 기간을 7·30·90일로 바꾸면 글자가 길어져서, 휴대폰에서 Layers·Time machine 버튼이
+      // 화면 밖으로 밀렸습니다. 기간마다 조작판을 봅니다 (Business 로 로그인해야 90일까지 고를 수 있습니다)
+      if (v === 'range') {
+        await p.evaluate(() => { window.__au.sign('business'); location.hash = 'window' }); await p.waitForTimeout(2300);
+        for (const d of ['7', '30', '90', '0']) {
+          await p.evaluate(d => document.querySelector('#tm button[data-r="' + d + '"]').click(), d); await p.waitForTimeout(900);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT.window)).filter(x => x.kind !== 'ellipsis');
+          rep[sz + ' range-' + d] = r;
+          if (r.length || d === '30') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-range-${d}.png`) });
+        }
+        continue;
+      }
       if (v === 'docs') {
         await p.evaluate(() => { location.hash = 'home' }); await p.waitForTimeout(1500);
         for (const lg of ['en', 'ko']) for (const k of ['terms', 'privacy', 'refund', 'deletion']) {
@@ -154,6 +166,31 @@ fs.mkdirSync(OUT, { recursive: true });
           }
         }
         await p.evaluate(() => window.__fd.close()); await p.waitForTimeout(500);
+        continue;
+      }
+      // 주간 리포트 (2026-12-16 신혁님 "1 ㄱㄱ": 업링크 프린터 = 주간 리포트 출력). Pro 는 Business 안내 종이 한 장, Business 는 리포트를 장마다
+      // 넘기며 글자 검사, 종이 밖으로 넘쳐 잘리는 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다. 종이가 슬롯에서 다 나온 뒤에 잽니다
+      if (v === 'weekly') {
+        const fin = async () => { await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
+          await p.waitForFunction(() => !window.__ib.st().busy, null, { timeout: 7000 }).catch(() => {}); await p.waitForTimeout(150) };
+        for (const pl of ['pro', 'business']) {
+          await p.evaluate(pl => { location.hash = 'window'; window.__au.sign(pl, pl === 'pro' ? 'play' : undefined) }, pl); await p.waitForTimeout(1500);
+          await p.evaluate(() => { location.hash = 'weekly-report' }); await p.waitForTimeout(1200); await fin();
+          const n = await p.evaluate(() => window.__ib.st().P.length);
+          for (let k = 0; k < n; k++) {
+            if (k) { await p.evaluate(() => document.querySelector('[data-ibpg="1"]').click()); await p.waitForTimeout(450); await fin() }
+            const pk = await p.evaluate(([k, n, pl]) => {
+              const out = [], el = '#ovInbox ' + pl + ' page ' + (k + 1) + '/' + n, tx = document.querySelector('#ibTx'), fd = document.querySelector('.ibfd'), pap = document.querySelector('#ibPap');
+              const o = tx.scrollHeight - tx.clientHeight; if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the paper' });
+              const fill = pap.getBoundingClientRect().height / fd.clientHeight; if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
+              if (!document.querySelector('#ovInbox').classList.contains('on')) out.push({ kind: 'closed', el, text: 'the printer did not open on #weekly-report' });
+              return out }, [k, n, pl]);
+            const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+            rep[sz + ' weekly ' + pl + ' page ' + (k + 1) + '/' + n] = r.concat(pk);
+            if (r.length || pk.length || !k) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-weekly-${pl}-p${k + 1}.png`) });
+          }
+        }
+        await p.evaluate(() => { location.hash = 'window' }); await p.waitForTimeout(800);
         continue;
       }
       await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
@@ -185,23 +222,34 @@ fs.mkdirSync(OUT, { recursive: true });
           if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-p${k + 1}.png`) });
         }
       }
-      // 알림함 프린터: 출력지가 장으로 나뉘면 장마다 넘겨(찢고 다시 인쇄) 글자 검사, 종이 밖으로 넘친 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다. 끝에 로그인 전 화면도 봅니다
+      // 리스트 신문: 장마다 얼마나 찼는지 (npFit 이 재 둔 #ppr data-fill). 가운데 장이 50% 아래, 마지막 장이 35% 아래면 빈 장으로 봅니다 (끝의 두 장은 남은 기사를 반씩 나눠 담으므로 55% 안팎도 정상)
+      // (2026-12-16: 짧은 휴대폰에서 1장이 제목 부분만 있고 아래가 비었는데 검사가 못 잡았음)
+      if (v === 'list') {
+        const f = await p.evaluate(() => { const e = document.querySelector('#ppr'); return (e && e.dataset.fill) || '' });
+        const a = f ? f.split(',').map(Number) : [], out = [];
+        a.forEach((x, k) => { if (k < a.length - 1 ? x < 50 : x < 35) out.push({ kind: 'emptypage', el: '#ppr page ' + (k + 1) + '/' + a.length, text: x + '% filled' }) });
+        rep[sz + ' list pages'] = out;
+      }
+      // 알림 (2026-12-16 신혁님: 프린터 말고 "누르면 바로 밑에 뜨는 연출"): #inbox 로 열린 메시지 줄을 한 건씩 넘기며 글자 검사,
+      // 다 읽은 뒤 표시등을 다시 눌렀을 때(최근 알림), 알림이 하나도 없을 때도 봅니다. 줄이 열려 있는지(open)도 확인합니다
       if (v === 'inbox') {
-        await p.waitForTimeout(700);
-        const n = await p.evaluate(() => { const t = document.querySelector('#ibPgN').textContent.match(/of\s(\d+)/); return t ? +t[1] : 1 });
-        for (let k = 0; k < n; k++) {
-          if (k) { await p.evaluate(() => document.querySelector('[data-ibpg="1"]').click()); await p.waitForTimeout(4200) }
-          const pk = await p.evaluate(([k, n]) => {
-            const out = [], el = '#ovInbox page ' + (k + 1) + '/' + n, tx = document.querySelector('#ibTx'), fd = document.querySelector('.ibfd'), pap = document.querySelector('#ibPap');
-            const o = tx.scrollHeight - tx.clientHeight; if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the paper' });
-            const fill = pap.getBoundingClientRect().height / (fd.clientHeight - parseFloat(getComputedStyle(fd).paddingBottom));
-            if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
-            return out }, [k, n]);
-          const r = k ? (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis') : [];
-          rep[sz + ' inbox page ' + (k + 1) + '/' + n] = r.concat(pk);
-          if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-p${k + 1}.png`) });
+        const open = () => p.evaluate(() => { const c = document.querySelector('#cw'), r = c.getBoundingClientRect(); return !c.hidden && r.height > 0 });
+        if (!(await open())) rep[sz + ' inbox open'] = [{ kind: 'closed', el: '#cw', text: 'the message line did not drop on #inbox' }];
+        const n = await p.evaluate(() => { const q = document.querySelector('#cw .cwq'); return q ? +q.textContent.split('/')[1] : 1 });
+        for (let k = 1; k < n; k++) {
+          await p.evaluate(() => document.querySelector('#cw [data-cwn]').click()); await p.waitForTimeout(300);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          rep[sz + ' inbox ' + (k + 1) + '/' + n] = r;
+          if (r.length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-${k + 1}.png`) });
         }
-        await p.evaluate(() => { const o = document.querySelector('#ovInbox [data-close]'); o && o.click() }); await p.waitForTimeout(600);
+        const lamp = async nm => { await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(700);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          if (!(await open())) r.push({ kind: 'closed', el: '#cw', text: 'the lamp did not drop the line' });
+          rep[sz + ' inbox ' + nm] = r; if (r.length || sz === 'p390' || sz === 'l1440') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-${nm}.png`) });
+          await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500) };
+        await p.evaluate(() => { document.querySelector('#alLamp').click(); window.__ib.st().L.forEach(a => a.r = 1); window.__lamp() }); await p.waitForTimeout(500);
+        await lamp('read');
+        await p.evaluate(() => { window.__ib.st().L = []; window.__lamp() }); await lamp('none');
       }
       if (v === 'plans') {
         for (const bb of ['y', 'l']) {
@@ -247,6 +295,8 @@ fs.mkdirSync(OUT, { recursive: true });
         const act = (fn, arg) => p.evaluate(fn, arg);
         await act(() => { const q = s => document.querySelector('#wAuth ' + s); q('#tEmail').value = 'mina.park@example.com'; q('#tPw').value = 'correct horse'; q('#tForm [type=submit]').click() });
         await p.waitForTimeout(1500);
+        // 큰 화면에서 여러 화면을 연달아 그린 뒤엔 다음 단계가 늦게 뜰 수 있어, 닉네임 칸이 생길 때까지 기다립니다
+        await p.waitForSelector('#tNick', { state: 'attached', timeout: 15000 }).catch(() => {});
         await act(() => { const n = document.querySelector('#tNick'); n.value = 'mina_park'; n.dispatchEvent(new Event('input', { bubbles: true })) });
         await snap('signup-profile', 1200);
         await act(() => { document.querySelector('#tYear').value = '1994'; const all = document.querySelector('#wAuth [data-all]'); all.click(); document.querySelector('#tProf [type=submit]').click() });

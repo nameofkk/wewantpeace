@@ -82,7 +82,7 @@ const NIC={me:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7
    a new alert lights the lamp and flashes it at about 3 Hz, on and off equal, for 7 cycles (WCAG 2.2.2: it stops well before 5 s), then it holds steady.
    Pressing the lamp, or opening the inbox, is the reset: the ALERTS half goes dark, but the count stays lit until every alert is read,
    the way a Panel F7 light stays on until its cause is gone. The message line under it flashes with the lamp, then sits still until dismissed. */
-const LAMP={ack:false,fl:0,test:0,cw:null,at:null,auto:0,zz:0};const FLMS=340*7,ZMS=480;
+const LAMP={ack:false,fl:0,test:0,cw:null,at:null,auto:0,zz:0,qi:0,kw:0,kf:5};const FLMS=340*7,ZMS=480;
 /* a press makes the lamp strike like a neon tube: an uneven flicker with a crackle and a 120 Hz mains buzz (60 Hz mains, as in Korea), the light and the sound on one schedule */
 const ZZ=[[0,1.3],[0.05,0],[0.09,1],[0.14,0.25],[0.18,1.3],[0.25,0],[0.31,1],[0.36,0.4],[0.4,1],[0.52,0],[0.58,1.3],[0.64,0.5],[0.7,1],[0.86,1]];
 /* click sounds (#101): two short files rendered offline at 48 kHz by tex/snd/render.py, nothing recorded. The placard is a fingertip tap on
@@ -108,13 +108,20 @@ const drawNav=()=>{const n=$('#nv');if(!n)return;n.parentElement.classList.toggl
 /* the glare on the lens follows the pointer a little, as a ceiling light would move across acrylic when you lean */
 let GX=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||GX)return;GX=requestAnimationFrame(()=>{GX=0;const l=document.querySelector('.pbi .lens');if(!l)return;const r=l.getBoundingClientRect();l.style.setProperty('--gx',Math.max(-14,Math.min(14,(e.clientX-(r.left+r.width/2))/24)).toFixed(1)+'px')})},{passive:true});
 const cwQ=()=>ST.data==='empty'?[]:NT.filter(x=>!x.r&&!UI.allRead&&x.k!=='g');
+/* pages: at most K a page (phone 4, wider 5), kept even, one more than K stays on one page (no page of one); fewer if it would run off the screen */
+const cwSplit=(n,K,st)=>{let N=Math.max(1,Math.ceil(n/K));if(!st&&n<=K+1)N=1;const b=Math.floor(n/N),x=n%N,P=[];let i=0;for(let p=0;p<N;p++){const c=b+(p<x?1:0);P.push([i,i+c]);i+=c}return P};
 const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(!LAMP.cw||!Q.length||!signed()){el.hidden=true;el.innerHTML='';LAMP.cw=null;return}
- LAMP.qi=Math.max(0,Math.min(LAMP.qi||0,Q.length-1));const a=Q[LAMP.qi],s=S[a.i],n=Q.length,L=lampState();el.className='cw'+(L.fl?' fl':'');el.style.setProperty('--fd',L.fd+'ms');
- const html=`<div class="gl"><p class="l1"><span class="tg">ALERT</span><span class="k">${a.k==='v'?'VERIFIED':'FAST'} ${esc(s.place.toUpperCase())}</span></p><p class="l2">${esc(s.h)}</p><p class="l3"><span>${a.k==='v'?`${s.n} independent outlets`:`${s.n} outlet so far, not yet verified`}</span><span class="tm">${hm(a.t)}Z</span></p></div><div class="kr">${n>1?`<button class="key ar" type="button" data-cwp aria-label="Previous alert"${LAMP.qi===0?' disabled':''}><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="qn" aria-label="Alert ${LAMP.qi+1} of ${n}">${LAMP.qi+1}/${n}</span><button class="key ar" type="button" data-cwn aria-label="Next alert"${LAMP.qi===n-1?' disabled':''}><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}<span class="sp"></span><button class="key" type="button" data-cwx>Dismiss</button><a class="key pr" href="#issue/${a.i}" data-cwo>Open</a></div>`;
- if(el.hidden){el.hidden=false;requestAnimationFrame(()=>{el.innerHTML=html})}else el.innerHTML=html};
+ const n=Q.length,L=lampState(),vw=innerWidth+'x'+innerHeight;el.className='cw';el.style.setProperty('--fd',L.fd+'ms');
+ const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',IN='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const row=(a,fl)=>{const s=S[a.i],v=a.k==='v';return`<a class="it${fl?' fl':''}" href="#issue/${+a.i}" data-cwo="${NT.indexOf(a)}"><div><p class="l1"><span class="tg${v?'':' fa'}">${v?'VERIFIED':'FAST'}</span><span class="k">${esc(s.place.toUpperCase())}</span></p><p class="l2">${esc(s.h)}</p><p class="l3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span><span class="tm">${hm(a.t)}Z</span><span class="vh">, open</span></p></div>${IN}</a>`};
+ const make=(K,st)=>{const P=cwSplit(n,K,st),N=P.length;LAMP.qi=Math.max(0,Math.min(LAMP.qi||0,N-1));const[i0,i1]=P[LAMP.qi];
+  return{m:i1-i0,html:`<div class="gl ls">${Q.slice(i0,i1).map((a,j)=>row(a,L.fl&&LAMP.qi===0&&j===0)).join('')}</div><div class="kr">${N>1?`<button class="key ar" type="button" data-cwp aria-label="Previous page"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="qn" aria-label="Page ${LAMP.qi+1} of ${N}">${LAMP.qi+1}/${N}</span><button class="key ar" type="button" data-cwn aria-label="Next page"${LAMP.qi===N-1?' disabled':''}>${IN}</button>`:''}<span class="sp"></span><button class="key" type="button" data-cwx>Dismiss</button></div>`}};
+ const over=()=>{const o=el.offsetParent;return(o?o.getBoundingClientRect().top:0)+el.offsetTop+el.offsetHeight>innerHeight-8};
+ const fill=()=>{const fit=LAMP.kw===vw;let K=fit?LAMP.kf:innerWidth<600?4:5,st=fit,r=make(K,st);el.innerHTML=r.html;while(r.m>1&&over()){K=r.m-1;st=true;r=make(K,st);el.innerHTML=r.html}if(st){LAMP.kw=vw;LAMP.kf=K}};
+ if(el.hidden){el.hidden=false;requestAnimationFrame(fill)}else fill()};
 const arrive=()=>{if(!signed()||ST.data==='empty')return;if(UI.allRead){NT.forEach(n=>n.r=1);UI.allRead=false}
  const i=[6,5,2,3,8].find(k=>!NT.some(n=>n.i===k));if(i==null)return;NT.unshift({k:S[i].ver?'v':'f',i,t:new Date(NOW).toISOString(),r:0});
- LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;if(cur==='inbox')redraw();else drawNav();drawCw()};
+ LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;LAMP.kw=0;if(cur==='inbox')redraw();else drawNav();drawCw()};
 const lampTest=()=>{LAMP.test=performance.now()+1500;drawNav();setTimeout(drawNav,1520)};
 const lampReset=()=>{LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawNav()};
 /* Pro, the 7-day trial, the travel pass and Business all open what Pro opens; Business adds the team tools */
@@ -309,28 +316,29 @@ const inbox=()=>{if(!signed())return needLogin('your alerts','WWP alerts log','A
 const isoWk=t=>{const d=dt(t),x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));return Math.ceil(((x-Date.UTC(x.getUTCFullYear(),0,1))/DAY+1)/7)};
 const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
 const weeklyLive=()=>{const v=UI.wk;if(!v){if(!UI.wkGo){UI.wkGo=1;SITE.get('/impact/weekly-report').then(d=>{UI.wk={d};redraw()},e=>{UI.wk={st:e&&e.status||0};redraw()})}return skel('WWP weekly report','WKLY/…')}
- const we0=v.d?v.d.week_end:new Date(NOW).toISOString(),ws0=v.d?v.d.week_start:new Date(NOW-7*DAY).toISOString(),wn=isoWk(we0),code=`WKLY/${wn}/FIN`,wk=`<div class="pl">Week ${wn}, ${dshort(ws0)} to ${d8(we0)}</div>`;
+ const we0=v.d?v.d.week_end:new Date(NOW).toISOString(),ws0=v.d?v.d.week_start:new Date(NOW-7*DAY).toISOString(),wn=isoWk(we0),code=`WKLY/${wn}/FIN`,wk=`<div class="pl">Last 7 days, ${dshort(ws0)} to ${d8(we0)}</div>`;
  if(v.st===401)return needLogin('the weekly report','WWP weekly report',code);
  if(v.st===403||v.st===402)return sheet({book:'WWP weekly report',code,tab:'WEEKLY',tc:'#3e6b9a',body:`${wk}<h1 id="h1">The weekly report is part of the Business plan</h1><p class="lede">The week's top stories and its summary on one page, with a PDF to keep.</p><div class="lock" style="margin:16px 0"><p class="note" style="margin:0 0 10px">What it has:</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px"><li>Top stories of the week</li><li>The week's summary from the weekly email</li><li>PDF to keep or share at work</li></ul></div><div class="acts">${toBiz('weekly','See Business','b s')}<a class="tl" href="#archive">Read past weekly emails for free</a></div>`});
  if(!v.d)return sheet({nar:true,book:'WWP weekly report',code,err:false,body:`<h1 id="h1">Couldn't load the weekly report</h1><p class="lede">Try again in a minute.</p><div class="acts"><button class="b s" data-retry>Try again</button></div>`});
  const d=v.d,hl=/\/100\b/.test(d.highlight||'')?'':String(d.highlight||'').trim(),T=(d.top_issues||[]).slice(0,8);
- const body=`${wk}<h1 id="h1">Week ${wn} report</h1>
+ const body=`${wk}<h1 id="h1">Weekly report</h1>
  ${hl?`<section class="ai" style="margin-top:12px"><h2>This week<small>weekly email</small></h2><p>${esc(hl)}</p><p class="note">Written by AI for the weekly email, from that week's stories.</p></section>`:''}
  <section><h2>Top stories<small>by impact</small></h2><ul class="rows">${T.map(x=>`<li><a href="/issues/${encodeURIComponent(x.cluster_id)}">${esc(x.title)}</a><div class="m"><span>${(x.country_codes||[]).map(c=>esc(NM[c]||ccN(c))).join(', ')}</span><span>${esc(TOPW[x.topic]||x.topic||'')}</span></div></li>`).join('')||'<li class="note">No major stories this week.</li>'}</ul></section>
  <section><h2>Totals</h2><dl class="kv"><dt>Reports read</dt><dd class="num">${Number(d.total_events||0).toLocaleString('en-US')}</dd><dt>Made</dt><dd><span class="num">${hm(d.generated_at)} UTC</span>, ${d8(d.generated_at)}</dd></dl></section>
  <div class="acts" style="margin-top:20px"><button class="b s" data-pdf>Download PDF</button></div>`;
  return sheet({book:'WWP weekly report / week '+wn,code,tab:'WEEKLY',tc:'#3e6b9a',body})};
 /* what the server's weekly report has: top_issues, total_events, the weekly email's intro (written by AI) and a PDF.
-   No rank changes, no corrections list, no per-sentence sources, and never a scored line such as "tension 60/100" */
+   No rank changes, no corrections list, no per-sentence sources, and never a scored line such as "tension 60/100".
+   It covers the last 7 days up to the moment it is asked for, and is made then (week_start = now - 7 days, generated_at = now) */
 const weekly=()=>{if(SITE)return weeklyLive();if(!signed())return needLogin('the weekly report','WWP weekly report','WKLY/50/FIN');if(ST.data==='loading')return skel('WWP weekly report','WKLY/50/…');
- const locked=!isBiz();const ws='2026-12-07T00:00:00Z',we='2026-12-13T00:00:00Z',wk=`<div class="pl">Week 50, ${dshort(ws)} to ${d8(we)}</div>`;
+ const locked=!isBiz();const we=new Date(NOW).toISOString(),ws=new Date(NOW-7*864e5).toISOString(),wk=`<div class="pl">Last 7 days, ${dshort(ws)} to ${d8(we)}</div>`;
  if(locked)return sheet({book:'WWP weekly report',code:'WKLY/50/FIN',tab:'WEEKLY',tc:'#3e6b9a',body:`${wk}<h1 id="h1">The weekly report is part of the Business plan</h1><p class="lede">The week's top stories and its summary on one page, with a PDF to keep.</p><div class="lock" style="margin:16px 0"><p class="note" style="margin:0 0 10px">What it has:</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px"><li>Top stories of the week</li><li>The week's summary from the weekly email</li><li>PDF to keep or share at work</li></ul></div><div class="acts">${toBiz('weekly','See Business','b s')}<a class="tl" href="#archive">Read past weekly emails for free</a></div>`});
  const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
  const top=S.map((s,i)=>[s,i]).sort((a,b)=>b[0].n-a[0].n).slice(0,8);
- const body=`${wk}<h1 id="h1">Week 50 report</h1>
+ const body=`${wk}<h1 id="h1">Weekly report</h1>
  <section class="ai" style="margin-top:12px"><h2>This week<small>weekly email</small></h2><p>A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.</p><p class="note">Written by AI for the weekly email, from that week's stories.</p></section>
  <section><h2>Top stories<small>by impact</small></h2><ul class="rows">${top.map(([s,i])=>`<li><a href="#issue/${i}">${esc(s.h)}</a><div class="m"><span>${esc(s.place)}</span><span>${esc(TOPW[s.topic]||s.topic||'')}</span></div></li>`).join('')||'<li class="note">No major stories this week.</li>'}</ul></section>
- <section><h2>Totals</h2><dl class="kv"><dt>Reports read</dt><dd class="num">${(W.events24*7).toLocaleString('en-US')} (sample)</dd><dt>Made</dt><dd><span class="num">${hm('2026-12-14T06:00:00Z')} UTC</span>, 14 Dec 2026</dd></dl></section>
+ <section><h2>Totals</h2><dl class="kv"><dt>Reports read</dt><dd class="num">${(W.events24*7).toLocaleString('en-US')} (sample)</dd><dt>Made</dt><dd><span class="num">${hm(we)} UTC</span>, ${d8(we)}, when the page was opened</dd></dl></section>
  <div class="acts" style="margin-top:20px"><button class="b s" data-pdf>Download PDF</button></div>`;
  return sheet({book:'WWP weekly report / week 50',code:'WKLY/50/FIN',tab:'WEEKLY',tc:'#3e6b9a',body})};
 /* ---------- legal manual ---------- */
@@ -552,7 +560,7 @@ document.addEventListener('click',e=>{const q=s=>{const x=e.target.closest(s);re
  if((b=q('a.pbi'))){LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;LAMP.zz=performance.now()+ZMS;sZap();drawCw();if(cur==='inbox'){e.preventDefault()}drawNav();return}
  if((b=q('[data-cwx]'))){lampReset();return}
  if((b=q('[data-cwp],[data-cwn]'))){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
- if((b=q('[data-cwo]'))){const a=cwQ()[LAMP.qi];if(a)a.r=1;LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();return}
+ if((b=q('[data-cwo]'))){const a=NT[+b.dataset.cwo];if(a)a.r=1;LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();return}
  if((b=q('[data-snd]'))){SND.on=b.dataset.snd==='on';sndSave();drawTray();if(SND.on)sTink();return}
  if((b=q('[data-lamp]'))){b.dataset.lamp==='test'?lampTest():arrive();return}
  if((b=q('[data-ck]'))){CK=b.dataset.ck;CKO=false;drawCk();toast(CK==='yes'?'Cookies accepted':'Cookies rejected');return}
