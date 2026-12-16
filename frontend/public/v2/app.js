@@ -1768,6 +1768,8 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
  if(un)L.push({id:411,k:'f',i:un[1],t:c-1.9*H,r:0});
  if(ver[1])L.push({id:409,k:'v',i:ver[1][1],t:c-11*H,r:1,fb:'up'});
  if(ver[2])L.push({id:406,k:'v',i:ver[2][1],t:c-14*H,r:1});
+ /* older read alerts over the past few days, so the line has more than one page to show (sample) */
+ for(let j=3;j<9&&ver[j];j++)L.push({id:403-j,k:'v',i:ver[j][1],t:c-(17+j*9)*H,r:1});
  L.push({id:401,k:'g',h:'Strike reported near a Kharkiv rail yard',t:c-23*H,r:1});return L};
 const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.alerts){IB.L=ibSample();return Promise.resolve()}
  return a.alerts().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
@@ -1835,25 +1837,34 @@ window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(location.hash==='#p
 /* alerts lamp in the cabin's top bar (owner 12-14 night: "why is there no Alert in the top bar on a PC?"). The same lamp as pages.html (#97),
    after MIL-STD-411F and the Shuttle caution and warning panel. It shows only for a signed-in person: alerts need an account and places to follow.
    Unread alerts light it; a new one flashes it at about 3 Hz for 7 cycles (well under 5 s, WCAG 2.2.2), then it holds steady. A new alert drops
-   the message line (the caution message under the lamp) with Dismiss and Open. Pressing the lamp resets the ALERTS half and drops the same
-   line by hand (owner 12-16: "the one that opens right under it when you press", not the printer): the unread alerts, or when all are read the
-   recent ones, one at a time with 1/3 and the arrow keys; pressing again, Dismiss, Escape or a tap elsewhere puts it back up.
+   the message line (the caution message under the lamp) with the new messages and Dismiss. Pressing the lamp resets the ALERTS half and drops the same
+   line by hand (owner 12-16: "the one that opens right under it when you press", not the printer): the unread alerts first, then the read ones,
+   3 to 5 to a page with the page number (1/2) and the arrow keys, each message pressed to open it; pressing again, Dismiss, Escape or a tap elsewhere puts it back up.
    The count stays lit until every alert is read */
-const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0},FLMS=340*7,ZMS=480;
+const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0,kw:0,kf:5},FLMS=340*7,ZMS=480;
 const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length:0;
-const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L.filter(n=>(n.s||n.i>=0)&&n.k!=='g'),U=L.filter(n=>!n.r);return LAMP.cw==='m'&&!U.length?L:U};
+const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L.filter(n=>(n.s||n.i>=0)&&n.k!=='g'),U=L.filter(n=>!n.r);return LAMP.cw==='m'?U.concat(L.filter(n=>n.r)):U};
+/* pages: at most K messages a page, pages kept even (7 at K 5 is 4 and 3, never 5 and 2), so a page holds 3 to 5; one more than K stays on
+   one page rather than leave a page of one (CLAUDE.md: no near-empty page). The phone takes 4, a wider screen 5, fewer if the page would run below the screen */
+const cwSplit=(n,K,st)=>{let N=Math.max(1,Math.ceil(n/K));if(!st&&n<=K+1)N=1;const b=Math.floor(n/N),x=n%N,P=[];let i=0;for(let p=0;p<N;p++){const c=b+(p<x?1:0);P.push([i,i+c]);i+=c}return P};
+const CWV='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const cwRow=(a,fl)=>{const s=a.s||S[a.i],v=a.k!=='f';return `<a class="cwi${a.r?' rd':''}${fl?' fl':''}" ${a.w!=null?`href="#window" data-cww="${+a.w}"`:`href="#story-${+a.i}"`} data-cwo="${esc(String(a.id))}"><div class="cwb"><p class="cw1"><span class="cwt${v?'':' fa'}">${v?'VERIFIED':'FAST'}</span><span class="cwm">${esc((s.region&&s.region!==s.place?s.region+', '+s.place:s.place).toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span><span class="vh">, open</span></p></div>${CWV}</a>`};
 const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(LAMP.cw==='m'&&AU.user&&!Q.length){cwNone(el);return}if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
- LAMP.qi=Math.max(0,Math.min(LAMP.qi,Q.length-1));const a=Q[LAMP.qi],s=a.s||S[a.i],v=a.k!=='f',n=Q.length,now=performance.now();el.className='cw'+(now<LAMP.fl?' fl':'');el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
- const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',IN='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const html=`<div class="cwg${a.r?' rd':''}"><p class="cw1"><span class="cwt">ALERT</span><span class="cwm">${v?'VERIFIED':'FAST'} ${esc((s.region&&s.region!==s.place?s.region+', '+s.place:s.place).toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span></p></div><div class="cwr">${n>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous alert"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Alert ${LAMP.qi+1} of ${n}">${LAMP.qi+1}/${n}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next alert"${LAMP.qi===n-1?' disabled':''}>${IN}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" ${a.w!=null?`href="#window" data-cww="${a.w}"`:`href="#story-${a.i}"`} data-cwo>Open</a></div>`;
- if(el.hidden){el.hidden=false;requestAnimationFrame(()=>{el.innerHTML=html})}else el.innerHTML=html};
+ const n=Q.length,now=performance.now(),fl=now<LAMP.fl,vw=innerWidth+'x'+innerHeight;el.className='cw';el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
+ const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const make=(K,st)=>{const P=cwSplit(n,K,st),N=P.length;LAMP.qi=Math.max(0,Math.min(LAMP.qi,N-1));const[i0,i1]=P[LAMP.qi];
+  return{m:i1-i0,html:`<div class="cwg cwl">${Q.slice(i0,i1).map((a,j)=>cwRow(a,fl&&LAMP.qi===0&&j===0&&!a.r)).join('')}</div><div class="cwr">${N>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous page"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Page ${LAMP.qi+1} of ${N}">${LAMP.qi+1}/${N}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next page"${LAMP.qi===N-1?' disabled':''}>${CWV}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button></div>`}};
+ const over=()=>{const o=el.offsetParent;return(o?o.getBoundingClientRect().top:0)+el.offsetTop+el.offsetHeight>innerHeight-8};
+ const fill=()=>{const fit=LAMP.kw===vw;let K=fit?LAMP.kf:innerWidth<600?4:5,st=fit,r=make(K,st);el.innerHTML=r.html;while(r.m>1&&over()){K=r.m-1;st=true;r=make(K,st);el.innerHTML=r.html}if(st){LAMP.kw=vw;LAMP.kf=K}};
+ if(el.hidden){el.hidden=false;requestAnimationFrame(fill)}else fill()};
+let CWR=0;addEventListener('resize',()=>{if(CWR||!LAMP.cw)return;CWR=requestAnimationFrame(()=>{CWR=0;const el=$('#cw');if(el&&!el.hidden&&!el.classList.contains('out'))drawCw()})},{passive:true});
 /* an alert from an earlier day carries its date, as "10 DEC 21:24Z" */
 const cwDay=t=>{const d=new Date(t),c=new Date(+CAP);return d.toISOString().slice(0,10)===c.toISOString().slice(0,10)?'':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase()+' '};
 /* opened by hand with no alert at all yet: the line says so and points to the places you follow */
 const cwNone=el=>{document.body.classList.add('cwon');el.className='cw';el.innerHTML=`<div class="cwg rd"><p class="cw1"><span class="cwt">ALERTS</span><span class="cwm">NONE YET</span></p><p class="cw2">Alerts come when a place you follow has a verified change.</p></div><div class="cwr"><span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" href="#console" data-cwc>Places</a></div>`;el.hidden=false};
 /* put the line back up: it folds away, then the lamp shows it closed */
 const cwClose=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!el||el.hidden||RM){LAMP.cw=null;drawCw();drawLamp();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw();drawLamp()},250)};
-const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};if(IB.L)go();else ibLoad().then(go)};
+const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;LAMP.kw=0;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};if(IB.L)go();else ibLoad().then(go)};
 const drawLamp=()=>{const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
  const u=lampU(),now=performance.now(),fl=now<LAMP.fl,zz=now<LAMP.zz;a.className='pbi'+(u&&!LAMP.ack?' m1':'')+(u?' c1':'')+(fl&&!zz?' fl':'')+(zz?' zz':'');
  a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u;
@@ -1863,12 +1874,13 @@ const drawLamp=()=>{const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.u
    Nothing is lost: the lamp keeps the count, and pressing it brings the alert back */
 const cwAway=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!LAMP.cw||!el||el.hidden)return;if(el.matches(':hover,:focus-within')){LAMP.rt=setTimeout(cwAway,3000);return}
  if(RM){LAMP.cw=null;drawCw();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw()},250)};
-const lampNew=()=>{LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;const a=$('#alLamp');if(a){a.classList.remove('fl');void a.offsetWidth}drawLamp();drawCw();ibSnd('chime');clearTimeout(LAMP.t);LAMP.t=setTimeout(()=>{drawLamp();drawCw()},FLMS+40);clearTimeout(LAMP.rt);LAMP.rt=setTimeout(cwAway,10000)};
+const lampNew=()=>{LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;LAMP.kw=0;const a=$('#alLamp');if(a){a.classList.remove('fl');void a.offsetWidth}drawLamp();drawCw();ibSnd('chime');clearTimeout(LAMP.t);LAMP.t=setTimeout(()=>{drawLamp();drawCw()},FLMS+40);clearTimeout(LAMP.rt);LAMP.rt=setTimeout(cwAway,10000)};
 /* pressed, the lamp strikes like a neon tube: an uneven flicker with a crackle and a 120 Hz mains buzz, light and sound on one schedule */
 const LZB={b:null};const lampZap=()=>{if(!sndFx())return;try{PLT.c=PLT.c||new(window.AudioContext||window.webkitAudioContext)();if(PLT.c.state==='suspended')PLT.c.resume();
  const go=b=>{const s=PLT.c.createBufferSource(),g=PLT.c.createGain();g.gain.value=.3;s.buffer=b;s.connect(g);g.connect(PLT.c.destination);s.start()};
  if(LZB.b)go(LZB.b);else fetch('/v2/tex/snd/lamp-strike.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>x&&PLT.c.decodeAudioData(x)).then(b=>{if(b){LZB.b=b;go(b)}}).catch(()=>{})}catch(x){}};
-$('#alLamp').addEventListener('click',e=>{e.preventDefault();const was=LAMP.cw==='m'&&!$('#cw').hidden;LAMP.ack=true;LAMP.fl=0;LAMP.zz=performance.now()+ZMS;lampZap();if(was)cwClose();else cwOpen();drawLamp();clearTimeout(LAMP.zt);LAMP.zt=setTimeout(drawLamp,ZMS+30)});
+/* a line already folding away counts as closed, so a quick second press drops it again instead of closing it twice */
+$('#alLamp').addEventListener('click',e=>{e.preventDefault();const c=$('#cw'),was=LAMP.cw==='m'&&!c.hidden&&!c.classList.contains('out');LAMP.ack=true;LAMP.fl=0;LAMP.zz=performance.now()+ZMS;lampZap();if(was)cwClose();else cwOpen();drawLamp();clearTimeout(LAMP.zt);LAMP.zt=setTimeout(drawLamp,ZMS+30)});
 /* a line dropped by hand stays until it is put back: Escape (focus back on the lamp), or a press anywhere outside it */
 addEventListener('keydown',e=>{if(e.key==='Escape'&&LAMP.cw&&!$('#cw').hidden){const f=document.activeElement&&document.activeElement.closest('#cw');cwClose();if(f)$('#alLamp').focus()}});
 addEventListener('pointerdown',e=>{if(LAMP.cw!=='m'||$('#cw').hidden||e.target.closest('#cw,#alLamp'))return;cwClose()},true);
@@ -1876,7 +1888,7 @@ $('#cw').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;cwClose();return}
  if(b.hasAttribute('data-cwc')){LAMP.cw=null;drawCw();drawLamp();return}
  if(b.matches('[data-cwp],[data-cwn]')){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
- if(b.hasAttribute('data-cwo')){const a=cwQ()[LAMP.qi];if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
+ if(b.hasAttribute('data-cwo')){const a=(IB.L||[]).find(x=>String(x.id)===b.dataset.cwo);if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
   if(b.dataset.cww!=null){e.preventDefault();const w=+b.dataset.cww,go=()=>{if(!warOn)setWar(true);openEv(w)};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}}}});
 addEventListener('hashchange',drawLamp);
 /* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
