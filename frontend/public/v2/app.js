@@ -130,7 +130,16 @@ const onm=o=>esc(o.n)+(o.x||o.tl?`<small class="tn">${[o.x?'Excerpt only':'',o.t
 const lab=s=>s.ver?`<span class="lbl v">Verified</span>`:`<span class="lbl u">Unconfirmed</span>`;
 const dirTxt=d=>d==='worse'?'<span class="worse">Getting worse</span>':d==='ease'?'<span class="ease">Easing</span>':'';
 const KY=Math.max(0,S.findIndex(s=>s.key));
-$('#bDate').textContent=CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#dateL').textContent=CAP.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).replace('Sept','Sep');
+$('#bDate').textContent=CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+/* the date readout on the window plate prints a day one way ("11 Dec", as it starts) and a range in the longest form the plate has room
+   for: "12 Nov to 11 Dec", or under "Last 30 days" just "to 11 Dec". The plate grows with its readout, and on a phone the long range
+   ("12 November to 11 December") pushed the Layers and Time machine keys off the right edge (#160). On the narrowest phones the label
+   takes the "to" ("30 days to" over "11 Dec"), and last of all the range reads "30 days" over "11 Dec", as wide as "Today" over "11 Dec" */
+const dRd=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).replace('Sept','Sep');
+let dfW=-1;
+const dFit=L=>{const el=$('#dateL'),lb=$('#hudW'),h=$('#hudT');if(!el||!lb||!h)return;if(L){el._fit=L;dfW=-1}const F=el._fit;if(!F)return;const vis=h.offsetWidth>0,k=vis?innerWidth:0;if(k===dfW)return;dfW=k;
+ for(const [a,t] of F){if(lb.textContent!==a)lb.textContent=a;if(el.textContent!==t)el.textContent=t;if(!vis||h.scrollWidth<=h.clientWidth+1&&h.getBoundingClientRect().width<=innerWidth-24)break}};
+dFit([['Today',dRd(CAP)]]);new ResizeObserver(()=>dFit()).observe($('#hudT'));addEventListener('resize',()=>dFit());
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
 /* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
 $('#heroP').textContent=`We read about 230\u00A0news feeds around the clock. Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
@@ -243,7 +252,7 @@ const oldPl=()=>{const h=hItems();return h?[...new Set(h.map(x=>NM[x.country_cod
 {const days=[];for(let k=6;k>=0;k--){const d=new Date(CAP-k*864e5),key=d.toISOString().slice(0,10);days.push({d,L:S.filter(s=>s.t.slice(0,10)===key)})}const mx=Math.max(1,...days.map(x=>x.L.length));
  $('#tmDays').innerHTML=`<div class="dbar" role="img" aria-label="Stories by day of their latest report: ${days.map(x=>x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+x.L.length).join(', ')}">${days.map((x,i)=>`<div title="${esc(x.L.map(s=>s.place).join(', ')||'No stories')}"><span class="num">${x.L.length}</span><i style="height:max(2px,calc(var(--bh,72px) * ${(x.L.length/mx).toFixed(3)}));opacity:${i===6?1:.5}"></i><small>${x.d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</small></div>`).join('')}</div>`}
 const TMN='The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.';$('#tmNote').textContent=TMN;
-const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),span=d?`${from.replace(new RegExp(' '+D_MON+'$'),'')} to ${D_DML}`:'';$('#tmNote').innerHTML=d?`The globe shows ${span}: ${pl(oldN(),'older story','older stories')} came back${oldPl().length?` (${oldPl().map(esc).join(', ')})`:''}.`:TMN;$('#tmR').textContent=d?`Globe shows ${d} days`:'Globe shows today';$('#dateL').textContent=d?span:CAP.toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});$('#hudW').textContent=d?`Last ${d} days`:'Today';window.dispatchEvent(new Event('wwp-range'))};
+const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}),span=d?`${from.replace(new RegExp(' '+D_MON+'$'),'')} to ${D_DML}`:'';$('#tmNote').innerHTML=d?`The globe shows ${span}: ${pl(oldN(),'older story','older stories')} came back${oldPl().length?` (${oldPl().map(esc).join(', ')})`:''}.`:TMN;$('#tmR').textContent=d?`Globe shows ${d} days`:'Globe shows today';dFit(d?[[`Last ${d} days`,`${dRd(new Date(+CAP-(d-1)*864e5))} to ${dRd(CAP)}`],[`Last ${d} days`,`to ${dRd(CAP)}`],[`${d} days to`,dRd(CAP)],[`${d} days`,dRd(CAP)]]:[['Today',dRd(CAP)]]);window.dispatchEvent(new Event('wwp-range'))};
 {const s=BRIEF[0],o=s.outlets[0];$('#nPrev').innerHTML=`<div class="h"><span>WeWantPeace</span><span>now</span></div><b>${s.ver?`${esc(s.place)}: verified by ${s.n} outlets`:`Unconfirmed · ${esc(s.place)}`}</b><br>${esc(s.h)}<br><a href="${esc(o.u)}" rel="noopener" style="color:var(--dim);display:inline-block;padding:6px 0">Open the first report, ${esc(o.n)}</a>`}
 {const RS2=S.map((s,i)=>i).filter(i=>recent(S[i]));$('#radar').insertAdjacentHTML('beforeend',RS2.map(i=>{const s=S[i],d=new Date(s.t),a=(d.getUTCHours()+d.getUTCMinutes()/60)*15,r=.86-.66*Math.min(s.n,20)/20,x=50+Math.sin(a*Math.PI/180)*r*50,y=50-Math.cos(a*Math.PI/180)*r*50,z=s.ver?5+Math.min(s.n,20)/4:7;return`<i class="blip ${s.ver?(s.dir==='worse'?'w':s.dir==='ease'?'e':''):'u'}" data-a="${a.toFixed(1)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px"></i>`}).join(''));
  const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`<span class="lp">${esc(L.place)}</span><span class="lo">${esc(lo.n)} · <span class="num">${utc(lo.t)}</span></span>`}
@@ -2814,7 +2823,7 @@ $('#card').addEventListener('click',e=>{if(e.target.closest('[data-iss-card]')){
  const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
  const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
  const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,cardI)});
-const tmp=new T.Vector3(),cdir=new T.Vector3();
+const tmp=new T.Vector3(),cdir=new T.Vector3(),pmV=new T.Vector3(),pmD=new T.Vector3();
 const placeCard=()=>{if(cardI<0||innerWidth<900||tw){cardR=null;return}const c=$('#card'),P=pins[cardI];tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld).project(cam);let x=(tmp.x+1)/2*innerWidth+28,y=(1-tmp.y)/2*innerHeight-60;if(x+390>innerWidth)x=(tmp.x+1)/2*innerWidth-398;x=Math.max(mode==='cabin'?railR+12:20,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-(warOn?wPB():96),y));c.style.left=x+'px';c.style.top=y+'px';cardR={left:x,top:y,right:x+c.offsetWidth,bottom:y+c.offsetHeight}};
 
 /* routing: from the window, a menu click first steps back from the glass, then turns to the wall */
@@ -2917,15 +2926,26 @@ const emT=i=>{if(IN.on)return 0;if(mode!=='home')return 1;const s=S[i];switch(ac
 const lblOK=i=>{if(tw)return false;if(mode!=='home')return view==='window'&&!paperOn;switch(act){case 0:return true;case 1:case 2:return i===KY;case 3:return BRIEF[tour]===S[i];case 4:return fol.includes(S[i].cc);default:return false}};
 const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:hudR).concat(cardR&&W>=900?[cardR]:[]),placed=[];
  const dist=cam.position.distanceTo(earthG.position);cdir.copy(cam.position).sub(earthG.position).normalize();const lim=Math.max(W<600?.4:0,Math.min(.92,ER/dist+.08));
+ /* where each lit pin meets the surface on screen, for the labels to keep off (#160: the Riyadh label covered the Hormuz ring) */
+ const PM=[];if(view==='window'||mode==='home')grp.forEach((g,k)=>g.forEach(i=>{const P=pins[i];if(!(P.c>0))return;pmV.copy(P.p).applyMatrix4(spin.matrixWorld);if(pmD.copy(pmV).sub(earthG.position).normalize().dot(cdir)<ER/dist)return;pmV.project(cam);if(pmV.z<1)PM.push({k,x:(pmV.x+1)/2*W,y:(1-pmV.y)/2*H})}));
  grpOrd.forEach(k=>{const g=grp[k],lb=lbs[k],vis=g.filter(i=>pins[i].c>0&&lblOK(i));if(!vis.length){lb.classList.add('off');return}
   const i0=vis.reduce((a,b)=>S[b].n>S[a].n?b:a),P=pins[i0],txt=vis.length>1?`${sevH(i0)}${esc(S[i0].lb)}<span class="n">${vis.length} stories</span>`:`${sevH(i0)}${esc(S[i0].lb)}<span class="n num">${P.c}</span>`;
   if(lb._t!==txt){const grew=lb._t&&P.c>(lb._c||0)&&!lb.classList.contains('off');lb.innerHTML=txt;lb._t=txt;lb._w=0;if(grew){lb.classList.remove('tick');void lb.offsetWidth;lb.classList.add('tick')}}lb._c=P.c;
   lb.dataset.i=i0;const u1=vis.length===1&&!P.v,s1=vis.includes(cardI);if(lb._u!==u1||lb._s!==s1){lb._u=u1;lb._s=s1;lb.classList.toggle('u',u1);lb.classList.toggle('sel',s1);lb._w=0}
   tmp.copy(P.p).addScaledVector(P.nrm,P.h+.05).applyMatrix4(spin.matrixWorld);const f=tmp.clone().sub(earthG.position).normalize().dot(cdir);tmp.project(cam);
-  if(!lb._w){lb._w=lb.offsetWidth;lb._h=lb.offsetHeight}const w=lb._w||80,h=lb._h||22,x=Math.max(w/2+6,Math.min(W-w/2-6,(tmp.x+1)/2*W)),minY=topB+6+1.2*h;let y=Math.max(minY,(1-tmp.y)/2*H);
-  /* a label never sits on the top bar, on the text beside the globe, on the HUD, or on another label */
-  const bad=yy=>{const Lx=x-w/2-4,R=x+w/2+4,Tp=yy-1.2*h-4,B=yy-.2*h+4;return placed.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-yy)<h+3)||AV.some(a=>Lx<a.right&&R>a.left&&Tp<a.bottom&&B>a.top)||yy>H-8};
-  let ok=f>=lim&&tmp.z<1;if(ok&&bad(y)){if(y-h-4>=minY&&!bad(y-h-4))y-=h+4;else if(!bad(y+h+4))y+=h+4;else ok=false}
+  if(!lb._w){lb._w=lb.offsetWidth;lb._h=lb.offsetHeight}const w=lb._w||80,h=lb._h||22,x0=(tmp.x+1)/2*W,cx=xx=>Math.max(w/2+6,Math.min(W-w/2-6,xx)),minY=topB+6+1.2*h,y0=Math.max(minY,(1-tmp.y)/2*H);
+  /* a label never sits on the top bar, on the text beside the globe, on the HUD, or on another label, and it keeps off other places' pins:
+     of the spots round its own pin (above, slid a third to either side, higher, beside it on either side, up to either side, under it,
+     slid under it) it takes the one that covers the fewest, a pin under the label or its ring under the label's edge counting more than
+     one close by. The spot it had last frame goes first while it is still clear, so a
+     label does not hop about as the globe turns. When every spot would sit right over another place's pin, the label steps aside for the
+     pin, as map labels do, and shows again on zoom; the Kyiv label the tour points at and the label of an open card always show */
+  const hard=(xx,yy)=>{const Lx=xx-w/2-4,R=xx+w/2+4,Tp=yy-1.2*h-4,B=yy-.2*h+4;return yy>H-8||placed.some(r=>Math.abs(r.x-xx)<(r.w+w)/2+4&&Math.abs(r.y-yy)<h+3)||AV.some(a=>Lx<a.right&&R>a.left&&Tp<a.bottom&&B>a.top)},
+   pinS=(xx,yy)=>{const Lx=xx-w/2,R=xx+w/2,Tp=yy-1.2*h,B=yy-.2*h;let n=0;for(const m of PM)if(m.k!==k&&m.x>Lx-14&&m.x<R+14&&m.y>Tp-12&&m.y<B+12)n+=m.x>Lx-6&&m.x<R+6&&m.y>Tp-6&&m.y<B+6?3:1;return n};
+  let x=cx(x0),y=y0,ok=f>=lim&&tmp.z<1;
+  if(ok){const C=[[0,0],[-w/3,0],[w/3,0],[0,-(h+4)],[-(w/2+26),.7*h],[w/2+26,.7*h],[-(w/2+10),-.4*h],[w/2+10,-.4*h],[0,h+4],[-w/3,h+4],[w/3,h+4]],ord=C.map((c,j)=>j);if(lb._ci>=0)ord.unshift(lb._ci);let best=-1,bs=1e9;
+   for(const ci of ord){const xx=cx(x0+C[ci][0]),yy=Math.max(minY,y0+C[ci][1]);if(hard(xx,yy))continue;const sc=pinS(xx,yy);if(sc<bs){bs=sc;best=ci;x=xx;y=yy;if(!sc)break}}
+   lb._ci=best;ok=best>=0&&(bs<3||g.includes(KY)||s1)}else lb._ci=-1;
   if(ok)placed.push({x,y,w});lb.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-120%)`;lb.classList.toggle('off',!ok)})};
 /* the step-5 devices fade with their step; the globe itself moves into the widget */
 const drawWF=()=>{const el=$('#wf'),o=mode==='home'&&!tw?(steps[5]._o||0):0,v=o<.02?'0':o.toFixed(3);if(el.style.opacity!==v)el.style.opacity=v};

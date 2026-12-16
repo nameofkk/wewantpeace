@@ -31,7 +31,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,range,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
@@ -133,6 +133,18 @@ fs.mkdirSync(OUT, { recursive: true });
         await p.evaluate(() => { location.hash = 'business-places' }); await p.waitForTimeout(1500);
         await chk('from-limit');
         await p.evaluate(() => { const o = document.querySelector('#ovPlans [data-close]'); o && o.click() }); await p.waitForTimeout(800);
+        continue;
+      }
+      // 창문 조작판의 날짜 칸 (2026-12-16, 신혁님 휴대폰 캡처): 기간을 7·30·90일로 바꾸면 글자가 길어져서, 휴대폰에서 Layers·Time machine 버튼이
+      // 화면 밖으로 밀렸습니다. 기간마다 조작판을 봅니다 (Business 로 로그인해야 90일까지 고를 수 있습니다)
+      if (v === 'range') {
+        await p.evaluate(() => { window.__au.sign('business'); location.hash = 'window' }); await p.waitForTimeout(2300);
+        for (const d of ['7', '30', '90', '0']) {
+          await p.evaluate(d => document.querySelector('#tm button[data-r="' + d + '"]').click(), d); await p.waitForTimeout(900);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT.window)).filter(x => x.kind !== 'ellipsis');
+          rep[sz + ' range-' + d] = r;
+          if (r.length || d === '30') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-range-${d}.png`) });
+        }
         continue;
       }
       if (v === 'docs') {
