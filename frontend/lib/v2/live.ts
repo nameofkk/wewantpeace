@@ -12,6 +12,9 @@
  * - 화면 쪽 손잡이는 시안이 만든 window.__live (design/prototype/index.html, "live updates" 블록).
  * - 언어: 띠 문구는 10개 언어로 들고 있다. 이슈 제목은 한국어·영어는 서버 글, 그 밖의 언어는
  *   서버의 기계 번역(lib/v2/translations.ts)이 있으면 그것, 없으면 영어. /live/ticker 는 ko·en 만 받아 legacyLang 으로 묻는다.
+ * - 새 이슈 연출(보드 띠 끼어들기·보드 맨 위 새 줄·선반 기기·알림 표시등)은 시안의 window.__news.live(단계, 사건)로 넘긴다
+ *   (디자인 지시문 docs/handoff-main-service-1214.md 2장 ⑤, PR #48). 1단계 = 새 보도(아직 확인 전), 2단계 = 독립 매체 3곳이 확인.
+ *   같은 이슈는 단계마다 한 번만. 연출 간격(15초)·대기열(5개)·띠 끊김(3분에 한 번)은 시안이 맡는다.
  */
 import { API_BASE } from "@/lib/api";
 import { verifiedOf } from "./brief";
@@ -32,6 +35,14 @@ interface TickerItem {
   u?: string;
 }
 
+/** 시안의 새 이슈 연출 (PR #48 window.__news). i = 지구본 이야기 번호(있으면 그 카드로 엶) */
+interface NewsEvent {
+  id: string; place: string; area: string; cc: string; title: string; n: number; t: number; i?: number;
+}
+interface NewsHook {
+  live(stage: 1 | 2, e: NewsEvent): boolean;
+}
+
 interface LiveHook {
   /** 지구본에 있는 이야기면 고치고 {i, was} 를, 없으면 null */
   story(id: string, patch: { n?: number; ver?: boolean; need?: number; t?: string }): { i: number; was: { n: number; ver: boolean } } | null;
@@ -42,6 +53,7 @@ interface LiveHook {
 declare global {
   interface Window {
     __live?: LiveHook;
+    __news?: NewsHook;
   }
 }
 
@@ -121,19 +133,51 @@ export function startLive(lang: Lang): () => void {
 
   const hook = () => window.__live;
 
+  // 새 이슈 연출: 같은 이슈는 단계마다 한 번만, 확인된 뒤에는 1단계를 다시 보내지 않는다
+  const told = { 1: new Set<string>(), 2: new Set<string>() };
+  // 이슈 제목: 서버의 기계 번역이 있으면 그것, 없으면 한국어는 title_ko, 그 밖은 영어 (띠와 연출이 같은 제목)
+  const titleOf = async (d: IssueOut) => {
+    const mt = (await clusterTitles([d.id], lang)).get(d.id);
+    return mt || (ko && d.title_ko ? d.title_ko : d.title).trim();
+  };
+  // 보낼 연출 단계(보낼 것이 없으면 0). 지구본에 이미 확인된 이야기로 있던 것, 이미 보낸 단계는 넘긴다
+  const newsStage = (d: IssueOut, ver: boolean, r: ReturnType<LiveHook["story"]>): 0 | 1 | 2 => {
+    const fx = window.__news;
+    if (!fx || typeof fx.live !== "function" || !d.country_code) return 0;
+    const stage: 1 | 2 = ver ? 2 : 1;
+    if (told[2].has(d.id) || told[stage].has(d.id) || (ver && r?.was.ver)) return 0;
+    return stage;
+  };
+  const news = (stage: 1 | 2, d: IssueOut, n: number, r: ReturnType<LiveHook["story"]>, title: string) => {
+    const fx = window.__news;
+    const cc = d.country_code || "";
+    // 제목을 기다리는 사이 같은 이슈가 먼저 나갔으면 넘긴다
+    if (!fx || typeof fx.live !== "function" || !cc || told[2].has(d.id) || told[stage].has(d.id)) return;
+    const sent = fx.live(stage, {
+      id: d.id, place: name(cc), area: "", cc, title, n,
+      t: Date.parse(d.last_event_at) || Date.now(),
+      ...(r ? { i: r.i } : {}),
+    });
+    if (sent) told[stage].add(d.id);
+  };
+
   // 이슈 하나 다시 받아서 지구본·띠에
   const applyIssue = async (id: string) => {
     const d = await getJSON<IssueOut>(`/issues/${encodeURIComponent(id)}`);
     const h = hook();
-    // #20 이 사건이 아닌 기사로 판정한 것은 띠·지구본에 올리지 않는다
-    if (!d || !h || stopped || d.cause_status === "hide") return;
+    // #20 이 사건이 아닌 기사로 판정한 것은 띠·지구본·연출에 올리지 않는다
+    if (!d || stopped || d.cause_status === "hide") return;
     const n = Math.max(1, d.independent_sources || 0);
     const ver = verifiedOf(d);
-    const r = h.story(d.id, { n, ver, need: ver ? 0 : Math.max(0, 3 - n), t: d.last_event_at });
-    if (!ver || (r && r.was.ver)) return;
-    const mt = (await clusterTitles([d.id], lang)).get(d.id);
+    const r = h ? h.story(d.id, { n, ver, need: ver ? 0 : Math.max(0, 3 - n), t: d.last_event_at }) : null;
+    const stage = newsStage(d, ver, r);
+    const tick = !!h && ver && !(r && r.was.ver);
+    // 제목(번역 포함)은 연출이나 띠에 쓸 때만 묻는다
+    if (!stage && !tick) return;
+    const title = await titleOf(d);
     if (stopped) return;
-    const title = mt || (ko && d.title_ko ? d.title_ko : d.title).trim();
+    if (stage) news(stage, d, n, r, title);
+    if (!h || !tick) return;
     h.tk({
       t: Date.parse(d.last_event_at) || Date.now(),
       tg: tag.verified, cls: "", pl: name(d.country_code), tx: verTx(n, title),

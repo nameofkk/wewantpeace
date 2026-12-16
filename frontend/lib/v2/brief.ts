@@ -122,8 +122,6 @@ export interface V2Data {
   rank: { cc: string; place: string; n: number; spark: number[]; chg: number }[];
   notices: { tx: string; u?: string; h?: string }[];
   names: Record<string, string>;
-  /** 매일 브리프(매일판 메일) 발송 시각 [시, 분] UTC. 화면은 이 값을 보는 사람의 현지 시각으로 바꿔 보여 준다. */
-  briefUTC: [number, number];
   /** 보드의 "수집 상태" 칸: 공개 /health 응답. feeds·pass 는 워커가 지난 RSS 회차에 실제로 돈 값, last 는 가장 최근 이야기의 마지막 기사 시각(ISO) */
   health: { feeds: number | string; pass: string; api: boolean; beat: boolean; last: string | null };
 }
@@ -383,8 +381,6 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       .slice(0, 2)
       .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), u: communityPostPath(x.id) })),
     names,
-    // 매일판 발송 시각(PR #29 worker/daily): 한국어 22:00 UTC(한국 07:00), 영어 11:00 UTC
-    briefUTC: lang === "ko" ? [22, 0] : [11, 0],
     health: {
       // 워커가 지난 RSS 회차에 실제로 읽은 피드 수. 기록이 아직 없으면(배포 직후 첫 회차 전) 지어낸 숫자 대신 "--"
       feeds: health.collection?.feeds || "--",

@@ -3546,6 +3546,8 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
 #layCred{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(340px,calc(50vw - 360px));display:none;flex-direction:column;align-items:flex-end;gap:6px;font-size:11px;line-height:1.4;text-align:right;color:rgba(233,238,245,.72);text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9);pointer-events:none}
 body.cabin.v-window #layCred:not([hidden]){display:flex}
 #layCredL{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+/* a date never splits across lines (CJK can break between any two characters) */
+#layCredL time{white-space:nowrap}
 #layCredB{display:none}
 #layCred a{pointer-events:auto;color:inherit;text-decoration:none}
 #layCred a:focus-visible{outline:1px solid var(--ink);outline-offset:1px}
@@ -4077,8 +4079,7 @@ const dFit=L=>{const el=$('#dateL'),lb=$('#hudW'),h=$('#hudT');if(!el||!lb||!h)r
  for(const [a,t] of F){if(lb.textContent!==a)lb.textContent=a;if(el.textContent!==t)el.textContent=t;if(!vis||h.scrollWidth<=h.clientWidth+1&&h.getBoundingClientRect().width<=innerWidth-24)break}};
 dFit([['Today',dRd(CAP)]]);new ResizeObserver(()=>dFit()).observe($('#hudT'));addEventListener('resize',()=>dFit());
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
-/* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
-$('#heroP').textContent=`We read about 230\u00A0news feeds around the clock. Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
+{const hf=+((D.health||{}).feeds);$('#heroP').textContent=`${hf?`We read about ${hf} news feeds around the clock.`:'We read news feeds from outlets around the world, around the clock.'} Today ${BRIEF.length} verified changes made the brief, out of ${D.checked} stories we checked, and each one names the outlets that reported it.`}
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
@@ -4194,7 +4195,7 @@ const setRange=d=>{rng=d;const from=new Date(+CAP-(d-1)*864e5).toLocaleDateStrin
  const L=S.reduce((a,b)=>new Date(b.t)>new Date(a.t)?b:a),lo=L.outlets[L.outlets.length-1];$('#ltR').innerHTML=`<span class="lp">${esc(L.place)}</span><span class="lo">${esc(lo.n)} · <span class="num">${utc(lo.t)}</span></span>`}
 const blips=$$('.blip');
 /* shelf */
-$('#addW').onclick=e=>{toast('Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.',{ic:'info'});pulse($('#dvLap'))};
+$('#addW').onclick=()=>{toast('Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.',{ic:'info'});pulse($('#dvLap'))};
 /* the share card is the production link preview (frontend/lib/server/og-card.tsx), rendered for each story */
 let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="tex/og-${S.indexOf(s)}.jpg" width="1200" height="630" alt="Link preview: ${esc(s.h)}, ${s.n} sources" loading="lazy">`};drawShare(BRIEF[0]);
 /* plans: one table; the period switch slides and the prices roll */
@@ -7203,7 +7204,8 @@ $('#hLay').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 const fD=(s,y=true)=>new Date(s.length===10?s+'T00:00Z':s+'Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{}),timeZone:'UTC'});
 const fDT=s=>fD(s)+', '+s.slice(11,16)+' UTC';
 const IODA_OK=false;
-const nM=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+' million':n.toLocaleString('en-GB');
+/* big counts in the reader's own words (1290만, 12,9 millones); English keeps "12.9 million" */
+const nM=n=>{const L=window.WWPL10N&&WWPL10N.lang;if(L&&L!=='en')try{return new Intl.NumberFormat(L+'-u-nu-latn',n>=1e6?{notation:'compact',compactDisplay:'long',maximumFractionDigits:n>=1e7?1:2}:{}).format(n)}catch(e){}return n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+' million':n.toLocaleString('en-GB')};
 $('#layBk').innerHTML=Object.entries(LY).filter(([k])=>k!=='outage'||IODA_OK).map(([k,o])=>`<button type="button" class="lpb" data-l="${k}" aria-pressed="false" style="--lc:${o.c}" aria-label="${o.t}${o.pro?', Pro':''}"><span class="pl" aria-hidden="true">${o.n}</span><span class="ps" aria-hidden="true"><i class="lamp"></i><b class="off">Off</b><b class="on">On</b></span>${o.pro?'<em class="pro" aria-hidden="true">Pro</em>':''}</button>`).join('');
 const sw={night:`<svg viewBox="0 0 30 20" aria-hidden="true"><defs><linearGradient id="lgN"><stop offset="0" stop-color="#14110c"/><stop offset=".55" stop-color="#b9772f"/><stop offset="1" stop-color="#ffe3ad"/></linearGradient></defs><rect y="3" width="30" height="14" rx="2" fill="url(#lgN)" stroke="rgba(255,255,255,.2)"/></svg>`,
  damage:`<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M8 6.5c3-3.2 9-2.4 12-.4s5 6 2 8.2-9.4 2.8-12.4.8-4.6-5.4-1.6-8.6z" fill="#2f86ff" fill-opacity=".72" stroke="#b0deff" stroke-width=".8"/><path d="M1.5 5V1.5H5M25 1.5h3.5V5M28.5 15v3.5H25M5 18.5H1.5V15" fill="none" stroke="#f2f5f9" stroke-width="1.5"/></svg>`,
@@ -7225,7 +7227,7 @@ const laySync=()=>{const n=layOn.size,b=$('#layBtn');b.dataset.on=n>0;$('#layN')
  const ks=Object.keys(LY).filter(k=>layOn.has(k)),fk=layF[layF.length-1];
  $('#layLeg').innerHTML=fk?`<span class="lsw">${sw[fk]}</span><p>${legH[fk]()}</p>`:'<p class="lye">Pick a layer. While it is on, its source stays printed on the glass.</p>';
  $$('#layLeg .lyseg button').forEach(x=>x.onclick=()=>{disV=x.dataset.v;if(layI&&layI.k==='displaced')$('#card').classList.remove('on');laySync()});
- const cr=$('#layCred'),pn=+(cr.dataset.n||0);cr.hidden=!n;cr.dataset.n=n;$('#layCredB').setAttribute('aria-label',`Data sources, ${n}`);if(n>pn)credOpen(true,1);else if(!n)credOpen(false);$('#layCredL').innerHTML=ks.map(k=>{const o=LY[k];return`<span><a href="${o.u}" target="_blank" rel="noopener">${esc(o.cr)}</a>${k==='night'&&LAYD.night.date?' · '+fD(LAYD.night.date):''}${o.terms?` · <a href="${o.terms}" target="_blank" rel="noopener">Terms</a>`:''}${o.dis?` · <a href="${o.dis}" target="_blank" rel="noopener">Disclaimer</a>`:''}</span>`}).join('');
+ const cr=$('#layCred'),pn=+(cr.dataset.n||0);cr.hidden=!n;cr.dataset.n=n;$('#layCredB').setAttribute('aria-label',`Data sources, ${n}`);if(n>pn)credOpen(true,1);else if(!n)credOpen(false);$('#layCredL').innerHTML=ks.map(k=>{const o=LY[k];return`<span><a href="${o.u}" target="_blank" rel="noopener">${esc(o.cr)}</a>${k==='night'&&LAYD.night.date?' · <time>'+fD(LAYD.night.date)+'</time>':''}${o.terms?` · <a href="${o.terms}" target="_blank" rel="noopener">Terms</a>`:''}${o.dis?` · <a href="${o.dis}" target="_blank" rel="noopener">Disclaimer</a>`:''}</span>`}).join('');
  if(layI&&!layOn.has(layI.k)){$('#card').classList.remove('on');layI=null}requestAnimationFrame(measure)};
 let credT=0;
 function credOpen(o,auto){const cr=$('#layCred');cr.classList.toggle('open',o);$('#layCredB').setAttribute('aria-expanded',o);clearTimeout(credT);if(o&&auto)credT=setTimeout(()=>credOpen(false),5000);requestAnimationFrame(measure)}
@@ -7246,7 +7248,7 @@ const openLay=o=>{closePaper();if(typeof credOpen==='function')credOpen(false);c
   <dl class="wdl"><dt>Event</dt><dd>${fDT(ev)}</dd><dt>Mapping began</dt><dd>${fDT(ac)}</dd><dt>Areas mapped</dt><dd>${na}</dd><dt>Maps delivered</dt><dd>${np}</dd></dl>
   <div class="wfoot"><a href="https://rapidmapping.emergency.copernicus.eu/${code}" target="_blank" rel="noopener">Copernicus Emergency Management Service (© ${ac.slice(0,4)} European Union), ${code}</a>. For information only, not for safety decisions.</div>`}
  else if(o.k==='displaced'){const[iso,name,,,ref,asy,idp,oip,tot]=o.r;
-  h=`<div class="pl">Displaced people · ${o.v==='origin'?'fled from':'hosted in'} · ${LAYD.displaced.year}</div><h3 id="cardH">${esc(name)}</h3><div class="lynum">${nM(tot)}</div>
+  h=`<div class="pl">Displaced people · ${o.v==='origin'?'fled from':'hosted in'} · ${LAYD.displaced.year}</div><h3 id="cardH">${esc(name)}</h3><div class="lynum" translate="no">${nM(tot)}</div>
   <dl class="wdl"><dt>Refugees</dt><dd>${ref.toLocaleString('en-GB')}</dd><dt>Asylum-seekers</dt><dd>${asy.toLocaleString('en-GB')}</dd><dt>Internally displaced</dt><dd>${idp.toLocaleString('en-GB')}</dd><dt>Other in need of protection</dt><dd>${oip.toLocaleString('en-GB')}</dd></dl>
   <p class="lyc">${o.v==='origin'?'People from here who left their homes, in this country or abroad.':'People living here after fleeing, including people displaced inside the country.'} Returnees and stateless people are not in the total.</p>${(()=>{const rt=LAYD.flows.filter(f=>f[o.v==='origin'?0:1]===iso).slice(0,3),on=c=>(LAYD.displaced.origin.find(r=>r[0]===c)||[,c])[1];return rt.length?`<p class="lyc">${o.v==='origin'?'Largest routes out':'Largest routes in'}: ${rt.map(f=>`${esc(o.v==='origin'?f[2]:on(f[0]))} ${nM(f[5])}`).join(', ')}.</p>`:''})()}
   <div class="wfoot"><a href="${L.u}" target="_blank" rel="noopener">${L.cr}</a> · <a class="nw" href="${L.terms}" target="_blank" rel="noopener">Terms of use</a></div>`}

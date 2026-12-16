@@ -40,7 +40,7 @@ const META_KO = {
 <li>알림: 내가 고른 곳에서 확인된 변화가 생기면 푸시 알림</li>
 <li>수집: 뉴스 RSS와 텔레그램 10분마다, GDELT 15분마다, ReliefWeb, USGS</li>
 </ul>`,
-  nav: `<a href="${SITE}/home">오늘 달라진 일</a> <a href="${SITE}/tension">나라별 순위</a> <a href="${SITE}/feed">신문 보기</a> <a href="${SITE}/map">지구본</a>`,
+  nav: `<a href="${SITE}/brief">주간 브리프</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보처리방침</a>`,
 };
 
 const META_EN = {
@@ -59,7 +59,7 @@ const META_EN = {
 <li>Alerts: push notifications for verified changes in the places you follow</li>
 <li>Collection: news RSS feeds and Telegram every 10 minutes, GDELT every 15 minutes, ReliefWeb, USGS</li>
 </ul>`,
-  nav: `<a href="${SITE}/home">Today's changes</a> <a href="${SITE}/tension">Country ranking</a> <a href="${SITE}/feed">Newspaper</a> <a href="${SITE}/map">Globe</a>`,
+  nav: `<a href="${SITE}/brief">Weekly brief</a> <a href="${SITE}/upgrade">Plans</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">Terms</a> <a href="${SITE}/privacy">Privacy</a>`,
 };
 
 const BOT_META: Record<AppLang, HomeMeta> = {

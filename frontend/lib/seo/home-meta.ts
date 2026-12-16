@@ -2,7 +2,7 @@
  * 첫 화면(/) 검색 봇용 HTML 문구 : 한국어·영어 밖의 8개 언어.
  *
  * 한국어·영어 원문은 middleware.ts 의 META_KO / META_EN 에 있다. 그 문구를 바꾸면 여기 8개도 같이 바꾼다
- * (Claude 번역, 2026-12-13. 원어민 검수 전).
+ * (Claude 번역, 2026-12-13. 2026-12-15 캐빈 첫 화면 기준으로 desc·본문·nav 교체, title·h1 은 그대로. 원어민 검수 전).
  * 언어별 주소는 영어 /, 나머지 /?lang=xx (lib/languages.ts, 이슈 페이지의 ?lang=ko 와 같은 방식).
  * 문자열은 HTML 에 그대로 들어가므로 & < > 는 &amp; 처럼 써야 한다.
  */
@@ -26,12 +26,14 @@ interface HomeCopy {
   desc: string;
   h1: string;
   intro: string;
+  /** 지구본, 매일 브리프, 알림, 주간 브리프 메일, 계산법 */
   items: [string, string, string, string, string];
-  /** 대시보드, 긴장도 순위, 분쟁 피드, 글로벌 지도 */
-  nav: [string, string, string, string];
+  /** 주간 브리프, 요금제, API, 이용약관, 개인정보처리방침 */
+  nav: [string, string, string, string, string];
 }
 
-const NAV_PATHS = ["/home", "/tension", "/feed", "/map"] as const;
+/** 옛 /home /tension /feed /map 은 캐빈 창으로 리다이렉트되므로(lib/v2-retired.ts) 봇에게는 따로 있는 페이지만 알린다 */
+const NAV_PATHS = ["/brief", "/upgrade", "/api-docs", "/terms", "/privacy"] as const;
 
 function build(lang: AppLang, c: HomeCopy): HomeMeta {
   return {
@@ -49,115 +51,115 @@ function build(lang: AppLang, c: HomeCopy): HomeMeta {
 export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = {
   zh: build("zh", {
     title: "实时战争地图与冲突追踪 | WeWantPeace",
-    desc: "实时追踪全球战争与冲突。实时地图、各国紧张局势排名、AI 分析与提醒",
+    desc: "追踪全球战争与冲突。地球仪和每日简报只显示 3 家独立媒体确认的变化，并附上各自的来源。",
     h1: "实时战争地图与冲突追踪",
-    intro: "实时追踪战争与冲突对你日常生活的影响。",
+    intro: "查看独立媒体已确认的冲突与安全变化，以及发生在哪里。",
     items: [
-      "紧张局势排名：按紧张程度为各国排名，每 15 分钟更新",
-      "风险雷达：从军事、能源、贸易、粮食、金融五个维度评估风险",
-      "市场快照：与冲突相关的石油、黄金、天然气价格和汇率",
-      "全球冲突地图：热力图与实时标记",
-      "提醒：你关注的国家有新动态时推送通知",
+      "地球仪：按地点显示已确认的变化，以及报道每条变化的媒体",
+      "每日简报：今天已确认的新闻，按报道它的独立媒体数量排序",
+      "提醒：你关注的地点有 3 家媒体一致报道时推送提醒。在此之前的快速提醒可自行选择是否开启",
+      "每周简报邮件，无需账户",
+      "方法：新闻如何核实和排序，所有更正均有记录",
     ],
-    nav: ["仪表板", "紧张局势排名", "冲突动态", "全球地图"],
+    nav: ["每周简报", "价格方案", "API", "服务条款", "隐私政策"],
   }),
   es: build("es", {
     title: "Mapa de guerra en vivo y seguimiento de conflictos | WeWantPeace",
-    desc: "Sigue guerras y conflictos de todo el mundo en tiempo real. Mapa en vivo, ranking de tensión por país, análisis con IA y alertas",
+    desc: "Sigue guerras y conflictos en todo el mundo. Un globo y un resumen diario muestran solo los cambios que confirman 3 medios independientes, con sus fuentes.",
     h1: "Mapa de guerra en vivo y seguimiento de conflictos",
-    intro: "Sigue en tiempo real cómo la guerra y los conflictos afectan tu vida diaria.",
+    intro: "Mira qué cambios de conflicto y seguridad han confirmado medios independientes, y dónde.",
     items: [
-      "Ranking de tensión: países ordenados por nivel de tensión, actualizado cada 15 minutos",
-      "Radar de riesgo: evaluación en 5 ejes (militar, energía, comercio, alimentos y finanzas)",
-      "Resumen de mercados: precios del petróleo, el oro y el gas, y tipos de cambio vinculados a los conflictos",
-      "Mapa global de conflictos: mapa de calor y marcadores en tiempo real",
-      "Alertas: notificaciones push de los países que sigues",
+      "Globo: cambios confirmados por lugar, con los medios que informaron de cada uno",
+      "Resumen diario: las noticias confirmadas de hoy, ordenadas por cuántos medios independientes las publican",
+      "Alertas: alertas push de los lugares que sigues, enviadas cuando 3 medios coinciden. Las alertas rápidas previas son opcionales",
+      "Resumen semanal por correo, sin necesidad de cuenta",
+      "Método: cómo se verifican y ordenan las noticias, con todas las correcciones registradas",
     ],
-    nav: ["Panel", "Ranking de tensión", "Noticias de conflictos", "Mapa global"],
+    nav: ["Resumen semanal", "Planes", "API", "Términos", "Privacidad"],
   }),
   ar: build("ar", {
     title: "خريطة الحروب المباشرة ومتابعة النزاعات | WeWantPeace",
-    desc: "تابع الحروب والنزاعات حول العالم لحظة بلحظة. خريطة مباشرة، وترتيب الدول حسب التوتر، وتحليل بالذكاء الاصطناعي، وتنبيهات",
+    desc: "تابع الحروب والنزاعات حول العالم. تعرض الكرة الأرضية والموجز اليومي فقط التغييرات التي تؤكدها 3 وسائل إعلام مستقلة، مع مصادر كل منها.",
     h1: "خريطة الحروب المباشرة ومتابعة النزاعات",
-    intro: "تابع لحظة بلحظة كيف تؤثر الحروب والنزاعات في حياتك اليومية.",
+    intro: "اطّلع على تغييرات النزاعات والأمن التي أكدتها وسائل إعلام مستقلة، وأين حدثت.",
     items: [
-      "ترتيب التوتر: الدول مرتبة حسب مستوى التوتر، ويُحدَّث كل 15 دقيقة",
-      "رادار المخاطر: تقييم المخاطر على 5 محاور هي العسكري والطاقة والتجارة والغذاء والمال",
-      "لمحة عن الأسواق: أسعار النفط والذهب والغاز وأسعار الصرف المرتبطة بالنزاعات",
-      "خريطة النزاعات العالمية: خريطة حرارية وعلامات مباشرة",
-      "التنبيهات: إشعارات فورية عن الدول التي تتابعها",
+      "الكرة الأرضية: التغييرات المؤكدة حسب المكان، مع وسائل الإعلام التي نقلت كلًا منها",
+      "الموجز اليومي: أخبار اليوم المؤكدة، مرتبة حسب عدد وسائل الإعلام المستقلة التي تنقلها",
+      "التنبيهات: إشعارات فورية عن الأماكن التي تتابعها، تُرسل عندما تتفق 3 وسائل إعلام. التنبيهات السريعة قبل ذلك اختيارية",
+      "الموجز الأسبوعي عبر البريد الإلكتروني، دون الحاجة إلى حساب",
+      "المنهجية: كيف يتم التحقق من الأخبار وترتيبها، مع سجل لكل تصحيح",
     ],
-    nav: ["لوحة المعلومات", "ترتيب التوتر", "أخبار النزاعات", "الخريطة العالمية"],
+    nav: ["الموجز الأسبوعي", "خطط الاشتراك", "API", "الشروط", "الخصوصية"],
   }),
   pt: build("pt", {
     title: "Mapa de guerra ao vivo e monitor de conflitos | WeWantPeace",
-    desc: "Acompanhe guerras e conflitos no mundo todo em tempo real. Mapa ao vivo, ranking de tensão por país, análise com IA e alertas",
+    desc: "Acompanhe guerras e conflitos no mundo todo. Um globo e um resumo diário mostram só mudanças confirmadas por 3 veículos independentes, com suas fontes.",
     h1: "Mapa de guerra ao vivo e monitor de conflitos",
-    intro: "Acompanhe em tempo real como guerras e conflitos afetam o seu dia a dia.",
+    intro: "Veja quais mudanças de conflito e segurança veículos independentes confirmaram, e onde.",
     items: [
-      "Ranking de tensão: países classificados pelo nível de tensão, atualizado a cada 15 minutos",
-      "Radar de risco: avaliação em 5 eixos (militar, energia, comércio, alimentos e finanças)",
-      "Panorama do mercado: preços de petróleo, ouro e gás e câmbio ligados aos conflitos",
-      "Mapa global de conflitos: mapa de calor e marcadores em tempo real",
-      "Alertas: notificações push dos países que você segue",
+      "Globo: mudanças confirmadas por lugar, com os veículos que noticiaram cada uma",
+      "Resumo diário: as notícias confirmadas de hoje, ordenadas por quantos veículos independentes as publicam",
+      "Alertas: alertas push dos lugares que você segue, enviados quando 3 veículos concordam. Alertas rápidos antes disso são opcionais",
+      "Resumo semanal por e-mail, sem precisar de conta",
+      "Método: como as notícias são verificadas e ordenadas, com todas as correções registradas",
     ],
-    nav: ["Painel", "Ranking de tensão", "Feed de conflitos", "Mapa global"],
+    nav: ["Resumo semanal", "Planos", "API", "Termos", "Privacidade"],
   }),
   fr: build("fr", {
     title: "Carte des guerres en direct et suivi des conflits | WeWantPeace",
-    desc: "Suivez les guerres et les conflits du monde entier en temps réel. Carte en direct, classement des pays par tension, analyse par IA et alertes",
+    desc: "Guerres et conflits dans le monde entier. Un globe et un brief quotidien ne montrent que les changements confirmés par 3 médias indépendants, avec leurs sources.",
     h1: "Carte des guerres en direct et suivi des conflits",
-    intro: "Suivez en temps réel l’impact des guerres et des conflits sur votre quotidien.",
+    intro: "Voyez quels changements liés aux conflits et à la sécurité ont été confirmés par des médias indépendants, et où.",
     items: [
-      "Classement des tensions : pays classés selon leur niveau de tension, mis à jour toutes les 15 minutes",
-      "Radar des risques : évaluation sur 5 axes (militaire, énergie, commerce, alimentation, finance)",
-      "Aperçu des marchés : prix du pétrole, de l’or et du gaz, et taux de change liés aux conflits",
-      "Carte mondiale des conflits : carte de chaleur et marqueurs en temps réel",
-      "Alertes : notifications push pour les pays que vous suivez",
+      "Globe : changements confirmés par lieu, avec les médias qui ont rapporté chacun d’eux",
+      "Brief quotidien : les informations confirmées du jour, classées selon le nombre de médias indépendants qui les rapportent",
+      "Alertes : alertes push pour les lieux que vous suivez, envoyées dès que 3 médias concordent. Les alertes rapides avant cela sont facultatives",
+      "Brief hebdomadaire par e-mail, sans compte",
+      "Méthode : comment les informations sont vérifiées et classées, avec toutes les corrections consignées",
     ],
-    nav: ["Tableau de bord", "Classement des tensions", "Fil des conflits", "Carte mondiale"],
+    nav: ["Brief hebdomadaire", "Formules", "API", "Conditions", "Confidentialité"],
   }),
   ja: build("ja", {
     title: "リアルタイム戦争マップ・紛争トラッカー | WeWantPeace",
-    desc: "世界の戦争と紛争をリアルタイムで追跡。ライブマップ、国別の緊張度ランキング、AI 分析、通知",
+    desc: "世界の戦争と紛争を追跡。地球儀と毎日のブリーフィングには、独立したメディア3社が確認した変化だけを出典付きで表示します。",
     h1: "リアルタイム戦争マップ・紛争トラッカー",
-    intro: "戦争や紛争が日々の暮らしにどう影響するかをリアルタイムで追跡します。",
+    intro: "独立したメディアが確認した紛争・安全保障の変化を、場所ごとに確認できます。",
     items: [
-      "緊張度ランキング：緊張度の高い順に国を並べ、15 分ごとに更新",
-      "リスクレーダー：軍事・エネルギー・貿易・食料・金融の 5 軸でリスクを評価",
-      "マーケット概況：紛争に関連する原油・金・ガス価格と為替レート",
-      "世界の紛争マップ：ヒートマップとリアルタイムのマーカー",
-      "通知：フォローしている国の新しい動きをプッシュ通知でお知らせ",
+      "地球儀：場所ごとの確認済みの変化と、それぞれを報じたメディア",
+      "毎日のブリーフィング：今日確認されたニュースを、報じた独立メディアの数が多い順に",
+      "通知：フォローしている場所について、メディア3社の報道が一致した時点でプッシュ通知。それより前の速報通知は任意",
+      "週間ブリーフィングをメールで。アカウント不要",
+      "方法：ニュースの確認と順位付けの基準、すべての訂正履歴",
     ],
-    nav: ["ダッシュボード", "緊張度ランキング", "紛争フィード", "世界地図"],
+    nav: ["週間ブリーフィング", "料金プラン", "API", "利用規約", "プライバシーポリシー"],
   }),
   ru: build("ru", {
     title: "Карта войн в реальном времени и мониторинг конфликтов | WeWantPeace",
-    desc: "Следите за войнами и конфликтами по всему миру в реальном времени. Живая карта, рейтинг стран по напряжённости, ИИ-анализ и оповещения",
+    desc: "Войны и конфликты по всему миру. Глобус и ежедневная сводка показывают только изменения, которые подтвердили 3 независимых СМИ, с источниками.",
     h1: "Карта войн в реальном времени и мониторинг конфликтов",
-    intro: "Следите в реальном времени за тем, как войны и конфликты влияют на вашу повседневную жизнь.",
+    intro: "Узнайте, какие изменения в конфликтах и сфере безопасности подтвердили независимые СМИ и где.",
     items: [
-      "Рейтинг напряжённости: страны по уровню напряжённости, обновление каждые 15 минут",
-      "Радар рисков: оценка по 5 направлениям (военное, энергетика, торговля, продовольствие, финансы)",
-      "Обзор рынков: цены на нефть, золото и газ и валютные курсы в связи с конфликтами",
-      "Глобальная карта конфликтов: тепловая карта и метки в реальном времени",
-      "Оповещения: push-уведомления по странам, за которыми вы следите",
+      "Глобус: подтверждённые изменения по местам и СМИ, сообщившие о каждом из них",
+      "Ежедневная сводка: подтверждённые новости дня в порядке числа независимых СМИ, которые о них сообщают",
+      "Оповещения: push-уведомления по местам, за которыми вы следите, когда 3 СМИ сообщают одно и то же. Быстрые оповещения до этого включаются по желанию",
+      "Еженедельная сводка по почте, без аккаунта",
+      "Метод: как новости проверяются и ранжируются, все исправления сохраняются",
     ],
-    nav: ["Панель", "Рейтинг напряжённости", "Лента конфликтов", "Карта мира"],
+    nav: ["Еженедельная сводка", "Тарифы", "API", "Условия", "Конфиденциальность"],
   }),
   id: build("id", {
     title: "Peta Perang Langsung &amp; Pemantau Konflik | WeWantPeace",
-    desc: "Pantau perang dan konflik di seluruh dunia secara real time. Peta langsung, peringkat ketegangan negara, analisis AI, dan peringatan",
+    desc: "Pantau perang dan konflik di seluruh dunia. Globe dan ringkasan harian hanya menampilkan perubahan yang dikonfirmasi 3 media independen, beserta sumbernya.",
     h1: "Peta Perang Langsung &amp; Pemantau Konflik",
-    intro: "Pantau secara real time bagaimana perang dan konflik memengaruhi kehidupan sehari-hari Anda.",
+    intro: "Lihat perubahan konflik dan keamanan yang telah dikonfirmasi media independen, dan di mana terjadinya.",
     items: [
-      "Peringkat ketegangan: negara diurutkan berdasarkan tingkat ketegangan, diperbarui setiap 15 menit",
-      "Radar risiko: penilaian risiko pada 5 sumbu (militer, energi, perdagangan, pangan, keuangan)",
-      "Ringkasan pasar: harga minyak, emas, gas, dan nilai tukar yang terkait dengan konflik",
-      "Peta konflik global: peta panas dan penanda real time",
-      "Peringatan: notifikasi push untuk negara yang Anda ikuti",
+      "Globe: perubahan terkonfirmasi per tempat, beserta media yang melaporkan masing-masing",
+      "Ringkasan harian: berita terkonfirmasi hari ini, diurutkan menurut jumlah media independen yang melaporkannya",
+      "Peringatan: notifikasi push untuk tempat yang Anda ikuti, dikirim setelah 3 media sepakat. Peringatan cepat sebelum itu bersifat opsional",
+      "Ringkasan mingguan lewat email, tanpa perlu akun",
+      "Metode: cara berita diperiksa dan diurutkan, dengan semua koreksi tercatat",
     ],
-    nav: ["Dasbor", "Peringkat Ketegangan", "Berita Konflik", "Peta Global"],
+    nav: ["Ringkasan mingguan", "Paket", "API", "Ketentuan", "Privasi"],
   }),
 };
 
