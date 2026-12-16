@@ -238,7 +238,8 @@ class TestUserAreaConstraints:
         db.add(prefs)
         await db.flush()
 
-        assert prefs.language == "ko"
+        assert prefs.language == "en"
+        assert prefs.language_source is None
         assert prefs.min_severity == 35
         assert prefs.timezone == "Asia/Seoul"
 

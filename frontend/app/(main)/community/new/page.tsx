@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAppStore } from "@/lib/store";
 import { t } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { API_BASE, useMe } from "@/lib/api";
 import { communityPostPath } from "@/lib/toss-nav";
 import RichEditor from "@/components/community/RichEditor";
@@ -434,7 +435,7 @@ export default function NewPostPage() {
                               </span>
                             )}
                             <span className="text-[10px] text-muted-foreground">
-                              {t(lang, "new_post_severity")} {issue.severity}
+                              {t(lang, "new_post_severity")} {severityWord(issue.severity, lang, issue.topic)}
                             </span>
                           </div>
                         </div>

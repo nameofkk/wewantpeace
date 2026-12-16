@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위젯 문구(영어). 한국어는 values-ko. 느낌표·겁주는 말 없이, 확인 기준을 그대로 -->
+<resources>
+  <string name="wwp_widget_app_name">WeWantPeace</string>
+  <string name="wwp_widget_globe_name">Globe</string>
+  <string name="wwp_widget_globe_desc">Countries with changes in the last 48 hours, on today\'s Earth</string>
+  <string name="wwp_widget_brief_name">Brief</string>
+  <string name="wwp_widget_brief_desc">The latest verified change in the countries you follow</string>
+  <string name="wwp_widget_level_1">Watch</string>
+  <string name="wwp_widget_level_2">Serious</string>
+  <string name="wwp_widget_level_3">Severe</string>
+  <string name="wwp_widget_level_4">Critical</string>
+  <string name="wwp_widget_verified_n">Verified by %1$d outlets</string>
+  <string name="wwp_widget_unverified_n">Unconfirmed, %1$d outlets so far</string>
+  <string name="wwp_widget_now">just now</string>
+  <string name="wwp_widget_min_ago">%1$d min ago</string>
+  <string name="wwp_widget_h_ago">%1$d h ago</string>
+  <string name="wwp_widget_d_ago">%1$d d ago</string>
+  <string name="wwp_widget_updated_utc">%1$s UTC</string>
+  <string name="wwp_widget_waiting">Waiting for the first update</string>
+  <string name="wwp_widget_no_changes">No verified changes in the last 48 hours</string>
+  <string name="wwp_widget_country_quiet">No verified change in the last 48 hours</string>
+  <string name="wwp_widget_followed">Countries you follow</string>
+  <string name="wwp_widget_world">Verified changes</string>
+  <string name="wwp_widget_globe_count">%1$d countries with verified changes</string>
+  <string name="wwp_widget_error">Could not draw the widget. Open the app to refresh.</string>
+</resources>

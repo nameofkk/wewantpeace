@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Lang } from "./i18n";
+import { detectDeviceLang, getLangChoice, legacyLang, setLangChoice } from "./languages";
 
 export type Theme = "dark" | "light";
 
@@ -86,7 +87,8 @@ export const useAppStore = create<AppStore>()(
       userPlan: "free",
       trendingTab: "global",
       myCountries: [],
-      lang: (typeof navigator !== "undefined" && navigator.language?.startsWith("ko")) ? "ko" : "en",
+      // 처음 연 사람: 직접 고른 언어 > 기기 언어 (lib/languages.ts). 옛 화면은 한국어·영어뿐이라 그 밖은 영어.
+      lang: legacyLang(getLangChoice() ?? detectDeviceLang()),
       theme: "dark",
       homeCountry: "",
       missedAlertCount: 0,
@@ -130,7 +132,11 @@ export const useAppStore = create<AppStore>()(
       },
       removeMyCountry: (code) =>
         set((state) => ({ myCountries: state.myCountries.filter((c) => c !== code) })),
-      setLang: (lang) => set({ lang }),
+      // 설정에서 직접 고른 언어: 쿠키에도 남겨 새 화면(/v2)·다음 방문이 같이 따른다
+      setLang: (lang) => {
+        setLangChoice(lang);
+        set({ lang });
+      },
       setHomeCountry: (code) => set({ homeCountry: code }),
       setTheme: (theme) => {
         set({ theme });

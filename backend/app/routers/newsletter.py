@@ -282,11 +282,11 @@ def _simple_page(title: str, body: str, lang: str = "en") -> HTMLResponse:
 @router.get("/weekly/{week_key}")
 @limiter.limit("60/minute")
 async def weekly_web(request: Request, response: Response, week_key: str,
-                     lang: str = Query("en", pattern="^(en|ko)$"), db: AsyncSession = Depends(get_db)):
+                     lang: str = Query("en", pattern="^(en|ko|zh|es|ar|pt|fr|ja|ru|id)$"), db: AsyncSession = Depends(get_db)):
     """주간 브리핑 웹판 — 메일의 '브라우저로 보기'·다른 언어판 링크가 여기로 온다."""
     import re as _re
     from backend.app.models.weekly_edition import WeeklyEdition
-    from worker.weekly.render import render_email
+    from worker.weekly.letter import render_mail
 
     if week_key == "latest":
         row = (await db.execute(select(WeeklyEdition).order_by(WeeklyEdition.created_at.desc()).limit(1))).scalar_one_or_none()
@@ -296,7 +296,7 @@ async def weekly_web(request: Request, response: Response, week_key: str,
         row = None
     if row is None:
         raise HTTPException(404, detail="Edition not found")
-    mail = render_email(row.data, lang)
+    mail = render_mail(row.data, lang)
     return HTMLResponse(content=mail["html"])
 
 
@@ -346,9 +346,12 @@ async def _set_lang(db: AsyncSession, t: str, k: str, lang: str) -> bool:
         return False
     pref = (await db.execute(select(UserPreference).where(UserPreference.user_id == user.id))).scalar_one_or_none()
     if pref is None:
-        db.add(UserPreference(user_id=user.id, language=lang))
+        pref = UserPreference(user_id=user.id, language=lang)
+        db.add(pref)
     else:
         pref.language = lang
+    if hasattr(UserPreference, "language_source"):  # 0075 마이그레이션 뒤: 직접 고른 언어로 표시
+        pref.language_source = "chosen"
     try:
         # 회원 설정의 언어는 기본값(ko)이라 믿을 수 없어서, 직접 고른 사람을 따로 기억한다 (worker/weekly/send.py)
         await get_redis().sadd("weekly:lang_chosen", str(user.id))
@@ -362,11 +365,12 @@ async def _set_lang(db: AsyncSession, t: str, k: str, lang: str) -> bool:
 async def weekly_lang_confirm(request: Request, response: Response,
                               t: str = Query(..., min_length=10, max_length=64),
                               k: str = Query("user", pattern="^(user|subscriber)$"),
-                              lang: str = Query(..., pattern="^(en|ko)$")):
+                              lang: str = Query(..., pattern="^(en|ko|zh|es|ar|pt|fr|ja|ru|id)$")):
     """확인 화면만 — 메일 보안 스캐너가 링크를 미리 열어도 설정이 바뀌지 않게 저장은 POST 로."""
     import html as _h
-    label = "앞으로 한국어판으로 받기" if lang == "ko" else "Send me the English edition from now on"
-    head = "한국어판으로 바꿀까요?" if lang == "ko" else "Switch to the English edition?"
+    name = _LANG_NAMES.get(lang, "English")
+    label = "앞으로 한국어판으로 받기" if lang == "ko" else f"Send me the {name} edition from now on"
+    head = "한국어판으로 바꿀까요?" if lang == "ko" else f"Switch to the {name} edition?"
     body = (f"<h2 style='margin:0 0 16px;'>{head}</h2>"
             f"<form method='post' action='/newsletter/lang?t={_h.escape(t)}&k={_h.escape(k)}&lang={lang}'>"
             "<button type='submit' style='width:100%;padding:14px;border:0;border-radius:10px;background:#0B1220;"
@@ -379,7 +383,7 @@ async def weekly_lang_confirm(request: Request, response: Response,
 async def weekly_lang_set(request: Request, response: Response,
                           t: str = Query(..., min_length=10, max_length=64),
                           k: str = Query("user", pattern="^(user|subscriber)$"),
-                          lang: str = Query(..., pattern="^(en|ko)$"),
+                          lang: str = Query(..., pattern="^(en|ko|zh|es|ar|pt|fr|ja|ru|id)$"),
                           db: AsyncSession = Depends(get_db)):
     ok = await _set_lang(db, t, k, lang)
     if not ok:
@@ -387,4 +391,9 @@ async def weekly_lang_set(request: Request, response: Response,
     await db.flush()
     if lang == "ko":
         return _simple_page("바꿨어요", "<h2 style='margin:0 0 8px;'>다음 호부터 한국어로 보내드려요</h2>", "ko")
-    return _simple_page("Done", "<h2 style='margin:0 0 8px;'>You'll get the English edition from the next issue</h2>")
+    return _simple_page("Done", f"<h2 style='margin:0 0 8px;'>You'll get the {_LANG_NAMES.get(lang, 'English')} edition from the next issue</h2>")
+
+
+# 주간 편지 10개 언어 (worker/weekly/send.py LANGS 와 같다). 확인 화면은 그 언어의 자기 이름으로 보여 준다
+_LANG_NAMES = {"en": "English", "ko": "한국어", "zh": "中文", "es": "Español", "ar": "العربية", "pt": "Português",
+               "fr": "Français", "ja": "日本語", "ru": "Русский", "id": "Bahasa Indonesia"}

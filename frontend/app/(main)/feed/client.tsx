@@ -506,7 +506,7 @@ function RisingCard({ risingItems, allItems, lang, onNavigate }: { risingItems: 
         return (
           <div className="border-t border-border/40 bg-secondary/20 overflow-hidden h-8 flex items-center">
             <span className="shrink-0 px-2.5 text-[9px] font-bold text-muted-foreground whitespace-nowrap border-r border-border/40 leading-none">
-              {hasDelta ? (lang === "ko" ? "📈 KScore 변동" : "📈 KScore Δ") : "📊 KScore"}
+              {hasDelta ? (lang === "ko" ? "KScore 변동" : "KScore Δ") : "KScore"}
             </span>
             <div className="overflow-hidden flex-1 h-full flex items-center">
               <div className="ticker-track-medium">

@@ -23,6 +23,9 @@ from backend.app.models.raw_event import RawEvent
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.cluster_change_log import ClusterChangeLog
 from backend.app.services.geo_safety import blur_point
+from backend.app.services.cause_relevance import assess_cluster
+from backend.app.services.severity_level import level_of
+from backend.app.services.source_terms import display_terms
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -39,8 +42,12 @@ class ClusterOut(BaseModel):
     lon: Optional[float]
     # 군사 사건은 좌표를 흐려서 내보냄. 값이 있으면 "약 N km 범위" (None = 원래 위치)
     location_precision_km: Optional[float] = None
+    # 원인 기사 관련성 검사 (나라 지정 없이): "show" / "unverified"(확인 중) / "hide"(브리프·띠에서 뺄 것)
+    cause_status: Optional[str] = None
     country_code: Optional[str]
     severity: int
+    # 피해 단계 1~4 (화면 정의). AI 가 매긴 harm_level, 없으면 severity 로 어림 (services/severity_level.py)
+    level: int = 1
     confidence: float
     event_count: int
     is_spike: bool = False  # v7: deprecated, always False
@@ -84,6 +91,9 @@ class EventOut(BaseModel):
     source_name: Optional[str] = None   # 출처 채널/매체명
     source_url: Optional[str] = None    # 원문 링크 (RSS: 기사 URL, Telegram: t.me 링크)
     image_url: Optional[str] = None     # 기사 사진 — 링크 미리보기(OG) 배경 후보
+    # 출처 약관 표시 조건 (services/source_terms.display_terms). 표에 없는 출처면 None.
+    # 예: RFE/RL 은 {"excerpt": true, "translated_from": "fa", ...} → 화면이 "발췌 · 번역" 표시와 원문 링크를 단다
+    terms: Optional[dict] = None
     event_time: str
     country_code: Optional[str]
     entity_anchor: Optional[str]
@@ -119,8 +129,10 @@ def _cluster_to_out(c: IssueCluster) -> ClusterOut:
         lat=point.lat,
         lon=point.lon,
         location_precision_km=point.precision_km,
+        cause_status=assess_cluster(c).status,
         country_code=c.country_code,
         severity=c.severity,
+        level=level_of(c),
         confidence=round(c.confidence, 3),
         event_count=c.event_count,
         is_spike=False,  # v7: deprecated
@@ -170,6 +182,8 @@ def _event_to_out(
                      else None) or (sc.display_name if sc else None),
         source_url=_build_source_url(raw, sc),
         image_url=getattr(e, "image_url", None),
+        terms=display_terms(_build_source_url(raw, sc), sc.feed_url if sc else None,
+                            lang=raw.lang if raw is not None else None),
         event_time=e.event_time.isoformat(),
         country_code=e.country_code,
         entity_anchor=e.entity_anchor,
@@ -473,14 +487,15 @@ async def get_cluster_signals(
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid cluster_id")
 
-    from backend.app.models.signal_point import SignalPoint, ACTIVE_SIGNAL_TYPES
+    from backend.app.models.signal_point import SignalPoint
+    from backend.app.core.data_licenses import active_signal_types
 
-    # GPS 교란·트래픽 이상(약관상 비상업 전용, 2026-12-13 중지)으로 예전에 매칭된 행은 내보내지 않는다
+    # 이용 허락이 없는 유형(IODA 허락 전, GPS 교란·트래픽 이상)으로 매칭된 행은 내보내지 않는다
     result = await db.execute(
         select(SignalPoint)
         .where(
             SignalPoint.matched_cluster_id == uid,
-            SignalPoint.signal_type.in_(ACTIVE_SIGNAL_TYPES),
+            SignalPoint.signal_type.in_(active_signal_types()),
         )
         .order_by(SignalPoint.observed_at.desc())
         .limit(50)

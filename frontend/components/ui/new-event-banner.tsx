@@ -9,6 +9,7 @@ import { API_BASE, useMyPreferences } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
 import { t, getTensionLevelLabel } from "@/lib/i18n";
 import { issueDetailPath } from "@/lib/toss-nav";
+import { LIVE_EVENT } from "@/lib/hooks/useLiveEvents";
 const POLL_INTERVAL = 60_000;
 const AUTO_DISMISS_MS = 9_000;
 
@@ -189,6 +190,20 @@ export function NewEventBanner() {
     return () => { clearTimeout(initial); clearInterval(interval); };
   }, [poll]);
 
+  // 실시간 신호가 오면 60초를 기다리지 않고 바로 확인 (신호가 몰리면 1.5초 모아서 한 번)
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const onLive = () => {
+      if (t) clearTimeout(t);
+      t = setTimeout(poll, 1_500);
+    };
+    window.addEventListener(LIVE_EVENT, onLive);
+    return () => {
+      window.removeEventListener(LIVE_EVENT, onLive);
+      if (t) clearTimeout(t);
+    };
+  }, [poll]);
+
   useEffect(() => {
     if (!visible || !banner) return;
     dismissTimer.current = setTimeout(dismiss, AUTO_DISMISS_MS);
@@ -227,9 +242,6 @@ export function NewEventBanner() {
               <div className="flex items-center gap-2 mb-0.5">
                 <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
                   {t(lang, "banner_tension_rise")}
-                </span>
-                <span className="text-[10px] text-muted-foreground/50 font-mono ml-auto">
-                  {td.raw_score.toFixed(1)}{t(lang, "banner_score_suffix")}
                 </span>
               </div>
               <p className="text-[13px] font-medium text-foreground whitespace-nowrap">

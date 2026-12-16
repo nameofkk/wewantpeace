@@ -9,11 +9,17 @@ import { SplashScreen } from "./splash-screen";
 /** 공유 링크로 접근 가능한 경로들.
  * /brief 는 스레드 댓글·메일 확인 링크로 처음 들어오는 사람이 대부분이라
  * 온보딩으로 튕기면 구독 양식·구독 확인을 끝내 못 본다. 약관·개인정보도 같은 이유.
- * /unsubscribe 는 메일의 수신거부 링크 — 처음 여는 기기에서도 반드시 열려야 한다. */
-const SHAREABLE_PATHS = ["/issues/", "/feed", "/map", "/tension", "/brief", "/privacy", "/terms", "/unsubscribe", "/newsletter"];
+ * /unsubscribe 는 메일의 수신거부 링크 — 처음 여는 기기에서도 반드시 열려야 한다.
+ * /trip/·/m/ 는 여행 공유·이 순간 공유 링크, /business 는 업무용 견적 문의 입구. 받는 사람 대부분이 처음 오는 사람이다. */
+const SHAREABLE_PATHS = ["/issues/", "/feed", "/map", "/tension", "/brief", "/privacy", "/terms", "/unsubscribe", "/newsletter", "/trip/", "/m/", "/business"];
 
 function isShareablePage(pathname: string): boolean {
   return SHAREABLE_PATHS.some((p) => pathname.startsWith(p));
+}
+
+/** 개편 화면 미리보기(/v2): 자체 소개·안내(투어)가 있어서 옛 온보딩으로 보내지 않는다. */
+function isV2Page(pathname: string): boolean {
+  return pathname === "/v2" || pathname.startsWith("/v2/");
 }
 
 /**
@@ -32,7 +38,7 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
   // SSR 온보딩: 콘텐츠가 이미 HTML에 있으므로 React 스플래시 즉시 비활성화 (auth 대기 불필요)
   useEffect(() => {
     const p = window.location.pathname;
-    if (p === "/" || p === "/onboarding") {
+    if (p === "/" || p === "/onboarding" || isV2Page(p)) {
       setSplashVisible(false);
     }
   }, []);
@@ -67,7 +73,7 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    if (!done && !isOnboardingPage && !isAdminPage) {
+    if (!done && !isOnboardingPage && !isAdminPage && !isV2Page(pathname)) {
       router.replace("/onboarding");
     }
     setChecked(true);

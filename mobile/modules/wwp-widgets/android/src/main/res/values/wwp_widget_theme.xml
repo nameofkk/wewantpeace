@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  위젯 디자인 값 (디자인 세션이 바꾸는 곳). 이름은 docs/DESIGN_GUIDE.md 의 CSS 변수에 맞췄다.
+  빨강(worse)·초록(ease)은 변화 방향에만 쓴다. 글자는 12sp 아래로 내리지 않는다.
+-->
+<resources>
+  <color name="wwp_widget_bg">#04070C</color>          <!-- -bg -->
+  <color name="wwp_widget_ink">#E9EEF5</color>         <!-- -ink -->
+  <color name="wwp_widget_dim">#ADE9EEF5</color>       <!-- -dim (68%) -->
+  <color name="wwp_widget_line">#24E9EEF5</color>      <!-- -line (14%) -->
+  <color name="wwp_widget_worse">#FF6B57</color>       <!-- -worse -->
+  <color name="wwp_widget_ease">#5FD39A</color>        <!-- -ease -->
+  <color name="wwp_widget_pin_flat">#E9EEF5</color>    <!-- 방향 변화 없는 핀, 확인 전 핀 -->
+
+  <dimen name="wwp_widget_radius">20dp</dimen>
+  <dimen name="wwp_widget_pad">12dp</dimen>
+  <dimen name="wwp_widget_text_title">15sp</dimen>
+  <dimen name="wwp_widget_text_body">14sp</dimen>
+  <dimen name="wwp_widget_text_meta">12sp</dimen>
+  <dimen name="wwp_widget_row_gap">8dp</dimen>
+</resources>

@@ -464,7 +464,7 @@ async def tension_country(
     return _tension_to_out(t, top5)
 
 
-_HISTORY_PLAN_DAYS = {"7d": ("free", 7), "30d": ("pro", 30), "90d": ("pro_plus", 90)}
+_HISTORY_PLAN_DAYS = {"7d": ("free", 7), "30d": ("pro", 30), "90d": ("business", 90)}  # 2026-12-14 개편
 
 
 @router.get("/country/{country_code}/history", response_model=list[TensionHistoryPoint])

@@ -208,7 +208,20 @@ async def test_issue_coordinates_blurred_for_military_only(client, session):
     assert resp.status_code == 200
     d = resp.json()
     assert (d["lat"], d["lon"], d["location_precision_km"]) == (38.25, 46.25, 56)
+    assert d["cause_status"] == "show"
 
     resp = await client.get(f"/issues/{quake.id}")
     d = resp.json()
     assert (d["lat"], d["lon"], d["location_precision_km"]) == (29.1061, 58.357, None)
+
+
+async def test_issue_list_and_detail_carry_cause_status(client, session):
+    bad = _cluster("14 sailors die by suicide aboard frigate", "terror", country="IR")
+    weak = _cluster("Unconfirmed blast near Isfahan", "conflict", sources=1, verified=False)
+    session.add_all([bad, weak])
+    await session.flush()
+
+    assert (await client.get(f"/issues/{bad.id}")).json()["cause_status"] == "hide"
+    assert (await client.get(f"/issues/{weak.id}")).json()["cause_status"] == "unverified"
+    listed = {i["id"]: i["cause_status"] for i in (await client.get("/issues?limit=400")).json()}
+    assert listed[str(bad.id)] == "hide" and listed[str(weak.id)] == "unverified"

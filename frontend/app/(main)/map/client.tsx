@@ -8,6 +8,7 @@ import { useClusters, useMe, useTensionAll, useFirmsSignals, useOutageSignals, u
 import { useAuth } from "@/lib/auth";
 import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { t, type Lang } from "@/lib/i18n";
+import { severityWord } from "@/lib/score-words";
 import { getFlag, getCountryName, COUNTRY_CENTERS } from "@/lib/countries";
 import { PaywallModal, usePaywall } from "@/components/ui/PaywallModal";
 import { ShareButton } from "@/components/issue/ShareButton";
@@ -265,7 +266,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
           </p>
         </div>
         <div className="rounded-lg bg-secondary p-2">
-          <p className="text-lg font-bold">{cluster.severity}</p>
+          <p className="text-base font-bold whitespace-nowrap">{severityWord(cluster.severity, lang, cluster.topic)}</p>
           <p className="flex items-center justify-center gap-0.5 text-[10px] text-muted-foreground">
             {t(lang, "map_popup_severity")}
             <InfoTooltip direction="up" text={t(lang, "map_popup_severity_tooltip")} />
@@ -298,7 +299,7 @@ function ClusterPopup({ cluster, onClose, isPreview = false }: { cluster: Cluste
             className="w-full rounded-lg py-2.5 text-xs font-bold text-center"
             style={{ background: "var(--lock-btn-bg, rgba(255,255,255,0.05))", border: "1px solid var(--lock-btn-border, rgba(255,255,255,0.1))", color: "var(--lock-btn-text, rgba(255,255,255,0.3))", cursor: "default" }}
           >
-            {lang === "ko" ? "🔒 상세보기 · Pro 플랜 전용" : "🔒 Details · Pro plan only"}
+            {lang === "ko" ? "상세보기 · Pro 플랜 전용" : "Details · Pro plan only"}
           </div>
         ) : (
           <>
@@ -464,6 +465,7 @@ export default function MapPage() {
   const { data: outageData } = useOutageSignals(outageEnabled && isPro);
   const { data: tradeFlowData } = useTradeFlow(tradeFlowEnabled && isPro && !!homeCountry);
   const { data: signalSummary } = useSignalSummary();
+  const outageAvailable = signalSummary?.available?.includes("ioda_outage") ?? false;
 
   // ── 데모 모드: 모든 Intel 레이어 OFF 시 자동 해제 ──
   useEffect(() => {
@@ -1249,7 +1251,7 @@ export default function MapPage() {
         const scoreText = tensionLabel(score);
 
         const html = `<div style="font-size:12px;line-height:1.5;padding:6px 8px;background:#1f2937;color:#e5e7eb;border-radius:8px;white-space:nowrap;">
-          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${score}
+          <b style="font-size:13px;">${flag} ${name}</b>&nbsp;&nbsp;📤 ${fmtUsd(expUsd)}&nbsp;📥 ${fmtUsd(impUsd)}&nbsp;<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;"></span> ${scoreText}
         </div>`;
 
         if (maplibreRef.current) {
@@ -1333,7 +1335,7 @@ export default function MapPage() {
             <span>📤 ${fmtUsd(expUsd)}</span><span>📥 ${fmtUsd(impUsd)}</span><span style="color:${balanceColor};font-weight:600;">${balStr}</span>
           </div>
           <div style="margin-top:4px;padding-top:4px;border-top:1px solid #374151;">
-            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${score}</b> (${scoreText})
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${color};vertical-align:middle;margin-right:3px;"></span>${lang === "ko" ? "긴장도" : "Tension"} <b>${scoreText}</b>
           </div>
         </div>`;
 
@@ -1682,16 +1684,19 @@ export default function MapPage() {
                     onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
                     lang={lang}
                   />
-                  <LayerToggleRow
-                    icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
-                    enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
-                    onToggle={() => {
-                      if (!isPro) { setIntelDemoMode(true); }
-                      setOutageEnabled((v) => !v);
-                    }}
-                    onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
-                    lang={lang}
-                  />
+                  {/* 인터넷 단절(IODA)은 이용 허락을 받아 서버가 켰을 때만 보인다 */}
+                  {outageAvailable && (
+                    <LayerToggleRow
+                      icon="🌐" label={t(lang, "layer_outage")} tooltip={t(lang, "layer_outage_tooltip")}
+                      enabled={outageEnabled} isPro={isPro || intelDemoMode} count={signalSummary?.ioda_outage}
+                      onToggle={() => {
+                        if (!isPro) { setIntelDemoMode(true); }
+                        setOutageEnabled((v) => !v);
+                      }}
+                      onShowTooltip={(text) => setIntelTooltip((prev) => prev === text ? null : text)}
+                      lang={lang}
+                    />
+                  )}
                   {homeCountry ? (
                     <LayerToggleRow
                       icon="🚢" label={`${lang === "ko" ? "교역 흐름" : "Trade Flow"} ${getFlag(homeCountry)}`}
@@ -1872,7 +1877,7 @@ export default function MapPage() {
                 cursor: "pointer",
               }}
             >
-              {lang === "ko" ? "👀 미리보기" : "👀 Preview"}
+              {lang === "ko" ? "미리보기" : "Preview"}
             </button>
 
             {/* 구독 버튼 */}
@@ -2050,7 +2055,7 @@ export default function MapPage() {
 function SignalNudgeBanner({
   summary, lang, onUpgrade,
 }: {
-  summary: { firms_hotspot: number; ioda_outage: number; total: number };
+  summary: { firms_hotspot: number; ioda_outage: number; total: number; available?: string[] };
   lang: Lang; onUpgrade: () => void;
 }) {
   const [dismissed, setDismissed] = useState(false);
@@ -2072,7 +2077,9 @@ function SignalNudgeBanner({
     >
       <Shield className="h-4 w-4 text-cyan-400 shrink-0" />
       <p className="text-[11px] text-slate-300 flex-1">
-        {t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), outage: String(summary.ioda_outage) })}
+        {summary.available?.includes("ioda_outage")
+          ? t(lang, "signal_nudge", { firms: String(summary.firms_hotspot), outage: String(summary.ioda_outage) })
+          : t(lang, "signal_nudge_firms", { firms: String(summary.firms_hotspot) })}
       </p>
       <button
         onClick={onUpgrade}

@@ -14,18 +14,33 @@ from backend.app.core.sentry import init_sentry
 from backend.app.core.firebase_init import init_firebase
 from backend.app.routers import issues, trending, tension, me
 from backend.app.routers import tension_rank as tension_rank_router
+from backend.app.routers import history as history_router
 from backend.app.routers import auth as auth_router, community, admin as admin_router, subscriptions, terms as terms_router
 from backend.app.routers import store_subscriptions
+from backend.app.routers import changes as changes_router
 from backend.app.routers import dodopayments as dodopayments_router
 from backend.app.routers import links as links_router
+from backend.app.routers import layers as layers_router
+from backend.app.routers import sources as sources_router
 from backend.app.routers import public as public_router
 from backend.app.routers import impact as impact_router
 from backend.app.routers import signals as signals_router
+from backend.app.routers import supporters as supporters_router
 from backend.app.routers import newsletter as newsletter_router
 from backend.app.routers import briefs as briefs_router
 from backend.app.routers import status as status_router
+from backend.app.routers import translations as translations_router
+from backend.app.routers import live as live_router
+from backend.app.routers import conflict as conflict_router
 from backend.app.routers import billing_report as billing_report_router
+from backend.app.routers import widget as widget_router
+from backend.app.routers import verification as verification_router
 from backend.app.routers import success_metrics as success_metrics_router
+from backend.app.routers import daily_edition as daily_edition_router
+from backend.app.routers import pricing as pricing_router
+from backend.app.routers import safety as safety_router
+from backend.app.routers import sharing as sharing_router
+from backend.app.routers import business_tools as business_tools_router
 import structlog
 
 from backend.app.core.log_redaction import install as _install_log_redaction
@@ -206,6 +221,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(_bg_tension())
 
     yield
+    from backend.app.core.live import close_broker
+    await close_broker()
     await close_redis()
     logger.info("WeWantPeace API shut down")
 
@@ -292,17 +309,33 @@ app.include_router(community.router)
 app.include_router(admin_router.router)
 app.include_router(subscriptions.router)
 app.include_router(store_subscriptions.router)
+app.include_router(changes_router.router)  # 재방문: /changes/since, /corrections
 app.include_router(dodopayments_router.router)
 app.include_router(terms_router.router)
+app.include_router(layers_router.router)  # 지도 레이어 데이터: /layers/* (docs/layers-api.md)
+app.include_router(sources_router.router)  # 뉴스 출처별 재사용 조건: /sources/terms
 app.include_router(links_router.router)
 app.include_router(public_router.router)
 app.include_router(impact_router.router)
 app.include_router(signals_router.router)
+app.include_router(supporters_router.router)
 app.include_router(newsletter_router.router)
 app.include_router(briefs_router.router)
 app.include_router(status_router.router)
+app.include_router(translations_router.router)
+app.include_router(live_router.router)
+app.include_router(conflict_router.router)
 app.include_router(billing_report_router.router)
+app.include_router(widget_router.router)  # 위젯: /widget/snapshot, /widget/me
+app.include_router(verification_router.router)  # 검증 커뮤니티: 출처 추가·오류 신고·검토
 app.include_router(success_metrics_router.router)
+app.include_router(daily_edition_router.router)
+app.include_router(history_router.router)  # 지난 이야기 다시 보기 (요금제별 7/30/90일)
+# 요금제 개편 (2026-12-14, DB 0078): 요금제 표·도시 검색·업무용 문의 / 안부 / 공유 링크·여행 카드 / 업무용 도구·일정
+app.include_router(pricing_router.router)
+app.include_router(safety_router.router)
+app.include_router(sharing_router.router)
+app.include_router(business_tools_router.router)
 
 
 @app.get("/livez")
@@ -351,6 +384,44 @@ async def health_check(request: Request):
     except Exception as e:
         logger.error("health: events_24h 집계 실패 (%s): %s", type(e).__name__, e)
         status["events_24h"] = -1
+
+    # 화면 "수집 상태" 칸에 고정 숫자 대신 실제 값을 주려고 넣는다.
+    # stories_24h: 지난 24시간 안에 새 기사가 붙은 묶음(이야기) 수. last_story_at: 가장 최근 묶음의 마지막 기사 시각.
+    try:
+        from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+        cutoff = _dt.now(_tz.utc) - _td(hours=24)
+        async with AsyncSessionLocal() as s:
+            row = (await s.execute(text(
+                "SELECT COUNT(*) FILTER (WHERE last_event_at >= :cut), MAX(last_event_at) "
+                "FROM issue_clusters WHERE is_active"
+            ), {"cut": cutoff})).first()
+        status["stories_24h"] = int(row[0] or 0) if row else 0
+        last = row[1] if row else None
+        if isinstance(last, str):  # SQLite 는 문자열로 돌려준다
+            last = _dt.fromisoformat(last)
+        if last is not None and last.tzinfo is None:
+            last = last.replace(tzinfo=_tz.utc)
+        status["last_story_at"] = last.isoformat() if last else None
+    except Exception as e:
+        logger.error("health: 묶음 집계 실패 (%s): %s", type(e).__name__, e)
+        status["stories_24h"] = -1
+        status["last_story_at"] = None
+
+    # RSS 한 바퀴 기록 (worker.tasks._record_rss_pass 가 회차마다 남김). 없으면 null.
+    try:
+        import json as _json
+        raw = await get_redis().get("health:rss_pass")
+        p = _json.loads(raw) if raw else None
+        status["collection"] = {
+            "feeds": int(p["feeds"]),
+            "feeds_ok": int(p.get("feeds_ok", p["feeds"])),
+            "last_pass_at": p.get("finished_at"),
+            "last_pass_seconds": int(p.get("seconds", 0)),
+            "interval_seconds": p.get("interval_seconds"),
+        } if p else None
+    except Exception as e:
+        logger.warning("health: RSS 회차 기록 읽기 실패 (%s)", type(e).__name__)
+        status["collection"] = None
 
     # Celery beat/worker 생존 확인 (beat_heartbeat 태스크가 5분마다 TTL 600s로 갱신)
     try:

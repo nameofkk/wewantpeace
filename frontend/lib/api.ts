@@ -512,6 +512,8 @@ export interface UserArea {
 
 export interface UserPreferences {
   language: string;
+  /** 언어 근거: chosen = 사용자가 고름, device = 기기 언어 자동, null = 옛 기본값(믿지 말 것). 메일·푸시가 본다. */
+  language_source?: "chosen" | "device" | null;
   min_severity: number;
   min_kscore: number;
   topics: string[];
@@ -925,6 +927,8 @@ export interface SignalSummary {
   firms_hotspot: number;
   ioda_outage: number;
   total: number;
+  /** 지금 켜진 시그널 유형 (이용 허락이 없는 레이어는 빠짐) */
+  available?: string[];
   affected_countries: number;
   last_updated: string | null;
 }

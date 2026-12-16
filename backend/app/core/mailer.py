@@ -81,7 +81,8 @@ def one_click_headers(one_click_url: str) -> dict:
 
 
 def send_email(to: str, subject: str, html: str, text: str | None = None,
-               headers: dict | None = None, from_addr: str | None = None) -> bool:
+               headers: dict | None = None, from_addr: str | None = None,
+               reply_to: str | None = None) -> bool:
     key = os.environ.get("RESEND_API_KEY")
     if not key:
         logger.warning("RESEND_API_KEY 없음 — 메일 미발송: %s", subject)
@@ -91,6 +92,8 @@ def send_email(to: str, subject: str, html: str, text: str | None = None,
         payload["text"] = text
     if headers:
         payload["headers"] = headers
+    if reply_to:
+        payload["reply_to"] = reply_to
     req = urllib.request.Request(
         "https://api.resend.com/emails",
         data=json.dumps(payload).encode(),

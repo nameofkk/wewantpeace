@@ -1,0 +1,33 @@
+/* 디자인 값(토큰). 디자인 세션은 이 파일과 theme.js 만 고치면 된다. 이름과 값은 docs/DESIGN_GUIDE.md 와 같다. */
+:root {
+  --bg: #04070c;
+  --ink: #e9eef5;
+  --dim: rgba(233, 238, 245, 0.68);
+  --faint: rgba(233, 238, 245, 0.46);
+  --line: rgba(233, 238, 245, 0.14);
+  --line2: rgba(233, 238, 245, 0.26);
+  --worse: #ff6b57;
+  --ease: #5fd39a;
+
+  --font-title: 'Newsreader', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif;
+  --font-num: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* 창 바탕: transparent = 바탕화면 위에 지구만 떠 있음. 판처럼 보이게 하려면 var(--bg) 로 */
+  --widget-bg: transparent;
+  --widget-radius: 18px;
+
+  /* 소식 카드: 어떤 바탕화면 위에서도 글자가 읽히도록 어두운 판 */
+  --card-bg: rgba(4, 7, 12, 0.84);
+  --card-line: var(--line2);
+  --card-radius: 14px;
+  --card-pad: 12px 14px;
+  --card-h: 112px; /* 카드 높이를 고정해서 소식이 바뀔 때 지구 크기가 흔들리지 않게(제목은 두 줄까지) */
+  --panel-bg: rgba(4, 7, 12, 0.96); /* 설정 판 */
+  --title-size: 15px;
+  --meta-size: 12px;
+
+  /* 단계 표시: 색으로 점수를 칠하지 않는다. 글자와 테두리만 */
+  --level-ink: var(--ink);
+  --level-line: var(--line2);
+}

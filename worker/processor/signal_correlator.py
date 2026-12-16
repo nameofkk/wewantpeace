@@ -19,8 +19,9 @@ MAX_DISTANCE_KM = 300.0   # 100→300, 대형 국가(UA/SD 등)에서 중심좌�
 MAX_TIME_DELTA_H = 48.0   # 24→48, 시그널-이벤트 시차 허용 확대
 MIN_MATCH_SCORE = 0.15    # 0.3→0.15, 매칭 기회 확대
 
-# 시그널 유형별 가중치 (backend.app.models.signal_point.ACTIVE_SIGNAL_TYPES 와 맞출 것)
-# cf_anomaly(Cloudflare Radar)·gps_jam(OpenSky)은 약관상 비상업 전용이라 2026-12-13 뺐다.
+# 시그널 유형별 가중치. 실제로 매칭에 쓰는 유형은 data_licenses.active_signal_types() 가 정한다
+# (IODA 는 서면 허락 전까지 꺼짐). cf_anomaly(Cloudflare Radar)·gps_jam(OpenSky)은
+# 약관상 비상업 전용이라 2026-12-13 뺐다.
 SIGNAL_WEIGHTS: dict[str, float] = {
     "firms_hotspot": 0.3,
     "ioda_outage": 0.5,
@@ -41,16 +42,17 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 async def correlate_signals(db: AsyncSession) -> dict:
     """미매칭 시그널 → 활성 클러스터 매칭."""
-    from backend.app.models.signal_point import SignalPoint, ACTIVE_SIGNAL_TYPES
+    from backend.app.models.signal_point import SignalPoint
+    from backend.app.core.data_licenses import active_signal_types
     from backend.app.models.issue_cluster import IssueCluster
 
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=48)
 
-    # 1. 미매칭 시그널 (최근 48h, 지금 쓰는 유형만: 중지된 유형의 남은 행은 매칭하지 않음)
+    # 1. 미매칭 시그널 (최근 48h, 이용 허락이 있는 유형만: 꺼진 유형의 남은 행은 매칭하지 않음)
     res = await db.execute(
         select(SignalPoint).where(
-            SignalPoint.signal_type.in_(ACTIVE_SIGNAL_TYPES),
+            SignalPoint.signal_type.in_(active_signal_types()),
             SignalPoint.matched_cluster_id.is_(None),
             SignalPoint.observed_at >= cutoff,
             SignalPoint.expires_at > now,

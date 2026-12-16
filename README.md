@@ -5,8 +5,8 @@
 <h1 align="center">WeWantPeace</h1>
 
 <p align="center">
-  <strong>AI-powered real-time conflict & crisis monitoring platform</strong><br/>
-  Track global tensions, receive instant alerts, and stay informed with data-driven insights.
+  <strong>Real-time conflict & crisis monitoring</strong><br/>
+  See what changed in the world today, which countries are heating up, and how many independent sources back each story.
 </p>
 
 <p align="center">
@@ -20,23 +20,25 @@
 
 ## Screenshots
 
+> Screenshots show the previous design. The site is being moved to a new design, so some screens will look different.
+
 ### Desktop — Today's Issues
 
 ![Home](docs/images/01-home-desktop.png)
 
-Real-time issue feed with **RISING NOW** cards, KScore ticker, severity/speed/spread indicators, and live update status.
+Real-time issue feed with **RISING NOW** cards, severity/speed/spread indicators, and live update status.
 
 ### Issue Detail — Event Timeline
 
 ![Issue Detail](docs/images/02-issue-detail.png)
 
-Deep dive into each issue cluster: severity score, confidence level, event count, source verification badges, KScore bar, and a chronological event timeline with original sources.
+Deep dive into each issue cluster: severity level, confidence, event count, source verification badges, and a chronological event timeline with links to the original sources.
 
-### Tension Index — Country Risk Scores
+### Tension Index — Country Ranking
 
 ![Tension Index](docs/images/03-tension-desktop.png)
 
-Country-level tension scoring with breakdown (Events, Acceleration, Spillover), 30-day trend comparison, and Top Causes ranked by KScore.
+Countries ranked by current tension, with what is driving it (Events, Acceleration, Spillover), the 30-day change, and the top causes behind it.
 
 ### Country Issues — Israel
 
@@ -58,23 +60,25 @@ Fully responsive PWA — works on any device, installable as a native app on And
 
 ## Key Features
 
-- **Real-time Issue Tracking** — Collects from 100+ RSS feeds, Telegram channels, and APIs every 5 minutes
-- **AI Classification** — Automatic topic categorization, severity scoring, and country detection using OpenAI
-- **KScore (Key Impact Score)** — Proprietary 0-10 composite metric measuring Speed, Severity, and Spread
-- **Tension Index** — Country-level risk scores with daily trend tracking and acceleration detection
-- **KScore-based Real-time Alerts** — Automatic identification of rapidly escalating events with instant push notifications
+- **Real-time Issue Tracking** — Collects from RSS feeds, Telegram channels, and public data APIs (USGS, GDELT, UCDP, ReliefWeb and more) every 5 minutes
+- **AI Classification** — Automatic topic, severity, and country detection with LLMs (Groq → Gemini → OpenAI fallback chain)
+- **Source Counts & Verification** — Each issue shows how many independent sources reported it and whether it is verified
+- **Tension Index** — Countries ranked by tension, with daily trend tracking and acceleration detection
+- **Real-time Alerts** — Rapidly escalating events trigger push alerts, with daily caps and digest grouping
 - **Interactive Conflict Map** — MapLibre GL-based visualization with cluster markers and pulse animations
 - **Push Notifications** — FCM-based alerts filtered by your countries, topics, and severity thresholds
-- **Community Forum** — Discussion board for analysis, questions, and debate
-- **Bilingual** — Full Korean/English support (1,600+ translation keys)
-- **Admin Dashboard** — Complete control panel for events, clusters, sources, users, and pipeline health
+- **Community** — Discussion board for analysis, questions, and debate
+- **Bilingual** — Korean and English
+- **Admin Dashboard** — Control panel for events, clusters, sources, users, and pipeline health
+
+> Internal scores (KScore, the 0–100 tension score) are used to rank and filter, not shown as the headline number. The product leads with rankings, changes, and source counts.
 
 ## Architecture
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌──────────────┐
 │  RSS Feeds  │     │  Telegram   │     │  USGS / APIs │
-│  (100+)     │     │  Channels   │     │              │
+│             │     │  Channels   │     │              │
 └──────┬──────┘     └──────┬──────┘     └──────┬───────┘
        │                   │                    │
        └───────────┬───────┘────────────────────┘
@@ -85,14 +89,14 @@ Fully responsive PWA — works on any device, installable as a native app on And
          │  normalize →     │
          │  deduplicate →   │
          │  cluster →       │
-         │  KScore alerts → │
+         │  spike alerts →  │
          │  tension calc →  │
          │  trending →      │
          │  push alerts     │
          └────────┬─────────┘
                   │
          ┌────────▼─────────┐
-         │   PostgreSQL      │  (Supabase)
+         │   PostgreSQL      │  (Railway)
          │   + Redis         │
          └────────┬─────────┘
                   │
@@ -108,25 +112,24 @@ Fully responsive PWA — works on any device, installable as a native app on And
 |-------|-----------|
 | **Frontend** | Next.js 14, React 18, Tailwind CSS, MapLibre GL, Zustand, TanStack Query, Firebase Auth |
 | **Backend** | FastAPI, SQLAlchemy 2.0 (async), Celery, Redis |
-| **Database** | PostgreSQL 15 (Supabase) |
+| **Database** | PostgreSQL (Railway; TimescaleDB image for local dev) |
 | **Worker** | Celery Beat + Worker (separate collect/process queues) |
-| **Collection** | RSS/feedparser, Telegram (Telethon), OpenAI API (classification/translation) |
-| **Mobile** | Android TWA + Expo React Native (Google Play) |
+| **Collection** | RSS/feedparser, Telegram (Telethon), public data APIs (USGS, GDELT, UCDP, ReliefWeb …) |
+| **AI** | Groq → Gemini → OpenAI fallback (classification, titles, translation) |
+| **Mobile** | Expo React Native (Google Play), legacy Android TWA |
 | **Deployment** | Railway.app, GitHub Actions CI/CD |
 
 ## Data Pipeline
 
 ```
 RSS/Telegram Collection → Normalization (topic/severity/geo) → Deduplication → Clustering
-    → KScore Alerts → Trending Calculation → Tension Index → Push Notifications
+    → Spike Alerts → Trending Calculation → Tension Index → Push Notifications
 ```
 
-| Metric | Current |
-|--------|---------|
-| Data Sources | 58+ (RSS 37+ / Telegram 12 / API 3) |
-| Countries Monitored | 69 (expanding to 120+) |
-| Refresh Interval | Every 5 minutes |
-| KScore Range | 0–10 (personalized by user's tracked countries) |
+| Item | Value |
+|------|-------|
+| Refresh Interval | Every 5 minutes (collection) |
+| Sources | Managed in the `sources` table (admin dashboard shows the live count) |
 
 ## Project Structure
 
@@ -135,20 +138,20 @@ wewantpeace/
 ├── backend/
 │   ├── app/
 │   │   ├── routers/        # API endpoints (issues, tension, trending, community, auth, admin)
-│   │   ├── models/         # SQLAlchemy models (22 tables)
-│   │   ├── services/       # Payment processing (Google Play / Apple StoreKit)
+│   │   ├── models/         # SQLAlchemy models
+│   │   ├── services/       # Payments (Google Play / Apple StoreKit / DodoPayments) and more
 │   │   └── core/           # config, database, auth, redis, firebase
-│   ├── alembic/            # DB migrations (37+)
-│   └── tests/              # pytest tests (173+ passing)
+│   ├── alembic/            # DB migrations
+│   └── tests/              # pytest tests
 ├── worker/
-│   ├── collector/          # RSS & Telegram collectors
+│   ├── collector/          # RSS, Telegram & public-data collectors
 │   ├── processor/          # normalizer, clusterer, deduplicator, alert engine, tension calculator
 │   └── push/               # FCM push notification service
 ├── frontend/
 │   ├── app/(main)/         # User pages (home, map, tension, community, settings)
-│   ├── app/admin/          # Admin dashboard (14 sections)
+│   ├── app/admin/          # Admin dashboard
 │   ├── components/         # Shared UI components
-│   └── lib/                # api, auth, i18n (1,600+ keys), store, fcm
+│   └── lib/                # api, auth, i18n, store, fcm
 ├── scripts/                # Maintenance scripts (reprocess, seed, retitle)
 ├── infra/                  # Docker configs (backend, frontend, worker)
 └── .github/workflows/      # CI tests + Railway deployment
@@ -178,30 +181,30 @@ celery -A worker.celery_app worker --beat --loglevel=info -Q collect,process -c 
 ## API
 
 - **Swagger UI**: http://localhost:8000/docs (when `DEBUG=true`)
-- **Health check**: `GET /health`
+- **Health check**: `GET /health` (readiness, checks DB) · `GET /livez` (liveness only)
 - **Public API**: `GET /api/v1/issues`, `GET /api/v1/tension` — [API Docs](https://www.wewantpeace.live/api-docs)
 
 ## Testing
 
 ```bash
-bash scripts/run_tests.sh           # Full suite (173+ passing)
+bash scripts/run_tests.sh           # Full suite
 bash scripts/run_tests.sh -u        # Unit tests only
 bash scripts/run_tests.sh -c        # With coverage report
 ```
 
 ## Deployment
 
-- **Railway.app**: 3 services (backend, worker, frontend)
-- **CI/CD**: Push to `main` → GitHub Actions → Railway GraphQL API deployment
-- **Database**: Supabase PostgreSQL (ap-northeast-2)
-- **Domains**: `www.wewantpeace.live` (frontend), `api.wewantpeace.live` (backend)
+- **Railway.app**: backend, worker, frontend, plus Postgres and Redis in the same project
+- **CI/CD**: Push to `main` → GitHub Actions (`deploy.yml`) → Railway API deployment
+- **Database**: Railway PostgreSQL (private network only)
+- **Domains**: `www.wewantpeace.live` (frontend) · backend at `backend-production-3af7.up.railway.app`
 
 ## Methodology
 
 Our algorithms are fully documented in [METHODOLOGY.md](./METHODOLOGY.md), covering:
-- KScore calculation (Speed, Severity, Spread composite)
-- Tension Index formula (Events, Acceleration, Spillover)
-- KScore-based alert thresholds and alerting logic
+- KScore calculation (Speed, Severity, Spread composite), used internally for ranking and filtering
+- Tension Index formula (Events, Acceleration, Spillover), used to rank countries
+- Alert thresholds and alerting logic
 - Data quality scoring and source grading
 
 ## Contributing
@@ -210,6 +213,6 @@ We welcome contributions! Please see our data dictionary and methodology docs fo
 
 ## License
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — Creative Commons Attribution-NonCommercial 4.0 International
+Proprietary — All rights reserved. No use, copying, modification, or distribution without prior written permission. See [LICENSE](./LICENSE).
 
 Copyright (c) 2026 WeWantPeace
