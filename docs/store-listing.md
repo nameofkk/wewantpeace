@@ -2,7 +2,7 @@
 
 Play Console(스토어 등록정보)과 App Store Connect(앱 정보·버전)에 그대로 붙여 넣는 글입니다. 그림 파일은 `docs/store-assets/2026-12/README.md` 를 보세요.
 사실만 적었습니다: 확인 기준(독립 매체 3곳), 수집 주기(`worker/celery_app.py`), 무료 한도(관심 장소 2곳 `backend/app/services/area_activation.py`, 알림 하루 5건 `worker/push/push_service.py`, 기록 7일 `backend/app/routers/trending.py`).
-유료 가격은 요금제 개편(결제 설정, 신혁님 확인 사항)이 정해지지 않아 적지 않았습니다. 정해지면 앱 화면에서만 보여 주면 됩니다.
+요금제는 12-16 신혁님 결정(새 요금제로 운영 변경)에 따라 Pro 한도를 적었습니다(서버 `backend/app/core/entitlements.py`, PR #46). 가격은 적지 않습니다: 스토어가 나라마다 자기 통화로 보여 주고, 여행 패스는 웹에서만 팔아서 앱 설명에 쓰면 애플 심사(3.1.1, 외부 결제 안내)에 걸릴 수 있습니다.
 
 ## 한국어
 
@@ -12,7 +12,7 @@ WeWantPeace - 세계 분쟁 뉴스
 ### 간단한 설명 (80자 이내, 54자)
 오늘 세계에서 달라진 일과 보도한 매체. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.
 
-### 자세한 설명 (4000자 이내, 905자)
+### 자세한 설명 (4000자 이내, 940자)
 
 오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다.
 
@@ -45,7 +45,7 @@ WeWantPeace - 세계 분쟁 뉴스
 
 ◆ 플랜
 • 무료: 관심 장소 2곳, 알림 하루 5건, 최근 7일 기록
-• 유료 플랜은 관심 장소와 알림을 늘리고 더 긴 기록을 보여 줍니다. 가격은 앱의 요금제 화면에 있습니다.
+• Pro: 관심 장소 10곳, 알림 하루 50건(심각한 사건은 한도와 상관없이 바로), 최근 30일 기록, 여행 날짜와 공유 링크. 가격은 앱의 요금제 화면에 있습니다.
 
 문의: hello@wewantpeace.live
 개인정보처리방침: https://www.wewantpeace.live/privacy
@@ -68,7 +68,7 @@ WeWantPeace: Conflict News
 ### Short description (80 max, 76)
 What changed in the world today, and who reported it. Verified at 3 outlets.
 
-### Full description (4000 max, 1617)
+### Full description (4000 max, 1692)
 
 See what changed in the world today, and who reported it.
 
@@ -101,7 +101,7 @@ See what changed in the world today, and who reported it.
 
 ◆ Plans
 • Free: 2 places, 5 alerts a day, the last 7 days of history.
-• Paid plans add more places and alerts, and a longer history. Prices are on the plans screen in the app.
+• Pro: 10 places, up to 50 alerts a day (critical events arrive past the limit), the last 30 days of history, trip dates and share links. Prices are on the plans screen in the app.
 
 Contact: hello@wewantpeace.live
 Privacy policy: https://www.wewantpeace.live/privacy

@@ -33,8 +33,11 @@ WeWantPeace reads international news RSS feeds and Telegram channels every 10 mi
 
 ## Plans
 
-- A free plan shows today's verified changes with their outlets, and lets you follow places and receive alerts.
-- Paid plans add more followed places and alerts, and a longer history. Current prices: https://www.wewantpeace.live/upgrade
+- Free: today's verified changes with their outlets, 2 followed places, up to 5 alerts a day, 7 days of history.
+- Pro: $6.99 a month, $62.99 a year or $149.99 once. 10 followed places, up to 50 alerts a day (critical events arrive past the limit), 30 days of history, trip dates and share links. 7 days free to try, no card needed.
+- Travel pass: Pro for 30 days, $5.99 once. It does not renew.
+- Business: for teams, from $49 a month for 3 people, by written quote.
+- Plan comparison: https://www.wewantpeace.live/upgrade
 
 ## Contact
 
