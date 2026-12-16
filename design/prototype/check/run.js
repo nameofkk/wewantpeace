@@ -222,6 +222,14 @@ fs.mkdirSync(OUT, { recursive: true });
           if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-p${k + 1}.png`) });
         }
       }
+      // 리스트 신문: 장마다 얼마나 찼는지 (npFit 이 재 둔 #ppr data-fill). 가운데 장이 50% 아래, 마지막 장이 35% 아래면 빈 장으로 봅니다 (끝의 두 장은 남은 기사를 반씩 나눠 담으므로 55% 안팎도 정상)
+      // (2026-12-16: 짧은 휴대폰에서 1장이 제목 부분만 있고 아래가 비었는데 검사가 못 잡았음)
+      if (v === 'list') {
+        const f = await p.evaluate(() => { const e = document.querySelector('#ppr'); return (e && e.dataset.fill) || '' });
+        const a = f ? f.split(',').map(Number) : [], out = [];
+        a.forEach((x, k) => { if (k < a.length - 1 ? x < 50 : x < 35) out.push({ kind: 'emptypage', el: '#ppr page ' + (k + 1) + '/' + a.length, text: x + '% filled' }) });
+        rep[sz + ' list pages'] = out;
+      }
       // 알림 (2026-12-16 신혁님: 프린터 말고 "누르면 바로 밑에 뜨는 연출"): #inbox 로 열린 메시지 줄을 한 건씩 넘기며 글자 검사,
       // 다 읽은 뒤 표시등을 다시 눌렀을 때(최근 알림), 알림이 하나도 없을 때도 봅니다. 줄이 열려 있는지(open)도 확인합니다
       if (v === 'inbox') {

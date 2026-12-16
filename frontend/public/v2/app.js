@@ -427,12 +427,12 @@ const npScan=(el,y0)=>{const out=[],heads=[],rg=document.createRange();
  const gaps=[];for(let i=0;i+1<iv.length;i++)gaps.push([iv[i][1],iv[i+1][0]]);return{gaps,heads}};
 /* where to cut one block so it ends above `top`: between paragraphs if that leaves little bare paper, otherwise between lines as low as it goes,
    as a paper runs a story on mid-paragraph. A short story (about a third of a page) is not cut while the hole it leaves is small;
-   a cut never leaves only a few lines to run on, and never falls straight after a heading or a kicker. */
-const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36&&room<hc*.3)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(110,(I.b-s)*.4);let pick=null;
+   a cut never leaves only a few lines to run on (on a short phone page two lines are enough, or the next story cannot start and half the page stays bare), and never falls straight after a heading or a kicker. */
+const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36&&room<hc*.3)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(hc<480?48:110,(I.b-s)*(hc<480?.25:.4));let pick=null;
  for(const [f,min,h] of [[.88,6,1],[.35,0,1],[0,0,1]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
  if(!pick)return null;const g=pick[1]-pick[0];return{e:pick[0]+Math.min(2,g/2),ns:pick[1]-Math.min(3,g/2)}};
-const npPlan=(B,hc0,hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
- while(bi<B.length&&guard++<60){const hc=L.length?hcN:hc0,pl=[];let y=0,cont=false;
+const npPlan=(B,hc0,hcN,tk=1e9,hcT=hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
+ while(bi<B.length&&guard++<60){const hc=L.length?(L.length>=tk?hcT:hcN):hc0,pl=[];let y=0,cont=false;
   while(bi<B.length){const b=B[bi],fresh=b.items.every((i,j)=>st[bi][j]<=i.t+.5),gap=pl.length&&fresh?Math.max(0,b.t-B[bi-1].b):0;
    const rem=b.items.map((i,j)=>Math.max(0,i.b-st[bi][j])),need=Math.max(...rem),room=hc-y-gap;
    if(need<=room+6){b.items.forEach((i,j)=>{if(rem[j]>0)pl.push({i,s:st[bi][j],e:i.b,y:y+gap})});y+=gap+need;bi++;continue}
@@ -482,6 +482,9 @@ const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)retur
   let L=npPlan(B,hc0,hcN),best=score(L),bal=1;
   /* pages may give up the same share of their room so the last one isn't left nearly empty, but only where that costs less than the holes it makes */
   if(L.length>1){const n=L.length;for(let m=.97;m>.54;m-=.03){const P=npPlan(B,hc0-(1-m)*hcN,hcN*m);if(P.length>n)break;const sc=score(P);if(sc<best-1){best=sc;L=P;bal=m}}}
+  /* a last page with only a paragraph or two on it is bare paper: the page before it gives up some of its room so the two share what is left about evenly
+     (12-16: at 360x780 the last page held two lines of About this paper, 21% of the sheet) */
+  if(L.length>2&&bot(L[L.length-1])<hcN*.35){const n=L.length;let gap=1e9,pick=null;for(let m=.95;m>.45;m-=.05){const P=npPlan(B,hc0,hcN,n-2,hcN*m);if(P.length!==n)continue;const a=bot(P[n-2])/hcN,z=bot(P[n-1])/hcN;if(a<.5||z<.4)continue;if(Math.abs(a-z)<gap){gap=Math.abs(a-z);pick=P}}if(pick){L=pick;best=score(L)}}
   return{fr,L,I,hc0,hcN,bal,ink,sc:best+(.22-fr)*av*.8+L.length*hcN*.2}};
  /* copy fitting, as an editor does it: if a page ends up nearly empty or holed, the pictures are cropped a little flatter and the pages are planned again */
  let T=trial(.22);NP.tr=[];const note=X=>NP.tr.push(X.fr+': '+X.L.map((Q,k)=>Math.round(100*bot(Q)/(k?X.hcN:X.hc0))+'/'+Math.round(100*X.ink(Q,k?X.hcN:X.hc0))).join(' ')+' sc '+Math.round(X.sc));note(T);
@@ -490,8 +493,8 @@ const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)retur
  avail2=pr.clientHeight-pt-pb;const I=T.I,L=T.L,hc0=T.hc0,hcN=T.hcN;NP.bal=T.bal;NP.fr=T.fr;NP.hc=[hc0,hcN]
  done();
  /* two pages with the second under half full: one sheet that scrolls a little reads better than a page turned for a few lines */
- if(L.length<2||(L.length===2&&bot(L[1])<hcN*.5)){pg.hidden=true;pr.classList.remove('npm');return}
- NP.L=L;NP.n=L.length;NP.it=I;NP.on=true;pr.classList.add('npd');
+ if(L.length<2||(L.length===2&&bot(L[1])<hcN*.5)){pg.hidden=true;pr.classList.remove('npm');delete pr.dataset.fill;return}
+ NP.L=L;NP.n=L.length;NP.it=I;NP.on=true;pr.classList.add('npd');pr.dataset.fill=L.map((Q,k)=>Math.round(100*bot(Q)/(k?hcN:hc0))).join(',');
  const rh=document.createElement('div');rh.className='prh';rh.setAttribute('aria-hidden','true');const jm=document.createElement('div');jm.className='pjmp';pr.append(rh,jm);
  const np=pr.querySelector('.npg');if(np)np.textContent=`Page A${NP.n}`;
  npShow(Math.round(keep*(NP.n-1)));npHandPre()};
