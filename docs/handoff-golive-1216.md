@@ -31,14 +31,19 @@
 
 ## 2. 먼저 정해야 할 것 [확인]
 
-운영에 올리기 전에 신혁님께 아래를 여쭤 정해 주세요. 특히 1번은 안 정하면 올릴 수 없습니다.
+운영에 올리기 전에 신혁님께 아래를 여쭤 정해 주세요.
 
-1. **요금제가 화면과 결제가 다릅니다 (가장 중요).** 캐빈 요금제 창과 약관은 새 요금제(Free·Pro $6.99/월·Business, 여행 패스 $5.99)를 보여 주는데, 운영 결제는 아직 Free·Pro $4.99·Pro+ $9.99 입니다. 이대로 올리면 보이는 가격과 실제 결제 가격이 달라집니다. 둘 중 하나를 골라야 합니다.
-   - (가) 요금제 개편 서버(PR #46, `claude/project-thread-8j0yye`)를 같이 올리기: `users.plan` 값, 한도, Dodo 상품, Play·App Store 상품 ID, 약관(`frontend/lib/legal-data.ts`) 모두 바꿈. [DB][결제]
-   - (나) 이번에는 캐빈 요금제 창을 지금 요금제로 잠깐 돌려 보여 주기: 디자인 세션에 요청하면 시안을 바꿔 드립니다.
-   - 어느 쪽이든 `frontend/app/layout.tsx` 구조화 데이터의 Pro 가격(지금 운영값 4.99로 둠)도 같이 맞춥니다.
-2. **같이 올릴 PR 목록.** 열린 PR 이 33개입니다(#16~#49). 캐빈이 부르는 서버 기능 중 main 에 없는 것은 `docs/handoff-inventory-1214.md` 3장에 PR 별로 있습니다. "이번 배포에 넣을 PR / 나중 PR / 닫을 PR" 표를 만들어 확인받으세요.
-3. **8j0yye 를 합칠지.** 많은 서버 기능이 이 브랜치에 있고, `bridge.ts`, `main.py`, `me.py`, `dodopayments.py` 에서 충돌이 납니다.
+1. **요금제: 정해짐 (12-16 신혁님 "가").** 새 요금제로 운영을 바꿉니다. 요금제 개편 서버 PR #46(`claude/project-thread-8j0yye`, 기준 브랜치 `claude/project-thread-oze81l`)을 캐빈과 같이 올립니다.
+   - 새 요금제(서버 `backend/app/core/entitlements.py` 값, 캐빈 요금제 창·약관과 한 글자까지 같음을 12-16 확인):
+     - Free: 관심 장소 2곳, 알림 하루 5건, 기록 7일, 안부 연락처 1명.
+     - Pro: 월 $6.99, 연 $62.99, 평생 $149.99. 7일 무료 체험(카드 없이). 장소 10곳, 알림 하루 50건(심각한 사건은 한도와 상관없이), 기록 30일, 여행 날짜·공유 링크(하루 30개), 일정 3개, 안부 연락처 5명, 매일판 메일.
+     - 여행 패스: $5.99 한 번, 30일 동안 Pro, 자동 갱신 없음, 웹에서만 판매.
+     - Business: 월 $49부터 3명, 문의 후 견적(바로 결제 없음). 장소 50곳, 알림 하루 200건, 기록 90일, 업종 8개, 팀 메일·Slack·Teams, CSV, API.
+     - Pro+: 판매 중단(`pro_plus` 값은 Pro 로 취급, 12-14 기준 가진 사람 없음).
+   - **바로잡기**: 이 글 첫 판에 "운영 결제는 Pro $4.99"라고 썼는데 틀렸습니다. 운영 결제·약관·스토어 상품은 이미 Pro $6.99 였고, $4.99 는 `layout.tsx` 검색용 구조화 데이터 한 곳에만 잘못 남아 있던 값입니다(12-16 $6.99 로 고침). 그래서 Pro 가격과 Play·App Store 의 Pro 상품은 그대로이고, 바뀌는 것은 Pro+ 판매 중단, 여행 패스·Business 추가, 한도입니다.
+   - 신혁님 확인이 필요한 것 [DB][결제]: PR #46 은 앞 브랜치(oze81l)까지 합쳐 **DB 마이그레이션 11개(0064~0078, 마지막이 `0078_pricing_revamp`)**를 운영 DB 에 적용합니다. Railway 변수 `DODO_PRODUCT_TRAVEL_PASS`(Dodo 에서 여행 패스 상품을 신혁님이 만든 뒤 그 id), Play Console·App Store Connect 에서 Pro+ 상품 판매 중지. 적용 전에 백업과 순서를 보고하고 확인받으세요.
+2. **같이 올릴 PR 목록.** 열린 PR 이 33개입니다(#16~#49). 캐빈이 부르는 서버 기능 중 main 에 없는 것은 `docs/handoff-inventory-1214.md` 3장에 PR 별로 있습니다. #46 은 이제 넣는 것으로 정해졌고, 나머지를 "이번 배포에 넣을 PR / 나중 PR / 닫을 PR" 표로 만들어 확인받으세요.
+3. **8j0yye 합치기: 정해짐(합침).** 1번 결정으로 합칩니다. `bridge.ts`, `main.py`, `me.py`, `dodopayments.py` 와 아래 3장의 문구 파일에서 충돌이 납니다.
 4. **남길지 없앨지**: 커뮤니티 `/community/*`, 전체 검색 `/search`, 토스 미니앱(남기면 `/issues/view`, `/issues/country-view`, `/community/post-view` 유지).
 5. **쿠키 동의**: 결정 기록은 "배너 없음", 시안에는 EU·영국·스위스용 동의 줄이 있음.
 6. **주간 메일이 광고성 정보인지**: 그렇다면 "(광고)" 표기 필요(정보통신망법 제50조).
@@ -53,8 +58,14 @@
 3. **문구 PR 두 개와 겹치는 파일**
    - PR #30(근거 없는 문구 정리, 기준 `claude/redesign-v2`): 내용은 12-16 에 이 브랜치에 더 새 문구로 모두 들어왔습니다(`layout.tsx`, `middleware.ts`, `page.tsx`, `llms.txt`, `manifest.json`, 이슈·나라·지도·긴장도 페이지 설명, 온보딩 "Play Store 1위"). 합치지 말고 닫으면 됩니다. 합치면 같은 줄에서 충돌이 납니다.
    - PR #19(README·스토어 설명·라이선스, 기준 main): `docs/store-listing.md` 는 이 브랜치 판(새 디자인 기준으로 전부 새로 씀)을 쓰세요. README·README.ko·LICENSE 는 #19 를 따르되, README 의 옛 화면 사진(`docs/images/*.png`, KScore·긴장도 화면)은 새 스토어 그림(`docs/store-assets/2026-12/`)으로 바꾸는 것을 권합니다.
-4. 2장 2번에서 정한 서버 PR 들.
-5. 다 합친 뒤 `cd frontend && npx tsc --noEmit` 과 `npm run build`, `node design/prototype/check/run.js golive` 로 0건 확인.
+4. **PR #46(요금제 개편, 8j0yye)을 합칠 때 겹치는 파일.** 두 브랜치가 같은 파일을 다르게 고쳤습니다. 원칙: **기능(코드 구조)은 8j0yye, 밖에 보이는 글은 이 브랜치.**
+   - `frontend/lib/legal-data.ts`: 이 브랜치 판을 씁니다. 이 브랜치 약관은 새 요금제(여행 패스·Business)인데, 8j0yye 쪽은 아직 옛 Pro+ 약관입니다.
+   - `frontend/app/layout.tsx`, `frontend/public/llms.txt`, `frontend/public/manifest.json`, `docs/store-listing.md`: 이 브랜치 글(확인 기준·새 요금제 숫자·바로가기 이름)을 쓰고, 8j0yye 가 넣은 기능 줄(언어 목록 등)이 있으면 살립니다.
+   - `frontend/middleware.ts`: 8j0yye 의 구조(10개 언어 `?lang=`, hreflang, `HOME_META_EXTRA`, `V2_HOME` 전환 스위치)를 살리고, 그 안의 영어·한국어 소개 글과 메뉴 이름은 이 브랜치 글로.
+   - `frontend/lib/seo/home-meta.ts`(8j0yye 에만 있음): 중국어·스페인어·아랍어·포르투갈어·프랑스어·일본어·러시아어·인도네시아어 8개 소개 글이 아직 옛 문구("긴장도 순위, AI 분석")입니다. 영어 새 소개 글("What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it…", `layout.tsx` description)을 8개 언어로 옮겨 바꿔 주세요.
+   - `frontend/lib/v2/bridge.ts`, `frontend/lib/i18n.ts`: 양쪽을 다 살립니다. i18n 은 이 브랜치에서 `ob_hero_footer_rank`("Play Store 뉴스 앱 1위")를 지웠으니 8j0yye 쪽에서 다시 살아나지 않게 해 주세요.
+5. 2장 2번에서 정한 나머지 서버 PR 들.
+6. 다 합친 뒤 `cd frontend && npx tsc --noEmit` 과 `npm run build`, `node design/prototype/check/run.js golive` 로 0건 확인.
 
 ## 4. 운영에서 거짓을 보여 주지 않게 막기 (정식 전환 전 필수)
 
@@ -89,6 +100,7 @@
 - 토스 로고, Expo 앱 아이콘·적응형 아이콘·알림 아이콘·시작 화면(`mobile/`), iOS `AppIcon-1024.png`, 안드로이드 TWA 리소스(옛 방식).
 - 스토어 그림: 구글 플레이 아이콘·대표 그림 1024×500·휴대폰 스크린샷 6장, 앱 스토어 아이콘·6.9형 스크린샷 6장.
 - 검색·AI 소개 문구에서 KScore·0~100 점수·Pro+·195개국 정리: `app/layout.tsx`(메타·구조화 데이터·FAQ), `middleware.ts` 검색 로봇용 HTML, `app/page.tsx` 숨김 소개, `public/llms.txt` 두 곳, `manifest.json` 바로가기 이름(지구본·상황판·신문), 스토어 설명(`docs/store-listing.md`, 개인 메일 대신 hello@), 이슈·나라 페이지 기본 설명, 옛 지도·긴장도 페이지 제목과 설명("Country ranking", 7일 확인 보도 기준), 온보딩의 "Play Store 뉴스 앱 1위" 줄(ko·en 문구까지 삭제).
+- 요금제 숫자(12-16, 2장 1번 결정): 검색용 구조화 데이터의 잘못된 Pro $4.99 → $6.99, 여행 패스 $5.99 추가, FAQ "무료인가요" 답에 무료·Pro·여행 패스·Business 실제 한도와 가격, `llms.txt` 요금제 4줄, 스토어 설명의 Pro 한도(가격은 스토어가 나라별 통화로 보여 주고, 웹 전용 여행 패스는 애플 3.1.1 때문에 앱 설명에 쓰지 않음).
 
 **남은 것**
 1. **신혁님이 직접**: Play Console·App Store Connect 에 아이콘·그림·설명 올리기(파일과 칸은 README 에), 토스 콘솔 앱 아이콘.
@@ -100,7 +112,7 @@
 
 ## 7. 첫 화면을 캐빈으로 바꾸기 (최종 전환) [확인][배포]
 
-1. **캐빈 주소**: 신혁님 결정이 없으면 캐빈을 `/` 로 올리는 것을 권합니다. 방법 예시: `frontend/app/page.tsx` 가 지금 `/home` 또는 `/onboarding` 으로 보내는데, 이것을 캐빈(`components/v2/V2App`)을 그리도록 바꾸고 `/v2` 는 `/` 로 보내기.
+1. **캐빈 주소**: 신혁님 결정이 없으면 캐빈을 `/` 로 올리는 것을 권합니다. 8j0yye 에 이미 전환 스위치가 있습니다(`frontend/lib/v2-home.ts`): 빌드할 때 `NEXT_PUBLIC_V2_HOME=1` 이면 미들웨어가 `/` 에서 주소를 그대로 둔 채 `/v2` 화면을 보여 주고 `/v2` 의 검색 제외도 풉니다. 이것을 쓰면 `page.tsx` 를 고칠 필요가 없습니다. Railway frontend 변수와 `infra/Dockerfile.frontend` ARG 를 확인하세요. [배포]
 2. **미들웨어**(`frontend/middleware.ts`): 온보딩 안 한 사람을 `/onboarding` 으로 rewrite 하는 부분을 빼기. 검색 로봇용 HTML 의 메뉴 링크(`/home`, `/tension`, `/feed`, `/map`)를 새 주소로.
 3. **검색 노출 켜기**: `frontend/app/v2/layout.tsx` 의 noindex 와 제목 "WeWantPeace preview", `scripts/sync_v2.py` 가 pages.html 에 넣는 noindex 줄(139행 부근)을 정식 주소 기준으로 정리.
 4. **캐빈 안 약관 링크**: `/v2/pages.html#terms` 처럼 표본 페이지로 가는 링크(시안 기준 약 20곳)를 운영 `/terms`, `/privacy`, `/refund`, `/account-deletion` 으로(`sync_v2.py` 에서 바꾸면 됨).
@@ -132,8 +144,8 @@ Play 앱(Expo WebView `mobile/`), TWA(`android-twa-legacy/`), iOS(WKWebView), �
 
 ## 11. 권하는 순서
 
-1. 2장 결정(특히 요금제)을 신혁님께 받기
-2. PR #48 에 최신 `claude/redesign-v2` 합치기(3장), #49 와 정한 서버 PR 합치기
+1. 2장의 남은 결정(PR 표, 커뮤니티·검색·토스, 쿠키, 메일 광고 표기)을 신혁님께 받기. 요금제는 (가)로 정해짐
+2. PR #48 에 최신 `claude/redesign-v2` 합치기(3장 1), PR #46(요금제 개편) 합치기(3장 4, DB 마이그레이션은 확인 뒤 적용), #49 와 정한 서버 PR 합치기
 3. 거짓 표시 막기 확인(4장)
 4. bridge 연결(5장): SSE·푸시 토큰·알림 표시등·체험·영수증
 5. 메일 템플릿과 옛 화면 문구(6장 남은 것 4·5)

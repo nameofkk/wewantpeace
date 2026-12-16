@@ -195,7 +195,7 @@ export default function RootLayout({
                       "price": "0",
                       "priceCurrency": "USD",
                       "description":
-                        "Today's verified changes with the outlets behind each one, 2 followed places, up to 5 alerts a day, 7-day history",
+                        "Today's verified changes with the outlets behind each one, 2 followed places, up to 5 alerts a day and 7 days of history",
                     },
                     {
                       "@type": "Offer",
@@ -203,7 +203,14 @@ export default function RootLayout({
                       "price": "6.99",
                       "priceCurrency": "USD",
                       "description":
-                        "10 followed places (a country, or a city with a radius), up to 50 alerts a day, quiet hours, 30-day history. 7-day free trial, no card needed.",
+                        "Monthly. 10 followed places, up to 50 alerts a day with critical events arriving past the limit, 30 days of history, trip dates and share links. 7 days free to try, no card needed.",
+                    },
+                    {
+                      "@type": "Offer",
+                      "name": "Travel pass",
+                      "price": "5.99",
+                      "priceCurrency": "USD",
+                      "description": "Pro for 30 days, paid once. It does not renew.",
                     },
                     {
                       "@type": "Offer",
@@ -269,7 +276,7 @@ export default function RootLayout({
                       "name": "Is WeWantPeace free to use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. The free plan shows today's verified changes with the outlets behind each one, and lets you follow 2 places with up to 5 alerts a day. Pro adds up to 10 places, 50 alerts a day, quiet hours and 30-day history, with a 7-day free trial.",
+                        "text": "Yes. The free plan shows today's verified changes with the outlets behind each one, and lets you follow 2 places with up to 5 alerts a day and 7 days of history. Pro is $6.99 a month, $62.99 a year or $149.99 once, with 7 days free to try and no card needed: 10 places, up to 50 alerts a day and 30 days of history. A travel pass gives Pro for 30 days for $5.99 and does not renew. Teams can ask about the Business plan, from $49 a month for 3 people.",
                       },
                     },
                     {
