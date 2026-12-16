@@ -231,6 +231,9 @@ body.home #accBtn{display:none}
 .top .cw .cw1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font:700 12px/1.25 'B612 Mono',var(--num);letter-spacing:.06em;color:#ffb83a;text-shadow:0 0 6px rgba(255,150,30,.35)}
 .top .cw .cw1 .cwt{padding:1px 5px;border:1px solid rgba(255,184,58,.7);border-radius:2px}
 .top .cw .cw3 .cwz{margin-left:auto;white-space:nowrap;color:#e9ddc3;font-weight:700}
+/* an alert already read: the legend is printed, not lit */
+.top .cw .cwg.rd .cw1{color:#d2b071;text-shadow:none}.top .cw .cwg.rd .cw1 .cwt{border-color:rgba(210,176,113,.55)}
+.top .cw .cw3 .cwrd{white-space:nowrap;color:#c3b597}
 .top .cw .cw2{margin:6px 0 0;font:400 15px/1.35 'B612',var(--ui);color:#f6e8c8;overflow-wrap:anywhere}
 .top .cw .cw3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:3px 0 0;font:400 13px/1.3 'B612',var(--ui);color:#c3b597}
 @keyframes cwB{0%,100%{opacity:.18}14%,52%{opacity:1}70%{opacity:.28}}
@@ -3601,7 +3604,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <div class="status"><span><span class="dot" aria-hidden="true"></span><span><span class="hide-s">Updated </span><b class="num ago" data-t="cap">3 min</b> ago</span></span><span class="hide-s"><b class="num" id="hVer">5</b> in today's brief</span></div>
  <div class="tkx" id="tkx" role="region" aria-label="Confirmed changes"><span class="tkh"><i class="wled" aria-hidden="true"></i><span>Live</span></span><div class="tkv"><div class="tkt" id="tkt"></div></div></div>
  <nav class="hnav" aria-label="Site"><a href="#how" data-how>How it works</a><a href="#plans">Plans</a><a href="#method">Method</a><a href="#login" class="keep" data-out>Log in</a></nav>
- <div class="r"><span class="clock num" id="utc">--:--:-- UTC</span><button type="button" class="sndb" data-sound-toggle aria-pressed="false" aria-label="Cabin sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg><i class="led" aria-hidden="true"></i></button><a class="btn solid sm" id="suBtn" href="#signup" data-out>Sign up</a><a class="pbi" id="alLamp" href="#inbox" hidden aria-label="Alerts, none unread"><span class="lens" aria-hidden="true"><span class="sg lg"><b>ALERTS</b></span><span class="sg ct"><b>0</b></span></span></a><a class="acc out" id="accBtn" href="#account" aria-label="My page" title="My page"><span class="av" id="accI" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6 7.4-6s6.5 2.1 7.4 6"/></svg></span><span class="pp" id="accP" hidden></span></a></div>
+ <div class="r"><span class="clock num" id="utc">--:--:-- UTC</span><button type="button" class="sndb" data-sound-toggle aria-pressed="false" aria-label="Cabin sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg><i class="led" aria-hidden="true"></i></button><a class="btn solid sm" id="suBtn" href="#signup" data-out>Sign up</a><a class="pbi" id="alLamp" href="#inbox" hidden aria-label="Alerts, none unread" aria-controls="cw" aria-expanded="false"><span class="lens" aria-hidden="true"><span class="sg lg"><b>ALERTS</b></span><span class="sg ct"><b>0</b></span></span></a><a class="acc out" id="accBtn" href="#account" aria-label="My page" title="My page"><span class="av" id="accI" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.2c.9-3.9 3.9-6 7.4-6s6.5 2.1 7.4 6"/></svg></span><span class="pp" id="accP" hidden></span></a></div>
  <div class="cw" id="cw" role="status" aria-live="polite" hidden></div>
 </header>
 
@@ -4228,7 +4231,7 @@ $('#bizCta').addEventListener('click',()=>{if(BZ.on)bzClose();else bzOpen('plans
 let view='window',paperOn=false;
 const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').forEach(a=>{const v=a.dataset.v;a.toggleAttribute('aria-current',h==='plans'||isBz(h)?v==='plans':h==='method'?v==='method':h==='widgets'?v==='shelf':paperOn?v==='list':HK.cabin&&v===view)})};
 /* overlays, shared by every mode */
-const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='inbox');if(window.__ib)h==='inbox'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
+const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');$('#ovInbox').classList.toggle('on',h==='printer');if(window.__ib)h==='printer'?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
 const markSigned=()=>{const u=AU.user;HK.lamp&&HK.lamp();$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
@@ -4580,7 +4583,7 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>Each one, with the story it was about</small></span><a class="tbtn sm" href="#inbox">Inbox</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>They drop down under the ALERTS lamp at the top</small></span><a class="tbtn sm" href="#inbox">Show</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
  $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
@@ -5635,7 +5638,8 @@ $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr')
  const note=$('#fbM').value.trim(),ki=[...document.querySelectorAll('#fbR .chip')].findIndex(x=>x.getAttribute('aria-pressed')==='true');
  (fbK==='help'?(a.feedback?a.feedback(note):Promise.resolve({ok:false,code:'server'})):fbK==='src'?a.addSource(s.id,$('#fbU').value.trim(),note):a.report(s.id,BADK[ki]||'other',note)).then(r=>{if(r.ok){fin();return}undo();er.textContent=aErr(r)})});
 
-/* inbox: each alert prints on the uplink printer beside the console. A page that would run past the paper is cut into
+/* uplink printer: parked on 12-16 (owner: alerts go back to the line under the lamp; where the printer belongs is still to decide). #printer opens it.
+   Each alert prints on the uplink printer beside the console. A page that would run past the paper is cut into
    pages of even length; turning a page tears the strip at the bar and the printer feeds the next one out of the slot. */
 const IB={L:null,pg:0,P:[],on:false,busy:false,err:''};
 try{IB.noPush=localStorage.getItem('wwp_ibpush')==='hide'}catch(e){}
@@ -5711,27 +5715,36 @@ $('#ovInbox').addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-ibhide]')){IB.noPush=true;try{localStorage.setItem('wwp_ibpush','hide')}catch(x){}const nt=t.closest('.ibnote');if(nt)nt.remove();ibPages();return}
  if(t.closest('[data-ibretry]')){IB.on=false;ibOpen()}});
 addEventListener('resize',()=>{if(IB.on&&IB.L)requestAnimationFrame(ibPages)});
-window.__ib={open:ibOpen,off:()=>{IB.on=false}};if(location.hash==='#inbox')requestAnimationFrame(ibOpen);
+window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(location.hash==='#printer')requestAnimationFrame(ibOpen);
 /* alerts lamp in the cabin's top bar (owner 12-14 night: "why is there no Alert in the top bar on a PC?"). The same lamp as pages.html (#97),
    after MIL-STD-411F and the Shuttle caution and warning panel. It shows only for a signed-in person: alerts need an account and places to follow.
-   Unread alerts light it; a new one flashes it at about 3 Hz for 7 cycles (well under 5 s, WCAG 2.2.2), then it holds steady. Pressing it, or
-   opening the uplink printer, resets the ALERTS half; the count stays lit until every alert is read. A new alert also drops the message line
-   (the caution message under the lamp) with Dismiss and Open, and the printer prints it if it is open */
+   Unread alerts light it; a new one flashes it at about 3 Hz for 7 cycles (well under 5 s, WCAG 2.2.2), then it holds steady. A new alert drops
+   the message line (the caution message under the lamp) with Dismiss and Open. Pressing the lamp resets the ALERTS half and drops the same
+   line by hand (owner 12-16: "the one that opens right under it when you press", not the printer): the unread alerts, or when all are read the
+   recent ones, one at a time with 1/3 and the arrow keys; pressing again, Dismiss, Escape or a tap elsewhere puts it back up.
+   The count stays lit until every alert is read */
 const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0},FLMS=340*7,ZMS=480;
 const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length:0;
-const cwQ=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r&&(n.s||n.i>=0)&&n.k!=='g'):[];
-const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
+const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L.filter(n=>(n.s||n.i>=0)&&n.k!=='g'),U=L.filter(n=>!n.r);return LAMP.cw==='m'&&!U.length?L:U};
+const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(LAMP.cw==='m'&&AU.user&&!Q.length){cwNone(el);return}if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
  LAMP.qi=Math.max(0,Math.min(LAMP.qi,Q.length-1));const a=Q[LAMP.qi],s=a.s||S[a.i],v=a.k!=='f',n=Q.length,now=performance.now();el.className='cw'+(now<LAMP.fl?' fl':'');el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
  const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',IN='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const html=`<div class="cwg"><p class="cw1"><span class="cwt">ALERT</span><span class="cwm">${v?'VERIFIED':'FAST'} ${esc(s.place.toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span><span class="cwz">${utc(a.t).slice(0,5)}Z</span></p></div><div class="cwr">${n>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous alert"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Alert ${LAMP.qi+1} of ${n}">${LAMP.qi+1}/${n}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next alert"${LAMP.qi===n-1?' disabled':''}>${IN}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" ${a.w!=null?`href="#window" data-cww="${a.w}"`:`href="#story-${a.i}"`} data-cwo>Open</a></div>`;
+ const html=`<div class="cwg${a.r?' rd':''}"><p class="cw1"><span class="cwt">ALERT</span><span class="cwm">${v?'VERIFIED':'FAST'} ${esc((s.region&&s.region!==s.place?s.region+', '+s.place:s.place).toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span></p></div><div class="cwr">${n>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous alert"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Alert ${LAMP.qi+1} of ${n}">${LAMP.qi+1}/${n}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next alert"${LAMP.qi===n-1?' disabled':''}>${IN}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" ${a.w!=null?`href="#window" data-cww="${a.w}"`:`href="#story-${a.i}"`} data-cwo>Open</a></div>`;
  if(el.hidden){el.hidden=false;requestAnimationFrame(()=>{el.innerHTML=html})}else el.innerHTML=html};
+/* an alert from an earlier day carries its date, as "10 DEC 21:24Z" */
+const cwDay=t=>{const d=new Date(t),c=new Date(+CAP);return d.toISOString().slice(0,10)===c.toISOString().slice(0,10)?'':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).toUpperCase()+' '};
+/* opened by hand with no alert at all yet: the line says so and points to the places you follow */
+const cwNone=el=>{document.body.classList.add('cwon');el.className='cw';el.innerHTML=`<div class="cwg rd"><p class="cw1"><span class="cwt">ALERTS</span><span class="cwm">NONE YET</span></p><p class="cw2">Alerts come when a place you follow has a verified change.</p></div><div class="cwr"><span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" href="#console" data-cwc>Places</a></div>`;el.hidden=false};
+/* put the line back up: it folds away, then the lamp shows it closed */
+const cwClose=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!el||el.hidden||RM){LAMP.cw=null;drawCw();drawLamp();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw();drawLamp()},250)};
+const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};if(IB.L)go();else ibLoad().then(go)};
 const drawLamp=()=>{const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
  const u=lampU(),now=performance.now(),fl=now<LAMP.fl,zz=now<LAMP.zz;a.className='pbi'+(u&&!LAMP.ack?' m1':'')+(u?' c1':'')+(fl&&!zz?' fl':'')+(zz?' zz':'');
  a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u;
- a.setAttribute('aria-label','Alerts'+(u?`, ${u} unread`:', none unread'));if(location.hash==='#inbox')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')};
+ a.setAttribute('aria-label','Alerts'+(u?`, ${u} unread`:', none unread'));a.setAttribute('aria-expanded',String(!!LAMP.cw&&!$('#cw').hidden))};
 /* a new alert: the lamp lights and flashes, the message line drops, a soft two-tone chime (sound.js 'chime': falling, never a siren) */
 /* the message line goes back up by itself after 10 s (sooner than that it would be gone before it is read; held while the pointer or focus is on it).
-   Nothing is lost: the lamp keeps the count and the printer keeps the alert */
+   Nothing is lost: the lamp keeps the count, and pressing it brings the alert back */
 const cwAway=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!LAMP.cw||!el||el.hidden)return;if(el.matches(':hover,:focus-within')){LAMP.rt=setTimeout(cwAway,3000);return}
  if(RM){LAMP.cw=null;drawCw();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw()},250)};
 const lampNew=()=>{LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LAMP.qi=0;const a=$('#alLamp');if(a){a.classList.remove('fl');void a.offsetWidth}drawLamp();drawCw();ibSnd('chime');clearTimeout(LAMP.t);LAMP.t=setTimeout(()=>{drawLamp();drawCw()},FLMS+40);clearTimeout(LAMP.rt);LAMP.rt=setTimeout(cwAway,10000)};
@@ -5739,13 +5752,17 @@ const lampNew=()=>{LAMP.ack=false;LAMP.fl=performance.now()+FLMS;LAMP.cw=true;LA
 const LZB={b:null};const lampZap=()=>{if(!sndFx())return;try{PLT.c=PLT.c||new(window.AudioContext||window.webkitAudioContext)();if(PLT.c.state==='suspended')PLT.c.resume();
  const go=b=>{const s=PLT.c.createBufferSource(),g=PLT.c.createGain();g.gain.value=.3;s.buffer=b;s.connect(g);g.connect(PLT.c.destination);s.start()};
  if(LZB.b)go(LZB.b);else fetch('tex/snd/lamp-strike.mp3').then(r=>r.ok?r.arrayBuffer():null).then(x=>x&&PLT.c.decodeAudioData(x)).then(b=>{if(b){LZB.b=b;go(b)}}).catch(()=>{})}catch(x){}};
-$('#alLamp').addEventListener('click',e=>{LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;LAMP.zz=performance.now()+ZMS;lampZap();drawCw();if(location.hash==='#inbox')e.preventDefault();drawLamp();clearTimeout(LAMP.zt);LAMP.zt=setTimeout(drawLamp,ZMS+30)});
+$('#alLamp').addEventListener('click',e=>{e.preventDefault();const was=LAMP.cw==='m'&&!$('#cw').hidden;LAMP.ack=true;LAMP.fl=0;LAMP.zz=performance.now()+ZMS;lampZap();if(was)cwClose();else cwOpen();drawLamp();clearTimeout(LAMP.zt);LAMP.zt=setTimeout(drawLamp,ZMS+30)});
+/* a line dropped by hand stays until it is put back: Escape (focus back on the lamp), or a press anywhere outside it */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&LAMP.cw&&!$('#cw').hidden){const f=document.activeElement&&document.activeElement.closest('#cw');cwClose();if(f)$('#alLamp').focus()}});
+addEventListener('pointerdown',e=>{if(LAMP.cw!=='m'||$('#cw').hidden||e.target.closest('#cw,#alLamp'))return;cwClose()},true);
 $('#cw').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
- if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();return}
+ if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;cwClose();return}
+ if(b.hasAttribute('data-cwc')){LAMP.cw=null;drawCw();drawLamp();return}
  if(b.matches('[data-cwp],[data-cwn]')){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
  if(b.hasAttribute('data-cwo')){const a=cwQ()[LAMP.qi];if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
   if(b.dataset.cww!=null){e.preventDefault();const w=+b.dataset.cww,go=()=>{if(!warOn)setWar(true);openEv(w)};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}}}});
-addEventListener('hashchange',()=>{if(location.hash==='#inbox'&&AU.user&&!(performance.now()<LAMP.fl)){LAMP.ack=true;LAMP.cw=null;drawCw()}drawLamp()});
+addEventListener('hashchange',drawLamp);
 /* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
 let LGX=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||LGX)return;LGX=requestAnimationFrame(()=>{LGX=0;const l=document.querySelector('#alLamp .lens');if(!l||!l.offsetWidth)return;const r=l.getBoundingClientRect();l.style.setProperty('--gx',Math.max(-14,Math.min(14,(e.clientX-(r.left+r.width/2))/24)).toFixed(1)+'px')})},{passive:true});
 HK.lamp=()=>{if(!AU.user){IB.L=null;drawLamp();return}if(IB.L)drawLamp();else ibLoad().then(drawLamp)};window.__lamp=()=>drawLamp();window.__lampNew=lampNew;HK.lampNew=lampNew;HK.drawCw=drawCw;
@@ -6726,7 +6743,8 @@ const toHome=was=>{if(view==='access'){tabShow(false);setView(under)}unsettle();
 const route=()=>{let h=location.hash.slice(1)||'home';
  if(paperOn&&!['list','plans','method','widgets'].includes(h)&&!isBz(h)){foldPaper(()=>{route();const k=HK.afterFold;HK.afterFold=null;if(k)k()});return}
  if(h==='plans'||h==='method'||h==='widgets'||isBz(h)){if(mode)return;h='home'}
- if(h==='inbox')h='console';
+ if(h==='printer')h='console';
+ if(h==='inbox'){if(!AU.user)h='login';else{h=mode==='cabin'&&view!=='access'?view:mode==='cabin'?under:'window';ovS=ovS.filter(x=>x!=='inbox');history.replaceState(null,'','#'+h);setTimeout(cwOpen,mode==='cabin'?380:1600)}}
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
  const sm=/^story-(\d+)$/.exec(h),cm=/^place-([A-Z]{2})$/.exec(h);if(sm&&S[+sm[1]]){issStart(+sm[1]);h='access'}else if(cm){ctStart(cm[1]);h='access'}
@@ -6749,7 +6767,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';
 const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeight-innerHeight)/(NS-1),behavior:'smooth'}));
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
-let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','business','business-plans','business-history','business-places'];
+let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','printer','business','business-plans','business-history','business-places'];
 const isSt=h=>/^(story-\d+|place-[A-Z]{2})$/.test(h||'');
 const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};

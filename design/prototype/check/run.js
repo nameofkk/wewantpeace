@@ -33,7 +33,7 @@ const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
 const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,docs,story,place,range,pages').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
-const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
+const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
 const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
@@ -197,23 +197,26 @@ fs.mkdirSync(OUT, { recursive: true });
           if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-p${k + 1}.png`) });
         }
       }
-      // 알림함 프린터: 출력지가 장으로 나뉘면 장마다 넘겨(찢고 다시 인쇄) 글자 검사, 종이 밖으로 넘친 곳(pagecut), 40%도 안 찬 장(emptypage)을 봅니다. 끝에 로그인 전 화면도 봅니다
+      // 알림 (2026-12-16 신혁님: 프린터 말고 "누르면 바로 밑에 뜨는 연출"): #inbox 로 열린 메시지 줄을 한 건씩 넘기며 글자 검사,
+      // 다 읽은 뒤 표시등을 다시 눌렀을 때(최근 알림), 알림이 하나도 없을 때도 봅니다. 줄이 열려 있는지(open)도 확인합니다
       if (v === 'inbox') {
-        await p.waitForTimeout(700);
-        const n = await p.evaluate(() => { const t = document.querySelector('#ibPgN').textContent.match(/of\s(\d+)/); return t ? +t[1] : 1 });
-        for (let k = 0; k < n; k++) {
-          if (k) { await p.evaluate(() => document.querySelector('[data-ibpg="1"]').click()); await p.waitForTimeout(4200) }
-          const pk = await p.evaluate(([k, n]) => {
-            const out = [], el = '#ovInbox page ' + (k + 1) + '/' + n, tx = document.querySelector('#ibTx'), fd = document.querySelector('.ibfd'), pap = document.querySelector('#ibPap');
-            const o = tx.scrollHeight - tx.clientHeight; if (o > 2) out.push({ kind: 'pagecut', el, text: 'runs ' + o + 'px past the paper' });
-            const fill = pap.getBoundingClientRect().height / (fd.clientHeight - parseFloat(getComputedStyle(fd).paddingBottom));
-            if (n > 1 && fill < .4) out.push({ kind: 'emptypage', el, text: Math.round(fill * 100) + '% filled' });
-            return out }, [k, n]);
-          const r = k ? (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis') : [];
-          rep[sz + ' inbox page ' + (k + 1) + '/' + n] = r.concat(pk);
-          if (k && (r.length || pk.length)) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-p${k + 1}.png`) });
+        const open = () => p.evaluate(() => { const c = document.querySelector('#cw'), r = c.getBoundingClientRect(); return !c.hidden && r.height > 0 });
+        if (!(await open())) rep[sz + ' inbox open'] = [{ kind: 'closed', el: '#cw', text: 'the message line did not drop on #inbox' }];
+        const n = await p.evaluate(() => { const q = document.querySelector('#cw .cwq'); return q ? +q.textContent.split('/')[1] : 1 });
+        for (let k = 1; k < n; k++) {
+          await p.evaluate(() => document.querySelector('#cw [data-cwn]').click()); await p.waitForTimeout(300);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          rep[sz + ' inbox ' + (k + 1) + '/' + n] = r;
+          if (r.length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-${k + 1}.png`) });
         }
-        await p.evaluate(() => { const o = document.querySelector('#ovInbox [data-close]'); o && o.click() }); await p.waitForTimeout(600);
+        const lamp = async nm => { await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(700);
+          const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          if (!(await open())) r.push({ kind: 'closed', el: '#cw', text: 'the lamp did not drop the line' });
+          rep[sz + ' inbox ' + nm] = r; if (r.length || sz === 'p390' || sz === 'l1440') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-${nm}.png`) });
+          await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500) };
+        await p.evaluate(() => { document.querySelector('#alLamp').click(); window.__ib.st().L.forEach(a => a.r = 1); window.__lamp() }); await p.waitForTimeout(500);
+        await lamp('read');
+        await p.evaluate(() => { window.__ib.st().L = []; window.__lamp() }); await lamp('none');
       }
       if (v === 'plans') {
         for (const bb of ['y', 'l']) {
