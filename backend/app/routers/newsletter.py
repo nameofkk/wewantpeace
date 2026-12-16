@@ -216,11 +216,24 @@ async def newsletter_archive_detail(log_id: int):
 async def newsletter_sample(
     lang: str = Query("kr", regex="^(kr|us)$"),
     refresh: int = Query(0),
+    db: AsyncSession = Depends(get_db),
 ):
-    """샘플 뉴스레터 HTML 반환 (공개, Redis 24h 캐시). ?refresh=1 로 캐시 갱신."""
+    """샘플 뉴스레터 HTML 반환 (공개, Redis 24h 캐시). ?refresh=1 로 캐시 갱신.
+
+    실제 주간 메일(worker/weekly/letter)의 가장 최근 호가 있으면 그것을 보여 준다.
+    옛 v1 틀(TENSION INDEX, 195개국)은 지금 서비스와 맞지 않아 호가 하나도 없을 때만 쓴다.
+    """
     import chevron
     import json as _json
     import os
+
+    from backend.app.models.weekly_edition import WeeklyEdition
+    from worker.weekly.letter import render_mail
+
+    row = (await db.execute(select(WeeklyEdition).order_by(WeeklyEdition.created_at.desc()).limit(1))).scalar_one_or_none()
+    if row is not None:
+        mail = render_mail(row.data, "ko" if lang == "kr" else "en")
+        return HTMLResponse(content=mail["html"])
 
     redis = get_redis()
     cache_key = f"newsletter:sample:{lang}"
