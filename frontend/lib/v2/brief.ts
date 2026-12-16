@@ -307,8 +307,8 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const zOf = new Map(tension.map((t) => [t.country_code, t.anomaly_z ?? 0]));
   const name = (cc: string) => getCountryName(cc, lang) || cc;
 
-  const fixes: V2Data["fixes"] = [];
-  const stories: V2Story[] = picked.map((c, i) => {
+  const fixOf = new Map<V2Story, V2Data["fixes"][number]>();
+  const built: V2Story[] = picked.map((c, i) => {
     const d = details[i];
     const cc = c.country_code as string;
     const h0 = titleOf(c, lang);
@@ -339,10 +339,15 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       s.fixT = log.created_at;
       s.fix = fill(pick(TXT.fix, lang), v);
       s.fixTk = fill(pick(TXT.fixTk, lang), v);
-      fixes.push({ t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
+      fixOf.set(s, { t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
     }
     return s;
   });
+  // 보도 매체를 하나도 못 받은 이야기(상세 조회 실패·출처 주소 없음)는 뺀다.
+  // 화면이 "모든 이야기에 보도한 매체 이름을 단다"고 약속하고, 시안의 신문·알림 미리보기는 첫 매체가 있다고 보고 그린다.
+  const stories = built.filter((s) => s.outlets.length > 0);
+  if (!stories.length) throw new Error("no stories with outlets");
+  const fixes: V2Data["fixes"] = stories.flatMap((s) => (fixOf.has(s) ? [fixOf.get(s)!] : []));
 
   // 홈 화면·기기 목업에 크게 쓰는 대표 이슈 둘: 오늘 확인된 것 중 보도가 가장 많은 것
   const lead = [...stories].filter((s) => s.ver && now - +new Date(s.t) < H24).sort((a, b) => b.n - a.n);
