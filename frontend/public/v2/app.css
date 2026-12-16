@@ -2314,6 +2314,17 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
 .ibtk path{fill:none;stroke:#4a4c52;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.88;stroke-dasharray:60;stroke-dashoffset:0}
 .ibtk.draw path{animation:ibTk .42s cubic-bezier(.5,0,.3,1) both}
 @keyframes ibTk{from{stroke-dashoffset:60}}
+/* weekly report lines: the date range under the header, the section label, the AI summary and its note, the end line */
+.iblh .ibwk{flex-basis:100%}
+.ibsec{margin:2px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ibm .ibsp{font-size:15px;line-height:1.55}
+.ibuv{padding:0 5px;border:1.4px dashed currentColor}
+/* a story's last line: its outlet count on the left, the printed key on the right (wraps under it when the strip is narrow) */
+.ibact.ibfoot{justify-content:space-between;margin-top:0}
+/* the slips printed instead of a report (signed out, another plan, no connection) set their lines like a report block */
+.ibempty .ibpl{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ibempty .ibhl{margin:0 0 6px;font-weight:700;line-height:1.35}.ibempty .ibbd{margin:0}
+.ibnt{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:#4a4436}
+.ibeot{margin:14px 0 2px;text-align:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .ibempty{padding:22px 0 6px}
 .ibempty .ibhl{font-size:17px}
 .ibS{display:none}
@@ -2327,7 +2338,7 @@ body.list #gl,body.list #labels,body.list #home,body.list #skel,body.list #wf,bo
  .ibhd{padding:8px 10px 0}.ibtop{padding:0 2px 0 8px;gap:8px;min-height:36px}.ibkey{height:34px}.ibkey.ibsq{width:38px}.ibhd .x{width:34px;height:34px}.ibplate{padding:5px 12px 6px;gap:8px}.ibplate span{display:none}
  .ibkeys{padding:6px 2px 8px 8px;gap:8px}.ibpgr .num{min-width:84px}.ibkey{padding:0 11px}
  .ibslot{margin:0 12px}.ibfd{margin-left:8px;margin-right:8px;padding:0 6px 20px}
- .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibbd{font-size:13px;line-height:1.45}
+ .ibpap{padding:14px 14px 24px;font-size:13.5px}.ibm .ibhl{font-size:15.5px}.ibm .ibsp{font-size:14px;line-height:1.5}.ibeot{margin-top:10px}.ibm .ibbd{font-size:13px;line-height:1.45}
  .ibnote p{flex-basis:100%}.ibuse{margin-left:0}.iblh{font-size:11.5px;margin-bottom:6px}.ibL{display:none}.ibS{display:inline}
  .ibpap{padding-top:12px}.ibm{padding:8px 0 2px}.ibbtn{min-height:36px;font-size:12px;letter-spacing:0}.ibuse .ibbtn{min-height:36px}.ibact{column-gap:8px}.ibact{margin-top:4px}.ibm .ibpl{margin-top:4px}.ibnote{margin-bottom:8px;padding:6px 10px 2px;row-gap:0}
  .ibmh .ibtm{margin-left:0}.ibm:has(.ibtk) .ibmh .ibtm{padding-right:40px}

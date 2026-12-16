@@ -95,7 +95,8 @@ def main() -> None:
         sys.exit("[sync_v2] 업무용 안내가 다시 다른 페이지로 나갑니다. 요금제 창의 Business 칸(#business-…)을 쓰세요.")
     # 설정(#settings)·알림함(#inbox)은 캐빈 안 태블릿·프린터로 옮겨서 2곳 줄었다 (2026-12-14)
     # + 문서 바인더 끝의 "이전 판"·"웹 페이지로 열기" 2곳 (바인더가 가로채지 않는 링크)
-    js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 14, "페이지 시안 링크(스크립트)")
+    # + 주간 리포트 프린터의 "Read past weekly emails"(pages.html#archive) 1곳 (2026-12-16, #162)
+    js = must_sub(r"pages\.html#", "/v2/pages.html#", js, 15, "페이지 시안 링크(스크립트)")
 
     # ── 화면 뼈대: 본문에서 title·meta·link·style·script 를 뺀 나머지 ────────
     markup = body

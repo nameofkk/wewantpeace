@@ -594,3 +594,18 @@ PR #42 사전(`WWPL10N.add`)에 넣을 영어 원문입니다.
 4. 업링크 프린터는 지우지 않고 보관합니다. `#printer` 주소로만 열립니다(미리보기). 어디에 쓸지는 신혁님과 정합니다.
 5. 검사 도구 `inbox` 화면을 프린터 대신 이 줄로 바꿨습니다: `#inbox` 로 줄이 열리는지, 장마다 넘길 때·다 읽은 뒤·알림이 없을 때 12가지 크기에서 글자 잘림·넘침을 봅니다.
 6. 시안 예시 알림을 8건(안 읽음 2, 읽음 6, 지난 며칠)으로 늘려 장 넘김이 보이게 했습니다(예시 데이터).
+
+## 20. 12-16: 업링크 프린터는 주간 리포트 출력기로 (#162, 신혁님 "1 ㄱㄱ", "주간리포트프린터로 마무리")
+알림을 메시지 줄로 옮긴 뒤(19장) 남은 프린터를 어디에 쓸지 세 가지를 여쭸고, 신혁님이 1번(주간 리포트)을 고르셨습니다.
+1. 무엇을 찍나: 서버 `GET /impact/weekly-report`(Business 요금제 전용, 서버 이름 `pro_plus`)가 주는 그대로입니다.
+   - 기간은 "지난 7일"입니다. 서버가 요청한 순간부터 거꾸로 7일을 셉니다(월~일 고정 주가 아님). 그래서 머리말이 "Last 7 days: 04 DEC 21:20 to 11 DEC 21:20 UTC"이고, 페이지 시안(`pages.html`의 주간 리포트)도 "Week 50" 대신 같은 방식으로 고쳤습니다.
+   - This week: 그 주 주간 메일의 AI 소개 글. 아래에 "Written by AI for the weekly email, from that week's stories." 를 붙입니다. 서버가 메일 글이 없을 때 대신 주는 "tension X/100" 문장은 0~100 점수를 보이지 않는다는 규칙대로 찍지 않습니다.
+   - Top stories by impact: 서버가 개인 맞춤 순서로 준 이야기 최대 10건. 줄마다 주제·시각, 장소(작은 곳 → 큰 곳), 제목, 보도한 매체 수, [ Open story ](누르면 프린터가 닫히고 이야기 태블릿). 확인 전 이야기는 점선 상자 "Not yet verified".
+   - Totals: 7일 동안 읽은 보도 수. 시안 숫자는 "(sample)"을 붙였습니다.
+   - Download PDF: 서버 `GET /impact/weekly-pdf` 가 파일이 있다고 할 때만 누를 수 있고, 없으면 "PDF not ready"로 꺼져 있습니다(저장소 버킷이 없어 지금은 대부분 꺼짐).
+2. 누가 보나: 로그인 전이면 로그인 쪽지([ Log in ], [ See Business ]), Pro·무료면 "Your plan: Pro / The weekly report is part of the Business plan." 쪽지([ See Business ], [ Read past weekly emails ]), 서버 오류면 다시 시도 쪽지.
+3. 어디서 여나: 콘솔 Email 칸의 "Weekly report … [Print]", 계정 태블릿의 "Weekly report" 줄 [Print], 주소 `#weekly-report`(옛 `#printer` 도 같은 곳). Esc·닫기는 연 곳으로 돌아갑니다.
+4. 장 나누기·종이 연출(찢고 다시 나오기, 구김 장마다 다르게)은 프린터 그대로입니다. 휴대폰 3장(74/93/95% 참), 짧은 휴대폰(375×667) 4장, PC 3장.
+5. 실제 연결: `frontend/lib/v2/bridge.ts` 에 `weeklyReport()`, `weeklyPdf()` 를 더했습니다. 시안은 둘이 없으면 예시 리포트를 찍습니다.
+6. 검사 도구 `check/run.js` 에 `weekly` 화면을 넣었습니다: Pro·Business 로 로그인해 `#weekly-report` 를 열고, 장마다 넘기며 잘림·장 넘침·40% 미만 빈 장·안 열림을 12가지 크기에서 봅니다. 12-16 결과 weekly·console·account·inbox 모두 0건.
+7. 운영으로 넘길 서버 쪽 일: 이야기 장소가 "Brussels, Russia"처럼 기사가 다루는 나라를 붙이는 경우가 있습니다(시안 예시 데이터에서도 보임). 장소는 사건이 일어난 곳 기준으로 붙이도록 서버 규칙을 정해야 합니다.
