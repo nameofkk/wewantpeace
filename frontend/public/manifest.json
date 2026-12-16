@@ -1,12 +1,12 @@
 {
-  "name": "WeWantPeace — 실시간 글로벌 분쟁 모니터링",
+  "name": "WeWantPeace",
   "short_name": "WeWantPeace",
-  "description": "분쟁이 나에게 미치는 영향, 실시간으로 — 195개국 분쟁·안보 모니터링 & 개인화 영향 분석",
-  "description_en": "Real-time global conflict monitoring across 195 countries with AI-powered KScore impact analysis",
+  "description": "오늘 세계에서 달라진 일과 그 일을 보도한 곳. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시하고 매체 이름을 모두 밝힙니다.",
+  "description_en": "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it, and each one is named.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f1729",
-  "theme_color": "#0f1729",
+  "background_color": "#04070c",
+  "theme_color": "#04070c",
   "orientation": "portrait",
   "categories": ["news", "utilities", "security"],
   "lang": "ko",
@@ -16,20 +16,38 @@
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
     }
   ],
   "shortcuts": [
     {
       "name": "실시간 이슈 지도",
       "short_name": "지도",
-      "description": "195개국 실시간 분쟁·안보 이슈 지도",
+      "description": "실시간 분쟁·안보 이슈 지도",
       "url": "/map",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },

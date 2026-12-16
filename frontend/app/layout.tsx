@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "Live War Map & Conflict Tracker | WeWantPeace",
     template: "%s | WeWantPeace",
   },
-  description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
+  description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
   keywords: [
     "분쟁 모니터링", "국제 안보", "긴장도 지수", "실시간 뉴스", "위기 분석",
     "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협", "KScore",
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "WeWantPeace",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
-    images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
+    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+    images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars & conflicts in real time across 195 countries. Live map, Tension Index, AI analysis & alerts",
-    images: [{ url: `${SITE_URL}/og-image.png?v=5` }],
+    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+    images: [{ url: `${SITE_URL}/og-image.png?v=6` }],
   },
   appleWebApp: {
     capable: true,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1729",
+  themeColor: "#04070c",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -126,12 +126,12 @@ export default function RootLayout({
                   "url": "https://www.wewantpeace.live",
                   "logo": {
                     "@type": "ImageObject",
-                    "url": "https://www.wewantpeace.live/logo-eye.png",
-                    "width": 184,
-                    "height": 80,
+                    "url": "https://www.wewantpeace.live/icons/icon-512.png",
+                    "width": 512,
+                    "height": 512,
                   },
                   "description":
-                    "Real-time global conflict and security monitoring platform covering 195 countries with AI-powered analysis.",
+                    "Real-time global conflict and security monitoring. A change is marked verified when three independent outlets report it, and each one is named.",
                   "sameAs": [
                     "https://x.com/wewantpeace_",
                     "https://www.threads.net/@wewantpeace.live",
@@ -173,7 +173,7 @@ export default function RootLayout({
                   "operatingSystem": "Web, Android (TWA)",
                   "browserRequirements": "Requires JavaScript. Requires HTML5.",
                   "description":
-                    "Monitor how global conflicts affect you in real time. Personalized impact dashboard with AI-powered KScore scoring across 195 countries, Tension Index, real-time alerts, and interactive crisis maps.",
+                    "Monitor how global conflicts affect you in real time. Personalized impact dashboard with AI-powered KScore scoring with a country Tension Index, real-time alerts, and interactive crisis maps.",
                   "offers": [
                     {
                       "@type": "Offer",
@@ -193,15 +193,15 @@ export default function RootLayout({
                     },
                   ],
                   "featureList": [
-                    "Real-time conflict monitoring across 195 countries",
+                    "Real-time conflict monitoring with the outlets behind every story",
                     "KScore (Key Impact Score) personalized to your country",
-                    "Country-level Tension Index (0-100)",
+                    "Country-level Tension Index",
                     "AI-powered KScore alerts with push notifications",
                     "Interactive global crisis map",
                     "Multi-source news aggregation (RSS, Telegram)",
                     "Bilingual interface (Korean/English)",
                   ],
-                  "screenshot": "https://www.wewantpeace.live/og-image.png?v=5",
+                  "screenshot": "https://www.wewantpeace.live/og-image.png?v=6",
                   "publisher": {
                     "@id": "https://www.wewantpeace.live/#organization",
                   },
@@ -215,7 +215,7 @@ export default function RootLayout({
                       "name": "What is WeWantPeace?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform that covers 195 countries. It aggregates news from hundreds of RSS feeds and Telegram channels, uses AI to classify and score events, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
+                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform. It aggregates news from hundreds of RSS feeds and Telegram channels, uses AI to classify and score events, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
                       },
                     },
                     {
@@ -282,7 +282,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
-        <meta name="msapplication-TileColor" content="#0f1729" />
+        <meta name="msapplication-TileColor" content="#04070c" />
         {/* GA4 Analytics — NEXT_PUBLIC_GA4_ID 환경변수 설정 시에만 로드 */}
         {process.env.NEXT_PUBLIC_GA4_ID && (
           <>

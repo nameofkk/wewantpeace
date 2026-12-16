@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     url: "https://www.wewantpeace.live/brief",
     siteName: "WeWantPeace",
     locale: "en_US",
-    images: [{ url: "https://www.wewantpeace.live/og-image.png?v=5", width: 1200, height: 630 }],
+    images: [{ url: "https://www.wewantpeace.live/og-image.png?v=6", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Weekly country brief | WeWantPeace",
-    images: ["https://www.wewantpeace.live/og-image.png?v=5"],
+    images: ["https://www.wewantpeace.live/og-image.png?v=6"],
   },
 };
 

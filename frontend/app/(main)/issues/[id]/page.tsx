@@ -28,10 +28,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       description: d,
       openGraph: {
         title: "WeWantPeace", description: d, type: "website", url: SITE_URL, siteName: "WeWantPeace",
-        locale: "en_US", images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
+        locale: "en_US", images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image", title: "WeWantPeace", description: d,
-        images: [{ url: `${SITE_URL}/og-image.png?v=5` }] },
+        images: [{ url: `${SITE_URL}/og-image.png?v=6` }] },
     };
   }
 
@@ -108,7 +108,7 @@ export default async function Page({ params }: Props) {
           url: "https://www.wewantpeace.live",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.wewantpeace.live/logo-eye.png",
+            url: "https://www.wewantpeace.live/icons/icon-512.png",
           },
         },
         image: `${pageUrl}/og`,
