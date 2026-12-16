@@ -162,6 +162,9 @@ def main() -> None:
     pages = must_sub(r'<meta name="viewport"', '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"', pages, 1, "페이지 시안 검색 제외")
     (OUT / "pages.html").write_text(pages, encoding="utf-8")
     shutil.copyfile(SRC.parent / "data.sample.js", OUT / "data.js")
+    # 같은 시안을 실제 주소(/terms, /privacy, 404 …)에서 그릴 pages.js·pages.css (지시문 5-1, scripts/sync_v2_pages.py)
+    from sync_v2_pages import build as build_pages
+    build_pages(pages, OUT)
 
     if TEX_SRC:
         (OUT / "tex").mkdir(exist_ok=True)

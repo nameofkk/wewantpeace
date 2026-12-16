@@ -391,3 +391,6 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
     },
   };
 }
+
+/* 남는 페이지(이슈 상세·나라, lib/v2/pages-feed.ts)도 브리프와 같은 규칙으로 이슈를 만든다 */
+export { titleOf, outletsOf, sevOf, shorten };

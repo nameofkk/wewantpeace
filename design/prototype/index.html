@@ -3943,6 +3943,10 @@ const D=window.WWP,S=D.stories,$=s=>document.querySelector(s),$$=s=>[...document
 const BRF_UTC=!!(D.daily&&D.daily.timezone_known===false);
 const brfNext=()=>{const n=new Date(),d=new Date(n);if(BRF_UTC)d.setUTCHours(11,0,0,0);else d.setHours(7,0,0,0);let t=+d;if(t<=+n)t+=864e5;return t};
 const brfAt=()=>new Date(brfNext()).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+/* the live site (/v2) passes the real service in window.WWP_API. There a tool shows only while the server function behind it exists:
+   the prototype's stand-ins (sample contacts, made-up links, a simulated send, fixed counts) would report something that never happened.
+   SITE is true on the live site. HAS('pricing.sendCheckin') is always true in the prototype (handoff 2026-12-14, part 1) */
+const SITE=!!window.WWP_API,HAS=p=>{let o=window.WWP_API;if(!o)return true;for(const k of p.split('.'))o=o&&o[k];return typeof o==='function'};
 /* the pages outside the cabin (one story or one country on its own page, settings, the alerts inbox, the legal pages) are drafted in pages.html beside this file; /v2 points the same links at its own copy */
 const PG=(k,a)=>'pages.html#'+k+(a!=null?'/'+encodeURIComponent(a):'');
 /* going there takes today's stories and the signed-in plan along, so the page opens on the same story and the same account */
@@ -4079,7 +4083,8 @@ const dFit=L=>{const el=$('#dateL'),lb=$('#hudW'),h=$('#hudT');if(!el||!lb||!h)r
  for(const [a,t] of F){if(lb.textContent!==a)lb.textContent=a;if(el.textContent!==t)el.textContent=t;if(!vis||h.scrollWidth<=h.clientWidth+1&&h.getBoundingClientRect().width<=innerWidth-24)break}};
 dFit([['Today',dRd(CAP)]]);new ResizeObserver(()=>dFit()).observe($('#hudT'));addEventListener('resize',()=>dFit());
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
-{const hf=+((D.health||{}).feeds);$('#heroP').textContent=`${hf?`We read about ${hf} news feeds around the clock.`:'We read news feeds from outlets around the world, around the clock.'} Today ${BRIEF.length} verified changes made the brief, out of ${D.checked} stories we checked, and each one names the outlets that reported it.`}
+/* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
+$('#heroP').textContent=`${+(D.health||{}).feeds>0?`We read about ${+D.health.feeds}\u00A0news feeds around the clock.`:'We read news feeds from outlets around the world, around the clock.'} Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
@@ -4120,7 +4125,7 @@ const SEENK='wwp-seen',SINCE=(()=>{let prev=null;try{prev=localStorage.getItem(S
  try{localStorage.setItem(SEENK,new Date().toISOString())}catch(e){}
  const sv=D.since&&D.since.at?D.since:null;let at=sv?sv.at:prev;
  /* the prototype (any host but wewantpeace.live) always shows the slip, with the newest three stories counted as new */
- if(!sv&&!/(^|\.)wewantpeace\.live$/.test(location.hostname)){const ts=S.filter(s=>s.ver).map(s=>+new Date(s.t)).sort((x,y)=>y-x);if(ts.length>3)at=new Date(ts[3]+6e4).toISOString()}
+ if(!sv&&!SITE&&!/(^|\.)wewantpeace\.live$/.test(location.hostname)){const ts=S.filter(s=>s.ver).map(s=>+new Date(s.t)).sort((x,y)=>y-x);if(ts.length>3)at=new Date(ts[3]+6e4).toISOString()}
  if(!at)return null;const t0=new Date(at);if(isNaN(t0))return null;
  const ids=sv&&Array.isArray(sv.items)?new Set(sv.items.map(String)):null;
  const nw=S.filter(s=>s.ver&&(ids?ids.has(String(s.id)):new Date(s.t)>t0)),fx=sv&&sv.fixes!=null?+sv.fixes:D.fixes.filter(f=>new Date(f.t)>t0).length;
@@ -4129,8 +4134,10 @@ const sinceSlip=()=>{if(!SINCE||!SINCE.open||flt!=='all'||qv)return'';const d=SI
  return`<div class="slip" role="status"><span class="sn"><span><b>Since you were last here</b>,</span><span>${day} <span class="num">${utc(d)}</span>:</span><span><span class="num">${n}</span> new</span>${SINCE.worse?`<span><span class="num">${SINCE.worse}</span> getting worse</span>`:''}${SINCE.ease?`<span><span class="num">${SINCE.ease}</span> easing</span>`:''}${SINCE.fx?`<span><span class="num">${SINCE.fx}</span> ${SINCE.fx===1?'correction':'corrections'}</span>`:''}</span><button type="button" data-seen>Mark as seen</button></div>`};
 /* a report verified while the cabin is open (#145): pinned at the top of the brief with a NEW tag and a rubber stamp; the tag goes when the board is left */
 const FRESH={on:0,e:null,w:-1,play:0,seen:0,pend:0,lit:0};
-const freshH=()=>{if(!FRESH.on||FRESH.pend||flt==='u'||flt==='ease'||qv&&!'kharkiv ukraine drone strike conflict'.includes(qv))return'';const e=FRESH.e;
- return`<button class="it fresh${FRESH.play?' arr':''}${performance.now()<FRESH.lit?' lit':''}" data-w="${FRESH.w}"><div class="a"><b>${FRESH.seen?'':'<span class="newt">NEW</span>'}${esc(e.place)}, ${esc(e.land)}</b><span>Verified at <span class="num">${utc(FRESH.t)}</span></span></div><h4>Drone strike reported in ${esc(e.place)}</h4><div class="c"><span><span class="num">${e.n}</span> ${e.n===1?'outlet':'independent outlets'}</span><span>Simulated in this preview</span><span class="vstp">Verified</span></div></button>`};
+const freshH=()=>{if(!FRESH.on||FRESH.pend||flt==='u'||flt==='ease')return'';const e=FRESH.e;if(qv&&![e.place,e.area,e.land||'',NM[e.cc]||'',HK.nwH(e),e.demo?'drone strike conflict':''].join(' ').toLowerCase().includes(qv))return'';
+ /* where the pinned line leads: the story's card if it is on the globe, the conflict mark if it is on the map, otherwise the story's own page */
+ const to=FRESH.i>=0?`data-i="${FRESH.i}"`:FRESH.w>=0?`data-w="${FRESH.w}"`:e.id?`data-u="/issues/${encodeURIComponent(e.id)}"`:'';
+ return`<button class="it fresh${FRESH.play?' arr':''}${performance.now()<FRESH.lit?' lit':''}" ${to}><div class="a"><b>${FRESH.seen?'':'<span class="newt">NEW</span>'}${esc(HK.nwAt(e))}</b><span>Verified at <span class="num">${utc(FRESH.t)}</span></span></div><h4>${esc(HK.nwH(e))}</h4><div class="c"><span><span class="num">${e.n}</span> ${e.n===1?'outlet':'independent outlets'}</span>${e.demo?'<span>Simulated in this preview</span>':''}<span class="vstp">Verified</span></div></button>`};
 const drawBrief=()=>{const FH=freshH(),B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
  $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length+(FH?1:0)} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
  $('#brief').innerHTML=sinceSlip()+FH+(L.length?L.map(s=>{const i=S.indexOf(s);return`<button class="it" data-i="${i}"><div class="a"><b>${SINCE&&SINCE.open&&SINCE.nw.has(s)?'<span class="newt">NEW</span>':''}${whr(s)}</b><span>Updated <span class="num ago" data-t="s${i}">${agoTxt(s.t)}</span> ago</span></div><h4>${esc(s.h)}</h4><div class="c">${lab(s)}${sevW(i)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}</span>${dirTxt(s.dir)}</div></button>`}).join(''):`<div class="empty">${qv?'Nothing in today\'s brief matches '+esc(qv)+'. Try a country or a topic such as sanctions.':flt==='worse'?'Nothing in today\'s brief is getting worse.':flt==='ease'?'Nothing in today\'s brief is easing.':'Nothing is waiting.'}</div>`)
@@ -4144,8 +4151,8 @@ $('#fSel').addEventListener('change',e=>{const b=$('.flt .chip[data-f="'+e.targe
 /* following */
 const drawFollow=()=>{const lim=LIM();$('#fCount').textContent=`${nAct()} of ${lim} on ${PLN()}`;
  $('#follow').innerHTML=(fol.length?fol.map(c=>{const p=PLC[c],cc=pCC(c),s=S.find(x=>x.cc===cc&&x.ver),r=D.rank.find(x=>x.cc===cc),tt=tripTx(c),off=ended(c);
-  return`<div class="row3${c===fNew?' new':''}${off?' end':''}" data-cc="${c}"><span class="fn">${esc(pNm(c))}${p?`<span class="rad num">${p.r} km</span>`:RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s&&!off?agoTxt(s.t)+' ago':''}</span>${off?'<span class="spk"></span>':spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(pNm(c))}" title="Unfollow"></button><small>${tt?esc(tt)+(AU.plan&&!off?`<button type="button" class="tlink" data-trip="${c}">Share trip card</button>`:''):p?esc(`${NM[cc]||p.cn}: `)+(s?esc(s.h):'no verified change today'):s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any place. ${PLN()} follows up to ${lim}: a country, or a city with the area around it.</div>`)
- +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick>+ Add a place</button><button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
+  return`<div class="row3${c===fNew?' new':''}${off?' end':''}" data-cc="${c}"><span class="fn">${esc(pNm(c))}${p?`<span class="rad num">${p.r} km</span>`:RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s&&!off?agoTxt(s.t)+' ago':''}</span>${off?'<span class="spk"></span>':spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(pNm(c))}" title="Unfollow"></button><small>${tt?esc(tt)+(AU.plan&&!off&&HAS('pricing.shareTrip')?`<button type="button" class="tlink" data-trip="${c}">Share trip card</button>`:''):p?esc(`${NM[cc]||p.cn}: `)+(s?esc(s.h):'no verified change today'):s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any place. ${PLN()} follows up to ${lim}: a country, or a city with the area around it.</div>`)
+ +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick>+ Add a place</button>${HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')?`<button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>`:''}${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
 drawFollow();
 $('#follow').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){pickOpen();return}if(e.target.closest('[data-ics]')){if(!AU.plan){lockT('Importing trips from a calendar is part of Pro.');shake(e.target.closest('[data-ics]'));return}icsOpen();return}const tr=e.target.closest('[data-trip]');if(tr){tripOpen(tr.dataset.trip);return}const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
 /* ranking, fixes, collection */
@@ -4158,6 +4165,8 @@ $('#coll').innerHTML=`<dt>News feeds read</dt><dd class="num">${HL.feeds}</dd><d
 /* console: switches, a guarded switch, a locked dial, a slider and a scope */
 $('#alerts').innerHTML=`<div class="sw"><span>Verified changes in places I follow<small>3 independent outlets</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="true" aria-label="Verified alerts" data-lamp data-on="Verified alerts on. At most 5 a day, never the same event twice." data-off="Verified alerts off. The brief and the globe still update."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw"><span>At most <b class="num" id="aLim">5</b> a day<small>Never the same event twice. Pro 50, Business 200</small></span><span class="kscale"><b class="num">5</b><button class="knob" data-pro="Pro raises the limit to 50 a day, and critical events still arrive past it." aria-label="Daily limit 5, raise it with Pro"></button><span class="num">200</span></span></div><div class="sw col"><span>How alerts arrive<small>Critical events still arrive right away.</small></span><div class="tmsl t3" id="fq" role="group" aria-label="How alerts arrive" style="--i:0"><span class="th" aria-hidden="true"></span><button type="button" aria-pressed="true" data-fq="instant" data-n="0">Right away</button><button type="button" aria-pressed="false" data-fq="daily" data-n="1" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Daily summary</span><span class="lbl-s">Daily</span><span class="lockic"></span></button><button type="button" aria-pressed="false" data-fq="weekly" data-n="2" data-pro="Daily and weekly summaries are part of Pro."><span class="lbl-l">Weekly summary</span><span class="lbl-s">Weekly</span><span class="lockic"></span></button></div></div><div class="sw"><span>Fast alerts<small>Before a third outlet confirms, so they can be wrong. Lift the cover to switch on</small></span><span class="tgw gd"><span class="guard"><button class="tg" role="switch" aria-checked="false" aria-label="Fast alerts" data-on="Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed." data-off="Fast alerts off. Only verified changes reach you."></button><button class="cover" aria-label="Lift the cover" aria-expanded="false"></button></span><i class="tgl amb" aria-hidden="true"></i></span></div><div class="sw"><span>Quiet hours<small>23:00 to 07:00, Pro</small></span><span class="tgw"><button class="tg" role="switch" aria-checked="false" aria-label="Quiet hours" data-quiet data-pro="Quiet hours are part of Pro." data-on="Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00." data-off="Quiet hours off."></button><i class="tgl" aria-hidden="true"></i></span></div><div class="sw col"><span>Hide topics<small>Applies to alerts and the brief</small></span><span class="chips">${['Sanctions','Disaster','Maritime'].map(t=>`<button class="chip" aria-pressed="false" data-topic="${t.toLowerCase()}">${t}</button>`).join('')}</span></div>`;
 const lockT=m=>toast(m,{ic:'lock',link:['See plans','#plans'],ms:6500});
+/* how alerts arrive and share this moment save on the server; on the live site without those functions the rows stay hidden */
+{const f=$('#fq');if(f&&!HAS('pricing.setFrequency'))f.closest('.sw').hidden=true;const m=$('#tmShare');if(m&&!HAS('pricing.shareMoment'))m.closest('.tmsh').hidden=true}
 $('#wCons').addEventListener('click',e=>{const p=e.target.closest('[data-pro]');
  if(p&&!AU.plan){lockT(p.dataset.pro);shake(p);return}
  if(p&&p.classList.contains('knob')){toast(`Your limit is ${ALIM()} alerts a day on ${PLN()}. Critical events still arrive past it.`,{ic:'ok'});return}
@@ -4286,7 +4295,7 @@ const markKeys=()=>{const h=location.hash.slice(1);$$('.rail .key,.tabs .key').f
 /* overlays, shared by every mode */
 const ovRoute=()=>{const h=location.hash.slice(1),bz=isBz(h),pw=$('#ovPlans'),pOn=h==='plans'||bz;if(pOn&&!pw.classList.contains('on')){const sb=pw.querySelector('.ovb');if(sb)sb.scrollTop=0}pw.classList.toggle('on',pOn);if(bz)bzOpen(h.slice(9),'');else if(h!=='plans')bzClose(true);$('#ovMethod').classList.toggle('on',h==='method');$('#ovWidgets').classList.toggle('on',h==='widgets');const wr=h==='weekly-report'||h==='printer';$('#ovInbox').classList.toggle('on',wr);if(window.__ib)wr?__ib.open():__ib.off();if(h==='plans')requestAnimationFrame(knob);markKeys()};addEventListener('hashchange',ovRoute);
 /* account state */
-const markSigned=()=>{const u=AU.user;HK.lamp&&HK.lamp();$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
+const markSigned=()=>{const u=AU.user;HK.lamp&&HK.lamp();HK.mine&&HK.mine();$$('[data-out]').forEach(e=>e.hidden=!!u);{const ab=$('#accBtn');ab.hidden=false;ab.classList.toggle('out',!u);ab.setAttribute('aria-label',u?'My page, signed in':'My page')}const fc=$('#freeCta');if(u){fc.removeAttribute('href');fc.setAttribute('aria-disabled','true');fc.textContent='Your plan'}else{fc.href='#signup';fc.removeAttribute('aria-disabled');fc.innerHTML=L2('Create a free account','Sign up free')}$('#proCta').href=u?'#plans':'#signup';HK.planUI&&HK.planUI();
  /* P10: a plan picked before logging in opens right after it, with a short note */
  if(u&&AU.pend){const k=AU.pend;AU.pend=null;setTimeout(()=>{toast(k==='pass'?'Opening checkout for the travel pass':'Opening checkout for Pro',{ic:'info',ms:2600});k==='pass'?buyPass():buy('pro')},500)}};
 /* the paper: today's brief, printed, unfolded in place */
@@ -4608,10 +4617,15 @@ const acSide=st=>{const u=AU.user||{},em=u.email||AU.email||'';
 /* the received stamp: double rule, the words and the date band, in violet-blue ink. The noise mask leaves the small gaps a rubber stamp leaves */
 const stampSVG=dt=>`<svg viewBox="0 0 150 84"><defs><filter id="stInk" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="i"/><feTurbulence type="turbulence" baseFrequency=".05" numOctaves="1" seed="4" result="w"/><feDisplacementMap in="i" in2="w" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#stInk)" fill="none" stroke="#3b3f9c"><rect x="3" y="3" width="144" height="78" rx="7" stroke-width="3.2"/><rect x="8.5" y="8.5" width="133" height="67" rx="3.5" stroke-width="1.3"/><g fill="#3b3f9c" stroke="none" text-anchor="middle" style="font-family:var(--ui)"><text x="75" y="22.5" font-size="10" font-weight="700" textLength="74" lengthAdjust="spacing">PAYMENT</text><text x="75" y="45" font-size="22" font-weight="800" textLength="118" lengthAdjust="spacingAndGlyphs">RECEIVED</text><text x="75" y="64.5" font-size="11.5" font-weight="700" textLength="96" lengthAdjust="spacing">${dt}</text></g><path d="M15 51.5H135M15 69H135" stroke-width="1.3"/></g></svg>`;
 const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn=PNM[p],so=STO[AU.store],ren=acRen();
+ /* back from the payment page before the payment provider has told the server: say so, and keep asking (HK.payWait below) */
+ if(st==='paid'&&!p&&SITE){const late=AU.payWait==='late';
+  return late?`<h3>Still confirming your payment</h3><p class="pdsub">Dodo Payments has not confirmed the payment to us yet. If you were charged, your plan switches on by itself once they do, so you do not need to pay again.</p><div class="tact"><button type="button" class="tbtn sm solid" data-paychk>Check again</button><a class="tbtn sm" href="#plans">Plans</a></div><p class="legal">Still on Free after an hour? Write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a> with the email on your receipt.</p>`
+   :`<h3>Confirming your payment</h3><p class="pdsub"><span class="spin" aria-hidden="true"></span> Waiting for Dodo Payments to confirm it. This usually takes a few seconds.</p><p class="legal">Keep this page open. Your receipt appears here.</p>`}
  if(st==='paid'&&p){const ps=!!AU.pass,cy=AU.cycle,life=!ps&&cy==='l',amt=ps?PRC.pass.m:PRC.pro[cy]||PRC.pro.m,now=Date.now(),dt=fmtD(now),d=AU.stD||0,nw=AU.stNew;
-  /* the dates on the receipt count from the day it was paid: a month or a year on, or 30 days for the pass. The account screen then shows the same date */
+  /* the dates on the receipt count from the day it was paid: a month or a year on, or 30 days for the pass. The account screen then shows the same date.
+     On the live site the server's renewal date is used as it is */
   const pd=new Date(now),Y=pd.getUTCFullYear(),M=pd.getUTCMonth(),dd=pd.getUTCDate(),add=(y,m)=>fmtD(Date.UTC(y,m,Math.min(dd,new Date(Date.UTC(y,m+1,0)).getUTCDate()))),
-   nx=nw||!AU.renew?(ps?fmtD(now+30*864e5):cy==='y'?add(Y+1,M):add(Y,M+1)):AU.renew;if(nw&&!life)AU.renew=nx;
+   nx=(nw&&!SITE)||!AU.renew?(ps?fmtD(now+30*864e5):cy==='y'?add(Y+1,M):add(Y,M+1)):AU.renew;if(nw&&!life&&!SITE)AU.renew=nx;
   const rows=[['Plan',ps?'Travel pass (30 days)':'Pro, '+({y:'yearly',l:'for life'}[cy]||'monthly')],[ps?'Ends':life?'Renews':'Next charge',life?'Never':`<span class="num">${nx}</span>`],['Paid with',so?so[1]:'Card (Dodo Payments)']];
   if(!API())rows.push(['Receipt','<span class="num">WWP-7Q2K-31</span> (sample)']);
   if(nw){AU.stNew=0;setTimeout(()=>ibSnd('thunk'),d+170)}
@@ -4639,10 +4653,10 @@ const acMain=st=>{const u=AU.user||{},em=esc(u.email||AU.email||''),p=AU.plan,pn
   :so?[`${pn}, billed by ${so[0]}. Renews ${ren}`,`<a class="tbtn sm" href="${so[2]}" target="_blank" rel="noopener">Manage in ${so[1]}</a>`]
   :AU.cancel?[`${pn} until ${ren}. It won't renew`,`<a class="tbtn sm" href="#plans">Manage</a>`]
   :[`${pn}, ${AU.cycle==='y'?'yearly':'monthly'}. Renews ${ren}`,`<a class="tbtn sm" href="#plans">Manage</a>`];
- return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div><div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div><div class="arow"><span><b>Alerts sent to you</b><small>They drop down under the ALERTS lamp at the top</small></span><a class="tbtn sm" href="#inbox">Show</a></div><div class="arow"><span><b>Weekly report</b><small>${AU.tier==='business'?'Prints on the printer beside the console':'The last 7 days on one page. Business'}</small></span><a class="tbtn sm" href="#weekly-report">Print</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
+ return`<h3>Your account</h3><div class="arows"><div class="arow"><span><b>Signed in</b><small>${em}${AU.prov?`, with ${AU.prov}`:''}</small></span><button type="button" class="tbtn sm" data-logout>Log out</button></div><div class="arow"><span><b>Plan</b><small>${plan[0]}</small></span>${plan[1]}</div><div class="arow"><span><b>Countries and alerts</b><small>${fol.length?'Following '+fol.map(c=>esc(NM[c])).join(' and '):'Not following a country yet'}</small></span><a class="tbtn sm" href="#console"><span class="lbl-l">Open console</span><span class="lbl-s">Console</span></a></div>${HAS('pricing.sendCheckin')?'<div class="arow"><span><b>Safety check-in</b><small>Tell people you trust that you are safe</small></span><button type="button" class="tbtn sm" data-ckopen>Check in</button></div>':''}<div class="arow"><span><b>Alerts sent to you</b><small>They drop down under the ALERTS lamp at the top</small></span><a class="tbtn sm" href="#inbox">Show</a></div><div class="arow"><span><b>Weekly report</b><small>${AU.tier==='business'?'Prints on the printer beside the console':'The last 7 days on one page. Business'}</small></span><a class="tbtn sm" href="#weekly-report">Print</a></div><div class="arow"><span><b>More settings</b><small>Email, language, help and documents</small></span><a class="tbtn sm" href="#settings">Settings</a></div></div><nav class="aleg" aria-label="Documents"><a href="#method">How we count</a><a href="pages.html#terms" target="_blank" rel="noopener">Terms</a><a href="pages.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="pages.html#refund" target="_blank" rel="noopener">Refunds</a><a href="pages.html#deletion" target="_blank" rel="noopener">Data deletion</a></nav><div class="adel"><span><b>Delete account</b><small>Removes your sign-in, places and alerts for good</small></span><button type="button" class="tbtn danger sm" data-adel>Delete account</button></div>`};
 const drawAuth=(boot=true)=>{clearInterval(AU.timer);if(AU.user&&AU.step===0&&AU.mode!=='account')AU.mode='account';if(!AU.user&&AU.mode==='account'&&AU.step!=='gone'){AU.mode='login';AU.step=0}
  const m=AU.mode,st=AU.step,ac=m==='account',L=STEPS[m],si=st==='reset'||st==='sent'?0:ac?{del1:0,del2:1,gone:2}[st]??-1:st;
- $('#tMode').textContent=ac?ACM[st]||ACM[0]:st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
+ $('#tMode').textContent=ac?(st==='paid'&&!AU.plan&&SITE?'Confirming payment':ACM[st]||ACM[0]):st==='reset'||st==='sent'?'Reset your password':m==='signup'?'Create your account':'Log in';
  const ac0=ac&&(st===0||st==='set'||st==='mkt'||st==='paid');const ts=$('#tSteps');ts.hidden=ac0;ts.innerHTML=L.map((n,k)=>`<li class="${st==='done'||st==='gone'||k<si?'dn':k===si?'on':''}"><i>${k+1}</i>${n}</li>`).join('');
  const tf=$('#tFree');tf.className='tfree'+(ac0?' acs':'');wA.classList.toggle('sset',ac&&(st==='set'||st==='mkt'));wA.classList.toggle('spaid',ac&&st==='paid');tf.innerHTML=ac?acSide(st):FREE0;$('#wAuth').classList.toggle('acm',ac);
  let h='';
@@ -5365,6 +5379,7 @@ wA.addEventListener('click',e=>{const t=e.target;
  const dn=t.closest('[data-done]');if(dn){const a=API();if(!a){AU.step='done';drawAuth();return}
   const on=k=>{const x=wA.querySelector(`[data-k=${k}]`);return!!x&&x.getAttribute('aria-checked')==='true'};busy(dn,'Saving');
   Promise.all(AU.sel.slice(0,2).map(cc=>a.follow(cc,{fast:on('fast'),verified:on('ver')}))).then(()=>a.session()).then(r=>{if(r.ok)applySess(r.data);AU.step='done';drawAuth()});return}
+ if(t.closest('[data-paychk]')){HK.payChk&&HK.payChk();return}
  if(t.closest('[data-ckopen]')){ckOpen();return}
  if(t.closest('[data-adel]')){AU.step='del1';drawAuth();return}
  if(t.closest('[data-akeep]')){AU.step=0;drawAuth();return}
@@ -5385,6 +5400,19 @@ const momReplay=()=>{if(!MOM)return;const a=API(),run=(rg,ts)=>{const b=$(`#tm b
   toast(`Replaying a shared moment: the globe as it was at ${w}${rg?`, with the last ${rg} days`:''}.`,{ic:'ok',ms:6500})};
  if(a&&a.pricing&&a.pricing.moment)a.pricing.moment(MOM.sl).then(r=>{const d=r&&r.ok&&r.data||{};run(+d.range_days||MOM.rg,d.ts?new Date(d.ts):MOM.ts)},()=>run(MOM.rg,MOM.ts));else run(MOM.rg,MOM.ts)};
 if(MOM)setTimeout(momReplay,1800);
+/* back from the payment page: /upgrade/success sends a web checkout started here to ?pay=<status>#paid (frontend app/(main)/upgrade/success).
+   The plan switches on when Dodo Payments' webhook reaches the server, which can come a few seconds after the person does. Until then the
+   receipt tablet says it is confirming and asks the server again every 3 s for 90 s; the stamp lands once the plan is really on.
+   A failed or cancelled payment goes back to the plans with a note. The prototype has no server and skips all of this */
+{const a=API(),q=new URLSearchParams(location.search),ps=q.get('pay');
+ if(a&&ps!=null){try{localStorage.removeItem('wwp-v2-checkout')}catch(e){}q.delete('pay');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);
+  if(/^(failed|cancelled|canceled|expired|declined)$/i.test(ps)){location.hash='plans';setTimeout(()=>toast('The payment did not go through, so nothing was charged. You can try again here.',{ic:'info',ms:9000}),900)}
+  else{let t0=Date.now(),busy=0;AU.payWait=1;
+   const show=()=>{if(location.hash!=='#paid'||!AU.user)return;if(AU.step!=='paid'){AU.step=0;acGo('paid')}else drawAuth()},
+   tick=()=>{if(busy)return;busy=1;a.session().then(r=>{busy=0;if(r&&r.ok)applySess(r.data);
+    if(AU.plan){AU.payWait=null;if(location.hash==='#paid'){if(AU.step==='paid'){AU.stNew=1;AU.stD=RM?0:260;drawAuth()}else{AU.step=0;acGo('paid')}}return}
+    if(Date.now()-t0<9e4){show();setTimeout(tick,3000)}else{AU.payWait='late';show()}},()=>{busy=0;if(Date.now()-t0<9e4)setTimeout(tick,3000);else{AU.payWait='late';show()}})};
+   HK.payChk=()=>{t0=Date.now();AU.payWait=1;show();tick()};tick()}}}
 {const a=API();if(a)a.session().then(r=>{if(!r.ok)return;applySess(r.data);if(AU.need&&/^#(signup|login)$/.test(location.hash)){AU.mode='signup';AU.step=1;drawAuth()}})}
 const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user=AU.user||{email:AU.email||'you@example.com'};if(first&&!API())fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
  let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
@@ -5467,9 +5495,11 @@ const rnd6=()=>Math.random().toString(36).slice(2,8);
 const CITY=[[703448,'Kyiv','UA','Ukraine',2797553],[706483,'Kharkiv','UA','Ukraine',1430885],[698740,'Odesa','UA','Ukraine',1015826],[709930,'Dnipro','UA','Ukraine',968502],[702550,'Lviv','UA','Ukraine',717803],[112931,'Tehran','IR','Iran',7153309],[418863,'Isfahan','IR','Iran',1547164],[293397,'Tel Aviv','IL','Israel',432892],[281184,'Jerusalem','IL','Israel',801000],[294801,'Haifa','IL','Israel',267300],[276781,'Beirut','LB','Lebanon',1916100],[170654,'Damascus','SY','Syria',1569394],[98182,'Baghdad','IQ','Iraq',7216000],[95446,'Erbil','IQ','Iraq',932800],[71137,'Sanaa','YE','Yemen',1937451],[415189,'Aden','YE','Yemen',550602],[108410,'Riyadh','SA','Saudi Arabia',4205961],[105343,'Jeddah','SA','Saudi Arabia',2867446],[292223,'Dubai','AE','United Arab Emirates',1137347],[745044,'Istanbul','TR','Turkey',14804116],[323786,'Ankara','TR','Turkey',3517182],[524901,'Moscow','RU','Russia',10381222],[498817,'Saint Petersburg','RU','Russia',5028000],[756135,'Warsaw','PL','Poland',1702139],[2950159,'Berlin','DE','Germany',3426354],[2988507,'Paris','FR','France',2138551],[2643743,'London','GB','United Kingdom',8961989],[5128581,'New York City','US','United States',8804190],[1668341,'Taipei','TW','Taiwan',7871900],[1673820,'Kaohsiung','TW','Taiwan',1519711],[1835848,'Seoul','KR','South Korea',10349312],[1838524,'Busan','KR','South Korea',3678555],[1850147,'Tokyo','JP','Japan',8336599],[1853909,'Osaka','JP','Japan',2592413],[1701668,'Manila','PH','Philippines',1600000],[1609350,'Bangkok','TH','Thailand',5104476],[1273294,'Delhi','IN','India',10927986],[1174872,'Karachi','PK','Pakistan',11624219],[1138958,'Kabul','AF','Afghanistan',3043532],[379252,'Khartoum','SD','Sudan',1974647],[377039,'Port Sudan','SD','Sudan',489725],[215605,'Goma','CD','DR Congo',144124],[2314302,'Kinshasa','CD','DR Congo',7785965],[3718426,'Port-au-Prince','HT','Haiti',1234742],[3646738,'Caracas','VE','Venezuela',3000000],[1282027,'Male','MV','Maldives',103693]];
 const popT=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M people':n>=1e3?Math.round(n/1e3)+'K people':n+' people';
 let PK={t:'city',q:'',sel:null,r:50,res:[]},pkT=0;
-const pickOpen=()=>{TL={k:'pick'};PK={t:'city',q:'',sel:null,r:50,res:[]};drawPick();sheetOpen('#tlOv');pickSearch()};
+/* cities come from the server's GeoNames search; without it the live site offers countries only (the prototype searches its sample rows) */
+const CITYOK=()=>HAS('pricing.searchPlaces')&&HAS('pricing.addPlace');
+const pickOpen=()=>{TL={k:'pick'};PK={t:CITYOK()?'city':'country',q:'',sel:null,r:50,res:[]};drawPick();sheetOpen('#tlOv');pickSearch()};
 const drawPick=()=>{const pro=!!AU.plan,city=PK.t==='city';
- $('#tlC').innerHTML=`<h2 id="tlH">Add a place</h2><div class="rseg two" role="group" aria-label="Kind of place"><button type="button" data-pt="country" aria-pressed="${!city}">Country</button><button type="button" data-pt="city" aria-pressed="${city}">City</button></div>
+ $('#tlC').innerHTML=`<h2 id="tlH">Add a place</h2>${CITYOK()?`<div class="rseg two" role="group" aria-label="Kind of place"><button type="button" data-pt="country" aria-pressed="${!city}">Country</button><button type="button" data-pt="city" aria-pressed="${city}">City</button></div>`:''}
 <div class="fg"><label for="plQ">${city?'Search cities':'Search countries'}</label><input id="plQ" type="search" autocomplete="off" placeholder="${city?'Kyiv, Haifa, Taipei':'Ukraine, Japan'}" value="${esc(PK.q)}"></div>
 <ul class="cres" id="plR" role="listbox" aria-label="Results"></ul>${city?`<p class="gcred">City data: GeoNames (CC BY 4.0), <a href="https://www.geonames.org/" target="_blank" rel="noopener">geonames.org</a></p>
 <div class="fg"><span class="fl">Area around the city</span><div class="rseg" id="plRad" role="group" aria-label="Radius">${[25,50,100,200].map(k=>`<button type="button" data-r="${k}" aria-pressed="${PK.r===k}">${k} km</button>`).join('')}</div></div>
@@ -5496,20 +5526,22 @@ const pickAdd=()=>{const x=PK.sel,er=$('#plErr');if(!x)return;
  const a=API();if(a&&a.pricing&&a.pricing.addPlace&&AU.user)a.pricing.addPlace({geonameid:x.gid,radius_km:r,starts_on:sv||null,ends_on:ev||null}).then(q=>{if(q&&q.ok){PLC[id].aid=q.data&&q.data.id;return}const k=fol.indexOf(id);if(k>=0)fol.splice(k,1);drawFollow();if(q&&q.code==='limit')limitSay();else toast(`Could not add ${x.nm}. ${aErr(q||{})}`,{ic:'info'})})};
 
 /* P16 trip card: a page for one trip place; the dates show only when the owner turns them on */
-const tripOpen=c=>{if(!PLC[c])return;TL={k:'trip',c,dates:false,url:null,open:null};drawTrip();sheetOpen('#tlOv')};
+const tripOpen=c=>{if(!PLC[c]||!HAS('pricing.shareTrip'))return;TL={k:'trip',c,dates:false,url:null,open:null};drawTrip();sheetOpen('#tlOv')};
 const drawTrip=()=>{const p=PLC[TL.c];$('#tlC').innerHTML=TL.url?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">Trip card ready</h2></div><p class="fbp">Anyone with this link sees ${esc(p.nm)}, the ${p.r} km around it, verified changes from the last 7 days and the travel advisory${TL.dates?', with your trip dates':''}. Search engines do not list it.</p>${lnkBox(TL.url,'Link to the trip card')}<div class="fba"><button type="button" class="tbtn danger sm" data-unshare>Stop sharing</button><a class="tbtn" href="${esc(TL.open)}" target="_blank" rel="noopener">Open the card</a><button type="button" class="tbtn solid" data-x>Done</button></div>`
  :`<h2 id="tlH">Share a trip card</h2><p class="fbp">A page for ${esc(p.nm)} and the ${p.r} km around it: verified changes from the last 7 days and the travel advisory. Anyone with the link can open it; search engines do not list it.</p><div class="sw"><span>Show my trip dates<small>${esc(dmS(p.s))} to ${esc(dmS(p.e))}. Off unless you turn it on</small></span><span class="tgw"><button type="button" class="tg" role="switch" aria-checked="${TL.dates}" aria-label="Show my trip dates" id="trD"></button><i class="tgl" aria-hidden="true"></i></span></div><div class="err" id="tlErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" data-mktrip>Make the link</button></div>`};
 const mkTrip=b=>{const p=PLC[TL.c],a=API(),t0=b.textContent,fin=(u,o)=>{TL.url=u;TL.open=o||u;try{sessionStorage.setItem('wwp-trip',JSON.stringify({nm:p.nm,cc:p.cc,cn:p.cn,r:p.r,s:TL.dates?p.s:null,e:TL.dates?p.e:null}))}catch(x){}drawTrip()};busy(b,'Making');
  if(a&&a.pricing&&a.pricing.shareTrip&&p.aid){a.pricing.shareTrip(p.aid,TL.dates).then(r=>{if(r&&r.ok){const d=r.data||{};fin(d.url,d.url);return}b.disabled=false;b.textContent=t0;$('#tlErr').textContent=aErr(r||{})});return}
+ if(SITE){b.disabled=false;b.textContent=t0;$('#tlErr').textContent=aErr({});return}
  const sl=rnd6();setTimeout(()=>fin('https://www.wewantpeace.live/trip/'+sl,'pages.html#trip/'+sl),500)};
 const unTrip=()=>{const p=PLC[TL.c],a=API();if(a&&a.pricing&&a.pricing.unshareTrip&&p.aid)a.pricing.unshareTrip(p.aid);tlShut();toast('Trip card link turned off. It no longer opens.',{ic:'info'})};
 
 /* P14 share this moment: a link to the globe at the time it shows, with the stories it showed */
-const momOpen=()=>{if(!AU.user){toast('Log in to share a moment.',{ic:'info',link:['Log in','#login']});return}const b=$('#tm [aria-pressed=true]'),rg=b?+b.dataset.r:0;TL={k:'mom',rg,when:`${D_HM} UTC on ${D_DM}`,url:null,open:null};drawMom();sheetOpen('#tlOv')};
+const momOpen=()=>{if(!HAS('pricing.shareMoment'))return;if(!AU.user){toast('Log in to share a moment.',{ic:'info',link:['Log in','#login']});return}const b=$('#tm [aria-pressed=true]'),rg=b?+b.dataset.r:0;TL={k:'mom',rg,when:`${D_HM} UTC on ${D_DM}`,url:null,open:null};drawMom();sheetOpen('#tlOv')};
 const drawMom=()=>{const w=`the globe at ${TL.when}, with the stories it showed${TL.rg?` from the last ${TL.rg} days`:''}`;$('#tlC').innerHTML=TL.url?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">Link ready</h2></div><p class="fbp">It opens ${w}. Search engines do not list it.</p>${lnkBox(TL.url,'Link to this moment')}<div class="fba"><a class="tbtn" href="${esc(TL.open)}" target="_blank" rel="noopener">Open the page</a><button type="button" class="tbtn solid" data-x>Done</button></div>`
  :`<h2 id="tlH">Share this moment</h2><p class="fbp">Make a link to ${w}. Anyone with the link can open it; search engines do not list it.</p><div class="fg"><label for="mmN">Note <small>Optional, shown above the stories</small></label><input id="mmN" maxlength="140" autocomplete="off"></div><div class="err" id="tlErr" role="alert"></div><div class="fba"><span class="pcnt">Up to 30 links a day</span><button type="button" class="tlink" data-x>Cancel</button><button type="button" class="tbtn solid" data-mkmom>Make the link</button></div>`};
 const mkMom=b=>{const a=API(),note=($('#mmN')||{}).value.trim(),t0=b.textContent,fin=(u,o)=>{TL.url=u;TL.open=o||u;try{sessionStorage.setItem('wwp-moment',JSON.stringify({ts:CAP.toISOString(),rg:TL.rg,note}))}catch(x){}drawMom()};busy(b,'Making');
  if(a&&a.pricing&&a.pricing.shareMoment){a.pricing.shareMoment({ts:CAP.toISOString(),lat:null,lon:null,zoom:null,note}).then(r=>{if(r&&r.ok){const d=r.data||{};fin(d.url,d.url);return}b.disabled=false;b.textContent=t0;$('#tlErr').textContent=r&&r.code==='limit'?'You made 30 links today. Try again tomorrow.':aErr(r||{})});return}
+ if(SITE){b.disabled=false;b.textContent=t0;$('#tlErr').textContent=aErr({});return}
  const sl=rnd6();setTimeout(()=>fin('https://www.wewantpeace.live/m/'+sl,'pages.html#moment/'+sl),500)};
 /* P13 how alerts arrive: summaries go out at 08:00 the reader's time (Mondays for weekly); severe events skip the summary */
 const FQT={instant:'Alerts now arrive as they happen.',daily:'Alerts now come as one summary at 08:00 your time. Critical events still arrive right away.',weekly:'Alerts now come as one summary on Mondays at 08:00 your time. Critical events still arrive right away.'};
@@ -5517,9 +5549,10 @@ const fqSet=b=>{if(b.getAttribute('aria-pressed')==='true')return;const prev=$('
  const a=API();if(a&&a.pricing&&a.pricing.setFrequency&&AU.user)a.pricing.setFrequency(b.dataset.fq).then(r=>{if(r&&r.ok)return;put(prev);if(r&&(r.code==='plan'||r.code==='limit'))lockT('Daily and weekly summaries are part of Pro.');else toast(aErr(r||{}),{ic:'info'})})};
 
 /* P17 safety check-in: contacts confirm by email first; the message names a place the person picked, never the phone's location */
-let CK={c:[{id:1,nm:'Mina',em:'mina@example.com',ok:1}],log:[],arm:null,at:0};
+/* the prototype starts with one sample contact; the live site starts empty and fills the list from pricing.contacts */
+let CK={c:SITE?[]:[{id:1,nm:'Mina',em:'mina@example.com',ok:1}],log:[],arm:null,at:0};
 const CKL=()=>AU.tier==='business'?20:AU.plan?5:1;
-const ckOpen=()=>{if(!AU.user){toast('Log in to send a check-in.',{ic:'info',link:['Log in','#login']});return}TL={k:'ck'};CK.arm=null;drawCk();sheetOpen('#tlOv');
+const ckOpen=()=>{if(!HAS('pricing.sendCheckin'))return;if(!AU.user){toast('Log in to send a check-in.',{ic:'info',link:['Log in','#login']});return}TL={k:'ck'};CK.arm=null;drawCk();sheetOpen('#tlOv');
  const a=API();if(a&&a.pricing&&a.pricing.contacts)Promise.all([a.pricing.contacts(),a.pricing.checkins?a.pricing.checkins():null]).then(([c,l])=>{const cd=c&&(c.data||c),cl=cd&&(cd.items||cd);if(Array.isArray(cl))CK.c=cl.filter(x=>x.kind!=='team').map(x=>({id:x.id,nm:x.name||'',em:x.email||'',ok:x.confirmed||x.status==='confirmed'}));const ld=l&&(l.data||l),ll=ld&&(ld.items||ld);if(Array.isArray(ll))CK.log=ll.slice(0,5).map(x=>({k:x.status||x.kind,pl:x.place_label||'',n:x.sent_to||0,when:x.created_at?DFMT(new Date(x.created_at),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UTC':''}));if(TL.k==='ck'&&tlO().classList.contains('on'))drawCk()}).catch(()=>{})};
 const ckPl=()=>fol.filter(c=>!ended(c)).map(c=>PLC[c]?`${PLC[c].nm}, ${PLC[c].cn}`:NM[c]);
 const drawCk=()=>{const pv=($('#ckP')||{}).value,nv=($('#ckN')||{}).value,lim=CKL(),ok=CK.c.filter(x=>x.ok).length,to=`To ${ok} confirmed contact${ok===1?'':'s'}`,bt=(k,l,c)=>`<button type="button" class="ckbig ${c}${CK.arm===k?' arm':''}" data-ck="${k}"><b>${l}</b><small>${CK.arm===k?'Tap again to send':to}</small></button>`;
@@ -5538,7 +5571,7 @@ const ckSend=k=>{const er=$('#tlErr'),ok=CK.c.filter(x=>x.ok).length;
  if(CK.arm!==k){CK.arm=k;clearTimeout(CK.at);CK.at=setTimeout(()=>{CK.arm=null;if(TL.k==='ck'&&tlO().classList.contains('on'))drawCk()},4000);drawCk();return}
  CK.arm=null;clearTimeout(CK.at);const pl=($('#ckP')||{}).value||'',note=(($('#ckN')||{}).value||'').trim(),fin=n=>{CK.log.unshift({k,pl,n,when:'Just now'});CK.log=CK.log.slice(0,5);drawCk();
   toast(k==='safe'?`Sent to ${n} contact${n===1?'':'s'}: you are safe${pl?', '+pl:''}.`:`Sent to ${n} contact${n===1?'':'s'}: you need help${pl?', '+pl:''}. If you are in danger, call your local emergency number.`,{ic:'ok',ms:7000})};
- const a=API();if(a&&a.pricing&&a.pricing.sendCheckin){a.pricing.sendCheckin(k,note,pl).then(r=>{if(r&&r.ok){fin((r.data&&r.data.sent_to)||ok);return}er.textContent=r&&r.status===409?'Nobody has confirmed yet. Check-ins go only to people who confirmed by email.':aErr(r||{})});return}fin(ok)};
+ const a=API();if(a&&a.pricing&&a.pricing.sendCheckin){a.pricing.sendCheckin(k,note,pl).then(r=>{if(r&&r.ok){fin((r.data&&r.data.sent_to)||ok);return}er.textContent=r&&r.status===409?'Nobody has confirmed yet. Check-ins go only to people who confirmed by email.':aErr(r||{})});return}if(SITE){er.textContent=aErr({});return}fin(ok)};
 const ckResend=(id,b)=>{const x=CK.c.find(y=>String(y.id)===String(id)),er=$('#tlErr');if(!x)return;const a=API(),wait=h=>{er.textContent=`You can send the invite again in ${h} hour${h===1?'':'s'}.`};
  if(a&&a.pricing&&a.pricing.resendContact){a.pricing.resendContact(x.id).then(r=>{if(r&&r.ok){toast(`Invite sent again to ${x.em}.`,{ic:'ok'});return}if(r&&(r.status===429||r.code==='rate'))wait(Math.max(1,Math.ceil((+r.retry_after||3600)/3600)));else er.textContent=aErr(r||{})});return}
  if(x.rs&&Date.now()-x.rs<864e5){wait(Math.ceil((864e5-(Date.now()-x.rs))/36e5));return}x.rs=Date.now();toast(`Invite sent again to ${x.em}. You can resend once a day.`,{ic:'ok'})};
@@ -5546,13 +5579,14 @@ const ckRemove=id=>{const x=CK.c.find(y=>String(y.id)===String(id));if(!x)return
 const ckAdd=f=>{const nm=$('#ckNm').value.trim(),em=$('#ckEm').value.trim(),er=$('#tlErr');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='Enter the email address they read.';$('#ckEm').focus();shake($('#ckEm'));return}
  if(CK.c.some(x=>x.em.toLowerCase()===em.toLowerCase())){er.textContent='That address is already on your list.';return}
- const x={id:'n'+Date.now(),nm,em,ok:0};CK.c.push(x);drawCk();toast(`Invite sent to ${em}. Check-ins reach them once they confirm.`,{ic:'ok'});
- const a=API();if(a&&a.pricing&&a.pricing.addContact)a.pricing.addContact(em,nm).then(r=>{if(r&&r.ok){x.id=(r.data&&r.data.id)||x.id;return}CK.c=CK.c.filter(y=>y!==x);drawCk();const e2=$('#tlErr');if(e2)e2.textContent=r&&r.code==='limit'?`${PLN()} keeps ${CKL()} contact${CKL()===1?'':'s'}.`:aErr(r||{})})};
+ const x={id:'n'+Date.now(),nm,em,ok:0},said=()=>toast(`Invite sent to ${em}. Check-ins reach them once they confirm.`,{ic:'ok'});CK.c.push(x);drawCk();
+ const a=API();if(!(a&&a.pricing&&a.pricing.addContact)){if(SITE){CK.c=CK.c.filter(y=>y!==x);drawCk();$('#tlErr').textContent=aErr({});return}said();return}
+ a.pricing.addContact(em,nm).then(r=>{if(r&&r.ok){x.id=(r.data&&r.data.id)||x.id;said();return}CK.c=CK.c.filter(y=>y!==x);drawCk();const e2=$('#tlErr');if(e2)e2.textContent=r&&r.code==='limit'?`${PLN()} keeps ${CKL()} contact${CKL()===1?'':'s'}.`:aErr(r||{})})};
 
 /* P18 calendar import: a .ics file or a public address; events are placed by city and become trips */
 let ICS={feeds:[]};
 const icsLim=()=>AU.tier==='business'?10:3;
-const icsOpen=()=>{if(!AU.user){toast('Log in to import a calendar.',{ic:'info',link:['Log in','#login']});return}TL={k:'ics',res:null};drawIcs();sheetOpen('#tlOv')};
+const icsOpen=()=>{if(!(HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')))return;if(!AU.user){toast('Log in to import a calendar.',{ic:'info',link:['Log in','#login']});return}TL={k:'ics',res:null};drawIcs();sheetOpen('#tlOv')};
 const drawIcs=()=>{const r=TL.res;$('#tlC').innerHTML=r?`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="tlH">${r.added?`Added ${r.added} trip${r.added===1?'':'s'}`:'No trips added'}</h2></div><p class="fbp">${r.miss.length?`Could not place ${r.miss.length} event${r.miss.length===1?'':'s'}: ${r.miss.map(esc).join(', ')}. Add ${r.miss.length===1?'it':'them'} with Add a place.`:'Every event with a place was added.'}${r.feed?' We read the address again every day.':''}</p><div class="fba"><button type="button" class="tbtn solid" data-x>Done</button></div>`
  :`<h2 id="tlH">Import trips from a calendar</h2><p class="fbp">We read the place of each event, find the city and add it as a trip with the event's dates. Events we cannot place are listed so you can add them yourself.</p>
 <div class="fg"><label for="icF">Calendar file (.ics)</label><input id="icF" type="file" accept=".ics,text/calendar"></div>
@@ -5565,6 +5599,7 @@ const icsGo=b=>{const f=$('#icF').files[0],u=$('#icU').value.trim(),er=$('#tlErr
  if(ICS.feeds.length>=icsLim()){er.textContent=`${PLN()} imports up to ${icsLim()} calendars. Remove one first.`;return}
  const t0=b.textContent,a=API();busy(b,'Reading');
  if(a&&a.pricing&&(f?a.pricing.uploadCalendar:a.pricing.addFeed)){(f?a.pricing.uploadCalendar(f):a.pricing.addFeed(u)).then(r=>{if(!r||!r.ok){b.disabled=false;b.textContent=t0;er.textContent=aErr(r||{});return}const d=r.data||{},x=d.result||d;ICS.feeds.push(u||f.name);TL.res={added:x.added||0,miss:(x.unplaced||x.failed||[]).map(e=>e.summary||e.title||String(e)),feed:!!u};drawIcs()});return}
+ if(SITE){b.disabled=false;b.textContent=t0;er.textContent=aErr({});return}
  setTimeout(()=>{const tr=[[1850147,'Tokyo','JP','Japan','2027-01-12','2027-01-18'],[1835848,'Seoul','KR','South Korea','2027-01-18','2027-01-21'],[1668341,'Taipei','TW','Taiwan','2027-02-03','2027-02-07']];let n=0;
   tr.forEach(t=>{const id='g'+t[0];if(fol.includes(id)||nAct()>=LIM())return;PLC[id]={nm:t[1],cc:t[2],cn:t[3],r:50,s:t[4],e:t[5],gid:t[0]};fol.push(id);n++});
   ICS.feeds.push(u||f.name);TL.res={added:n,miss:['Team offsite'],feed:!!u};drawIcs();drawFollow();(HK.refreshCard&&HK.refreshCard(),HK.refreshIss&&HK.refreshIss())},900)};
@@ -5682,13 +5717,35 @@ const shSend=()=>{if(SH.busy)return;const a=APPS[SH.app];
   toast(inv?`Invite sent to ${dest()}.`:`Sent to ${dest()}. The card carries its ${s.n}-outlet count.`,{ic:'ok'});return}
  const pb=$('.p-pb');if(pb)pb.innerHTML='<span class="spin" aria-hidden="true"></span>';$('#sps').classList.add('posting');
  later(()=>{SH.stage='sent';shDraw();toast(`Posted on ${a.n}. The link preview shows ${inv?'the invite card':`${s.n} ${s.n===1?'outlet':'outlets'}`}.`,{ic:'ok'});later(()=>{const l=$('#pLk');if(l){l.textContent=SH.app==='x'?'1 like':'1 upvote';l.classList.add('tick')}},1600)},800)};
+/* on the live site the shelf shows the reader's own numbers, read from the server: friends who joined (GET /me/referral, counted toward the next
+   month of Pro) and links that held up (GET /verification/me). Signed out, or with no answer, those lines stay hidden. Weekly briefs read in a row
+   has no server count yet, so that panel is hidden there, and the CSS then shows "What the widget shows" (.wkey) in its place. The prototype keeps its sample numbers */
+{const sk=$('#addW').closest('.plc').querySelector('.pn.sp'),bn=$('#bdgN'),bd=bn&&bn.closest('.bdg'),ivN=$('#invN'),ivP=$('#invP'),off=()=>{[bd,ivN,ivP].forEach(x=>{if(x)x.hidden=true})};
+ if(SITE){if(sk)sk.hidden=true;off()}
+ HK.mine=()=>{const a=API();if(!SITE||!a)return;if(!AU.user){AU.ref=null;off();return}
+  if(a.referral)a.referral().then(r=>{const d=r&&r.ok&&r.data;if(!d||d.total_activated==null)return;AU.ref=d.referral_url||null;const k=(+d.total_activated||0)%3;
+   if(ivN){ivN.innerHTML=`<span class="num">${k} of 3</span> joined`;ivN.hidden=false}if(ivP){$$('#invP i').forEach((x,j)=>x.classList.toggle('f',j<k));ivP.hidden=false}}).catch(()=>{});
+  if(a.badges&&bd)a.badges().then(r=>{const d=r&&r.ok&&r.data;if(!d||!d.badge)return;const n=Array.isArray(d.items)?d.items.filter(x=>x.kind==='source'&&x.status==='accepted').length:0;bn.textContent=n||+d.accepted||0;bd.hidden=false}).catch(()=>{})};
+ HK.mine()}
 let invJ=1;const joined=()=>{if(invJ>=3)return;invJ++;const n=$('#invN');if(n)n.innerHTML=`<span class="num">${invJ} of 3</span> joined`;$$('#invP i').forEach((x,k)=>x.classList.toggle('f',k<invJ));pulse($('#invP'));toast(`${SH.to} joined. ${invJ} of 3: ${3-invJ} more for a free month of Pro.`,{ic:'ok'})};
 const copyLink=async()=>{const u=shUrl();let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
  const sp=$('#sps');if(sp){const h=document.createElement('div');h.className='p-hud';h.textContent=ok?'Link copied':'Select the link to copy';sp.append(h);setTimeout(()=>h.remove(),1500)}
  if(ok)toast('Link copied. Paste it anywhere; the preview card comes with it.',{ic:'ok'});else{const f=$('#shUrl');if(f&&vis(f)){f.focus();f.select()}toast('Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.',{ic:'info',ms:6500})}};
 const shFit=()=>{const o=$('#share');if(!o.classList.contains('on'))return;const nar=innerWidth<900,c=$('#shc'),aw=nar?innerWidth-56:440,ah=nar?innerHeight-c.offsetHeight-92:Math.min(innerHeight-90,740),k=Math.max(.5,Math.min(1.08,aw/312,ah/660));const w=$('.shp');w.style.width=(312*k).toFixed(1)+'px';w.style.height=(660*k).toFixed(1)+'px';$('#sph').style.transform=`scale(${k.toFixed(4)})`};
 addEventListener('resize',shFit);
-const shareOpen=(i,app,kind)=>{SH.kind=kind||'story';SH.i=i==null||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
+/* on the live site a share goes out for real through HK.shareOut (the design's: X, Reddit or Telegram open in a new tab with a note, More apps
+   uses the device's own share sheet, and without one a small sheet shows the link preview and the link to copy). The phone above, its made-up chat
+   and the "Sent to" receipts are the prototype's picture of that and are not used there. An invite uses the reader's own link from GET /me/referral
+   and has no preview picture; a story passes its link preview (WWPH.og on /v2) */
+const liveShare=(i,app,kind)=>{const a=API(),inv=kind==='invite',T=x=>window.WWPL10N&&WWPL10N.t?WWPL10N.t(x):x;
+ const out=(url,text,title,og)=>{if(a&&a.track)a.track(inv?'invite_share':'issue_share',{method:app||'sheet'});HK.shareOut(app,url,T(text),T(title),og)};
+ if(inv){if(!AU.user){toast('Log in to get your invite link.',{ic:'info',link:['Log in','#login']});return}
+  const go=u=>out(u,'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.',app==='rd'?'A news globe that only shows changes three outlets agree on':'Join me on WeWantPeace');
+  if(AU.ref){go(AU.ref);return}
+  a.referral().then(r=>{const d=r&&r.ok&&r.data;if(!d||!d.referral_url){toast(aErr(r||{}),{ic:'info'});return}AU.ref=d.referral_url;go(AU.ref)});return}
+ const s=S[i==null||i<0?shI:i];if(!s)return;
+ out(`https://www.wewantpeace.live/issues/${encodeURIComponent(s.id)}?ref=share&ch=${app||'link'}`,s.ver?`${s.place}: ${s.h}. Verified by ${s.n} independent outlets.`:`${s.place}: ${s.h}. Unconfirmed so far, ${s.n} outlet${s.n>1?'s':''}.`,`${s.place}: ${s.h}`,window.WWPH?WWPH.og(s):'')};
+const shareOpen=(i,app,kind)=>{if(SITE){liveShare(i,app,kind);return}SH.kind=kind||'story';SH.i=i==null||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
 $('#share').addEventListener('click',e=>{const ap=e.target.closest('[data-app]');if(ap){pick(ap.dataset.app,ap.dataset.to);requestAnimationFrame(shFit);return}
  const p=e.target.closest('[data-p]');if(!p)return;const k=p.dataset.p;
  if(k==='send')shSend();else if(k==='copy')copyLink();else if(k==='back'){SH.stage='sheet';shDraw()}else if(k==='again'){SH.stage='sheet';SH.ed=0;SH.text=defTxt();shDraw();requestAnimationFrame(shFit)}});
@@ -5743,7 +5800,7 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
  /* older read alerts over the past few days, so the line has more than one page to show (sample) */
  for(let j=3;j<9&&ver[j];j++)L.push({id:403-j,k:'v',i:ver[j][1],t:c-(17+j*9)*H,r:1});
  L.push({id:401,k:'g',h:'Strike reported near a Kharkiv rail yard',t:c-23*H,r:1});return L};
-const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=ibSample();return Promise.resolve()}
+const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=SITE?[]:ibSample();return Promise.resolve()}
  return a.inbox().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
   IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
 /* on a phone the stamp drops the date when it is the same day as the log header */
@@ -5755,7 +5812,7 @@ const wrSample=()=>{const c=+CAP,top=S.map((s,i)=>[s,i]).sort((a,b)=>b[0].n-a[0]
  return{ws:c-7*864e5,we:c,made:c,smp:1,ev:(D.events24||0)*7,
   sum:"A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.",
   top:top.map(([s,i])=>({i,s,h:s.h,topic:s.topic,cc:s.cc}))}};
-const wrLoad=()=>{const a=API();IB.err='';IB.pdf=null;if(!a||!a.weeklyReport){IB.R=wrSample();return Promise.resolve()}
+const wrLoad=()=>{const a=API();IB.err='';IB.pdf=null;if(!a||!a.weeklyReport){IB.R=SITE?null:wrSample();return Promise.resolve()}
  return Promise.all([a.weeklyReport(),a.weeklyPdf?a.weeklyPdf().catch(()=>null):null]).then(([r,f])=>{if(!r.ok){IB.err=aErr(r);IB.R=null;return}
   const d=r.data||{},hl=String(d.highlight||'');IB.pdf=f&&f.ok&&f.data&&f.data.available&&f.data.url?f.data.url:'';
   IB.R={ws:Date.parse(d.week_start),we:Date.parse(d.week_end),made:Date.parse(d.generated_at)||+CAP,ev:d.total_events||0,sum:/\/100|긴장도|tension/i.test(hl)?'':hl,
@@ -5839,7 +5896,7 @@ const cwNone=el=>{document.body.classList.add('cwon');el.className='cw';el.inner
 /* put the line back up: it folds away, then the lamp shows it closed */
 const cwClose=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!el||el.hidden||RM){LAMP.cw=null;drawCw();drawLamp();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw();drawLamp()},250)};
 const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;LAMP.kw=0;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};if(IB.L)go();else ibLoad().then(go)};
-const drawLamp=()=>{const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
+const drawLamp=()=>{HK.sentUI&&HK.sentUI();const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
  const u=lampU(),now=performance.now(),fl=now<LAMP.fl,zz=now<LAMP.zz;a.className='pbi'+(u&&!LAMP.ack?' m1':'')+(u?' c1':'')+(fl&&!zz?' fl':'')+(zz?' zz':'');
  a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u;
  a.setAttribute('aria-label','Alerts'+(u?`, ${u} unread`:', none unread'));a.setAttribute('aria-expanded',String(!!LAMP.cw&&!$('#cw').hidden))};
@@ -5868,6 +5925,24 @@ addEventListener('hashchange',drawLamp);
 /* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
 let LGX=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||LGX)return;LGX=requestAnimationFrame(()=>{LGX=0;const l=document.querySelector('#alLamp .lens');if(!l||!l.offsetWidth)return;const r=l.getBoundingClientRect();l.style.setProperty('--gx',Math.max(-14,Math.min(14,(e.clientX-(r.left+r.width/2))/24)).toFixed(1)+'px')})},{passive:true});
 HK.lamp=()=>{if(!AU.user){IB.L=null;drawLamp();return}if(IB.L)drawLamp();else ibLoad().then(drawLamp)};window.__lamp=()=>drawLamp();window.__lampNew=lampNew;HK.lampNew=lampNew;HK.drawCw=drawCw;
+/* live site: a new alert lights the lamp when the server's inbox shows it. A push message to this tab (frontend/lib/fcm.ts sends 'wwp:push') reads the inbox
+   again; the server writes the alert just after it sends the push, so it reads at 2.5 s and once more at 10 s. Without push an open tab reads it every minute,
+   as the old site's alert bell did, and again when you come back to the tab. Only an unread alert newer than everything listed lights the lamp.
+   A failed read keeps the list that was there, and an alert you just opened stays read while the server catches up */
+let IBPK=null,IBPKt=0,IBPKw=0;
+HK.inboxPoke=()=>{if(!SITE||!AU.user||!IB.L)return Promise.resolve(false);if(IBPK)return IBPK;const L0=IB.L,m0=L0.reduce((m,n)=>Math.max(m,+n.id||0),0),rd=new Set(L0.filter(n=>n.r).map(n=>n.id));IBPKt=Date.now();
+ IBPK=ibLoad().then(()=>{if(IB.err){IB.L=L0;IB.err='';return false}IB.L.forEach(n=>{if(rd.has(n.id))n.r=true});const nw=IB.L.some(n=>!n.r&&+n.id>m0);
+  if(nw&&IB.on&&!IB.busy){IB.busy=true;IB.pg=0;ibDraw();ibFeed();if(RM)IB.busy=false}
+  if(nw&&HK.lampNew)HK.lampNew();else drawLamp();return nw}).finally(()=>{IBPK=null});return IBPK};
+addEventListener('wwp:push',()=>{clearTimeout(IBPKw);IBPKw=setTimeout(()=>HK.inboxPoke().then(n=>{if(!n)IBPKw=setTimeout(HK.inboxPoke,7500)}),2500)});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-IBPKt>55e3)HK.inboxPoke()},6e4);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-IBPKt>3e4)HK.inboxPoke()});
+/* on the live site the console counts only alerts the server really sent today (the inbox, UTC day) and hides a count it does not know.
+   "You opened yesterday's alert" shows only when the inbox holds a read alert from yesterday */
+HK.sentUI=()=>{if(!SITE)return;const d0=new Date();d0.setUTCHours(0,0,0,0);const t0=+d0,L=AU.user&&IB.L?IB.L.filter(x=>x.k!=='n'&&!x.loc):null,n=L?L.filter(x=>x.t>=t0).length:null,lim=ALIM();
+ const sn=$('#sentN');if(sn){sn.parentNode.hidden=n==null;if(n!=null)sn.textContent=`${n} of ${lim}`}
+ const np=$('#nPrev'),nh=np&&np.closest('.pn').querySelector('.ph>.num');if(nh){nh.hidden=n==null;if(n!=null)nh.textContent=`${n} of ${lim} today`}
+ const bu=$('#backUp');if(bu)bu.hidden=!!AU.plan||!(L&&L.some(x=>x.r&&x.t<t0&&x.t>=t0-864e5))};
 HK.lamp();
 addEventListener('keydown',e=>{if(!IB.on||e.target.closest('input,textarea'))return;if(e.key==='PageDown'||e.key==='ArrowRight'&&!e.target.closest('.ibact,.ibuse')){ibGo(1);e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowLeft'&&!e.target.closest('.ibact,.ibuse')){ibGo(-1);e.preventDefault()}});
 /* CREW DOCUMENTS: Terms, Privacy, Refunds and Deletion open as the ring binder over whatever you were doing (a half-filled signup form keeps its
@@ -5891,7 +5966,7 @@ const fdUnits=()=>{const k=FD.k,ko=FD.lg==='ko',d=FDOC[k],U=[];
   +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
  /* list lines (•, -, ①…) inside one article sit close together; the gap after the article stays */
  fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`));if(a.mail)U.push(fdMail(ko))});
- U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}<a href="pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a><a href="pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);
+ U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}${SITE?'':`<a href="pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a>`}<a href="pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);
  return U};
 const fdDraw=()=>{const ko=FD.lg==='ko',d=FDOC[FD.k];
  $('#fdTx').innerHTML=`<p class="fdcont" hidden></p>`+fdUnits().join('');
@@ -5956,6 +6031,8 @@ const fdTab=k=>{if(k===FD.k)return;if(FA)FA.finish();FD.k=k;FD.pg=0;ibSnd('paper
 /* any link to the four documents opens the binder instead; "Open as a web page" and the archived versions still go to pages.html */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-fdweb')||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  const m=(a.getAttribute('href')||'').match(/pages\.html#(terms|privacy|refund|deletion)$/);if(!m)return;e.preventDefault();fdOpen(m[1])},true);
+const SITEPG={terms:'/terms',privacy:'/privacy',refund:'/refund',deletion:'/account-deletion',archive:'/newsletter'};
+if(SITE)document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="pages.html"]');if(!a||e.defaultPrevented)return;const k=(a.getAttribute('href').split('#')[1]||'').split('/')[0];if(SITEPG[k])a.setAttribute('href',SITEPG[k])},true);
 $('#ovDocs').addEventListener('click',e=>{const t=e.target,o=$('#ovDocs');
  if(t===o||t.closest('[data-x]')){fdClose();return}
  const tb=t.closest('[data-fd]');if(tb){fdTab(tb.dataset.fd);return}
@@ -5989,10 +6066,10 @@ const drawBuy=()=>{if(byK==='pass'){drawPass();return}const nm='Pro',p=PRC[byK][
 /* the travel pass: one payment for 30 days of Pro, sold on the web only */
 const drawPass=()=>{$('#byC').innerHTML=`<h2 id="byH">Travel pass</h2><div class="byr"><div class="byp"><b class="num roll"><span>$${PRC.pass.m}</span></b><span>once</span></div><div class="byt"><b>Pro until ${D_T30}</b><span>One payment. It does not renew, and there is nothing to cancel.</span></div></div><ul class="byg">${GETS.pass.map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba col"><button class="tbtn solid" data-pay="web">Continue to payment</button><button class="tbtn" data-x>Not now</button></div>`};
 const buyPass=()=>{if(!AU.user){AU.pend='pass';location.hash='signup';toast('Create a free account first. The pass attaches to it.',{ic:'info'});return}if(AU.plan){toast(AU.pass?`Your travel pass runs until ${AU.renew||D_T30}.`:'You already have Pro, so a travel pass adds nothing.',{ic:'info'});return}
- const a=API();if(a&&a.buyPass){a.buyPass('plans').then(r=>{if(r&&!r.ok&&r.code!=='cancelled')toast(aErr(r),{ic:'info'})});return}
+ const a=API();if(a&&a.buyPass){try{localStorage.setItem('wwp-v2-checkout',String(Date.now()))}catch(e){}a.buyPass('plans').then(r=>{if(r&&!r.ok&&r.code!=='cancelled')toast(aErr(r),{ic:'info'})});return}
  byK='pass';byC='l';byNow=0;drawBuy();sheetOpen('#buyOv')};
 const buy=k=>{if(!AU.user){AU.pend=k;location.hash='signup';toast('Create a free account first. Your plan attaches to it, on the web and in the app.',{ic:'info'});return}if(AU.plan===k){manage();return}
- const a=API();if(a){a.checkout(k,bill,'plans').then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
+ const a=API();if(a){try{localStorage.setItem('wwp-v2-checkout',String(Date.now()))}catch(e){}a.checkout(k,bill,'plans').then(r=>{if(r.ok){if(r.data&&r.data.trial)toast('Pro is on for 7 days. No card needed; after that you go back to Free.',{ic:'ok'});return}if(r.code==='profile'){AU.mode='signup';AU.step=1;location.hash='signup';drawAuth()}else if(r.code==='auth')location.hash='login';else toast(aErr(r),{ic:'info'})});return}
  byK=k;byC=bill;byNow=0;drawBuy();sheetOpen('#buyOv')};
 const manage=()=>{if(!AU.user){toast('Log in to manage your plan.',{ic:'info',link:['Log in','#login']});return}if(!AU.plan){toast('You are on Free. There is nothing to cancel, and Free never runs out.',{ic:'info'});return}const a=API();if(a&&!AU.pass&&AU.tier!=='business'){a.manage();return}drawManage();sheetOpen('#buyOv')};
 const drawManage=conf=>{if(AU.tier==='business'||AU.pass){$('#byC').innerHTML=`<h2 id="byH">Your plan</h2><div class="byr"><div class="byp"><b>${AU.pass?'Travel pass':'Business'}</b><span>${AU.pass?'30 days of Pro':'for your team'}</span></div><div class="byt">${AU.pass?`<b>Ends on ${AU.renew||D_T30}</b><span>It does not renew, so there is nothing to cancel.</span>`:'<b>Set up with us</b><span>To change seats or billing, write to <a href="mailto:hello@wewantpeace.live">hello@wewantpeace.live</a>.</span>'}</div></div><div class="fba col"><button class="tbtn" data-x>Close</button></div>`;return}
@@ -6031,7 +6108,7 @@ const planUI=()=>{const p=AU.plan,lim=ALIM();drawFollow();(HK.refreshCard&&HK.re
  if(AU.user){const fc=$('#freeCta');if(fc)fc.textContent=p?'Included':'Your plan'}
  drawPrice();{const el=$('#proCta');if(p){el.setAttribute('aria-disabled','true');el.textContent=AU.tier==='business'?'Included':AU.pass?'On with your pass':'Your plan'}else el.removeAttribute('aria-disabled')}
  /* the travel pass line shows on the web, while it is on sale and only to someone without Pro */
- {const pr=$('#passRow');if(pr)pr.hidden=!!p||!PASS_ON}};
+ {const pr=$('#passRow');if(pr)pr.hidden=!!p||!PASS_ON}HK.sentUI&&HK.sentUI()};
 /* sale of the travel pass: the prototype shows it; on the site it follows WWP_API.pricing.plans().passes[0].available */
 let PASS_ON=!API();{const a=API();if(a&&a.pricing&&a.pricing.plans)a.pricing.plans().then(r=>{const d=r&&(r.data||r);PASS_ON=!!(d&&d.passes&&d.passes[0]&&d.passes[0].available);HK.planUI&&HK.planUI()}).catch(()=>{})}
 HK.planUI=planUI;planUI();
@@ -6039,7 +6116,7 @@ addEventListener('hashchange',()=>{if(/^#(signup|login)$/.test(location.hash))[.
 /* clocks and the live tick */
 const cdSec=()=>Math.floor((brfNext()-Date.now())/1000);
 const cdTxt=()=>{const s=cdSec();return`${Math.floor(s/3600)} h ${String(Math.floor(s/60)%60).padStart(2,'0')} min`};
-const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(new Date(CAP-3*6e4)):k==='last'?agoTxt(HL.last):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==TR(v)){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?'21:17 UTC':k==='last'?utc(HL.last):utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt());$$('.brf').forEach(e=>e.textContent=brfAt())};
+const tickAll=()=>{$$('.ago').forEach(e=>{const k=e.dataset.t,v=k==='cap'?agoTxt(SITE?CAP:new Date(CAP-3*6e4)):k==='last'?agoTxt(HL.last):agoTxt(S[+k.slice(1)].t);if(e.textContent.replace(/\u00a0/g,' ')!==TR(v)){if(e.textContent&&e.textContent!=='--')e.classList.remove('tick'),void e.offsetWidth,e.classList.add('tick');e.textContent=v}e.title=k==='cap'?(SITE?utc(CAP):'21:17 UTC'):k==='last'?utc(HL.last):utc(S[+k.slice(1)].t)});$$('.cdn,#cdH').forEach(e=>e.textContent=cdTxt());$$('.brf').forEach(e=>e.textContent=brfAt())};
 tickAll();setInterval(tickAll,30000);
 const clk=()=>{const t=new Date().toISOString().slice(11,19)+' UTC',s=cdSec();$('#utc').textContent=t;$('#tClk').textContent=t;$('#cdS').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');devTick()};clk();setInterval(clk,1000);
 
@@ -6892,7 +6969,7 @@ window.WWPBusy=()=>!!tw;
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}if(cardI>=0||evI>=0)userCloseCard();else closeCard();return}
  if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
-$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.w!=null){const w=+b.dataset.w;location.hash='window';setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},640);return}location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
+$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.w!=null){const w=+b.dataset.w;location.hash='window';setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},640);return}location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
 
 /* home scroll: the text changes, and so does the globe */
 let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1,hlNew=false;
@@ -6922,7 +6999,7 @@ const updStates=t=>{let rt=null,q=0;if(mode==='home'&&act===0){q=(t-rpStart)%(RP
  if(mode==='home'&&act===1){const dq=(t-demoT0)%8.4;demoC=dq<1.2?1:dq<2.4?2:dq<3.6?3:Math.min(S[KY].n,3+Math.floor((dq-3.6)/.14));const vs=demoC>=3?2:demoC-1;if(vs!==vStage){vStage=vs;$$('#vsteps li').forEach((li,j)=>{li.classList.toggle('on',j===vs);if(j===vs){li.classList.remove('tick');void li.offsetWidth;li.classList.add('tick')}})}}
  S.forEach((s,i)=>{let c,v;if(!shown(i)){c=0;v=false}else if(rt!==null){c=cntAt(i,rt);v=s.ver&&c>=3}else if(mode==='home'&&act===1&&s.cc==='UA'){c=i===KY?demoC:0;v=c>=3}else{c=s.n;v=s.ver}
   const P=pins[i],pc=P.c,pvv=P.v;setPin(P,c,v);if(c>pc&&pc>=0&&(rt!==null||act===1&&mode==='home'&&i===KY))ripple(i);if(v&&pvv===false&&mode==='home')ripple(i,COL[s.dir],.8,1.8)});
- if(rt!==null){$('#rpB').style.setProperty('--pg',(q<RPL?q/RPL:1).toFixed(3));const vN=pins.filter(P=>P.v).length,txt=q<RPL?`Replaying<span class="xs-hide"> the last</span> 24 hours: <b class="num">${new Date(rt).toISOString().slice(11,16)}</b> UTC, <b class="num">${vN}</b> verified`:`Live now. Updated <b>${agoTxt(new Date(CAP-3*6e4))}</b> ago`;if(txt!==rpLast){$('#rpT').innerHTML=txt;rpLast=txt}}};
+ if(rt!==null){$('#rpB').style.setProperty('--pg',(q<RPL?q/RPL:1).toFixed(3));const vN=pins.filter(P=>P.v).length,txt=q<RPL?`Replaying<span class="xs-hide"> the last</span> 24 hours: <b class="num">${new Date(rt).toISOString().slice(11,16)}</b> UTC, <b class="num">${vN}</b> verified`:`Live now. Updated <b>${agoTxt(SITE?CAP:new Date(CAP-3*6e4))}</b> ago`;if(txt!==rpLast){$('#rpT').innerHTML=txt;rpLast=txt}}};
 const emT=i=>{if(IN.on)return 0;if(mode!=='home')return 1;const s=S[i];switch(act){case 1:case 2:return i===KY?1:.3;case 3:return BRIEF[tour]===s?1:BRIEF.includes(s)?.55:.25;case 4:return fol.includes(s.cc)?1:.22;case 6:return BRIEF.slice(0,3).includes(s)?1:.25;case 7:return .14;case 8:return .1;default:return 1}};
 const lblOK=i=>{if(tw)return false;if(mode!=='home')return view==='window'&&!paperOn;switch(act){case 0:return true;case 1:case 2:return i===KY;case 3:return BRIEF[tour]===S[i];case 4:return fol.includes(S[i].cc);default:return false}};
 const drawLabels=()=>{const W=innerWidth,H=innerHeight,AV=(mode==='home'?stepR:hudR).concat(cardR&&W>=900?[cardR]:[]),placed=[];
@@ -6954,7 +7031,7 @@ const drawWF=()=>{const el=$('#wf'),o=mode==='home'&&!tw?(steps[5]._o||0):0,v=o<
 const drawRing=()=>{const r=$('#coRing');if(co!==0||mode!=='cabin'||view!=='window'||tw){if(r.classList.contains('on'))r.classList.remove('on');return}const lb=$(`.lb[data-i="${KY}"]:not(.off)`);if(!lb){r.classList.remove('on');return}const b=lb.getBoundingClientRect();r.style.cssText=`left:${(b.left-6).toFixed(1)}px;top:${(b.top-6).toFixed(1)}px;width:${(b.width+12).toFixed(1)}px;height:${(b.height+12).toFixed(1)}px`;r.classList.add('on')};
 
 
-/* conflict layer: engagement marks (solid = confirmed, dashed = estimated), strike paths from an estimated launch area, replay. Sample events only. */
+/* conflict layer: engagement marks (solid = confirmed, dashed = estimated), strike paths from an estimated launch area, replay. The prototype draws sample events; the live site draws only the server's (D.war) and nothing when it has none. */
 const DAY=864e5,HR=36e5,CAPms=+CAP,kmU=d=>d/6371*ER;
 const areaT=radial([[0,'rgba(255,255,255,.08)'],[.8,'rgba(255,255,255,.2)'],[.97,'rgba(255,255,255,.32)'],[1,'rgba(255,255,255,0)']]);
 const discT=cvTex(64,g=>{const r=g.createRadialGradient(32,32,0,32,32,30);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.7,'rgba(255,255,255,1)');r.addColorStop(.86,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
@@ -6962,8 +7039,8 @@ const WTY={shell:'Shelling',drone:'Drone strike',missile:'Missile strike',air:'A
 const WPREC={city:'City-level location',town:'Town-level location',region:'Blurred to about 55 km, 110 km in the first 6 hours'};
 const WOFF={UA:'Ukrainian regional administration',RU:'Russian regional governor',PS:'Gaza Civil Defence',LB:'Lebanese Health Ministry',YE:'Local authorities',SD:'Sudanese army'};
 const WE=[];
-/* live events (window.WWP.war, frontend lib/v2/war.ts) replace the samples; an empty list means the server had none to show */
-const LIVEW=Array.isArray(D.war);if(LIVEW)WE.push(...D.war);
+/* live events (window.WWP.war, frontend lib/v2/war.ts) replace the samples. On the live site the samples never show: no live list means an empty layer */
+const LIVEW=Array.isArray(D.war)||SITE;if(Array.isArray(D.war))WE.push(...D.war);
 if(!LIVEW){let sd=91127;const r=()=>(sd=sd*16807%2147483647)/2147483647;
  const PL=[['Pokrovsk','UA',48.28,37.18,9,'Donetsk oblast','town'],['Kostiantynivka','UA',48.53,37.71,7,'Donetsk oblast','town'],['Kharkiv','UA',49.99,36.23,6,'Kharkiv oblast','city'],['Zaporizhzhia','UA',47.84,35.14,5,'Zaporizhzhia oblast','city'],['Kherson','UA',46.64,32.62,5,'Kherson oblast','city'],['Sumy','UA',50.91,34.8,4,'Sumy oblast','city'],['Odesa','UA',46.48,30.72,3,'Odesa oblast','city'],['Belgorod','RU',50.6,36.59,3,'Belgorod oblast','city'],['Kursk','RU',51.73,36.19,2,'Kursk oblast','region'],
   ['Gaza City','PS',31.52,34.45,7,'Gaza Strip','city'],['Khan Yunis','PS',31.35,34.31,5,'Gaza Strip','city'],['Jenin','PS',32.46,35.3,2,'West Bank','town'],['Nabatieh','LB',33.38,35.48,3,'South Lebanon','town'],['Hodeidah','YE',14.8,42.95,2,'Al Hudaydah','city'],['El Fasher','SD',13.63,25.35,6,'North Darfur','city'],['Omdurman','SD',15.65,32.48,3,'Khartoum state','city']];
@@ -6977,7 +7054,7 @@ if(!LIVEW){let sd=91127;const r=()=>(sd=sd*16807%2147483647)/2147483647;
 if(!LIVEW)WE.push({place:'Kyiv',cc:'UA',area:'Kyiv',prec:'city',lat:50.42,lon:30.56,t:CAPms-12.3*HR,ty:'missile',c:true,basis:'official',n:3,src:'Ukrainian Air Force statement and 3 outlets',title:'Missile strike on Kyiv\'s Southern Bridge',tk:'missile strike, Ukrainian Air Force and 3 outlets',why:'The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today\'s stories.',from:{lat:51.48,lon:46.21,r:120,name:'Saratov region, Russia',src:'the Ukrainian Air Force statement'}},
  {place:'Odesa',cc:'UA',area:'Odesa oblast',prec:'city',lat:46.49,lon:30.74,t:CAPms-7*HR,ty:'drone',c:true,basis:'outlets',n:4,title:'Drone strike on Odesa port',tk:'drone strike on the port, 4 outlets',why:'Four outlets reported damage to port buildings. The Air Force named the area the drones came from.',from:{lat:46.05,lon:38.17,r:55,name:'Primorsko-Akhtarsk area, Russia',src:'the Ukrainian Air Force statement'}},
  {place:'Eilat',cc:'IL',area:'Southern District',prec:'city',lat:29.56,lon:34.95,t:CAPms-10.5*HR,ty:'missile',c:true,basis:'official',n:6,src:'Israeli military statement and 6 outlets',title:'Missile fired at Eilat, intercepted',tk:'missile from Yemen intercepted, Israeli military',why:'The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.',from:{lat:15.6,lon:44.0,r:160,name:'northern Yemen',src:'the Houthi claim and the Israeli military'}});
-const DEMO={place:'Kharkiv',cc:'UA',area:'Kharkiv oblast',land:'Ukraine',prec:'city',lat:49.97,lon:36.27,t:CAPms-6e4,ty:'drone',c:false,basis:'outlets',n:1,live:false,demo:true};WE.push(DEMO);
+const DEMO={place:'Kharkiv',cc:'UA',area:'Kharkiv oblast',land:'Ukraine',prec:'city',lat:49.97,lon:36.27,t:CAPms-6e4,ty:'drone',c:false,basis:'outlets',n:1,live:false,demo:true};if(!LIVEW)WE.push(DEMO);
 
 const WG=new T.Group();WG.visible=false;spin.add(WG);const WHIT=[],WARC=[];
 const wMark=e=>{e.core.material.map=e.c?discT:RD;e.core.material.color.copy(lin(e.c?COL.worse:COL.flat));e.core.material.needsUpdate=true;e.pr.material.color.copy(lin(e.c?COL.worse:COL.flat));const s=(e.c?.07+Math.min(.05,(e.deaths||e.n||2)*.004):.085)*(Math.min(innerWidth,innerHeight)<600?1.45:1);e.core.scale.setScalar(s/.05);e.sz=s;if(e.glow)e.glow.scale.setScalar(s*2.6)};
@@ -7235,6 +7312,9 @@ $('#layCredB').addEventListener('click',()=>credOpen(!$('#layCred').classList.co
 $('#gl').addEventListener('pointerdown',()=>{if($('#layCred').classList.contains('open'))credOpen(false)});
 const setLayP=open=>{tierL=open;if(open&&hudC)hudCol(false);tierSync()};
 $('#layBtn').addEventListener('click',()=>setLayP(!tierL));
+/* LAYD above is a snapshot from 13 Dec for the prototype. The live site shows layers only from live data (D.layers, frontend lib/v2/layers.ts);
+   without it the layer bank stays closed and its button hidden, so the snapshot never passes for today's data */
+if(SITE&&!D.layers)$('#layBtn').hidden=true;
 $('#layBk').addEventListener('click',e=>{const b=e.target.closest('.lpb');if(!b)return;const k=b.dataset.l,on=!layOn.has(k),fi=layF.indexOf(k);
  /* Pro layers stay locked on Free: the key shakes and says what it needs */
  if(on&&LY[k].pro&&!AU.plan){lockT(`${LY[k].t} is a Pro layer. Free has night lights, damage maps, displacement and airspace.`);shake(b);return}
@@ -7298,34 +7378,53 @@ const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;w
    the notice; for a signed-in person who follows the place, the alerts lamp flashes, the message line drops, the console counts one more alert
    sent today and the printer prints it if it is open. A wall that is not on screen plays its part when you get there.
    In /v2 the same steps run on the live stream's events (a new report, then verified), not on this button */
-const NEWS={tk:0,bd:0,sh:0};
+const NEWS={tk:0,bd:0,sh:0,e:null,ti0:0};
+/* the event an effect shows: the prototype's Kharkiv sample, or on the live site one from the live stream (window.__news.live) */
+const nwE=()=>NEWS.e||DEMO;
+const nwAt=e=>{const l=e.land||NM[e.cc]||e.area;return l&&l!==e.place?`${e.place}, ${l}`:e.place};
+const nwH=e=>(e.title||`${WTY[e.ty]||'Event'} reported in ${e.place}`).replace(/[.\s]+$/,'');
+const nwWhat=e=>e.title?e.title.replace(/[.\s]+$/,''):'possible '+(WTY[e.ty]||'event').toLowerCase();
+const nwN=e=>{const n=+e.n||1;return`${n} outlet${n===1?'':'s'} so far`};HK.nwAt=nwAt;HK.nwH=nwH;
 const keyNw=(v,on)=>$$(`.rail .key[data-v=${v}] .led,.tabs .key[data-v=${v}] .led`).forEach(l=>l.classList.toggle('nw',on));
 const onWall=v=>mode==='cabin'&&view===v&&!paperOn;
-const tkLine=()=>{const e=DEMO,one=HK.tkOne||'',ln=a=>`<span class="tki new"${a?' aria-hidden="true"':''}><span class="num">${utc(e.t).slice(0,5)}</span><b>New report</b>${esc(e.place)}, ${esc(e.land)}: possible drone strike, 1 outlet so far</span>`;
+const tkLine=()=>{const e=nwE(),one=HK.tkOne||'',ln=a=>`<span class="tki new"${a?' aria-hidden="true"':''}><span class="num">${utc(e.t).slice(0,5)}</span><b>New report</b>${esc(nwAt(e))}: ${esc(nwWhat(e))}, ${nwN(e)}</span>`;
  $('#tk').innerHTML=ln(0)+one+ln(1)+one.replace(/<span><span class="num">/g,'<span aria-hidden="true"><span class="num">');tkW=0;HK.tk0=true;clearTimeout(NEWS.tn);NEWS.tn=setTimeout(()=>$$('#tk .tki.new').forEach(x=>x.classList.remove('new')),40000)};
 const tkInt=()=>{const r=$('#wBoard .tkr');if(!r)return;let f=r.querySelector('.tkf');if(!f){f=document.createElement('div');f.className='tkf';f.setAttribute('aria-hidden','true');r.querySelector('.tkw').append(f)}
- const e=DEMO;f.innerHTML=`<span><span class="num">${utc(e.t).slice(0,5)}</span><b>New report</b><span>${esc(e.place)}, ${esc(e.land)}: possible drone strike, 1 outlet so far</span></span>`;
+ const e=nwE();f.innerHTML=`<span><span class="num">${utc(e.t).slice(0,5)}</span><b>New report</b><span>${esc(nwAt(e))}: ${esc(nwWhat(e))}, ${nwN(e)}</span></span>`;
  r.classList.remove('int');void r.offsetWidth;r.classList.add('int');const o=Math.max(0,f.firstElementChild.scrollWidth-f.clientWidth+18);f.style.setProperty('--tko',o+'px');f.style.setProperty('--tkd',Math.max(.01,o/45).toFixed(2)+'s');
  clearTimeout(NEWS.ti);NEWS.ti=setTimeout(()=>r.classList.remove('int'),Math.max(5200,1700+o/45*1000+1800))};
 const boardFx=()=>{NEWS.bd=0;keyNw('board',false);if(NEWS.tk){NEWS.tk=0;tkInt()}const lp=$('#wBoard .whead .lamp');if(lp){lp.classList.add('hot');clearTimeout(NEWS.lt);NEWS.lt=setTimeout(()=>lp.classList.remove('hot'),12000)}
  if(FRESH.on&&FRESH.pend){FRESH.pend=0;FRESH.play=1;FRESH.lit=performance.now()+9000;drawBrief();setTimeout(()=>ibSnd('thunk',{db:-5}),540);clearTimeout(NEWS.ft);NEWS.ft=setTimeout(()=>{FRESH.play=0;const it=$('#brief .it.fresh');if(it)it.classList.remove('arr')},1700)}};
-const shelfFx=()=>{NEWS.sh=0;keyNw('shelf',false);const e=DEMO,re=k=>{k.classList.remove('nw');void k.offsetWidth;k.classList.add('nw')};HK.nwHold=performance.now()+9000;
+const shelfFx=()=>{NEWS.sh=0;keyNw('shelf',false);const e=nwE(),re=k=>{k.classList.remove('nw');void k.offsetWidth;k.classList.add('nw')};HK.nwHold=performance.now()+9000;
  $$('.dix').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector('small .num'),tm=d.querySelector('.tm2');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(tm)tm.textContent='now';d.classList.add('in');re(d)});
- $$('.lnt').forEach(l=>{const p=l.querySelector('p'),t=l.querySelector('.t span');if(p)p.textContent=`${e.place}: verified by ${e.n} outlets. Drone strike reported in ${e.place}.`;if(t)t.textContent='now';re(l)});
- $$('.dnt').forEach(d=>{const b=d.querySelector('b'),p=d.querySelector('.dnb');if(b)b.textContent=`${e.place}: verified by ${e.n} outlets`;if(p)p.textContent=`Drone strike reported in ${e.place}.`;d.classList.add('in');re(d)});
+ $$('.lnt').forEach(l=>{const p=l.querySelector('p'),t=l.querySelector('.t span');if(p)p.textContent=`${e.place}: verified by ${e.n} outlets. ${nwH(e)}.`;if(t)t.textContent='now';re(l)});
+ $$('.dnt').forEach(d=>{const b=d.querySelector('b'),p=d.querySelector('.dnb');if(b)b.textContent=`${e.place}: verified by ${e.n} outlets`;if(p)p.textContent=`${nwH(e)}.`;d.classList.add('in');re(d)});
  $$('.dwg .dt').forEach(d=>{const b=d.querySelector('b'),n=d.querySelector(':scope>span .num'),u=d.querySelector('small:last-child');if(b)b.textContent=e.place;if(n)n.textContent=e.n;if(u)u.innerHTML='Updated <span class="num">now</span>';re(d)})};
-const alertFx=()=>{if(!AU.user||!fol.some(c=>pCC(c)==='UA'))return;const e=DEMO,w=WE.indexOf(e),go=()=>{IB.L=(IB.L||[]).filter(n=>!n.loc);const L=IB.L;
- L.unshift({id:Math.max(413,...L.map(n=>+n.id||0))+1,k:'v',i:-1,w,loc:1,t:CAPms,r:0,s:{place:e.land,region:e.place,h:`Drone strike reported in ${e.place}`,n:e.n,why:'This report is simulated for the design preview.',outlets:[]}});
+const alertFx=()=>{const e=nwE();if(!AU.user||!fol.some(c=>pCC(c)===e.cc))return;
+ /* on the live site the alert is the server's to send: read the inbox again a little later (HK.inboxPoke) and light the lamp only for an alert that really came in.
+    Nothing is added to the inbox here and the day's count is not raised by hand */
+ if(!e.demo){clearTimeout(NEWS.at);NEWS.at=setTimeout(()=>HK.inboxPoke&&HK.inboxPoke(),20000);return}
+ const w=WE.indexOf(e),go=()=>{IB.L=(IB.L||[]).filter(n=>!n.loc);const L=IB.L;
+ L.unshift({id:Math.max(413,...L.map(n=>+n.id||0))+1,k:'v',i:-1,w,loc:1,t:CAPms,r:0,s:{place:e.land||NM[e.cc]||e.place,region:e.place,h:nwH(e),n:e.n,why:'This report is simulated for the design preview.',outlets:[]}});
  HK.lampNew&&HK.lampNew();HK.sent=(HK.sent||1)+1;const sn=$('#sentN');if(sn){sn.textContent=sn.textContent.replace(/^\d+/,HK.sent);sn.classList.remove('tick');void sn.offsetWidth;sn.classList.add('tick')}};
  if(IB.L)go();else ibLoad().then(go)};
-HK.news=(st,e)=>{if(st===1){NEWS.tk=1;tkLine();if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}return}
- FRESH.on=1;FRESH.e=e;FRESH.t=CAPms;FRESH.w=WE.indexOf(e);FRESH.seen=0;FRESH.pend=1;if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}
+HK.news=(st,e)=>{e=e||DEMO;NEWS.e=e;
+ /* the board strip breaks in for a live report at most once every 3 minutes, so a busy hour does not keep cutting it */
+ if(st===1){const now=Date.now();if(e.demo||now-NEWS.ti0>18e4){NEWS.ti0=now;NEWS.tk=1;tkLine()}if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}return}
+ FRESH.on=1;FRESH.e=e;FRESH.t=e.demo?CAPms:(+e.t||Date.now());FRESH.w=WE.indexOf(e);FRESH.i=e.i!=null&&S[e.i]?+e.i:-1;FRESH.seen=0;FRESH.pend=1;if(onWall('board'))boardFx();else{NEWS.bd=1;keyNw('board',true)}
  if(onWall('shelf'))shelfFx();else{NEWS.sh=1;keyNw('shelf',true)}alertFx()};
 HK.newsReset=()=>{FRESH.on=0;FRESH.pend=0;NEWS.tk=NEWS.bd=NEWS.sh=0;keyNw('board',false);keyNw('shelf',false);drawBrief()};
 HK.onArr=v=>{if(v==='board'&&(NEWS.bd||FRESH.pend||NEWS.tk))setTimeout(()=>{if(onWall('board'))boardFx()},380);if(v==='shelf'&&NEWS.sh)setTimeout(()=>{if(onWall('shelf'))shelfFx()},380)};
 addEventListener('hashchange',ev=>{if(FRESH.on&&!FRESH.seen&&!FRESH.pend&&new URL(ev.oldURL).hash==='#board'){FRESH.seen=1;drawBrief()}});
-window.__news={run:()=>$('#wDemo').click(),stage:(n)=>HK.news(n,DEMO),board:()=>boardFx(),shelf:()=>shelfFx()};
+/* live: the site's live stream hands reports here, one event at a time: stage 1 a new report from one outlet, stage 2 verified by 3 independent outlets.
+   e = {id, place, area, cc, title, n, t (ms), i (story index on the globe, optional), ty (conflict type, optional)}.
+   They play one after another, at least 15 s apart, so effects never pile up */
+const NQ=[];let nqT=0;const nqRun=()=>{if(nqT||!NQ.length)return;const[st,e]=NQ.shift();HK.news(st,e);nqT=setTimeout(()=>{nqT=0;nqRun()},15000)};
+window.__news={run:()=>{const b=$('#wDemo');if(b)b.click()},stage:(n)=>HK.news(n,DEMO),board:()=>boardFx(),shelf:()=>shelfFx(),
+ live:(st,e)=>{if(!e||!e.place||(st!==1&&st!==2))return false;if(NQ.length>=5)NQ.shift();NQ.push([st,Object.assign({area:'',cc:'',n:st===2?3:1,t:Date.now()},e,{demo:false})]);nqRun();return true}};
 $('#wDemo').addEventListener('click',()=>{HK.newsReset();if(rp.q<1){rp.on=false;rp.q=1;prevCur=CAPms;playIc()}DEMO.live=false;TK.splice(0,TK.length,...TK.filter(x=>x.w!==WE.indexOf(DEMO)));tkRender();runDemo()});
+/* the live site has no sample events and no simulate button; the note keeps only the line about deaths */
+if(LIVEW){$('#wDemo').remove();const wl=$('.wnote .wl'),ws=$('.wnote .ws');if(wl)wl.textContent='Deaths appear only from UCDP records, weeks later.';if(ws)ws.textContent='Deaths come only from UCDP records.'}
 HK.war=setWar;HK.openEv=openEv;window.__war={setWar,openEv,closeCard:()=>closeCard(),WE};window.__au={sign:(plan,store,prov)=>{AU.user={email:'you@example.com',nick:'harbor_7'};AU.email='you@example.com';AU.plan=plan==='business'?'pro':plan||null;AU.tier=plan==='business'?'business':plan?'pro':'free';AU.pass=false;AU.renew=null;AU.store=store||null;AU.prov=prov||null;AU.cycle='m';AU.cancel=0;AU.mode='account';AU.step=0;fol=['UA','IR'];planUI();markSigned();drawFollow()},ck:()=>ckOpen(),pick:()=>pickOpen()};window.__lay={open:k=>{const h=LHIT.find(x=>x.userData.l.k===k);if(h)openLay(h.userData.l);return!!h}};
 drawBars();playIc();
 /* coming back from the payment page in the prototype: the upgrade-done page of pages.html sends ?paid=pro.m (or pass) so the account tablet can show the receipt */

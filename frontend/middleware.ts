@@ -19,6 +19,9 @@ import { V2_HOME } from "./lib/v2-home";
 
 const KOREAN_BOT_RE = /Yeti|NaverBot|Daumoa/i;
 
+// 은퇴한 옛 화면 주소 → 캐빈 창 (첫 화면 전환 스위치가 켜졌을 때만). 다른 PR 들이 맨 위 import 줄을 고치고 있어 겹치지 않게 여기 둔다
+import { retiredTarget } from "./lib/v2-retired";
+
 const GLOBAL_BOT_RE =
   /Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|Twitterbot|facebookexternalhit|kakaotalk-scrap|line-poker|Discordbot|Applebot|PetalBot|Bytespider|ChatGPT-User|OAI-SearchBot|PerplexityBot|CopilotBot/i;
 
@@ -135,6 +138,10 @@ export function middleware(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
     return NextResponse.redirect(`${SITE}${pathname}${search}`, 301);
   }
+  // 첫 화면 전환 뒤: 은퇴한 옛 화면 주소는 캐빈의 해당 창으로 (지시문 5-3, lib/v2-retired.ts).
+  // 되돌릴 수 있게 임시 이동(307). 몇 주 안정되면 영구 이동(308)으로 바꾼다.
+  const moved = retiredTarget(request.nextUrl.pathname);
+  if (moved) return NextResponse.redirect(new URL(moved, request.url), 307);
   // 아래 봇 HTML·온보딩 처리는 첫 페이지 전용
   if (request.nextUrl.pathname !== "/") return;
 

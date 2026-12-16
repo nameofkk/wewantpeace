@@ -5,6 +5,8 @@
 
 const VAPID_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY || "";
 const FCM_TOKEN_KEY = "fcm_token";
+// 포그라운드 리스너를 한 번만 붙이기 위한 표시 (같은 알림이 두 번 뜨지 않게)
+let foregroundReady = false;
 
 /** iOS 기기인지 확인 */
 export function isIOS(): boolean {
@@ -138,6 +140,8 @@ export async function requestAndGetFCMToken(): Promise<string | null> {
 
     if (token) {
       localStorage.setItem(FCM_TOKEN_KEY, token);
+      // 페이지를 연 뒤에 알림을 켠 경우(새 화면 /v2 의 알림 스위치)에도 포그라운드 메시지를 받게 한다
+      void setupForegroundListener();
     }
     return token || null;
   } catch (e) {
@@ -153,6 +157,8 @@ export async function setupForegroundListener(): Promise<void> {
 
   if (!isPushSupported()) return;
   if (Notification.permission !== "granted") return;
+  if (foregroundReady) return;
+  foregroundReady = true;
 
   try {
     const { initializeApp, getApps } = await import("firebase/app");
@@ -175,6 +181,9 @@ export async function setupForegroundListener(): Promise<void> {
       const title = data.title || payload.notification?.title || "WeWantPeace";
       const body = data.body || payload.notification?.body || "";
 
+      // 새 화면(/v2)이 알림함을 다시 읽고 위 막대 ALERTS 표시등을 켜도록 알린다
+      window.dispatchEvent(new CustomEvent("wwp:push", { detail: data }));
+
       // Service Worker를 통해 시스템 알림 표시
       navigator.serviceWorker.ready.then((reg) => {
         reg.showNotification(title, {
@@ -187,6 +196,7 @@ export async function setupForegroundListener(): Promise<void> {
       });
     });
   } catch (e) {
+    foregroundReady = false;
     console.warn("[FCM] 포그라운드 리스너 설정 실패:", e);
   }
 }
