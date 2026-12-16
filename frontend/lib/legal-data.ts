@@ -1,5 +1,5 @@
 /** 나중에 커스텀 도메인 이메일로 교체할 때 여기만 변경 */
-export const CONTACT_EMAIL = "krshin7@gmail.com";
+export const CONTACT_EMAIL = "hello@wewantpeace.live";
 
 export const TERMS_KO = [
   {

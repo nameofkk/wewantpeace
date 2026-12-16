@@ -262,6 +262,7 @@ function dailyEdition(lang: Lang): Refresh {
     if (r.ok) {
       state = r.data;
       paint();
+      if (window.WWP) window.WWP.daily = r.data.enabled ? r.data : null; // 시안이 보는 받는 시각도 맞춘다
       if (want && !r.data.eligible) toast(tr(lang, "daily_paused"), { ic: "info" });
       else toast(tr(lang, want ? "daily_on" : "daily_off"), { ic: want ? "ok" : "info" });
       return;

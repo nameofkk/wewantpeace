@@ -19,6 +19,7 @@ import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
 import { startLive } from "@/lib/v2/live";
+import { getDaily } from "@/lib/v2/team/api";
 
 declare global {
   interface Window {
@@ -124,6 +125,12 @@ export function V2App() {
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
         const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
         const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
+        // 매일판 받는 시각: 켜 두었고 시간대를 모르면 11:00 UTC, 그 밖에는 내 시간 07:00 (시안이 D.daily 를 본다).
+        // 로그인 확인이 늦어도 화면을 붙잡지 않게 4초까지만 기다린다
+        const daily = Promise.race([
+          getDaily().then((r) => (r.ok && r.data.enabled ? r.data : null)),
+          new Promise<null>((r) => setTimeout(() => r(null), 4000)),
+        ]).catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
         // 이 기능들의 문구는 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다 (lib/v2/team/strings.ts)
@@ -133,7 +140,7 @@ export function V2App() {
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
         // 레이어는 브리핑이 다 온 뒤 4초까지만 더 기다린다. 늦으면 빈 레이어로 시작(견본 숫자를 오늘 것처럼 보이지 않게)
         const lay = await Promise.race([layers, new Promise<ReturnType<typeof emptyLayers>>((r) => setTimeout(() => r(emptyLayers()), 4000))]);
-        window.WWP = Object.assign(data, { war: await war, layers: lay });
+        window.WWP = Object.assign(data, { war: await war, layers: lay, daily: await daily });
         window.WWPH = {
           og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
           ph: (s) => photos.get(s.id) || "",
