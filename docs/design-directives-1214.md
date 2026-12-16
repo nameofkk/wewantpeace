@@ -562,6 +562,6 @@ PR #42 사전(`WWPL10N.add`)에 넣을 영어 원문입니다.
 2. 장소는 어디서나 작은 곳 → 큰 곳: "Kyiv, Ukraine". 이슈 상세·나라 페이지·캐빈 태블릿은 이미 이 순서였고, 보드 카드·지구 카드·선반 휴대폰 공유 시트·업링크 프린터 출력지가 "Ukraine, Kyiv"(나라, 도시)로 거꾸로였던 것을 맞췄습니다. region 과 place 가 같으면 한 번만(Colombia).
    - 새로 들어온 표본 카드는 "Kharkiv, Kharkiv oblast" → "Kharkiv, Ukraine"(전광판 문구와 같게). 지구 교전 카드는 지역 단위라 "Kharkiv, Kharkiv oblast" 그대로.
    - 서버 데이터 메모: 러시아 제재 이야기는 place=Russia, region=Brussels 라서 이 순서로 쓰면 "Brussels, Russia"가 됩니다. 나라 밖에서 일어난 이야기는 region 을 비우거나 따로 표시하는 규칙이 서버 쪽에 필요합니다.
-3. "Since you were last here, Friday 19:19 UTC:" 줄이 390px 휴대폰에서 노란 쪽지 오른쪽 끝을 3px 넘던 것을, 단어 사이에서 줄이 바뀌게 했습니다(시각과 숫자는 안 쪼갬).
+3. "Since you were last here, Friday 19:19 UTC:" 줄이 390px 휴대폰에서 노란 쪽지 오른쪽 끝을 3px 넘던 것을, 두 덩어리("Since you were last here," / "Friday 19:19 UTC:")로 나눠 좁으면 뒤 덩어리가 통째로 다음 줄로 내려가게 했습니다. 한 줄 안에서 쪼개지면 검사 도구가 "짧은 문구 줄바뀜"으로 잡습니다.
 4. 보드 첫 장 아래 여백은 장 나누기가 "가장 빈 장도 최대한 차게" 고르게 나눈 결과라 그대로 둡니다.
 5. 새 카드의 출처 수도 다른 카드처럼 1곳이면 "1 outlet", 여럿이면 "N independent outlets".
