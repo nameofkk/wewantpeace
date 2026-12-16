@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.core.auth import plan_required
 from backend.app.core.database import AsyncSessionLocal, get_db
 from backend.app.core.limiter import limiter
+from backend.app.services.place_label import place_label
 from backend.app.models.issue_cluster import IssueCluster, ClusterEvent
 from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.raw_event import RawEvent
@@ -48,6 +49,16 @@ class ClusterOut(BaseModel):
     image_url: Optional[str] = None
     first_event_at: str
     last_event_at: str
+    # 장소 표기 (services/place_label.py). country_code 는 "기사가 다루는 나라", 아래는 "일어난 곳".
+    # 예) EU 가 브뤼셀에서 러시아 제재: country_code=RU, place_name="Brussels", place_country_code="BE",
+    #     place_label="Brussels, Belgium", place_abroad=True  → 화면은 "Brussels, Russia" 로 붙이지 말 것.
+    # 제목에 지명이 없으면 place_name=None, place_label=기사 나라 이름("Ukraine").
+    # 바다·해협·주권 분쟁 지역은 place_country_code=None, place_label=지명만("Strait of Hormuz", "Crimea").
+    place_name: Optional[str] = None
+    place_name_ko: Optional[str] = None
+    place_country_code: Optional[str] = None
+    place_label: Optional[str] = None
+    place_abroad: bool = False
 
     model_config = {"from_attributes": True}
 
@@ -126,7 +137,20 @@ def _cluster_to_out(c: IssueCluster) -> ClusterOut:
         image_url=c.image_url,
         first_event_at=c.first_event_at.isoformat(),
         last_event_at=c.last_event_at.isoformat(),
+        **_place_fields(c),
     )
+
+
+def _place_fields(c: IssueCluster) -> dict:
+    """ClusterOut 의 place_* 칸. 규칙은 services/place_label.py."""
+    p = place_label(c.title, c.country_code)
+    return {
+        "place_name": p.name,
+        "place_name_ko": p.name_ko,
+        "place_country_code": p.country_code,
+        "place_label": p.label,
+        "place_abroad": p.abroad,
+    }
 
 
 def _build_source_url(raw: Optional[RawEvent], sc: Optional[SourceChannel]) -> Optional[str]:
