@@ -45,23 +45,23 @@
   ],
   "shortcuts": [
     {
-      "name": "실시간 이슈 지도",
-      "short_name": "지도",
-      "description": "실시간 분쟁·안보 이슈 지도",
+      "name": "지구본",
+      "short_name": "지구본",
+      "description": "확인된 변화가 있는 곳을 지구본에서 보기",
       "url": "/map",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "긴장도 지수",
-      "short_name": "긴장도",
-      "description": "국가별 실시간 긴장도 지수",
+      "name": "상황판",
+      "short_name": "상황판",
+      "description": "오늘의 변화와 나라별 순위",
       "url": "/tension",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "실시간 피드",
-      "short_name": "피드",
-      "description": "글로벌 분쟁·안보 실시간 피드",
+      "name": "신문",
+      "short_name": "신문",
+      "description": "오늘의 변화를 신문처럼 읽기",
       "url": "/feed",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }

@@ -1,5 +1,5 @@
 # WeWantPeace
 
-> Real-time global conflict and security monitoring platform covering 195 countries with AI-powered analysis.
+> What changed in the world today, and who reported it. A change is marked verified when three independent outlets report the same event.
 
 See full details at: https://www.wewantpeace.live/llms.txt

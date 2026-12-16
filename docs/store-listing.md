@@ -1,58 +1,125 @@
-# Google Play 스토어 등록정보
+# 스토어 등록정보 문구 (2026-12-16 새 디자인)
 
-## 앱 이름 (30자)
-WeWantPeace - 실시간 세계분쟁 모니터링
+Play Console(스토어 등록정보)과 App Store Connect(앱 정보·버전)에 그대로 붙여 넣는 글입니다. 그림 파일은 `docs/store-assets/2026-12/README.md` 를 보세요.
+사실만 적었습니다: 확인 기준(독립 매체 3곳), 수집 주기(`worker/celery_app.py`), 무료 한도(관심 장소 2곳 `backend/app/services/area_activation.py`, 알림 하루 5건 `worker/push/push_service.py`, 기록 7일 `backend/app/routers/trending.py`).
+유료 가격은 요금제 개편(결제 설정, 신혁님 확인 사항)이 정해지지 않아 적지 않았습니다. 정해지면 앱 화면에서만 보여 주면 됩니다.
 
-## 간단한 설명 (80자)
-전쟁·분쟁이 내 삶에 미치는 영향을 실시간으로 추적하세요. 긴장도 지수 · 맞춤 알림 · 글로벌 지도
+## 한국어
 
-## 자세한 설명
+### 앱 이름 (30자 이내, 22자)
+WeWantPeace - 세계 분쟁 뉴스
 
-전쟁은 먼 나라 이야기가 아닙니다.
-우크라이나 전쟁으로 에너지 가격이 올랐고, 중동 분쟁으로 물류가 흔들립니다.
-WeWantPeace는 세계 분쟁이 당신의 삶에 어떤 영향을 미치는지 실시간으로 알려줍니다.
+### 간단한 설명 (80자 이내, 54자)
+오늘 세계에서 달라진 일과 보도한 매체. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.
 
-◆ 이 분쟁, 나에게 무슨 영향?
-• 내 나라 기준으로 분쟁의 영향도를 점수(KScore)로 보여줍니다
-• 경제·무역·여행에 미치는 리스크를 한눈에 파악
-• 관심 국가를 설정하면 해당 지역 이슈만 맞춤 알림
+### 자세한 설명 (4000자 이내, 905자)
 
-◆ 긴장도 지수
-• 국가별 긴장도를 0~100 점수로 실시간 표시
-• 15분마다 갱신 — 뉴스보다 빠른 상황 파악
-• 추이 그래프로 "지금 위험해지고 있는 곳" 감지
+오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다.
 
-◆ 글로벌 이슈 지도
-• 세계 지도 위에 분쟁 현황을 시각화
-• 히트맵으로 긴장 지역을 직관적으로 확인
-• 마커 클릭으로 이슈 상세 즉시 확인
+◆ 확인 기준
+• 서로 다른 매체 세 곳이 같은 일을 보도하면 '확인됨'으로 표시합니다.
+• 여러 매체가 받아 쓴 통신사 기사는 한 곳으로 셉니다.
+• 한두 곳만 보도한 일은 '미확인'으로, 지금까지 보도한 매체와 함께 보여 줍니다.
 
-◆ 실시간 알림
-• 내 관심 국가에 긴급 이슈 발생 시 즉시 푸시 알림
-• KScore 기반 필터로 중요한 이슈만 선별
-• 신뢰 알림: AP, Reuters 등 공신력 있는 출처 확인 후 발송 (Pro)
+◆ 출처
+• 이야기마다 보도한 매체, 보도 시각, 원문 링크를 적습니다.
+• 기사 제목과 매체 이름, 링크만 보여 주고, 기사 본문은 해당 매체에서 읽습니다.
 
-◆ 데이터
-• 100+ 국제 뉴스 소스 실시간 수집 (AP, Reuters, BBC, Al Jazeera 등)
-• 심각도 자동 분석 및 분류
-• 15분 주기 갱신
+◆ 세 가지 화면
+• 지구본: 확인된 변화가 있는 곳으로 돌려 봅니다.
+• 상황판: 오늘의 변화를 나빠짐, 완화, 미확인으로 나눠 봅니다.
+• 신문: 같은 내용을 신문 지면처럼 읽습니다.
+
+◆ 나라별 순위
+• 최근 7일 동안 확인된 보도 수로 순위를 매기고, 그 나라의 30일 범위와 비교한 선을 함께 보여 줍니다.
+• 0~100 같은 점수는 쓰지 않습니다. 변화마다 무슨 일이 있었는지 글로 적습니다.
+
+◆ 알림
+• 내가 고른 곳에서 확인된 변화가 생기면 푸시 알림을 보냅니다.
+• 같은 일로 두 번 보내지 않습니다.
+
+◆ 수집
+• 국제 뉴스 RSS와 텔레그램 채널을 10분마다, GDELT를 15분마다 읽습니다.
+• ReliefWeb(유엔 OCHA)과 USGS 지진 정보(규모 5.0 이상)도 함께 읽습니다.
+• 이야기와 나라별 순위는 15분마다 다시 계산합니다.
 
 ◆ 플랜
-• Free: 관심 국가 2개 · 일일 알림 5건 · 글로벌 이슈 지도
-• Pro ($3.90/월): 관심 국가 5개 · 일일 알림 20건 · 신뢰 알림 · 인텔리전스
-• Pro+ ($6.90/월): 무제한 국가 · 일일 알림 100건 · 90일 히스토리
+• 무료: 관심 장소 2곳, 알림 하루 5건, 최근 7일 기록
+• 유료 플랜은 관심 장소와 알림을 늘리고 더 긴 기록을 보여 줍니다. 가격은 앱의 요금제 화면에 있습니다.
 
-평화를 위한 첫걸음은 관심입니다.
-
-문의: krshin7@gmail.com
+문의: hello@wewantpeace.live
 개인정보처리방침: https://www.wewantpeace.live/privacy
 이용약관: https://www.wewantpeace.live/terms
 
-## 출시 노트 (v7)
+### 출시 노트
 
-정식 출시
-• 실시간 글로벌 분쟁 모니터링
-• 국가별 긴장도 지수
-• KScore 기반 영향도 분석
-• 관심 국가 맞춤 알림
-• 글로벌 이슈 지도
+새 디자인
+• 지구본, 상황판, 신문 세 가지 화면
+• 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시
+• 이야기마다 보도한 매체와 시각, 원문 링크
+• 확인된 변화만 알려 주는 알림
+• 새 앱 아이콘
+
+## English
+
+### App name (30 max, 26)
+WeWantPeace: Conflict News
+
+### Short description (80 max, 76)
+What changed in the world today, and who reported it. Verified at 3 outlets.
+
+### Full description (4000 max, 1617)
+
+See what changed in the world today, and who reported it.
+
+◆ How a change is verified
+• A change is marked verified when three independent outlets report the same event.
+• Wire copy repeated by several outlets counts once.
+• With one or two outlets, the change is shown as unconfirmed, with the outlets found so far.
+
+◆ Sources
+• Every story lists the outlets that reported it, with report times and links to the original articles.
+• WeWantPeace shows headlines, outlet names and links only. You read the article on the outlet's site.
+
+◆ Three views
+• Globe: turn to any place with a verified change.
+• Board: sort today's changes into getting worse, easing and unconfirmed.
+• Newspaper: read the same brief as a newspaper page.
+
+◆ Country ranking
+• Places are ranked by verified reporting over the last 7 days, with a line comparing those 7 days to the country's own 30-day range.
+• There is no 0-100 score. Each change is described in words.
+
+◆ Alerts
+• Get a push notification when a change is verified in a place you follow.
+• The same event never sends two alerts.
+
+◆ Collection
+• News RSS feeds and Telegram channels every 10 minutes, GDELT every 15 minutes.
+• ReliefWeb (UN OCHA) and USGS earthquake reports (M5.0 and above).
+• Stories and the country ranking are recalculated every 15 minutes.
+
+◆ Plans
+• Free: 2 places, 5 alerts a day, the last 7 days of history.
+• Paid plans add more places and alerts, and a longer history. Prices are on the plans screen in the app.
+
+Contact: hello@wewantpeace.live
+Privacy policy: https://www.wewantpeace.live/privacy
+Terms of service: https://www.wewantpeace.live/terms
+
+### Release notes
+
+New design
+• Three views: globe, board and newspaper
+• A change is marked verified when three independent outlets report it
+• Every story lists its outlets, times and links
+• Alerts only for verified changes
+• New app icon
+
+## App Store Connect
+
+- 이름: 위 앱 이름
+- 부제(30자 이내): `세 곳이 보도한 세계 뉴스` / `Verified by three outlets`
+- 설명: 위 자세한 설명
+- 키워드(100자 이내): `분쟁,전쟁,뉴스,국제,안보,지정학,알림,지구본,확인` / `conflict,war,news,world,security,verified,alerts,globe,geopolitics`
+- 이번 버전의 새로운 기능: 위 출시 노트
