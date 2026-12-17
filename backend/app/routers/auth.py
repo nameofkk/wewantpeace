@@ -535,7 +535,23 @@ async def delete_account(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """회원 탈퇴: 개인정보 익명화 + Firebase 사용자 삭제."""
+    """회원 탈퇴: 웹 정기 구독 해지 + 개인정보 익명화 + Firebase 사용자 삭제."""
+    # 웹(Dodo) 정기 구독은 계정을 지우기 전에 Dodo 에서 바로 해지한다. 예전엔 계정만 지워서, 지운 계정에
+    # 카드 결제가 계속 나갈 수 있었다(사용자는 로그인할 계정이 없어 해지할 길도 없다).
+    # Dodo 가 확인해 주지 않으면 아무것도 지우지 않고 502. 다시 시도하면 이미 해지된 구독은 건너뛴다.
+    # 스토어(Google Play·App Store) 구독은 건드리지 않는다: 화면이 스토어에서 해지하라고 먼저 안내한다.
+    from backend.app.services import dodo_cancel
+    try:
+        ended = await dodo_cancel.end_web_subscriptions_for_deleted_account(current_user.id, db)
+    except dodo_cancel.DodoCancelError as e:
+        logger.error("계정 삭제 중단: Dodo 구독 해지 실패 user=%s err=%s", current_user.id, e)
+        raise HTTPException(
+            502,
+            detail="결제사에 구독 해지를 요청하지 못해 계정을 지우지 않았어요. 잠시 후 다시 시도하거나 고객지원에 문의해주세요.",
+        )
+    if ended:
+        logger.info("계정 삭제: 웹 구독 %d개 Dodo 에서 해지 user=%s", ended, current_user.id)
+
     uid_prefix = str(current_user.id)[:8]
     firebase_uid = current_user.firebase_uid
 
