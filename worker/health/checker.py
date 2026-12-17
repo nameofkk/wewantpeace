@@ -810,7 +810,7 @@ async def check_subscription_integrity(db: AsyncSession) -> HealthCheckResult:
         orphan_plan_q = await db.execute(
             text(
                 "SELECT COUNT(*) FROM users u"
-                " WHERE u.plan IN ('pro', 'pro_plus')"
+                " WHERE u.plan IN ('pro', 'pro_plus', 'business')"
                 " AND NOT EXISTS ("
                 "   SELECT 1 FROM subscriptions s"
                 "   WHERE s.user_id = u.id AND s.status IN ('active', 'trial')"

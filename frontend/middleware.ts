@@ -19,6 +19,9 @@ import { V2_HOME } from "./lib/v2-home";
 
 const KOREAN_BOT_RE = /Yeti|NaverBot|Daumoa/i;
 
+// 은퇴한 옛 화면 주소 → 캐빈 창 (첫 화면 전환 스위치가 켜졌을 때만). 다른 PR 들이 맨 위 import 줄을 고치고 있어 겹치지 않게 여기 둔다
+import { retiredTarget } from "./lib/v2-retired";
+
 const GLOBAL_BOT_RE =
   /Googlebot|bingbot|Slurp|DuckDuckBot|Baiduspider|Twitterbot|facebookexternalhit|kakaotalk-scrap|line-poker|Discordbot|Applebot|PetalBot|Bytespider|ChatGPT-User|OAI-SearchBot|PerplexityBot|CopilotBot/i;
 
@@ -27,17 +30,18 @@ const SITE = "https://www.wewantpeace.live";
 const META_KO = {
   lang: "ko",
   title: "실시간 전쟁 지도 · 분쟁 뉴스 트래커 | WeWantPeace",
-  desc: "전 세계 전쟁·분쟁 소식을 지구본과 매일 브리프로 봅니다. 독립 매체 세 곳이 확인한 변화만 출처와 함께 보여 줍니다.",
+  desc: "오늘 세계에서 달라진 일과 그 일을 보도한 곳. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.",
   ogTitle: "실시간 전쟁 지도 · 분쟁 뉴스 트래커 | WeWantPeace",
-  ogDesc: "전 세계 전쟁·분쟁 소식을 지구본과 매일 브리프로 봅니다. 독립 매체 세 곳이 확인한 변화만 출처와 함께 보여 줍니다.",
+  ogDesc: "오늘 세계에서 달라진 일과 그 일을 보도한 곳. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.",
   h1: "실시간 전쟁 지도 · 분쟁 뉴스 트래커",
-  body: `<p>독립 매체들이 확인한 분쟁·안보 변화를 장소별로 봅니다.</p>
+  body: `<p>오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다.</p>
 <ul>
-<li>지구본: 장소별로 확인된 변화와 그 소식을 보도한 매체</li>
-<li>매일 브리프: 오늘 확인된 소식을 보도한 독립 매체 수 순서로</li>
-<li>알림: 팔로우한 곳의 소식을 매체 세 곳이 확인하면 푸시 알림. 확인 전 빠른 알림은 선택</li>
-<li>주간 브리프 메일: 계정 없이 구독</li>
-<li>계산법: 확인·순위 기준과 모든 정정 기록</li>
+<li>확인 기준: 서로 다른 매체 세 곳이 같은 일을 보도하면 확인됨으로 표시합니다. 여러 매체가 받아 쓴 통신사 기사는 한 곳으로 셉니다.</li>
+<li>출처: 기사마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.</li>
+<li>보는 방법: 지구본, 상황판, 신문 세 가지 화면</li>
+<li>나라별 순위: 최근 7일 동안 확인된 보도 수 기준, 15분마다 갱신</li>
+<li>알림: 내가 고른 곳에서 확인된 변화가 생기면 푸시 알림</li>
+<li>수집: 뉴스 RSS와 텔레그램 10분마다, GDELT 15분마다, ReliefWeb, USGS</li>
 </ul>`,
   nav: `<a href="${SITE}/brief">주간 브리프</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보처리방침</a>`,
 };
@@ -45,17 +49,18 @@ const META_KO = {
 const META_EN = {
   lang: "en",
   title: "Live War Map &amp; Conflict Tracker | WeWantPeace",
-  desc: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
+  desc: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
   ogTitle: "Live War Map &amp; Conflict Tracker | WeWantPeace",
-  ogDesc: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
+  ogDesc: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
   h1: "Live War Map &amp; Conflict Tracker",
-  body: `<p>See which conflict and security changes independent outlets have confirmed, and where.</p>
+  body: `<p>What changed in the world today, and who reported it.</p>
 <ul>
-<li>Globe: confirmed changes by place, with the outlets that reported each one</li>
-<li>Daily brief: today's confirmed stories, ranked by how many independent outlets report them</li>
-<li>Alerts: push alerts for the places you follow, sent once 3 outlets agree. Fast alerts before that are optional</li>
-<li>Weekly brief by email, no account needed</li>
-<li>Method: how stories are checked and ranked, with every correction on record</li>
+<li>Verification: a change is marked verified when three independent outlets report the same event. Wire copy repeated by several outlets counts once.</li>
+<li>Sources: every story lists the outlets that reported it, with report times and links to the original articles.</li>
+<li>Views: a globe, a board and a newspaper page</li>
+<li>Country ranking: by verified reporting over the last 7 days, updated every 15 minutes</li>
+<li>Alerts: push notifications for verified changes in the places you follow</li>
+<li>Collection: news RSS feeds and Telegram every 10 minutes, GDELT every 15 minutes, ReliefWeb, USGS</li>
 </ul>`,
   nav: `<a href="${SITE}/brief">Weekly brief</a> <a href="${SITE}/upgrade">Plans</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">Terms</a> <a href="${SITE}/privacy">Privacy</a>`,
 };
@@ -90,7 +95,7 @@ ${HREFLANG_LINKS}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${m.ogTitle}">
 <meta property="og:description" content="${m.ogDesc}">
-<meta property="og:image" content="${SITE}/og-image.png?v=5">
+<meta property="og:image" content="${SITE}/og-image.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="${canonical}">
@@ -100,7 +105,7 @@ ${ogAlternates}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${m.ogTitle}">
 <meta name="twitter:description" content="${m.ogDesc}">
-<meta name="twitter:image" content="${SITE}/og-image.png?v=5">
+<meta name="twitter:image" content="${SITE}/og-image.png?v=6">
 <meta name="google-site-verification" content="LJQ8sx_1VitFQTLo9e3oNys3rRVZdpIWAHuSYZtzrOo">
 <meta name="naver-site-verification" content="ce8b1e250ea44cedcdd2e4383a4d35d1f9252031">
 </head>
@@ -133,6 +138,10 @@ export function middleware(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
     return NextResponse.redirect(`${SITE}${pathname}${search}`, 301);
   }
+  // 첫 화면 전환 뒤: 은퇴한 옛 화면 주소는 캐빈의 해당 창으로 (지시문 5-3, lib/v2-retired.ts).
+  // 되돌릴 수 있게 임시 이동(307). 몇 주 안정되면 영구 이동(308)으로 바꾼다.
+  const moved = retiredTarget(request.nextUrl.pathname);
+  if (moved) return NextResponse.redirect(new URL(moved, request.url), 307);
   // 아래 봇 HTML·온보딩 처리는 첫 페이지 전용
   if (request.nextUrl.pathname !== "/") return;
 

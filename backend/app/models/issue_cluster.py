@@ -31,6 +31,9 @@ class IssueCluster(Base):
     title_ko: Mapped[str | None] = mapped_column(String, nullable=True)
     event_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     severity: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, index=True)
+    # 피해 단계 1~4 (화면 정의: 1 다친 사람·피해 없음, 2 피해·차질·부상, 3 사망 확인, 4 사망 10명 이상 또는 나라 전체 비상).
+    # AI 가 기사마다 매긴 값 중 가장 높은 것. 예전 묶음은 NULL 이라 그때는 severity 로 어림한다(services/severity_level.py).
+    harm_level: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     confidence: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     kscore: Mapped[float] = mapped_column(Float, nullable=False, default=0.0, index=True)
     is_spike: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

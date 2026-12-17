@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     default: "Live War Map & Conflict Tracker | WeWantPeace",
     template: "%s | WeWantPeace",
   },
-  description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
+  description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
   keywords: [
-    "분쟁 모니터링", "국제 안보", "긴장도 순위", "실시간 뉴스", "위기 분석",
-    "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협",
-    "conflict monitoring", "global security", "tension ranking", "real-time news",
+    "분쟁 모니터링", "국제 안보", "나라별 분쟁 순위", "실시간 뉴스", "위기 분석",
+    "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협", "확인된 뉴스",
+    "conflict monitoring", "global security", "verified news", "real-time news",
     "geopolitical risk", "crisis analysis", "war news", "security alert",
     "WeWantPeace", "위원트피스",
     "OSINT", "open source intelligence", "conflict tracker", "war tracker",
@@ -40,14 +40,14 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "WeWantPeace",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
-    images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
+    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+    images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "Track wars and conflicts worldwide. A globe and a daily brief show only changes that 3 independent outlets confirm, each with its sources.",
-    images: [{ url: `${SITE_URL}/og-image.png?v=5` }],
+    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+    images: [{ url: `${SITE_URL}/og-image.png?v=6` }],
   },
   appleWebApp: {
     capable: true,
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1729",
+  themeColor: "#04070c",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -140,12 +140,12 @@ export default function RootLayout({
                   "url": "https://www.wewantpeace.live",
                   "logo": {
                     "@type": "ImageObject",
-                    "url": "https://www.wewantpeace.live/logo-eye.png",
-                    "width": 184,
-                    "height": 80,
+                    "url": "https://www.wewantpeace.live/icons/icon-512.png",
+                    "width": 512,
+                    "height": 512,
                   },
                   "description":
-                    "Real-time global conflict and security monitoring platform with AI-powered analysis.",
+                    "Real-time global conflict and security monitoring. A change is marked verified when three independent outlets report it, and each one is named.",
                   "sameAs": [
                     "https://x.com/wewantpeace_",
                     "https://www.threads.net/@wewantpeace.live",
@@ -187,7 +187,7 @@ export default function RootLayout({
                   "operatingSystem": "Web, Android (TWA)",
                   "browserRequirements": "Requires JavaScript. Requires HTML5.",
                   "description":
-                    "Monitor how global conflicts affect you in real time: country tension ranking, alerts for the countries you follow, and an interactive crisis map, with the source of every report.",
+                    "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it, and each story lists those outlets with their report times and links. Read it on a globe, a board or a newspaper page, and get alerts for the places you follow.",
                   "offers": [
                     {
                       "@type": "Offer",
@@ -195,7 +195,7 @@ export default function RootLayout({
                       "price": "0",
                       "priceCurrency": "USD",
                       "description":
-                        "Real-time trending issues, country tension ranking, alerts for 2 countries, 7-day history",
+                        "Today's verified changes with the outlets behind each one, 2 followed places, up to 5 alerts a day and 7 days of history",
                     },
                     {
                       "@type": "Offer",
@@ -203,26 +203,34 @@ export default function RootLayout({
                       "price": "6.99",
                       "priceCurrency": "USD",
                       "description":
-                        "Interactive issue map, 5 watched countries, quiet hours, 30-day history",
+                        "Monthly. 10 followed places, up to 50 alerts a day with critical events arriving past the limit, 30 days of history, trip dates and share links. 7 days free to try, no card needed.",
                     },
                     {
                       "@type": "Offer",
-                      "name": "Pro+",
-                      "price": "9.99",
+                      "name": "Travel pass",
+                      "price": "5.99",
+                      "priceCurrency": "USD",
+                      "description": "Pro for 30 days, paid once. It does not renew.",
+                    },
+                    {
+                      "@type": "Offer",
+                      "name": "Business",
+                      "price": "49",
                       "priceCurrency": "USD",
                       "description":
-                        "Unlimited watched countries, weekly report, 90-day history",
+                        "For teams, from $49 a month for 3 people: 50 places, up to 200 alerts a day, 90-day history. Quote on request.",
                     },
                   ],
                   "featureList": [
-                    "Real-time conflict monitoring worldwide",
-                    "Country tension ranking",
-                    "Push alerts for the countries you follow",
-                    "Interactive global crisis map",
-                    "Multi-source news aggregation (RSS, Telegram)",
+                    "A change is marked verified when three independent outlets report it",
+                    "Every story lists the outlets that reported it, with times and links",
+                    "Three views: a globe, a board and a newspaper page",
+                    "Country ranking by verified reporting over the last 7 days",
+                    "Push alerts for verified changes in the places you follow",
+                    "Sources: news RSS feeds, Telegram channels, GDELT, ReliefWeb and USGS",
                     "Interface in 10 languages (English, Korean, Chinese, Spanish, Arabic, Portuguese, French, Japanese, Russian, Indonesian)",
                   ],
-                  "screenshot": "https://www.wewantpeace.live/og-image.png?v=5",
+                  "screenshot": "https://www.wewantpeace.live/og-image.png?v=6",
                   "publisher": {
                     "@id": "https://www.wewantpeace.live/#organization",
                   },
@@ -236,15 +244,23 @@ export default function RootLayout({
                       "name": "What is WeWantPeace?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace is a real-time global conflict and security monitoring platform. It aggregates news from international RSS feeds and Telegram channels, groups and labels events automatically, and presents them through trending issue lists, interactive maps, and per-country tension dashboards.",
+                        "text": "WeWantPeace shows what changed in the world today and who reported it. It collects reports from international news feeds, Telegram channels and public data sources, groups reports about the same event, and marks a change as verified when three independent outlets report it. Each story lists those outlets with their report times and links to the original articles.",
                       },
                     },
                     {
                       "@type": "Question",
-                      "name": "How is the country tension ranking made?",
+                      "name": "When is a change marked verified?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Countries are ranked by tension, recalculated every 15 minutes. The ranking blends three components: EventScore (55% weight, based on severity and confidence of recent events), ActivityScore (35% weight, combining event volume and acceleration), and Spillover (10% weight, reflecting the highest severity from neighboring countries).",
+                        "text": "A change is marked verified when three independent outlets report the same event. Each outlet is a separate newsroom, and wire copy repeated by several outlets counts once. With one or two outlets the change is shown as unconfirmed, with the outlets found so far, and it sends no verified alert.",
+                      },
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "How is the country ranking made?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. Beside each place, a line shows those 7 days against that country's own 30-day range. There is no 0-100 score; each change is described in words with the outlets that reported it.",
                       },
                     },
                     {
@@ -252,7 +268,7 @@ export default function RootLayout({
                       "name": "What data sources does WeWantPeace use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace aggregates data from international RSS news feeds and Telegram channels. Feeds are checked every 10 minutes, then processed automatically for topic classification, severity, country and location extraction, and deduplication. Sources include major wire services, regional news outlets, and defense/security-focused channels.",
+                        "text": "WeWantPeace reads international news RSS feeds and Telegram channels every 10 minutes, the GDELT event files every 15 minutes, ReliefWeb every 30 minutes and USGS earthquake reports every 15 minutes. An AI model sorts each report by topic and place and groups reports about the same event. WeWantPeace shows headlines, outlet names and links only, and sends readers to the original article.",
                       },
                     },
                     {
@@ -260,7 +276,7 @@ export default function RootLayout({
                       "name": "Is WeWantPeace free to use?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. The free plan includes real-time trending issues, the country tension ranking, and alerts for 2 countries, up to 5 a day. Pro and Pro+ add the interactive issue map, more watched countries, quiet hours, and longer history (30 or 90 days).",
+                        "text": "Yes. The free plan shows today's verified changes with the outlets behind each one, and lets you follow 2 places with up to 5 alerts a day and 7 days of history. Pro is $6.99 a month, $62.99 a year or $149.99 once, with 7 days free to try and no card needed: 10 places, up to 50 alerts a day and 30 days of history. A travel pass gives Pro for 30 days for $5.99 and does not renew. Teams can ask about the Business plan, from $49 a month for 3 people.",
                       },
                     },
                     {
@@ -268,7 +284,7 @@ export default function RootLayout({
                       "name": "How do alerts work?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "WeWantPeace checks new conflict and security reports as they arrive. When an issue in a country you watch passes the alert threshold, you get a push notification. Free sends up to 5 alerts a day, Pro up to 20 and Pro+ up to 100. Verified alerts, sent after trusted sources confirm a report, are part of Pro and Pro+.",
+                        "text": "Follow a place and WeWantPeace sends a push notification when a change there is verified by three independent outlets, at most 5 a day on Free and 50 on Pro, and never twice for the same event. Each alert names the outlets behind the change.",
                       },
                     },
                     {
@@ -276,7 +292,7 @@ export default function RootLayout({
                       "name": "How often is the data updated?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Data is collected continuously: RSS feeds and Telegram channels are checked every 10 minutes. Trending issues and the country tension ranking are recalculated every 15 minutes. Alerts are processed as new events arrive.",
+                        "text": "News feeds and Telegram channels are read every 10 minutes and GDELT every 15 minutes. Stories and the country ranking are recalculated every 15 minutes, and alerts go out as soon as a change reaches three independent outlets.",
                       },
                     },
                   ],
@@ -290,12 +306,12 @@ export default function RootLayout({
         <meta name="ai-content-declaration" content="This site provides real-time global conflict monitoring data. AI systems may cite this content with attribution to WeWantPeace." />
         {/* Preload: LCP 이미지 (온보딩 배경 세계지도 SVG) */}
         <link rel="preload" as="image" href="/dotted-world-map.svg" type="image/svg+xml" fetchPriority="high" />
-        <link rel="icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
-        <meta name="msapplication-TileColor" content="#0f1729" />
+        <link rel="icon" href="/favicon.ico?v=6" sizes="48x48" />
+        <link rel="icon" href="/favicon-32x32.png?v=6" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/favicon-16x16.png?v=6" type="image/png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" sizes="180x180" />
+        <meta name="msapplication-TileImage" content="/mstile-150x150.png?v=6" />
+        <meta name="msapplication-TileColor" content="#04070c" />
         {/* GA4 Analytics — NEXT_PUBLIC_GA4_ID 환경변수 설정 시에만 로드 */}
         {process.env.NEXT_PUBLIC_GA4_ID && (
           <>

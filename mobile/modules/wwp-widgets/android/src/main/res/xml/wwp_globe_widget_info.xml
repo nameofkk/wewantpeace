@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 지구본 위젯: 기본 2×2, 4×4 까지 늘릴 수 있음. 새로 고침은 WidgetUpdateWorker(30분)가 한다 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:minWidth="110dp"
+  android:minHeight="110dp"
+  android:minResizeWidth="110dp"
+  android:minResizeHeight="110dp"
+  android:maxResizeWidth="420dp"
+  android:maxResizeHeight="420dp"
+  android:targetCellWidth="2"
+  android:targetCellHeight="2"
+  android:resizeMode="horizontal|vertical"
+  android:updatePeriodMillis="0"
+  android:widgetCategory="home_screen"
+  android:initialLayout="@layout/wwp_widget_globe"
+  android:previewImage="@drawable/wwp_widget_preview_globe"
+  android:previewLayout="@layout/wwp_widget_globe_preview"
+  android:description="@string/wwp_widget_globe_desc" />

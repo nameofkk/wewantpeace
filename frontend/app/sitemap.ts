@@ -10,6 +10,10 @@ const ISSUES_TTL_MS = 10 * 60 * 1000;
 
 const BASE_URL = "https://www.wewantpeace.live";
 
+// 첫 화면 전환(NEXT_PUBLIC_V2_HOME=1, 캐빈이 /) 뒤에는 옛 화면 /home /feed /map /tension 이 캐빈 창으로 옮겨 가므로
+// (middleware → lib/v2-retired.ts) 사이트맵에서 뺀다. 디자인 이식 지시문 5-2
+import { V2_HOME } from "@/lib/v2-home";
+
 interface Issue {
   id: string;
   slug?: string;
@@ -44,14 +48,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const corePaths = [
     { path: "/", freq: "always" as const, pri: 1.0 },
-    { path: "/home", freq: "always" as const, pri: 0.9 },
-    { path: "/feed", freq: "always" as const, pri: 0.9 },
-    { path: "/map", freq: "always" as const, pri: 0.9 },
-    { path: "/tension", freq: "daily" as const, pri: 0.8 },
-    { path: "/search", freq: "daily" as const, pri: 0.6 },
+    ...(V2_HOME
+      ? []
+      : [
+          { path: "/home", freq: "always" as const, pri: 0.9 },
+          { path: "/feed", freq: "always" as const, pri: 0.9 },
+          { path: "/map", freq: "always" as const, pri: 0.9 },
+          { path: "/tension", freq: "daily" as const, pri: 0.8 },
+          { path: "/search", freq: "daily" as const, pri: 0.6 },
+        ]),
     { path: "/upgrade", freq: "weekly" as const, pri: 0.5 },
+    { path: "/brief", freq: "weekly" as const, pri: 0.5 },
     { path: "/terms", freq: "monthly" as const, pri: 0.3 },
     { path: "/privacy", freq: "monthly" as const, pri: 0.3 },
+    { path: "/refund", freq: "monthly" as const, pri: 0.3 },
+    { path: "/account-deletion", freq: "monthly" as const, pri: 0.3 },
   ];
 
   const staticPages: MetadataRoute.Sitemap = corePaths.flatMap(({ path, freq, pri }) => [

@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.models.subscription import Subscription, PaymentHistory
 from backend.app.models.user import User
 from backend.app.core.store_products import (
-    google_product_to_plan, apple_product_to_plan, PLAN_AMOUNTS,
+    google_product_to_plan, apple_product_to_plan, PLAN_AMOUNTS, plan_to_base,
 )
 from backend.app.services.area_activation import sync_area_activation
 
@@ -173,6 +173,33 @@ async def _record_payment_idempotent(
     return True
 
 
+def _billing_interval_of(plan_key: str) -> str:
+    """상품 plan 키(pro_annual 등) → 결제 주기. 키 이름 끝으로 판단한다."""
+    if plan_key.endswith("_lifetime"):
+        return "lifetime"
+    if plan_key.endswith("_annual"):
+        return "annual"
+    return "monthly"
+
+
+async def _downgrade_if_no_other_paid(sub: Subscription, db: AsyncSession) -> None:
+    """이 구독이 끝났을 때, 같은 회원에게 다른 유효 구독이 없으면 free 로 내린다."""
+    other_active = await db.execute(
+        select(Subscription).where(
+            Subscription.user_id == sub.user_id,
+            Subscription.id != sub.id,
+            Subscription.status.in_(["active", "trial"]),
+        ).limit(1)
+    )
+    if other_active.scalar_one_or_none():
+        return
+    user_result = await db.execute(select(User).where(User.id == sub.user_id))
+    user = user_result.scalar_one_or_none()
+    if user:
+        user.plan = "free"
+        await sync_area_activation(sub.user_id, "free", db)
+
+
 async def _cancel_existing_active(user_id, db: AsyncSession) -> None:
     """기존 활성 구독 취소."""
     existing = await db.execute(
@@ -206,22 +233,27 @@ async def activate_store_subscription(
     """
     # 상품 → 플랜 매핑
     if platform == "android":
-        plan = google_product_to_plan(product_id)
+        plan_key = google_product_to_plan(product_id)
     elif platform == "ios":
-        plan = apple_product_to_plan(product_id)
+        plan_key = apple_product_to_plan(product_id)
     else:
         raise ValueError(f"Unknown platform: {platform}")
 
-    if not plan:
+    if not plan_key:
         raise ValueError(f"Unknown product_id: {product_id}")
+    # 금액은 상품 키(pro_annual 등)로 찾고, DB 에는 기본 플랜(pro/pro_plus)만 적는다.
+    # subscriptions.plan 과 users.plan 은 'pro'/'pro_plus' 만 받는 제약이 있어서,
+    # 예전처럼 'pro_annual' 을 그대로 넣으면 연간·평생 앱 결제가 DB 오류(500)로 실패했다.
+    plan = plan_to_base(plan_key)
+    billing_interval = _billing_interval_of(plan_key)
 
     # 금액 매핑 누락 가드: GOOGLE_PRODUCTS/APPLE_PRODUCTS엔 plan이 있는데
     # PLAN_AMOUNTS엔 빠져 있으면(미래 상품 추가·금액 누락) .get(plan, 0)이
     # 0원 success를 박아서 매출이 조용히 누락된다. None이면 막고 큰 소리로 터뜨린다.
-    amount = PLAN_AMOUNTS.get(plan)
+    amount = PLAN_AMOUNTS.get(plan_key)
     if amount is None:
         raise ValueError(
-            f"PLAN_AMOUNTS에 금액 매핑 없음: plan={plan!r} "
+            f"PLAN_AMOUNTS에 금액 매핑 없음: plan={plan_key!r} "
             f"(platform={platform}, product_id={product_id}) — store_products.PLAN_AMOUNTS에 추가 필요"
         )
     now = datetime.now(timezone.utc)
@@ -247,6 +279,9 @@ async def activate_store_subscription(
         existing_sub.updated_at = now
         existing_sub.next_billing_at = expires_at
         existing_sub.amount = amount
+        existing_sub.billing_interval = billing_interval
+        if not canceled:
+            existing_sub.cancelled_at = None
         sub = existing_sub
     else:
         # 기존 활성 구독 취소
@@ -263,6 +298,7 @@ async def activate_store_subscription(
             store_original_transaction_id=lookup_key,
             auto_renewing=auto_renewing,
             amount=amount,
+            billing_interval=billing_interval,
             started_at=now,
             expires_at=expires_at,
             next_billing_at=expires_at,
@@ -332,7 +368,24 @@ async def handle_store_event(
     paid_at = _store_event_paid_at(platform, raw_payload, event_type)
 
     # 이벤트 타입별 처리
-    if event_type in ("RENEWED", "DID_RENEW", "SUBSCRIBED", "SUBSCRIPTION_STATE_ACTIVE"):
+    if event_type == "RESTARTED":
+        # 해지 예약(자동 갱신 끔)을 다시 켰다 — 새 결제는 없다. 구글 RESTARTED, 애플 AUTO_RENEW_ENABLED.
+        sub.status = "active"
+        sub.auto_renewing = True
+        sub.cancelled_at = None
+        if expires_at:
+            sub.expires_at = expires_at
+            sub.next_billing_at = expires_at
+        sub.updated_at = now
+        user_result = await db.execute(select(User).where(User.id == sub.user_id))
+        user = user_result.scalar_one_or_none()
+        if user:
+            user.plan = sub.plan
+            await sync_area_activation(sub.user_id, sub.plan, db)
+
+    elif event_type in ("RENEWED", "DID_RENEW", "SUBSCRIBED", "SUBSCRIPTION_STATE_ACTIVE",
+                        "RECOVERED", "PURCHASED"):
+        # RECOVERED: 결제 보류(ON_HOLD)였다가 결제가 다시 됐다. PURCHASED: 새 구매(앱 검증과 겹치면 멱등).
         sub.status = "active"
         if expires_at:
             sub.expires_at = expires_at
@@ -340,6 +393,7 @@ async def handle_store_event(
         if transaction_id:
             sub.store_transaction_id = transaction_id
         sub.auto_renewing = auto_renewing
+        sub.cancelled_at = None
         sub.updated_at = now
 
         # 결제 기록 (재전송/경합에도 멱등 — 중복이면 조용히 건너뜀)
@@ -375,27 +429,16 @@ async def handle_store_event(
         sub.updated_at = now
         sub.expires_at = expires_at
 
-    elif event_type in ("CANCELED", "EXPIRED", "DID_FAIL_TO_RENEW", "REVOKE",
+    elif event_type in ("CANCELED", "EXPIRED", "DID_FAIL_TO_RENEW", "REVOKE", "REVOKED",
                          "SUBSCRIPTION_STATE_EXPIRED", "SUBSCRIPTION_STATE_REVOKED"):
+        # REVOKED: 구글이 구독을 회수(환불 등)했다. 예전엔 이 이름을 몰라서 무시했고, 환불받은 사람도 Pro 를 계속 썼다.
         sub.status = "expired"
         sub.auto_renewing = False
         sub.cancelled_at = now
         sub.updated_at = now
 
         # User.plan → free (다른 활성 구독이 없으면)
-        other_active = await db.execute(
-            select(Subscription).where(
-                Subscription.user_id == sub.user_id,
-                Subscription.id != sub.id,
-                Subscription.status.in_(["active", "trial"]),
-            ).limit(1)
-        )
-        if not other_active.scalar_one_or_none():
-            user_result = await db.execute(select(User).where(User.id == sub.user_id))
-            user = user_result.scalar_one_or_none()
-            if user:
-                user.plan = "free"
-                await sync_area_activation(sub.user_id, "free", db)
+        await _downgrade_if_no_other_paid(sub, db)
 
     elif event_type in ("IN_GRACE_PERIOD", "SUBSCRIPTION_STATE_IN_GRACE_PERIOD"):
         sub.status = "grace_period"
@@ -403,9 +446,12 @@ async def handle_store_event(
         sub.updated_at = now
 
     elif event_type in ("ON_HOLD", "SUBSCRIPTION_STATE_ON_HOLD"):
+        # 결제 보류(구글 계정 보류, 애플 결제 재시도): 두 스토어 모두 이 기간엔 혜택을 주지 않는다.
+        # 구독 행은 billing_retry 로 남겨 두고(결제가 되면 RECOVERED/DID_RENEW 로 되살아남) 혜택만 내린다.
         sub.status = "billing_retry"
         sub.auto_renewing = False
         sub.updated_at = now
+        await _downgrade_if_no_other_paid(sub, db)
 
     elif event_type == "REFUND":
         sub.status = "expired"
@@ -422,12 +468,8 @@ async def handle_store_event(
             pg_response=raw_payload,
             paid_at=paid_at,
         )
-        # User.plan → free
-        user_result = await db.execute(select(User).where(User.id == sub.user_id))
-        user = user_result.scalar_one_or_none()
-        if user:
-            user.plan = "free"
-            await sync_area_activation(sub.user_id, "free", db)
+        # User.plan → free (다른 유효 구독이 있으면 그대로 둔다)
+        await _downgrade_if_no_other_paid(sub, db)
     else:
         logger.info("Webhook: 미처리 이벤트 type=%s", event_type)
         return {"status": "ignored", "event_type": event_type}

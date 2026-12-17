@@ -17,19 +17,27 @@ import { getOrNull, req } from "./http";
 type Lang = "ko" | "en";
 
 /* ── #21 ── */
+/** 순위 기준: 지난 7일 확인된 이야기의 독립 매체 수 합 (점수 아님, 12/13 전수 검토 S5) */
 export interface RankItem {
   country_code: string;
   rank: number;
+  outlets_7d: number;
+  week: number[]; // 6일 전 → 오늘, 하루 값 7개 (순위 옆 선)
+  range_30d: [number, number] | null; // 그 나라 최근 30일 하루 값의 최솟값·최댓값
+  usual_7d: number | null;
+  change_vs_usual: number | null; // outlets_7d − 평소 7일
   rank_30d_ago: number | null;
-  rank_change: number | null; // 양수 = 위로(더 긴장)
+  rank_change: number | null; // 양수 = 위로
   direction: "worse" | "ease" | "flat";
   rank_history: (number | null)[]; // 30일 전 → 오늘, 31개
 }
 export interface RankOut {
   updated_at: string | null;
   total: number;
+  basis?: string;
   window_days: number;
   compare_days: number;
+  coverage_days?: number;
   items: RankItem[];
 }
 /** limit 최대값은 서버의 모니터링 국가 수(2026-12 기준 196). 넘으면 422 라서 한 번 줄여 다시 묻는다. */
@@ -191,6 +199,21 @@ export interface DailyEdition {
   eligible: boolean;
   since: string | null;
   follow_count: number;
+  /** 보낼 때 쓰는 시간대. 모르면 "UTC" (그때는 11:00 UTC 에 보낸다) */
+  timezone?: string;
+  /** 그 시간대로 몇 시에 받는지 (알면 7, 모르면 11) */
+  local_hour?: number;
+  timezone_known?: boolean;
 }
+/** 기기 시간대 (예: "Europe/Paris"). 못 읽으면 undefined */
+const deviceTz = (): string | undefined => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+};
 export const getDaily = () => req<DailyEdition>("/me/daily-edition", { auth: true });
-export const putDaily = (enabled: boolean) => req<DailyEdition>("/me/daily-edition", { method: "PUT", auth: true, body: { enabled } });
+/** 켤 때 기기 시간대를 같이 보낸다: 매일판은 그 시간으로 아침 7시에 나간다 (12/13 S8) */
+export const putDaily = (enabled: boolean) =>
+  req<DailyEdition>("/me/daily-edition", { method: "PUT", auth: true, body: enabled ? { enabled, timezone: deviceTz() } : { enabled } });

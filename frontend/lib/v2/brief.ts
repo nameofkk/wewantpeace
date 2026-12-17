@@ -33,7 +33,9 @@ const TXT = {
   fix: { en: "Corrected {hm} UTC: the {what} was fixed after review.", ko: "{hm} UTC 정정: 검토 후 {what}을(를) 고쳤습니다.", zh: "{hm} UTC 更正：经核查后修改了{what}。", ja: "{hm} UTC 訂正：確認のうえ{what}を修正しました。", es: "Corregido a las {hm} UTC tras revisión: {what}.", pt: "Corrigido às {hm} UTC após revisão: {what}.", fr: "Corrigé à {hm} UTC après vérification\u00a0: {what}.", ru: "Исправлено в {hm} UTC после проверки: {what}.", ar: "تصحيح {hm} UTC: صُحّح {what} بعد المراجعة.", id: "Dikoreksi {hm} UTC: {what} diperbaiki setelah ditinjau." },
   fixTk: { en: "{what} corrected", ko: "{what} 정정", zh: "{what}已更正", ja: "{what}を訂正", es: "{What}: corregido", pt: "{What}: corrigido", fr: "{What}\u00a0: corrigé", ru: "{What}: исправлено", ar: "تصحيح {what}", id: "{What} dikoreksi" },
   fixLine: { en: "{place}: {title}. The {what} was corrected after review.", ko: "{place}: {title}. {what} 정정.", zh: "{place}：{title}。经核查后更正了{what}。", ja: "{place}：{title}。確認のうえ{what}を訂正しました。", es: "{place}: {title}. Corregido tras revisión: {what}.", pt: "{place}: {title}. Corrigido após revisão: {what}.", fr: "{place}\u00a0: {title}. Corrigé après vérification\u00a0: {what}.", ru: "{place}: {title}. Исправлено после проверки: {what}.", ar: "{place}: {title}. صُحّح {what} بعد المراجعة.", id: "{place}: {title}. {What} dikoreksi setelah ditinjau." },
-  pass: { en: "about 20 min", ko: "약 20분", zh: "约 20 分钟", ja: "約20分", es: "unos 20 min", pt: "cerca de 20 min", fr: "environ 20 min", ru: "около 20 мин", ar: "نحو 20 دقيقة", id: "sekitar 20 mnt" },
+  excerpt: { en: "excerpt", ko: "발췌", zh: "摘录", ja: "抜粋", es: "extracto", pt: "excerto", fr: "extrait", ru: "отрывок", ar: "مقتطف", id: "kutipan" },
+  translated: { en: "translated from {lang}", ko: "번역 · 원문 {lang}", zh: "译自{lang}", ja: "{lang}から翻訳", es: "traducido del {lang}", pt: "traduzido do {lang}", fr: "traduit du {lang}", ru: "перевод с языка: {lang}", ar: "مترجم من {lang}", id: "diterjemahkan dari bahasa {lang}" },
+  pass: { en: "about {n} min", ko: "약 {n}분", zh: "约 {n} 分钟", ja: "約{n}分", es: "unos {n} min", pt: "cerca de {n} min", fr: "environ {n} min", ru: "около {n} мин", ar: "نحو {n} دقيقة", id: "sekitar {n} mnt" },
 } satisfies Record<string, L10n>;
 
 interface ClusterOut {
@@ -45,6 +47,8 @@ interface ClusterOut {
   lon: number | null;
   country_code: string | null;
   severity: number;
+  /** 피해 단계 1~4 (서버 services/severity_level.py) */
+  level?: number;
   is_verified: boolean;
   /** PR #20 판정. hide = 사건이 아닌 기사(개인 비극·정책 논평·오락), unverified = 근거가 약함. #20 배포 전엔 없음 */
   cause_status?: "show" | "unverified" | "hide" | null;
@@ -64,6 +68,8 @@ interface EventOut {
   source_name: string | null;
   source_url: string | null;
   event_time: string;
+  /** 출처 약관 표시 조건 (서버 services/source_terms.display_terms). 표에 없는 출처면 null */
+  terms?: { id: string; excerpt: boolean; translated_from: string | null; link_required: boolean; paid_ok: boolean } | null;
 }
 
 interface ChangeLogOut {
@@ -83,11 +89,6 @@ interface TensionAllItem {
   anomaly_z?: number | null;
 }
 
-interface TensionPoint {
-  time: string;
-  raw_score: number;
-}
-
 interface NoticeOut {
   id: string;
   title: string;
@@ -95,7 +96,8 @@ interface NoticeOut {
   created_at: string;
 }
 
-export interface V2Outlet { n: string; t: string; u: string; tier: string; h: string }
+/** x: 이 매체 제목을 보여 줄 때 "발췌" 표시가 필요(RFE/RL 등), tl: 기계 번역한 제목이면 원문 언어 코드 */
+export interface V2Outlet { n: string; t: string; u: string; tier: string; h: string; x?: boolean; tl?: string }
 
 export interface V2Story {
   id: string; cc: string; place: string; region: string; lb: string; loc: string;
@@ -120,8 +122,14 @@ export interface V2Data {
   rank: { cc: string; place: string; n: number; spark: number[]; chg: number }[];
   notices: { tx: string; u?: string; h?: string }[];
   names: Record<string, string>;
-  /** 보드의 "수집 상태" 칸: 공개 /health 응답 */
-  health: { feeds: number; pass: string; api: boolean; beat: boolean };
+  /** 보드의 "수집 상태" 칸: 공개 /health 응답. feeds·pass 는 워커가 지난 RSS 회차에 실제로 돈 값, last 는 가장 최근 이야기의 마지막 기사 시각(ISO) */
+  health: { feeds: number | string; pass: string; api: boolean; beat: boolean; last: string | null };
+  /**
+   * 로그인한 사람의 매일판 상태(GET /me/daily-edition). 켜 둔 사람만 채우고, 그 밖에는 null.
+   * timezone_known 이 false 면 시간대를 몰라 11:00 UTC 에 보낸다. 켜지 않은 사람은 켤 때 기기 시간대를 저장하므로
+   * 화면 기본값(내 시간 07:00)이 맞다. V2App 이 loadBrief 뒤에 채운다.
+   */
+  daily?: { enabled: boolean; timezone?: string; local_hour?: number; timezone_known?: boolean } | null;
 }
 
 interface HealthOut {
@@ -130,6 +138,9 @@ interface HealthOut {
   redis?: string;
   worker_heartbeat?: string;
   events_24h?: number;
+  stories_24h?: number;
+  last_story_at?: string | null;
+  collection?: { feeds: number; feeds_ok?: number; last_pass_at?: string | null; last_pass_seconds?: number; interval_seconds?: number | null } | null;
 }
 
 const H24 = 24 * 3600e3;
@@ -173,8 +184,10 @@ const TOPIC_REASON: Record<string, L10n> = {
 };
 
 function sevOf(c: ClusterOut, lang: Lang): { l: number; r: string } {
+  // 서버가 준 피해 단계(AI 가 화면 정의대로 매김). 예전 서버면 점수로 어림.
   const calm = c.topic === "sanctions" || c.topic === "diplomacy";
-  const l = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
+  const guess = calm ? 1 : c.severity >= 85 ? 4 : c.severity >= 65 ? 3 : c.severity >= 35 ? 2 : 1;
+  const l = c.level && c.level >= 1 && c.level <= 4 ? c.level : guess;
   const r = pick(TOPIC_REASON[c.topic] ?? TXT.reason, lang);
   return { l, r };
 }
@@ -198,7 +211,10 @@ function outletsOf(events: EventOut[], lang: Lang): V2Outlet[] {
   for (const e of asc) {
     const name = (e.source_name || "").trim();
     if (!name || !e.source_url || seen.has(name)) continue;
-    seen.set(name, { n: name, t: e.event_time, u: e.source_url, tier: e.source_tier || "C", h: titleOf(e, lang) });
+    const o: V2Outlet = { n: name, t: e.event_time, u: e.source_url, tier: e.source_tier || "C", h: titleOf(e, lang) };
+    if (e.terms?.excerpt) o.x = true;
+    if (e.terms?.translated_from) o.tl = e.terms.translated_from;
+    seen.set(name, o);
   }
   return [...seen.values()];
 }
@@ -210,10 +226,29 @@ function whyOf(h: string, outlets: V2Outlet[], lang: Lang): string {
   const named = outlets.filter((o) => o.h && o.h !== h);
   // 영어 화면에는 한국어 매체의 한국어 제목을 쓰지 않는다
   const other = lang === "ko" ? named : named.filter((o) => !HANGUL.test(o.h));
-  const best = other.find((o) => o.tier === "A") || other[other.length - 1];
+  // 발췌 표시가 필요한 매체(RFE/RL 등, 약관)는 다른 매체가 없을 때만 고르고, 고르면 표시를 붙인다
+  const free = other.filter((o) => !o.x);
+  const pool = free.length ? free : other;
+  const best = pool.find((o) => o.tier === "A") || pool[pool.length - 1];
   if (!best && named.length) return named.length === 1 ? pick(TXT.others1, lang) : fill(pick(TXT.othersN, lang), { n: named.length });
   if (!best) return pick(TXT.waiting, lang);
-  return `${best.n}: “${shorten(best.h, 140)}”`;
+  return `${best.n}${termsNote(best, lang)}: “${shorten(best.h, 140)}”`;
+}
+
+/** 약관 표시: " (발췌, 번역 · 원문 페르시아어)" 처럼. 필요 없으면 빈 문자열 */
+export function termsNote(o: V2Outlet, lang: Lang): string {
+  const bits: string[] = [];
+  if (o.x) bits.push(pick(TXT.excerpt, lang));
+  if (o.tl) {
+    let name = o.tl;
+    try {
+      name = new Intl.DisplayNames([lang], { type: "language" }).of(o.tl) || o.tl;
+    } catch {
+      /* 언어 이름을 못 구하면 코드 그대로 */
+    }
+    bits.push(fill(pick(TXT.translated, lang), { lang: name }));
+  }
+  return bits.length ? ` (${bits.join(", ")})` : "";
 }
 
 const HEADLINE: L10n = { en: "headline", ko: "제목", zh: "标题", ja: "見出し", es: "titular", pt: "manchete", fr: "titre", ru: "заголовок", ar: "العنوان", id: "judul" };
@@ -252,6 +287,13 @@ function choose(clusters: ClusterOut[], now: number): ClusterOut[] {
   return picked;
 }
 
+/** 지난 RSS 회차가 걸린 시간 → "약 N분". 기록이 없으면 "--" */
+function passText(seconds: number | undefined, lang: Lang): string {
+  if (!seconds || seconds <= 0) return "--";
+  const n = Math.max(1, Math.round(seconds / 60));
+  return pick(TXT.pass, lang).replace("{n}", String(n));
+}
+
 export async function loadBrief(lang: Lang): Promise<V2Data> {
   const now = Date.now();
   const nowIso = new Date(now).toISOString();
@@ -271,8 +313,8 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const zOf = new Map(tension.map((t) => [t.country_code, t.anomaly_z ?? 0]));
   const name = (cc: string) => getCountryName(cc, lang) || cc;
 
-  const fixes: V2Data["fixes"] = [];
-  const stories: V2Story[] = picked.map((c, i) => {
+  const fixOf = new Map<V2Story, V2Data["fixes"][number]>();
+  const built: V2Story[] = picked.map((c, i) => {
     const d = details[i];
     const cc = c.country_code as string;
     const h0 = titleOf(c, lang);
@@ -303,10 +345,15 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       s.fixT = log.created_at;
       s.fix = fill(pick(TXT.fix, lang), v);
       s.fixTk = fill(pick(TXT.fixTk, lang), v);
-      fixes.push({ t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
+      fixOf.set(s, { t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
     }
     return s;
   });
+  // 보도 매체를 하나도 못 받은 이야기(상세 조회 실패·출처 주소 없음)는 뺀다.
+  // 화면이 "모든 이야기에 보도한 매체 이름을 단다"고 약속하고, 시안의 신문·알림 미리보기는 첫 매체가 있다고 보고 그린다.
+  const stories = built.filter((s) => s.outlets.length > 0);
+  if (!stories.length) throw new Error("no stories with outlets");
+  const fixes: V2Data["fixes"] = stories.flatMap((s) => (fixOf.has(s) ? [fixOf.get(s)!] : []));
 
   // 홈 화면·기기 목업에 크게 쓰는 대표 이슈 둘: 오늘 확인된 것 중 보도가 가장 많은 것
   const lead = [...stories].filter((s) => s.ver && now - +new Date(s.t) < H24).sort((a, b) => b.n - a.n);
@@ -315,26 +362,26 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
   const altS = lead.find((s) => s !== keyS) || stories.find((s) => s !== keyS);
   if (altS) altS.alt = true;
 
-  // 순위: 오늘(24시간) 확인된 이슈의 독립 출처 수를 나라별로 더한 값
+  // 순위 칸의 임시 값: 받아 온 묶음 중 지난 7일 확인된 이야기의 독립 매체 수를 나라별로 더한 값.
+  // 서버 순위(/tension/rank, 같은 기준으로 7일 하루 값·30일 범위까지 줌)가 오면 team/enrich.ts 가 덮어쓴다.
+  // 점수(0~100) 선은 그리지 않는다: 화면이 "나라에 점수를 매기지 않는다"고 약속한다.
   const recent = clusters.filter((c) => c.country_code && now - +new Date(c.last_event_at) < H24);
   const tally = new Map<string, number>();
-  for (const c of recent) if (verifiedOf(c) && c.cause_status !== "hide") tally.set(c.country_code as string, (tally.get(c.country_code as string) || 0) + (c.independent_sources || 0));
-  const top = [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const hist = await Promise.all(top.map(([cc]) => tryJSON<TensionPoint[]>(`/tension/country/${cc}/history?range=7d`, [])));
-  const rank = top.map(([cc, n], i) => {
-    const pts = hist[i];
-    const step = Math.max(1, Math.floor(pts.length / 42));
-    const spark = pts.filter((_, j) => j % step === 0).slice(-42).map((p) => Math.round(p.raw_score * 10) / 10);
-    const chg = spark.length > 1 ? Math.round((spark[spark.length - 1] - spark[0]) * 10) / 10 : 0;
-    return { cc, place: name(cc), n, spark, chg };
-  });
+  for (const c of clusters)
+    if (c.country_code && now - +new Date(c.last_event_at) < 7 * H24 && verifiedOf(c) && c.cause_status !== "hide")
+      tally.set(c.country_code, (tally.get(c.country_code) || 0) + (c.independent_sources || 0));
+  const rank = [...tally.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([cc, n]) => ({ cc, place: name(cc), n, spark: [] as number[], chg: 0 }));
 
   const names: Record<string, string> = {};
   for (const c of ALL_COUNTRIES) names[c.code] = getCountryName(c.code, lang);
 
   return {
     captured: nowIso,
-    checked: recent.length,
+    // 서버가 센 지난 24시간 묶음 수(목록 API 는 400개까지만 주므로 그 수로 세면 모자랄 수 있다)
+    checked: health.stories_24h != null && health.stories_24h >= 0 ? health.stories_24h : recent.length,
     events24: health.events_24h ?? recent.reduce((a, c) => a + (c.event_count || 0), 0),
     stories,
     fixes,
@@ -346,10 +393,15 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
       .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), u: communityPostPath(x.id) })),
     names,
     health: {
-      feeds: 230, // 운영 DB source_channels 의 활성 RSS 수 (2026-12 기준 약 230). 공개 API 가 없어 고정값 — 크게 바뀌면 함께 고친다.
-      pass: pick(TXT.pass, lang),
+      // 워커가 지난 RSS 회차에 실제로 읽은 피드 수. 기록이 아직 없으면(배포 직후 첫 회차 전) 지어낸 숫자 대신 "--"
+      feeds: health.collection?.feeds || "--",
+      pass: passText(health.collection?.last_pass_seconds, lang),
+      last: health.last_story_at || null,
       api: health.api === "ok" && health.db === "ok",
       beat: health.worker_heartbeat === "alive" || health.worker_heartbeat === "ok",
     },
   };
 }
+
+/* 남는 페이지(이슈 상세·나라, lib/v2/pages-feed.ts)도 브리프와 같은 규칙으로 이슈를 만든다 */
+export { titleOf, outletsOf, sevOf, shorten };

@@ -1,5 +1,5 @@
 /** 나중에 커스텀 도메인 이메일로 교체할 때 여기만 변경 */
-export const CONTACT_EMAIL = "krshin7@gmail.com";
+export const CONTACT_EMAIL = "hello@wewantpeace.live";
 
 export const TERMS_KO = [
   {
@@ -28,7 +28,7 @@ export const TERMS_KO = [
   },
   {
     title: "제7조 (유료서비스 및 결제)",
-    content: `① Pro 구독: 월 $6.99 / 연 $62.99 / 평생 $149.99\n   Pro+ 구독: 월 $9.99 / 연 $89.99 / 평생 $199.99 (USD, 부가세 별도)\n② 결제는 Google Play, Apple App Store 인앱결제(IAP) 또는 웹 결제(DodoPayments)로 처리됩니다.\n③ 구독 취소는 각 스토어(Google Play/App Store)에서 직접 진행하며, 취소 시 현재 기간 만료까지 서비스 이용 가능합니다.\n④ 평생(Lifetime) 결제는 일회성이며, 취소 및 환불 정책은 별도 안내를 따릅니다.\n⑤ 결제 관련 문의: ${CONTACT_EMAIL}`,
+    content: `① Pro 구독: 월 $6.99 / 연 $62.99 / 평생 $149.99\n   여행 패스: 1회 $5.99, 30일 동안 Pro 기능 이용, 자동 갱신 없음, 웹 결제만 (USD, 부가세 별도)\n   업무용(Business): 문의 후 별도 계약으로 정함\n② 결제는 Google Play, Apple App Store 인앱결제(IAP) 또는 웹 결제(DodoPayments)로 처리됩니다.\n③ 구독 취소는 각 스토어(Google Play/App Store)에서 직접 진행하며, 취소 시 현재 기간 만료까지 서비스 이용 가능합니다.\n④ 평생(Lifetime) 결제는 일회성이며, 취소 및 환불 정책은 별도 안내를 따릅니다.\n⑤ 결제 관련 문의: ${CONTACT_EMAIL}`,
   },
   {
     title: "제8조 (책임제한)",
@@ -44,7 +44,7 @@ export const TERMS_KO = [
   },
   {
     title: "제11조 (회원 탈퇴 및 계정 삭제)",
-    content: `① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 구독 중인 유료서비스(Pro/Pro+)는 Google Play 또는 App Store에서 별도로 취소해야 합니다. 탈퇴만으로는 구독이 자동 해지되지 않습니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
+    content: `① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 구독 중인 유료서비스(Pro)는 Google Play 또는 App Store에서 별도로 취소해야 합니다. 탈퇴만으로는 구독이 자동 해지되지 않습니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
   },
   {
     title: "제12조 (미성년자 보호)",
@@ -55,7 +55,7 @@ export const TERMS_KO = [
 export const TERMS_EN = [
   {
     title: "Article 1 (Purpose)",
-    content: `These Terms govern the conditions, procedures, rights, obligations, and responsibilities between 도핑연구소 ("Company") and users of the wewantpeace service.`,
+    content: `These Terms govern the conditions, procedures, rights, obligations, and responsibilities between Dopinglab ("Company") and users of the wewantpeace service.`,
   },
   {
     title: "Article 2 (Definitions)",
@@ -79,7 +79,7 @@ export const TERMS_EN = [
   },
   {
     title: "Article 7 (Paid Services and Payment)",
-    content: `① Pro subscription: $6.99/month / $62.99/year / $149.99 lifetime\n   Pro+ subscription: $9.99/month / $89.99/year / $199.99 lifetime (USD, tax not included)\n② Payment is processed via Google Play, Apple App Store in-app purchase (IAP), or web payment (DodoPayments).\n③ Cancellation must be done through the respective store (Google Play/App Store). Upon cancellation, the Service remains accessible until the end of the current billing period.\n④ Lifetime purchases are one-time payments; cancellation and refund policies are subject to separate terms.\n⑤ Payment inquiries: ${CONTACT_EMAIL}`,
+    content: `① Pro subscription: $6.99/month / $62.99/year / $149.99 lifetime\n   Travel pass: $5.99 once, Pro features for 30 days, no automatic renewal, web payment only (USD, tax not included)\n   Business: set by a separate agreement after an inquiry\n② Payment is processed via Google Play, Apple App Store in-app purchase (IAP), or web payment (DodoPayments).\n③ Cancellation must be done through the respective store (Google Play/App Store). Upon cancellation, the Service remains accessible until the end of the current billing period.\n④ Lifetime purchases are one-time payments; cancellation and refund policies are subject to separate terms.\n⑤ Payment inquiries: ${CONTACT_EMAIL}`,
   },
   {
     title: "Article 8 (Limitation of Liability)",
@@ -95,7 +95,7 @@ export const TERMS_EN = [
   },
   {
     title: "Article 11 (Account Deletion and Withdrawal)",
-    content: `① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ Active paid subscriptions (Pro/Pro+) must be canceled separately through Google Play or App Store. Account deletion alone does not cancel subscriptions.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
+    content: `① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ Active paid subscriptions (Pro) must be canceled separately through Google Play or App Store. Account deletion alone does not cancel subscriptions.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
   },
   {
     title: "Article 12 (Protection of Minors)",
@@ -154,7 +154,7 @@ export const PRIVACY_KO = [
   },
   {
     title: "13. 비회원 주간 브리프 구독",
-    content: `회원 가입 없이 나라별 주간 브리프를 구독하는 경우:\n• 수집 항목: 이메일 주소, 선택한 나라(최대 3개), 언어, 동의 시각, 유입 경로(예: threads)\n• 목적: 선택한 나라의 주간 브리프 발송\n• 근거: 구독 신청 시 받은 동의. 확인 메일의 링크를 눌러야 발송이 시작됩니다(이중 확인)\n• 보유 기간: 수신거부 시 발송 대상에서 즉시 제외, 수신거부 후 30일 안에 이메일 삭제\n• 발송 위탁: Resend (미국) — 이메일 발송 목적으로만 이메일 주소가 전달됩니다\n• 수신거부: 모든 메일 하단의 수신거부 링크 또는 ${CONTACT_EMAIL}\n• EU·영국 거주자는 열람·정정·삭제·처리 제한·이동권과 동의 철회권을 가지며, 거주국 감독기관에 민원을 제기할 수 있습니다.`,
+    content: `회원 가입 없이 나라별 주간 브리프를 구독하는 경우:\n• 수집 항목: 이메일 주소, 선택한 나라(최대 3개), 언어, 동의 시각, 유입 경로(예: threads)\n• 목적: 선택한 나라의 주간 브리프 발송\n• 근거: 구독 신청 시 받은 동의. 확인 메일의 링크를 눌러야 발송이 시작됩니다(이중 확인)\n• 보유 기간: 수신거부 시 발송 대상에서 즉시 제외, 수신거부 후 30일 안에 이메일 삭제\n• 발송 위탁: Resend (미국), 이메일 발송 목적으로만 이메일 주소가 전달됩니다\n• 수신거부: 모든 메일 하단의 수신거부 링크 또는 ${CONTACT_EMAIL}\n• EU·영국 거주자는 열람·정정·삭제·처리 제한·이동권과 동의 철회권을 가지며, 거주국 감독기관에 민원을 제기할 수 있습니다.`,
   },
 ];
 
@@ -193,7 +193,7 @@ export const PRIVACY_EN = [
   },
   {
     title: "9. Privacy Officer",
-    content: `Operator: 도핑연구소\nService: wewantpeace\nEmail: ${CONTACT_EMAIL}`,
+    content: `Operator: Dopinglab (registered in Korea as 도핑연구소)\nService: wewantpeace\nEmail: ${CONTACT_EMAIL}`,
   },
   {
     title: "10. Notification of Changes",
@@ -216,11 +216,11 @@ export const PRIVACY_EN = [
 export const REFUND_KO = [
   {
     title: "1. 환불 정책 개요",
-    content: `wewantpeace는 구독 기반 SaaS 서비스입니다. 본 환불 정책은 유료 구독(Pro, Pro+)에 적용됩니다.\n무료(Free) 플랜은 결제가 없으므로 환불 대상이 아닙니다.`,
+    content: `wewantpeace는 구독 기반 SaaS 서비스입니다. 본 환불 정책은 유료 결제(Pro 구독, 여행 패스)에 적용됩니다.\n무료(Free) 플랜은 결제가 없으므로 환불 대상이 아닙니다.`,
   },
   {
     title: "2. 구독 취소",
-    content: `① 회원은 언제든지 설정 > 구독 관리에서 구독을 취소할 수 있습니다.\n② 구독 취소 시 현재 결제 기간이 끝날 때까지 Pro/Pro+ 기능을 계속 이용할 수 있습니다.\n③ 결제 기간 만료 후 자동으로 무료 플랜으로 전환됩니다.\n④ 구독 취소는 즉시 처리되며, 다음 결제일부터 요금이 청구되지 않습니다.`,
+    content: `① 회원은 언제든지 설정 > 구독 관리에서 구독을 취소할 수 있습니다.\n② 구독 취소 시 현재 결제 기간이 끝날 때까지 Pro 기능을 계속 이용할 수 있습니다.\n③ 결제 기간 만료 후 자동으로 무료 플랜으로 전환됩니다.\n④ 구독 취소는 즉시 처리되며, 다음 결제일부터 요금이 청구되지 않습니다.`,
   },
   {
     title: "3. 환불 요청",
@@ -232,7 +232,7 @@ export const REFUND_KO = [
   },
   {
     title: "5. 플랜 변경",
-    content: `① Pro에서 Pro+로 업그레이드 시 차액이 즉시 청구됩니다.\n② Pro+에서 Pro로 다운그레이드 시 현재 결제 기간 만료 후 적용됩니다.\n③ 플랜 변경은 설정 > 구독 관리에서 진행할 수 있습니다.`,
+    content: `① 여행 패스는 한 번 결제로 30일 동안 Pro 기능을 이용하며 자동으로 갱신되지 않습니다. 30일이 지나면 무료 플랜으로 돌아갑니다.\n② 업무용(Business) 요금과 변경은 별도 계약을 따릅니다.\n③ 플랜 변경은 설정 > 구독 관리에서 진행할 수 있습니다.`,
   },
   {
     title: "6. 문의",
@@ -243,11 +243,11 @@ export const REFUND_KO = [
 export const REFUND_EN = [
   {
     title: "1. Refund Policy Overview",
-    content: `WeWantPeace is a subscription-based SaaS service. This refund policy applies to paid subscriptions (Pro, Pro+).\nThe free (Free) plan involves no payment and is not subject to refunds.`,
+    content: `WeWantPeace is a subscription-based SaaS service. This refund policy applies to paid purchases (Pro subscription, Travel pass).\nThe free (Free) plan involves no payment and is not subject to refunds.`,
   },
   {
     title: "2. Subscription Cancellation",
-    content: `① Members may cancel their subscription at any time via Settings > Subscription Management.\n② Upon cancellation, Pro/Pro+ features remain accessible until the end of the current billing period.\n③ After the billing period expires, the account automatically reverts to the free plan.\n④ Cancellations are processed immediately, and no charges will be made from the next billing date.`,
+    content: `① Members may cancel their subscription at any time via Settings > Subscription Management.\n② Upon cancellation, Pro features remain accessible until the end of the current billing period.\n③ After the billing period expires, the account automatically reverts to the free plan.\n④ Cancellations are processed immediately, and no charges will be made from the next billing date.`,
   },
   {
     title: "3. Refund Requests",
@@ -259,10 +259,14 @@ export const REFUND_EN = [
   },
   {
     title: "5. Plan Changes",
-    content: `① Upgrading from Pro to Pro+ will result in an immediate prorated charge.\n② Downgrading from Pro+ to Pro takes effect after the current billing period ends.\n③ Plan changes can be made via Settings > Subscription Management.`,
+    content: `① A Travel pass is a single payment that gives Pro features for 30 days and does not renew. After 30 days the account returns to the free plan.\n② Business plan prices and changes follow a separate agreement.\n③ Plan changes can be made via Settings > Subscription Management.`,
   },
   {
     title: "6. Contact",
     content: `Refund inquiries: ${CONTACT_EMAIL}\nResponse time: within 1-3 business days`,
   },
 ];
+
+/** 공개 연락처 전화번호(안심번호). 운영자 개인 휴대폰 번호는 화면·메일·스토어 어디에도 쓰지 않는다. */
+export const CONTACT_PHONE = "0507-1465-3044";
+export const CONTACT_PHONE_TEL = "+8250714653044";

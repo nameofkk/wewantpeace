@@ -14,7 +14,7 @@
 | **구독 결제** | 런칭 후 — 현재 수익 $0 |
 | **이메일** | `krshin7@gmail.com` (커스텀 도메인 보류) |
 | **배포** | Railway.app (GitHub Actions CI/CD) |
-| **LICENSE** | CC BY-NC 4.0 |
+| **LICENSE** | 비공개 (All rights reserved, 2026-12 CC BY-NC 4.0에서 변경) |
 
 ---
 
@@ -195,7 +195,7 @@ KScore = raw × 10 × decay (0~10 스케일)
 - convergence/anomaly → DB 저장 + API 응답 통합
 - 에러 메시지 code 기반 통일
 - PaywallModal i18n 통합
-- LICENSE (CC BY-NC 4.0)
+- LICENSE (비공개, All rights reserved)
 
 ### Phase 3 (다음)
 - B-Launch 실행

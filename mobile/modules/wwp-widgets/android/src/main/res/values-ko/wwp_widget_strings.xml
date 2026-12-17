@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="wwp_widget_app_name">WeWantPeace</string>
+  <string name="wwp_widget_globe_name">지구본</string>
+  <string name="wwp_widget_globe_desc">지난 48시간 동안 변화가 있었던 나라를 지금의 지구 위에</string>
+  <string name="wwp_widget_brief_name">소식</string>
+  <string name="wwp_widget_brief_desc">팔로우한 나라의 가장 최근 확인된 변화</string>
+  <string name="wwp_widget_level_1">관심</string>
+  <string name="wwp_widget_level_2">주의</string>
+  <string name="wwp_widget_level_3">경계</string>
+  <string name="wwp_widget_level_4">심각</string>
+  <string name="wwp_widget_verified_n">매체 %1$d곳 확인</string>
+  <string name="wwp_widget_unverified_n">확인 전, 지금까지 매체 %1$d곳</string>
+  <string name="wwp_widget_now">방금</string>
+  <string name="wwp_widget_min_ago">%1$d분 전</string>
+  <string name="wwp_widget_h_ago">%1$d시간 전</string>
+  <string name="wwp_widget_d_ago">%1$d일 전</string>
+  <string name="wwp_widget_updated_utc">%1$s UTC</string>
+  <string name="wwp_widget_waiting">첫 소식을 받아 오는 중</string>
+  <string name="wwp_widget_no_changes">지난 48시간 동안 확인된 변화가 없어요</string>
+  <string name="wwp_widget_country_quiet">지난 48시간 동안 확인된 변화 없음</string>
+  <string name="wwp_widget_followed">팔로우한 나라</string>
+  <string name="wwp_widget_world">확인된 변화</string>
+  <string name="wwp_widget_globe_count">확인된 변화가 있는 나라 %1$d곳</string>
+  <string name="wwp_widget_error">위젯을 그리지 못했어요. 앱을 열면 다시 그려요.</string>
+</resources>

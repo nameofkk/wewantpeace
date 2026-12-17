@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 정보형 위젯 한 줄: 나라 · 단계, 몇 분 전, 제목, (큰 크기) 확인한 매체 수 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/wwp_row_root"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:background="@drawable/wwp_widget_row_bg"
+  android:orientation="vertical"
+  android:paddingTop="4dp"
+  android:paddingBottom="6dp">
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+    <TextView
+      android:id="@+id/wwp_row_place"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:textColor="@color/wwp_widget_dim"
+      android:textSize="@dimen/wwp_widget_text_meta" />
+    <TextView
+      android:id="@+id/wwp_row_ago"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:fontFamily="monospace"
+      android:textColor="@color/wwp_widget_dim"
+      android:textSize="@dimen/wwp_widget_text_meta" />
+  </LinearLayout>
+
+  <TextView
+    android:id="@+id/wwp_row_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="2"
+    android:textColor="@color/wwp_widget_ink"
+    android:textSize="@dimen/wwp_widget_text_body" />
+
+  <TextView
+    android:id="@+id/wwp_row_sources"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:maxLines="1"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_meta"
+    android:visibility="gone" />
+</LinearLayout>

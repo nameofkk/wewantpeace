@@ -31,6 +31,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.raw_event import RawEvent
+from backend.app.services.source_terms import apply_collect_rules
 
 logger = logging.getLogger(__name__)
 
@@ -616,6 +617,8 @@ class RSSCollector:
                 continue
             seen_guids.add(guid)
             text = _extract_text(entry)
+            # 출처별 약관 조건(발췌 길이 상한, 한 줄 요약 피드는 제목 붙이기): backend/app/services/source_terms.py
+            text = apply_collect_rules(source.feed_url, entry.get("title", ""), text)
             entry_tags = [t.get("term", "") for t in entry.get("tags", [])]
 
             # 1. 품질 필터
@@ -699,6 +702,9 @@ class RSSCollector:
         )
         channels_result = await db.execute(stmt)
         channels: list[SourceChannel] = list(channels_result.scalars().all())
+        # 약관상 비상업 전용 피드(Radio Free Asia 등)는 활성 상태여도 가져오지 않는다.
+        from worker.collector.feed_license import is_non_commercial_feed
+        channels = [ch for ch in channels if not is_non_commercial_feed(ch.feed_url)]
 
         if not channels:
             logger.info("활성 RSS 채널 없음")

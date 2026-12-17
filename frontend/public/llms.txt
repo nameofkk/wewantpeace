@@ -1,45 +1,48 @@
 # WeWantPeace
 
-> Real-time global conflict and security monitoring platform with AI-powered analysis. Track how wars, tensions, and geopolitical crises affect you personally.
+> What changed in the world today, and who reported it. A change is marked verified when three independent outlets report the same event, and each story lists those outlets with their report times and links.
 
-WeWantPeace aggregates news from international RSS feeds and Telegram channels, plus open datasets such as GDELT and UCDP. Feeds are checked every 10 minutes, classified automatically for topic, severity and location, then grouped into issues. Each issue lists the outlets that reported it.
+WeWantPeace reads international news RSS feeds and Telegram channels every 10 minutes, the GDELT event files every 15 minutes, ReliefWeb every 30 minutes and USGS earthquake reports every 15 minutes. An AI model sorts each report by topic and place and groups reports about the same event. Stories and the country ranking are recalculated every 15 minutes.
 
-## Core Features
+## How it works
 
-- [Real-time Issue Dashboard](https://www.wewantpeace.live/home): Trending global conflicts, updated every 15 minutes
-- [Interactive Crisis Map](https://www.wewantpeace.live/map): Live conflict map with severity-coded markers
-- [Real-time Feed](https://www.wewantpeace.live/feed): Chronological stream of verified conflict events with AI classification
-- [Tension Ranking](https://www.wewantpeace.live/tension): Countries ranked by tension, updated every 15 minutes
-- [Country Analysis](https://www.wewantpeace.live/issues/country/ua): Per-country issue timeline and tension breakdown
+- **Verified**: a change is marked verified when three independent outlets report the same event. Each outlet is a separate newsroom, and wire copy repeated by several outlets counts once. With one or two outlets the change is shown as unconfirmed, with the outlets found so far.
+- **Severity**: each change is described in four steps, with the reason written beside it. A change can still move until three outlets confirm it.
+- **Country ranking**: places are ranked by how many independent outlets confirmed their changes in the last 7 days. A line beside each place shows those 7 days against that country's own 30-day range. There is no 0-100 score.
+- **Place**: a story is filed under the place where the event happened.
+- **News use**: WeWantPeace shows headlines, outlet names and links only, and sends readers to the original article.
 
-## Key Metrics
+## Views
 
-- **Tension ranking**: countries are ranked by a blend of EventScore (55%), ActivityScore (35%), and Spillover (10%).
-- **Severity**: how serious an event is, based on conflict intensity, casualties and escalation.
+- [WeWantPeace](https://www.wewantpeace.live): a globe, a board and a newspaper page showing today's verified changes
+- [Country pages](https://www.wewantpeace.live/issues/country/ua): changes and the outlets behind them for one country
+- Alerts: push notifications for verified changes in the places you follow
 
-## Data Sources
+## Data sources
 
-- 200+ international RSS news feeds (Reuters, AP, Al Jazeera, BBC, Guardian, etc.)
-- Telegram channels (military analysts, OSINT, regional reporters)
-- GDELT Global Database of Events, Language, and Tone
-- UCDP Uppsala Conflict Data Program
+- International news RSS feeds (wire services, national and regional outlets)
+- Telegram channels (regional reporters and analysts)
+- GDELT Global Knowledge Graph
+- ReliefWeb (UN OCHA)
+- USGS earthquake reports (M5.0 and above)
 
-## Technology
+## Platforms
 
-- **Frontend**: Next.js 14, React, TypeScript, Tailwind CSS, MapLibre GL
-- **Backend**: FastAPI (Python), PostgreSQL, Redis, Celery
-- **Processing**: automatic topic classification, severity, location extraction and deduplication
-- **Platforms**: Web (PWA), Android (TWA on Google Play), Toss Mini App
+- Web, Android (Google Play), Toss mini app
+- Interface in 10 languages: English, Korean, Chinese, Spanish, Arabic, Portuguese, French, Japanese, Russian and Indonesian
 
-## Pricing
+## Plans
 
-- **Free**: Real-time trending issues, country tension ranking, 2 watched countries, up to 5 alerts a day, 7-day history
-- **Pro ($6.99/mo)**: Interactive map, 5 watched countries, quiet hours, 30-day history
-- **Pro+ ($9.99/mo)**: Unlimited countries, weekly report, 90-day history
+- Free: today's verified changes with their outlets, 2 followed places, up to 5 alerts a day, 7 days of history.
+- Pro: $6.99 a month, $62.99 a year or $149.99 once. 10 followed places, up to 50 alerts a day (critical events arrive past the limit), 30 days of history, trip dates and share links. 7 days free to try, no card needed.
+- Travel pass: Pro for 30 days, $5.99 once. It does not renew.
+- Business: for teams, from $49 a month for 3 people, by written quote.
+- Plan comparison: https://www.wewantpeace.live/upgrade
 
 ## Contact
 
 - Website: https://www.wewantpeace.live
+- Email: hello@wewantpeace.live
 - X (Twitter): https://x.com/wewantpeace_
 - Instagram: https://www.instagram.com/wewantpeace.live
 - Threads: https://www.threads.net/@wewantpeace.live
@@ -49,4 +52,4 @@ WeWantPeace aggregates news from international RSS feeds and Telegram channels, 
 
 - [Terms of Service](https://www.wewantpeace.live/terms): Usage terms and conditions
 - [Privacy Policy](https://www.wewantpeace.live/privacy): Data handling and privacy practices
-- [Upgrade Plans](https://www.wewantpeace.live/upgrade): Detailed plan comparison
+- [Plans](https://www.wewantpeace.live/upgrade): Plan comparison

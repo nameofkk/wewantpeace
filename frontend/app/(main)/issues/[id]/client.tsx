@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, CheckCircle, Clock, AlertTriangle, Loader2, ExternalLink, ChevronDown, ChevronUp, Shield, FileText, Flame, Globe, Radio, Activity, Lock } from "lucide-react";
+import { ArrowLeft, CheckCircle, Clock, AlertTriangle, Loader2, ExternalLink, ChevronDown, ChevronUp, Shield, FileText, Flame, Globe, Activity, Lock } from "lucide-react";
 import {
   LineChart as RCLineChart,
   Line as RCLine,
@@ -178,7 +178,6 @@ function KScoreHistoryChart({ data, lang }: { data: KScoreHistoryPoint[]; lang: 
 // ── 교차검증 데모 데이터 (Free 유저용) ──
 const DEMO_CROSS_MATCHES = [
   { signal_type: "firms_hotspot", count: 3, avg_distance_km: 12, avg_time_gap: "2h" },
-  { signal_type: "ioda_outage", count: 1, avg_distance_km: 0, avg_time_gap: "4h" },
 ];
 
 // ── 교차검증 증거 섹션 ──
@@ -193,8 +192,6 @@ function CrossValidationSection({ clusterId, lang }: { clusterId: string; lang: 
   const ICONS: Record<string, React.ReactNode> = {
     firms_hotspot: <Flame className="h-3.5 w-3.5 text-orange-400" />,
     ioda_outage: <Globe className="h-3.5 w-3.5 text-indigo-400" />,
-    cf_anomaly: <Activity className="h-3.5 w-3.5 text-purple-400" />,
-    gps_jam: <Radio className="h-3.5 w-3.5 text-cyan-400" />,
   };
 
   if (isPending) {
@@ -210,8 +207,6 @@ function CrossValidationSection({ clusterId, lang }: { clusterId: string; lang: 
   const SIGNAL_LABELS: Record<string, { ko: string; en: string }> = {
     firms_hotspot: { ko: "위성 열점", en: "Satellite Hotspot" },
     ioda_outage: { ko: "인터넷 단절", en: "Internet Outage" },
-    cf_anomaly: { ko: "트래픽 이상", en: "Traffic Anomaly" },
-    gps_jam: { ko: "GPS 교란", en: "GPS Jamming" },
   };
 
   // Pro 유저: 실제 데이터 표시
@@ -247,8 +242,6 @@ function CrossValidationSection({ clusterId, lang }: { clusterId: string; lang: 
                   <p className="text-[11px] text-foreground/80">
                     {type === "firms_hotspot" && t(lang, "cross_validation_firms_match", { count: items.length, distance: Math.round(avgDist), time: timeLabel })}
                     {type === "ioda_outage" && t(lang, "cross_validation_outage_match", { country: items[0]?.country_code ?? "?", impact: Math.round(items[0].intensity * 100) })}
-                    {type === "cf_anomaly" && t(lang, "cross_validation_cf_match", { country: items[0]?.country_code ?? "?" })}
-                    {type === "gps_jam" && t(lang, "cross_validation_gps_match", { region: items[0]?.country_code ?? "?" })}
                     {items.length > 1 && type !== "firms_hotspot" && (
                       <span className="text-muted-foreground ml-1">({items.length}{lang === "ko" ? "건" : ""})</span>
                     )}

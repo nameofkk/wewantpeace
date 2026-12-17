@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.wewantpeace'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.wwpwidgets"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+  // 지구본 텍스처는 iOS 위젯과 같은 파일을 쓴다 (mobile/widget-assets)
+  sourceSets {
+    main {
+      assets.srcDirs += ["${projectDir}/../../../widget-assets"]
+    }
+  }
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+dependencies {
+  implementation 'androidx.work:work-runtime:2.10.1'
+  testImplementation 'junit:junit:4.13.2'
+}

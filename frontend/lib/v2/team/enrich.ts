@@ -28,14 +28,11 @@ export interface TeamCtx {
 const H24 = 24 * 3600e3;
 
 /** 순위 1이 위로 가게 뒤집은 값 (시안의 선은 큰 값을 위에 그린다). 순위 밖이던 날은 맨 아래로. */
-function flip(hist: (number | null)[], total: number): number[] {
-  const floor = total + 1;
-  return hist.map((r) => floor - (r ?? floor));
-}
-
 function fixWhat(lang: Lang, field: string): string {
   if (field === "topic") return tr(lang, "fix_topic");
   if (field === "severity") return tr(lang, "fix_severity");
+  if (field === "country_code" || field === "location") return tr(lang, "fix_place");
+  if (field === "independent_sources") return tr(lang, "fix_count");
   return tr(lang, "fix_title");
 }
 
@@ -43,27 +40,30 @@ const shorten = (s: string, max = 60) => (s.length <= max ? s : s.slice(0, max).
 
 export function fixLine(lang: Lang, c: CorrectionItem, names: Record<string, string>): string {
   const place = (c.country_code && names[c.country_code]) || c.country_code || "";
-  return tr(lang, "fix_line", { place, title: shorten(c.title || ""), what: fixWhat(lang, c.field) }).replace(/^: /, "");
+  const title = shorten(c.title || "");
+  if (c.field === "is_verified") {
+    return tr(lang, c.after === "verified" ? "fix_ver_line" : "fix_unv_line", { place, title }).replace(/^: /, "");
+  }
+  return tr(lang, "fix_line", { place, title, what: fixWhat(lang, c.field) }).replace(/^: /, "");
 }
+
+const RANK_ROWS = 6;
 
 function applyRank(d: V2Data, rank: RankOut, rankBy: TeamCtx["rankBy"]) {
   for (const s of d.stories) {
     const r = rankBy.get(s.cc);
     if (r) s.dir = r.direction;
   }
-  for (const row of d.rank) {
-    const r = rankBy.get(row.cc);
-    if (!r) {
-      // 순위에 없는 나라(데이터 부족)는 점수 선을 보이지 않게 비운다
-      row.spark = [];
-      row.chg = 0;
-      continue;
-    }
-    const week = r.rank_history.slice(-8); // 7일 전 → 오늘
-    row.spark = flip(week, rank.total);
-    const was = week[0];
-    row.chg = was != null ? was - r.rank : 0; // 양수 = 한 주 동안 위로(더 긴장)
-  }
+  // 보드의 "Most verified reporting, Last 7 days" 칸: 서버 순위 그대로(지난 7일 확인된 이야기의 독립 매체 수).
+  // 숫자(n)는 그 합, 선은 7일 하루 값, 옆 숫자(chg)는 평소 7일보다 몇 곳 많고 적은지(빨강·초록과 같은 기준).
+  if (rank.items[0]?.outlets_7d == null) return; // 예전 서버(점수 기준 순위)면 손대지 않는다
+  d.rank = rank.items.slice(0, RANK_ROWS).map((r) => ({
+    cc: r.country_code,
+    place: d.names[r.country_code] || r.country_code,
+    n: r.outlets_7d,
+    spark: r.week,
+    chg: r.direction === "flat" ? 0 : r.change_vs_usual ?? 0,
+  }));
 }
 
 function applyCorrections(d: V2Data, items: CorrectionItem[], lang: Lang) {
@@ -76,9 +76,14 @@ function applyCorrections(d: V2Data, items: CorrectionItem[], lang: Lang) {
     if (!c.issue_id || cap - +new Date(c.at) > 2 * H24) continue;
     const s = d.stories.find((x) => x.id === c.issue_id);
     if (!s || s.fix) continue;
-    const what = fixWhat(lang, c.field);
     const hm = new Date(c.at).toISOString().slice(11, 16);
     s.fixT = c.at;
+    if (c.field === "is_verified" && c.after !== "verified") {
+      s.fix = lang === "ko" ? `${hm} UTC 정정: 확인 중으로 되돌렸습니다.` : `Corrected ${hm} UTC: moved back to unconfirmed.`;
+      s.fixTk = lang === "ko" ? "확인 중으로" : "moved to unconfirmed";
+      continue;
+    }
+    const what = fixWhat(lang, c.field);
     s.fix =
       lang === "ko" ? `${hm} UTC 정정: 검토 후 ${what}을(를) 고쳤습니다.` : `Corrected ${hm} UTC: the ${what} was fixed after review.`;
     s.fixTk = lang === "ko" ? `${what} 정정` : `${what} corrected`;

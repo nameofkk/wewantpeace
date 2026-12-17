@@ -1,16 +1,21 @@
 """
 Intelligence Signals API.
-위성 열점(FIRMS), 인터넷 단절(IODA), GPS 교란, Cloudflare 이상 등
-비-뉴스 센서 데이터를 GeoJSON 형식으로 제공.
+위성 열점(FIRMS), 인터넷 단절(IODA) 같은 비-뉴스 센서 데이터를 GeoJSON 형식으로 제공.
+
+어떤 유형을 내보낼지는 backend.app.core.data_licenses.active_signal_types() 가 정한다.
+- 인터넷 단절(IODA): Georgia Tech 서면 허락 전까지 꺼 둠(IODA_COMMERCIAL_PERMISSION=true 일 때만)
+- GPS 교란(OpenSky)·트래픽 이상(Cloudflare Radar): 약관상 비상업 전용이라 2026-12-13 뺐다
+꺼진 유형은 DB에 남은 행도 어떤 응답에도 넣지 않는다.
 """
 import logging
 from datetime import datetime, timezone, timedelta
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.auth import get_current_user, get_optional_user, plan_required, get_db
+from backend.app.core.data_licenses import active_signal_types, ioda_commercial_permitted
 from backend.app.core.redis import get_redis
 from backend.app.models.signal_point import SignalPoint
 from backend.app.models.user import User
@@ -95,7 +100,13 @@ async def get_outage_signals(
     db: AsyncSession = Depends(get_db),
     hours: int = Query(48, ge=1, le=96),
 ):
-    """인터넷 단절 GeoJSON (Pro 전용)."""
+    """인터넷 단절 GeoJSON (Pro 전용). IODA 서면 허락 전에는 503 SOURCE_PERMISSION_PENDING."""
+    if not ioda_commercial_permitted():
+        raise HTTPException(status_code=503, detail={
+            "code": "SOURCE_PERMISSION_PENDING",
+            "source": "IODA (Georgia Tech)",
+            "message": "데이터 제공처의 이용 허락을 받는 중이라 아직 열지 않았어요.",
+        })
     redis = get_redis()
     cache_key = f"signals:outage:{hours}"
 
@@ -129,46 +140,6 @@ async def get_outage_signals(
     return geojson
 
 
-@router.get("/gps-jam")
-async def get_gps_jam_signals(
-    user: User = Depends(plan_required("pro")),
-    db: AsyncSession = Depends(get_db),
-    hours: int = Query(24, ge=1, le=48),
-):
-    """GPS 교란 지역 GeoJSON (Pro 전용)."""
-    redis = get_redis()
-    cache_key = f"signals:gps_jam:{hours}"
-
-    try:
-        cached = await redis.get(cache_key)
-        if cached:
-            import json
-            return json.loads(cached)
-    except Exception:
-        pass
-
-    now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(hours=hours)
-
-    result = await db.execute(
-        select(SignalPoint).where(
-            SignalPoint.signal_type == "gps_jam",
-            SignalPoint.observed_at >= cutoff,
-            SignalPoint.expires_at > now,
-        ).order_by(SignalPoint.observed_at.desc())
-    )
-    signals = result.scalars().all()
-    geojson = _to_geojson(signals)
-
-    try:
-        import json
-        await redis.set(cache_key, json.dumps(geojson, default=str), ex=CACHE_TTL)
-    except Exception:
-        pass
-
-    return geojson
-
-
 @router.get("/summary")
 async def get_signal_summary(
     user: User | None = Depends(get_optional_user),
@@ -177,6 +148,7 @@ async def get_signal_summary(
     """시그널 요약 카운트 (Free 접근 가능, 넛지용)."""
     now = datetime.now(timezone.utc)
     cutoff_24h = now - timedelta(hours=24)
+    types = active_signal_types()
 
     # 유형별 카운트
     result = await db.execute(
@@ -185,6 +157,7 @@ async def get_signal_summary(
             func.count(SignalPoint.id),
         )
         .where(
+            SignalPoint.signal_type.in_(types),
             SignalPoint.observed_at >= cutoff_24h,
             SignalPoint.expires_at > now,
         )
@@ -195,6 +168,7 @@ async def get_signal_summary(
     # 최근 업데이트 시각
     latest_result = await db.execute(
         select(func.max(SignalPoint.collected_at)).where(
+            SignalPoint.signal_type.in_(types),
             SignalPoint.observed_at >= cutoff_24h,
         )
     )
@@ -203,6 +177,7 @@ async def get_signal_summary(
     # 영향 국가 수
     country_result = await db.execute(
         select(func.count(func.distinct(SignalPoint.country_code))).where(
+            SignalPoint.signal_type.in_(types),
             SignalPoint.observed_at >= cutoff_24h,
             SignalPoint.expires_at > now,
             SignalPoint.country_code.isnot(None),
@@ -213,9 +188,9 @@ async def get_signal_summary(
     return {
         "firms_hotspot": counts.get("firms_hotspot", 0),
         "ioda_outage": counts.get("ioda_outage", 0),
-        "cf_anomaly": counts.get("cf_anomaly", 0),
-        "gps_jam": counts.get("gps_jam", 0),
         "total": sum(counts.values()),
+        # 지금 켜져 있는 유형. 화면은 여기 없는 레이어 토글을 숨긴다.
+        "available": list(types),
         "affected_countries": affected_countries,
         "last_updated": latest.isoformat() if latest else None,
     }
@@ -237,6 +212,7 @@ async def get_matched_signals(
     result = await db.execute(
         select(SignalPoint).where(
             SignalPoint.matched_cluster_id == cid,
+            SignalPoint.signal_type.in_(active_signal_types()),
         ).order_by(SignalPoint.observed_at.desc())
     )
     signals = result.scalars().all()

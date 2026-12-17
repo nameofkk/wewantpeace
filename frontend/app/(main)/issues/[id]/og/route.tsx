@@ -1,20 +1,20 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import {
-  API_BASE, CoverCard, OG_SIZE, cleanHeadline, countryName, isTemplateTitle, loadPhoto, ogFonts,
-  photoCandidates, sourceCount, fallbackPhoto,
+  API_BASE, OG_SIZE, ShareCard, cleanHeadline, countryName, earthBackdrop, isTemplateTitle, ogFonts, sourceCount,
 } from "@/lib/server/og-card";
 
 export const runtime = "nodejs";
 
-// 이슈 링크 미리보기 — 항상 영어 (2026-09-30 리디자인, lib/server/og-card.tsx 참고)
+// 이슈 링크 미리보기 — 항상 영어 (2026-12-14 개편 디자인, lib/server/og-card.tsx 참고).
+// 그 장소의 위성 사진 + 제목 + 확인 표시 + 독립 매체 수. 기사 사진과 점수는 넣지 않는다.
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const fonts = await ogFonts();
 
   type Issue = {
-    title: string; title_ko?: string | null; country_code?: string | null; image_url?: string | null;
-    last_event_at?: string; events?: { title: string; image_url?: string | null; source_tier?: string | null;
-      source_name?: string | null }[];
+    title: string; title_ko?: string | null; country_code?: string | null;
+    lat?: number | null; lon?: number | null; is_verified?: boolean; independent_sources?: number;
+    last_event_at?: string; events?: { title: string; source_tier?: string | null; source_name?: string | null }[];
   };
   let issue: Issue | null = null;
   try {
@@ -30,7 +30,8 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 
   if (!issue) {
     return new ImageResponse(
-      <CoverCard headline="Conflict news, checked against multiple sources" chips={[{ text: "Live tracking", kind: "cc" }]} />,
+      <ShareCard backdrop={await earthBackdrop(30, 30)} place="Today's brief"
+        headline="Today's verified changes, each with the outlets that reported it" />,
       { ...OG_SIZE, fonts },
     );
   }
@@ -43,22 +44,20 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     .filter((e) => (e.source_tier || "D") !== "D" && e.title)
     .sort((a, b) => (rank[a.source_tier || ""] ?? 3) - (rank[b.source_tier || ""] ?? 3))[0];
   const rawTitle = isTemplateTitle(issue.title) && bestEvent ? bestEvent.title : issue.title;
-  const headline = cleanHeadline(rawTitle || issue.title_ko || "Conflict update");
-  const n = sourceCount(events);
+  const headline = cleanHeadline(rawTitle || issue.title_ko || "Conflict update", 90);
+  const n = issue.independent_sources || sourceCount(events);
   const date = issue.last_event_at
-    ? new Date(issue.last_event_at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+    ? new Date(issue.last_event_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
     : "";
-  const photo = await loadPhoto(photoCandidates(events, issue.image_url, headline));
+  const hasPos = typeof issue.lat === "number" && typeof issue.lon === "number";
 
   return new ImageResponse(
-    <CoverCard
+    <ShareCard
+      backdrop={await earthBackdrop(hasPos ? (issue.lat as number) : 30, hasPos ? (issue.lon as number) : 30)}
+      place={[country, date].filter(Boolean).join(", ")}
       headline={headline}
-      highlight={country && headline.toLowerCase().includes(country.toLowerCase()) ? country : undefined}
-      chips={[
-        { text: [country, date].filter(Boolean).join(" · "), kind: "cc" },
-        { text: n > 0 ? `${n} source${n === 1 ? "" : "s"}` : "", kind: "src" },
-      ]}
-      photo={photo ?? (await fallbackPhoto())}
+      label={issue.is_verified ? "verified" : "unconfirmed"}
+      outlets={n > 0 ? n : undefined}
     />,
     {
       ...OG_SIZE,

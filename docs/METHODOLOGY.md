@@ -84,7 +84,7 @@ tier, language, geographic focus, and topic focus.
 | **GDELT** | 1 API | 15 min | JSON (DOC API 2.0) | None | Global event database with structured tone, theme, and geo data |
 | **ACLED** (paused) | 1 API | Paused since 2026-12 | JSON (REST) | OAuth (email + password) | Data requests return 403 for our access level and we do not buy the commercial licence, so collection is off by default (`ACLED_ENABLED=1` turns it back on) |
 | **USGS Earthquake** | 1 API | 5 min | GeoJSON | None | United States Geological Survey; M5.0+ earthquakes from the 4.5_day summary feed |
-| **ReliefWeb** | 1 API | 30 min | JSON (v2 API) | Pre-approved `appname` (`RELIEFWEB_APPNAME`) | UN OCHA humanitarian reports covering disasters, health crises, and conflicts. v1 was retired (HTTP 410); v2 requires an approved appname since 2025-11-01 |
+| **ReliefWeb** | 1 API | 30 min | JSON (v2 API) | Pre-approved `appname` (`wewantpeace`, overridable with `RELIEFWEB_APPNAME`; pauses 6 h after a 403) | UN OCHA humanitarian reports covering disasters, health crises, and conflicts. v1 was retired (HTTP 410); v2 requires an approved appname since 2025-11-01 |
 | **US Travel Advisory** | 1 API | 6 hours | JSON | None | US State Department travel advisories, Level 2 (Exercise Increased Caution) and above |
 
 ### 2.2 Source Tier System

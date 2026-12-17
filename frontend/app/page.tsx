@@ -26,17 +26,17 @@ export default function RootPage() {
 
   return (
     <div className="sr-only" aria-hidden="true">
-      <h1>WeWantPeace: Real-time War &amp; Conflict Tracker</h1>
+      <h1>WeWantPeace: what changed in the world today, and who reported it</h1>
       <p>
-        Track how war and conflict impact your daily life in real time:
-        country tension ranking, alerts for the countries you follow, and a global conflict map.
+        A change is marked verified when three independent outlets report the same event.
+        Each story lists those outlets with their report times and links.
       </p>
       <ul>
-        <li>Tension ranking: countries ranked by tension, updated every 15 minutes</li>
-        <li>Risk Radar: Military, Energy, Trade, Food, Finance, a 5-axis risk assessment</li>
-        <li>Market Snapshot: Oil, gold, gas prices &amp; exchange rates linked to conflicts</li>
-        <li>Global Conflict Map: Heatmap + real-time markers</li>
-        <li>Alerts: push notifications for the countries you follow</li>
+        <li>Verification: three independent outlets; wire copy repeated by several outlets counts once</li>
+        <li>Sources: every story lists its outlets, report times and links to the original articles</li>
+        <li>Views: a globe, a board and a newspaper page</li>
+        <li>Country ranking: by verified reporting over the last 7 days, updated every 15 minutes</li>
+        <li>Alerts: push notifications for verified changes in the places you follow</li>
       </ul>
     </div>
   );

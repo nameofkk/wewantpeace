@@ -245,25 +245,43 @@ async def calculate_global_trending(db: AsyncSession) -> list[dict]:
     return top
 
 
+def _count_independent_by_owner(rows) -> dict:
+    """(cluster_id, source_channel_id, feed_url) 행들 → cluster_id 별 독립 출처 수.
+
+    같은 회사가 운영하는 여러 채널(예: RFE/RL 의 Radio Svoboda·Current Time·라디오 파르다)은
+    한 곳으로 센다. 회사 묶음은 backend/app/services/source_terms.py owner_key 가 정한다.
+    source_channel_id 가 없는 행은 세지 않지만, 클러스터는 0 으로 남긴다(예전 COUNT DISTINCT 와 같은 동작).
+    """
+    from backend.app.services.source_terms import owner_key
+
+    owners: dict = {}
+    for cluster_id, channel_id, feed_url in rows:
+        bucket = owners.setdefault(cluster_id, set())
+        if channel_id is None:
+            continue
+        bucket.add(owner_key(feed_url) or f"channel:{channel_id}")
+    return {cid: len(b) for cid, b in owners.items()}
+
+
 async def _sync_independent_sources(db: AsyncSession, clusters: list[IssueCluster]) -> None:
-    """각 클러스터의 실제 독립출처 수(distinct source_channel)를 계산하여 동기화."""
+    """각 클러스터의 실제 독립출처 수(distinct source_channel, 같은 회사 채널은 하나로)를 계산하여 동기화."""
     cluster_ids = [c.id for c in clusters]
     if not cluster_ids:
         return
 
-    # 배치로 조회: cluster_id별 독립 source_channel 수
+    # 배치로 조회: cluster_id별 source_channel 과 피드 주소
     result = await db.execute(
         sa_text("""
-            SELECT ce.cluster_id, COUNT(DISTINCT re.source_channel_id) as src_count
+            SELECT DISTINCT ce.cluster_id, re.source_channel_id, sc.feed_url
             FROM cluster_events ce
             JOIN normalized_events ne ON ne.id = ce.event_id
             JOIN raw_events re ON re.id = ne.raw_event_id
+            LEFT JOIN source_channels sc ON sc.id = re.source_channel_id
             WHERE ce.cluster_id = ANY(:ids)
-            GROUP BY ce.cluster_id
         """),
         {"ids": cluster_ids},
     )
-    src_map = {row[0]: row[1] for row in result.fetchall()}
+    src_map = _count_independent_by_owner(result.fetchall())
 
     updated = 0
     for c in clusters:

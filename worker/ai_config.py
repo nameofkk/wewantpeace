@@ -23,6 +23,8 @@ Gemini 무료 티어 (gemini-3.5-flash-lite, OpenAI 호환 레이어):
   대비 훨씬 안정적)으로 사실상 동일한 효과를 냄.
   정확한 RPM/TPM/RPD는 계정마다 달라 Google AI Studio 대시보드에서 확인 필요.
 """
+import contextlib
+import contextvars
 import logging
 import os
 import time
@@ -43,7 +45,10 @@ USE_GROQ = bool(GROQ_API_KEY)
 USE_GEMINI = bool(GEMINI_API_KEY)
 USE_OPENAI = bool(OPENAI_API_KEY)
 
-_active = [name for name, on in (("Groq", USE_GROQ), ("Gemini", USE_GEMINI), ("OpenAI", USE_OPENAI)) if on]
+# Claude(유료)는 무료 Groq/Gemini 가 막혔을 때만 쓰는 폴백. 키가 없으면 지금과 똑같이 동작한다.
+from worker.claude_client import USE_CLAUDE, CLAUDE_MODEL as _CLAUDE_MODEL, is_claude_blocked, claude_ready  # noqa: E402
+
+_active = [name for name, on in (("Groq", USE_GROQ), ("Gemini", USE_GEMINI), ("Claude", USE_CLAUDE), ("OpenAI", USE_OPENAI)) if on]
 if _active:
     logger.info("AI 클라이언트 우선순위: %s", " → ".join(_active))
 else:
@@ -250,17 +255,44 @@ def is_gemini_unavailable() -> bool:
 # 으로 모았다. get_current_provider()는 예외 처리에서 "방금 어느 제공자를 불렀는지"를
 # 문자열 추측(에러 메시지에 "groq" 포함 여부 등) 없이 정확히 알기 위해 노출한다.
 
-_PROVIDER_PRIORITY = ("groq", "gemini", "openai")
+_PROVIDER_PRIORITY = ("groq", "gemini", "claude", "openai")
+
+# ── 유료 Claude 만 쓰는 구간 ──────────────────────────────────────────────────
+# 약관에 "AI 학습에 쓰지 말 것"이 있는 출처(RFE/RL 등)의 글을 다룰 때 켠다(worker/ai_source_policy.py).
+# Gemini API 무료 등급 약관은 보낸 내용을 제품 개선·개발에 쓴다고 적고 있어서, 이 구간에서는
+# Groq·Gemini·OpenAI 를 고르지 않고 Claude 만 고른다. Claude 를 못 쓰면 None(AI 를 부르지 않음).
+# contextvars 라서 asyncio.to_thread 로 넘긴 작업에도 그대로 이어지고, 다른 기사 처리에는 새지 않는다.
+_PAID_ONLY: contextvars.ContextVar[bool] = contextvars.ContextVar("ai_paid_only", default=False)
+
+
+@contextlib.contextmanager
+def paid_ai_only(on: bool = True):
+    """with paid_ai_only(제한 출처인지): 안에서 제공자 선택이 Claude 만 돌려준다. 한 번 켜지면 안쪽에서 끌 수 없다."""
+    token = _PAID_ONLY.set(bool(on) or _PAID_ONLY.get())
+    try:
+        yield
+    finally:
+        _PAID_ONLY.reset(token)
+
+
+def paid_ai_only_active() -> bool:
+    return _PAID_ONLY.get()
+
+
+def _paid_only_provider():
+    return "claude" if claude_ready() else None
 
 _PROVIDER_CONFIGURED = {
     "groq": lambda: USE_GROQ,
     "gemini": lambda: USE_GEMINI,
+    "claude": lambda: USE_CLAUDE,
     "openai": lambda: USE_OPENAI,
 }
 
 _PROVIDER_BLOCKED = {
     "groq": is_groq_rate_limited,
     "gemini": lambda: is_gemini_rate_limited() or is_gemini_unavailable(),
+    "claude": is_claude_blocked,
     "openai": is_openai_unavailable,
 }
 
@@ -273,6 +305,7 @@ _PROVIDER_CLIENT_ARGS = {
 _PROVIDER_MODEL = {
     "groq": _GROQ_MODEL,
     "gemini": _GEMINI_MODEL,
+    "claude": _CLAUDE_MODEL,
     "openai": _OPENAI_MODEL,
 }
 
@@ -283,6 +316,8 @@ def get_current_provider():
     최상단(설정된 것 중)을 마지막 수단으로 한 번 더 시도한다 — 죽은 유료 API를
     두드리는 것보다 일시 차단된 무료 API를 재시도하는 게 낫다는 기존 원칙 유지.
     """
+    if paid_ai_only_active():
+        return _paid_only_provider()
     configured = [p for p in _PROVIDER_PRIORITY if _PROVIDER_CONFIGURED[p]()]
     if not configured:
         return None
@@ -298,7 +333,12 @@ def get_client(timeout: float = 30.0):
 
     provider = get_current_provider()
     if provider is None:
-        raise RuntimeError("AI API 키 미설정 — Groq, Gemini, OpenAI 모두 없음")
+        if paid_ai_only_active():
+            raise RuntimeError("유료 AI 전용 구간인데 Claude 를 쓸 수 없음")
+        raise RuntimeError("AI API 키 미설정 — Groq, Gemini, Claude, OpenAI 모두 없음")
+    if provider == "claude":
+        from worker.claude_client import ClaudeChatAdapter
+        return ClaudeChatAdapter(timeout=timeout)
     api_key, base_url = _PROVIDER_CLIENT_ARGS[provider]
     if base_url:
         return OpenAI(api_key=api_key, base_url=base_url, timeout=timeout)
@@ -328,8 +368,13 @@ def get_batch_provider():
     """묶음 분류용 제공자. Gemini 만 쓴다 — 무료 한도가 요청 '횟수'(하루 500)라 10건을 한 콜에
     묶으면 그대로 10배가 되지만, Groq 는 분당 8,000 토큰이라 10건 묶음(~9,000 토큰)이 한 콜에 안 들어간다
     (2026-11-09 실측: Gemini 가 1분 막힌 사이 Groq 로 넘긴 묶음은 전부 429)."""
+    if paid_ai_only_active():
+        return _paid_only_provider()
     if USE_GEMINI and not (is_gemini_rate_limited() or is_gemini_unavailable()):
         return "gemini"
+    # 무료 Gemini 가 막혔을 때만 Claude 로 넘긴다 (Claude 는 분당 토큰 한도가 넉넉해 큰 묶음도 된다)
+    if claude_ready():
+        return "claude"
     return None
 
 
@@ -346,6 +391,12 @@ def gemini_rate_block_remaining() -> float:
 
 
 def get_client_for(provider: str, timeout: float = 30.0):
+    if paid_ai_only_active() and provider != "claude":
+        # 호출부가 제공자를 직접 골라 넘겨도 제한 구간에서는 무료 제공자로 보내지 않는다
+        raise RuntimeError(f"유료 AI 전용 구간에서 {provider} 호출 차단")
+    if provider == "claude":
+        from worker.claude_client import ClaudeChatAdapter
+        return ClaudeChatAdapter(timeout=timeout)
     from openai import OpenAI
     api_key, base_url = _PROVIDER_CLIENT_ARGS[provider]
     if base_url:
@@ -359,8 +410,10 @@ def get_model_for(provider: str) -> str:
 
 def get_single_provider():
     """기사 1건짜리 분류용 제공자. Gemini 는 하루 500회라 묶음 분류(get_batch_provider) 몫으로 남기고
-    Groq·OpenAI 만 쓴다. 둘 다 막혀 있으면 None — 호출하지 않고 바로 키워드 폴백."""
-    for p in ("groq", "openai"):
+    Groq → Claude → OpenAI 순. 모두 막혀 있으면 None — 호출하지 않고 바로 키워드 폴백."""
+    if paid_ai_only_active():
+        return _paid_only_provider()
+    for p in ("groq", "claude", "openai"):
         if _PROVIDER_CONFIGURED[p]() and not _PROVIDER_BLOCKED[p]():
             return p
     return None

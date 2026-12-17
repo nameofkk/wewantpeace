@@ -8,13 +8,15 @@ GPT-4o-mini로 정규화 (제목+본문이 비구조화 텍스트이므로).
 API 규칙 (https://apidoc.reliefweb.int/, 2025-11-01 시행):
 - v1 은 폐지(410). v2 만 쓴다.
 - 모든 요청에 "미리 승인받은" appname 이 필요하다. 승인 안 된 이름은 403.
-  승인받은 이름을 RELIEFWEB_APPNAME 환경변수로 넣는다. 없으면 요청하지 않고 건너뛴다
-  (승인 안 된 이름으로 계속 두드리지 않도록).
+- 우리 이름은 "wewantpeace" 로 정했다 (2026-12-12). RELIEFWEB_APPNAME 환경변수가 있으면 그 값이 우선,
+  "off" 면 수집하지 않는다.
+- 403 을 받으면 6시간 동안 다시 부르지 않는다. 승인이 나면 배포 없이 그다음 회차부터 저절로 받아진다.
 """
 import asyncio
 import hashlib
 import logging
 import os
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
@@ -28,6 +30,13 @@ from backend.app.models.raw_event import RawEvent
 logger = logging.getLogger(__name__)
 
 RELIEFWEB_APPNAME_ENV = "RELIEFWEB_APPNAME"
+DEFAULT_APPNAME = "wewantpeace"
+DENIED_BACKOFF_S = 6 * 3600
+_denied_until = 0.0  # 403 을 받은 뒤 다시 부르지 않을 때까지 (time.monotonic 기준)
+
+
+def _appname() -> str:
+    return os.environ.get(RELIEFWEB_APPNAME_ENV, "").strip() or DEFAULT_APPNAME
 
 
 def _v2_endpoint(api_endpoint: str) -> str:
@@ -71,15 +80,19 @@ class ReliefWebCollector:
             result.errors.append("api_endpoint 없음")
             return result
 
-        appname = os.environ.get(RELIEFWEB_APPNAME_ENV, "").strip()
-        if not appname:
-            # 승인받은 appname 이 없으면 요청 자체를 하지 않는다 (승인 안 된 이름은 매번 403)
-            result.errors.append(f"{RELIEFWEB_APPNAME_ENV} 미설정 — ReliefWeb 에서 승인받은 appname 이 필요함")
+        global _denied_until
+        appname = _appname()
+        if appname.lower() == "off":
+            result.errors.append(f"{RELIEFWEB_APPNAME_ENV}=off — ReliefWeb 수집 꺼 둠")
+            return result
+        if time.monotonic() < _denied_until:
+            # 승인 안 된 이름으로 30분마다 두드리지 않는다
+            result.errors.append("appname 미승인(403) — 6시간 뒤 다시 시도")
             return result
 
         api_params = source.api_params or {}
         params = {**api_params}
-        params["appname"] = appname  # DB 에 남은 예전 이름(wewantpeace)보다 승인받은 이름이 우선
+        params["appname"] = appname  # DB 에 남은 값보다 환경변수·기본 이름이 우선
         ep = _v2_endpoint(api_endpoint)
 
         try:
@@ -91,6 +104,8 @@ class ReliefWebCollector:
             result.errors.append(f"API 오류: {e}")
             return result
         if status != 200:
+            if status == 403:
+                _denied_until = time.monotonic() + DENIED_BACKOFF_S
             hint = " (appname 승인 여부 확인)" if status == 403 else ""
             result.errors.append(f"HTTP {status}{hint}")
             return result

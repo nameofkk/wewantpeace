@@ -4,26 +4,33 @@
     "slug": "wewantpeace",
     "version": "3.1.0",
     "orientation": "portrait",
+    "scheme": "wewantpeace",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/icon.png",
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1A1A2E"
+      "backgroundColor": "#04070C"
     },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.wewantpeace.app",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification"]
+        "UIBackgroundModes": ["remote-notification"],
+        "NSSupportsLiveActivities": true
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": ["group.com.wewantpeace.app"],
+        "aps-environment": "development"
       }
     },
     "android": {
       "package": "com.wewantpeace.app",
-      "versionCode": 16,
+      "versionCode": 17,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1A1A2E"
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#11151B"
       },
       "googleServicesFile": "./google-services.json",
       "permissions": ["POST_NOTIFICATIONS"]
@@ -33,6 +40,7 @@
       "@react-native-firebase/messaging",
       "react-native-iap",
       "expo-splash-screen",
+      "@bacons/apple-targets",
       [
         "expo-build-properties",
         {

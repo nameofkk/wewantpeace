@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 지구본 위젯. 지구 그림(핀 포함)은 코드가 그려서 wwp_globe_image 에 넣는다(GlobeBitmap.kt) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/wwp_globe_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/wwp_widget_bg"
+  android:padding="@dimen/wwp_widget_pad">
+
+  <ImageView
+    android:id="@+id/wwp_globe_image"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:contentDescription="@string/wwp_widget_globe_name"
+    android:scaleType="fitCenter" />
+
+  <TextView
+    android:id="@+id/wwp_globe_updated"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|start"
+    android:fontFamily="monospace"
+    android:textColor="@color/wwp_widget_dim"
+    android:textSize="@dimen/wwp_widget_text_meta" />
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:orientation="vertical">
+
+    <TextView
+      android:id="@+id/wwp_globe_headline"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:ellipsize="end"
+      android:fontFamily="serif"
+      android:maxLines="2"
+      android:shadowColor="#CC000000"
+      android:shadowRadius="6"
+      android:textColor="@color/wwp_widget_ink"
+      android:textSize="@dimen/wwp_widget_text_title"
+      android:visibility="gone" />
+
+    <TextView
+      android:id="@+id/wwp_globe_meta"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:ellipsize="end"
+      android:maxLines="1"
+      android:shadowColor="#CC000000"
+      android:shadowRadius="6"
+      android:textColor="@color/wwp_widget_dim"
+      android:textSize="@dimen/wwp_widget_text_meta" />
+  </LinearLayout>
+</FrameLayout>

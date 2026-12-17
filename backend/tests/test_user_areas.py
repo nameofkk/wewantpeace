@@ -160,7 +160,11 @@ async def test_free_area_limit_enforced(client_with_user):
 
     assert r3.status_code == 403
     error = r3.json()
-    assert error["detail"]["code"] == "FREE_AREA_LIMIT"
+    # 요금제 개편(2026-12-14): 한도 응답은 LIMIT_REACHED + 다음 요금제. 옛 이름은 legacy_code 로 남김.
+    assert error["detail"]["code"] == "LIMIT_REACHED"
+    assert error["detail"]["what"] == "places" and error["detail"]["limit"] == 2
+    assert error["detail"]["next_plan"] == "pro"
+    assert error["detail"]["legacy_code"] == "FREE_AREA_LIMIT"
 
 
 @pytest.mark.asyncio

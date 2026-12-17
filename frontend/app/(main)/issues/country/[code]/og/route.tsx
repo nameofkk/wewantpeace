@@ -1,64 +1,47 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
-import {
-  API_BASE, CoverCard, OG_SIZE, cleanHeadline, countryName, isTemplateTitle, loadPhoto, ogFonts,
-  photoCandidates, fallbackPhoto,
-} from "@/lib/server/og-card";
+import { API_BASE, COUNTRY_CENTER, OG_SIZE, ShareCard, countryName, earthBackdrop, ogFonts } from "@/lib/server/og-card";
 
 export const runtime = "nodejs";
 
-// 나라 페이지 링크 미리보기 — 항상 영어 (2026-09-30 리디자인).
-// 예전 카드는 긴장도 숫자(대부분 99~100에 붙어 있었다)와 7일 선 그래프, 템플릿 제목 두 줄이었다.
-// 이제 "이 나라에서 지금 가장 큰 이슈" 헤드라인 + 기사 사진 + 활성 이슈 수.
+// 나라 페이지 링크 미리보기 — 항상 영어 (2026-12-14 개편 디자인, lib/server/og-card.tsx 참고).
+// 그 나라의 위성 사진 + 나라 이름 + 순위와 30일 변화 (/tension/rank/{cc}, PR #21). 0~100 점수는 넣지 않는다.
+// 순위 API 가 아직 없거나 순위 밖이면 최근 48시간 이야기 수를 쓴다.
 export async function GET(_req: NextRequest, { params }: { params: { code: string } }) {
   const fonts = await ogFonts();
   const cc = (params.code || "").toUpperCase();
   const country = countryName(cc);
 
-  type Cluster = { id: string; title: string; image_url?: string | null };
-  let clusters: Cluster[] = [];
-  try {
-    const res = await fetch(`${API_BASE}/issues?country_code=${cc}&limit=30&sort_by=kscore`, {
-      next: { revalidate: 900 },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (res.ok) clusters = await res.json();
-  } catch (e) {
-    console.error("[OG] country fetch error:", e instanceof Error ? e.message : e);
-  }
-
-  const top = clusters.find((c) => !isTemplateTitle(c.title));
-  let photo: { src: string; credit: string } | null = null;
-  if (top) {
+  type Rank = { rank: number; rank_change?: number | null };
+  const get = async <T,>(path: string): Promise<T | null> => {
     try {
-      const res = await fetch(`${API_BASE}/issues/${top.id}`, {
-        next: { revalidate: 900 },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (res.ok) {
-        const detail = await res.json();
-        photo = await loadPhoto(photoCandidates(detail.events || [], top.image_url, top.title));
-      }
+      const res = await fetch(`${API_BASE}${path}`, { next: { revalidate: 900 }, signal: AbortSignal.timeout(8000) });
+      return res.ok ? ((await res.json()) as T) : null;
     } catch {
-      /* 사진 없이 */
+      return null;
     }
+  };
+  const [rank, board, clusters] = await Promise.all([
+    get<Rank>(`/tension/rank/${cc}`),
+    get<{ total: number }>(`/tension/rank?limit=1`),
+    get<{ lat?: number | null; lon?: number | null }[]>(`/issues?country_code=${cc}&limit=30`),
+  ]);
+
+  let footer = "";
+  if (rank && board?.total) {
+    const ch = rank.rank_change ?? 0;
+    footer = `Rank ${rank.rank} of ${board.total}, ${ch > 0 ? `up ${ch} in 30 days` : ch < 0 ? `down ${-ch} in 30 days` : "no change in 30 days"}`;
+  } else if (clusters && clusters.length) {
+    footer = clusters.length >= 30 ? "30+ stories in the last 48 hours" : `${clusters.length} ${clusters.length === 1 ? "story" : "stories"} in the last 48 hours`;
+  } else {
+    footer = "Not ranked yet";
   }
 
-  const headline = top ? cleanHeadline(top.title, 90) : `${country}: what is happening and why it matters`;
-  const n = clusters.length;
+  const first = clusters?.find((c) => typeof c.lat === "number" && typeof c.lon === "number");
+  const [lat, lon] = COUNTRY_CENTER[cc] || (first ? [first.lat as number, first.lon as number] : [20, 0]);
 
   return new ImageResponse(
-    <CoverCard
-      headline={headline}
-      highlight={headline.toLowerCase().includes(country.toLowerCase()) ? country : undefined}
-      dek={`Follow ${country} with a free weekly brief`}
-      chips={[
-        { text: `${country} · last 48 hours`, kind: "cc" },
-        // 목록을 30개까지만 받으므로 30 이면 상한이지 실제 개수가 아니다
-        { text: n >= 30 ? "30+ active issues" : n > 0 ? `${n} active issue${n === 1 ? "" : "s"}` : "", kind: "src" },
-      ]}
-      photo={photo ?? (await fallbackPhoto())}
-    />,
+    <ShareCard backdrop={await earthBackdrop(lat, lon)} place="Country file" headline={country || cc} country footer={footer} />,
     {
       ...OG_SIZE,
       fonts,

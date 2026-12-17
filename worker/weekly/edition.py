@@ -21,6 +21,9 @@ data 모양 (weekly_editions.data):
   intro      : {en{subject, preheader, intro, lines[3]}, ko{...}}
   images     : {hero_en, hero_ko, map} (render.py 가 채움)
   ai         : {calls, story_ok, intro_ok}
+  ranks      : {cc: {rank, rank_30d_ago, rank_change, direction}} 긴장도 순위 (PR #21, 점수 숫자 없음) — "내가 고른 나라" 칸
+  moves      : {worse[], ease[]} 30일 동안 크게 움직인 나라 3곳씩 (worker/daily/extras.biggest_moves)
+  corrections: {en[], ko[]} 이번 주 정정 기록 (PR #22 /corrections 와 같은 모양)
 """
 from __future__ import annotations
 
@@ -560,6 +563,12 @@ async def build_edition(db: AsyncSession, now: datetime | None = None, *, use_ai
     else:
         slop = {}
 
+    # 이번 주 악화·완화(순위)와 정정 기록 — 다른 PR 의 API 코드를 다시 쓴다. 없으면 빈 값 (worker/daily/extras.py)
+    from worker.daily import extras as X
+    ranks = await X.rank_table(db, now)
+    week_ago = now - timedelta(days=7)
+    corrections = {lang: await X.corrections_since(db, week_ago, lang) for lang in ("en", "ko")}
+
     status_reason = None
     if story_ok < MIN_AI_STORIES:
         status_reason = f"ai_stories<{MIN_AI_STORIES} ({story_ok})"
@@ -581,6 +590,9 @@ async def build_edition(db: AsyncSession, now: datetime | None = None, *, use_ai
         "ai": {"calls": calls + (1 if intro_ok or (use_ai and story_ok) else 0), "story_ok": story_ok, "intro_ok": intro_ok},
         "polish": polish,
         "slop": slop,
+        "ranks": ranks,
+        "moves": X.biggest_moves(ranks),
+        "corrections": corrections,
     }
 
 

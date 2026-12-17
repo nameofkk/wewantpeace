@@ -926,9 +926,9 @@ export function useWeeklyPdf(enabled = true) {
 export interface SignalSummary {
   firms_hotspot: number;
   ioda_outage: number;
-  cf_anomaly: number;
-  gps_jam: number;
   total: number;
+  /** 지금 켜진 시그널 유형 (이용 허락이 없는 레이어는 빠짐) */
+  available?: string[];
   affected_countries: number;
   last_updated: string | null;
 }
@@ -966,17 +966,6 @@ export function useOutageSignals(enabled: boolean) {
   return useQuery({
     queryKey: ["signals", "outage"],
     queryFn: () => apiFetch<SignalGeoJSON>("/signals/outage"),
-    enabled,
-    staleTime: 5 * 60 * 1000,
-    refetchInterval: 5 * 60 * 1000,
-    retry: false,
-  });
-}
-
-export function useGpsJamSignals(enabled: boolean) {
-  return useQuery({
-    queryKey: ["signals", "gps-jam"],
-    queryFn: () => apiFetch<SignalGeoJSON>("/signals/gps-jam"),
     enabled,
     staleTime: 5 * 60 * 1000,
     refetchInterval: 5 * 60 * 1000,

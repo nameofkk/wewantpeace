@@ -28,7 +28,7 @@ const S = {
     ko: "나라마다 최근 7일 긴장도 평균으로 줄을 세웁니다. 평균이 같으면 같은 7일 동안 묶인 사건의 무게로 가릅니다. 옆의 선은 지난 30일 동안의 순위이고, 숫자는 30일 전보다 몇 계단 올라갔는지(+) 내려갔는지(-)입니다. 점수 숫자는 보여 주지 않습니다.",
     en: "Countries are ranked by their 7-day average. Ties are broken by the weight of the stories grouped in those 7 days. The line beside each shows its rank over the last 30 days, and the number is how many places it moved since then: + means up, toward more tension. We do not show the score itself.",
   },
-  card_rank: { ko: "긴장도 순위 {r}위 / {t}개국", en: "Tension rank {r} of {t}" },
+  card_rank: { ko: "확인 보도 순위 {r}위 / {t}개국", en: "Verified reporting rank {r} of {t}" },
   card_rank_up: { ko: "30일 전보다 {n}계단 위", en: "up {n} in 30 days" },
   card_rank_down: { ko: "30일 전보다 {n}계단 아래", en: "down {n} in 30 days" },
   card_rank_same: { ko: "30일 전과 같음", en: "same as 30 days ago" },
@@ -64,6 +64,11 @@ const S = {
   fix_title: { ko: "제목", en: "headline" },
   fix_topic: { ko: "주제", en: "topic" },
   fix_severity: { ko: "심각도", en: "severity" },
+  fix_place: { ko: "장소", en: "place" },
+  fix_count: { ko: "매체 수", en: "outlet count" },
+  // 확인 상태가 바뀐 정정 (자동으로 풀린 것도 남긴다: 방법 화면 "몰래 바꾸지 않는다")
+  fix_unv_line: { ko: "{place}: {title}. 확인 중으로 되돌렸습니다.", en: "{place}: {title}. Moved back to unconfirmed." },
+  fix_ver_line: { ko: "{place}: {title}. 검토 후 확인됨으로 바꿨습니다.", en: "{place}: {title}. Marked verified after review." },
   fix_all: { ko: "전체 기록 보기", en: "See the full log" },
   fix_all_h: { ko: "정정 기록", en: "Corrections log" },
   fix_all_p: {
@@ -74,7 +79,7 @@ const S = {
   fix_open: { ko: "소식 열기", en: "Open the story" },
 
   // ── #29 매일판 ──
-  daily_on: { ko: "매일판을 켰습니다. 매일 아침 메일로 보냅니다.", en: "Daily edition on. It arrives by email every morning." },
+  daily_on: { ko: "매일판을 켰습니다. 매일 아침 7시(내 시간)에 메일로 보냅니다.", en: "Daily edition on. It arrives by email at 7 a.m. your time." },
   daily_off: { ko: "매일판을 껐습니다.", en: "Daily edition off." },
   daily_pro: { ko: "매일판은 Pro부터 받을 수 있습니다.", en: "Daily email editions are part of Pro." },
   daily_noemail: { ko: "이 계정에는 메일 주소가 없어 매일판을 보낼 수 없습니다.", en: "This account has no email address, so we cannot send the daily edition." },

@@ -28,7 +28,7 @@
 | D14-4 | 적용(화면 쪽) | 타임머신 7·30·90일을 누르면 `WWP_API.history(d)`를 부름. 실패 코드가 `limit` 이거나, 로그인한 상태에서 `auth`(지금 bridge 는 403 PLAN_REQUIRED 를 auth 로 바꿈)면 요금제 안내. 받은 값은 `wwp-history` 이벤트(detail: {days, data})로 내보내고, 안내 문장의 "older stories" 수·나라 이름은 받은 값으로 셈 |
 | D14-5 | 적용 | 출처 이름 옆 작은 글자 "Excerpt only", "Translated from Russian"(`o.x`, `o.tl`). 이슈 카드·리스트 펼침·신문 "Who reported it" 세 곳 |
 | D14-6 | 해당 없음 | 프로젝트 스레드 brief.ts 가 이미 `level`로 단계를 정함 |
-| D14-7 | 적용 | "Every morning at 07:00 your time", 켤 때 "It arrives at 07:00 your time." `D.daily.timezone_known === false` 면 "11:00 UTC" |
+| D14-7 | 적용 | "Mornings at 07:00 your time", 켤 때 "It arrives at 07:00 your time." `D.daily.timezone_known === false` 면 "11:00 UTC" |
 | D14-8 | 확인 | 화면에 "tension" 낱말 없음(계산법 소개 문장의 의도적 설명만) |
 | D14-9 | 적용 | 알림 미리보기 두 곳: 확인 전이면 제목이 "Unconfirmed · {나라}" |
 
@@ -62,7 +62,7 @@
 - Monday mornings: what got worse or eased, and your countries. Free
 - Weekly brief on. It arrives on Monday mornings, in your language.
 - Monday mornings, in your language
-- Every morning at 07:00 your time. Pro / Daily edition on. It arrives at 07:00 your time. / 11:00 UTC
+- Mornings at 07:00 your time. Pro / Daily edition on. It arrives at 07:00 your time. / 11:00 UTC
 - Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.
 - News feeds from outlets around the world, read in full passes through the day / About {feeds} news feeds, read in a full pass about every {n} minutes
 - , plus Telegram channels, the GDELT Project, UCDP (cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS.

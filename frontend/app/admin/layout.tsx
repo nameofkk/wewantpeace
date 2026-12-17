@@ -69,6 +69,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     labelKey: "admin_group_ops",
     items: [
+      { href: "/admin/business", icon: Handshake, labelKey: "admin_business" },
       { href: "/admin/partners", icon: Handshake, labelKey: "admin_partners" },
       { href: "/admin/links", icon: Link2, labelKey: "admin_links" },
       { href: "/admin/weekly", icon: Newspaper, labelKey: "admin_newsletter" },

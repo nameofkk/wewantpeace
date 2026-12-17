@@ -262,6 +262,7 @@ function dailyEdition(lang: Lang): Refresh {
     if (r.ok) {
       state = r.data;
       paint();
+      if (window.WWP) window.WWP.daily = r.data.enabled ? r.data : null; // 시안이 보는 받는 시각도 맞춘다
       if (want && !r.data.eligible) toast(tr(lang, "daily_paused"), { ic: "info" });
       else toast(tr(lang, want ? "daily_on" : "daily_off"), { ic: want ? "ok" : "info" });
       return;
@@ -475,9 +476,12 @@ function widgetPreview(d: V2Data, lang: Lang): Refresh {
 function supporters(lang: Lang) {
   const acct = $("#ovPlans .acct");
   if (!acct) return;
-  // 서버에 후원 기능이 있을 때만 줄을 보인다
-  api.getSupporters().then((probe) => {
+  // 서버에 후원 기능이 있을 때만 줄을 보인다.
+  // Pro+ 는 2026-12-14 판매 중단: 지금 Pro+ 인 후원자에게만 보인다 (그 밖의 사람에게는 살 수 없는 요금제 안내라서 숨김)
+  api.getSupporters().then(async (probe) => {
     if (!probe) return;
+    const me = (await signedIn()) ? await api.getSupporterMe() : null;
+    if (!me || !me.ok || !(me.data.eligible || me.data.perks_unlocked)) return;
     const row = document.createElement("div");
     row.className = "acct";
     row.innerHTML = `<span>${esc(tr(lang, "perks_h"))}</span><button class="btn sm" data-tm-wall>${esc(tr(lang, "sup_see"))}</button><button class="btn sm" data-tm-notes>${esc(
