@@ -11,7 +11,7 @@ WWPL10N.add("ja", {
   "(Pro)": "（Pro）",
   "(sample)": "（見本）",
   ", a link to set a new password is on its way. It can take a minute; look in spam too.": "|で登録されたアカウントがあれば、新しいパスワードを設定するリンクを送りました。1分ほどかかることがあります。迷惑メールフォルダも確認してください。",
-  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": "|です。いずれもCC0またはCC BYで、こちらで切り詰めて音量をそろえました。キャビンの空気とやわらかな音は録音ではなく、ブラウザで生成しています。謝辞：",
+  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": "|です。いずれもCC0またはCC BYで、長さと音量はこちらで整えました。キャビンの空気とやわらかな音は録音ではなく、ブラウザで生成しています。謝辞：",
   ", and": "|、そして",
   ", each a country or a city with a radius": "|か所（国、または半径を決めた都市）",
   ", latest": "|、最新",
@@ -93,12 +93,12 @@ WWPL10N.add("ja", {
   "A news globe that only shows changes three outlets agree on": "メディア3社の報道が一致した変化だけを表示するニュース地球儀",
   "A pin appears when three outlets agree": "メディア3社の報道が一致するとピンが立ちます",
   "a policy step, no one hurt": "政策上の措置、負傷者なし",
-  "A quiet week: nothing new passed our three-outlet check.": "静かな一週間でした。3社確認を通過した新しいニュースはありません。",
+  "Nothing new passed our three-outlet check this week.": "今週は、3社の確認を通った新しいニュースはありません。",
   "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "フォローしている場所の報道を、3社目の独立した報道機関が確認するまで数えます。終わってから最大4時間表示されます。",
   "A secure page from our payment provider opens here.": "ここに決済代行会社の安全な支払い画面が開きます。",
   "A service level agreement": "サービスレベル契約（SLA）",
   "A service level agreement (SLA)": "サービス品質保証（SLA）",
-  "A small window for Windows and macOS that stays above your other windows.": "WindowsとmacOSで、ほかのウィンドウの上に表示される小さなウィンドウ。",
+  "A small window for Windows and macOS that stays above your other windows.": "WindowsとmacOS用の、常に最前面に表示される小さなウィンドウ。",
   "a year": "|/年",
   "A yearly composite.": "1年分の合成画像です。",
   "About the same as last week": "先週とほぼ同じ",
@@ -109,7 +109,7 @@ WWPL10N.add("ja", {
   "Accept": "同意する",
   "Access": "アクセス",
   "Account": "アカウント",
-  "Account created. Follow a place from any card to get alerts.": "アカウントを作成しました。どのカードからでも場所をフォローすると通知が届きます。",
+  "Account created. Follow a place from any card to get alerts.": "アカウントを作成しました。カードから場所をフォローすると、通知が届きます。",
   "Account deleted": "アカウント削除済み",
   "Account deletion request (WeWantPeace)": "Account deletion request (WeWantPeace)",
   "Account settings": "アカウント設定",
@@ -142,7 +142,7 @@ WWPL10N.add("ja", {
   "Alerts come through the app or the browser. You can change all of this on the console.": "通知はアプリまたはブラウザに届きます。すべてコンソールで変更できます。",
   "Alerts come when a place you follow has a verified change.": "フォローしている場所で確認された変化があると、通知が届きます。",
   "Alerts for places": "場所ごとの通知",
-  "Alerts now arrive as they happen.": "通知は今後、起きたときにすぐ届きます。",
+  "Alerts now arrive as they happen.": "今後は通知がリアルタイムで届きます。",
   "Alerts now come as one summary at 08:00 your time. Critical events still arrive right away.": "通知は今後、現地時間08:00に1通のまとめで届きます。重大レベルの出来事はこれまでどおりすぐに届きます。",
   "Alerts now come as one summary on Mondays at 08:00 your time. Critical events still arrive right away.": "通知は今後、毎週月曜の現地時間08:00に1通のまとめで届きます。重大レベルの出来事はこれまでどおりすぐに届きます。",
   "Alerts off": "通知オフ",
@@ -185,7 +185,7 @@ WWPL10N.add("ja", {
   "Archived versions": "過去の版",
   "Are you seeing the news from Kyiv?": "キーウのニュース見た？",
   "Area around the city": "都市の周辺範囲",
-  "Areas mapped": "作成範囲",
+  "Areas mapped": "対象地域",
   "Armed clash": "武力衝突",
   "armed clash": "武力衝突",
   "Armed clashes": "武力衝突",
@@ -231,7 +231,7 @@ WWPL10N.add("ja", {
   "Board": "掲示板",
   "Bombing": "爆撃",
   "Both plans include": "両プラン共通",
-  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "どちらも最初はオンです。音は最初にタップするかキーを押したときから鳴り、選んだ設定はこの端末に記憶します。",
+  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "どちらも初期設定はオンです。音は最初のタップかキー操作のあとから鳴ります。設定はこの端末に保存されます。",
   "Brief card": "ブリーフィングカード",
   "Browser": "ブラウザ",
   "Business": "Business",
@@ -284,7 +284,7 @@ WWPL10N.add("ja", {
   "Check again": "もう一度確認",
   "Check in": "安否を送る",
   "Check the details and try again.": "内容を確認して、もう一度お試しください。",
-  "Check the link. It should start with https://": "リンクを確認してください。https:// で始まる必要があります。",
+  "Check the link. It should start with https://": "https:// で始まるリンクを入力してください。",
   "Check your connection, then try again.": "接続を確認してから、もう一度お試しください。",
   "Check your email": "メールを確認してください",
   "Check your inbox": "受信トレイを確認してください",
@@ -330,7 +330,6 @@ WWPL10N.add("ja", {
   "CONFLICT": "紛争",
   "Conflict layer": "紛争レイヤー",
   "Conflict record": "紛争の記録",
-  "Conflict replay": "紛争の再生",
   "Consent records": "同意の記録",
   "Console": "コンソール",
   "Construction": "建設",
@@ -364,7 +363,7 @@ WWPL10N.add("ja", {
   "Couldn't load the latest version. Showing what we had at": "最新の内容を読み込めませんでした。次の時刻の内容です：",
   "Couldn't load the weekly report": "週間レポートを読み込めませんでした",
   "Couldn't load this link": "このリンクを読み込めませんでした",
-  "Couldn't send. Nothing was lost; try again, or write to": "送信できませんでした。内容は消えていません。もう一度試すか、こちらにメールしてください：",
+  "Couldn't send. Nothing was lost; try again, or write to": "送信できませんでした。入力内容は残っています。もう一度試すか、こちらにメールしてください：",
   "Couldn’t get the PDF just now. Try again in a minute.": "PDFを取得できませんでした。少し待ってからお試しください。",
   "Couldn’t load this just now.": "ただいま読み込めません。",
   "Couldn’t save just now. Try again in a minute.": "保存できませんでした。少し待ってからお試しください。",
@@ -420,10 +419,10 @@ WWPL10N.add("ja", {
   "days in the time machine": "|日分のタイムマシン",
   "days,": "|日分、1回",
   "Dear reader,": "読者のみなさまへ",
-  "Death tolls come only from UCDP records, weeks after an event": "死者数は、事件の数週間後にUCDPの記録からのみ取得します",
+  "Death tolls come only from UCDP records, weeks after an event": "死者数はUCDPの記録だけを使い、発生の数週間後に表示します",
   "Deaths": "死者",
-  "Deaths appear only from UCDP records, weeks later.": "死者数は数週間後にUCDPの記録からのみ表示されます。",
-  "Deaths come only from UCDP records.": "死者数はUCDPの記録からのみ取っています。",
+  "Deaths appear only from UCDP records, weeks later.": "死者数はUCDPの記録だけを使い、数週間後に表示します。",
+  "Deaths come only from UCDP records.": "死者数はUCDPの記録だけを使っています。",
   "Deaths confirmed": "死亡確認",
   "deaths confirmed by the mayor": "市長が死亡を確認",
   "Dec": "12月",
@@ -476,16 +475,16 @@ WWPL10N.add("ja", {
   "Drone strike on Odesa port": "オデーサ港へのドローン攻撃",
   "drone strike on the port, 4 outlets": "港へのドローン攻撃、メディア4社",
   "Dynamic Island": "ダイナミックアイランド",
-  "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "琥珀色のドーム1つが、紛争リスクについてEASAが航空会社に出した警告1件です。ドームは国境ではなく、公報が示す地点に置かれます。",
+  "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "琥珀色のドームは、EASAが航空会社に出した紛争リスクの警告です。国境ではなく、公報が示す地点に置いています。",
   "Each dot is a story, at the hour of its latest report": "点1つがニュース1件で、最新の報道時刻に置かれます",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "出来事は種類ごとに描きます。嵐は雲の渦、攻撃は閃光、ミサイルはその軌道、封鎖は海上の線です。これらの形は報じられた場所に置いた記号で、衛星写真ではありません。",
   "Each friend who joins counts toward a free month of Pro.": "参加した友だち1人ごとに、Pro無料1か月に近づきます。",
   "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "レイヤーはそれぞれ、データを公開している機関から取得します。紛争レイヤーは直近24時間の攻撃を描き、確認済みと推定を分けて表示します。タイムマシンは7日前まで、有料プランでは30日と90日前まで戻れます。",
   "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "それぞれ別の編集部です。複数の報道機関が載せた通信社の記事は1回と数えます。",
   "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "報じたメディアごとに、報道時刻と記事リンクがあります。場所や件数を直したときは、その記録を公開します。",
-  "Each size shows one thing, so it reads at a glance.": "サイズごとに1つのことだけを表示するので、ひと目でわかります。",
+  "Each size shows one thing.": "サイズごとに1つの情報だけを表示します。",
   "Each story opens on this tablet. Its sources and headlines are listed there.": "記事はこのタブレットで開き、出典と見出しがそこに並びます。",
-  "Earlier versions open from the revision list.": "過去の版は版の一覧から開けます。",
+  "Earlier versions open from the revision list.": "過去の版は改訂履歴から開けます。",
   "Earthquake": "地震",
   "Easing": "緩和",
   "easing": "|件 緩和",
@@ -510,7 +509,7 @@ WWPL10N.add("ja", {
   "Enter an email address like name@example.com.": "name@example.com のようなメールアドレスを入力してください。",
   "Enter an email like name@example.com.": "name@example.com のようなメールアドレスを入力してください。",
   "Enter the cabin": "キャビンに入る",
-  "Enter the email address they read.": "相手が読んでいるメールアドレスを入力してください。",
+  "Enter the email address they read.": "相手がふだん使うメールアドレスを入力してください。",
   "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "ログインに使うメールアドレスを入力してください。新しいパスワードを設定するリンクを送ります。リンクは1時間有効です。",
   "Enter the year you were born, like 1990.": "生まれた年を1990のように入力してください。",
   "Enter your password once more to delete": "パスワードをもう一度入力すると削除されます。アカウント：",
@@ -522,7 +521,7 @@ WWPL10N.add("ja", {
   "Ethiopia": "エチオピア",
   "Europe": "ヨーロッパ",
   "Event": "発生",
-  "Events over time": "時間ごとの出来事",
+  "Events over time": "出来事の推移",
   "Every brief has a link to stop it.": "どのブリーフィングにも停止用のリンクがあります。",
   "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "記事の変更はすべて時刻とともにここに記録します。変わった行には余白に線が付きます。",
   "Every change to a story is listed with its time. The old wording stays in the file.": "記事の訂正はすべて時刻つきで載せます。前の文面もファイルに残します。",
@@ -535,7 +534,7 @@ WWPL10N.add("ja", {
   "Everything in Pro": "Proのすべて",
   "Exercise increased caution.": "一層の注意を払ってください。",
   "Exercise normal precautions.": "通常の注意を払ってください。",
-  "Expand": "広げる",
+  "Expand": "展開",
   "Expanded": "展開",
   "Facts are wrong": "事実が間違っている",
   "Family": "ファミリー",
@@ -550,7 +549,7 @@ WWPL10N.add("ja", {
   "Feedback": "フィードバック",
   "File": "ファイル",
   "Fill in a work email.": "仕事用のメールアドレスを入力してください。",
-  "Fill in what you need.": "必要なことを書いてください。",
+  "Fill in what you need.": "ご要望を入力してください。",
   "Filter": "絞り込み",
   "Finance": "金融",
   "Finish in your email app": "メールアプリで送信してください",
@@ -627,7 +626,7 @@ WWPL10N.add("ja", {
   "Headline machine translated by AI. Original:": "見出しはAIによる機械翻訳です。原文：|",
   "Headlines": "見出し",
   "headlines only": "見出しのみ",
-  "Headlines, outlet names and links. The full story is at the outlet.": "見出し、メディア名、リンク。記事の全文は各メディアにあります。",
+  "Headlines, outlet names and links. The full story is at the outlet.": "見出し、メディア名、リンク。全文は各メディアのサイトで読めます。",
   "HEALTH": "保健",
   "Health emergency": "保健上の緊急事態",
   "Heard anything about Colombia?": "コロンビアのこと何か聞いた？",
@@ -666,7 +665,7 @@ WWPL10N.add("ja", {
   "https://": "https://",
   "https://…/basic.ics": "https://…/basic.ics",
   "Humanitarian": "人道危機",
-  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "WeWantPeaceで世界の紛争を追っています。メディア3社の報道が一致した変化だけが情報源付きで載り、広告もありません。私のリンクから参加してください。",
+  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "WeWantPeaceで世界の紛争を追っています。メディア3社の報道が一致した変化だけが情報源付きで載り、広告もありません。招待リンクから参加できます。",
   "I need help": "助けが必要です",
   "I understand my account can't be brought back": "アカウントを元に戻せないことを理解しました",
   "I'm safe": "無事です",
@@ -693,7 +692,7 @@ WWPL10N.add("ja", {
   "Includes product news": "製品ニュースを含む",
   "Incoming": "届いた報道",
   "independent outlets": "|社の独立メディア",
-  "independent outlets reported this": "|社の独立した報道機関が報道",
+  "independent outlets reported this": "|社の独立した報道機関が報じた",
   "India": "インド",
   "Industries": "業界",
   "Industry impact": "業界への影響",
@@ -724,8 +723,8 @@ WWPL10N.add("ja", {
   "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "古いか、途中で切れている可能性があります。最新のメールのリンクを使うか、アカウントで週刊メールをオフにしてください。",
   "It may have moved when we redesigned, or the link was cut short.": "リニューアルで移動したか、リンクが途中で切れている可能性があります。",
   "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "直近7日間をこの用紙に印刷します。主なニュース、届いた報道の数、週刊メールの要約が載り、保存用のPDFも付きます。",
-  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "別の記事に統合されたか、確認のうえ削除されました。通知やメールのリンクはここに行き着きます。",
-  "Its outlets and corrections moved with it. Search the country to find the newer story.": "メディアと訂正履歴も一緒に移りました。国から新しい記事を探してください。",
+  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "別の記事に統合されたか、確認のうえ削除されました。通知やメールのリンクからはこのページが開きます。",
+  "Its outlets and corrections moved with it. Search the country to find the newer story.": "メディアと訂正履歴も一緒に移りました。国名で新しい記事を検索してください。",
   "Jan": "1月",
   "JAN": "1月",
   "January": "1月",
@@ -807,7 +806,7 @@ WWPL10N.add("ja", {
   "Live": "ライブ",
   "Live Activity": "ライブアクティビティ",
   "Live Activity. Press to collapse": "ライブアクティビティ。押すと閉じます",
-  "Live Activity. Press to expand": "ライブアクティビティ。押すと広がります",
+  "Live Activity. Press to expand": "ライブアクティビティ。押すと展開します",
   "Live now": "ライブ中",
   "Live now. Updated": "ライブ中。更新",
   "Live status": "ライブの状態",
@@ -901,7 +900,7 @@ WWPL10N.add("ja", {
   "more to be verified": "|社",
   "more to be verified.": "|社必要です。",
   "more, each with its own place.": "複数、それぞれ別の場所。",
-  "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "ピンの多くは国の中心に立ち、報道に都市名があればその都市に立ちます。軍事拠点の位置は約55kmの範囲にぼかし、最初の6時間は約110kmにぼかします。",
+  "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "ピンの多くは国の中心に、報道に都市名があればその都市に立ちます。軍の位置は約55km、最初の6時間は約110kmの範囲でぼかしています。",
   "Most serious": "最も深刻",
   "Most verified": "確認が多い順",
   "Most verified reporting": "最も確認の多い報道",
@@ -954,9 +953,9 @@ WWPL10N.add("ja", {
   "No conflict events to show right now.": "現在、表示できる交戦の記録はありません。",
   "No connection. Check it and try again.": "インターネットに接続されていません。確認して、もう一度お試しください。",
   "No contacts yet. Each one confirms by email before your check-ins reach them.": "まだ連絡先がありません。各連絡先がメールで確認すると、安否メッセージが届くようになります。",
-  "No corrections to this story. If we change anything, it shows here with the time.": "この記事に訂正はありません。何か直すと、時刻とともにここに表示されます。",
+  "No corrections to this story. If we change anything, it shows here with the time.": "この記事に訂正はありません。訂正した場合は、時刻とともにここに表示します。",
   "No earlier version to compare": "比較用の前の版はありません",
-  "No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.": "終わりのないフィードはありません。今日のブリーフィングを掲示板で読むか、今日の新聞をめくってください。読んだら閉じて、また明日来てください。",
+  "Read today's brief on the board or in today's paper. A new brief comes out every day.": "今日のブリーフィングは、掲示板か今日の新聞で読めます。ブリーフィングは毎日新しくなります。",
   "No industry view for this story yet.": "この記事の業界分析はまだありません。",
   "No major stories in these 7 days.": "この7日間に大きなニュースはありませんでした。",
   "No major stories this week.": "今週は大きな記事はありません。",
@@ -1039,7 +1038,7 @@ WWPL10N.add("ja", {
   "once": "1回",
   "once. It does not renew.": "|の1回払い。自動更新はありません。",
   "one for each place.": "場所ごとに1つ。",
-  "One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.": "下の人たちに、無事であること、または助けが必要なことを1通のメッセージで伝えます。書かれるのはここで選んだ場所で、スマホの位置情報は使いません。",
+  "One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.": "下の人たちに、無事か助けが必要かを1通のメッセージで伝えます。場所はここで選んだものを載せ、スマホの位置情報は使いません。",
   "One missed week does not reset the count.": "1週抜けても記録は途切れません。",
   "One payment, no renewals": "1回払い、自動更新なし",
   "One payment, no renewals.": "1回払い、自動更新なし。",
@@ -1105,11 +1104,11 @@ WWPL10N.add("ja", {
   "Password": "パスワード",
   "Past weekly emails": "過去の週刊メール",
   "Paste a full address that starts with https:// or webcal://": "https:// または webcal:// で始まる完全なアドレスを貼り付けてください",
-  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it is added to the story's sources and counts toward your contributor badge.": "この出来事を報じた別のメディアのリンクを貼り付けてください。同じ出来事を報じているか確認し、確かならこのニュースの情報源に加わり、貢献者バッジにも加算されます。",
+  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it is added to the story's sources and counts toward your contributor badge.": "この出来事を報じた別のメディアのリンクを貼り付けてください。同じ出来事を報じているか確認します。確かなら、このニュースの情報源に加え、貢献者バッジにも数えます。",
   "Path, 24 h": "経路、24時間",
   "Pause the replay": "再生を一時停止",
   "Pay for Pro now instead": "体験せずにProを今すぐ購入",
-  "Pay once, keep it.": "1回払いでずっと使えます。",
+  "One payment, no renewal.": "1回払い、自動更新なし。",
   "Pay with Google Play, in the app": "アプリのGoogle Playで支払う",
   "PAYMENT": "支払い",
   "Payment didn't go through. Nothing was charged.": "支払いが完了しませんでした。請求はされていません。",
@@ -1140,7 +1139,7 @@ WWPL10N.add("ja", {
   "Plan offers and product news": "プランのお得な情報と製品ニュース",
   "Planet Earth": "地球",
   "planned.": "予定。",
-  "planned. Tap the island to expand it.": "予定。アイランドをタップすると広がります。",
+  "planned. Tap the island to expand it.": "予定。アイランドをタップすると展開します。",
   "Plans": "プラン",
   "PLANS": "プラン",
   "Play again": "もう一度再生",
@@ -1152,7 +1151,7 @@ WWPL10N.add("ja", {
   "Post": "投稿",
   "Post on X": "Xに投稿",
   "Posted": "投稿日",
-  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "1〜5のキーか、これらのボタンで移動します。リストは今日のブリーフィングを、地球儀なしで読める新聞として開きます。",
+  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "1〜5のキーか、これらのボタンで移動します。「リスト」では、今日のブリーフィングを地球儀なしの新聞として読めます。",
   "Press and hold: the place, the headline, each outlet and when it reported.": "長押し：場所、見出し、各報道機関と報じた時刻。",
   "Preview": "プレビュー",
   "Preview the desktop widget": "デスクトップウィジェットをプレビュー",
@@ -1175,7 +1174,7 @@ WWPL10N.add("ja", {
   "Pro for life: one payment of": "Pro買い切り：1回払い",
   "Pro is on": "Proが有効になりました",
   "Pro is on for 7 days. No card needed.": "7日間Proになりました。カードは不要です。",
-  "Pro is on for 7 days. No card needed; after that you go back to Free.": "Proを7日間オンにしました。カードは不要で、その後は無料プランに戻ります。",
+  "Pro is on for 7 days. No card needed; after that you go back to Free.": "Proの7日間体験を開始しました。カード不要で、その後は無料プランに戻ります。",
   "Pro plan": "Proプラン",
   "Pro trial": "Pro体験",
   "Pro+": "Pro+",
@@ -1196,7 +1195,7 @@ WWPL10N.add("ja", {
   "Public log": "公開記録",
   "Purchases restored": "購入を復元しました",
   "Push at night": "夜間のプッシュ",
-  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "地球儀をデスクトップとロック画面に置くか、情報源の数がいつも付いたカードを共有しましょう。",
+  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "地球儀をデスクトップやロック画面に置いたり、情報源の数が必ず付いたカードを共有したりできます。",
   "Put the tablet down": "タブレットを置く",
   "QR code for the WeWantPeace Android app on Google Play": "Google PlayのWeWantPeace AndroidアプリのQRコード",
   "Quiet hours": "おやすみ時間",
@@ -1225,7 +1224,7 @@ WWPL10N.add("ja", {
   "RECEIVED": "受領",
   "recipients, a team notice to everyone at once": "|人まで。チームのお知らせは全員に一度に",
   "Reconsider travel.": "渡航を再検討してください。",
-  "Recorded events": "記録された事件",
+  "Recorded events": "出来事の記録",
   "Rectangle": "長方形",
   "Red and green": "赤と緑",
   "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "赤はその国の最近の通常範囲より報道が増えたこと、緑は減ったことを示します。報道量を表すもので、どちらが正しいかを示すものではありません。",
@@ -1270,7 +1269,7 @@ WWPL10N.add("ja", {
   "Same story listed twice": "記事が重複している",
   "Same story twice": "同じニュースが2回",
   "Sample events for review.": "確認用のサンプルです。",
-  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "確認用のサンプルです。死者数は数週間後にUCDPの記録からのみ表示されます。",
+  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "確認用のサンプルです。死者数はUCDPの記録だけを使い、数週間後に表示します。",
   "Sample: a yearly composite.": "サンプル：1年分の合成画像です。",
   "Sample: the prototype does not send anything.": "サンプルです。試作版は何も送信しません。",
   "Sanctions": "制裁",
@@ -1380,9 +1379,9 @@ WWPL10N.add("ja", {
   "Skip intro": "スキップ",
   "Skip tour": "案内をスキップ",
   "Slack and Teams": "SlackとTeams",
-  "Slack, Teams": "Slack, Teams",
+  "Slack, Teams": "Slack、Teams",
   "Small": "小",
-  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "実線は研究者が確認したUCDPの記録、点線は報道から推定した出来事です。位置は約55kmの範囲でぼかしています。死者数はUCDPの記録からのみ表示します。",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "実線は研究者が確認したUCDPの記録、点線は報道から推定した出来事です。位置は約55kmの範囲でぼかしています。死者数はUCDPの記録だけを使います。",
   "Something else": "その他",
   "Something on our side broke while drawing it. Your account and alerts aren't affected.": "表示中にこちら側で問題が起きました。アカウントと通知には影響ありません。",
   "Something went wrong on our side. Try again in a minute.": "こちらで問題が発生しました。1分後にもう一度お試しください。",
@@ -1443,8 +1442,8 @@ WWPL10N.add("ja", {
   "Sudanese army": "スーダン軍",
   "Summaries": "要約",
   "Summary": "概要",
-  "Sumy": "スームィ",
-  "Sumy oblast": "スームィ州",
+  "Sumy": "スムイ",
+  "Sumy oblast": "スムイ州",
   "Sun": "日",
   "Sunday": "日曜日",
   "Switch": "切り替え",
@@ -1464,8 +1463,8 @@ WWPL10N.add("ja", {
   "Telegram": "Telegram",
   "Telegram channels": "Telegramチャンネル",
   "Tell people you trust that you are safe": "信頼できる人に無事を知らせる",
-  "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "記事の国が違う、または事実が間違っている場合はお知らせください。1件ずつ人が確認します。",
-  "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "場所、トピック、事実が間違っていればお知らせください。ほかの報道機関の記事のリンクも追加できます。1件ずつ人が確認します。",
+  "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "記事の国が違う、または事実が間違っている場合はお知らせください。1件ずつ担当者が確認します。",
+  "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "場所、トピック、事実が間違っていればお知らせください。ほかの報道機関の記事のリンクも追加できます。1件ずつ担当者が確認します。",
   "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "おかしく見える点を教えてください。報告はすべて担当者が確認し、直した点は時刻とともに訂正履歴に載せます。",
   "Terms": "利用規約",
   "Terms of Service": "利用規約",
@@ -1554,7 +1553,7 @@ WWPL10N.add("ja", {
   "There is nothing to renew.": "更新はありません。",
   "There's no page at this address": "このアドレスにページはありません",
   "They drop down under the ALERTS lamp at the top": "上の ALERTS ランプの下に表示されます",
-  "Things are easing": "状況は落ち着きつつある",
+  "Reporting is easing": "報道は落ち着きつつある",
   "This deletes": "ウェブとアプリから",
   "This is not an emergency service. In an emergency call your local emergency number.": "これは緊急通報サービスではありません。緊急時は現地の緊急番号に電話してください。",
   "This is the last step. It deletes": "これが最後の手順です。削除するアカウント：",
@@ -1588,12 +1587,12 @@ WWPL10N.add("ja", {
   "Today's brief": "今日のブリーフィング",
   "Today's brief and every source": "今日のブリーフィングとすべての情報源",
   "Today's brief on the globe, the top three with their counts; stretch it to show more.": "地球儀の上の今日のブリーフィング、上位3件とその数。広げるともっと表示されます。",
-  "Today's brief, 3 to 5 verified changes": "今日のブリーフィング、確認された変化3〜5件",
+  "Today's brief, up to 5 verified changes": "今日のブリーフィング、確認された変化は最大5件",
   "Today's brief, every source, 2 places and 5 alerts a day, free. No card.": "今日のブリーフィング、すべての情報源、2か所、1日5件の通知。無料でカード不要です。",
   "Today's brief, every source, 2 places, 7 days of history": "今日のブリーフィング、すべての情報源、2か所、7日分の履歴",
   "Today's brief, list view": "今日のブリーフィング、リスト表示",
   "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "今日のブリーフィング：確認された変化を地球儀の点で示し、上位3件とその数を表示。",
-  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "今日のブリーフィング：変化は最大5件で、読めば終わりです。それぞれに報じたメディアを示し、赤と緑で報道が増えているか落ち着いているかを表します。",
+  "Today's brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.": "今日のブリーフィングには、変化が最大5件載ります。それぞれに報じたメディアを示し、赤と緑で報道が増えているか落ち着いているかを表します。",
   "Today's paper": "今日の新聞",
   "Today's verified changes, each with its sources.": "今日確認された変化、情報源付き。",
   "Today's verified changes, newest first.": "今日確認された変化、新しい順。",
@@ -1641,7 +1640,7 @@ WWPL10N.add("ja", {
   "UCDP": "UCDP",
   "UCDP confirmed record": "UCDPの確認記録",
   "UCDP Georeferenced Event Dataset (CC BY 4.0). NASA Blue Marble and FIRMS. GDELT. Headlines link to their publishers.": "UCDP Georeferenced Event Dataset（CC BY 4.0）。NASA Blue MarbleとFIRMS。GDELT。見出しは各メディアにリンクします。",
-  "UCDP Georeferenced Event Dataset, CC BY 4.0. Counts arrive weeks after events.": "UCDP Georeferenced Event Dataset、CC BY 4.0。数値は事件の数週間後に届きます。",
+  "UCDP Georeferenced Event Dataset, CC BY 4.0. Counts arrive weeks after events.": "UCDP Georeferenced Event Dataset、CC BY 4.0。数値は発生の数週間後に届きます。",
   "Ukraine": "ウクライナ",
   "Ukraine, Japan": "Ukraine, Japan",
   "Ukrainian Air Force statement and 3 outlets": "ウクライナ空軍の発表とメディア3社",
@@ -1653,7 +1652,7 @@ WWPL10N.add("ja", {
   "Unfollowed": "フォローを外しました",
   "UNHCR Refugee Population Statistics Database": "UNHCR Refugee Population Statistics Database",
   "Unlimited": "無制限",
-  "Unlocked just now:": "今使えるようになった機能：",
+  "Now included:": "新たに使える機能：",
   "Up to": "最大",
   "Up to 200 alerts a day": "1日200件まで通知",
   "Up to 3 countries, every Monday, with sources. Free, no account.": "最大3か国、毎週月曜、出典つき。無料、アカウント不要。",
@@ -1661,7 +1660,7 @@ WWPL10N.add("ja", {
   "Up to 5 alerts a day": "1日5件まで通知",
   "Up to 50 alerts a day": "1日50件まで通知",
   "Up to 50 alerts a day, or a daily or weekly summary": "1日50件までの通知、または毎日・毎週のまとめ",
-  "Up to five changes, then you're done": "変化は最大5件、読めば終わり",
+  "Each brief has up to five changes": "ブリーフィングは毎回最大5件",
   "Updated": "更新",
   "Upgrade": "アップグレード",
   "Upgrade to Pro+": "Pro+にアップグレード",
@@ -1707,7 +1706,7 @@ WWPL10N.add("ja", {
   "Waiting for Dodo Payments to confirm it. This usually takes a few seconds.": "Dodo Paymentsの確認を待っています。通常は数秒で終わります。",
   "Watch": "注視",
   "watch": "注視",
-  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "キーウを見てください。最初の報道は薄い点線の輪を残し、2つ目の報道がそれに重なります。3社目の独立したメディアが確認すると、ピンが塗りつぶしになります。通知が出るのはそのときだけです。",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.": "キーウを見てください。最初の報道は薄い点線の輪を残し、2つ目の報道がそれに重なります。3社目の独立したメディアが確認するとピンが塗りつぶしになり、通知を送れるようになります。",
   "Watched by": "観測",
   "We are a small team and do not promise response or uptime times.": "小さなチームのため、応答時間や稼働時間はお約束しません。",
   "We could not find that.": "見つかりませんでした。",
@@ -1718,13 +1717,13 @@ WWPL10N.add("ja", {
   "We rank a country once enough verified stories come in. Stories below still count toward it.": "確認済みの記事が十分にそろうと順位をつけます。下の記事も順位に数えます。",
   "We read the place of each event, find the city and add it as a trip with the event's dates. Events we cannot place are listed so you can add them yourself.": "各予定の場所を読み取って都市を探し、予定の日付で旅行として追加します。場所が特定できない予定は一覧に出すので、ご自身で追加できます。",
   "We reply by email to": "こちらにメールで返信します：",
-  "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "地球儀に広告や掲載枠は売らず、紛争に賭ける機能もありません。",
+  "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "地球儀の広告や掲載枠は売らず、紛争に賭ける機能もありません。",
   "We send a written quote. No payment is taken here.": "書面で見積もりをお送りします。ここでは支払いは発生しません。",
   "We send a written quote. No payment is taken on this page.": "書面で見積もりをお送りします。このページでの支払いはありません。",
   "We sent a link to": "リンクを送った宛先：",
   "We sent a link. The brief starts once you open it.": "リンクを送りました。開くとブリーフィングが始まります。",
-  "We show headlines and link to the outlet. Full articles stay with their publishers.": "見出しだけを表示し、メディアへリンクします。記事の全文は各メディアにあります。",
-  "We show the headline and link to the outlet. Full articles stay with their publishers.": "見出しを表示して報道機関にリンクします。記事の全文は各発行元にあります。",
+  "We show headlines and link to the outlet. Full articles stay with their publishers.": "見出しだけを表示し、メディアにリンクします。全文は各メディアのサイトにあります。",
+  "We show the headline and link to the outlet. Full articles stay with their publishers.": "見出しを表示して報道機関にリンクします。全文は各発行元のサイトにあります。",
   "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "どの画面が開かれているかを知るために分析用Cookie（Google Analytics）を使います。同意しない限りオフのままです。広告はなく、何も販売しません。",
   "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "訪問数を数えるためにGoogle Analyticsを使います。EU・英国・スイスでは同意した場合だけ有効になります。",
   "WE WANT PEACE": "WE WANT PEACE",
@@ -1760,14 +1759,14 @@ WWPL10N.add("ja", {
   "What dropped": "低下した信号",
   "What gets in.": "載せる基準。",
   "What happened in Burkina Faso?": "ブルキナファソで何があったの？",
-  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "何が起きたかを4段階で示し、いつも理由を横に添えます。赤と緑とは別のものです。中抜きの印は、メディア3社が確認するまで変わる可能性があることを示します。",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "何が起きたかを4段階で示し、いつも理由を横に添えます。赤と緑の表示とは別です。中抜きの印は、メディア3社が確認するまで変わる可能性があることを示します。",
   "What is free and what you pay for": "無料のものと有料のもの",
   "What is going on with the oil tankers?": "タンカーはどうなってるの？",
   "What is wrong": "何が間違っていますか",
   "What it has:": "内容：",
   "What it includes": "含まれるもの",
   "What outlets reported": "各報道機関の報道",
-  "What should it say?": "どう直すべきですか？",
+  "What should it say?": "正しい内容は？",
   "What should it say? (optional)": "正しい内容（任意）",
   "What the app puts on your phone and your computer: the same outlet counts as the site, never a score.": "アプリがスマートフォンとパソコンに表示するもの：サイトと同じメディア数で、スコアは出しません。",
   "What the globe draws": "地球儀が描くもの",
@@ -1775,12 +1774,12 @@ WWPL10N.add("ja", {
   "What this means": "意味は？",
   "What we print.": "載せるもの。",
   "What you get": "内容",
-  "What you need": "必要なこと",
+  "What you need": "ご要望",
   "WhatsApp": "WhatsApp",
   "When a third outlet confirms it, or after 8 hours without one.": "3社目が確認したとき、または確認がないまま8時間たったとき。",
   "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "ほかのアプリにもライブアクティビティがあるとき：報道機関ごとに満ちていくリングの中の地球儀。",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "7日間が終わると無料プランに戻ります。プランを選ばない限り料金はかかりません。",
-  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "場所、件数、表示を直したときは、直した時刻とともに記録します。黙って変えることはありません。",
+  "Every fix to a place, a count or a label is listed with its time.": "場所、件数、表示の訂正は、すべて時刻とともに記録します。",
   "When, UTC": "日時（UTC）",
   "Where it comes from.": "出どころ。",
   "Where it ranks": "順位",
@@ -1858,7 +1857,7 @@ WWPL10N.add("ja", {
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "端末で「視差効果を減らす」がオンになっているため、地球儀をオフにしてブリーフィングを新聞で表示します。",
   "Your list is full again. Unfollow another place first.": "リストがまたいっぱいです。先に別の場所のフォローを外してください。",
   "Your name": "お名前",
-  "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "|端末の共有画面が開くので、どのアプリにも送れます。パソコンでは、X、Reddit、Telegram、WhatsAppがこの文とリンクを入力済みの投稿画面を開きます。連携は不要です。画像はリンクから表示され、スマートフォンで見るカードと同じです。",
+  "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "|端末の共有画面が開くので、どのアプリにも送れます。パソコンでは、X、Reddit、Telegram、WhatsAppの投稿画面が、この文とリンクを入力した状態で開きます。連携は不要です。画像はリンクから表示され、スマートフォンで見るカードと同じです。",
   "Your pass runs until": "パスの期限：",
   "Your places": "自分の場所",
   "Your plan": "現在のプラン",
@@ -1895,7 +1894,7 @@ WWPL10N.add("ja", {
   ],
   [
    "^smaller verified changes? and$",
-   "|件の小さな確認された変化と"
+   "|件の確認された小さな変化と"
   ],
   [
    "^stor(?:y|ies) waiting for a third outlet\\.$",
@@ -2155,7 +2154,7 @@ WWPL10N.add("ja", {
   ],
   [
    "^All (\\d+) sources, each with its link: on the globe, (.+)\\.$",
-   "情報源$1件すべてとそのリンク：地球儀の$2にあります。"
+   "情報源$1件とそれぞれのリンクは、地球儀の$2で見られます。"
   ],
   [
    "^Full details: all (\\d+) outlets, earliest first$",
@@ -2306,12 +2305,12 @@ WWPL10N.add("ja", {
    "$1を解約しました。$t2まで使えて、これ以上の請求はありません。"
   ],
   [
-   "^(Pro\\+?) continues\\. Nothing changes\\.$",
-   "$1はそのまま続きます。変更はありません。"
+   "^(Pro\\+?) stays on as before\\.$",
+   "$1はこれまでどおり使えます。"
   ],
   [
    "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
-   "$t2まで$1を使えます。その後は無料プラン（2か国、1日5件の通知、7日間の履歴）に戻ります。リストは残り、最初の2か国を超える国は一時停止し、戻れば再開します。"
+   "$t2まで$1を使えます。その後は無料プラン（2か国、1日5件の通知、7日間の履歴）に戻ります。リストは残り、3か国目以降は一時停止して、プランに戻れば再開します。"
   ],
   [
    "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
@@ -2375,11 +2374,11 @@ WWPL10N.add("ja", {
   ],
   [
    "^You need to be (\\d+) or older to create an account\\.$",
-   "アカウントを作成するには$1歳以上である必要があります。"
+   "アカウントは$1歳以上の方のみ作成できます。"
   ],
   [
    "^Your nickname shows only on what you add, like a source or a correction\\. You need to be (\\d+) or older\\.$",
-   "ニックネームは、情報源や訂正など自分が追加したものにだけ表示されます。$1歳以上である必要があります。"
+   "ニックネームは、情報源や訂正など自分が追加したものにだけ表示されます。$1歳以上の方のみ登録できます。"
   ],
   [
    "^Connecting to (.+)$",
@@ -2434,8 +2433,8 @@ WWPL10N.add("ja", {
    "$t1、Pro"
   ],
   [
-   "^(\\d+) countries\\. Darker, deeper drop\\.$",
-   "$1か国。暗いほど大きく低下。"
+   "^(\\d+) countries\\. Darker means a deeper drop\\.$",
+   "$1か国。暗いほど低下が大きい。"
   ],
   [
    "^(\\d+) active$",
@@ -2450,16 +2449,16 @@ WWPL10N.add("ja", {
    "Copernicusが地図化した範囲内の洪水、地震の揺れ、焼け跡、地すべりです。動く線はまだ作成中という意味です（$2件中$1件）。安全判断には使えません。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms are still displaced at home\\. Most fled from (.+): (.+)\\.$",
-   "点1つが約15万人です。動く点は国境を越え、群れている点はまだ自国内で避難しています。最も多い出身国は$1で、$2人です。"
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters are displaced at home\\. Most fled from (.+): (.+)\\.$",
+   "点1つが約15万人です。動く点は国境を越えた人、集まっている点は自国内で避難している人です。最も多い出身国は$1で、$2人です。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms live in the host country\\. (.+) hosts the most: (.+)\\.$",
-   "点1つが約15万人です。動く点は国境を越え、群れている点は受け入れ国で暮らしています。最も多く受け入れている国は$1で、$2人です。"
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters live in the host country\\. (.+) hosts the most: (.+)\\.$",
+   "点1つが約15万人です。動く点は国境を越えた人、集まっている点は受け入れ国で暮らす人です。最も多く受け入れている国は$1で、$2人です。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; No figures to show right now\\.$",
-   "点1つが約15万人です。動く点は国境を越え、今は表示できる数値がありません。"
+   "^Each dot is about 150,000 people\\. No figures to show right now\\.$",
+   "点1つが約15万人です。今は表示できる数値がありません。"
   ],
   [
    "^Each flicker is a satellite fire detection, whiter for more heat\\. Grey plumes drift with the wind\\. ([\\d,]+) of ([\\d,]+) shown\\.$",
@@ -2810,16 +2809,16 @@ WWPL10N.add("ja", {
    "CABIN W1 · $3年$t2$1日（月）"
   ],
   [
-   "^One change mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "今週いちばん重要だった変化は1件。独立系メディア3社以上が確認しています。"
+   "^This week's top change, confirmed by three or more independent outlets\\.$",
+   "今週の主な変化。独立系メディア3社以上が確認しています。"
   ],
   [
-   "^Two changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "今週いちばん重要だった変化は2件。それぞれ独立系メディア3社以上が確認しています。"
+   "^This week's top two changes, each confirmed by three or more independent outlets\\.$",
+   "今週の主な変化2件。それぞれ独立系メディア3社以上が確認しています。"
   ],
   [
-   "^Three changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "今週いちばん重要だった変化は3件。それぞれ独立系メディア3社以上が確認しています。"
+   "^This week's top three changes, each confirmed by three or more independent outlets\\.$",
+   "今週の主な変化3件。それぞれ独立系メディア3社以上が確認しています。"
   ],
   [
    "^This week in one line$",
@@ -3143,15 +3142,15 @@ WWPL10N.add("ja", {
   ],
   [
    "^Pro is on: 10 places, 50 alerts a day and 30 days of history\\.$",
-   "Proがオンになりました。10か所、1日50件の通知、30日分の履歴。"
+   "Proが有効になりました。10か所、1日50件の通知、30日分の履歴。"
   ],
   [
    "^Pro is on for life: 10 places, 50 alerts a day and 30 days of history\\.$",
-   "買い切りのProがオンになりました。10か所、1日50件の通知、30日分の履歴。"
+   "買い切りのProが有効になりました。10か所、1日50件の通知、30日分の履歴。"
   ],
   [
    "^Pro is on until (.+): 10 places, 50 alerts a day and trip dates\\.$",
-   "$t1までProがオンです。10か所、1日50件の通知、旅行の日程。"
+   "$t1までProが有効です。10か所、1日50件の通知、旅行の日程。"
   ],
   [
    "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in Settings\\.$",
@@ -3191,7 +3190,7 @@ WWPL10N.add("ja", {
   ],
   [
    "^No corrections for (.+)\\. If we change a story here, it shows with the time\\.$",
-   "$1 の訂正はありません。ここの記事を直すと、時刻とともに表示されます。"
+   "$1 の訂正はありません。記事を訂正した場合は、時刻とともに表示します。"
   ],
   [
    "^outlets, (\\d+) listed$",
@@ -3478,5 +3477,5 @@ WWPL10N.add("ja", {
    "|、$3年$t2$1日"
   ]
  ],
- "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ja) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ja) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,#cdH,.tfoot a){white-space:nowrap}\n\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ja) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ja) body .lw3 div{gap:.3em}html:lang(ja) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ja) body .st h1{font-size:clamp(28px,3vw,40px)}}\n/* 휴대폰 아래 탭: \"コンソール\" 다섯 글자가 단추 폭을 넘어 두 줄로 가므로 탭 글자만 조금 작게 */\n@media(max-width:400px){html:lang(ja) body .tabs .key{font-size:9.5px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ja) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ja) body .rk .spk{display:none}}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ja) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ja) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,#cdH,.tfoot a){white-space:nowrap}\n\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ja) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ja) body .lw3 div{gap:.3em}html:lang(ja) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ja) body .st h1{font-size:clamp(28px,3vw,40px)}}\n/* 휴대폰 아래 탭: \"コンソール\" 다섯 글자가 단추 폭을 넘어 두 줄로 가므로 탭 글자만 조금 작게 */\n@media(max-width:400px){html:lang(ja) body .tabs .key{font-size:9.5px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ja) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ja) body .rk .spk{display:none}}\n/* 일본어 제목: 문절 단위 줄바꿈 */\nhtml:lang(ja) body :is(h1,h2,h3,h4,.ph b,.sh,.ih){word-break:auto-phrase;overflow-wrap:break-word}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
 });

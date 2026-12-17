@@ -7,13 +7,13 @@ WWPL10N.add("ru", {
  "text": {
   "\"Only what three outlets confirm.\"": "«Только проверенное тремя СМИ».",
   "(Business)": "(Business)",
-  "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(с указанием источника, как требует каждый набор данных), ReliefWeb, USGS, рекомендации для путешественников и NASA FIRMS. СМИ названы текстом; мы не показываем логотипов и не намекаем на партнёрство.",
+  "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(с указанием источника, как требует каждый набор данных), ReliefWeb, USGS, рекомендации для путешественников и NASA FIRMS. СМИ упоминаются только по названию: без логотипов и без намёка на партнёрство.",
   "(Pro)": "(Pro)",
   "(sample)": "(образец)",
-  ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", мы отправили ссылку для смены пароля. Это может занять минуту; проверьте также папку «Спам».",
+  ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", мы отправили ссылку для смены пароля. Письмо может прийти не сразу; проверьте и папку «Спам».",
   ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": ", все по лицензии CC0 или CC BY, мы их обрезали и выровняли по громкости; воздух каюты и мягкие тона создаются в браузере, а не записаны. Спасибо за",
   ", and": ", а также",
-  ", each a country or a city with a radius": ", страна или город с радиусом",
+  ", each a country or a city with a radius": ", страны или города с радиусом",
   ", latest": ", последнее",
   ", nearest": ", ближайшее в",
   ", open": ", открыть",
@@ -64,7 +64,7 @@ WWPL10N.add("ru", {
   "48 h · Pro": "48 ч · Pro",
   "5 safety check-in contacts": "5 контактов «я в порядке»",
   "5 years": "5 лет",
-  "7 days free": "7 дней за $0",
+  "7 days free": "7 дн. бесплатно",
   "7 days of history": "История за 7 дней",
   "8 or more characters": "Не менее 8 символов",
   "90 days of history": "История за 90 дней",
@@ -81,7 +81,7 @@ WWPL10N.add("ru", {
   "A dedicated analyst": "Персональный аналитик",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Виджет на рабочем столе показывает глобус. Когда в стране, на которую вы подписаны, что-то меняется, iPhone показывает это в Dynamic Island до 8 часов, а виджет на экране блокировки хранит последнее событие. На Android есть виджет для главного экрана.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Если пропали оба сигнала, обычно это настоящее отключение, а не сбой одной сети.",
-  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Ракету хуситов по Эр-Рияду перехватили, блокада США остановила вывоз иранской нефти морем. В Киеве взрыв автомобиля унёс четыре жизни, ракета повредила Южный мост.",
+  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Ракету хуситов по Эр-Рияду перехватили, блокада США остановила вывоз иранской нефти морем. В Киеве при взрыве автомобиля погибли четыре человека, ракета повредила Южный мост.",
   "A is the highest grade.": "Высшая оценка: A.",
   "A is the highest.": "Высшая оценка: A.",
   "A letter every Monday morning": "Письмо каждый понедельник утром",
@@ -93,14 +93,14 @@ WWPL10N.add("ru", {
   "A news globe that only shows changes three outlets agree on": "Новостной глобус, который показывает только изменения, о которых сообщили три СМИ",
   "A pin appears when three outlets agree": "Метка появляется, когда сообщения трёх СМИ совпадают",
   "a policy step, no one hurt": "политическая мера, никто не пострадал",
-  "A quiet week: nothing new passed our three-outlet check.": "Спокойная неделя: ничего нового не прошло нашу проверку по трём СМИ.",
-  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "Сообщение о месте из ваших подписок со счётом СМИ, пока третье независимое СМИ его не подтвердит. Остаётся до четырёх часов после окончания.",
+  "Nothing new passed our three-outlet check this week.": "На этой неделе ничего нового не прошло нашу проверку по трём СМИ.",
+  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "Сообщение из места в ваших подписках. Счёт СМИ идёт, пока третье независимое его не подтвердит. Остаётся до четырёх часов после окончания.",
   "A secure page from our payment provider opens here.": "Здесь откроется защищённая страница нашего платёжного провайдера.",
   "A service level agreement": "Соглашение об уровне обслуживания",
-  "A service level agreement (SLA)": "Соглашение об уровне сервиса (SLA)",
+  "A service level agreement (SLA)": "Соглашение об уровне обслуживания (SLA)",
   "A small window for Windows and macOS that stays above your other windows.": "Небольшое окно для Windows и macOS поверх других окон.",
   "a year": "в год",
-  "A yearly composite.": "Годовое сводное изображение.",
+  "A yearly composite.": "Сводный снимок за год.",
   "About the same as last week": "Примерно как на прошлой неделе",
   "About this paper": "Об этой газете",
   "About WeWantPeace": "О WeWantPeace",
@@ -162,7 +162,7 @@ WWPL10N.add("ru", {
   "Analytics cookies": "Аналитические cookie",
   "and": "и",
   "and keep the account": "и сохраните аккаунт",
-  "and see the impact on each story, with sources": "и смотрите влияние на каждое событие, с источниками",
+  "and see the impact on each story, with sources": "и смотрите влияние каждого события, с источниками",
   "Android": "Android",
   "Android app": "Приложение для Android",
   "Android home screen": "Главный экран Android",
@@ -218,8 +218,8 @@ WWPL10N.add("ru", {
   "Basis": "Основание",
   "Before": "Было",
   "Before (Basic)": "Было (Basic)",
-  "Before a third outlet confirms, so they can be wrong": "До подтверждения третьим СМИ, поэтому могут быть ошибочными",
-  "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "До подтверждения третьим СМИ, поэтому могут быть ошибочными. Поднимите крышку, чтобы включить",
+  "Before a third outlet confirms, so they can be wrong": "Приходят до подтверждения третьим СМИ, поэтому возможны ошибки",
+  "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "Приходят до подтверждения третьим СМИ, поэтому возможны ошибки. Поднимите крышку, чтобы включить",
   "Before you pay": "Перед оплатой",
   "Belgorod": "Белгород",
   "Belgorod oblast": "Белгородская область",
@@ -231,7 +231,7 @@ WWPL10N.add("ru", {
   "Board": "Доска",
   "Bombing": "Бомбардировка",
   "Both plans include": "В оба тарифа входит",
-  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "Оба включены сразу. Звук начинается после первого касания или нажатия клавиши, а ваш выбор запоминается на этом устройстве.",
+  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "По умолчанию оба включены. Звук появится после первого касания или нажатия клавиши, а выбор мы запомним на этом устройстве.",
   "Brief card": "Карточка сводки",
   "Browser": "Браузер",
   "Business": "Business",
@@ -390,7 +390,7 @@ WWPL10N.add("ru", {
   "Crew documents": "Документы экипажа",
   "Critical": "Критический",
   "critical": "критический",
-  "Critical events arrive even past the daily limit": "Критичные события приходят и сверх лимита",
+  "Critical events arrive even past the daily limit": "Критические события приходят и сверх лимита",
   "Critical events arrive right away, past the limit and the summary": "Критические события приходят сразу, вне лимита и сводки",
   "Critical events still arrive right away.": "Критические события всё равно приходят сразу.",
   "Cross-checks": "Перекрёстные проверки",
@@ -401,7 +401,7 @@ WWPL10N.add("ru", {
   "Daily": "За день",
   "Daily edition": "Ежедневный выпуск",
   "Daily edition off.": "Ежедневный выпуск выключен.",
-  "Daily edition on. It arrives at 07:00 your time.": "Ежедневный выпуск включён. Он приходит в 07:00 по вашему времени.",
+  "Daily edition on. It arrives at 07:00 your time.": "Ежедневный выпуск включён. Приходит в 07:00 по вашему времени.",
   "Daily email": "Ежедневное письмо",
   "Daily email edition": "Ежедневный выпуск на почту",
   "Daily email editions are part of Pro.": "Ежедневные выпуски на почту входят в Pro.",
@@ -425,7 +425,7 @@ WWPL10N.add("ru", {
   "Deaths appear only from UCDP records, weeks later.": "Число погибших появляется только по данным UCDP, спустя недели.",
   "Deaths come only from UCDP records.": "Погибшие только по данным UCDP.",
   "Deaths confirmed": "Гибель подтверждена",
-  "deaths confirmed by the mayor": "есть погибшие, по словам мэра",
+  "deaths confirmed by the mayor": "гибель людей подтвердил мэр",
   "Dec": "дек.",
   "DEC": "ДЕК",
   "December": "декабря",
@@ -467,7 +467,7 @@ WWPL10N.add("ru", {
   "Done": "Готово",
   "Donetsk oblast": "Донецкая область",
   "Dopinglab (registered in Korea as 도핑연구소)": "Dopinglab (в Корее зарегистрирована как 도핑연구소)",
-  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab (зарегистрирована в Корее как 도핑연구소) · Представитель",
+  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab (зарегистрирована в Корее как 도핑연구소) · Руководитель",
   "Dots: stories by hour": "Точки: события по часам",
   "Down": "Не работает",
   "Download PDF": "Скачать PDF",
@@ -477,13 +477,13 @@ WWPL10N.add("ru", {
   "drone strike on the port, 4 outlets": "удар дронов по порту, 4 СМИ",
   "Dynamic Island": "Dynamic Island",
   "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "Каждый янтарный купол означает предупреждение EASA авиакомпаниям о риске из-за конфликта. Он стоит в точке из бюллетеня, а не на границе.",
-  "Each dot is a story, at the hour of its latest report": "Каждая точка означает событие, поставленное по часу последнего сообщения",
-  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Каждое событие рисуется по своему типу: шторм в виде спирали облаков, удар в виде вспышки, ракета в виде траектории, блокада в виде линии в море. Это значки в месте, указанном в сообщениях, а не спутниковые снимки.",
+  "Each dot is a story, at the hour of its latest report": "Каждая точка означает событие в час его последнего сообщения",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Каждый тип события рисуется по-своему: шторм спиралью облаков, удар вспышкой, ракета траекторией, блокада линией в море. Это условные значки на месте из сообщений, а не спутниковые снимки.",
   "Each friend who joins counts toward a free month of Pro.": "Каждый друг, который присоединится, приближает бесплатный месяц Pro.",
   "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "Каждый слой берётся у ведомства, которое его публикует. Слой конфликтов рисует удары за последние 24 часа и отделяет подтверждённое от оценок. Машина времени отматывает 7 дней, а на платных тарифах 30 и 90.",
   "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "У каждого своя редакция. Заметку агентства в нескольких СМИ считаем один раз.",
-  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Каждое СМИ, сообщившее об этом, время и ссылка на материал. Когда мы исправляем место или число, исправление публикуется.",
-  "Each size shows one thing, so it reads at a glance.": "Каждый размер показывает что-то одно, чтобы читалось с одного взгляда.",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Все СМИ, сообщившие об этом, со временем и ссылкой на материал. Исправления места или числа попадают в открытый журнал.",
+  "Each size shows one thing.": "Каждый размер показывает что-то одно.",
   "Each story opens on this tablet. Its sources and headlines are listed there.": "Каждое событие открывается на этом планшете, там же его источники и заголовки.",
   "Earlier versions open from the revision list.": "Прежние редакции открываются из списка.",
   "Earthquake": "Землетрясение",
@@ -522,7 +522,7 @@ WWPL10N.add("ru", {
   "Ethiopia": "Эфиопия",
   "Europe": "Европа",
   "Event": "Событие",
-  "Events over time": "События во времени",
+  "Events over time": "Хронология событий",
   "Every brief has a link to stop it.": "В каждой сводке есть ссылка для отписки.",
   "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "Каждое изменение события записано здесь с отметкой времени. У изменённых строк черта на полях.",
   "Every change to a story is listed with its time. The old wording stays in the file.": "Каждая правка события указана с отметкой времени. Прежний текст остаётся в досье.",
@@ -572,7 +572,7 @@ WWPL10N.add("ru", {
   "Follow 2 places, each a country or a city with a radius": "2 места: страна или город с радиусом",
   "Follow 50 places": "Подписка на 50 мест",
   "Follow more with Pro": "Больше подписок с Pro",
-  "Follow up to 10 places, with trip dates": "Следить за 10 местами с датами поездок",
+  "Follow up to 10 places, with trip dates": "Подписка на 10 мест с датами поездок",
   "Follow up to 2 places on Free: a country, or a city with a radius. You hear about a verified change there, never the same event twice, and at most 5 a day.": "В бесплатном тарифе можно подписаться на 2 места: страну или город с радиусом. Мы сообщим о проверенных изменениях там, о каждом событии один раз и не больше 5 раз в день.",
   "Following": "Подписки",
   "For": "Для",
@@ -612,7 +612,7 @@ WWPL10N.add("ru", {
   "GDELT Project": "GDELT Project",
   "Get it by email": "Получать на почту",
   "Get Pro": "Оформить Pro",
-  "Get up to 50 alerts a day, or a daily or weekly summary": "Получать до 50 оповещений в день или сводку",
+  "Get up to 50 alerts a day, or a daily or weekly summary": "До 50 оповещений в день или сводка за день либо неделю",
   "Getting worse": "Ухудшается",
   "getting worse": "ухудшается",
   "Globe card": "Карточка с глобусом",
@@ -622,7 +622,7 @@ WWPL10N.add("ru", {
   "Google Analytics counts visits. We never sell your data": "Google Analytics считает посещения. Мы не продаём ваши данные",
   "Google Play": "Google Play",
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "Вход через Google не работает во встроенном браузере. Откройте страницу в Chrome или Safari или войдите по почте.",
-  "Grouped under WeWantPeace, with the outlet count in the title.": "Собраны под WeWantPeace, число СМИ в заголовке.",
+  "Grouped under WeWantPeace, with the outlet count in the title.": "Группируются под WeWantPeace, с числом СМИ в заголовке.",
   "Have a promo code?": "Есть промокод?",
   "Headline machine translated by AI. Original:": "Заголовок автоматически переведён ИИ. Оригинал:",
   "Headlines": "Заголовки",
@@ -662,18 +662,18 @@ WWPL10N.add("ru", {
   "How should we reach you?": "Как с вами связаться?",
   "How we count": "Как мы считаем",
   "How we count and rank": "Как мы считаем и ранжируем",
-  "How we rank": "Как мы считаем",
+  "How we rank": "О рейтинге",
   "https://": "https://",
   "https://…/basic.ics": "https://…/basic.ics",
   "Humanitarian": "Гуманитарная ситуация",
-  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "Я слежу за конфликтами в мире на WeWantPeace: только изменения, о которых сообщили три СМИ, у каждого указаны источники, и без рекламы. Присоединяйтесь по моей ссылке.",
+  "I follow the world's conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.": "Слежу за конфликтами в мире через WeWantPeace: там только изменения, о которых сообщили три СМИ, с источниками и без рекламы. Присоединяйтесь по моей ссылке.",
   "I need help": "Мне нужна помощь",
   "I understand my account can't be brought back": "Я понимаю, что аккаунт нельзя будет восстановить",
   "I'm safe": "Я в порядке",
   "If an account uses": "Если есть аккаунт с адресом",
   "If it was merged": "Если его объединили",
   "If the English and Korean versions differ, the Korean version applies.": "Если английская и корейская версии расходятся, действует корейская.",
-  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Если вы живёте в ЕС, Великобритании или Швейцарии: перед оплатой мы попросим включить тариф сразу, и право на отказ в течение 14 дней закончится. Продление можно отключить в любой момент.",
+  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Если вы живёте в ЕС, Великобритании или Швейцарии, перед оплатой мы попросим включить тариф сразу; тогда 14-дневное право на отказ прекращается. Продление можно отключить в любой момент.",
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Снимки: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "Import": "Импортировать",
   "Import trips from 3 calendars": "Поездки из 3 календарей",
@@ -691,7 +691,7 @@ WWPL10N.add("ru", {
   "Included": "Входит",
   "Included in Business": "Входит в Business",
   "Includes product news": "Включая новости продукта",
-  "Incoming": "Поступает",
+  "Incoming": "Входящие",
   "independent outlets": "независимых СМИ",
   "independent outlets reported this": "независимых СМИ сообщили об этом",
   "India": "Индия",
@@ -707,7 +707,7 @@ WWPL10N.add("ru", {
   "Internet outages: IODA, Georgia Tech": "Отключения: IODA, Georgia Tech",
   "Investment advice": "Инвестиционные советы",
   "Invite": "Пригласить",
-  "Invite 3 friends, get a month of Pro": "Пригласите 3 друзей и получите месяц Pro",
+  "Invite 3 friends, get a month of Pro": "Пригласите 3 друга и получите месяц Pro",
   "Invite friends": "Пригласить друзей",
   "IODA, Georgia Tech": "IODA, Georgia Tech",
   "iOS sets how often, usually a few times an hour, and again when the app gets an alert.": "Частоту задаёт iOS: обычно несколько раз в час и ещё раз, когда приложение получает оповещение.",
@@ -795,7 +795,7 @@ WWPL10N.add("ru", {
   "Link preview": "Предпросмотр ссылки",
   "Link ready": "Ссылка готова",
   "Link sent for checking.": "Ссылка отправлена на проверку.",
-  "Link sent. A person checks it before it shows.": "Ссылка отправлена. Её проверит человек, прежде чем показать.",
+  "Link sent. A person checks it before it shows.": "Ссылка отправлена. Перед публикацией её проверит человек.",
   "Link that shows it (optional)": "Ссылка-подтверждение (необязательно)",
   "Link to share": "Ссылка для отправки",
   "Link to the report": "Ссылка на материал",
@@ -805,9 +805,9 @@ WWPL10N.add("ru", {
   "List": "Список",
   "List view": "Список",
   "Live": "В эфире",
-  "Live Activity": "Активность в реальном времени",
-  "Live Activity. Press to collapse": "Активность в реальном времени. Нажмите, чтобы свернуть",
-  "Live Activity. Press to expand": "Активность в реальном времени. Нажмите, чтобы развернуть",
+  "Live Activity": "Живая активность",
+  "Live Activity. Press to collapse": "Живая активность. Нажмите, чтобы свернуть",
+  "Live Activity. Press to expand": "Живая активность. Нажмите, чтобы развернуть",
   "Live now": "Сейчас в эфире",
   "Live now. Updated": "Сейчас в эфире. Обновлено",
   "Live status": "Состояние в реальном времени",
@@ -904,7 +904,7 @@ WWPL10N.add("ru", {
   "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "Большинство меток стоит в центре страны или в городе, если он назван в сообщениях. Военные позиции размыты примерно до 55 км, а в первые 6 часов примерно до 110 км.",
   "Most serious": "Самое серьёзное",
   "Most verified": "Больше всего подтверждений",
-  "Most verified reporting": "Самые подтверждённые сообщения",
+  "Most verified reporting": "Больше всего проверенных новостей",
   "Most verified, last 7 days": "Больше всего подтверждений, последние 7 дней",
   "Music": "Музыка",
   "My page": "Моя страница",
@@ -956,7 +956,7 @@ WWPL10N.add("ru", {
   "No contacts yet. Each one confirms by email before your check-ins reach them.": "Контактов пока нет. Каждый подтверждает адрес по почте и только потом получает ваши сообщения.",
   "No corrections to this story. If we change anything, it shows here with the time.": "Исправлений нет. Любую нашу правку покажем здесь с отметкой времени.",
   "No earlier version to compare": "Нет прежней редакции для сравнения",
-  "No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.": "Никакой бесконечной ленты. Прочитайте сегодняшнюю сводку на доске или пролистайте сегодняшнюю газету. Потом закройте и возвращайтесь завтра.",
+  "Read today's brief on the board or in today's paper. A new brief comes out every day.": "Читайте сводку дня на доске или в сегодняшней газете. Новая сводка выходит каждый день.",
   "No industry view for this story yet.": "Отраслевого разбора по этому событию пока нет.",
   "No major stories in these 7 days.": "За эти 7 дней крупных сюжетов не было.",
   "No major stories this week.": "На этой неделе крупных событий нет.",
@@ -1039,7 +1039,7 @@ WWPL10N.add("ru", {
   "once": "один раз",
   "once. It does not renew.": "одним платежом. Без автопродления.",
   "one for each place.": "по одному на место.",
-  "One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.": "Одно сообщение людям ниже: вы в безопасности или вам нужна помощь. В нём указано место, выбранное здесь, а не местоположение телефона.",
+  "One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.": "Одно сообщение людям из списка: вы в безопасности или вам нужна помощь. В нём будет место, выбранное здесь, а не геопозиция телефона.",
   "One missed week does not reset the count.": "Пропущенная неделя не обнуляет счёт.",
   "One payment, no renewals": "Один платёж, без продлений",
   "One payment, no renewals.": "Один платёж, без продлений.",
@@ -1079,7 +1079,7 @@ WWPL10N.add("ru", {
   "Other ways": "Другие варианты",
   "Outages": "Отключения",
   "outlet": "СМИ",
-  "Outlet grades": "Рейтинг СМИ",
+  "Outlet grades": "Оценки СМИ",
   "outlet so far. Needs": "СМИ пока. Нужно ещё",
   "Outlets": "СМИ",
   "outlets": "СМИ",
@@ -1105,11 +1105,11 @@ WWPL10N.add("ru", {
   "Password": "Пароль",
   "Past weekly emails": "Прошлые еженедельные письма",
   "Paste a full address that starts with https:// or webcal://": "Вставьте полный адрес, начинающийся с https:// или webcal://",
-  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it is added to the story's sources and counts toward your contributor badge.": "Вставьте ссылку на материал другого СМИ об этом событии. Мы проверим, что речь о том же событии; если всё подтвердится, ссылка добавится к источникам новости и засчитается в ваш значок участника.",
+  "Paste a link to another outlet's report of this event. We check that it reports the same event; if it holds up, it is added to the story's sources and counts toward your contributor badge.": "Вставьте ссылку на материал другого СМИ об этом событии. Мы проверим, что речь о том же событии; если всё подтвердится, ссылка добавится к источникам события и засчитается для вашего значка участника.",
   "Path, 24 h": "Траектория, 24 ч",
   "Pause the replay": "Пауза повтора",
   "Pay for Pro now instead": "Оплатить Pro сразу",
-  "Pay once, keep it.": "Платите один раз, пользуйтесь всегда.",
+  "One payment, no renewal.": "Один платёж, без продления.",
   "Pay with Google Play, in the app": "Оплата через Google Play в приложении",
   "PAYMENT": "ОПЛАТА",
   "Payment didn't go through. Nothing was charged.": "Оплата не прошла. Деньги не списаны.",
@@ -1160,7 +1160,7 @@ WWPL10N.add("ru", {
   "Previous page": "Предыдущая страница",
   "Previous settings": "Предыдущие настройки",
   "Price": "Цена",
-  "Prices in US dollars, tax added where it applies.": "Цены в долларах США, налог добавляется, где положено.",
+  "Prices in US dollars, tax added where it applies.": "Цены в долларах США; налог добавляется, где это применимо.",
   "Primorsko-Akhtarsk area, Russia": "Район Приморско-Ахтарска, Россия",
   "Print": "Печать",
   "Printer could not reach the report": "Принтер не смог получить отчёт",
@@ -1214,12 +1214,12 @@ WWPL10N.add("ru", {
   "RCV": "RCV",
   "Read": "Читать",
   "Read at": "Считано в",
-  "Read it at the outlet": "Читать на сайте издания",
+  "Read it at the outlet": "Читать на сайте СМИ",
   "Read past weekly emails for free": "Читать прошлые письма бесплатно",
   "Read the bulletin on easa.europa.eu": "Читать бюллетень на easa.europa.eu",
   "Read the whole brief in today's paper": "Прочитайте всю сводку в сегодняшней газете",
   "Reading": "Читаем",
-  "Real recordings when you press a key, a switch or paper": "Настоящие записи, когда вы нажимаете клавишу, переключатель или бумагу",
+  "Real recordings when you press a key, a switch or paper": "Настоящие записи звуков клавиш, переключателей и бумаги",
   "Receipt": "Чек",
   "RECEIPT": "ЧЕК",
   "RECEIVED": "ПОЛУЧЕНА",
@@ -1228,7 +1228,7 @@ WWPL10N.add("ru", {
   "Recorded events": "Зафиксировано событий",
   "Rectangle": "Прямоугольник",
   "Red and green": "Красный и зелёный",
-  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "Красный значит, что число сообщений выросло выше обычного недавнего уровня страны; зелёный значит, что упало. Это описывает освещение, а не то, кто прав.",
+  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "Красный: сообщений больше обычного для этой страны за последнее время; зелёный: меньше. Цвет говорит об освещении в СМИ, а не о том, кто прав.",
   "Reddit": "Reddit",
   "Reference": "Номер обращения",
   "Refresh": "Обновление",
@@ -1271,20 +1271,20 @@ WWPL10N.add("ru", {
   "Same story twice": "Одно и то же событие дважды",
   "Sample events for review.": "Примеры событий для проверки.",
   "Sample events for review. Deaths appear only from UCDP records, weeks later.": "Примеры событий для проверки. Число погибших появляется только по данным UCDP, спустя недели.",
-  "Sample: a yearly composite.": "Пример: годовое сводное изображение.",
+  "Sample: a yearly composite.": "Пример: сводный снимок за год.",
   "Sample: the prototype does not send anything.": "Пример: прототип ничего не отправляет.",
   "Sanctions": "Санкции",
   "SANCTIONS": "САНКЦИИ",
   "Saratov region, Russia": "Саратовская область, Россия",
   "Sat": "сб",
-  "Satellite fire, within 100 km and 24 h (NASA FIRMS)": "Пожары со спутника, 100 км и 24 ч (NASA FIRMS)",
+  "Satellite fire, within 100 km and 24 h (NASA FIRMS)": "Пожары со спутника в радиусе 100 км за 24 ч (NASA FIRMS)",
   "Satellite view": "Спутниковый вид",
   "Saturday": "суббота",
   "Save": "Сохранить",
   "Save 25%": "−25%",
   "Saved on this device.": "Сохранено на этом устройстве.",
   "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "Сохранено. Этот браузер блокирует наши уведомления. Разрешите их в настройках сайта, чтобы получать оповещения здесь.",
-  "Saved. This browser cannot show notifications. The app can.": "Сохранено. Этот браузер не умеет показывать уведомления. Приложение умеет.",
+  "Saved. This browser cannot show notifications. The app can.": "Сохранено. Этот браузер не поддерживает уведомления; в приложении они работают.",
   "Saving": "Сохраняем",
   "Saw something about Japan's budget": "Видел что-то про бюджет Японии",
   "Scan with your phone, or": "Отсканируйте телефоном или",
@@ -1382,7 +1382,7 @@ WWPL10N.add("ru", {
   "Slack and Teams": "Slack и Teams",
   "Slack, Teams": "Slack, Teams",
   "Small": "Маленький",
-  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Сплошные метки обозначают проверенные записи UCDP, пунктирные оценены по сообщениям СМИ. Места размыты примерно до 55 км. Число погибших берётся только из записей UCDP.",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Сплошные метки: проверенные записи UCDP; пунктирные: оценки по сообщениям СМИ. Места размыты примерно до 55 км. Число погибших берётся только из записей UCDP.",
   "Something else": "Другое",
   "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Что-то сломалось у нас при отрисовке. Аккаунт и оповещения не пострадали.",
   "Something went wrong on our side. Try again in a minute.": "У нас что-то пошло не так. Попробуйте снова через минуту.",
@@ -1393,11 +1393,11 @@ WWPL10N.add("ru", {
   "Sounds": "Звуки",
   "Source": "Источник",
   "Source counts, labels and corrections are": "Числа источников, пометки и исправления",
-  "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
+  "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Источник: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Источники",
   "Sources and corrections on every story": "Источники и исправления у каждого события",
   "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Предложенные вами источники и ошибки, о которых вы сообщили, остаются в материалах, но подписаны «удалённый аккаунт» вместо вашего имени.",
-  "Sources, earliest first": "Источники по времени",
+  "Sources, earliest first": "Источники, сначала ранние",
   "South Korea": "Южная Корея",
   "South Lebanon": "Южный Ливан",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Удар по Южному мосту перенесён из России в Украину, теперь 3 СМИ",
@@ -1427,7 +1427,7 @@ WWPL10N.add("ru", {
   "Stories grouped": "Группы событий",
   "stories on file": "в досье",
   "Stories placed by the hour of their latest report": "События расставлены по часу последнего сообщения",
-  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "События со СМИ, пометками и временем. Места стран. Исправления. Правила те же, что в приложении: без баллов, только заголовки и ссылки.",
+  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "События со СМИ, пометками и временем. Рейтинг стран. Исправления. Правила те же, что в приложении: без баллов, только заголовки и ссылки.",
   "Stories, alerts and the globe come back when you reconnect. Nothing you did is lost.": "События, оповещения и глобус вернутся после подключения. Ничего из сделанного не пропадёт.",
   "Stories, newest first": "События, сначала новые",
   "Storm": "Шторм",
@@ -1450,7 +1450,7 @@ WWPL10N.add("ru", {
   "Switch": "Сменить",
   "Switch language": "Сменить язык",
   "Switch sounds": "Звуки переключателей",
-  "Switches save as you flip them": "Переключатели сохраняются сразу",
+  "Switches save as you flip them": "Изменения сохраняются сразу",
   "Syria": "Сирия",
   "Taiwan": "Тайвань",
   "Taken. Try another.": "Уже занято. Попробуйте другое.",
@@ -1536,11 +1536,11 @@ WWPL10N.add("ru", {
   "The shelf": "Полка",
   "the staff pages": "служебные страницы",
   "The switches, paper and station machinery are real recordings from": "Для переключателей, бумаги и механизмов станции взяты настоящие записи с",
-  "The three sizes of the Live Activity": "Три размера активности в реальном времени",
+  "The three sizes of the Live Activity": "Три размера «Живой активности»",
   "The trip has to end on or after the day it starts.": "Поездка должна заканчиваться в день начала или позже.",
   "the Ukrainian Air Force statement": "заявление Воздушных сил Украины",
   "The week's summary from the weekly email": "Сводка недели из еженедельного письма",
-  "The week's top stories and its summary on one page, with a PDF to keep.": "Главные события недели и сводка на одной странице, плюс PDF на память.",
+  "The week's top stories and its summary on one page, with a PDF to keep.": "Главные события недели и сводка на одной странице, плюс PDF для архива.",
   "The weekly brief, by email": "Еженедельная сводка на почту",
   "The weekly email is stopped": "Еженедельное письмо отключено",
   "The weekly report": "Еженедельный отчёт",
@@ -1553,8 +1553,8 @@ WWPL10N.add("ru", {
   "Then you go back to Free. Nothing renews.": "Затем вернётся бесплатный тариф. Ничего не продлевается.",
   "There is nothing to renew.": "Продлевать нечего.",
   "There's no page at this address": "По этому адресу страницы нет",
-  "They drop down under the ALERTS lamp at the top": "Появляются под лампой ALERTS вверху",
-  "Things are easing": "Обстановка смягчается",
+  "They drop down under the ALERTS lamp at the top": "Появляются под лампой «СИГНАЛЫ» вверху",
+  "Reporting is easing": "Сообщений всё меньше",
   "This deletes": "Будет удалён аккаунт",
   "This is not an emergency service. In an emergency call your local emergency number.": "Это не служба экстренной помощи. В экстренной ситуации звоните по местному номеру экстренных служб.",
   "This is the last step. It deletes": "Это последний шаг. Будет удалён",
@@ -1588,12 +1588,12 @@ WWPL10N.add("ru", {
   "Today's brief": "Сводка за сегодня",
   "Today's brief and every source": "Сегодняшняя сводка и все источники",
   "Today's brief on the globe, the top three with their counts; stretch it to show more.": "Сводка за сегодня на глобусе, первые три с числами; растяните, чтобы увидеть больше.",
-  "Today's brief, 3 to 5 verified changes": "Сегодняшняя сводка, 3–5 проверенных изменений",
+  "Today's brief, up to 5 verified changes": "Сегодняшняя сводка, до 5 проверенных изменений",
   "Today's brief, every source, 2 places and 5 alerts a day, free. No card.": "Сегодняшняя сводка, все источники, 2 места и 5 оповещений в день, бесплатно. Без карты.",
   "Today's brief, every source, 2 places, 7 days of history": "Сегодняшняя сводка, все источники, 2 места, история за 7 дней",
   "Today's brief, list view": "Сегодняшняя сводка, список",
   "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "Сводка за сегодня: каждое проверенное изменение точкой на глобусе, первые три с числами.",
-  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "Сегодняшняя сводка: не больше пяти изменений, и всё. У каждого указаны СМИ, а красный или зелёный показывает, растёт число сообщений или снижается.",
+  "Today's brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.": "В сегодняшней сводке до пяти изменений. У каждого указаны СМИ, а красный или зелёный показывает, растёт число сообщений или снижается.",
   "Today's paper": "Сегодняшняя газета",
   "Today's verified changes, each with its sources.": "Проверенные изменения за сегодня, у каждого указаны источники.",
   "Today's verified changes, newest first.": "Проверенные изменения за сегодня, сначала новые.",
@@ -1653,7 +1653,7 @@ WWPL10N.add("ru", {
   "Unfollowed": "Вы отписались",
   "UNHCR Refugee Population Statistics Database": "UNHCR Refugee Population Statistics Database",
   "Unlimited": "Без ограничений",
-  "Unlocked just now:": "Только что открыто:",
+  "Now included:": "Теперь входит:",
   "Up to": "До",
   "Up to 200 alerts a day": "До 200 оповещений в день",
   "Up to 3 countries, every Monday, with sources. Free, no account.": "До 3 стран, по понедельникам, с источниками. Бесплатно, без аккаунта.",
@@ -1661,7 +1661,7 @@ WWPL10N.add("ru", {
   "Up to 5 alerts a day": "До 5 оповещений в день",
   "Up to 50 alerts a day": "До 50 оповещений в день",
   "Up to 50 alerts a day, or a daily or weekly summary": "До 50 оповещений в день или сводка за день либо неделю",
-  "Up to five changes, then you're done": "Не больше пяти изменений, и всё",
+  "Each brief has up to five changes": "В каждой сводке до пяти изменений",
   "Updated": "Обновлено",
   "Upgrade": "Улучшить",
   "Upgrade to Pro+": "Перейти на Pro+",
@@ -1707,9 +1707,9 @@ WWPL10N.add("ru", {
   "Waiting for Dodo Payments to confirm it. This usually takes a few seconds.": "Ждём подтверждения от Dodo Payments. Обычно это занимает несколько секунд.",
   "Watch": "Наблюдение",
   "watch": "наблюдение",
-  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "Смотрите на Киев. Первое сообщение оставляет бледное пунктирное кольцо, второе добавляется к нему. Когда третье независимое СМИ подтверждает, метка становится сплошной. Только тогда может уйти оповещение.",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.": "Смотрите на Киев. Первое сообщение оставляет бледное пунктирное кольцо, второе дополняет его. Когда подтверждает третье независимое СМИ, метка становится сплошной и можно рассылать оповещения.",
   "Watched by": "Мониторинг",
-  "We are a small team and do not promise response or uptime times.": "Мы небольшая команда и не обещаем сроков ответа или времени работы.",
+  "We are a small team and do not promise response or uptime times.": "Мы небольшая команда и не обещаем сроков ответа и бесперебойной работы.",
   "We could not find that.": "Не удалось найти.",
   "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "Мы считаем СМИ, которые сообщают об одном и том же событии, а не все статьи о стране. Если их меньше трёх, событие остаётся неподтверждённым и оповещений не отправляет.",
   "We emailed this receipt.": "Мы отправили этот чек на почту.",
@@ -1723,7 +1723,7 @@ WWPL10N.add("ru", {
   "We send a written quote. No payment is taken on this page.": "Мы пришлём письменное предложение. На этой странице оплаты нет.",
   "We sent a link to": "Мы отправили ссылку на",
   "We sent a link. The brief starts once you open it.": "Ссылка отправлена. Откройте её, и сводки начнут приходить.",
-  "We show headlines and link to the outlet. Full articles stay with their publishers.": "Мы показываем заголовки и ссылку на издание. Полные статьи остаются у издателей.",
+  "We show headlines and link to the outlet. Full articles stay with their publishers.": "Мы показываем заголовки и ссылку на СМИ. Полные статьи остаются у издателей.",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "Мы показываем заголовок и ссылку на СМИ. Полные статьи остаются у издателей.",
   "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Мы используем аналитические файлы cookie (Google Analytics), чтобы видеть, какие экраны открывают. Пока вы не согласитесь, они выключены. Без рекламы, и мы ничего не продаём.",
   "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "Мы считаем посещения через Google Analytics. В ЕС, Великобритании и Швейцарии он включается только с вашего согласия.",
@@ -1738,7 +1738,7 @@ WWPL10N.add("ru", {
   "Weekly brief": "Еженедельная сводка",
   "Weekly brief by email": "Сводка за неделю",
   "Weekly brief off. You can turn it back on here any time.": "Еженедельная сводка выключена. Её можно снова включить здесь в любой момент.",
-  "Weekly brief on. It arrives on Monday mornings, in your language.": "Еженедельная сводка включена. Она приходит по понедельникам утром, на вашем языке.",
+  "Weekly brief on. It arrives on Monday mornings, in your language.": "Еженедельная сводка включена. Приходит по понедельникам утром на вашем языке.",
   "Weekly brief, product news and offers by email": "Еженедельная сводка, новости продукта и предложения на почту",
   "Weekly briefs read:": "Прочитано еженедельных сводок:",
   "Weekly email": "Еженедельное письмо",
@@ -1760,7 +1760,7 @@ WWPL10N.add("ru", {
   "What dropped": "Что пропало",
   "What gets in.": "Что попадает.",
   "What happened in Burkina Faso?": "Что случилось в Буркина-Фасо?",
-  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "Что произошло, в четырёх уровнях, и рядом всегда указана причина. Это не связано с красным и зелёным. Контурная метка значит, что всё ещё может измениться, пока не подтвердят три СМИ.",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "Тяжесть произошедшего по шкале из четырёх ступеней, причина всегда указана рядом. С красным и зелёным это не связано. Контурная метка значит, что оценка может измениться, пока не подтвердят три СМИ.",
   "What is free and what you pay for": "Что бесплатно и за что вы платите",
   "What is going on with the oil tankers?": "Что происходит с нефтяными танкерами?",
   "What is wrong": "Что не так",
@@ -1778,9 +1778,9 @@ WWPL10N.add("ru", {
   "What you need": "Что нужно",
   "WhatsApp": "WhatsApp",
   "When a third outlet confirms it, or after 8 hours without one.": "Когда третье СМИ подтвердит или через 8 часов без подтверждения.",
-  "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "Когда у другого приложения тоже есть активность: глобус в кольце, которое заполняется с каждым СМИ.",
+  "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "Когда у другого приложения тоже есть «Живая активность»: глобус в кольце, которое заполняется с каждым СМИ.",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "Когда 7 дней закончатся, вы вернётесь на бесплатный тариф. Ничего не списывается, пока вы сами не выберете тариф.",
-  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "Когда мы исправляем место, число или пометку, исправление публикуется с отметкой времени. Ничего не меняется втихую.",
+  "Every fix to a place, a count or a label is listed with its time.": "Каждое исправление места, числа или пометки публикуется с отметкой времени.",
   "When, UTC": "Когда, UTC",
   "Where it comes from.": "Откуда.",
   "Where it ranks": "Место в рейтинге",
@@ -1793,11 +1793,11 @@ WWPL10N.add("ru", {
   "Widgets and the Dynamic Island": "Виджеты и Dynamic Island",
   "Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.": "Виджеты добавляются на устройстве: установите приложение WeWantPeace на телефон или виджет для рабочего стола на компьютер, затем выберите страну в виджете.",
   "Widgets for your desktop and phone": "Виджеты для компьютера и телефона",
-  "Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.": "Здесь виджеты одного цвета, в тон обоям. Активность в реальном времени сохраняет свои цвета.",
+  "Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.": "Здесь виджеты одного цвета, в тон обоям. «Живая активность» сохраняет свои цвета.",
   "Widgets, sharing and invites": "Виджеты, публикация и приглашения",
   "Wildfire": "Лесной пожар",
   "Window": "Окно",
-  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "Если на пульте включены быстрые оповещения, ещё не проверенное сообщение о месте, на которое вы подписаны, становится активностью в реальном времени. Она считает СМИ, пока третье независимое не подтвердит.",
+  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "Если на пульте включены быстрые оповещения, ещё не проверенное сообщение о месте, на которое вы подписаны, становится «Живой активностью». Она считает СМИ, пока третье независимое не подтвердит.",
   "with the email on your receipt.": "и укажите почту из чека.",
   "with your message in it. Nothing is sent until you send that email.": "с вашим сообщением. Ничего не уйдёт, пока вы сами не отправите это письмо.",
   "Work email": "Рабочая почта",
@@ -1835,7 +1835,7 @@ WWPL10N.add("ru", {
   "You came here from 90 days of history.": "Вы перешли сюда из истории за 90 дней.",
   "You came here from the place limit.": "Вы перешли сюда из-за лимита мест.",
   "You came here from the weekly report.": "Вы перешли сюда из еженедельного отчёта.",
-  "You came here from: adding a third place.": "Вы пришли сюда, добавляя третье место.",
+  "You came here from: adding a third place.": "Вы перешли сюда, когда добавляли третье место.",
   "You can make a new account with the same email at any time.": "Новый аккаунт на ту же почту можно создать в любой момент.",
   "You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan.": "Сначала можно 7 дней попробовать без карты; потом, если не выбрать тариф, вернётся бесплатный.",
   "You go back to Free when the pass ends.": "Когда пропуск закончится, вернётся бесплатный тариф.",
@@ -1853,7 +1853,7 @@ WWPL10N.add("ru", {
   "Your account": "Ваш аккаунт",
   "Your account is deleted": "Ваш аккаунт удалён",
   "your alerts": "ваши оповещения",
-  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "Ваш браузер не может показать 3D-глобус, поэтому вот та же сводка в виде газеты.",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "Ваш браузер не может показать 3D-глобус, поэтому показываем ту же сводку в виде газеты.",
   "Your countries": "Ваши страны",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "На устройстве включено уменьшение движения, поэтому глобус выключен, а сводка показана в виде газеты.",
   "Your list is full again. Unfollow another place first.": "Список снова заполнен. Сначала отпишитесь от другого места.",
@@ -1907,7 +1907,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Posted on (.+)\\. The link preview shows (\\d+) outlets?\\.$",
-   "Опубликовано в $1. В превью ссылки видны $2 СМИ."
+   "Опубликовано в $1. В превью ссылки число СМИ: $2."
   ],
   [
    "^Posted on (.+)\\. The link preview shows the invite card\\.$",
@@ -2091,7 +2091,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^(\\d+) independent outlets?$",
-   "$1 независимых СМИ"
+   "Независимых СМИ: $1"
   ],
   [
    "^and (\\d+) more outlets$",
@@ -2247,7 +2247,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^UCDP confirmed this event weeks later, with a best estimate of (\\d+) deaths?\\.$",
-   "UCDP подтвердила это событие через несколько недель. Лучшая оценка числа погибших: $1."
+   "UCDP подтвердила это событие через несколько недель. Наиболее вероятное число погибших: $1."
   ],
   [
    "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
@@ -2259,7 +2259,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^We read about (\\d+) news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "Мы круглосуточно читаем около $1 новостных лент. Сегодня в сводке проверенных изменений: $2 из $3 просмотренных событий, и у каждого указаны СМИ, которые о нём сообщили."
+   "Мы круглосуточно читаем около $1 новостных лент. Из $3 просмотренных сегодня событий в сводку вошло проверенных изменений: $2. У каждого указаны СМИ, которые о нём сообщили."
   ],
   [
    "^(\\d+) changes, about (\\d+) minutes to read\\.$",
@@ -2310,8 +2310,8 @@ WWPL10N.add("ru", {
    "$1 отменён. Он работает до $t2, больше списаний не будет."
   ],
   [
-   "^(Pro\\+?) continues\\. Nothing changes\\.$",
-   "$1 продолжается. Ничего не меняется."
+   "^(Pro\\+?) stays on as before\\.$",
+   "$1 работает как прежде."
   ],
   [
    "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
@@ -2438,7 +2438,7 @@ WWPL10N.add("ru", {
    "$t1, Pro"
   ],
   [
-   "^(\\d+) countries\\. Darker, deeper drop\\.$",
+   "^(\\d+) countries\\. Darker means a deeper drop\\.$",
    "Стран: $1. Чем темнее, тем сильнее спад."
   ],
   [
@@ -2454,16 +2454,16 @@ WWPL10N.add("ru", {
    "Наводнения, сотрясения от землетрясений, гари и оползни в пределах участка, который картировал Copernicus. Бегущая линия: карта ещё готовится ($1 из $2). Не для решений о безопасности."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms are still displaced at home\\. Most fled from (.+): (.+)\\.$",
-   "Одна точка означает около 150 000 человек. Движущиеся точки пересекают границы; скопления остаются перемещёнными внутри страны. Больше всего бежали из страны $1: $2."
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters are displaced at home\\. Most fled from (.+): (.+)\\.$",
+   "Одна точка означает около 150 000 человек. Движущиеся точки пересекают границы; скопления показывают тех, кто перемещён внутри страны. Больше всего бежали из страны $1: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms live in the host country\\. (.+) hosts the most: (.+)\\.$",
-   "Одна точка означает около 150 000 человек. Движущиеся точки пересекают границы; скопления живут в принимающей стране. Больше всего людей принимает страна $1: $2."
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters live in the host country\\. (.+) hosts the most: (.+)\\.$",
+   "Одна точка означает около 150 000 человек. Движущиеся точки пересекают границы; скопления показывают живущих в принимающей стране. Больше всего людей принимает страна $1: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; No figures to show right now\\.$",
-   "Одна точка означает около 150 000 человек. Движущиеся точки пересекают границы; сейчас данных нет."
+   "^Each dot is about 150,000 people\\. No figures to show right now\\.$",
+   "Одна точка означает около 150 000 человек. Сейчас данных нет."
   ],
   [
    "^Each flicker is a satellite fire detection, whiter for more heat\\. Grey plumes drift with the wind\\. ([\\d,]+) of ([\\d,]+) shown\\.$",
@@ -2615,7 +2615,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^We read news feeds from outlets around the world, around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "Мы круглосуточно читаем новостные ленты СМИ со всего мира. Сегодня в сводке проверенных изменений: $1 из $2 просмотренных событий, и у каждого указаны СМИ, которые о нём сообщили."
+   "Мы круглосуточно читаем новостные ленты СМИ со всего мира. Из $2 просмотренных сегодня событий в сводку вошло проверенных изменений: $1. У каждого указаны СМИ, которые о нём сообщили."
   ],
   [
    "^About (\\d+) news feeds, read in a full pass about every (\\d+) minutes$",
@@ -2679,7 +2679,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^(X|Reddit|Telegram) opens in a new tab with the link\\. Nothing is posted until you post it there\\.$",
-   "$1 откроется в новой вкладке со ссылкой. Ничего не будет опубликовано, пока вы не опубликуете это там."
+   "$1 откроется в новой вкладке со ссылкой. Без вашего подтверждения там ничего не появится."
   ],
   [
    "^Link preview: (.+)$",
@@ -2719,7 +2719,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^News feeds from outlets around the world, read in full passes through the day\\. Each story names its outlets and their times\\.$",
-   "Новостные ленты СМИ со всего мира, полностью прочитываемые в течение дня. У каждого события указаны СМИ и время."
+   "Новостные ленты СМИ со всего мира, которые мы целиком читаем несколько раз в день. У каждого события указаны СМИ и время."
   ],
   [
    "^Continued on A(\\d+)$",
@@ -2814,16 +2814,16 @@ WWPL10N.add("ru", {
    "CABIN W1 · ПН $1 $t2 $3"
   ],
   [
-   "^One change mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "На этой неделе важнее всего было одно изменение, подтверждённое тремя и более независимыми СМИ."
+   "^This week's top change, confirmed by three or more independent outlets\\.$",
+   "Главное изменение недели, подтверждённое тремя и более независимыми СМИ."
   ],
   [
-   "^Two changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "На этой неделе важнее всего были два изменения, каждое подтверждено тремя и более независимыми СМИ."
+   "^This week's top two changes, each confirmed by three or more independent outlets\\.$",
+   "Два главных изменения недели, каждое подтверждено тремя и более независимыми СМИ."
   ],
   [
-   "^Three changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "На этой неделе важнее всего были три изменения, каждое подтверждено тремя и более независимыми СМИ."
+   "^This week's top three changes, each confirmed by three or more independent outlets\\.$",
+   "Три главных изменения недели, каждое подтверждено тремя и более независимыми СМИ."
   ],
   [
    "^This week in one line$",
@@ -2867,7 +2867,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Pro trial: (\\d+) days left\\.$",
-   "Пробный Pro: осталось дней: $1."
+   "Пробный Pro, осталось дней: $1."
   ],
   [
    "^To 1 confirmed contact$",
@@ -2959,7 +2959,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^(.+) removed\\. They get no more check-ins\\.$",
-   "Контакт $1 удалён. Сообщения больше не будут приходить."
+   "Контакт $1 удалён. Ваши сообщения ему больше не придут."
   ],
   [
    "^(\\d+) km$",
@@ -3067,7 +3067,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^You[’']re not following any place\\. (Free|Pro\\+?|Business) follows up to (\\d+): a country, or a city with the area around it\\.$",
-   "Вы не подписаны ни на одно место. На тарифе $t1 можно до $2: страна или город с зоной вокруг."
+   "Вы не подписаны ни на одно место. На тарифе $t1 лимит мест: $2 (страна или город с зоной вокруг)."
   ],
   [
    "^Your limit is (\\d+) alerts a day on (Free|Pro\\+?|Business)\\. Critical events still arrive past it\\.$",
@@ -3127,7 +3127,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Agreed on (.+)$",
-   "Согласие с $t1"
+   "Согласие: $t1"
   ],
   [
    "^Email on since (.+)$",
@@ -3203,7 +3203,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Grade ([A-D])$",
-   "Рейтинг $1"
+   "Оценка $1"
   ],
   [
    "^the report at (.+)$",
@@ -3287,7 +3287,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Cont'd from (\\d+-\\d+)$",
-   "Продолжение $1"
+   "Начало на с. $1"
   ],
   [
    "^Outlet grades: ([A-D])$",
@@ -3351,7 +3351,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^All (\\d+) places in use$",
-   "Заняты все $1 мест"
+   "Мест занято: все $1"
   ],
   [
    "^(Free|Pro|Pro trial|Travel pass|Business|Staff) follows up to (\\d+) places, each a country or a city with a radius\\. You follow (.+)\\.$",
