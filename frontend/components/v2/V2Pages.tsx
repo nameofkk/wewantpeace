@@ -26,7 +26,10 @@ declare global {
 }
 
 // 바뀌면 브라우저 캐시를 새로 받도록 (sync_v2.py 로 다시 만들 때 함께 올린다)
-const V = "1";
+const V = "2";
+
+// 화면 사전이 있는 언어 (영어는 원문이라 사전 없음). 캐빈(V2App)과 같은 /v2/i18n 사전을 쓴다
+const L10N_LANGS = ["ko", "zh", "ja", "es", "pt", "fr", "ru", "ar", "id"];
 
 // 옛 화면의 로딩 스플래시는 숨긴다 (시안 페이지는 바로 그려진다)
 const WAIT_CSS = "html:has(#wwpPages) #__splash,html:has(#wwpPages) #react-splash{display:none!important}";
@@ -109,7 +112,18 @@ export function V2Pages({
         document.head.appendChild(l);
       }
     };
-    loadScript(`/v2/pages.js?v=${V}`)
+    // 화면 글자: 시안은 영어로만 쓴다. 다른 언어는 사전 엔진 + 그 언어 사전을 pages.js 보다 먼저 읽어 두면
+    // pages.js 가 그리는 글자를 바로 바꾼다. 사전에 없는 문장(약관 영어 본문, 기사 제목 같은 데이터)은 그대로.
+    // 사전을 못 읽으면 영어로 보인다 (대체 언어 = 영어)
+    const dicted = L10N_LANGS.includes(lang);
+    if (dicted) window.WWP_LANG = lang;
+    const dict = dicted
+      ? loadScript(`/v2/i18n/l10n.js?v=${V}`)
+          .then(() => loadScript(`/v2/i18n/${lang}.js?v=${V}`))
+          .catch((e) => console.warn("[v2 pages] 사전 없음, 영어로 보입니다", e))
+      : Promise.resolve();
+    dict
+      .then(() => loadScript(`/v2/pages.js?v=${V}`))
       .then(() => {
         fonts();
         if (root.current && window.__wwpPages) window.__wwpPages(root.current);

@@ -79,9 +79,10 @@ def build(pages: str, out: Path) -> None:
     css = _sub(r"(?<![\w.#-])main(?=\s*\{)", "div:where(#pg)", css, 5, "본문 자리 main 선택자")
 
     # ── 스크립트: data.js(표본)는 빼고, 인라인 두 개(캐빈 이야기 이어받기, 본 스크립트)를 순서대로 ──
+    # 언어 사전 엔진(i18n/l10n.js)은 운영에서 V2Pages.tsx 가 언어 사전과 함께 먼저 읽으므로 뺀다
     srcs = re.findall(r'<script src="([^"]+)"></script>', body)
-    if srcs != ["data.js"]:
-        sys.exit(f"[sync_v2_pages] 바깥 스크립트가 data.js 하나여야 하는데 {srcs} 입니다.")
+    if srcs != ["i18n/l10n.js", "data.js"]:
+        sys.exit(f"[sync_v2_pages] 바깥 스크립트가 i18n/l10n.js, data.js 두 개여야 하는데 {srcs} 입니다.")
     inline = re.findall(r"<script>(.*?)</script>", body, flags=re.S)
     if len(inline) != 2:
         sys.exit(f"[sync_v2_pages] 인라인 스크립트가 2개여야 하는데 {len(inline)}개입니다.")
@@ -119,6 +120,8 @@ def build(pages: str, out: Path) -> None:
         + "window.__WWP_PAGES_FONTS=" + json.dumps(fonts) + ";\n"
         + "window.__wwpPages=function(root){\n"
         + "root.innerHTML=" + json.dumps(markup, ensure_ascii=False) + ";\n"
+        # 다른 언어: 사전(/v2/i18n/<언어>.js)을 읽어 두었으면 그린 화면의 영어를 바꾸고, 이후 그리는 글자도 따라간다
+        + "if(window.WWPL10N)window.WWPL10N.run(root);\n"
         + js
         + "\n};\n"
     )
