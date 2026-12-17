@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;background:#04070c;overflow:hidden}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;background:#04070c;color:#f2f5f9;font-family:Inter,system-ui,sans-serif}
+#cam{position:absolute;inset:0}
+.L{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;opacity:0;transform-origin:50% 50%;will-change:transform}
+.wrap{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;opacity:0}
+.wrap>img{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;transform-origin:0 0}
+#scr{position:absolute;inset:0;pointer-events:none;opacity:0}
+/* the big words: the home page's face, one size for every feature line, set left on a dark floor so they always read */
+.cap{position:absolute;left:96px;right:96px;bottom:92px;font:500 92px/1.02 Newsreader,serif;letter-spacing:-.022em;color:#f4f6f9;opacity:0}
+.cap.top{bottom:auto;top:72px}
+.cap .w{display:inline-block;white-space:pre;will-change:transform}
+.cap.hook{font-size:118px}
+#ttl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0}
+#ttl p{font:500 168px/1 Newsreader,serif;letter-spacing:-.028em}
+#ttl .l2{display:block}
+#ttl .w{display:inline-block;white-space:pre}
+/* the lifted card: a piece of the same frame, raised off the screen with a contact shadow */
+#pop{position:absolute;overflow:hidden;border-radius:14px;opacity:0;box-shadow:0 2px 0 rgba(255,255,255,.07) inset,0 0 0 1px rgba(255,255,255,.16),0 30px 70px rgba(0,0,0,.6),0 8px 18px rgba(0,0,0,.45)}
+#pop img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+/* the layer grid */
+#grid{position:absolute;inset:0;opacity:0}
+.tile{position:absolute;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.55);background:#05080d}
+.tile img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.tile b{position:absolute;left:14px;bottom:14px;font:600 19px/1 Inter;letter-spacing:.005em;color:#f2f5f9;background:rgba(6,9,14,.78);padding:9px 12px 9px 30px;border-radius:7px;white-space:nowrap}
+.tile b i{position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%}
+.tile b span{font-weight:400;color:rgba(242,245,249,.72)}
+#pills{position:absolute;left:0;right:0;top:902px;display:flex;justify-content:center;align-items:center;gap:14px;opacity:0}
+#pills .pl{font:600 26px/1 Inter;color:#f2f5f9;padding:13px 20px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
+#pills .pk{font:400 30px/1 Inter;color:rgba(242,245,249,.6)}
+/* before / after */
+#bl{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f4f6f9;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 24px rgba(0,0,0,.5);opacity:0}
+.chip{position:absolute;top:44px;font:600 24px/1 Inter;letter-spacing:.01em;padding:12px 18px;border-radius:999px;opacity:0;white-space:nowrap}
+#cb{background:rgba(8,11,16,.82);color:#e9edf2;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
+#ca{background:#f4f6f9;color:#0b0f15}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0}
+#end .mk{display:block;width:84px;height:84px;margin:0 auto 30px;color:#eef2f8}
+#end h1{font:500 104px/1 Newsreader,serif;letter-spacing:-.024em}
+#end .tg{margin-top:26px;font:400 30px/1.35 Inter;color:rgba(236,240,245,.8)}
+#end .u{margin-top:18px;font:500 26px/1 Inter;letter-spacing:.02em;color:rgba(236,240,245,.62)}
+#end .fn{position:absolute;left:0;right:0;bottom:48px;font:400 20px/1 Inter;color:rgba(236,240,245,.5)}
+#gr{position:absolute;inset:-64px;pointer-events:none;opacity:.018;mix-blend-mode:screen}
+</style></head><body>
+<div id="st">
+ <div id="cam">
+  <img id="A" class="L"><img id="B" class="L"><img id="G" class="L">
+  <div id="grid"></div>
+  <div id="scr"></div>
+  <div id="pop"><img id="popi"></div>
+  <div id="bl"></div><span class="chip" id="cb">Before</span><span class="chip" id="ca">After</span>
+  <div id="pills"><span class="pl">NASA</span><span class="pk">+</span><span class="pl">Copernicus</span><span class="pk">+</span><span class="pl">UNHCR</span><span class="pk">+</span><span class="pl">EASA</span></div>
+  <p class="cap" id="cap"></p>
+  <div id="ttl"><p><span class="l2"><span class="w">WeWantPeace,</span></span><span class="l2"><span class="w">redesigned.</span></span></p></div>
+ </div>
+ <div id="end"><div><svg class="mk" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z" fill="currentColor" opacity=".2"/><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="18" cy="9.6" r="1.8" fill="currentColor"/></svg>
+  <h1>WeWantPeace</h1><p class="tg">What changed in the world today, and who reported it</p><p class="u">wewantpeace.live</p></div>
+  <p class="fn">The redesigned screens are shown with sample data.</p></div>
+ <div id="flash"></div>
+ <canvas id="gr" width="2048" height="1208"></canvas>
+</div>
+<script src="timeline4.js"></script>
+</body></html>
