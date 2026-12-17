@@ -13,6 +13,7 @@ const back = u => { u = clamp(u); const c = 1.4; return 1 + (c + 1) * Math.pow(u
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
 const FPS = 30, COUNTS = window.COUNTS || {};
 const pad = n => String(n).padStart(5, '0');
+const frN = (clip, n) => `frames/${clip}/${pad(clamp(n, 0, (COUNTS[clip] || 1) - 1))}.jpg`;
 const fr = (clip, cs) => { const n = COUNTS[clip] || 1; return `frames/${clip}/${pad(clamp(Math.round(cs * FPS), 0, n - 1))}.jpg` };
 const waits = [];
 const img = (el, src) => { if (el.dataset.s !== src) { el.dataset.s = src; el.src = src; waits.push(el.decode().catch(() => { })) } };
@@ -49,9 +50,9 @@ const SH = [
   { k: 'shot', t0: 31.0, t1: 31.5, clip: 'tour', ci: 9.6, r0: [210, 48, 1520], r1: [250, 70, 1440], cap: 'Account', mont: 1 },
   { k: 'shot', t0: 31.5, t1: 32.0, clip: 'tour', ci: 11.9, r0: [0, 228, 1440], r1: [40, 250, 1360], cap: 'Terms', mont: 1 },
   // the payoff: three before/after wipes
-  { k: 'ba', t0: 32, t1: 34, old: ['old2-home', .5], neo: ['home', 15.0], w0: .4, w1: 1.15 },
-  { k: 'ba', t0: 34, t1: 36, old: ['old2-feed', .5], neo: ['cab4', 3.4], w0: .4, w1: 1.15 },
-  { k: 'ba', t0: 36, t1: 38, old: ['old2-tension', .5], neo: ['cab2', 8.4], nr: [[60, 60, 1300], [100, 90, 1220]], w0: .4, w1: 1.15 },
+  { k: 'ba', t0: 32, t1: 34, old: ['old2-home', .5], neo: ['home', 14.0], w0: .3, w1: 1.05 },
+  { k: 'ba', t0: 34, t1: 36, old: ['old2-feed', .5], neo: ['cab4', 3.4], w0: .3, w1: 1.05 },
+  { k: 'ba', t0: 36, t1: 38, old: ['old2-tension', .5], neo: ['cab2', 8.4], nr: [[60, 60, 1300], [100, 90, 1220]], w0: .3, w1: 1.05 },
   { k: 'end', t0: 38, t1: 42 }];
 const TOTAL = SEC.total;
 
@@ -61,7 +62,7 @@ const TILES = [
   ['lay', 5.2, 'Airspace warnings', 'EASA', '#f2c94c'], ['lay', 6.6, 'Fires', 'NASA FIRMS', '#ff7a3d'], ['war', 2.2, 'Strikes', 'confirmed or estimated', '#ff6b57']];
 const TW = 540, TH = 304, GX = 24, GL = (1920 - 3 * TW - 2 * GX) / 2, GT = 232, TCROP = [560, 100, 800];
 const tileRect = i => [GL + (i % 3) * (TW + GX), GT + Math.floor(i / 3) * (TH + GX), TW, TH];
-{ const g = $('#grid'); g.innerHTML = TILES.map(t => `<div class="tile"><img><b><i style="background:${t[4]}"></i>${t[2]} <span>${t[3]}</span></b></div>`).join(''); }
+{ const g = $('#grid'); g.innerHTML = TILES.map(t => `<div class="tile"><img><img><b><i style="background:${t[4]}"></i>${t[2]} <span>${t[3]}</span></b></div>`).join(''); }
 
 /* film grain */
 { const g = $('#gr'), x = g.getContext('2d'), id = x.createImageData(g.width, g.height); let s = 7;
@@ -92,7 +93,7 @@ function caption(s, local) {
   C.style.opacity = 1;
   const at = s.mont ? .02 : (s.capAt ?? .2), step = s.mont ? 0 : .06, dur = s.mont ? .1 : .17;
   let i = 0; for (const w of C.children) { if (w.textContent === ' ') { w.style.opacity = 1; continue } const e = out3((local - at - i * step) / dur); w.style.opacity = e; w.style.transform = `translateY(${((1 - e) * (s.mont ? 16 : 40)).toFixed(1)}px)`; i++ }
-  const Sc = $('#scr'); Sc.style.opacity = 1;
+  const Sc = $('#scr'); Sc.style.opacity = s.mont ? 1 : out3(ramp(local, .14, .45)).toFixed(3);
   Sc.style.background = `linear-gradient(to top, rgba(4,7,12,${s.scrim || .86}) 0%, rgba(4,7,12,${(s.scrim || .86) * .62}) 24%, rgba(4,7,12,0) 50%)`;
 }
 
@@ -107,7 +108,8 @@ function render(t) {
   waits.length = 0;
   const A = $('#A'), B = $('#B'), G = $('#G');
   for (const e of [A, B, G]) { e.style.opacity = 0; e.style.clipPath = 'none' }
-  for (const id of ['#cap', '#scr', '#pop', '#grid', '#pills', '#bl', '#cb', '#ca', '#ttl', '#end', '#flash']) $(id).style.opacity = 0;
+  for (const id of ['#cap', '#scr', '#pop', '#grid', '#pills', '#bl', '#ovB', '#ovA', '#ttl', '#end', '#flash']) $(id).style.opacity = 0;
+  for (const id of ['#cap', '#scr', '#pop']) $(id).style.translate = '0px 0px';
   $('#cam').style.transform = 'none';
   const gr = $('#gr'); gr.style.transform = `translate(${-(Math.floor(t * 977) % 64)}px,${-(Math.floor(t * 613) % 64)}px)`;
 
@@ -119,7 +121,7 @@ function render(t) {
     let o = {}, ghost = false;
     if (s.tin === 'zoom' && local < .2) o.ex = 1 + .22 * (1 - out3(local / .2));
     if (nx && nx.tin === 'zoom' && t > s.t1 - .14) { const u = ramp(t, s.t1 - .14, s.t1); o.ex = (o.ex || 1) * (1 + .5 * in2(u)); o.br = 1 + .25 * u; ghost = u }
-    if (s.mont && local < .08) o.ex = 1.04;
+    if (s.mont) o.ex = (o.ex || 1) * (1 + .05 * (1 - out3(local / .18)));
     let pushIn = null;
     if (s.tin === 'push' || s.tin === 'up') { const PW = .14; if (local < PW) pushIn = { u: io(.5 + local / PW / 2), prev: SH[k - 1], up: s.tin === 'up' } }
     if (nx && (nx.tin === 'push' || nx.tin === 'up') && t > s.t1 - .14) pushIn = { u: io((t - (s.t1 - .14)) / .28), prev: s, next: nx, up: nx.tin === 'up', early: true };
@@ -129,25 +131,33 @@ function render(t) {
     if (pushIn) {
       const u = pushIn.u, W = pushIn.up ? 1080 : 1920, prev = pushIn.early ? s : pushIn.prev, next = pushIn.early ? pushIn.next : s;
       const d1 = -u * W, d2 = (1 - u) * W;
-      drawShot(A, prev, t, pushIn.up ? { dy: d1 } : { dx: d1 });
+      const oP = pushIn.up ? { dy: d1 } : { dx: d1 }, pl = t - prev.t0;
+      const pu = prev.pop ? out3(ramp(pl, prev.pop.at, prev.pop.at + .3)) : 0;
+      if (pu) oP.br = lerp(1, prev.pop.dim ?? .5, pu);
+      const cp = drawShot(A, prev, t, oP);
       drawShot(B, next, t, pushIn.up ? { dy: d2 } : { dx: d2 });
+      if (pu) pop(prev, cp, pl, oP);
+      if (prev.cap) { caption(prev, pl); const tr = `${oP.dx || 0}px ${oP.dy || 0}px`; $('#cap').style.translate = tr; $('#scr').style.translate = tr }
     } else {
       const c = drawShot(A, s, t, o);
-      if (ghost) { drawShot(G, s, t - .033, { ex: o.ex * 1.06, a: .35 * ghost, br: 1.2 }) }
       if (s.pop && popU > 0) pop(s, c, local);
     }
-    if (s.cap && !(pushIn && pushIn.early)) caption(s, local);
+    if (s.cap && !pushIn) caption(s, local);
   }
 
   if (s.k === 'ba') {   // the old page full screen, a hard line wipes the new one over it
     const u = io(ramp(local, s.w0, s.w1)), X = u * 1920;
-    cam(A, fr(s.old[0], s.old[1] + local), [lerp(0, 30, local / len), lerp(0, 17, local / len), lerp(1920, 1860, local / len)], { sat: .8, br: .92 });
-    const nu = local / len, nr = s.nr ? s.nr[0].map((v, j) => lerp(v, s.nr[1][j], sine(nu))) : [lerp(0, 30, nu), lerp(0, 17, nu), lerp(1920, 1860, nu)];
+    // keep the montage's speed into the hold: the push-in starts fast and slows, but never stops (no zoom that reverses)
+    const lu = clamp(local / len), du = .4 * lu + .6 * out3(lu);
+    const dr = [lerp(0, 140, du), lerp(0, 79, du), lerp(1920, 1640, du)];
+    cam(A, fr(s.old[0], s.old[1] + local), dr, { sat: .8, br: .92 });
+    const nr = s.nr ? s.nr[0].map((v, j) => lerp(v, s.nr[1][j], du)) : dr;
     cam(B, fr(s.neo[0], s.neo[1] + local), nr, { clip: `inset(0 ${(1920 - X).toFixed(1)}px 0 0)` });
     const L = $('#bl'); L.style.left = X + 'px'; L.style.opacity = u > 0 && u < 1 ? 1 : 0;
-    const cb = $('#cb'), ca = $('#ca');
-    cb.style.left = 'auto'; cb.style.right = '44px'; cb.style.opacity = u < .75 ? out3(ramp(local, .05, .2)) : 0;
-    ca.style.left = '44px'; ca.style.opacity = X > 260 ? 1 : 0;
+    const oB = $('#ovB'), oA = $('#ovA'), cb = $('#cb');
+    oB.style.opacity = 1; oB.style.clipPath = `inset(0 0 0 ${X.toFixed(1)}px)`;
+    oA.style.opacity = 1; oA.style.clipPath = `inset(0 ${(1920 - X).toFixed(1)}px 0 0)`;
+    cb.style.opacity = out3(ramp(local, 0, .1)).toFixed(3); cb.style.transform = `scale(${lerp(.84, 1, back(ramp(local, 0, .22))).toFixed(4)})`;
   }
 
   if (s.k === 'title') {   // the name, on the beat, with one flash and a short shake
@@ -162,6 +172,8 @@ function render(t) {
   if (s.k === 'grid') {
     const g = $('#grid'); g.style.opacity = 1;
     const zt = ramp(local, len - .3, len), z = io(zt);   // the last 0.3 s: the fires tile grows to the full frame
+    // the whole board drifts in slowly so it never holds still; back to 1:1 as the fires tile fills the frame (matches the next cut)
+    g.style.transformOrigin = '960px 540px'; g.style.transform = `scale(${(1 + .04 * sine(local / len) * (1 - z)).toFixed(4)})`;
     [...g.children].forEach((el, i) => {
       const [x, y, w, h] = tileRect(i), T = TILES[i], e = out3((local + .1 - i * .11) / .2);
       let X = x, Y = y, Wd = w, Ht = h, a = e, sc = lerp(.9, 1, e);
@@ -170,9 +182,9 @@ function render(t) {
       el.style.left = X + 'px'; el.style.top = Y + 'px'; el.style.width = Wd + 'px'; el.style.height = Ht + 'px';
       el.style.opacity = a; el.style.transform = `scale(${sc.toFixed(4)})`; el.style.zIndex = i === 4 ? 2 : 1;
       el.style.borderRadius = (12 * (1 - z * (i === 4))) + 'px';
-      const im = el.querySelector('img'), K = Wd / TCROP[2];
-      img(im, fr(T[0], T[1] + local * .45)); im.style.width = (1920 * K) + 'px'; im.style.height = (1080 * K) + 'px';
-      im.style.transform = `translate(${(-TCROP[0] * K).toFixed(1)}px,${(-TCROP[1] * K).toFixed(1)}px)`;
+      const ims = el.querySelectorAll('img'), K = Wd / TCROP[2], f = (T[1] + local * .45) * FPS, f0 = Math.floor(f);
+      img(ims[0], frN(T[0], f0)); img(ims[1], frN(T[0], f0 + 1)); ims[1].style.opacity = (f - f0).toFixed(3);
+      for (const im of ims) { im.style.width = (1920 * K) + 'px'; im.style.height = (1080 * K) + 'px'; im.style.transform = `translate(${(-TCROP[0] * K).toFixed(1)}px,${(-TCROP[1] * K).toFixed(1)}px)` }
       el.querySelector('b').style.opacity = i === 4 ? 1 - z : 1;
     });
     const P = $('#pills'); P.style.opacity = 1 - z;
@@ -193,14 +205,14 @@ function render(t) {
 }
 
 /* the lifted card: starts exactly over its place on screen, rises to its spot with a small overshoot */
-function pop(s, c, local) {
+function pop(s, c, local, off = {}) {
   const P = s.pop, u = ramp(local, P.at, P.at + .32), e = back(u), [x, y, w, h] = P.r;
   const sx = (x - c.x) * c.S, sy = (y - c.y) * c.S, sw = w * c.S;
   const tw = w * P.to[2], tx = P.to[0] - tw / 2, ty = P.to[1] - h * P.to[2] / 2;
   const W = lerp(sw, tw, e), X = lerp(sx, tx, e), Y = lerp(sy, ty, e), K = W / w;
   const el = $('#pop'), im = $('#popi');
   img(im, fr(s.clip, s.ci + local));
-  el.style.opacity = 1; el.style.left = X + 'px'; el.style.top = Y + 'px'; el.style.width = W + 'px'; el.style.height = (h * K) + 'px';
+  el.style.opacity = 1; el.style.left = (X + (off.dx || 0)) + 'px'; el.style.top = (Y + (off.dy || 0)) + 'px'; el.style.width = W + 'px'; el.style.height = (h * K) + 'px';
   im.style.width = (1920 * K) + 'px'; im.style.height = (1080 * K) + 'px'; im.style.transform = `translate(${(-x * K).toFixed(2)}px,${(-y * K).toFixed(2)}px)`;
   el.style.borderRadius = lerp(4, 14, out3(u)) + 'px';
 }

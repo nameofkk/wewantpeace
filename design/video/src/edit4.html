@@ -34,9 +34,10 @@ html,body{width:1920px;height:1080px;background:#04070c;overflow:hidden}
 #pills .pk{font:400 30px/1 Inter;color:rgba(242,245,249,.6)}
 /* before / after */
 #bl{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f4f6f9;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 24px rgba(0,0,0,.5);opacity:0}
-.chip{position:absolute;top:44px;font:600 24px/1 Inter;letter-spacing:.01em;padding:12px 18px;border-radius:999px;opacity:0;white-space:nowrap}
-#cb{background:rgba(8,11,16,.82);color:#e9edf2;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
-#ca{background:#f4f6f9;color:#0b0f15}
+.ov{position:absolute;inset:0;opacity:0}
+.chip{position:absolute;top:40px;font:600 46px/1 Inter;letter-spacing:.005em;padding:17px 30px 18px;border-radius:999px;white-space:nowrap}
+#cb{right:40px;background:rgba(8,11,16,.9);color:#eef1f5;box-shadow:0 0 0 2px rgba(255,255,255,.3) inset,0 12px 32px rgba(0,0,0,.5)}
+#ca{left:40px;background:#f4f6f9;color:#0b0f15;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0}
 #end .mk{display:block;width:84px;height:84px;margin:0 auto 30px;color:#eef2f8}
@@ -52,7 +53,7 @@ html,body{width:1920px;height:1080px;background:#04070c;overflow:hidden}
   <div id="grid"></div>
   <div id="scr"></div>
   <div id="pop"><img id="popi"></div>
-  <div id="bl"></div><span class="chip" id="cb">Before</span><span class="chip" id="ca">After</span>
+  <div class="ov" id="ovB"><span class="chip" id="cb">Before</span></div><div class="ov" id="ovA"><span class="chip" id="ca">After</span></div><div id="bl"></div>
   <div id="pills"><span class="pl">NASA</span><span class="pk">+</span><span class="pl">Copernicus</span><span class="pk">+</span><span class="pl">UNHCR</span><span class="pk">+</span><span class="pl">EASA</span></div>
   <p class="cap" id="cap"></p>
   <div id="ttl"><p><span class="l2"><span class="w">WeWantPeace,</span></span><span class="l2"><span class="w">redesigned.</span></span></p></div>
