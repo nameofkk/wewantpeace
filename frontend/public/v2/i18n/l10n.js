@@ -53,7 +53,40 @@
         return v == null ? g : v.replace(/^\||\|$/g, '');
       });
     }
-    return null;
+    var r = region(k);
+    if (r != null) return r;
+    return countries(k);
+  };
+
+  /* 나라 이름: 사전에 없는 나라(데이터에 나오는 모든 나라)는 브라우저가 가진 나라 이름표(Intl.DisplayNames)로 바꿉니다.
+   * 영어 이름("Saudi Arabia")이 글 한 조각 전체와 똑같을 때만. 사전에 넣은 이름이 언제나 먼저입니다 */
+  var REG = null, has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var region = function (k) {
+    if (REG === null) {
+      REG = {};
+      try {
+        var en = new Intl.DisplayNames(['en'], { type: 'region' }), to = new Intl.DisplayNames([L.lang], { type: 'region' });
+        var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        for (var i = 0; i < 26; i++) for (var j = 0; j < 26; j++) {
+          var c = A[i] + A[j], e, t;
+          try { e = en.of(c); t = to.of(c); } catch (x) { continue; }
+          if (e && t && e !== c && t !== c && !/^Unknown/.test(e)) REG[e] = t;
+        }
+      } catch (x) { /* 오래된 브라우저: 나라 이름은 영어 그대로 */ }
+    }
+    return has(REG, k) ? REG[k] : null;
+  };
+  /* 나라 이름만 쉼표로 이은 줄("Ukraine, Iran, Japan")은 하나씩 바꿔 그 언어의 쉼표로 잇습니다 */
+  var countries = function (k) {
+    var parts = k.split(', ');
+    if (parts.length < 2) return null;
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (region(p) == null) return null;
+      out.push((has(D.text, p) ? D.text[p] : REG[p]).replace(/^\||\|$/g, ''));
+    }
+    return out.join(/^(zh|ja)/.test(L.lang) ? '\u3001' : /^ar/.test(L.lang) ? '\u060c ' : ', ');
   };
   L.t = function (s) {
     var v = tr(norm(s));
