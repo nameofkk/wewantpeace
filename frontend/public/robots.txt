@@ -1,63 +1,50 @@
-# === 일반 검색엔진 ===
+# WeWantPeace robots.txt (2026-12-17 검색 노출 점검)
+#
+# 검색엔진과 AI 검색·답변 서비스를 모두 받는다. 관리자·API·로그인·온보딩 주소만 막는다.
+#
+# /_next/static/ 은 막지 않는다. 예전에 /_next/static/chunks/app/ 을 막아 두어서 구글이 화면을 그릴 때 필요한
+# 스크립트를 못 받았고, 검색 결과 설명에 로딩 문구("Connecting sources")가 찍혔다.
+# /v2/ 도 막지 않는다. 캐빈 화면 파일(/v2/app.js, /v2/i18n/...)이 거기 있다.
+#
+# AI 학습용 봇(GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot 등)도 받는다.
+# 이름이 AI 답변에 오르려면 학습·근거 자료에 들어가는 편이 낫다는 판단 (Google-Extended 를 막으면
+# Gemini 앱과 Vertex AI 의 근거 자료에서 빠진다. 구글 검색 순위와는 상관없다).
+# 되돌리려면 아래 "AI" 묶음의 Allow: / 를 Disallow: / 로 바꾸면 된다.
+
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /login
 Disallow: /onboarding
-Disallow: /_next/static/chunks/app/
 
-# === AI 검색 크롤러 (검색/조회용) — 허용 ===
-# ChatGPT 실시간 검색
-User-agent: ChatGPT-User
-Allow: /
-
-# OpenAI 검색 인덱서
+# AI search, answer and training crawlers: same rules as above
 User-agent: OAI-SearchBot
-Allow: /
-
-# Anthropic Claude 검색
-User-agent: Claude-SearchBot
-Allow: /
-User-agent: Claude-User
-Allow: /
-
-# Perplexity AI 검색
-User-agent: PerplexityBot
-Allow: /
-
-# Microsoft Copilot
-User-agent: CopilotBot
-Allow: /
-
-# === AI 모델 학습용 크롤러 — 차단 ===
-# (검색 노출은 허용하되, 학습 데이터 수집은 차단)
+User-agent: ChatGPT-User
 User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: ClaudeBot
-Disallow: /
-
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 User-agent: CCBot
-Disallow: /
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login
+Disallow: /onboarding
 
+# Ignores crawl limits and sends no visitors
 User-agent: Bytespider
 Disallow: /
 
-User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: FacebookBot
-Disallow: /
-
-User-agent: cohere-ai
-Disallow: /
-
-# === 사이트맵 ===
 Sitemap: https://www.wewantpeace.live/sitemap.xml
 
-# === AI 크롤러 안내 ===
-# llms.txt: https://www.wewantpeace.live/llms.txt
+# For AI systems: https://www.wewantpeace.live/llms.txt

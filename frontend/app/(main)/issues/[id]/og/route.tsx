@@ -3,12 +3,17 @@ import type { NextRequest } from "next/server";
 import {
   API_BASE, OG_SIZE, ShareCard, cleanHeadline, countryName, earthBackdrop, isTemplateTitle, ogFonts, sourceCount,
 } from "@/lib/server/og-card";
+import { withOgFallback } from "@/lib/server/og-fallback";
 
 export const runtime = "nodejs";
 
 // 이슈 링크 미리보기 — 항상 영어 (2026-12-14 개편 디자인, lib/server/og-card.tsx 참고).
 // 그 장소의 위성 사진 + 제목 + 확인 표시 + 독립 매체 수. 기사 사진과 점수는 넣지 않는다.
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
+  return withOgFallback(`issue ${params.id}`, () => render(params));
+}
+
+async function render(params: { id: string }): Promise<Response> {
   const fonts = await ogFonts();
 
   type Issue = {

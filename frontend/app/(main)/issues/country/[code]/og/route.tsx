@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { API_BASE, COUNTRY_CENTER, OG_SIZE, ShareCard, countryName, earthBackdrop, ogFonts } from "@/lib/server/og-card";
+import { withOgFallback } from "@/lib/server/og-fallback";
 
 export const runtime = "nodejs";
 
@@ -8,6 +9,10 @@ export const runtime = "nodejs";
 // 그 나라의 위성 사진 + 나라 이름 + 순위와 30일 변화 (/tension/rank/{cc}, PR #21). 0~100 점수는 넣지 않는다.
 // 순위 API 가 아직 없거나 순위 밖이면 최근 48시간 이야기 수를 쓴다.
 export async function GET(_req: NextRequest, { params }: { params: { code: string } }) {
+  return withOgFallback(`country ${params.code}`, () => render(params));
+}
+
+async function render(params: { code: string }): Promise<Response> {
   const fonts = await ogFonts();
   const cc = (params.code || "").toUpperCase();
   const country = countryName(cc);

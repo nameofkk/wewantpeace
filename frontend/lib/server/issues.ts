@@ -19,6 +19,10 @@ export interface IssueServer {
   event_count: number;
   is_verified: boolean;
   kscore: number;
+  /** 서로 다른 매체 수 (서버 independent_sources) */
+  independent_sources?: number;
+  /** "도시, 나라" 장소 표기 (PR #49) */
+  place_label?: string | null;
   first_event_at: string;
   last_event_at: string;
   events: Array<{
@@ -80,5 +84,29 @@ export async function fetchCountryTension(code: string): Promise<TensionCountry 
   } catch (e) {
     console.error(`[fetchCountryTension] ${code} error:`, e instanceof Error ? e.message : e);
     return null;
+  }
+}
+
+/** 나라 페이지 로봇용 본문: 그 나라 최근 48시간 이슈 (서버 /issues 는 48시간 창). 실패하면 빈 목록 */
+export type CountryIssue = Pick<
+  IssueServer,
+  "id" | "title" | "topic" | "severity" | "is_verified" | "independent_sources" | "place_label" | "first_event_at" | "last_event_at"
+>;
+
+export async function fetchCountryIssuesServer(code: string, limit = 40): Promise<CountryIssue[]> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(`${API_BASE}/issues?country_code=${encodeURIComponent(code)}&limit=${limit}`, {
+      next: { revalidate: 300 },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.error(`[fetchCountryIssuesServer] ${code} error:`, e instanceof Error ? e.message : e);
+    return [];
   }
 }

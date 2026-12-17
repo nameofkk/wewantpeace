@@ -2,6 +2,8 @@
 
 > What changed in the world today, and who reported it. A change is marked verified when three independent outlets report the same event, and each story lists those outlets with their report times and links.
 
+WeWantPeace (Korean name: 위원트피스) is a live war map and global conflict tracker. Last updated: 2026-12-17.
+
 WeWantPeace reads international news RSS feeds and Telegram channels every 10 minutes, the GDELT event files every 15 minutes, ReliefWeb every 30 minutes and USGS earthquake reports every 15 minutes. An AI model sorts each report by topic and place and groups reports about the same event. Stories and the country ranking are recalculated every 15 minutes.
 
 ## How it works
@@ -15,7 +17,9 @@ WeWantPeace reads international news RSS feeds and Telegram channels every 10 mi
 ## Views
 
 - [WeWantPeace](https://www.wewantpeace.live): a globe, a board and a newspaper page showing today's verified changes
-- [Country pages](https://www.wewantpeace.live/issues/country/ua): changes and the outlets behind them for one country
+- Country pages: changes in the last 48 hours and the outlets behind them, one page per country. For example [Ukraine](https://www.wewantpeace.live/issues/country/ua), [Russia](https://www.wewantpeace.live/issues/country/ru), [Israel](https://www.wewantpeace.live/issues/country/il), [Palestine](https://www.wewantpeace.live/issues/country/ps), [Lebanon](https://www.wewantpeace.live/issues/country/lb), [Syria](https://www.wewantpeace.live/issues/country/sy), [Iran](https://www.wewantpeace.live/issues/country/ir), [Yemen](https://www.wewantpeace.live/issues/country/ye), [Sudan](https://www.wewantpeace.live/issues/country/sd), [Myanmar](https://www.wewantpeace.live/issues/country/mm), [Taiwan](https://www.wewantpeace.live/issues/country/tw), [North Korea](https://www.wewantpeace.live/issues/country/kp)
+- Story pages (/issues/{id}): one event with every outlet that reported it, their report times and links to the originals
+- [Weekly brief](https://www.wewantpeace.live/brief): one free email a week about the countries you follow, no account needed
 - Alerts: push notifications for verified changes in the places you follow
 
 ## Data sources
@@ -36,8 +40,10 @@ WeWantPeace reads international news RSS feeds and Telegram channels every 10 mi
 - Free: today's verified changes with their outlets, 2 followed places, up to 5 alerts a day, 7 days of history.
 - Pro: $6.99 a month, $62.99 a year or $149.99 once. 10 followed places, up to 50 alerts a day (critical events arrive past the limit), 30 days of history, trip dates and share links. 7 days free to try, no card needed.
 - Travel pass: Pro for 30 days, $5.99 once. It does not renew.
-- Business: for teams, from $49 a month for 3 people, by written quote.
+- Business: for teams, from $49 a month for 3 people, by written quote. Includes the API (3 keys, 2,000 calls a day).
 - Plan comparison: https://www.wewantpeace.live/upgrade
+- For teams: https://www.wewantpeace.live/business
+- API: https://www.wewantpeace.live/api-docs
 
 ## Contact
 
@@ -52,4 +58,6 @@ WeWantPeace reads international news RSS feeds and Telegram channels every 10 mi
 
 - [Terms of Service](https://www.wewantpeace.live/terms): Usage terms and conditions
 - [Privacy Policy](https://www.wewantpeace.live/privacy): Data handling and privacy practices
+- [Refund Policy](https://www.wewantpeace.live/refund): Cancellation and refunds
 - [Plans](https://www.wewantpeace.live/upgrade): Plan comparison
+- [Past weekly emails](https://www.wewantpeace.live/newsletter): Earlier issues of the weekly email
