@@ -93,6 +93,19 @@ export function sheet(html: string, labelId: string): HTMLElement {
   return c;
 }
 
+/**
+ * 휴대폰 벽(보드·콘솔·선반)과 덮개 창은 시안이 장(페이지)으로 잘라 보여 준다. 시안은 벽의 바로 아래 자식이 바뀔 때만
+ * 다시 자르므로, 패널 안에 팀원 칸을 넣거나 글이 바뀐 뒤에는 다시 자르라고 알려 준다 (안 하면 1장이 아래로 넘쳐 잘림).
+ * 시안이 이 길(window.__pgw.all)을 없애면 아무것도 하지 않는다.
+ */
+export function relayout() {
+  try {
+    (window as unknown as { __pgw?: { all?: () => void } }).__pgw?.all?.();
+  } catch {
+    /* 무시 */
+  }
+}
+
 export const sheetBody = () => document.getElementById("teamC");
 export const closeSheet = closeOv;
 
@@ -109,7 +122,8 @@ export const TEAM_CSS = `
 .tm-list{display:grid;gap:0;margin:0 0 12px;padding:0;list-style:none}
 .tm-list li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
 .tm-list li small,.tm-list time{display:block;color:var(--dim);font-size:12.5px;font-family:var(--mono,ui-monospace,Menlo,monospace)}
-.tm-list li a{color:var(--ink)}
+.tm-list li a{color:var(--ink);white-space:nowrap}
+.tm-list li .tm-lnk{display:block;color:var(--ink)}
 .tm-line{display:block;margin-top:6px;color:var(--dim);font-size:13px}
 .tm-lnk{background:none;border:0;padding:0;min-height:32px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 .tm-trk{color:var(--dim)}

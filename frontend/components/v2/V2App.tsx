@@ -14,7 +14,7 @@ import { attachTeamFeatures } from "@/lib/v2/team/features";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
-import { applyDocumentLang, isRtl, legacyLang, screenLang, type AppLang } from "@/lib/languages";
+import { applyDocumentLang, isRtl, screenLang, type AppLang } from "@/lib/languages";
 import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
@@ -98,9 +98,8 @@ export function V2App() {
     if (!lang) return;
     // 브리프·교전·실시간 반영·지도 레이어(lib/v2/brief·war·live·layers)는 10개 언어를 그대로 받는다
     // (이슈 제목은 서버 기계 번역이 있으면 그것, 없으면 영어: lib/v2/translations.ts. 레이어는 나라 이름만 그 언어로).
-    // 팀원 기능(lib/v2/team)은 자체 문구가 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다.
+    // 팀원 기능(lib/v2/team)도 10개 언어 문구를 쓴다(서버 API 만 ko·en).
     // 화면에 고정된 영어 문구는 언어 사전이 바꿔 준다.
-    const lg = legacyLang(lang);
     if (window.__wwpStarted) {
       // 다른 화면에 갔다 돌아온 경우: 실시간 반영만 다시 켠다
       if (window.__live) return startLive(lang);
@@ -133,8 +132,8 @@ export function V2App() {
         ]).catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
-        // 이 기능들의 문구는 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다 (lib/v2/team/strings.ts)
-        const [img, team] = await Promise.all([earth, enrichBrief(data, lg)]);
+        // 이 기능들의 문구는 10개 언어 (lib/v2/team/strings.ts, strings.l10n.ts). 서버 API 는 ko·en 만 받아 apiLang 으로 묻는다
+        const [img, team] = await Promise.all([earth, enrichBrief(data, lang)]);
         if (cancelled || !root.current || !window.__wwpBoot) return;
         const photos = new Map<string, string>();
         if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));

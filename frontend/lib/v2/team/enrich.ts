@@ -15,7 +15,7 @@
  */
 import type { V2Data, V2Story } from "@/lib/v2/brief";
 import { getClusterCommunity, getCorrections, getRank, type CorrectionItem, type RankOut } from "./api";
-import { tr, type Lang } from "./strings";
+import { apiLang, tr, type Lang } from "./strings";
 
 export interface TeamCtx {
   lang: Lang;
@@ -79,14 +79,13 @@ function applyCorrections(d: V2Data, items: CorrectionItem[], lang: Lang) {
     const hm = new Date(c.at).toISOString().slice(11, 16);
     s.fixT = c.at;
     if (c.field === "is_verified" && c.after !== "verified") {
-      s.fix = lang === "ko" ? `${hm} UTC 정정: 확인 중으로 되돌렸습니다.` : `Corrected ${hm} UTC: moved back to unconfirmed.`;
-      s.fixTk = lang === "ko" ? "확인 중으로" : "moved to unconfirmed";
+      s.fix = tr(lang, "fix_card_unv", { hm });
+      s.fixTk = tr(lang, "fix_card_unv_tk");
       continue;
     }
     const what = fixWhat(lang, c.field);
-    s.fix =
-      lang === "ko" ? `${hm} UTC 정정: 검토 후 ${what}을(를) 고쳤습니다.` : `Corrected ${hm} UTC: the ${what} was fixed after review.`;
-    s.fixTk = lang === "ko" ? `${what} 정정` : `${what} corrected`;
+    s.fix = tr(lang, "fix_card", { hm, what });
+    s.fixTk = tr(lang, "fix_card_tk", { what });
   }
 }
 
@@ -130,7 +129,7 @@ function within<T>(p: Promise<T>, ms: number, fallback: T): Promise<T> {
 export async function enrichBrief(d: V2Data, lang: Lang): Promise<TeamCtx> {
   const [rank, corr, community] = await Promise.all([
     within(getRank(), 4000, null),
-    within(getCorrections(lang, null, 50), 4000, null),
+    within(getCorrections(apiLang(lang), null, 50), 4000, null),
     within(fetchCommunity(d), 4000, [] as Community[]),
   ]);
   const rankBy = new Map((rank?.items || []).map((r) => [r.country_code, r]));

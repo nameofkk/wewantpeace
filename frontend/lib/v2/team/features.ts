@@ -21,8 +21,8 @@ import { trackEvent } from "@/lib/analytics";
 import * as api from "./api";
 import { fixLine, type TeamCtx } from "./enrich";
 import { req, signedIn } from "./http";
-import { ago, tr, type Lang } from "./strings";
-import { $, esc, injectCss, sheet, sheetBody, toast } from "./ui";
+import { ago, apiLang, tr, type Lang } from "./strings";
+import { $, closeSheet, esc, injectCss, relayout, sheet, sheetBody, toast } from "./ui";
 
 type Refresh = () => void;
 
@@ -81,64 +81,61 @@ function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
   box.hidden = true;
   box.setAttribute("aria-live", "polite");
   host.insertAdjacentElement("afterend", box);
-  let open = false;
+  // 목록은 보드 안에서 펼치지 않고 덮개 창으로 연다: 벽(보드)은 높이가 정해져 있어 펼치면 아래가 잘린다
+  let sheetHtml = "";
 
   const load = async () => {
     const since = sinceAnchor();
-    const r = await api.getChanges(since, [], lang);
+    const r = await api.getChanges(since, [], apiLang(lang));
     if (!r) {
+      const was = !box.hidden;
       box.hidden = true;
+      if (was) relayout();
       return;
     }
     markSeen(r.now);
     const c = r.counts;
     const head = r.since_defaulted ? tr(lang, "since_first") : tr(lang, "since_h");
-    const when = r.since_defaulted ? "" : `<span>${esc(tr(lang, "since_ago", { t: ago(lang, r.since) }))}</span>`;
+    const when = r.since_defaulted ? "" : tr(lang, "since_ago", { t: ago(lang, r.since) });
     const scope = r.scope === "global" ? tr(lang, "since_scope_global") : tr(lang, "since_scope_followed");
     const items = r.items.slice(0, 5);
     const fixes = r.corrections.slice(0, 3);
-    const body = r.caught_up
-      ? `<span>${esc(tr(lang, "since_caught"))}</span>`
-      : `<span>${esc(tr(lang, "since_counts", { n: c.new_issues, u: c.updated_issues, c: c.corrections }))}</span>`;
-    const list =
-      items.length || fixes.length
-        ? `<ol ${open ? "" : "hidden"}>${items
-            .map(
-              (x) =>
-                `<li><button type="button" data-tm-open="${esc(x.id)}">${esc(x.title)}<small>${esc(placeOf(d, x.country_code))}, ${esc(
-                  x.kind === "new" ? tr(lang, "since_new") : tr(lang, "since_upd"),
-                )}, ${esc(tr(lang, x.verified ? "since_ver" : "since_unv", { n: x.sources }))}</small></button></li>`,
-            )
-            .join("")}${fixes
-            .map(
-              (f) =>
-                `<li>${
-                  f.issue_id ? `<button type="button" data-tm-open="${esc(f.issue_id)}">` : "<span>"
-                }${esc(fixLine(lang, f, d.names))}<small>${esc(tr(lang, "since_fix"))}, ${esc(ago(lang, f.at))}</small>${
-                  f.issue_id ? "</button>" : "</span>"
-                }</li>`,
-            )
-            .join("")}</ol>`
-        : "";
-    box.innerHTML = `<div class="tm-row"><b>${esc(head)}</b>${when}<span>${esc(scope)}</span>${
-      list ? `<button type="button" class="tm-tg" aria-expanded="${open}">${esc(tr(lang, open ? "since_hide" : "since_show"))}</button>` : ""
-    }</div><div class="tm-row">${body}</div>${list}`;
+    const body = r.caught_up ? tr(lang, "since_caught") : tr(lang, "since_counts", { n: c.new_issues, u: c.updated_issues, c: c.corrections });
+    const rows = [
+      ...items.map(
+        (x) =>
+          `<li><button type="button" class="tm-lnk" data-tm-open="${esc(x.id)}">${esc(x.title)}</button><small>${esc(placeOf(d, x.country_code))}, ${esc(
+            x.kind === "new" ? tr(lang, "since_new") : tr(lang, "since_upd"),
+          )}, ${esc(tr(lang, x.verified ? "since_ver" : "since_unv", { n: x.sources }))}</small></li>`,
+      ),
+      ...fixes.map(
+        (f) =>
+          `<li>${f.issue_id ? `<button type="button" class="tm-lnk" data-tm-open="${esc(f.issue_id)}">` : "<span>"}${esc(fixLine(lang, f, d.names))}${
+            f.issue_id ? "</button>" : "</span>"
+          }<small>${esc(tr(lang, "since_fix"))}, ${esc(tr(lang, "ago_t", { t: ago(lang, f.at) }))}</small></li>`,
+      ),
+    ];
+    sheetHtml = rows.length
+      ? `<h2 id="tmSiH">${esc(head)}</h2><p class="fbp">${esc([when, scope].filter(Boolean).join(" · "))}</p><p class="fbp">${esc(body)}</p><ol class="tm-list" data-tm-since-list>${rows.join(
+          "",
+        )}</ol><div class="fba"><button type="button" class="tbtn solid" data-tx>${esc(tr(lang, "close"))}</button></div>`
+      : "";
+    box.innerHTML = `<div class="tm-row"><b>${esc(head)}</b>${when ? `<span>${esc(when)}</span>` : ""}<span>${esc(scope)}</span>${
+      sheetHtml ? `<button type="button" class="tm-tg" aria-haspopup="dialog">${esc(tr(lang, "since_show"))}</button>` : ""
+    }</div><div class="tm-row"><span>${esc(body)}</span></div>`;
     box.hidden = false;
+    relayout();
   };
 
   box.addEventListener("click", (e) => {
-    const t = e.target as HTMLElement;
-    const tg = t.closest(".tm-tg");
-    if (tg) {
-      open = !open;
-      const ol = box.querySelector("ol");
-      if (ol) ol.hidden = !open;
-      tg.setAttribute("aria-expanded", String(open));
-      tg.textContent = tr(lang, open ? "since_hide" : "since_show");
-      return;
-    }
-    const o = t.closest<HTMLElement>("[data-tm-open]");
-    if (o?.dataset.tmOpen) openStory(d, o.dataset.tmOpen, lang);
+    if (!(e.target as HTMLElement).closest(".tm-tg") || !sheetHtml) return;
+    const c = sheet(sheetHtml, "tmSiH");
+    c.querySelector("[data-tm-since-list]")?.addEventListener("click", (ev) => {
+      const o = (ev.target as HTMLElement).closest<HTMLElement>("[data-tm-open]");
+      if (!o?.dataset.tmOpen) return;
+      closeSheet();
+      openStory(d, o.dataset.tmOpen, lang);
+    });
   });
 
   load();
@@ -157,6 +154,7 @@ function correctionsLog(d: V2Data, lang: Lang, live: boolean) {
   pf.className = "pf";
   pf.innerHTML = `<button type="button" class="tm-lnk">${esc(tr(lang, "fix_all"))}</button>`;
   pn.append(pf);
+  relayout();
   pf.querySelector("button")?.addEventListener("click", () => openLog());
 
   let before: number | null = null;
@@ -169,7 +167,7 @@ function correctionsLog(d: V2Data, lang: Lang, live: boolean) {
   };
   const more = async (btn?: HTMLButtonElement) => {
     if (btn) btn.disabled = true;
-    const r = await api.getCorrections(lang, before, 30);
+    const r = await api.getCorrections(apiLang(lang), before, 30);
     const c = sheetBody();
     const ul = c?.querySelector(".tm-list");
     if (!c || !ul) return;
@@ -386,7 +384,7 @@ function shareLinks(d: V2Data, lang: Lang) {
       const app = shc.querySelector<HTMLElement>("[data-app][aria-pressed='true']")?.dataset.app || "tg";
       if (k === "copy") {
         navigator.clipboard.writeText(c.url).then(
-          () => toast(lang === "ko" ? "링크를 복사했습니다." : "Link copied.", { ic: "ok" }),
+          () => toast(tr(lang, "link_copied"), { ic: "ok" }),
           () => toast(c.url, { ic: "info", ms: 9000 }),
         );
         trackEvent("share", { channel: "copy", id: c.story?.id, source: "v2" });
@@ -406,7 +404,7 @@ function shareLinks(d: V2Data, lang: Lang) {
       trackEvent("share", { channel: app, id: c.story?.id, source: "v2" });
       if (target) window.open(target, "_blank", "noopener");
       else if (navigator.share) navigator.share({ title: "WeWantPeace", text, url: c.url }).catch(() => {});
-      else navigator.clipboard.writeText(`${text} ${c.url}`).then(() => toast(lang === "ko" ? "링크를 복사했습니다." : "Link copied.", { ic: "ok" }));
+      else navigator.clipboard.writeText(`${text} ${c.url}`).then(() => toast(tr(lang, "link_copied"), { ic: "ok" }));
       ov.querySelector<HTMLElement>("[data-x]")?.click(); // 보낸 뒤 창을 닫는다 (예시 "게시됨" 화면은 실제가 아니므로)
     },
     true,
@@ -434,6 +432,7 @@ function verifyBadge(lang: Lang): Refresh {
     if (me.pending) parts.push(tr(lang, "badge_pending", { n: me.pending }));
     line.textContent = parts.join(". ") + ".";
     line.hidden = false;
+    relayout();
   };
   load();
   return () => {
@@ -452,7 +451,7 @@ function widgetPreview(d: V2Data, lang: Lang): Refresh {
   wn.insertAdjacentElement("afterend", line);
   const load = async () => {
     const mine = await signedIn();
-    const w = await api.getWidget([], lang, mine);
+    const w = await api.getWidget([], apiLang(lang), mine);
     if (!w) {
       line.hidden = true;
       return;
@@ -464,6 +463,7 @@ function widgetPreview(d: V2Data, lang: Lang): Refresh {
     if (!rows.length) rows.push(tr(lang, "widget_none"));
     line.textContent = `${rows.join(" · ")}${w.updated_at ? ` (${tr(lang, "widget_upd", { t: ago(lang, w.updated_at) })})` : ""}`;
     line.hidden = false;
+    relayout();
   };
   load();
   return () => {
@@ -488,6 +488,7 @@ function supporters(lang: Lang) {
       tr(lang, "notes_h"),
     )}</button>`;
     acct.insertAdjacentElement("afterend", row);
+    relayout();
     row.querySelector("[data-tm-wall]")?.addEventListener("click", () => openWall());
     row.querySelector("[data-tm-notes]")?.addEventListener("click", () => openNotes());
   });
@@ -576,7 +577,7 @@ function supporters(lang: Lang) {
             .map(
               (x) =>
                 `<li><button type="button" class="tm-lnk" data-tm-note="${x.id}">${esc(title(x))}</button><small>${esc(x.month)}${
-                  n.can_read ? "" : `, ${esc(tr(lang, "notes_lock"))}`
+                  n.can_read ? "" : ` · ${esc(tr(lang, "notes_lock"))}`
                 }</small></li>`,
             )
             .join("")}</ol>`
