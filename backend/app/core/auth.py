@@ -87,6 +87,14 @@ async def _get_or_create_user(firebase_uid: str, db: AsyncSession, email: Option
     user = result.scalar_one_or_none()
 
     if not user:
+        # 관리 콘솔 > 설정 > '새 가입 받기'를 끄면 새 계정을 만들지 않는다. 이미 가입한 회원은 그대로 쓴다.
+        # 설정을 못 읽으면 가입을 연 채로 둔다 (site_settings 기본값).
+        from backend.app.services.site_settings import read_site_settings
+        if not (await read_site_settings()).get("allow_signup", True):
+            raise HTTPException(
+                status_code=403,
+                detail={"code": "signup_closed", "message": "New sign-ups are paused for now."},
+            )
         # DISABLE_AUTH 개발 환경에서 "dev-admin" UID는 자동으로 admin 역할 부여
         role = "admin" if (DISABLE_AUTH and firebase_uid == "dev-admin") else "user"
         nickname = "개발자어드민" if firebase_uid == "dev-admin" else None
