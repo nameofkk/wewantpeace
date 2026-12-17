@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;background:#090b0f;overflow:hidden}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;color:#f2f5f9;font-family:Inter,system-ui,sans-serif;
+ background:radial-gradient(1400px 900px at 18% 0%,#161a21 0%,#0d1015 46%,#090b0f 100%)}
+/* one light from the top left: a soft pool on the floor of the frame, darker corners */
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 120% at 40% 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+.slot{position:absolute;inset:0;will-change:transform}
+.ttl{position:absolute;left:64px;top:84px;font:500 60px/1.04 Newsreader,serif;letter-spacing:-.02em;color:#f4f6f9;white-space:nowrap}
+.sub{position:absolute;left:66px;top:160px;font:400 24px/1.3 Inter;color:rgba(232,236,242,.62);white-space:nowrap}
+.lab{position:absolute;top:218px;font:600 22px/1 Inter;letter-spacing:.01em;white-space:nowrap}
+.lab.b{left:64px;color:#8d96a2}.lab.a{left:992px;color:#f4f6f9}
+.lab i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:2px}
+.lab.b i{background:#5d6570}.lab.a i{background:#f4f6f9}
+/* the panes: real recordings, playing; a hairline edge and a shadow cast down and right from the top-left light */
+.pane{position:absolute;overflow:hidden;border-radius:16px;background:#05070a;
+ box-shadow:0 0 0 1px rgba(255,255,255,.13),0 1px 0 rgba(255,255,255,.09) inset,14px 34px 70px rgba(0,0,0,.55),4px 10px 22px rgba(0,0,0,.4)}
+.pane img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.pane .mk{position:absolute;border-radius:10px;pointer-events:none}
+.pane.b .mk{box-shadow:0 0 0 2px rgba(214,220,228,.85),0 0 0 7px rgba(0,0,0,.35)}
+.pane.a .mk{box-shadow:0 0 0 2.5px #fff,0 0 0 8px rgba(255,255,255,.14),0 0 30px rgba(255,255,255,.18)}
+.say{position:absolute;top:782px;width:864px;font:400 30px/1.32 Inter;letter-spacing:-.005em}
+.say.b{left:64px;color:#9aa2ad}.say.a{left:992px;color:#f4f6f9}
+.say .w{display:inline-block;white-space:pre}
+.say b{font-weight:600}
+/* the full-frame caption, after the new pane opens out */
+.cap{position:absolute;left:96px;right:96px;bottom:92px;font:500 72px/1.06 Newsreader,serif;letter-spacing:-.02em;color:#f4f6f9}
+.cap .w{display:inline-block;white-space:pre}
+.scr{position:absolute;left:0;right:0;bottom:0;height:520px;pointer-events:none;background:linear-gradient(to top,rgba(5,7,11,.9) 0%,rgba(5,7,11,.55) 34%,rgba(5,7,11,0) 100%)}
+/* the opening */
+#op{position:absolute;inset:0}
+#opi{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#opt{position:absolute;left:96px;bottom:110px;font:500 132px/1 Newsreader,serif;letter-spacing:-.026em;color:#f6f8fb}
+#opt .w{display:inline-block;white-space:pre}
+#opk{position:absolute;inset:0;background:#000}
+/* the layer grid */
+#grid{position:absolute;inset:0}
+.tile{position:absolute;overflow:hidden;border-radius:14px;background:#05080d;
+ box-shadow:0 0 0 1px rgba(255,255,255,.13),12px 26px 50px rgba(0,0,0,.5)}
+.tile img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.tile b{position:absolute;left:14px;bottom:14px;font:600 19px/1 Inter;color:#f2f5f9;background:rgba(6,9,14,.8);padding:9px 12px 9px 30px;border-radius:8px;white-space:nowrap}
+.tile b i{position:absolute;left:12px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%}
+.tile b span{font-weight:400;color:rgba(242,245,249,.72)}
+/* single full-frame shots */
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#end{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+#end .mk{display:block;width:84px;height:84px;margin:0 auto 30px;color:#eef2f8}
+#end h1{font:500 104px/1 Newsreader,serif;letter-spacing:-.024em}
+#end .tg{margin-top:26px;font:400 30px/1.35 Inter;color:rgba(236,240,245,.8)}
+#end .u{margin-top:18px;font:500 26px/1 Inter;letter-spacing:.02em;color:rgba(236,240,245,.62)}
+#end .fn{position:absolute;left:0;right:0;bottom:48px;font:400 20px/1 Inter;color:rgba(236,240,245,.5)}
+
+/* the before/after reveal: the old page dims around the part that changed, the new page opens from that spot */
+.fl{position:absolute;inset:0;overflow:hidden}
+.fl img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.lift{position:absolute;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.22),18px 40px 80px rgba(0,0,0,.6),5px 12px 24px rgba(0,0,0,.45)}
+.lift img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.spot{position:absolute;border-radius:14px;box-shadow:0 0 0 3000px rgba(4,6,10,.66)}
+.ring{position:absolute;border-radius:14px}
+.ring.b{box-shadow:0 0 0 2px rgba(206,213,222,.9),0 0 0 7px rgba(0,0,0,.3)}
+.ring.a{box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(255,255,255,.13),0 0 40px rgba(255,255,255,.25)}
+.tsc{position:absolute;left:0;right:0;top:0;height:230px;pointer-events:none;background:linear-gradient(to bottom,rgba(5,7,11,.82),rgba(5,7,11,0))}
+.ch2 .ttl{top:52px;font-size:52px}
+.chip2{position:absolute;right:64px;top:54px;height:56px;padding:0 26px;border-radius:999px;font:600 28px/56px Inter;white-space:nowrap}
+.chip2.b{background:rgba(14,17,23,.86);color:#c3c9d1;box-shadow:0 0 0 1.5px rgba(255,255,255,.26) inset}
+.chip2.a{background:#f4f6f9;color:#0b0f15;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+/* each note sits on its own dark card, so it reads over any page */
+.note{position:absolute;max-width:1040px;font:500 38px/1.2 Inter;letter-spacing:-.012em;padding:16px 26px 19px;border-radius:16px;
+ background:rgba(9,12,17,.92);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.08) inset,14px 26px 54px rgba(0,0,0,.55);white-space:nowrap}
+.note.b{color:#c9cfd7}.note.a{color:#fff}
+.note .w{display:inline-block;white-space:pre}
+.note small{display:block;margin-bottom:10px;font:600 20px/1 Inter;letter-spacing:.01em;color:rgba(255,255,255,.62)}
+/* the opening title over the window, and the ending among stars */
+.scr.pro{height:640px;background:linear-gradient(to top,rgba(4,6,10,.93) 0%,rgba(4,6,10,.62) 40%,rgba(4,6,10,0) 100%)}
+#pt{position:absolute;left:112px;bottom:120px}
+#pt h1{font:500 128px/1 Newsreader,serif;letter-spacing:-.026em;color:#f6f8fb;white-space:nowrap}
+#pt p{margin-top:36px;font:400 44px/1.3 Inter;color:rgba(240,244,248,.88);letter-spacing:-.01em;white-space:nowrap}
+#pt .w{display:inline-block;white-space:pre}
+.blk{position:absolute;inset:0;background:#000;pointer-events:none}
+.stars{position:absolute;inset:0}
+.ew{position:absolute;inset:0;overflow:hidden}
+.ew img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+#e2{position:absolute;left:0;right:0;top:696px;text-align:center}
+#e2 h1{font:500 96px/1 Newsreader,serif;letter-spacing:-.024em;color:#f4f6f9}
+#e2 .tg{margin-top:24px;font:400 32px/1.35 Inter;color:rgba(236,240,245,.84)}
+#e2 .u{margin-top:16px;font:500 26px/1 Inter;letter-spacing:.02em;color:rgba(236,240,245,.64)}
+.fn{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:400 20px/1 Inter;color:rgba(236,240,245,.52)}
+
+/* sixth cut: the drawn before/after */
+.v{position:absolute;inset:0;overflow:hidden}
+.v img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+/* the blueprint: pale cyan lines on a deep blue sheet with a fine grid, like an engineering drawing */
+.bp{position:absolute;inset:0;overflow:hidden;background:#061320;display:none}
+.bp .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,190,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.07) 1px,transparent 1px);background-size:48px 48px}
+.bp .ink{position:absolute;inset:0;isolation:isolate;background:#000;mix-blend-mode:screen}
+.bp .ink img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+.bp .ink .tint{position:absolute;inset:0;background:#93d6ff;mix-blend-mode:multiply}
+.scan{position:absolute;left:0;right:0;height:2px;background:#d6f1ff;box-shadow:0 0 14px 2px rgba(130,205,255,.55);display:none}
+svg.ann{position:absolute;inset:0;overflow:visible}
+.ann .dim{fill:rgba(4,6,10,.74)}
+.ann .tr,.ann .ld{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.ann .tr0,.ann .ld0{fill:none;stroke:rgba(0,0,0,.45);stroke-width:6;stroke-linecap:round}
+.ann .dot{fill:#fff}
+/* the words: no card, a soft shade with no edge behind them so the page under them falls away */
+.cap2{position:absolute;left:0;top:0;font:500 40px/1.22 Inter;letter-spacing:-.012em;color:#fff;white-space:nowrap;opacity:0;
+ text-shadow:0 0 26px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+.cap2 div{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.cap2::before{content:'';position:absolute;left:-60px;right:-70px;top:-34px;bottom:-34px;z-index:-1;background:radial-gradient(closest-side,rgba(4,6,10,.9) 55%,rgba(4,6,10,0))}
+.cap2.b{color:#d3d9e0}
+#gr{position:absolute;inset:-64px;pointer-events:none;opacity:.02;mix-blend-mode:screen}
+</style></head><body>
+<div id="st">
+ <div id="layers"></div>
+ <div id="vig"></div>
+ <canvas id="gr" width="2048" height="1208"></canvas>
+</div>
+<script src="plan6.js"></script>
+<script src="timeline6.js"></script>
+</body></html>
