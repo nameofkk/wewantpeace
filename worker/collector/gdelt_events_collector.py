@@ -10,7 +10,10 @@ GDELT 는 기사마다 "누가 누구에게 무엇을" 을 자동 분류(CAMEO �
   1. 교전 코드 19·20 또는 폭탄 공격(183)
   2. 좌표가 도시(4) 또는 주·도(5) 단위, 미국 국내 제외
   3. 같은 날 같은 장소를 서로 다른 매체 MIN_OUTLETS 곳 이상이 보도 (15분 파일을 넘어 Redis 에 모은다)
-  4. 그 나라에 최근 72시간 안에 우리 쪽 분쟁·테러 이슈가 살아 있음 (분쟁 지역 밖의 오분류를 거른다)
+  4. 무력 분쟁이 실제로 벌어지는 나라 (conflict_event_rules: 검토한 목록 + UCDP 가 최근 1년 기록한 나라)
+  5. 그 매체 중 MIN_EVIDENCE_OUTLETS 곳 이상이 "전쟁 기사" (주소의 전쟁 낱말 또는 군·반군 행위자, 범죄·사고 낱말은 제외)
+4·5 는 2026-12-17 에 바꿨다. 예전 4번("그 나라에 72시간 안 우리 분쟁·테러 이슈가 있음")은 런던 술집 총격·인도 법원
+판결 같은 기사를 막지 못했다. 자세한 근거는 conflict_event_rules.py 머리말.
 """
 from __future__ import annotations
 
@@ -24,10 +27,10 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 import httpx
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 
 from backend.app.models.conflict_event import ConflictEvent
-from backend.app.models.issue_cluster import IssueCluster
+from worker.collector import conflict_event_rules as rules
 
 logger = logging.getLogger(__name__)
 
@@ -35,9 +38,10 @@ GDELT_BASE = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/"
 LASTUPDATE_URL = GDELT_BASE + "lastupdate.txt"
 MIN_OUTLETS = 3
 MAX_FILES_PER_RUN = 4            # 놓친 파일은 최근 1시간치까지만 따라잡는다
-CONTEXT_HOURS = 72
 RETENTION_DAYS = 30
+RULE_VERSION = "2026-12-17"      # raw.rule 에 남긴다. 이 값이 없는 행은 예전 규칙으로 들어온 것
 _LAST_KEY = "gdelt_events:last_file"
+_RECHECK_DONE_KEY = f"gdelt_events:recheck_done:{RULE_VERSION}"  # 예전 행이 더 없으면 15분마다 다시 안 훑는다
 _OUTLETS_TTL = 2 * 24 * 3600
 
 # GDELT 2.0 export 열 번호
@@ -82,6 +86,7 @@ class Candidate:
     outlet: str
     codes: set[str] = field(default_factory=set)
     actor1_geo: list | None = None
+    evidence: bool = False           # 이 기사가 "전쟁 기사" 인가 (conflict_event_rules.row_is_evidence)
 
 
 @dataclass
@@ -91,6 +96,7 @@ class GDELTEventsResult:
     candidates: int = 0
     saved: int = 0
     updated: int = 0
+    removed: int = 0                 # 예전 규칙으로 들어갔다가 지금 규칙에 안 맞아 지운 행
     errors: list[str] = field(default_factory=list)
 
 
@@ -148,6 +154,7 @@ def parse_rows(rows) -> list[Candidate]:
             country_code=_country_of(r[C_GEO_CC], r[C_GEO_NAME]), place_name=r[C_GEO_NAME][:256],
             lat=lat, lon=lon, geo_precision=prec, actor1=r[C_A1NAME][:256], actor2=r[C_A2NAME][:256],
             url=r[C_URL][:1024], outlet=outlet, codes={r[C_CODE]}, actor1_geo=a1geo,
+            evidence=rules.row_is_evidence(r, r[C_URL]),
         ))
     return out
 
@@ -188,26 +195,56 @@ class GDELTEventsCollector:
             return list(csv.reader(io.TextIOWrapper(fh, encoding="utf-8", errors="replace"), delimiter="\t"))
 
     async def _conflict_countries(self, db) -> set[str]:
-        since = datetime.now(timezone.utc) - timedelta(hours=CONTEXT_HOURS)
+        """검토한 분쟁 나라 + UCDP 가 최근 1년 사이 사건을 UCDP_MIN_EVENTS 건 이상 기록한 나라."""
+        allowed = set(rules.static_countries())
+        since = datetime.now(timezone.utc) - timedelta(days=rules.UCDP_LOOKBACK_DAYS)
         rows = await db.execute(
-            select(IssueCluster.country_code).where(
-                IssueCluster.is_active == True,  # noqa: E712
-                IssueCluster.topic.in_(("conflict", "terror")),
-                IssueCluster.last_event_at >= since,
-                IssueCluster.country_code.isnot(None),
-            ).distinct()
+            select(ConflictEvent.country_code)
+            .where(
+                ConflictEvent.source == "ucdp",
+                ConflictEvent.occurred_at >= since,
+                ConflictEvent.country_code.isnot(None),
+            )
+            .group_by(ConflictEvent.country_code)
+            .having(func.count() >= rules.UCDP_MIN_EVENTS)
         )
-        return {r[0] for r in rows}
+        allowed |= {r[0] for r in rows}
+        return allowed
 
-    async def _count_outlets(self, redis, cands: list[Candidate]) -> dict[str, int]:
-        """후보별 서로 다른 매체 수 (15분 파일을 넘어 이틀 동안 모은다)."""
-        counts: dict[str, int] = {}
+    async def _count_outlets(self, redis, cands: list[Candidate]) -> dict[str, tuple[int, int]]:
+        """후보별 (서로 다른 매체 수, 그중 전쟁 기사 매체 수). 15분 파일을 넘어 이틀 동안 모은다."""
+        counts: dict[str, tuple[int, int]] = {}
         for c in cands:
             k = f"gdelt_ev:outlets:{c.key}"
             await redis.sadd(k, c.outlet)
             await redis.expire(k, _OUTLETS_TTL)
-            counts[c.key] = int(await redis.scard(k))
+            kw = f"gdelt_ev:war:{c.key}"
+            if c.evidence:
+                await redis.sadd(kw, c.outlet)
+                await redis.expire(kw, _OUTLETS_TTL)
+            counts[c.key] = (int(await redis.scard(k)), int(await redis.scard(kw)))
         return counts
+
+    async def recheck_old_rows(self, db, allowed: set[str]) -> tuple[int, int]:
+        """규칙을 바꾸기 전에 들어간 행(raw.rule 없음)을 지금 규칙으로 다시 본다. 남기는 행엔 표시를 남겨 다시 안 본다.
+
+        돌려주는 값: (다시 본 예전 행 수, 그중 지운 수).
+        """
+        old = [
+            ev for ev in (await db.execute(select(ConflictEvent).where(ConflictEvent.source == "gdelt"))).scalars()
+            if not (ev.raw or {}).get("rule")
+        ]
+        removed = 0
+        for ev in old:
+            if rules.keep_old_row(ev.country_code, ev.url, allowed):
+                ev.raw = {**(ev.raw or {}), "rule": f"{RULE_VERSION}-recheck"}
+            else:
+                await db.delete(ev)
+                removed += 1
+        if old:
+            await db.flush()
+            logger.info("GDELT 교전 기록 다시 보기: 예전 규칙 %d건 중 %d건 지움", len(old), removed)
+        return len(old), removed
 
     async def ingest(self, db, redis, rows) -> GDELTEventsResult:
         """행 묶음 하나를 걸러 conflict_events 에 넣는다 (파일 받기와 분리해 테스트하기 쉽게)."""
@@ -229,7 +266,10 @@ class GDELTEventsCollector:
                 merged[c.key] = c
             else:
                 m.codes |= c.codes
-        ready = {k: c for k, c in merged.items() if counts.get(k, 0) >= MIN_OUTLETS}
+        ready = {
+            k: c for k, c in merged.items()
+            if counts.get(k, (0, 0))[0] >= MIN_OUTLETS and counts[k][1] >= rules.MIN_EVIDENCE_OUTLETS
+        }
         if not ready:
             return result
 
@@ -241,12 +281,13 @@ class GDELTEventsCollector:
         }
         now = datetime.now(timezone.utc)
         for ext, key in ext_ids.items():
-            c, n = ready[key], counts[key]
+            c, (n, n_war) = ready[key], counts[key]
             conf = min(0.3 + 0.1 * n, 0.8)
             ev = existing.get(ext)
             if ev is not None:
                 if n > ev.source_count:
                     ev.source_count, ev.confidence, ev.updated_at = n, conf, now
+                    ev.raw = {**(ev.raw or {}), "evidence_outlets": n_war, "rule": RULE_VERSION}
                     result.updated += 1
                 continue
             db.add(ConflictEvent(
@@ -254,7 +295,8 @@ class GDELTEventsCollector:
                 country_code=c.country_code, place_name=c.place_name, lat=c.lat, lon=c.lon,
                 geo_precision=c.geo_precision, actor1=c.actor1 or None, actor2=c.actor2 or None,
                 source_count=n, confidence=conf, is_estimated=True, url=c.url,
-                raw={"sqldate": c.sqldate, "codes": sorted(c.codes), "actor1_geo": c.actor1_geo},
+                raw={"sqldate": c.sqldate, "codes": sorted(c.codes), "actor1_geo": c.actor1_geo,
+                     "evidence_outlets": n_war, "rule": RULE_VERSION},
             ))
             result.saved += 1
         await db.flush()
@@ -262,6 +304,15 @@ class GDELTEventsCollector:
 
     async def collect(self, db, redis) -> GDELTEventsResult:
         total = GDELTEventsResult()
+        # 배포 뒤 첫 회차에 예전 규칙 행을 지우고(커밋), 다음 회차에 0건임을 확인하면 표시를 남겨 그만 훑는다.
+        # 첫 회차가 롤백되면 표시가 없으니 다음 회차에 다시 한다.
+        if not await redis.get(_RECHECK_DONE_KEY):
+            try:
+                checked, total.removed = await self.recheck_old_rows(db, await self._conflict_countries(db))
+                if checked == 0:
+                    await redis.set(_RECHECK_DONE_KEY, "1", ex=60 * 24 * 3600)
+            except Exception as e:  # noqa: BLE001 — 다시 보기가 실패해도 새 파일 수집은 계속
+                total.errors.append(f"recheck: {e}")
         try:
             urls = await self._export_urls(redis)
         except Exception as e:  # noqa: BLE001
