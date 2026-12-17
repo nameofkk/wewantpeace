@@ -928,6 +928,7 @@ WWPL10N.add("ru", {
   "Next brief in": "До сводки",
   "Next charge": "Списание",
   "Next edition at": "Следующий выпуск в",
+  "Next edition in": "Следующий выпуск через",
   "Next Monday’s email comes in": "Письмо в следующий понедельник придёт на языке:",
   "Next page": "Следующая страница",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Дальше вы выберете ник и примете Условия и Политику конфиденциальности. Мы никогда не продаём ваши данные.",

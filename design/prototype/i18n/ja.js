@@ -928,6 +928,7 @@ WWPL10N.add("ja", {
   "Next brief in": "次の配信まで",
   "Next charge": "次回の請求",
   "Next edition at": "次号の時刻",
+  "Next edition in": "次の号まであと",
   "Next Monday’s email comes in": "次の月曜のメールから、この言語で届きます：",
   "Next page": "次のページ",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "次にニックネームを決め、利用規約とプライバシーポリシーに同意します。データを売ることは決してありません。",

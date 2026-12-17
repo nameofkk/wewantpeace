@@ -927,6 +927,7 @@ WWPL10N.add("ko", {
   "Next brief in": "다음 브리핑까지",
   "Next charge": "다음 결제",
   "Next edition at": "다음 호",
+  "Next edition in": "다음 호까지",
   "Next Monday’s email comes in": "다음 월요일 메일부터 이 언어로 보냅니다:",
   "Next page": "다음 쪽",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "다음으로 닉네임을 정하고 이용약관과 개인정보 처리방침에 동의합니다. 개인정보는 절대 팔지 않습니다.",

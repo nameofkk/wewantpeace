@@ -928,6 +928,7 @@ WWPL10N.add("fr", {
   "Next brief in": "Brief dans",
   "Next charge": "Échéance",
   "Next edition at": "Prochaine édition à",
+  "Next edition in": "Prochaine édition dans",
   "Next Monday’s email comes in": "L’e-mail de lundi prochain arrivera en",
   "Next page": "Page suivante",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Ensuite, vous choisissez un pseudo et acceptez les Conditions et la Politique de confidentialité. Nous ne vendons jamais vos données.",

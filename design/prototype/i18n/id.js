@@ -928,6 +928,7 @@ WWPL10N.add("id", {
   "Next brief in": "Sisa waktu",
   "Next charge": "Tagihan",
   "Next edition at": "Edisi berikutnya pukul",
+  "Next edition in": "Edisi berikutnya dalam",
   "Next Monday’s email comes in": "Email Senin depan dikirim dalam bahasa",
   "Next page": "Halaman berikutnya",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Berikutnya Anda memilih nama panggilan dan menyetujui Ketentuan serta Kebijakan Privasi. Kami tidak pernah menjual data Anda.",

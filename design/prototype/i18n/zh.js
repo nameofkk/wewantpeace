@@ -928,6 +928,7 @@ WWPL10N.add("zh", {
   "Next brief in": "距下次简报",
   "Next charge": "下次扣款",
   "Next edition at": "下一期时间",
+  "Next edition in": "距下一期还有",
   "Next Monday’s email comes in": "下周一的邮件将使用",
   "Next page": "下一页",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "接下来你要选一个昵称，并同意服务条款和隐私政策。我们绝不出售你的数据。",

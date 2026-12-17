@@ -928,6 +928,7 @@ WWPL10N.add("ar", {
   "Next brief in": "الموجز التالي بعد",
   "Next charge": "الدفعة التالية",
   "Next edition at": "العدد التالي في",
+  "Next edition in": "العدد التالي بعد",
   "Next Monday’s email comes in": "تصل رسالة الاثنين القادم باللغة",
   "Next page": "الصفحة التالية",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "بعد ذلك تختار اسمًا مستعارًا وتوافق على الشروط وسياسة الخصوصية. لا نبيع بياناتك أبدًا.",
