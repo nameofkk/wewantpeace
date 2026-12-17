@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Sample for the 5th-cut review: the issue chapter with
+   A) notes drawn on with a line (no card behind the words), and
+   B) the old page turning into a line drawing, redrawn as the new page, then filled in. */
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;background:#000;overflow:hidden}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;color:#f2f5f9;font-family:Inter,'Noto Sans KR',sans-serif;background:#07090d}
+.v{position:absolute;inset:0;overflow:hidden}
+.v img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+/* the drawing: pale cyan lines on a deep blue sheet with a fine grid, like an engineering drawing */
+#bp{position:absolute;inset:0;overflow:hidden;background:#061320}
+#bp .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,190,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.07) 1px,transparent 1px);background-size:48px 48px}
+#bp .ink{position:absolute;inset:0;isolation:isolate;background:#000;mix-blend-mode:screen}
+#bp .ink img{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
+#bp .ink .tint{position:absolute;inset:0;background:#93d6ff;mix-blend-mode:multiply}
+#scan{position:absolute;left:0;right:0;height:2px;background:#d6f1ff;box-shadow:0 0 14px 2px rgba(130,205,255,.55)}
+svg{position:absolute;inset:0}
+.cap{position:absolute;font:500 40px/1.22 Inter;letter-spacing:-.012em;color:#fff;white-space:nowrap;
+ text-shadow:0 0 26px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+.cap div{-webkit-mask-repeat:no-repeat}
+/* a soft shade behind the words, with no edge, so the page under them falls away */
+.cap::before{content:'';position:absolute;left:-60px;right:-70px;top:-34px;bottom:-34px;z-index:-1;background:radial-gradient(closest-side,rgba(4,6,10,.9) 55%,rgba(4,6,10,0))}
+.cap.b{color:#d3d9e0}
+.tsc{position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(to bottom,rgba(5,7,11,.8),rgba(5,7,11,0))}
+.ttl{position:absolute;left:64px;top:52px;font:500 52px/1.04 Newsreader,serif;letter-spacing:-.02em;color:#f4f6f9;white-space:nowrap}
+.chip{position:absolute;right:64px;top:54px;height:56px;padding:0 26px;border-radius:999px;font:600 28px/56px Inter;white-space:nowrap}
+.chip.b{background:rgba(14,17,23,.86);color:#c3c9d1;box-shadow:0 0 0 1.5px rgba(255,255,255,.26) inset}
+.chip.a{background:#f4f6f9;color:#0b0f15;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tag{position:absolute;left:64px;bottom:40px;font:500 24px/1 'Noto Sans KR',Inter;color:rgba(240,244,248,.7);white-space:nowrap}
+#blk{position:absolute;inset:0;background:#000}
+</style></head><body>
+<div id="st">
+  <div class="v" id="old"><img src="frames/o5-issue/00001.jpg"></div>
+  <div class="v" id="neo"><img src="frames/n6-issue/00001.jpg"></div>
+  <div id="bp"><div class="grid"></div><div class="ink"><img id="eo" src="edges/o5-issue/00001.jpg"><img id="en" src="edges/n6-issue/00001.jpg"><div class="tint"></div></div></div>
+  <div id="scan"></div>
+  <svg viewBox="0 0 1920 1080" width="1920" height="1080">
+    <path id="dim" fill="rgba(4,6,10,.86)" fill-rule="evenodd"/>
+    <path id="tr0" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" pathLength="1" stroke-linecap="round"/>
+    <path id="tr" fill="none" stroke="#fff" stroke-width="2.5" pathLength="1" stroke-linecap="round"/>
+    <path id="ld0" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" pathLength="1" stroke-linecap="round"/>
+    <path id="ld" fill="none" stroke="#fff" stroke-width="2.5" pathLength="1" stroke-linecap="round"/>
+    <circle id="dot" r="6" fill="#fff"/>
+  </svg>
+  <div class="cap" id="cap"></div>
+  <div class="tsc"></div>
+  <p class="ttl">Issue page</p>
+  <span class="chip b" id="cb">Before</span><span class="chip a" id="ca">After</span>
+  <p class="tag" id="tagA">A안 · 설명 상자 없이, 선이 그려지며 바뀐 곳을 가리킴</p>
+  <p class="tag" id="tagB">B안 · 옛 화면이 설계도로 바뀌고, 새 화면으로 다시 그려짐</p>
+  <div id="blk"></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const io = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const out3 = u => 1 - Math.pow(1 - u, 3);
+const sine = u => .5 - .5 * Math.cos(Math.PI * u);
+const lerp = (a, b, u) => a + (b - a) * u;
+const lr = (A, B, u) => A.map((x, i) => lerp(x, B[i], u));
+const pad = n => String(n).padStart(5, '0');
+const C = window.COUNTS || { 'o5-issue': 180, 'n6-issue': 216 };
+const fr = (clip, ci) => Math.max(1, Math.min(C[clip], 1 + Math.round(ci * 30)));
+const T = 11.8;
+let waits = [];
+const setSrc = (el, src) => { if (el.dataset.s !== src) { el.dataset.s = src; el.src = src; waits.push(el.decode().catch(() => { })) } };
+
+// the crop [x, y, w] (in 1920 px of the recording) fills the frame
+function place(img, cb) { const k = 1920 / cb[2]; img.style.width = 1920 * k + 'px'; img.style.height = 1080 * k + 'px'; img.style.transform = `translate(${-cb[0] * k}px,${-cb[1] * k}px)`; }
+const toScr = (r, cb) => { const k = 1920 / cb[2]; return [(r[0] - cb[0]) * k, (r[1] - cb[1]) * k, r[2] * k, r[3] * k]; };
+function rr(x, y, w, h, R) { // a rounded box, drawn clockwise from the top-left corner
+  return `M${x + R},${y} H${x + w - R} A${R},${R} 0 0 1 ${x + w},${y + R} V${y + h - R} A${R},${R} 0 0 1 ${x + w - R},${y + h} H${x + R} A${R},${R} 0 0 1 ${x},${y + h - R} V${y + R} A${R},${R} 0 0 1 ${x + R},${y} Z`;
+}
+
+// the camera on each page: a slow push in
+const camO = t => lr([0, -120, 1920], [40, -92, 1840], sine(ramp(t, 0, 4.6)));
+const camN = t => lr([260, 40, 1400], [300, 60, 1320], sine(ramp(t, 5.0, 11.8)));
+
+// the notes: where the line goes, when it draws, and the words
+const NOTES = [
+  { r: [30, 85, 1860, 190], cam: camO, a: 1.7, z: 4.0, cls: 'b', lines: ['Scores: severity 97,', 'confidence 85%, KScore 3.0'] },
+  { r: [680, 335, 900, 225], cam: camN, a: 6.35, z: 8.45, cls: 'a', lines: ['Plain words: verified by 17 outlets,', 'how serious, and when'] },
+  { r: [680, 235, 900, 470], cam: camN, a: 9.1, z: 11.3, cls: 'a', lines: ['Every outlet, earliest first, with its grade'] },
+];
+const capEl = $('cap'); let capFor = -1;
+
+window.render = function (t) {
+  // the pages, playing
+  const oci = Math.max(0, 2.2 - t), nci = Math.max(0.85, t - 5.0);
+  const oi = $('old').firstChild, ni = $('neo').firstChild;
+  setSrc(oi, `frames/o5-issue/${pad(fr('o5-issue', oci))}.jpg`); place(oi, camO(t));
+  setSrc(ni, `frames/n6-issue/${pad(fr('n6-issue', nci))}.jpg`); place(ni, camN(t));
+  const eo = $('eo'), en = $('en');
+  setSrc(eo, `edges/o5-issue/${pad(Math.min(4, fr('o5-issue', oci)))}.jpg`); place(eo, camO(t));
+  setSrc(en, `edges/n6-issue/${pad(Math.min(64, fr('n6-issue', nci)))}.jpg`); place(en, camN(t));
+
+  // B: sweep one turns the old page into a drawing above the line; the drawing is redrawn as the new page;
+  // sweep two fills the new page in above the line
+  const s1 = io(ramp(t, 4.3, 5.1)), s2 = io(ramp(t, 5.8, 6.6));
+  const inB = t >= 4.3 && t < 6.6;
+  $('old').style.visibility = t < 5.2 ? 'visible' : 'hidden';
+  $('neo').style.visibility = t >= 5.7 ? 'visible' : 'hidden';
+  let bpTop = 0, bpBot = 1080;
+  if (t < 5.8) bpBot = s1 * 1080; else bpTop = s2 * 1080;
+  $('bp').style.display = (t >= 4.3 && t < 6.6) ? 'block' : 'none';
+  $('bp').style.clipPath = `inset(${bpTop}px 0 ${1080 - bpBot}px 0)`;
+  // the redraw: old lines fade, new lines grow out from the middle of the screen
+  const fo = 1 - ramp(t, 5.1, 5.5), gr = io(ramp(t, 5.15, 5.8));
+  eo.style.opacity = fo.toFixed(3);
+  en.style.opacity = gr > 0 ? 1 : 0;
+  const rad = lerp(0, 1250, gr);
+  // the mask sits in the image's own box: centre it on the screen centre
+  const kN = 1920 / camN(t)[2]; const cx = 960 + camN(t)[0] * kN, cy = 540 + camN(t)[1] * kN;
+  en.style.webkitMaskImage = `radial-gradient(circle at ${cx}px ${cy}px, #000 ${Math.max(0, rad - 160)}px, transparent ${rad}px)`;
+  const scanY = t < 5.8 ? s1 * 1080 : s2 * 1080;
+  const scanOn = (t > 4.3 && t < 5.1) || (t > 5.8 && t < 6.6);
+  $('scan').style.display = scanOn ? 'block' : 'none';
+  $('scan').style.top = (scanY - 1) + 'px';
+
+  // A: the note line draws round the changed part, the rest dims, a short leader runs to the words, the words write in
+  let on = -1;
+  NOTES.forEach((n, i) => { if (t >= n.a - .05 && t < n.z + .35) on = i; });
+  const dim = $('dim'), tr = $('tr'), tr0 = $('tr0'), ld = $('ld'), ld0 = $('ld0'), dot = $('dot');
+  if (on < 0) { [dim, tr, tr0, ld, ld0, dot].forEach(e => e.style.opacity = 0); capEl.style.opacity = 0; }
+  else {
+    const n = NOTES[on], cb = n.cam(t), [x, y, w, h] = toScr(n.r, cb), R = 16;
+    const draw = io(ramp(t, n.a, n.a + .6)), undraw = io(ramp(t, n.z, n.z + .3));
+    const p = rr(x, y, w, h, R);
+    [tr, tr0].forEach(e => { e.setAttribute('d', p); e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = (1 - draw + undraw * 0).toFixed(4); e.style.opacity = (1 - undraw).toFixed(3); });
+    dim.setAttribute('d', `M0,0 H1920 V1080 H0 Z ` + p);
+    dim.style.opacity = (out3(ramp(t, n.a + .35, n.a + .7)) * (1 - undraw)).toFixed(3);
+    // the words go below the box when there is room, above it when not
+    const below = y + h + 170 < 1040;
+    const lx = x + 34, y0 = below ? y + h : y, y1 = below ? y + h + 46 : y - 46;
+    const lp = `M${lx},${y0} V${y1}`;
+    const lu = io(ramp(t, n.a + .6, n.a + .85));
+    [ld, ld0].forEach(e => { e.setAttribute('d', lp); e.style.strokeDasharray = '1 1'; e.style.strokeDashoffset = (1 - lu).toFixed(4); e.style.opacity = (1 - undraw).toFixed(3); });
+    dot.setAttribute('cx', lx); dot.setAttribute('cy', y1); dot.style.opacity = (out3(ramp(t, n.a + .8, n.a + .95)) * (1 - undraw)).toFixed(3);
+    if (capFor !== on) { capFor = on; capEl.className = 'cap ' + n.cls; capEl.innerHTML = n.lines.map(s => `<div>${s}</div>`).join(''); }
+    const ch = capEl.offsetHeight;
+    capEl.style.left = (lx + 26) + 'px';
+    capEl.style.top = (below ? y1 - 26 : y1 - ch + 24) + 'px';
+    capEl.style.opacity = (1 - undraw).toFixed(3);
+    [...capEl.children].forEach((d, j) => {
+      const u = io(ramp(t, n.a + .85 + j * .14, n.a + 1.3 + j * .14)) * 112;
+      d.style.webkitMaskImage = `linear-gradient(90deg,#000 ${u - 12}%,transparent ${u}%)`;
+    });
+  }
+
+  // labels
+  const cu = out3(ramp(t, 5.3, 5.7));
+  $('cb').style.opacity = (1 - cu).toFixed(3); $('ca').style.opacity = cu.toFixed(3);
+  $('tagA').style.opacity = (out3(ramp(t, 1.5, 1.9)) * (1 - ramp(t, 4.0, 4.3)) + out3(ramp(t, 6.7, 7.1))).toFixed(3);
+  $('tagB').style.opacity = (out3(ramp(t, 4.15, 4.45)) * (1 - ramp(t, 6.5, 6.8))).toFixed(3);
+  $('blk').style.opacity = Math.max(1 - out3(ramp(t, 0, .6)), out3(ramp(t, T - .5, T))).toFixed(3);
+  const w = waits; waits = []; return Promise.all(w);
+};
+window.TOTAL = T;
+}
+</script>
+</body></html>
