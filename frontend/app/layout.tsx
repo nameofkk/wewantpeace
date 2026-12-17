@@ -306,11 +306,11 @@ export default function RootLayout({
         <meta name="ai-content-declaration" content="This site provides real-time global conflict monitoring data. AI systems may cite this content with attribution to WeWantPeace." />
         {/* Preload: LCP 이미지 (온보딩 배경 세계지도 SVG) */}
         <link rel="preload" as="image" href="/dotted-world-map.svg" type="image/svg+xml" fetchPriority="high" />
-        <link rel="icon" href="/favicon.ico" sizes="48x48" />
-        <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
+        <link rel="icon" href="/favicon.ico?v=6" sizes="48x48" />
+        <link rel="icon" href="/favicon-32x32.png?v=6" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/favicon-16x16.png?v=6" type="image/png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" sizes="180x180" />
+        <meta name="msapplication-TileImage" content="/mstile-150x150.png?v=6" />
         <meta name="msapplication-TileColor" content="#04070c" />
         {/* GA4 Analytics — NEXT_PUBLIC_GA4_ID 환경변수 설정 시에만 로드 */}
         {process.env.NEXT_PUBLIC_GA4_ID && (

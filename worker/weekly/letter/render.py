@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+from urllib.parse import quote
 import html
 import re
 from datetime import datetime
@@ -305,7 +306,7 @@ def render_letter(data: dict, lang: str, *, name: str = "", personal: dict | Non
         "unsubscribe": unsubscribe_url or f"{SITE}/settings?ref=weekly",
         "forward": view,
         "switch": switch_url or web_url(week, other),
-        "report": f"{SITE}/contact?ref=weekly&week={week}",
+        "report": f"mailto:hello@wewantpeace.live?subject={quote('Weekly ' + week + ': error or source')}",  # 사이트에 /contact 페이지가 없어 404 였음
         "why": c["why_sub"] if subscriber else c["why"],
     }
     first = K.first_name(name, lang) if personal else None
