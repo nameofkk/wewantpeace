@@ -22,7 +22,10 @@ export type V2PageKey =
   | "issue" // /issues/{id}
   | "country" // /issues/country/{code}
   | "weekly" // /reports/weekly (Business)
-  | "upgrade"; // /upgrade (요금제·결제)
+  | "upgrade" // /upgrade (요금제·결제)
+  | "business" // /business (업무용 소개·문의, ?from= 은 시안이 주소에서 읽음)
+  | "moment" // /m/{slug} (그 순간 공유)
+  | "trip"; // /trip/{slug} (여행 카드)
 
 /** 시안 스크립트가 읽는 window.WWP_PAGE (design/prototype/pages.html 의 SITE) */
 export interface V2PageInput {
