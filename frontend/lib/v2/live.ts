@@ -3,7 +3,7 @@
  *
  * - 서버 GET /live/stream (SSE, PR #16) 신호를 듣는다. 신호는 짧다({type:"cluster"|"notice"|"tension", ...}).
  *   - cluster: 그 이슈를 다시 받아서, 지구본에 이미 있는 이야기면 출처 수·확인 여부를 고치고,
- *     막 확인됐으면 위 띠에 "확인됨"으로 올린다. 지구본에 없는 이슈는 띠에만 올린다(누르면 이슈 페이지).
+ *     막 확인됐으면 위 띠에 "확인됨"으로 올린다. 지구본에 없는 이슈는 띠에만 올린다(누르면 캐빈 태블릿에 그 사건 파일, 12/17부터. 전에는 이슈 페이지로 넘어감).
  *   - notice: 띠 항목(/live/ticker)을 다시 받는다.
  *   - tension: /v2 는 긴장도 숫자를 쓰지 않으므로 무시한다.
  * - 신호가 몰리면 1.5초 모아서 한 번에. 탭을 60초 넘게 안 보면 연결을 닫고, 다시 보면 연다.
@@ -19,7 +19,6 @@
 import { API_BASE } from "@/lib/api";
 import { verifiedOf } from "./brief";
 import { getCountryName } from "@/lib/countries";
-import { communityPostPath } from "@/lib/toss-nav";
 import { legacyLang, type AppLang } from "@/lib/languages";
 import { clusterTitles, fill, pick, type L10n } from "./translations";
 
@@ -32,6 +31,10 @@ interface TickerItem {
   pl?: string;
   tx: string;
   i?: number;
+  /** 지구본에 없는 이슈 번호: 누르면 시안이 WWP_API.story 로 받아 태블릿에 연다 */
+  x?: string;
+  /** 고정 공지 글 번호: 누르면 태블릿에 공지 (WWP_API.notice) */
+  n?: string;
   u?: string;
 }
 
@@ -181,7 +184,7 @@ export function startLive(lang: Lang): () => void {
     h.tk({
       t: Date.parse(d.last_event_at) || Date.now(),
       tg: tag.verified, cls: "", pl: name(d.country_code), tx: verTx(n, title),
-      ...(r ? { i: r.i } : { u: `/issues/${encodeURIComponent(d.id)}` }),
+      ...(r ? { i: r.i } : { x: d.id }),
     });
   };
 
@@ -199,12 +202,12 @@ export function startLive(lang: Lang): () => void {
     for (const x of out.items) {
       const t = Date.parse(x.at) || Date.now();
       if (x.kind === "notice") {
-        h.tk({ t, tg: tag.notice, cls: "n", tx: x.title, u: communityPostPath(x.id) }, quiet);
+        h.tk({ t, tg: tag.notice, cls: "n", tx: x.title, n: x.id }, quiet);
         continue;
       }
       const title = mts.get(x.id) || x.title;
       const r = h.story(x.id, {});
-      const at = r ? { i: r.i } : { u: `/issues/${encodeURIComponent(x.id)}` };
+      const at = r ? { i: r.i } : { x: x.id };
       if (x.kind === "verified") {
         h.tk({ t, tg: tag.verified, cls: "", pl: name(x.country_code), tx: verTx(Math.max(1, x.sources || 1), title), ...at }, quiet);
       } else if (x.kind === "correction") {

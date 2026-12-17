@@ -3491,8 +3491,8 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
 #hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
  color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
 #hudT .tier{position:relative}
-#layD::before{content:"Map layers"}
-#warP::before{content:"Conflict replay"}
+#layD::before{content:attr(data-cap)}
+#warP::before{content:attr(data-cap)}
 @media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
 /* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
 #layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}

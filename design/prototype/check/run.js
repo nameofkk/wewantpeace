@@ -11,6 +11,7 @@
 // 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
 // 인트로(intro)는 가가린 인용문과 출처가 다 나온 순간을 보고, 줄 끝에 짧은 낱말(I, a, the …)이 혼자 남거나 줄 첫머리에 is. it! 같은 꼬리가 오거나 마지막 줄에 낱말 하나만 남으면 badbreak 로 잡습니다.
 // 캐빈 태블릿(story, place)은 이야기 파일의 요약·출처·헤드라인·정정 탭, 나라 파일의 요약·이야기·정정 탭을 봅니다.
+// story 는 지구본에 없는 이야기(#issue-, 서버에서 받아 온 것)·공지(#notice-)·받지 못한 모습도 봅니다 (xstory-*, notice, xfail).
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -345,6 +346,30 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
           rep[sz + ' ' + v + '-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-${t}.png`) });
         }
+      }
+      // 지구본에 없는 이야기·고정 공지를 캐빈 태블릿에 연 모습 (2026-12-17 신혁님: "새로운 창으로 들어가는거 웬만한거 없게"):
+      // 서버에서 받아 온 이야기(#issue-<id>, 요약·출처·헤드라인·정정 탭), 공지(#notice-<id>), 받지 못했을 때(다시 시도). 받기는 가짜 WWP_API 로
+      if (v === 'story') {
+        await p.evaluate(() => {
+          const s = JSON.parse(JSON.stringify(window.WWP.stories[0])); s.id = 'x-check-0001'; // story-0 과 같은 내용: 받아 온 이야기도 같은 모양으로 그려지는지
+          window.WWP_API = Object.assign({}, window.WWP_API || {}, {
+            story: id => Promise.resolve(id === 'x-check-0001' ? s : null),
+            notice: id => Promise.resolve(id === 'n-check-0001' ? { h: 'Scheduled maintenance on 19 December', b: 'The service will be read-only for about 20 minutes from 02:00 UTC.\n\nAlerts sent during that time arrive once it ends, in the order they happened.', t: '2026-12-17T09:00:00Z' } : null),
+          });
+          location.hash = 'issue-x-check-0001';
+        });
+        await p.waitForTimeout(1500);
+        for (const t of ['sum', 'src', 'hl', 'fix']) {
+          if (t !== 'sum') { await p.evaluate(t => { const b = document.querySelector('#ik-' + t); if (b) b.click() }, t); await p.waitForTimeout(600) }
+          rep[sz + ' xstory-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-xstory-${t}.png`) });
+        }
+        for (const [nm, h] of [['notice', 'notice-n-check-0001'], ['xfail', 'issue-x-check-gone']]) {
+          await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(1500);
+          rep[sz + ' ' + nm] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${nm}.png`) });
+        }
+        await p.evaluate(() => { delete window.WWP_API.story; delete window.WWP_API.notice; location.hash = 'window' }); await p.waitForTimeout(800);
       }
     }
     }

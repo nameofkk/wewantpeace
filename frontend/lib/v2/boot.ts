@@ -6,6 +6,9 @@
  *      그래서 "불러오는 중" 안내가 처음부터 그 언어로 보이고, 언어별 CSS 도 첫 그림부터 맞는다.
  *    - 언어 사전·3D 라이브러리·화면 스크립트를 한꺼번에 받기 시작한다 (예전에는 하나 다 받고 다음 것을 받는 줄서기였다).
  *    - 그 언어의 글씨체 묶음(public/v2/type, design/prototype/type/build.py)과 구글 글꼴 CSS 를 바로 붙인다.
+ *    - 캐빈: 지구 사진 다섯 장과 콘솔 앞면 그림도 낮은 순위로 미리 받아 둔다 (브라우저 저장소에 들어가서, 화면이
+ *      그 그림을 부를 때 바로 꺼내 쓴다). 고르는 규칙(작은 화면이면 2048 판)은 시안 index.html 의 small 과 같다.
+ *      예전에는 화면을 다 그린 뒤에야 받기 시작해서, 덮개가 걷힌 뒤 지구가 늦게 채워졌다 (12-17).
  * 2. fontsReady: 화면을 보이기 직전에 쓰는 글꼴이 다 왔는지 기다린다 (최대 몇 초). 다 뜬 뒤에 글꼴이 바뀌며 깜빡이지 않게.
  * 3. V2_REV: public/v2 파일 내용으로 만든 판 번호 (next.config.js). 파일이 바뀔 때만 브라우저가 새로 받고,
  *    그 사이에는 저장해 둔 것을 바로 쓴다 (?v=판번호 주소는 1년 캐시).
@@ -159,6 +162,8 @@ function lk(rel,href,as,x){var l=document.createElement("link");l.rel=rel;l.href
 var T=G.t[L];if(T){lk("stylesheet","/v2/type/"+L+(G.k==="pages"?".pages":"")+".css?v="+R,"","data-v2type");lk("stylesheet",T[0],"","data-v2type");for(i=0;i<T[1].length;i++)lk("preload","/v2/type/"+T[1][i],"font")}
 var S=G.k==="app"?["i18n/l10n.js"].concat(L!=="en"?["i18n/"+L+".js"]:[],["vendor/three-r128.min.js","vendor/CSS3DRenderer-r128.js","app.js"]):(L!=="en"?["i18n/l10n.js","i18n/"+L+".js"]:[]).concat(["pages.js"]);
 S.forEach(function(s){var e=document.createElement("script"),src="/v2/"+s+"?v="+R;e.src=src;e.async=false;e.setAttribute("data-v2",src);e.onload=function(){e.setAttribute("data-ready","1")};e.onerror=function(){e.setAttribute("data-ready","0")};h.appendChild(e)});
+if(G.k==="app"&&window.fetch){var sm=Math.min(screen.width,screen.height)<700||devicePixelRatio>2.5&&innerWidth<900;
+(sm?["earth_atmos_2048.jpg","earth_lights_2048.png","clouds-2048.jpg"]:["earth-blue-marble.jpg","earth-night.jpg","clouds-4096.jpg"]).concat(["earth-topology.png","earth-water.png","cons-face"+(L!=="en"?"-"+L:"")+".webp"]).forEach(function(f){fetch("/v2/tex/"+f,{priority:"low"}).then(function(r){return r.blob()}).catch(function(){})})}
 }catch(e){}})();`;
 }
 

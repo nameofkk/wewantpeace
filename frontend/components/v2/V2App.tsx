@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
 import { enrichBrief } from "@/lib/v2/team/enrich";
 import { attachTeamFeatures } from "@/lib/v2/team/features";
-import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
+import { loadBrief, loadNotice, loadStory, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
 import { applyDocumentLang, screenLang, UI_LANGS, type AppLang } from "@/lib/languages";
@@ -34,7 +34,12 @@ declare global {
     /** HTML 안 첫 스크립트(lib/v2/boot.ts)가 정한 화면 언어 */
     __wwpLang?: string;
     __wwpStarted?: boolean;
-    WWP_API?: V2Api;
+    /** 덮개를 걷기 전에 캐빈이 다 준비됐는지 (시안이 정한다: 지구 사진·그래픽 카드 준비) */
+    __wwpReady?: () => boolean;
+    /** 덮개가 걷힐 때까지 홈 첫 인용 연출을 미뤄 달라는 표시, 그리고 시안이 맡겨 둔 시작 함수 */
+    __wwpHold?: boolean;
+    __wwpGo?: () => void;
+    WWP_API?: V2Api & { story?: (id: string) => Promise<V2Story | null>; notice?: (id: string) => Promise<{ h: string; b: string; t: string } | null> };
     /** 화면 언어. en 이 아니면 /v2/i18n/<언어>.js 사전이 시안의 영어를 바꾼다 (없으면 영어 그대로) */
     WWP_LANG?: string;
   }
@@ -44,6 +49,48 @@ declare global {
 const V = V2_REV;
 
 type Phase = "loading" | "ready" | "error";
+
+/**
+ * 덮개("불러오는 중")를 걷기 전에 캐빈이 다 준비되기를 기다린다.
+ * 12-17 신혁님: "본화면으로 들어가면 너무 뚝 뚝 뚝 끊기면서 천천히 로딩됨".
+ * 예전에는 화면을 그리자마자 덮개를 걷어서, 그 뒤 1~2초 동안 첫 3D 그림(셰이더 만들기), 지구 사진 올리기,
+ * 새 글꼴 조각으로 글자 다시 그리기가 눈앞에서 하나씩 일어났다. 덮개 밑에서도 캐빈은 그대로 그려지므로 이 일들이 거기서 끝난다.
+ * 걷는 때: 지구 사진 다섯 장이 다 오고(시안의 __wwpReady), 글꼴 조각이 다 오고, 그 뒤로 프레임이 연달아 세 번 매끄럽게 그려졌을 때.
+ * 매끄럽다 = 그 기기에서 지금까지 가장 빨랐던 한 장의 1.6배(적어도 50ms) 안에 그렸다. 원래 느리게 그리는 기기도 걸림 없이 이어지면 걷는다. 느린 인터넷·느린 기기에서 끝없이 기다리지 않게 capMs 가 지나면 그냥 걷는다 (그때는 예전처럼 나머지가 뒤에 온다).
+ */
+function sceneReady(capMs: number): Promise<void> {
+  return new Promise((done) => {
+    const end = performance.now() + capMs;
+    let calm = 0;
+    let last = 0;
+    let best = Infinity;
+    let over = false;
+    const finish = () => {
+      if (over) return;
+      over = true;
+      done();
+    };
+    // 탭이 가려져 있으면 그리기가 멈춘다: 그때도 시간이 지나면 걷는다
+    const timer = setTimeout(finish, capMs);
+    const tick = (t: number) => {
+      if (over) return;
+      const scene = !window.__wwpReady || window.__wwpReady();
+      const fonts = !document.fonts || document.fonts.status === "loaded";
+      const dt = last > 0 ? t - last : Infinity;
+      last = t;
+      const smooth = best < Infinity && dt < Math.max(50, best * 1.6);
+      best = Math.min(best, dt);
+      calm = scene && fonts && smooth ? calm + 1 : 0;
+      if (calm >= 3 || performance.now() >= end) {
+        clearTimeout(timer);
+        finish();
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
 
 // 화면이 뜨기 전 잠깐 보이는 안내 (사전보다 먼저라 여기 둔다): 불러오는 중, 실패, 다시 시도
 const WAIT_TXT: Record<AppLang, [string, string, string]> = {
@@ -69,6 +116,10 @@ ${waitLangCss(UI_LANGS, "v2-wait")}`;
 
 export function V2App() {
   const root = useRef<HTMLDivElement>(null);
+  // 덮개가 지금 어느 단계를 기다리는지 (data-stage): start → data(소식·화면 스크립트 받음) → build(캐빈 짓는 중, 이때 약 1초 동안
+  // 페이지가 멈춘다) → scene(지구 사진·그래픽 카드 준비). 로딩 화면 디자인이 진행 표시에 쓴다. 다시 그리지 않게 속성만 바꾼다
+  const wait = useRef<HTMLDivElement>(null);
+  const stage = (s: string) => wait.current?.setAttribute("data-stage", s);
   const storeLang = useAppStore((s) => s.lang);
   // 언어 10개 중 하나 (lib/languages.ts): 직접 고른 언어 > 주소의 ?lang= > 기기·브라우저 언어 > 영어.
   // 서버 렌더와 첫 그림이 어긋나지 않게 브라우저에서 정한다 (정하기 전에는 영어 안내)
@@ -117,6 +168,7 @@ export function V2App() {
           new Promise<null>((r) => setTimeout(() => r(null), 4000)),
         ]).catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
+        stage("data");
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
         // 이 기능들의 문구는 10개 언어 (lib/v2/team/strings.ts, strings.l10n.ts). 서버 API 는 ko·en 만 받아 apiLang 으로 묻는다
         // 화면을 보이기 전에 쓰는 글꼴이 다 왔는지 (최대 1.5초). 다 뜬 뒤 글꼴이 바뀌며 글자가 깜빡이지 않게
@@ -151,11 +203,22 @@ export function V2App() {
           ph: photo,
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
-        window.WWP_API = withAlerts(WWP_API); // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts)
+        // + 지구본에 없는 이야기·고정 공지를 캐빈 태블릿에 열 때 받아 오기 (위 띠·알림 줄·보드 새 줄을 눌렀을 때. 예전엔 따로 페이지)
+        window.WWP_API = { ...withAlerts(WWP_API), story: (id: string) => loadStory(id, lang), notice: (id: string) => loadNotice(id, lang) };
+        stage("build");
+        // 바뀐 단계가 화면에 한 번 그려진 뒤 짓기 시작한다 (짓는 동안은 페이지가 멈춘다)
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+        if (cancelled || !root.current) return;
         window.__wwpStarted = true;
+        // 홈 첫 인용 연출은 덮개가 걷힌 뒤에 시작한다 (덮개 밑에서 글자가 지나가 버리지 않게)
+        window.__wwpHold = true;
         window.__wwpBoot(root.current);
         // 팀원 서버 기능을 시안이 그린 화면에 붙인다 (lib/v2/team/features.ts)
         attachTeamFeatures(data, team);
+        stage("scene");
+        // 덮개 밑에서 캐빈을 다 준비한 뒤 걷는다 (최대 3.5초 더)
+        await sceneReady(3500);
+        if (cancelled) return;
         setPhase("ready");
         stopLive = startLive(lang); // 실시간 반영 (lib/v2/live.ts)
       } catch (e) {
@@ -168,6 +231,15 @@ export function V2App() {
       stopLive?.();
     };
   }, [lang, attempt]);
+
+  // 덮개가 걷히면 미뤄 둔 홈 첫 인용 연출을 시작한다
+  useEffect(() => {
+    if (phase !== "ready") return;
+    window.__wwpHold = false;
+    const go = window.__wwpGo;
+    window.__wwpGo = undefined;
+    go?.();
+  }, [phase]);
 
   // 캐빈 소리(효과음·배경음·기계음): 화면이 다 뜬 뒤 따로 불러 한 번만 연결한다.
   // 기본은 켜짐(12-14 신혁님 결정). 브라우저 규칙상 첫 터치·클릭·키 입력 뒤부터 소리가 나고, 못 불러와도 화면에는 영향 없음
@@ -187,7 +259,7 @@ export function V2App() {
       {/* 글자 그대로 넣는다: <style>{...}</style> 는 서버가 " 와 > 를 &quot; &gt; 로 바꿔 규칙이 깨지고 첫 그림이 어긋났다 */}
       <style dangerouslySetInnerHTML={{ __html: WAIT_CSS }} />
       {phase !== "ready" && (
-        <div className="v2-wait" role="status" aria-live="polite">
+        <div ref={wait} className="v2-wait" role="status" aria-live="polite" data-stage="start">
           {UI_LANGS.map((l) => (
             <span key={l} data-l={l} lang={l}>
               {WAIT_TXT[l][T]}

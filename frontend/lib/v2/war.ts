@@ -165,6 +165,8 @@ export interface V2WarEvent {
   loc: string;
   foot: string;
   url?: string;
+  /** 발사 지역(추정). 있으면 시안이 공격 경로와 발사 지역 원을 그린다. 지금 서버 수집기(UCDP·GDELT)는 채우지 않는다 */
+  from?: { lat: number; lon: number; r: number; name: string };
 }
 
 // 시안 WTY 의 열쇠로 (없는 유형은 시안에 같이 넣은 bomb·civ·other)
@@ -221,6 +223,10 @@ function mapEvent(e: ConflictEventOut, lang: Lang): V2WarEvent | null {
     loc,
     foot,
     url: e.url && /^https?:\/\//i.test(e.url) ? e.url : undefined,
+    from:
+      e.origin_lat != null && e.origin_lon != null && Number.isFinite(e.origin_lat) && Number.isFinite(e.origin_lon)
+        ? { lat: e.origin_lat, lon: e.origin_lon, r: Math.max(55, km || 55), name: "" }
+        : undefined,
   };
 }
 
