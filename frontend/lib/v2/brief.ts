@@ -11,7 +11,6 @@
  */
 import { API_BASE } from "@/lib/api";
 import { ALL_COUNTRIES, getCountryName } from "@/lib/countries";
-import { communityPostPath } from "@/lib/toss-nav";
 import type { AppLang } from "@/lib/languages";
 import { clusterTitles } from "./translations";
 
@@ -93,6 +92,8 @@ interface NoticeOut {
   id: string;
   title: string;
   title_en?: string | null;
+  content?: string | null;
+  content_en?: string | null;
   created_at: string;
 }
 
@@ -120,7 +121,8 @@ export interface V2Data {
   fixes: { t: string; what: string }[];
   held: { h: string; why: string }[];
   rank: { cc: string; place: string; n: number; spark: number[]; chg: number }[];
-  notices: { tx: string; u?: string; h?: string }[];
+  /** 고정 공지. n = 글 번호: 누르면 캐빈 태블릿이 공지를 연다(loadNotice) */
+  notices: { tx: string; n?: string; u?: string; h?: string }[];
   names: Record<string, string>;
   /** 보드의 "수집 상태" 칸: 공개 /health 응답. feeds·pass 는 워커가 지난 RSS 회차에 실제로 돈 값, last 는 가장 최근 이야기의 마지막 기사 시각(ISO) */
   health: { feeds: number | string; pass: string; api: boolean; beat: boolean; last: string | null };
@@ -294,6 +296,60 @@ function passText(seconds: number | undefined, lang: Lang): string {
   return pick(TXT.pass, lang).replace("{n}", String(n));
 }
 
+/** 묶음 하나(+ 상세 d, 기계 번역 제목 mt)를 시안의 이야기 모양으로. z = 그 나라 긴장도 이상치(위·아래 화살표) */
+function buildStory(c: ClusterOut, d: ClusterDetailOut | null, mt: string | undefined, lang: Lang, z: number, now: number): { s: V2Story; fix?: V2Data["fixes"][number] } {
+  const cc = c.country_code || "";
+  const name = cc ? getCountryName(cc, lang) || cc : "";
+  const h0 = titleOf(c, lang);
+  const h = mt || h0;
+  const all = d ? outletsOf(d.events, lang) : [];
+  const outlets = all.slice(0, MAX_OUTLETS);
+  const n = Math.max(c.independent_sources || 0, outlets.length);
+  const s: V2Story = {
+    id: c.id, cc, place: name, region: name, lb: name,
+    loc: pick(TXT.loc, lang),
+    h, why: whyOf(h0, outlets, lang), short: shorten(h, 44),
+    lat: c.lat as number, lon: c.lon as number, topic: c.topic,
+    n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
+    outlets, more: Math.max(0, n - outlets.length),
+    t: c.last_event_at, first: c.first_event_at,
+    dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
+    k: c.kscore, sev: sevOf(c, lang),
+    prec: c.location_precision_km ?? null,
+    ...(mt ? { h0 } : {}),
+  };
+  // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
+  const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
+  if (!log) return { s };
+  const what = pick(FIELD_LABEL[log.field], lang);
+  const v = { hm: hm(log.created_at), what, What: cap(what), place: s.place, title: shorten(h, 60) };
+  s.fixT = log.created_at;
+  s.fix = fill(pick(TXT.fix, lang), v);
+  s.fixTk = fill(pick(TXT.fixTk, lang), v);
+  return { s, fix: { t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) } };
+}
+
+/**
+ * 지구본에 없는 이야기 하나를 시안의 이야기 모양으로 (위 띠·알림·보드 새 줄을 누르면 캐빈 태블릿의 사건 파일로 연다).
+ * 예전에는 /issues/{id} 따로 페이지로 넘어갔다(신혁님 12/17: 새 페이지로 넘어가지 말 것). 못 받으면 null.
+ */
+export async function loadStory(id: string, lang: Lang): Promise<V2Story | null> {
+  const [d, machine] = await Promise.all([
+    tryJSON<ClusterDetailOut | null>(`/issues/${encodeURIComponent(id)}`, null),
+    clusterTitles([id], lang).catch(() => new Map<string, string>()),
+  ]);
+  if (!d || !d.id) return null;
+  return buildStory(d, d, machine.get(d.id), lang, 0, Date.now()).s;
+}
+
+/** 위 띠의 고정 공지 하나: 제목·날짜·본문 (한국어 화면은 한국어 글, 그 밖은 영어 글이 있으면 그것). 못 받으면 null */
+export async function loadNotice(id: string, lang: Lang): Promise<{ h: string; b: string; t: string } | null> {
+  const p = await tryJSON<NoticeOut | null>(`/community/posts/${encodeURIComponent(id)}`, null);
+  if (!p || !p.title) return null;
+  const en = lang !== "ko" && p.title_en;
+  return { h: (en ? p.title_en : p.title) as string, b: (en ? p.content_en || p.content : p.content) || "", t: p.created_at };
+}
+
 export async function loadBrief(lang: Lang): Promise<V2Data> {
   const now = Date.now();
   const nowIso = new Date(now).toISOString();
@@ -315,38 +371,8 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
 
   const fixOf = new Map<V2Story, V2Data["fixes"][number]>();
   const built: V2Story[] = picked.map((c, i) => {
-    const d = details[i];
-    const cc = c.country_code as string;
-    const h0 = titleOf(c, lang);
-    const mt = machine.get(c.id);
-    const h = mt || h0;
-    const all = d ? outletsOf(d.events, lang) : [];
-    const outlets = all.slice(0, MAX_OUTLETS);
-    const n = Math.max(c.independent_sources || 0, outlets.length);
-    const z = zOf.get(cc) ?? 0;
-    const s: V2Story = {
-      id: c.id, cc, place: name(cc), region: name(cc), lb: name(cc),
-      loc: pick(TXT.loc, lang),
-      h, why: whyOf(h0, outlets, lang), short: shorten(h, 44),
-      lat: c.lat as number, lon: c.lon as number, topic: c.topic,
-      n, ver: verifiedOf(c), need: verifiedOf(c) ? 0 : Math.max(0, 3 - n),
-      outlets, more: Math.max(0, n - outlets.length),
-      t: c.last_event_at, first: c.first_event_at,
-      dir: z >= 1.5 ? "worse" : z <= -1.5 ? "ease" : "flat",
-      k: c.kscore, sev: sevOf(c, lang),
-      prec: c.location_precision_km ?? null,
-      ...(mt ? { h0 } : {}),
-    };
-    // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
-    const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
-    if (log) {
-      const what = pick(FIELD_LABEL[log.field], lang);
-      const v = { hm: hm(log.created_at), what, What: cap(what), place: s.place, title: shorten(h, 60) };
-      s.fixT = log.created_at;
-      s.fix = fill(pick(TXT.fix, lang), v);
-      s.fixTk = fill(pick(TXT.fixTk, lang), v);
-      fixOf.set(s, { t: log.created_at, what: fill(pick(TXT.fixLine, lang), v) });
-    }
+    const { s, fix } = buildStory(c, details[i], machine.get(c.id), lang, zOf.get(c.country_code as string) ?? 0, now);
+    if (fix) fixOf.set(s, fix);
     return s;
   });
   // 보도 매체를 하나도 못 받은 이야기(상세 조회 실패·출처 주소 없음)는 뺀다.
@@ -390,7 +416,7 @@ export async function loadBrief(lang: Lang): Promise<V2Data> {
     notices: notices
       .filter((x) => lang === "ko" || x.title_en)
       .slice(0, 2)
-      .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), u: communityPostPath(x.id) })),
+      .map((x) => ({ tx: lang === "ko" ? x.title : (x.title_en as string), n: x.id })),
     names,
     health: {
       // 워커가 지난 RSS 회차에 실제로 읽은 피드 수. 기록이 아직 없으면(배포 직후 첫 회차 전) 지어낸 숫자 대신 "--"

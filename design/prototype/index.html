@@ -4145,7 +4145,7 @@ const sinceSlip=()=>{if(!SINCE||!SINCE.open||flt!=='all'||qv)return'';const d=SI
 const FRESH={on:0,e:null,w:-1,play:0,seen:0,pend:0,lit:0};
 const freshH=()=>{if(!FRESH.on||FRESH.pend||flt==='u'||flt==='ease')return'';const e=FRESH.e;if(qv&&![e.place,e.area,e.land||'',NM[e.cc]||'',HK.nwH(e),e.demo?'drone strike conflict':''].join(' ').toLowerCase().includes(qv))return'';
  /* where the pinned line leads: the story's card if it is on the globe, the conflict mark if it is on the map, otherwise the story's own page */
- const to=FRESH.i>=0?`data-i="${FRESH.i}"`:FRESH.w>=0?`data-w="${FRESH.w}"`:e.id?`data-u="/issues/${encodeURIComponent(e.id)}"`:'';
+ const to=FRESH.i>=0?`data-i="${FRESH.i}"`:FRESH.w>=0?`data-w="${FRESH.w}"`:e.id?`data-x="${esc(String(e.id))}"`:'';
  return`<button class="it fresh${FRESH.play?' arr':''}${performance.now()<FRESH.lit?' lit':''}" ${to}><div class="a"><b>${FRESH.seen?'':'<span class="newt">NEW</span>'}${esc(HK.nwAt(e))}</b><span>Verified at <span class="num">${utc(FRESH.t)}</span></span></div><h4>${esc(HK.nwH(e))}</h4><div class="c"><span><span class="num">${e.n}</span> ${e.n===1?'outlet':'independent outlets'}</span>${e.demo?'<span>Simulated in this preview</span>':''}<span class="vstp">Verified</span></div></button>`};
 const drawBrief=()=>{const FH=freshH(),B=BRIEF.filter(s=>!hid.has(s.topic)),L=(flt==='u'?WAIT:B.filter(s=>flt==='all'||s.dir===flt)).filter(s=>!qv||[s.place,s.region,s.h,s.why,s.topic].join(' ').toLowerCase().includes(qv));
  $('#bCount').textContent=flt==='u'?`${WAIT.length} waiting for a third outlet`:`${B.length+(FH?1:0)} changes, about ${Math.max(1,Math.round(B.length*.8))} min`+(hid.size?`, ${hid.size} topic${hid.size>1?'s':''} hidden`:'');
@@ -4215,7 +4215,7 @@ const blips=$$('.blip');
 /* shelf */
 $('#addW').onclick=()=>{toast('Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.',{ic:'info'});pulse($('#dvLap'))};
 /* the share card is the production link preview (frontend/lib/server/og-card.tsx), rendered for each story */
-let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="tex/og-${S.indexOf(s)}.jpg" width="1200" height="630" alt="Link preview: ${esc(s.h)}, ${s.n} sources" loading="lazy">`};drawShare(BRIEF[0]);
+let shI=0;const drawShare=s=>{shI=S.indexOf(s);$('#scard').innerHTML=`<img src="tex/og-${S.indexOf(s)}.jpg" width="1200" height="630" alt="Link preview: ${esc(s.h)}, ${s.n} sources" loading="lazy" decoding="async" fetchpriority="low">`};drawShare(BRIEF[0]);
 /* plans: one table; the period switch slides and the prices roll */
 let bill='m';
 const PER={m:()=>'Billed monthly. Cancel any time.',y:v=>`About $${v} a month, 25% less than monthly`,l:()=>'One payment, no renewals'};
@@ -5252,11 +5252,29 @@ const tabLay=()=>{const W=innerWidth,H=innerHeight,m=W<900,hands=W>=700,top=Math
  for(const e of[TB.deco,TB.hl,TB.hr]){e.setAttribute('width',DW);e.setAttribute('height',DH);e.setAttribute('viewBox',`0 0 ${DW} ${DH}`)}
  TB.deco.innerHTML=tDeco(DW,DH,g,m&&!hands,hands);[TB.hl,TB.hr].forEach((e,i)=>{e.style.display=hands?'':'none';e.innerHTML=hands?tHand(DW,DH,g,i?-1:1,hs,i?'r':'l'):''})};
 const tabShow=on=>{if(on)tabLay();TB.el.classList.toggle('on',on);H3.run(on)};
-/* THE INCIDENT FILE: "Open the file" on a story card raises this tablet instead of leaving for another page. The camera stays put, the hands
+/* THE INCIDENT FILE: "View details" on a story card raises this tablet instead of leaving for another page. The camera stays put, the hands
    bring the tablet up, and Back puts it down where you were. Each tab is one screen; the source list and headlines turn pages when long */
 const wI=$('#wIssue');window.wIEl=wI;TB.gl.append(wI);TB.k='auth';
-const IS={i:-1,c:null,t:'sum',pg:0};
-const tabMode=k=>{TB.k=k;wA.classList.toggle('off',k!=='auth');wI.classList.toggle('off',k!=='iss');TB.el.setAttribute('aria-label',k==='iss'?(IS.c?'Country file':'Incident file'):'Account')};
+const IS={i:-1,c:null,t:'sum',pg:0,x:null,xid:null,xe:0,n:null,nv:null};
+/* a story that is not one of the pins on the globe (a line on the top strip, an alert, a new report on the board) opens this same incident file,
+   filled from the server (WWP_API.story). It used to leave the cabin for a separate page (owner 12-17: "no more jumping to a new page").
+   A pinned notice on the top strip opens here too (WWP_API.notice). The prototype's own strip only carries stories on the globe */
+const XS={},XN={};const iS=()=>IS.x||S[IS.i];
+const iRe=()=>{if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
+const issX=id=>{const j=S.findIndex(s=>String(s.id)===id);if(j>=0){issStart(j);return}
+ if(IS.xid!==id||IS.c||IS.n){IS.i=-1;IS.c=null;IS.n=null;IS.xid=id;IS.x=XS[id]||null;IS.xe=0;IS.t='sum';IS.pg=0}tabMode('iss');iRe();
+ if(IS.x)return;const a=API();if(!a||!a.story){IS.xe=1;iRe();return}
+ a.story(id).then(s=>{if(s)XS[id]=s;if(IS.xid!==id)return;if(s)IS.x=s;else IS.xe=1;iRe()},()=>{if(IS.xid===id){IS.xe=1;iRe()}})};
+const ntX=id=>{if(IS.n!==id||IS.c||IS.xid){IS.i=-1;IS.c=null;IS.xid=null;IS.x=null;IS.n=id;IS.nv=XN[id]||null;IS.xe=0;IS.t='sum';IS.pg=0}tabMode('iss');iRe();
+ if(IS.nv)return;const a=API();if(!a||!a.notice){IS.xe=1;iRe();return}
+ a.notice(id).then(v=>{if(v)XN[id]=v;if(IS.n!==id)return;if(v)IS.nv=v;else IS.xe=1;iRe()},()=>{if(IS.n===id){IS.xe=1;iRe()}})};
+/* while the server answers, the tablet is up at once with a line saying so; if it fails, what went wrong and Try again. A notice is title, date and its text */
+const iWait=()=>{if(IS.c||!(IS.n||IS.xid&&!IS.x))return false;const nt=!!IS.n,v=IS.nv,m=$('#iMain');
+ $('#iTt').textContent=nt?'Notice':'Incident file';$('#iMode').textContent='';$('#iNav').innerHTML='';$('#iNav').style.removeProperty('--nt');$('#iAlso').innerHTML='';m.removeAttribute('aria-labelledby');
+ if(nt&&v){m.innerHTML=`<div class="ipane sum"><div class="ipl">Notice</div><h2 class="ih" id="issH">${esc(v.h)}</h2>${v.t?`<p class="note">Posted <span class="num">${new Date(v.t).toISOString().slice(0,10)}</span></p>`:''}${String(v.b||'').split(/\n{2,}/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;return true}
+ m.innerHTML=IS.xe?`<div class="ipane sum"><h2 class="ih" id="issH">${nt?'Could not load this notice':'Could not load this story'}</h2><p>Check your connection, then try again.</p><div class="acts"><button class="btn solid" type="button" data-ixr>Try again</button></div></div>`
+  :`<div class="ipane sum" aria-busy="true"><div class="ipl">${nt?'Notice':'Incident file'}</div><h2 class="ih" id="issH">${nt?'Loading this notice':'Loading this story'}</h2></div>`;return true};
+const tabMode=k=>{TB.k=k;wA.classList.toggle('off',k!=='auth');wI.classList.toggle('off',k!=='iss');TB.el.setAttribute('aria-label',k==='iss'?(IS.c?'Country file':IS.n?'Notice':'Incident file'):'Account')};
 const iFol=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc]||pNm(cc))}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc]||pNm(cc))}</button>`;
 const iDev=cc=>!AU.user&&fol.includes(cc)?'Saved on this device. <a href="#signup">Sign up</a> to get alerts.':'';
 const iOs=s=>[...s.outlets].sort((a,b)=>new Date(a.t)-new Date(b.t));
@@ -5268,7 +5286,7 @@ const iPager=(n,per)=>{const P=Math.ceil(n/per);if(P<2)return'';IS.pg=Math.min(I
 /* a country opens on the same tablet as its own file: where it ranks, its stories, its corrections. A story's place name leads here, and each row leads back to a story */
 const cSt=cc=>S.map((x,j)=>({x,j})).filter(o=>o.x.cc===cc).sort((a,b)=>new Date(b.x.t)-new Date(a.x.t));
 const cTabs=cc=>{const L=cSt(cc),f=L.filter(o=>o.x.fix).length;return[['csum','Summary',''],['cst','Stories',String(L.length)],['cfx','Corrections',f?String(f):'']]};
-const curTabs=()=>IS.c?cTabs(IS.c):iTabs(S[IS.i]);
+const curTabs=()=>IS.c?cTabs(IS.c):iS()?iTabs(iS()):[];
 const cRow=({x,j})=>`<li><a href="#story-${j}">${esc(x.h)}</a><span class="m">${lab(x)}<span><b class="num">${x.n}</b> ${x.n===1?'outlet':'outlets'}</span><span class="num">${utc(x.t).slice(0,5)} UTC</span></span></li>`;
 const cPane=()=>{const cc=IS.c,nm=NM[cc]||cc,L=cSt(cc),t=IS.t,m=$('#iMain');
  if(t==='csum'){const r=D.rank.find(x=>x.cc===cc),rk=RK[cc],dir=r?(r.chg>2?'worse':r.chg<-2?'ease':''):'',td=L.filter(o=>recent(o.x)),vd=td.filter(o=>o.x.ver),top=L.reduce((b,o)=>!b||SEV[o.j].l>SEV[b.j].l?o:b,null);
@@ -5290,12 +5308,12 @@ const cPane=()=>{const cc=IS.c,nm=NM[cc]||cc,L=cSt(cc),t=IS.t,m=$('#iMain');
  let per=IS.fk===fk&&IS.fper?IS.fper:Math.max(1,F.length);fDraw(per);while(per>1&&m.scrollHeight>m.clientHeight+1)fDraw(--per);IS.fk=fk;IS.fper=per};
 /* rows per page are guessed from a fixed row height; a longer language (or a long outlet name) can push the pager below the glass, so once the words are in place drop a row until it fits */
 const iTrim=(m,per)=>{window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(per>3&&(IS.cut||0)<8&&m.scrollHeight>m.clientHeight+1){IS.cut=(IS.cut||0)+1;iPane()}};
-const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=$('#iMain');
+const iPane=()=>{if(IS.c){cPane();return}if(IS.n||!iS())return;const i=IS.i,s=iS(),V=IS.x?(s.sev||{l:1,r:'no one hurt'}):SEV[i],os=iOs(s),t=IS.t,m=$('#iMain');
  if(t==='sum'){const need=s.need>0?s.need:Math.max(0,3-s.n);m.innerHTML=`<div class="ipane sum"><div class="ipl">${s.region&&s.region!==s.place?esc(s.region)+', ':''}<a href="#place-${s.cc}">${esc(s.place)}</a>${s.loc?'. '+esc(s.loc):''}</div><h2 class="ih" id="issH">${esc(s.h)}</h2>
   <div class="itr">${lab(s)}<span>${s.ver?`<b class="num">${s.n}</b> independent outlets reported this`:`<b class="num">${s.n}</b> ${s.n===1?'outlet':'outlets'} so far. Needs <b class="num">${need}</b> more to be verified`}</span>${dirTxt(s.dir)}</div>
-  <div class="ifacts"><div><span class="fl">How serious</span><span>${sevH(i)} <b>${SVW[SEV[i].l]}</b>${s.ver?'':', provisional'}</span><span>${esc(SEV[i].r)}</span><a href="#method">How we count</a></div><div><span class="fl">Times, UTC</span><span>First report <b class="num">${utc(s.first).slice(0,5)}</b></span><span>Latest <b class="num">${utc(s.t).slice(0,5)}</b>, ${agoTxt(s.t)} ago</span></div><div><span class="fl">Outlet grades</span>${iGr(s)}</div></div>
+  <div class="ifacts"><div><span class="fl">How serious</span><span>${sevBars(V.l,!s.ver)} <b>${SVW[V.l]}</b>${s.ver?'':', provisional'}</span><span>${esc(V.r)}</span><a href="#method">How we count</a></div><div><span class="fl">Times, UTC</span><span>First report <b class="num">${utc(s.first).slice(0,5)}</b></span><span>Latest <b class="num">${utc(s.t).slice(0,5)}</b>, ${agoTxt(s.t)} ago</span></div><div><span class="fl">Outlet grades</span>${iGr(s)}</div></div>
   <h3>Why it matters</h3><p>${esc(s.why)}</p>
-  <div class="acts" id="iActs">${iFol(s.cc)}<button class="btn" data-share="${i}">Share</button><button class="btn" data-fb="bad">Report a mistake</button></div><p class="devn" id="iDev"${iDev(s.cc)?'':' hidden'}>${iDev(s.cc)}</p></div>`;return}
+  <div class="acts" id="iActs">${iFol(s.cc)}<button class="btn" data-share="${IS.x?'x':i}">Share</button><button class="btn" data-fb="bad">Report a mistake</button></div><p class="devn" id="iDev"${iDev(s.cc)?'':' hidden'}>${iDev(s.cc)}</p></div>`;return}
  if(t==='src'){m.innerHTML=`<div class="ipane"><h3>Sources, earliest first<small><span class="num">${s.n}</span> outlets${s.more?`, ${os.length} listed`:''}</small></h3><ol class="ilist isrc" id="iL"></ol><p class="note">Each one is a separate newsroom. Wire copy repeated by several outlets counts once.</p></div>`;
   const per=Math.max(3,iFit(40,72)-(IS.cut||0));const pg=iPager(os.length,per),a=IS.pg*per;
   $('#iL').innerHTML=os.slice(a,a+per).map((o,k)=>`<li><span class="n num">${a+k+1}</span><span class="o">${onm(o)}</span><span class="g">Grade ${esc(o.tier)}</span><span class="num">${utc(o.t).slice(0,5)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> ${esc(o.n)}</span></a></li>`).join('')+(s.more&&a+per>=os.length?`<li><span class="n"></span><span class="o note">and ${s.more} more</span></li>`:'');
@@ -5307,25 +5325,26 @@ const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=
  m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`;
  /* a long correction on a short phone: the note under it is the first thing to go, the buttons stay on the glass */
  window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(m.scrollHeight>m.clientHeight+1){const n=m.querySelector('.ifix+.note');if(n)n.remove()}};
-const iDraw=()=>{IS.cut=0;if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
+const iDraw=()=>{IS.cut=0;if(iWait())return;if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
   $('#iNav').innerHTML=T.map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
   const of=fol.filter(c=>/^[A-Z]{2}$/.test(c)&&c!==cc);
   $('#iAlso').innerHTML=of.length?`<span>Other places you follow</span>${of.map(c=>{const n=cSt(c).length;return`<a href="#place-${c}"><b>${esc(NM[c]||c)}</b><span class="num">${n}</span> ${n===1?'story':'stories'} on file</a>`}).join('')}`:'';
   $('#iMain').setAttribute('aria-labelledby','ik-'+IS.t);iPane();return}
- const s=S[IS.i];$('#iTt').textContent='Incident file';$('#iMode').textContent=s.place;$('#iNav').setAttribute('aria-label','Incident file');$('#iNav').style.removeProperty('--nt');
+ const s=iS();$('#iTt').textContent='Incident file';$('#iMode').textContent=s.place;$('#iNav').setAttribute('aria-label','Incident file');$('#iNav').style.removeProperty('--nt');
  $('#iNav').innerHTML=iTabs(s).map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
  const al=S.map((x,j)=>({x,j})).filter(({x,j})=>j!==IS.i&&x.cc===s.cc&&recent(x)).slice(0,3);
  $('#iAlso').innerHTML=al.length?`<span>Also in ${esc(s.place)} today</span>${al.map(({x,j})=>`<a href="#story-${j}"><b>${esc(x.h)}</b><span class="num">${x.n}</span> outlets, ${x.ver?'verified':'unconfirmed'}</a>`).join('')}`:'';
  $('#iMain').setAttribute('aria-labelledby','ik-'+IS.t);iPane()};
-const issStart=i=>{if(IS.i!==i||IS.c){IS.i=i;IS.c=null;IS.t='sum';IS.pg=0}tabMode('iss');if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
-const ctStart=cc=>{if(IS.c!==cc){IS.c=cc;IS.t='csum';IS.pg=0}tabMode('iss');if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
-HK.refreshIss=()=>{if(TB.k!=='iss'||(IS.i<0&&!IS.c))return;const a=$('#iActs');if(a){const cc=IS.c||S[IS.i].cc;a.firstElementChild.outerHTML=iFol(cc);const d=$('#iDev');if(d){d.innerHTML=iDev(cc);d.hidden=!d.innerHTML}}};
+const issStart=i=>{if(IS.i!==i||IS.c||IS.xid||IS.n){IS.i=i;IS.c=null;IS.xid=null;IS.x=null;IS.n=null;IS.t='sum';IS.pg=0}tabMode('iss');if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
+const ctStart=cc=>{if(IS.c!==cc||IS.xid||IS.n){IS.c=cc;IS.xid=null;IS.x=null;IS.n=null;IS.t='csum';IS.pg=0}tabMode('iss');if(TB.el.classList.contains('on'))iDraw();else requestAnimationFrame(iDraw)};
+HK.refreshIss=()=>{if(TB.k!=='iss'||(IS.i<0&&!IS.c&&!IS.x))return;const a=$('#iActs');if(a){const cc=IS.c||iS().cc;a.firstElementChild.outerHTML=iFol(cc);const d=$('#iDev');if(d){d.innerHTML=iDev(cc);d.hidden=!d.innerHTML}}};
 wI.addEventListener('click',e=>{const k=e.target.closest('[data-it]');if(k){IS.t=k.dataset.it;IS.pg=0;iDraw();$('#ik-'+IS.t).focus();return}
  const p=e.target.closest('[data-ipg]');if(p){IS.pg=Math.max(0,IS.pg+ +p.dataset.ipg);iPane();if(window.WWPSound&&WWPSound.play)try{WWPSound.play('page')}catch(x){}return}
  const f=e.target.closest('[data-follow]');if(f){follow(f.dataset.follow,f);return}
  const u=e.target.closest('[data-unfollow]');if(u){unfollow(u.dataset.unfollow);return}
- const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
- const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,IS.c?((cSt(IS.c)[0]||{j:-1}).j):IS.i)});
+ const sh=e.target.closest('[data-share]');if(sh){shareOpen(sh.dataset.share==='x'?IS.x:+sh.dataset.share);return}
+ const xr=e.target.closest('[data-ixr]');if(xr){if(IS.n){const n=IS.n;IS.n=null;ntX(n)}else if(IS.xid){const id=IS.xid;IS.xid=null;issX(id)}return}
+ const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,IS.c?((cSt(IS.c)[0]||{j:-1}).j):IS.x||IS.i)});
 wI.addEventListener('keydown',e=>{const k=e.target.closest('[data-it]');if(!k||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const T=curTabs().map(x=>x[0]),i=T.indexOf(k.dataset.it),n=T.length,f=e.key==='ArrowRight'||e.key==='ArrowDown';IS.t=T[e.key==='Home'?0:e.key==='End'?n-1:(i+(f?1:-1)+n)%n];IS.pg=0;iDraw();$('#ik-'+IS.t).focus()});
 addEventListener('resize',()=>{if(TB.k==='iss'&&TB.el.classList.contains('on')&&IS.t!=='sum'&&IS.t!=='csum'){IS.cut=0;iPane()}});
 setInterval(()=>{if(TB.k==='iss'&&TB.el.classList.contains('on'))$('#iClk').textContent=new Date().toISOString().slice(11,19)+' UTC'},1000);
@@ -5765,9 +5784,9 @@ const liveShare=(i,app,kind)=>{const a=API(),inv=kind==='invite',T=x=>window.WWP
   const go=u=>out(u,'I follow the world\'s conflicts on WeWantPeace: only changes three outlets agree on, each with its sources, and no ads. Join with my link.',app==='rd'?'A news globe that only shows changes three outlets agree on':'Join me on WeWantPeace');
   if(AU.ref){go(AU.ref);return}
   a.referral().then(r=>{const d=r&&r.ok&&r.data;if(!d||!d.referral_url){toast(aErr(r||{}),{ic:'info'});return}AU.ref=d.referral_url;go(AU.ref)});return}
- const s=S[i==null||i<0?shI:i];if(!s)return;
+ const s=i&&typeof i==='object'?i:S[i==null||i<0?shI:i];if(!s)return;
  out(`https://www.wewantpeace.live/issues/${encodeURIComponent(s.id)}?ref=share&ch=${app||'link'}`,s.ver?`${s.place}: ${s.h}. Verified by ${s.n} independent outlets.`:`${s.place}: ${s.h}. Unconfirmed so far, ${s.n} outlet${s.n>1?'s':''}.`,`${s.place}: ${s.h}`,window.WWPH?WWPH.og(s):'')};
-const shareOpen=(i,app,kind)=>{if(SITE){liveShare(i,app,kind);return}SH.kind=kind||'story';SH.i=i==null||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
+const shareOpen=(i,app,kind)=>{if(SITE){liveShare(i,app,kind);return}SH.kind=kind||'story';SH.i=i==null||typeof i==='object'||i<0?shI:i;SH.ed=0;SH.app=app&&APPS[app]?app:'tg';SH.to=(PPL.find(p=>p.a===SH.app)||{n:'Mina'}).n;SH.stage=app?'compose':'sheet';SH.text=defTxt();sheetOpen('#share');shDraw();shFit();requestAnimationFrame(shFit);const w=$('.shp');if(!RM){w.classList.remove('lift');void w.offsetWidth;w.classList.add('lift')}};
 $('#share').addEventListener('click',e=>{const ap=e.target.closest('[data-app]');if(ap){pick(ap.dataset.app,ap.dataset.to);requestAnimationFrame(shFit);return}
  const p=e.target.closest('[data-p]');if(!p)return;const k=p.dataset.p;
  if(k==='send')shSend();else if(k==='copy')copyLink();else if(k==='back'){SH.stage='sheet';shDraw()}else if(k==='again'){SH.stage='sheet';SH.ed=0;SH.text=defTxt();shDraw();requestAnimationFrame(shFit)}});
@@ -5782,9 +5801,9 @@ const FBK={src:{h:'Add a source',p:'Paste a link to another outlet\'s report of 
  bad:{h:'Report a mistake',p:'Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.',b:'Send report'},
  help:{h:'Send feedback',p:'A question, an idea or something that does not work. A person reads every message. To write by email instead, use hello@wewantpeace.live.',b:'Send'}};
 const BADS=['Wrong country','Wrong place','Wrong topic','Facts are wrong','Same story twice','Something else'],BADK=['wrong_country','wrong_place','wrong_topic','wrong_facts','duplicate','other'];
-let fbK='src';
-const fbOpen=(k,i)=>{fbK=k;const K=FBK[k],ids=[...BRIEF,...EXTRA,...WAIT].map(s=>S.indexOf(s)),cur=i>=0?i:shI;if(!ids.includes(cur))ids.unshift(cur);
- const story=`<div class="fg"><label for="fbS">Story</label><select id="fbS">${ids.map(j=>`<option value="${j}"${j===cur?' selected':''}>${esc(S[j].place)}: ${esc(S[j].h)}</option>`).join('')}</select></div>`;
+let fbK='src',fbX=null;
+const fbOpen=(k,i)=>{fbK=k;fbX=i&&typeof i==='object'?i:null;const K=FBK[k],ids=[...BRIEF,...EXTRA,...WAIT].map(s=>S.indexOf(s)),cur=fbX?-9:i>=0?i:shI;if(!fbX&&!ids.includes(cur))ids.unshift(cur);
+ const story=`<div class="fg"><label for="fbS">Story</label><select id="fbS">${fbX?`<option value="x" selected>${esc(fbX.place)}: ${esc(fbX.h)}</option>`:''}${ids.map(j=>`<option value="${j}"${j===cur?' selected':''}>${esc(S[j].place)}: ${esc(S[j].h)}</option>`).join('')}</select></div>`;
  $('#fbC').innerHTML=`<h2 id="fbH">${K.h}</h2><p class="fbp">${K.p}</p><form id="fbF" novalidate>${k==='help'?`<div class="fg"><label for="fbM">Your message <small>Up to 1,000 characters</small></label><textarea id="fbM" rows="5" maxlength="1000"></textarea></div>`:k==='src'?`${story}<div class="fg"><label for="fbU">Link to the report</label><input id="fbU" type="url" inputmode="url" placeholder="https://" autocomplete="off"></div><div class="fg"><label for="fbM">Anything we should know? <small>Optional</small></label><textarea id="fbM" rows="2"></textarea></div>`
  :`${story}<div class="fg"><span class="fl">What is wrong</span><div class="chips" id="fbR" role="group" aria-label="What is wrong">${BADS.map(b=>`<button type="button" class="chip" aria-pressed="false">${b}</button>`).join('')}</div></div><div class="fg"><label for="fbM">What should it say? <small>Optional</small></label><textarea id="fbM" rows="3"></textarea></div>`}<div class="err" id="fbErr" role="alert"></div><div class="fba"><button type="button" class="tlink" data-x>Cancel</button><button class="tbtn solid" type="submit">${K.b}</button></div></form>`;sheetOpen('#fbOv')};
 $('#fbOv').addEventListener('click',e=>{const c=e.target.closest('#fbR .chip');if(c){$$('#fbR .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#fbErr').textContent=''}});
@@ -5794,7 +5813,7 @@ $('#fbOv').addEventListener('submit',e=>{e.preventDefault();const er=$('#fbErr')
  else if(fbK==='bad'){if(!$('#fbR [aria-pressed=true]')){msg='Pick what is wrong.';f=$('#fbR .chip')}}
  else if(fbK==='help'){f=$('#fbM');if(f.value.trim().length<5)msg='Write a few words first.'}
  if(msg){er.textContent=msg;if(f){f.focus();shake(f)}return}
- const sel=$('#fbS'),s=sel?S[+sel.value]:null;let host='that outlet';if(fbK==='src')try{host=new URL($('#fbU').value.trim()).hostname.replace(/^www\./,'')}catch(x){}
+ const sel=$('#fbS'),s=sel?(sel.value==='x'?fbX:S[+sel.value]):null;let host='that outlet';if(fbK==='src')try{host=new URL($('#fbU').value.trim()).hostname.replace(/^www\./,'')}catch(x){}
  const sb=e.target.querySelector('[type=submit]'),t0=sb.textContent,undo=()=>{sb.disabled=false;sb.textContent=t0};busy(sb,'Sending');
  const fin=()=>{$('#fbC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="fbH">${fbK==='help'?'Message sent':fbK==='src'?'Link sent for checking':'Report sent'}</h2><p class="fbp">${fbK==='help'?'A person reads every message. For a reply by email, write to hello@wewantpeace.live.':fbK==='src'?`We check whether ${esc(host)} reports the same event in ${esc(s.place)}. If it does, it joins the ${s.n} outlets already counted and counts toward your contributor badge.`:`A person checks ${esc(s.place)}: ${esc(s.h)}. If we change it, the fix goes into Corrections with its time.`}</p><div class="fba"><button class="tbtn solid" data-x>Done</button></div></div>`;
   toast(fbK==='help'?'Message sent.':fbK==='src'?'Link sent for checking.':'Report sent. A person reviews it.',{ic:'ok'})};
@@ -5824,7 +5843,7 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
  L.push({id:401,k:'g',h:'Strike reported near a Kharkiv rail yard',t:c-23*H,r:1});return L};
 const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=SITE?[]:ibSample();return Promise.resolve()}
  return a.inbox().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
-  IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
+  IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,cid:n.cluster_id||null,ty:n.type,k:!n.cluster_id?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
 /* on a phone the stamp drops the date when it is the same day as the log header */
 const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};
 const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
@@ -5896,12 +5915,16 @@ window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(/^#(weekly-report|p
    The count stays lit until every alert is read */
 const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0,kw:0,kf:5},FLMS=340*7,ZMS=480;
 const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length:0;
-const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L.filter(n=>(n.s||n.i>=0)&&n.k!=='g'),U=L.filter(n=>!n.r);return LAMP.cw==='m'?U.concat(L.filter(n=>n.r)):U};
+/* every alert is listed, so the lamp's count and the line always agree (owner 12-17: the lamp said 30 and the line said none yet: the 30 were about
+   stories that are not pins on the globe). One about another story opens its file on the tablet; a notice with no story shows its first line */
+const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L,U=L.filter(n=>!n.r);return LAMP.cw==='m'?U.concat(L.filter(n=>n.r)):U};
 /* pages: at most K messages a page, pages kept even (7 at K 5 is 4 and 3, never 5 and 2), so a page holds 3 to 5; one more than K stays on
    one page rather than leave a page of one (CLAUDE.md: no near-empty page). The phone takes 4, a wider screen 5, fewer if the page would run below the screen */
 const cwSplit=(n,K,st)=>{let N=Math.max(1,Math.ceil(n/K));if(!st&&n<=K+1)N=1;const b=Math.floor(n/N),x=n%N,P=[];let i=0;for(let p=0;p<N;p++){const c=b+(p<x?1:0);P.push([i,i+c]);i+=c}return P};
 const CWV='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const cwRow=(a,fl)=>{const s=a.s||S[a.i],v=a.k!=='f';return `<a class="cwi${a.r?' rd':''}${fl?' fl':''}" ${a.w!=null?`href="#window" data-cww="${+a.w}"`:`href="#story-${+a.i}"`} data-cwo="${esc(String(a.id))}"><div class="cwb"><p class="cw1"><span class="cwt${v?'':' fa'}">${v?'VERIFIED':'FAST'}</span><span class="cwm">${esc((s.region&&s.region!==s.place?s.region+', '+s.place:s.place).toUpperCase())}</span></p><p class="cw2">${esc(s.h)}</p><p class="cw3"><span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span><span class="vh">, open</span></p></div>${CWV}</a>`};
+const cwRow=(a,fl)=>{const s=a.s||S[a.i]||(a.cid&&XS[a.cid]),nt=a.k==='n',v=nt||(s?a.k!=='f':a.ty==='verified'),pl=s?(s.region&&s.region!==s.place?s.region+', '+s.place:s.place):'',hd=s?s.h:String(a.h||'').replace(/^[^\p{L}\p{N}]+/u,'');
+ const to=a.w!=null?`href="#window" data-cww="${+a.w}"`:a.i>=0&&S[a.i]?`href="#story-${+a.i}"`:a.cid?`href="#issue-${esc(String(a.cid))}"`:'href="#" data-cwn0';
+ return `<a class="cwi${a.r?' rd':''}${fl?' fl':''}" ${to} data-cwo="${esc(String(a.id))}"><div class="cwb"><p class="cw1"><span class="cwt${v?'':' fa'}">${nt?'NOTICE':v?'VERIFIED':'FAST'}</span>${pl?`<span class="cwm">${esc(pl.toUpperCase())}</span>`:''}</p><p class="cw2">${esc(hd)}</p><p class="cw3">${s?`<span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>`:nt&&a.b?`<span>${esc(String(a.b).split('\n')[0])}</span>`:''}${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span><span class="vh">, open</span></p></div>${CWV}</a>`};
 const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(LAMP.cw==='m'&&AU.user&&!Q.length){cwNone(el);return}if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
  const n=Q.length,now=performance.now(),fl=now<LAMP.fl,vw=innerWidth+'x'+innerHeight;el.className='cw';el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
  const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5941,7 +5964,7 @@ $('#cw').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;cwClose();return}
  if(b.hasAttribute('data-cwc')){LAMP.cw=null;drawCw();drawLamp();return}
  if(b.matches('[data-cwp],[data-cwn]')){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
- if(b.hasAttribute('data-cwo')){const a=(IB.L||[]).find(x=>String(x.id)===b.dataset.cwo);if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
+ if(b.hasAttribute('data-cwo')){if(b.hasAttribute('data-cwn0'))e.preventDefault();const a=(IB.L||[]).find(x=>String(x.id)===b.dataset.cwo);if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();
   if(b.dataset.cww!=null){e.preventDefault();const w=+b.dataset.cww,go=()=>{if(!warOn)setWar(true);openEv(w)};if(mode==='cabin'&&view==='window')go();else{location.hash='window';setTimeout(go,900)}}}});
 addEventListener('hashchange',drawLamp);
 /* the glare on the lens follows the pointer a little, as a ceiling light moves across acrylic when you lean */
@@ -5954,7 +5977,6 @@ HK.lamp=()=>{if(!AU.user){IB.L=null;drawLamp();return}if(IB.L)drawLamp();else ib
 let IBPK=null,IBPKt=0,IBPKw=0;
 HK.inboxPoke=()=>{if(!SITE||!AU.user||!IB.L)return Promise.resolve(false);if(IBPK)return IBPK;const L0=IB.L,m0=L0.reduce((m,n)=>Math.max(m,+n.id||0),0),rd=new Set(L0.filter(n=>n.r).map(n=>n.id));IBPKt=Date.now();
  IBPK=ibLoad().then(()=>{if(IB.err){IB.L=L0;IB.err='';return false}IB.L.forEach(n=>{if(rd.has(n.id))n.r=true});const nw=IB.L.some(n=>!n.r&&+n.id>m0);
-  if(nw&&IB.on&&!IB.busy){IB.busy=true;IB.pg=0;ibDraw();ibFeed();if(RM)IB.busy=false}
   if(nw&&HK.lampNew)HK.lampNew();else drawLamp();return nw}).finally(()=>{IBPK=null});return IBPK};
 addEventListener('wwp:push',()=>{clearTimeout(IBPKw);IBPKw=setTimeout(()=>HK.inboxPoke().then(n=>{if(!n)IBPKw=setTimeout(HK.inboxPoke,7500)}),2500)});
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-IBPKt>55e3)HK.inboxPoke()},6e4);
@@ -6152,7 +6174,7 @@ if(!gl3||(RM&&!forced)){document.body.className='list';$('#skel').hidden=true;
  if(gl3){const a=document.createElement('a');a.href='#globe';a.textContent='Show the globe anyway';a.className='btn sm';a.onclick=()=>setTimeout(()=>location.reload(),0);$('#listWhy').append(' ',a)}
  const P=$('#listP');P.innerHTML=paperHTML();paperEv(P,true);HK.refreshList=()=>{const q=P.querySelector('.pq'),v=q?q.value:'';P.innerHTML=paperHTML();if(v){const n=P.querySelector('.pq');n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}))}};
  $('#listB').append($('#wCons'));
- const authList=()=>{const h=location.hash.slice(1),sm=/^story-(\d+)$/.exec(h),st=!!(sm&&S[+sm[1]]),on=st||ACH.test(h);if(st)issStart(+sm[1]);else if(on)acGo(h);tabShow(on);if(on)setTimeout(focusAuth,60)};
+ const authList=()=>{const h=location.hash.slice(1),sm=/^story-(\d+)$/.exec(h),st=!!(sm&&S[+sm[1]]),xm=/^issue-([\w-]{6,64})$/.exec(h),xn=/^notice-([\w-]{6,64})$/.exec(h),on=st||!!xm||!!xn||ACH.test(h);if(st)issStart(+sm[1]);else if(xm)issX(xm[1]);else if(xn)ntX(xn[1]);else if(on)acGo(h);tabShow(on);if(on)setTimeout(focusAuth,60)};
  addEventListener('hashchange',authList);authList();
  tickAll();ovRoute();$$('[data-close]').forEach(b=>b.onclick=()=>{location.hash='list'});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.ov.on,#tab.on'))location.hash='list'});
@@ -6175,7 +6197,11 @@ const spin=new T.Group();earthG.add(spin);
 const v3=(lat,lon,r)=>{const la=lat*Math.PI/180,ph=(lon+180)*Math.PI/180;return new T.Vector3(-Math.cos(ph)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(ph)*Math.cos(la)*r)};
 /* key light from the viewer's upper left: the face you look at is in daylight and the night edge, with its city lights, runs down the right side */
 const SUNW=new T.Vector3(-.62,.36,.7).normalize();
-const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true;if(window.__warm)__warm(200)};
+const L=new T.TextureLoader();let loaded=0,failed=0,STARS=null;const need=5;
+/* first look (owner 12-17: "after the wait it stutters and loads slowly"): the app (/v2) keeps its wait cover over the cabin until the five earth
+   photos are in (or one failed), its fonts have come and the cabin draws smoothly. Under the cover the cabin draws as usual, so the first
+   frames, the programs, the photo uploads and the font swaps happen out of sight. The app stops waiting by itself after a few seconds */
+window.__wwpReady=()=>loaded>=need||failed>0;const done=()=>{if(++loaded>=need&&!failed)$('#skel').hidden=true;if(window.__warm)__warm(200)};
 /* the failure banner sits 10px under the lowest thing fixed along the top: the bar, and in the cabin on a phone the ticker under it */
 const skPos=()=>{const s=$('#skel');if(!s.classList.contains('fail'))return;let y=0;[$('header.top'),$('#tkx')].forEach(e=>{if(!e)return;const c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.display!=='none'&&c.visibility!=='hidden'&&r.height&&r.top<innerHeight/3)y=Math.max(y,r.bottom)});s.style.setProperty('--skt',Math.round(y+10)+'px')};
 const skelList=t=>{$('#skel').classList.add('fail');$('#skelT').innerHTML=`${t}<a class="btn sm solid" href="#list">Open the list view</a>`;skPos()};
@@ -6914,7 +6940,7 @@ const mixBar=s=>{const c={};s.outlets.forEach(o=>c[o.tier]=(c[o.tier]||0)+1);con
 const devN=cc=>!AU.user&&fol.includes(cc)?'Saved on this device. <a href="#signup">Sign up</a> to get alerts.':'';
 const folBtn=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc])}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc])}</button>`;
 const openCard=i=>{evI=-1;closePaper();cardI=i;cardBack=HK.cardFrom||null;HK.cardFrom=null;const s=S[i];if(mode==='cabin')focus(i);drawShare(s);
- $('#cardC').innerHTML=`<div class="pl">${s.region&&s.region!==s.place?esc(s.region)+', ':''}<a href="#place-${s.cc}" data-iss-card>${esc(s.place)}</a>. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3>${s.h0?`<p class="mtn">Headline machine translated by AI. Original: <span translate="no" lang="en">${esc(s.h0)}</span></p>`:''}<p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><p class="devn" id="cDev"${devN(s.cc)?'':' hidden'}>${devN(s.cc)}</p><div class="acts2"><a class="tlink" href="#story-${i}" data-iss-card>Open the file</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
+ $('#cardC').innerHTML=`<div class="pl">${s.region&&s.region!==s.place?esc(s.region)+', ':''}<a href="#place-${s.cc}" data-iss-card>${esc(s.place)}</a>. ${esc(s.loc)}</div><h3 id="cardH">${esc(s.h)}</h3>${s.h0?`<p class="mtn">Headline machine translated by AI. Original: <span translate="no" lang="en">${esc(s.h0)}</span></p>`:''}<p>${esc(s.why)}</p><div class="cmeta">${lab(s)}<span><span class="num">${s.n}</span> ${s.n===1?'outlet':'independent outlets'}${s.ver?'':s.need>0?', needs '+s.need+' more':''}</span>${dirTxt(s.dir)}</div><div class="sevl">${sevH(i)}<span>${esc(sevL(i))}</span><a href="#method">What this means</a></div>${s.fix?`<div class="fixn">${esc(s.fix)}</div>`:''}${mixBar(s)}<div class="outs">${s.outlets.slice(0,5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}</div>${s.n>5?`<details id="cDet" style="font-size:13px;color:var(--dim);margin-top:6px"><summary>Full details: all ${s.n} outlets, earliest first</summary><div class="outs">${s.outlets.slice(5).map(o=>`<a href="${esc(o.u)}" rel="noopener" target="_blank"><span>${onm(o)}</span><span class="num">${utc(o.t)}</span></a>`).join('')}${s.more?`<a><span>and ${s.more} more</span><span></span></a>`:''}</div></details>`:''}<div class="meta2">First report <span class="num">${utc(s.first)}</span>, latest <span class="num">${utc(s.t)}</span> (${agoTxt(s.t)} ago)</div><div class="acts" id="cActs">${folBtn(s.cc)}<button class="btn" data-share="${i}">Share</button></div><p class="devn" id="cDev"${devN(s.cc)?'':' hidden'}>${devN(s.cc)}</p><div class="acts2"><a class="tlink" href="#story-${i}" data-iss-card>View details</a><button class="tlink" data-fb="src">Add a source</button><button class="tlink" data-fb="bad">Report a mistake</button></div>`;
  $('#card').classList.add('on');placeCard()};
 const closeCard=()=>{cardI=-1;evI=-1;cardBack=null;$('#card').classList.remove('on')};
 /* a story opened from the board, the paper or another wall goes back there when the person closes its card */
@@ -6951,7 +6977,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';
  if(h==='inbox'){if(!AU.user)h='login';else{h=mode==='cabin'&&view!=='access'?view:mode==='cabin'?under:'window';ovS=ovS.filter(x=>x!=='inbox');history.replaceState(null,'','#'+h);setTimeout(cwOpen,mode==='cabin'?380:1600)}}
  if(h==='globe')h='window';
  let pap=false;if(h==='list'){pap=true;if(!paperOn){papFrom=mode==='cabin'&&view!=='access'?view:mode==='home'?'home':'window';papBack=!!lastHash&&lastHash!=='#list';$('#pBack').href='#'+papFrom;$('#pBackT').textContent=PBACK[papFrom]}h=mode==='cabin'&&view!=='access'?view:'window'}
- const sm=/^story-(\d+)$/.exec(h),cm=/^place-([A-Z]{2})$/.exec(h);if(sm&&S[+sm[1]]){issStart(+sm[1]);h='access'}else if(cm){ctStart(cm[1]);h='access'}
+ const sm=/^story-(\d+)$/.exec(h),cm=/^place-([A-Z]{2})$/.exec(h),xm=/^issue-([\w-]{6,64})$/.exec(h),xn=/^notice-([\w-]{6,64})$/.exec(h);if(sm&&S[+sm[1]]){issStart(+sm[1]);h='access'}else if(cm){ctStart(cm[1]);h='access'}else if(xm){issX(xm[1]);h='access'}else if(xn){ntX(xn[1]);h='access'}
  else if(ACH.test(h)){acGo(h);h='access'}
  if(!VIEWS.includes(h)){const was=mode;if(was!=='home')toHome(was);if(h==='how')jumpHow();return}
  if(!pap)closePaper();
@@ -6972,7 +6998,7 @@ const jumpHow=()=>requestAnimationFrame(()=>scrollTo({top:($('#home').offsetHeig
 $$('[data-how]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(mode!=='home')location.hash='home';jumpHow()}));
 /* close buttons never use history.back(): inside an embedded viewer it is blocked or moves the host page. We keep our own trail: the last real place, and the overlays opened on top of it */
 let baseH='',ovS=[];const OVH=['plans','method','widgets','signup','login','account','settings','paid','inbox','printer','weekly-report','business','business-plans','business-history','business-places','business-weekly'];
-const isSt=h=>/^(story-\d+|place-[A-Z]{2})$/.test(h||'');
+const isSt=h=>/^(story-\d+|place-[A-Z]{2}|issue-[\w-]{6,64}|notice-[\w-]{6,64})$/.test(h||'');
 const noteH=()=>{const h=location.hash.slice(1);if(isSt(h)&&isSt(ovS[ovS.length-1])){ovS[ovS.length-1]=h;return}if(OVH.includes(h)||isSt(h)){const i=ovS.indexOf(h);if(i>=0)ovS.length=i+1;else ovS.push(h)}else{baseH=h||'home';ovS=[]}};addEventListener('hashchange',noteH);noteH();
 const closeTo=()=>{const h=location.hash.slice(1);if(ovS[ovS.length-1]===h)ovS.pop();return ovS.pop()||baseH||(mode==='home'?'home':view==='access'?under:view)};
 $$('[data-close]').forEach(b=>b.onclick=()=>{location.hash=closeTo()});
@@ -6994,7 +7020,7 @@ window.WWPBusy=()=>!!tw;
 addEventListener('keydown',e=>{if(canZoom()&&!e.target.closest('input,textarea')&&!$('.ov.on')&&!e.metaKey&&!e.ctrlKey){const zk={'+':.5,'=':.5,'-':-.5,'_':-.5}[e.key];if(zk){setZ(Math.round((wzT+zk)*2)/2);return}if(e.key==='0'){setZ(1);return}}
  if(e.key==='Escape'){const o=$('.ov.on:not(#ovPlans):not(#ovMethod)')||$('.ov.on');if(o){o.querySelector('[data-x],[data-close]').click();return}if(paperOn){paperBack();return}if(co>=0){endTour();return}if(mode==='cabin'&&view==='access'){$('.tback').click();return}if(cardI>=0||evI>=0)userCloseCard();else closeCard();return}
  if(mode==='cabin'&&view!=='access'&&!e.target.closest('input,textarea')&&!$('.ov.on')&&/^[1-5]$/.test(e.key))location.hash=['window','board','console','shelf','list'][+e.key-1]});
-$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.w!=null){const w=+b.dataset.w;location.hash='window';setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},640);return}location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
+$('#brief').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;if(b.dataset.x){location.hash='issue-'+b.dataset.x;return}if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.w!=null){const w=+b.dataset.w;location.hash='window';setTimeout(()=>{if(!warOn)setWar(true);openEv(w)},640);return}location.hash='window';setTimeout(()=>{HK.cardFrom='board';openCard(+b.dataset.i)},640)});
 
 /* home scroll: the text changes, and so does the globe */
 let tour=0,tourT=0,demoT0=0,rcpT0=0,rpStart=0,demoC=1,vStage=-1,hlNew=false;
@@ -7377,7 +7403,7 @@ S.forEach((s,i)=>{if(s.ver&&recent(s))TK.push({t:+new Date(s.t),tg:'Verified',cl
 S.forEach((s,i)=>{if(s.fixTk)TK.push({t:s.fixT?+new Date(s.fixT):CAPms,tg:'Correction',cls:'n',pl:s.place,tx:s.fixTk,i})});
 WE.forEach((e,k)=>{if(e.from)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
 TK.sort((a,b)=>b.t-a.t);(D.notices||[{tx:'Death tolls come only from UCDP records, weeks after an event',h:'method'}]).forEach((x,k)=>TK.splice(Math.min(TK.length,3+k*4),0,Object.assign({tg:'Notice',cls:'n'},x)));
-const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?`data-i="${x.i}"`:x.w!=null?`data-w="${x.w}"`:x.u?`data-u="${esc(x.u)}"`:`data-h="${x.h}"`}>${x.t?`<span class="num">${utc(x.t).slice(0,5)}</span>`:''}<em class="${x.cls}">${x.tg}</em>${x.pl?`<b>${esc(x.pl)}</b>`:''}<span>${esc(x.tx)}</span>${x.dir?`<em class="${x.dir}">${x.dir==='w'?'Getting worse':'Easing'}</em>`:''}</button>`;
+const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?`data-i="${x.i}"`:x.w!=null?`data-w="${x.w}"`:x.x?`data-x="${esc(x.x)}"`:x.n?`data-n="${esc(x.n)}"`:x.u?`data-u="${esc(x.u)}"`:`data-h="${x.h}"`}>${x.t?`<span class="num">${utc(x.t).slice(0,5)}</span>`:''}<em class="${x.cls}">${x.tg}</em>${x.pl?`<b>${esc(x.pl)}</b>`:''}<span>${esc(x.tx)}</span>${x.dir?`<em class="${x.dir}">${x.dir==='w'?'Getting worse':'Easing'}</em>`:''}</button>`;
 let tkRm=null,tkOn=0;
 const tkRender=wr=>{const el=$('#tkt'),one=TK.map(tkHTML).join('');clearInterval(tkRm);
  if(RM){$('#tkx').classList.add('rm');el.innerHTML=one;const B=$$('#tkt .tki');tkOn=0;B.forEach((b,j)=>b.classList.toggle('on',j===0));tkRm=setInterval(()=>{if($('#tkx').matches(':hover,:focus-within'))return;tkOn=(tkOn+1)%B.length;B.forEach((b,j)=>b.classList.toggle('on',j===tkOn))},6000);return}
@@ -7392,7 +7418,7 @@ const tkRO=new ResizeObserver(()=>tkFit());tkRO.observe($('#tkx'));
 /* 새 소식은 지금 화면 오른쪽 끝 바로 다음 자리에 끼워 넣어, 몇 초 안에 흘러 들어오게 한다 */
 const tkAdd=x=>{x.nw=true;const el=$('#tkt'),C=el.querySelectorAll('.tkc');let ix=0,wr;if(!RM&&C.length===2&&C[0].offsetWidth){const W0=C[0].offsetWidth,o=-new DOMMatrix(getComputedStyle(el).transform).m41||0;let r=o+el.parentNode.clientWidth;wr=r>=W0;if(wr)r-=W0;const B=[...C[0].children];ix=B.findIndex(b=>b.offsetLeft>=r);if(ix<0)ix=B.length}TK.splice(ix,0,x);tkRender(RM?undefined:!!wr);const k=$('#tkx');k.classList.remove('blink');void k.offsetWidth;k.classList.add('blink');setTimeout(()=>{x.nw=false;$$('#tkt .tki.new').forEach(b=>b.classList.remove('new'))},9000)};
 tkRender();if(document.fonts)document.fonts.ready.then(tkRender);
-$('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
+$('#tkx').addEventListener('click',ev=>{const b=ev.target.closest('.tki');if(!b)return;if(b.dataset.x){location.hash='issue-'+b.dataset.x;return}if(b.dataset.n){location.hash='notice-'+b.dataset.n;return}if(b.dataset.u){location.href=b.dataset.u;return}if(b.dataset.h){location.hash=b.dataset.h;return}
  const go=()=>{if(b.dataset.i)openCard(+b.dataset.i);else{if(!warOn)setWar(true);openEv(+b.dataset.w)}};if(mode==='cabin'&&view==='window')go();else{const from=mode==='cabin'&&VIEWS.includes(view)&&view!=='access'?view:null;location.hash='window';setTimeout(()=>{HK.cardFrom=from;go()},900)}});
 const runDemo=()=>{const e=DEMO;clearTimeout(e.tm);e.live=true;e.c=false;e.n=1;wMark(e);e.pop=tNow;drawBars();toast('New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.',{ic:'ok'});HK.news&&HK.news(1,e);
  e.tm=setTimeout(()=>{e.c=true;e.n=3;wMark(e);e.pop=tNow;drawBars();if(!TK.some(x=>x.w===WE.indexOf(e)))tkAdd({t:CAPms,tg:'Strike confirmed',cls:'w',pl:'Kharkiv',tx:'drone strike, verified by 3 outlets',w:WE.indexOf(e)});toast('Kharkiv: 3 outlets now agree. The mark turns solid and goes on the top strip.',{ic:'ok'});HK.news&&HK.news(2,e)},7000)};
@@ -7462,7 +7488,7 @@ window.__live={
  story:(id,p)=>{const i=S.findIndex(s=>s.id===id);if(i<0)return null;const s=S[i],was={n:s.n,ver:s.ver};
   if(p.n>s.n)s.n=p.n;if(p.ver&&!s.ver){s.ver=true;s.need=0}else if(p.need!=null&&!s.ver)s.need=Math.min(s.need,p.need);
   if(p.t&&new Date(p.t)>new Date(s.t))s.t=p.t;return{i,was}},
- tk:(x,quiet)=>{if(TK.some(y=>tkKind(y)===tkKind(x)&&(x.i!=null?y.i===x.i:y.u===x.u)))return false;
+ tk:(x,quiet)=>{if(TK.some(y=>tkKind(y)===tkKind(x)&&(x.i!=null?y.i===x.i:x.x?y.x===x.x:x.n?y.n===x.n:y.u===x.u)))return false;
   if(!quiet){tkAdd(x);return true}
   const j=TK.findIndex(y=>y.t&&y.t<x.t);TK.splice(j<0?TK.length:j,0,x);tkRender();return true}};
 /* with live conflict events the panel drops the sample note and the demo */
@@ -7634,7 +7660,9 @@ HK.cabin=true;HK.mode=()=>mode;HK.still=()=>!tw&&view==='access';HK.moving=()=>!
  /* at the start, after each earth picture arrives, and after each change of place (a material can appear with a new view) */
  soon(900);addEventListener('hashchange',()=>soon(1600))}
 cam.aspect=innerWidth/innerHeight;size();route();ovRoute();onScroll();measure();
-{const h0=location.hash.slice(1);if((!h0||h0==='home')&&mode==='home')inStart()}
+/* the app (/v2) asks to hold the intro while its wait cover is up (window.__wwpHold), and starts it when the cover lifts (__wwpGo):
+   the quote's letters come in on a ready page instead of under the first photo uploads */
+{const h0=location.hash.slice(1);if((!h0||h0==='home')&&mode==='home'){if(window.__wwpHold)window.__wwpGo=inStart;else inStart()}}
 /* text boxes change height once the web fonts arrive; measure again so labels keep clear of them */
 const refit=()=>{onScroll();measure();tkW=0;if(mode==='cabin'&&flatK&&!tw){unsettle();snap(viewPose(view));settle()}};
 if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit);
