@@ -456,8 +456,8 @@ const npScan=(el,y0)=>{const out=[],heads=[],rg=document.createRange();
 const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36&&room<hc*.3)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(hc<480?48:110,(I.b-s)*(hc<480?.25:.4));let pick=null;
  for(const [f,min,h] of [[.88,6,1],[.35,0,1],[0,0,1]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
  if(!pick)return null;const g=pick[1]-pick[0];return{e:pick[0]+Math.min(2,g/2),ns:pick[1]-Math.min(3,g/2)}};
-const npPlan=(B,hc0,hcN,tk=1e9,hcT=hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
- while(bi<B.length&&guard++<60){const hc=L.length?(L.length>=tk?hcT:hcN):hc0,pl=[];let y=0,cont=false;
+const npPlan=(B,hc0,hcN,tk=1e9,hcT=hcN,one=0)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
+ while(bi<B.length&&guard++<60){const hc=L.length?((one?L.length===tk:L.length>=tk)?hcT:hcN):hc0,pl=[];let y=0,cont=false;
   while(bi<B.length){const b=B[bi],fresh=b.items.every((i,j)=>st[bi][j]<=i.t+.5),gap=pl.length&&fresh?Math.max(0,b.t-B[bi-1].b):0;
    const rem=b.items.map((i,j)=>Math.max(0,i.b-st[bi][j])),need=Math.max(...rem),room=hc-y-gap;
    if(need<=room+6){b.items.forEach((i,j)=>{if(rem[j]>0)pl.push({i,s:st[bi][j],e:i.b,y:y+gap})});y+=gap+need;bi++;continue}
@@ -510,6 +510,9 @@ const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)retur
   /* a last page with only a paragraph or two on it is bare paper: the page before it gives up some of its room so the two share what is left about evenly
      (12-16: at 360x780 the last page held two lines of About this paper, 21% of the sheet) */
   if(L.length>2&&bot(L[L.length-1])<hcN*.35){const n=L.length;let gap=1e9,pick=null;for(let m=.95;m>.45;m-=.05){const P=npPlan(B,hc0,hcN,n-2,hcN*m);if(P.length!==n)continue;const a=bot(P[n-2])/hcN,z=bot(P[n-1])/hcN;if(a<.5||z<.4)continue;if(Math.abs(a-z)<gap){gap=Math.abs(a-z);pick=P}}if(pick){L=pick;best=score(L)}}
+  /* the same for a page in the middle: a block that cannot be cut (the ranking table) moves on whole and leaves the page before it mostly bare;
+     the page ahead of that one gives up some of its room so the two share the run-on story about evenly (12-18: pt at 375x667, page 10 of 12 was 35% full) */
+  for(let k=2;k<L.length-1;k++){if(bot(L[k])>=hcN*.5)continue;const n=L.length;let gap=1e9,pick=null;for(let m=.95;m>.45;m-=.05){const P=npPlan(B,hc0,hcN,k-1,hcN*m,1);if(P.length!==n)continue;const a=bot(P[k-1])/hcN,z=bot(P[k])/hcN;if(a<.5||z<.5)continue;if(Math.abs(a-z)<gap){gap=Math.abs(a-z);pick=P}}if(pick){L=pick;best=score(L)}}
   return{fr,L,I,hc0,hcN,bal,ink,sc:best+(.22-fr)*av*.8+L.length*hcN*.2}};
  /* copy fitting, as an editor does it: if a page ends up nearly empty or holed, the pictures are cropped a little flatter and the pages are planned again */
  let T=trial(.22);NP.tr=[];const note=X=>NP.tr.push(X.fr+': '+X.L.map((Q,k)=>Math.round(100*bot(Q)/(k?X.hcN:X.hc0))+'/'+Math.round(100*X.ink(Q,k?X.hcN:X.hc0))).join(' ')+' sc '+Math.round(X.sc));note(T);
@@ -2073,7 +2076,7 @@ const fdMail=ko=>{const D=LEGAL[ko?'DEL_KO':'DEL_EN']||{},sub=ko?'계정 삭제 
 const fdUnits=()=>{const k=FD.k,ko=FD.lg==='ko',d=FDOC[k],U=[];
  const ttl=k==='deletion'?((LEGAL[ko?'DEL_KO':'DEL_EN']||{}).title||d.t[ko?1:0]):d.t[ko?1:0];
  U.push(`<div class="fdu fdhd"><span class="fdkk">${ko?'문서':'Documents'}</span><h3>${esc(ttl)}</h3><p class="fdmeta"><span>${ko?'시행일':'Effective'} ${k==='deletion'?'<b class="num">13 Dec 2026</b>':`<span class="fdblank">${ko?'날짜 필요':'date needed'}</span>`}</span><span>${k==='deletion'?'Rev A':'Basic'}</span></p><p class="fdnote">${ko?'한국어판과 영어판이 다르면 한국어판을 따릅니다.':'If the English and Korean versions differ, the Korean version applies.'}</p>`
-  +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
+  +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say\u00a0yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
  /* list lines (•, -, ①…) inside one article sit close together; the gap after the article stays */
  fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`));if(a.mail)U.push(fdMail(ko))});
  U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}${SITE?'':`<a href="/v2/pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a>`}<a href="/v2/pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);

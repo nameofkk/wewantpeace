@@ -425,7 +425,7 @@ WWPL10N.add("pt", {
   "Deaths appear only from UCDP records, weeks later.": "As mortes só aparecem a partir dos registros do UCDP, semanas depois.",
   "Deaths come only from UCDP records.": "As mortes vêm só dos registros do UCDP.",
   "Deaths confirmed": "Mortes confirmadas",
-  "deaths confirmed by the mayor": "mortes confirmadas pelo prefeito",
+  "deaths confirmed by the mayor": "o prefeito confirma mortes",
   "Dec": "dez",
   "DEC": "DEZ",
   "December": "dezembro",
