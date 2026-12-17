@@ -157,7 +157,10 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-screen bg-background antialiased">
-        {/* 인라인 스플래시: JS 번들 로드 전 빈 화면 방지 (React 하이드레이션 후 제거됨) */}
+        {/* 인라인 스플래시: JS 번들 로드 전 빈 화면 방지 (React 하이드레이션 후 제거됨).
+            첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜진 빌드는 그리지 않는다: 새 화면은 자체 안내가 있고,
+            옛 로고(파란 눈)가 새 화면 앞에 잠깐 보이던 원인이었다 (12-17) */}
+        {!V2_HOME && (
         <div
           id="__splash"
           style={{
@@ -264,6 +267,7 @@ export default function RootLayout({
             #__splash { animation: splash-failsafe 8s linear forwards; }
           ` }} />
         </div>
+        )}
         <Providers>
           <OnboardingGuard>
             <main id="main-content">

@@ -1,0 +1,83 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(zh){font-synthesis:weight}
+:root:lang(zh){text-autospace:normal}
+:root:lang(zh):root{--head:"Newsreader","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,Georgia,serif;--ui:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;--num:"JetBrains Mono","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",ui-monospace,monospace}
+:root:lang(zh) body{font-family:var(--ui);line-height:1.55}
+:root:lang(zh) .num{font-family:var(--num);letter-spacing:-.01em}
+:root:lang(zh) .pbi .sg{font-family:'B612',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--ui);line-height:1;letter-spacing:.04em}
+:root:lang(zh) .pbi .ct{font-family:'B612 Mono',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--num);line-height:1;letter-spacing:0}
+:root:lang(zh) .cw .l1{font-family:'B612 Mono',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--num);line-height:1.25;letter-spacing:.03em}
+:root:lang(zh) .cw .l2{font-family:'B612',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--ui);line-height:1.35}
+:root:lang(zh) .cw .l3{font-family:'B612',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--ui);line-height:1.3}
+:root:lang(zh) .cw .qn{font-family:'B612 Mono',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--num);line-height:1}
+:root:lang(zh) .cw .key{font-family:'B612',"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",var(--ui);line-height:1;letter-spacing:.035em}
+:root:lang(zh) .tab{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(zh) .fh{font-family:var(--num);line-height:1.3;letter-spacing:.02em}
+:root:lang(zh) .ff{font-family:var(--num);line-height:1.3}
+:root:lang(zh) .sh h1{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+:root:lang(zh) .sh h2{font-family:var(--ui);line-height:1.3}
+:root:lang(zh) .sh h2 small{font-family:var(--num);line-height:normal}
+:root:lang(zh) .sh h3{font-family:var(--ui);line-height:1.35}
+:root:lang(zh) .pl{font-family:var(--ui);line-height:1.3}
+:root:lang(zh) .cb>.cbn{font-family:var(--num);line-height:1}
+:root:lang(zh) .stamp{font-family:var(--num);line-height:1}
+:root:lang(zh) .lbl{font-family:var(--ui);line-height:1}
+:root:lang(zh) .b{font-family:var(--ui);line-height:1}
+:root:lang(zh) .fl{font-family:var(--ui);line-height:1.3}
+:root:lang(zh) .fv{line-height:1.4}
+:root:lang(zh) .ai p{font-family:var(--head);line-height:1.55}
+:root:lang(zh) .ref{font-family:var(--num);line-height:1}
+:root:lang(zh) .srcs .n{font-family:var(--num);line-height:normal}
+:root:lang(zh) .srcs .g{font-family:var(--num);line-height:normal}
+:root:lang(zh) .srcs time{font-family:var(--num);line-height:normal}
+:root:lang(zh) .tline time{font-family:var(--num);line-height:1.5}
+:root:lang(zh) .tline q{font-family:var(--head);line-height:1.45}
+:root:lang(zh) .pcn th{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .pcn td.k{font-family:var(--num);line-height:normal}
+:root:lang(zh) .lmap .ll{font-family:var(--num);line-height:1.2}
+:root:lang(zh) label.f{font-family:var(--ui);line-height:normal}
+:root:lang(zh) input.t,:root:lang(zh) select.t,:root:lang(zh) textarea.t{font-family:var(--ui);line-height:1.3}
+:root:lang(zh) .lgl small{line-height:1.3}
+:root:lang(zh) .chk{line-height:1.45}
+:root:lang(zh) .sigs li>span:last-child{font-family:var(--num);line-height:normal}
+:root:lang(zh) .rkn{font-family:var(--head);line-height:1;letter-spacing:-.02em}
+:root:lang(zh) .rkn small{font-family:var(--ui);line-height:normal;letter-spacing:0}
+:root:lang(zh) .rows li a{font-family:var(--head);line-height:1.35}
+:root:lang(zh) .blank{font-family:var(--head);line-height:normal}
+:root:lang(zh) .seg button{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .mnote blockquote{font-family:var(--head);line-height:1.45}
+:root:lang(zh) .fun .n{font-family:var(--num);line-height:normal}
+:root:lang(zh) .fun .fp{font-family:var(--num);line-height:normal}
+:root:lang(zh) .inq .st{font-family:var(--num);line-height:1;letter-spacing:.03em}
+:root:lang(zh) .keyv code{font-family:var(--num);line-height:1.4}
+:root:lang(zh) .imp li span:first-child a{font-family:var(--head);line-height:1.35}
+:root:lang(zh) .pc h3{font-family:var(--head);line-height:1.22}
+:root:lang(zh) .pc .pr{font-family:var(--num);line-height:1}
+:root:lang(zh) .pc .pr small{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .disc{line-height:1.5}
+:root:lang(zh) .nl h3{font-family:var(--head);line-height:1.35}
+html:root:lang(zh).paged .doc .toc a{line-height:1.35}
+:root:lang(zh) .art h3{font-family:var(--ui);line-height:1.35}
+:root:lang(zh) .art p{line-height:1.6}
+:root:lang(zh) .mad{font-family:var(--num);line-height:1.35}
+:root:lang(zh) .cue h1{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+:root:lang(zh) .bcc legend{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .cue form .err{line-height:1.35}
+:root:lang(zh) .tok select{font-family:var(--ui);line-height:1.2}
+:root:lang(zh) .mail h2{font-family:var(--head);line-height:1.22}
+:root:lang(zh) .mail h3{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .og{font-family:var(--ui)}
+:root:lang(zh) .rv>button{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .rvs button{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .rvp select{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .ck{font-family:var(--ui);line-height:1.45}
+:root:lang(zh) .ck .ckb button{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .euck{line-height:1.45}
+:root:lang(zh) .art .vl{font-family:var(--mono);line-height:normal;letter-spacing:.04em}
+html:root:lang(zh).paged .rh{font-family:var(--num);line-height:1.25;letter-spacing:.03em}
+:root:lang(zh) .pb{font-family:var(--ui);line-height:normal}
+:root:lang(zh) .pcount{font-family:var(--num);line-height:normal}
+:root:lang(zh) .ov-bt{font-family:var(--num);line-height:1;letter-spacing:.03em}
+@media (max-width:640px){:root:lang(zh) .pbi .sg{letter-spacing:.033em}:root:lang(zh) .stack td[data-l]::before{font-family:var(--ui);line-height:normal}}

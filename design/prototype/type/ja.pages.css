@@ -1,0 +1,84 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ja){font-synthesis:weight}
+:root:lang(ja){text-autospace:normal}
+:root:lang(ja) :is(h1,h2,h3,h4,.pnm){word-break:auto-phrase}
+:root:lang(ja):root{--head:"Newsreader","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;--ui:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;--num:"JetBrains Mono","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,ui-monospace,monospace}
+:root:lang(ja) body{font-family:var(--ui);line-height:1.55}
+:root:lang(ja) .num{font-family:var(--num);letter-spacing:-.01em}
+:root:lang(ja) .pbi .sg{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .pbi .ct{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1;letter-spacing:0}
+:root:lang(ja) .cw .l1{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1.25;letter-spacing:.03em}
+:root:lang(ja) .cw .l2{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.35}
+:root:lang(ja) .cw .l3{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.3}
+:root:lang(ja) .cw .qn{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1}
+:root:lang(ja) .cw .key{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.035em}
+:root:lang(ja) .tab{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .fh{font-family:var(--num);line-height:1.3;letter-spacing:.02em}
+:root:lang(ja) .ff{font-family:var(--num);line-height:1.3}
+:root:lang(ja) .sh h1{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+:root:lang(ja) .sh h2{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .sh h2 small{font-family:var(--num);line-height:normal}
+:root:lang(ja) .sh h3{font-family:var(--ui);line-height:1.35}
+:root:lang(ja) .pl{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .cb>.cbn{font-family:var(--num);line-height:1}
+:root:lang(ja) .stamp{font-family:var(--num);line-height:1}
+:root:lang(ja) .lbl{font-family:var(--ui);line-height:1}
+:root:lang(ja) .b{font-family:var(--ui);line-height:1}
+:root:lang(ja) .fl{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .fv{line-height:1.4}
+:root:lang(ja) .ai p{font-family:var(--head);line-height:1.55}
+:root:lang(ja) .ref{font-family:var(--num);line-height:1}
+:root:lang(ja) .srcs .n{font-family:var(--num);line-height:normal}
+:root:lang(ja) .srcs .g{font-family:var(--num);line-height:normal}
+:root:lang(ja) .srcs time{font-family:var(--num);line-height:normal}
+:root:lang(ja) .tline time{font-family:var(--num);line-height:1.5}
+:root:lang(ja) .tline q{font-family:var(--head);line-height:1.45}
+:root:lang(ja) .pcn th{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .pcn td.k{font-family:var(--num);line-height:normal}
+:root:lang(ja) .lmap .ll{font-family:var(--num);line-height:1.2}
+:root:lang(ja) label.f{font-family:var(--ui);line-height:normal}
+:root:lang(ja) input.t,:root:lang(ja) select.t,:root:lang(ja) textarea.t{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .lgl small{line-height:1.3}
+:root:lang(ja) .chk{line-height:1.45}
+:root:lang(ja) .sigs li>span:last-child{font-family:var(--num);line-height:normal}
+:root:lang(ja) .rkn{font-family:var(--head);line-height:1;letter-spacing:-.02em}
+:root:lang(ja) .rkn small{font-family:var(--ui);line-height:normal;letter-spacing:0}
+:root:lang(ja) .rows li a{font-family:var(--head);line-height:1.35}
+:root:lang(ja) .blank{font-family:var(--head);line-height:normal}
+:root:lang(ja) .seg button{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .mnote blockquote{font-family:var(--head);line-height:1.45}
+:root:lang(ja) .fun .n{font-family:var(--num);line-height:normal}
+:root:lang(ja) .fun .fp{font-family:var(--num);line-height:normal}
+:root:lang(ja) .inq .st{font-family:var(--num);line-height:1;letter-spacing:.03em}
+:root:lang(ja) .keyv code{font-family:var(--num);line-height:1.4}
+:root:lang(ja) .imp li span:first-child a{font-family:var(--head);line-height:1.35}
+:root:lang(ja) .pc h3{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .pc .pr{font-family:var(--num);line-height:1}
+:root:lang(ja) .pc .pr small{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .disc{line-height:1.5}
+:root:lang(ja) .nl h3{font-family:var(--head);line-height:1.35}
+html:root:lang(ja).paged .doc .toc a{line-height:1.35}
+:root:lang(ja) .art h3{font-family:var(--ui);line-height:1.35}
+:root:lang(ja) .art p{line-height:1.6}
+:root:lang(ja) .mad{font-family:var(--num);line-height:1.35}
+:root:lang(ja) .cue h1{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+:root:lang(ja) .bcc legend{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .cue form .err{line-height:1.35}
+:root:lang(ja) .tok select{font-family:var(--ui);line-height:1.2}
+:root:lang(ja) .mail h2{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .mail h3{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .og{font-family:var(--ui)}
+:root:lang(ja) .rv>button{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .rvs button{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .rvp select{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .ck{font-family:var(--ui);line-height:1.45}
+:root:lang(ja) .ck .ckb button{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .euck{line-height:1.45}
+:root:lang(ja) .art .vl{font-family:var(--mono);line-height:normal;letter-spacing:.04em}
+html:root:lang(ja).paged .rh{font-family:var(--num);line-height:1.25;letter-spacing:.03em}
+:root:lang(ja) .pb{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .pcount{font-family:var(--num);line-height:normal}
+:root:lang(ja) .ov-bt{font-family:var(--num);line-height:1;letter-spacing:.03em}
+@media (max-width:640px){:root:lang(ja) .pbi .sg{letter-spacing:.033em}:root:lang(ja) .stack td[data-l]::before{font-family:var(--ui);line-height:normal}}

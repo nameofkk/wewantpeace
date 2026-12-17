@@ -1,0 +1,82 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ar){font-synthesis:weight}
+:root:lang(ar):root{--head:"Newsreader","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;--ui:"Inter","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;--num:"JetBrains Mono","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,ui-monospace,monospace}
+:root:lang(ar) body{font-family:var(--ui);line-height:1.55}
+:root:lang(ar) .num{font-family:var(--num)}
+:root:lang(ar) .pbi .sg{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
+:root:lang(ar) .pbi .ct{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
+:root:lang(ar) .cw .l1{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1.25}
+:root:lang(ar) .cw .l2{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.35}
+:root:lang(ar) .cw .l3{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.3}
+:root:lang(ar) .cw .qn{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
+:root:lang(ar) .cw .key{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
+:root:lang(ar) .tab{font-family:var(--num);line-height:1}
+:root:lang(ar) .fh{font-family:var(--num);line-height:1.3}
+:root:lang(ar) .ff{font-family:var(--num);line-height:1.3}
+:root:lang(ar) .sh h1{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .sh h2{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .sh h2 small{font-family:var(--num);line-height:normal}
+:root:lang(ar) .sh h3{font-family:var(--ui);line-height:1.35}
+:root:lang(ar) .pl{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .cb>.cbn{font-family:var(--num);line-height:1}
+:root:lang(ar) .stamp{font-family:var(--num);line-height:1}
+:root:lang(ar) .lbl{font-family:var(--ui);line-height:1}
+:root:lang(ar) .b{font-family:var(--ui);line-height:1}
+:root:lang(ar) .fl{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .fv{line-height:1.4}
+:root:lang(ar) .ai p{font-family:var(--head);line-height:1.55}
+:root:lang(ar) .ref{font-family:var(--num);line-height:1}
+:root:lang(ar) .srcs .n{font-family:var(--num);line-height:normal}
+:root:lang(ar) .srcs .g{font-family:var(--num);line-height:normal}
+:root:lang(ar) .srcs time{font-family:var(--num);line-height:normal}
+:root:lang(ar) .tline time{font-family:var(--num);line-height:1.5}
+:root:lang(ar) .tline q{font-family:var(--head);line-height:1.45}
+:root:lang(ar) .pcn th{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .pcn td.k{font-family:var(--num);line-height:normal}
+:root:lang(ar) .lmap .ll{font-family:var(--num);line-height:1.2}
+:root:lang(ar) label.f{font-family:var(--ui);line-height:normal}
+:root:lang(ar) input.t,:root:lang(ar) select.t,:root:lang(ar) textarea.t{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .lgl small{line-height:1.3}
+:root:lang(ar) .chk{line-height:1.45}
+:root:lang(ar) .sigs li>span:last-child{font-family:var(--num);line-height:normal}
+:root:lang(ar) .rkn{font-family:var(--head);line-height:1}
+:root:lang(ar) .rkn small{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .rows li a{font-family:var(--head);line-height:1.35}
+:root:lang(ar) .blank{font-family:var(--head);line-height:normal}
+:root:lang(ar) .seg button{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .mnote blockquote{font-family:var(--head);line-height:1.45}
+:root:lang(ar) .fun .n{font-family:var(--num);line-height:normal}
+:root:lang(ar) .fun .fp{font-family:var(--num);line-height:normal}
+:root:lang(ar) .inq .st{font-family:var(--num);line-height:1}
+:root:lang(ar) .keyv code{font-family:var(--num);line-height:1.4}
+:root:lang(ar) .imp li span:first-child a{font-family:var(--head);line-height:1.35}
+:root:lang(ar) .pc h3{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .pc .pr{font-family:var(--num);line-height:1}
+:root:lang(ar) .pc .pr small{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .disc{line-height:1.5}
+:root:lang(ar) .nl h3{font-family:var(--head);line-height:1.35}
+html:root:lang(ar).paged .doc .toc a{line-height:1.35}
+:root:lang(ar) .art h3{font-family:var(--ui);line-height:1.35}
+:root:lang(ar) .art p{line-height:1.6}
+:root:lang(ar) .mad{font-family:var(--num);line-height:1.35}
+:root:lang(ar) .cue h1{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .bcc legend{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .cue form .err{line-height:1.35}
+:root:lang(ar) .tok select{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .mail h2{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .mail h3{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .og{font-family:var(--ui)}
+:root:lang(ar) .rv>button{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .rvs button{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .rvp select{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .ck{font-family:var(--ui);line-height:1.45}
+:root:lang(ar) .ck .ckb button{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .euck{line-height:1.45}
+:root:lang(ar) .art .vl{font-family:var(--mono);line-height:normal}
+html:root:lang(ar).paged .rh{font-family:var(--num);line-height:1.25}
+:root:lang(ar) .pb{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .pcount{font-family:var(--num);line-height:normal}
+:root:lang(ar) .ov-bt{font-family:var(--num);line-height:1}
+@media (max-width:640px){:root:lang(ar) .stack td[data-l]::before{font-family:var(--ui);line-height:normal}}

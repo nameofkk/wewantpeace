@@ -1,0 +1,73 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ru):root{--head:"Newsreader","Source Serif 4",Georgia,serif;--ui:"Inter",system-ui,-apple-system,sans-serif;--num:"JetBrains Mono",ui-monospace,monospace}
+:root:lang(ru) body{font-family:var(--ui)}
+:root:lang(ru) .num{font-family:var(--num)}
+:root:lang(ru) .pbi .sg{font-family:'B612',var(--ui)}
+:root:lang(ru) .pbi .ct{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .cw .l1{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .cw .l2{font-family:'B612',var(--ui)}
+:root:lang(ru) .cw .l3{font-family:'B612',var(--ui)}
+:root:lang(ru) .cw .qn{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .cw .key{font-family:'B612',var(--ui)}
+:root:lang(ru) .tab{font-family:var(--num)}
+:root:lang(ru) .fh{font-family:var(--num)}
+:root:lang(ru) .ff{font-family:var(--num)}
+:root:lang(ru) .sh h1{font-family:var(--head)}
+:root:lang(ru) .sh h2{font-family:var(--ui)}
+:root:lang(ru) .sh h2 small{font-family:var(--num)}
+:root:lang(ru) .sh h3{font-family:var(--ui)}
+:root:lang(ru) .pl{font-family:var(--ui)}
+:root:lang(ru) .cb>.cbn{font-family:var(--num)}
+:root:lang(ru) .stamp{font-family:var(--num)}
+:root:lang(ru) .lbl{font-family:var(--ui)}
+:root:lang(ru) .b{font-family:var(--ui)}
+:root:lang(ru) .fl{font-family:var(--ui)}
+:root:lang(ru) .ai p{font-family:var(--head)}
+:root:lang(ru) .ref{font-family:var(--num)}
+:root:lang(ru) .srcs .n{font-family:var(--num)}
+:root:lang(ru) .srcs .g{font-family:var(--num)}
+:root:lang(ru) .srcs time{font-family:var(--num)}
+:root:lang(ru) .tline time{font-family:var(--num)}
+:root:lang(ru) .tline q{font-family:var(--head)}
+:root:lang(ru) .pcn th{font-family:var(--ui)}
+:root:lang(ru) .pcn td.k{font-family:var(--num)}
+:root:lang(ru) .lmap .ll{font-family:var(--num)}
+:root:lang(ru) label.f{font-family:var(--ui)}
+:root:lang(ru) input.t,:root:lang(ru) select.t,:root:lang(ru) textarea.t{font-family:var(--ui)}
+:root:lang(ru) .sigs li>span:last-child{font-family:var(--num)}
+:root:lang(ru) .rkn{font-family:var(--head)}
+:root:lang(ru) .rkn small{font-family:var(--ui)}
+:root:lang(ru) .rows li a{font-family:var(--head)}
+:root:lang(ru) .blank{font-family:var(--head)}
+:root:lang(ru) .seg button{font-family:var(--ui)}
+:root:lang(ru) .mnote blockquote{font-family:var(--head)}
+:root:lang(ru) .fun .n{font-family:var(--num)}
+:root:lang(ru) .fun .fp{font-family:var(--num)}
+:root:lang(ru) .inq .st{font-family:var(--num)}
+:root:lang(ru) .keyv code{font-family:var(--num)}
+:root:lang(ru) .imp li span:first-child a{font-family:var(--head)}
+:root:lang(ru) .pc h3{font-family:var(--head)}
+:root:lang(ru) .pc .pr{font-family:var(--num)}
+:root:lang(ru) .pc .pr small{font-family:var(--ui)}
+:root:lang(ru) .nl h3{font-family:var(--head)}
+:root:lang(ru) .art h3{font-family:var(--ui)}
+:root:lang(ru) .mad{font-family:var(--num)}
+:root:lang(ru) .cue h1{font-family:var(--head)}
+:root:lang(ru) .bcc legend{font-family:var(--ui)}
+:root:lang(ru) .tok select{font-family:var(--ui)}
+:root:lang(ru) .mail h2{font-family:var(--head)}
+:root:lang(ru) .mail h3{font-family:var(--ui)}
+:root:lang(ru) .og{font-family:var(--ui)}
+:root:lang(ru) .rv>button{font-family:var(--ui)}
+:root:lang(ru) .rvs button{font-family:var(--ui)}
+:root:lang(ru) .rvp select{font-family:var(--ui)}
+:root:lang(ru) .ck{font-family:var(--ui)}
+:root:lang(ru) .ck .ckb button{font-family:var(--ui)}
+:root:lang(ru) .art .vl{font-family:var(--mono)}
+html:root:lang(ru).paged .rh{font-family:var(--num)}
+:root:lang(ru) .pb{font-family:var(--ui)}
+:root:lang(ru) .pcount{font-family:var(--num)}
+:root:lang(ru) .ov-bt{font-family:var(--num)}
+@media (max-width:640px){:root:lang(ru) .stack td[data-l]::before{font-family:var(--ui)}}
