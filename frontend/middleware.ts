@@ -31,8 +31,11 @@ const KOREAN_BOT_RE = /Yeti|NaverBot|Daumoa/i;
 // 은퇴한 옛 화면 주소 → 캐빈 창 (첫 화면 전환 스위치가 켜졌을 때만). 다른 PR 들이 맨 위 import 줄을 고치고 있어 겹치지 않게 여기 둔다
 import { retiredTarget } from "./lib/v2-retired";
 
+// ^Google$: 사용자 에이전트가 딱 "Google" 인 구글 검사기(OAuth 로그인 화면 브랜딩 검사, Play 웹사이트 확인 등).
+// 12/17 Railway 로그: 이 검사기가 캐빈 화면을 30초 넘게 불러오다(실시간 연결·텍스처·소리) "홈페이지 응답 없음"으로 떨어뜨렸다.
+// Googlebot 과 같은 봇 HTML(앱 설명·/privacy 링크)을 준다.
 const GLOBAL_BOT_RE =
-  /Googlebot|Google-InspectionTool|GoogleOther|Google Favicon|bingbot|BingPreview|Slurp|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SeznamBot|Twitterbot|facebookexternalhit|meta-externalagent|kakaotalk-scrap|line-poker|Discordbot|Slackbot|TelegramBot|WhatsApp|LinkedInBot|Pinterestbot|redditbot|Applebot|PetalBot|Bytespider|Amazonbot|ChatGPT-User|OAI-SearchBot|GPTBot|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|ClaudeBot|MistralAI-User|YouBot|CopilotBot|cohere-ai/i;
+  /^Google$|Googlebot|Google-InspectionTool|GoogleOther|Google Favicon|bingbot|BingPreview|Slurp|DuckDuckBot|DuckAssistBot|YandexBot|Baiduspider|SeznamBot|Twitterbot|facebookexternalhit|meta-externalagent|kakaotalk-scrap|line-poker|Discordbot|Slackbot|TelegramBot|WhatsApp|LinkedInBot|Pinterestbot|redditbot|Applebot|PetalBot|Bytespider|Amazonbot|ChatGPT-User|OAI-SearchBot|GPTBot|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|ClaudeBot|MistralAI-User|YouBot|CopilotBot|cohere-ai/i;
 
 const SITE = "https://www.wewantpeace.live";
 
