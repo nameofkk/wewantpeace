@@ -162,6 +162,27 @@ async def get_current_user(
 
     user = await _get_or_create_user(firebase_uid, db, email=firebase_email)
 
+    # 관리 콘솔에서 정지한 회원: 정지 동안은 로그인한 기능(댓글·글쓰기 등)을 막는다.
+    # 정지 끝 시각이 지났으면 여기서 풀어 준다. 끝 시각이 없으면 관리자가 풀 때까지.
+    if user.status == "suspended":
+        until = user.suspended_until
+        if until is not None and until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        if until is not None and until <= datetime.now(timezone.utc):
+            user.status = "active"
+            user.suspended_until = None
+            user.suspend_reason = None
+            await db.flush()
+        else:
+            raise HTTPException(
+                status_code=403,
+                detail={
+                    "code": "account_suspended",
+                    "message": "This account is suspended.",
+                    "until": until.isoformat() if until else None,
+                },
+            )
+
     # last_active 갱신 (1시간 이상 경과 시만 업데이트 — DB 부하 최소화)
     # sqlite 등 일부 백엔드는 timezone-naive datetime을 돌려주므로, aware now와 빼기 전에 UTC aware로 보정(naive-aware 혼합 TypeError 방지).
     now = datetime.now(timezone.utc)

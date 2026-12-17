@@ -287,3 +287,28 @@ async def test_clusters_severity_min_filter_is_accepted(db):
     async with client(db, admin) as c:
         r = await c.get("/admin/clusters", params={"severity_min": 1})
     assert r.status_code == 200, r.text
+
+
+@pytest.mark.asyncio
+async def test_suspended_user_is_blocked_until_time_passes(db):
+    from backend.app.core.auth import get_current_user
+    import backend.app.core.auth as auth_mod
+
+    u = await make_user(db)
+    u.status = "suspended"
+    u.suspended_until = datetime.now(timezone.utc) + timedelta(days=1)
+    u.suspend_reason = "도배"
+    await db.flush()
+    old = auth_mod.DISABLE_AUTH
+    auth_mod.DISABLE_AUTH = True  # X-Dev-UID 로 사람을 고르는 개발 경로
+    try:
+        with pytest.raises(HTTPException) as e:
+            await get_current_user(authorization=None, x_dev_uid=u.firebase_uid, db=db)
+        assert e.value.status_code == 403 and e.value.detail["code"] == "account_suspended"
+        # 정지 끝 시각이 지나면 다음 요청에서 풀린다
+        u.suspended_until = datetime.now(timezone.utc) - timedelta(minutes=1)
+        await db.flush()
+        again = await get_current_user(authorization=None, x_dev_uid=u.firebase_uid, db=db)
+        assert again.status == "active" and again.suspended_until is None and again.suspend_reason is None
+    finally:
+        auth_mod.DISABLE_AUTH = old
