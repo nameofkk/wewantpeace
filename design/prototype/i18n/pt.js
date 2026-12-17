@@ -26,7 +26,7 @@ WWPL10N.add("pt", {
   ". iPhone app planned.": ". App para iPhone a caminho.",
   ". No renewal and nothing more to pay.": "|. Sem renovação e nada mais a pagar.",
   ". Pro": ". Pro",
-  ". Quote it if you write to us.": "|. Informe-o se escrever para nós.",
+  ". Quote it if you write to us.": "|. Informe-a se escrever para nós.",
   ". The brief starts once you open it. The link works for 7 days.": "|. O resumo começa quando você abrir. O link vale por 7 dias.",
   ". The globe also shows": ". O globo também mostra",
   ". Then you go back to Free unless you choose a plan. Nothing is charged.": "|. Depois você volta ao Grátis se não escolher um plano. Nada é cobrado.",
@@ -153,7 +153,7 @@ WWPL10N.add("pt", {
   "Alerts, history and email": "Alertas, histórico e e-mail",
   "Alerts, none unread": "Alertas, nenhum não lido",
   "All": "Tudo",
-  "All 50 places are in use. Unfollow one first.": "Os 50 locais estão em uso. Deixe de seguir um primeiro.",
+  "All 50 places are in use. Unfollow one first.": "Os 50 locais estão em uso. Primeiro deixe de seguir um.",
   "Allowed under the Business license": "Permitido pela licença Business",
   "Already have an account?": "Já tem uma conta?",
   "Already paying?": "Já é assinante?",
@@ -565,7 +565,7 @@ WWPL10N.add("pt", {
   "Follow 10 places": "Seguir 10 locais",
   "Follow 10 places, with trip dates": "Siga 10 locais, com datas de viagem",
   "Follow 2 places": "Seguir 2 locais",
-  "Follow 2 places, each a country or a city with a radius": "Siga 2 locais, cada um um país ou uma cidade com raio",
+  "Follow 2 places, each a country or a city with a radius": "Siga 2 locais: países ou cidades com raio",
   "Follow 50 places": "Seguir 50 locais",
   "Follow more with Pro": "Siga mais com o Pro",
   "Follow up to 10 places, with trip dates": "Seguir até 10 locais, com datas de viagem",
@@ -893,7 +893,7 @@ WWPL10N.add("pt", {
   "More settings": "Mais configurações",
   "More than 50": "Mais de 50",
   "more to be verified": "a mais para ser verificada",
-  "more to be verified.": "mais para ser verificada.",
+  "more to be verified.": "a mais para ser verificada.",
   "more, each with its own place.": "vários, cada um com seu lugar.",
   "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "A maioria dos marcadores fica no centro do país, ou numa cidade quando as reportagens a citam. Posições militares são desfocadas em cerca de 55 km, e em cerca de 110 km nas primeiras 6 horas.",
   "Most serious": "O mais grave",
@@ -941,7 +941,7 @@ WWPL10N.add("pt", {
   "No betting on wars.": "Sem apostas em guerras.",
   "No card and no payment page.": "Sem cartão e sem página de pagamento.",
   "No card needed": "Sem cartão",
-  "No clear change from this story": "Sem mudança clara por esta notícia",
+  "No clear change from this story": "Esta notícia não traz mudança clara",
   "No clear trend": "Sem tendência clara",
   "No conflict events right now.": "Nenhum evento de conflito agora.",
   "No conflict events to show right now.": "Nenhum evento de conflito para mostrar agora.",
@@ -1051,7 +1051,7 @@ WWPL10N.add("pt", {
   "Open the first report": "Abrir a primeira reportagem",
   "Open the list view": "Abrir a visualização em lista",
   "Open the page": "Abrir a página",
-  "Open your account": "Abrir sua conta",
+  "Open your account": "Ver sua conta",
   "Opening checkout": "Abrindo o pagamento",
   "Opening Google Play": "Abrindo o Google Play",
   "Opening the App Store": "Abrindo a App Store",
@@ -1152,7 +1152,7 @@ WWPL10N.add("pt", {
   "Previous page": "Página anterior",
   "Previous settings": "Configurações anteriores",
   "Price": "Preço",
-  "Prices in US dollars, tax added where it applies.": "Preços em dólares americanos, com impostos onde se aplicam.",
+  "Prices in US dollars, tax added where it applies.": "Preços em dólares americanos, mais impostos quando aplicável.",
   "Primorsko-Akhtarsk area, Russia": "Região de Primorsko-Akhtarsk, Rússia",
   "Print": "Imprimir",
   "Printer could not reach the report": "A impressora não conseguiu acessar o relatório",
@@ -1376,7 +1376,7 @@ WWPL10N.add("pt", {
   "Small": "Pequeno",
   "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Marcas sólidas são registros revisados do UCDP; as tracejadas são estimadas a partir de notícias. Os locais são desfocados em cerca de 55 km. Mortes aparecem só a partir de registros do UCDP.",
   "Something else": "Outra coisa",
-  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Algo quebrou do nosso lado ao montar a página. Sua conta e alertas não foram afetados.",
+  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Algo deu errado do nosso lado ao montar a página. Sua conta e alertas não foram afetados.",
   "Something went wrong on our side. Try again in a minute.": "Algo deu errado do nosso lado. Tente de novo em um minuto.",
   "Something wrong?": "Algo errado?",
   "Sound": "Som",
@@ -1486,7 +1486,7 @@ WWPL10N.add("pt", {
   "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "A Força Aérea disse que bombardeiros lançaram mísseis de cruzeiro sobre a região de Saratov. O mesmo ataque está nas notícias de hoje.",
   "the alert limit": "o limite de alertas",
   "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "A API é para equipes e organizações que precisam de notícias, etiquetas e correções nas próprias ferramentas. Vem com o plano Business: 3 chaves e 2.000 chamadas por dia por equipe.",
-  "the App Store": "a App Store",
+  "the App Store": "App Store",
   "The board": "O mural",
   "The brief": "O resumo",
   "The brief is stopped": "Resumo cancelado",
@@ -1515,7 +1515,7 @@ WWPL10N.add("pt", {
   "The payment did not go through, so nothing was charged. You can try again here.": "O pagamento não foi concluído, então nada foi cobrado. Você pode tentar de novo aqui.",
   "The PDF downloads in the real app.": "O PDF é baixado no app real.",
   "The person who made it stopped sharing it, or removed the place.": "Quem criou parou de compartilhar ou removeu o local.",
-  "The person who made it turned it off, or the link was cut short when it was copied.": "Quem criou desligou, ou o link foi cortado ao copiar.",
+  "The person who made it turned it off, or the link was cut short when it was copied.": "Quem criou desativou, ou o link foi cortado ao copiar.",
   "the place limit": "o limite de locais",
   "the plans page": "a página de planos",
   "The same 1200 by 630 image a shared link shows. Every card carries its source count.": "A mesma imagem de 1200 por 630 que um link compartilhado mostra. Cada cartão traz sua contagem de fontes.",
@@ -1542,7 +1542,7 @@ WWPL10N.add("pt", {
   "The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.": "O relatório semanal faz parte do plano Business. Ele imprime os últimos 7 dias nesta tira: as principais notícias, quantas reportagens chegaram e o resumo do e-mail semanal.",
   "the WWP crew": "a tripulação da WWP",
   "Then back to Free. Nothing is charged.": "Depois volta ao Grátis. Nada é cobrado.",
-  "Then you go back to Free. Nothing renews.": "Depois você volta ao Grátis. Nada renova.",
+  "Then you go back to Free. Nothing renews.": "Depois você volta ao Grátis. Sem renovação.",
   "There is nothing to renew.": "Não há nada a renovar.",
   "There's no page at this address": "Não há página neste endereço",
   "They drop down under the ALERTS lamp at the top": "Descem sob a luz ALERTAS no alto",
@@ -1560,7 +1560,7 @@ WWPL10N.add("pt", {
   "This page stopped working": "Esta página parou de funcionar",
   "This story is no longer on file": "Esta notícia não está mais no arquivo",
   "This story pushes it up": "Esta notícia o faz subir",
-  "This trip card was turned off": "Este cartão de viagem foi desligado",
+  "This trip card was turned off": "Este cartão de viagem foi desativado",
   "This week": "Esta semana",
   "This week’s PDF isn’t ready yet. Try again later.": "O PDF desta semana ainda não está pronto. Tente mais tarde.",
   "Thu": "qui",
@@ -1826,7 +1826,7 @@ WWPL10N.add("pt", {
   "You came here from 90 days of history.": "Você veio dos 90 dias de histórico.",
   "You came here from the place limit.": "Você veio do limite de lugares.",
   "You came here from the weekly report.": "Você veio do relatório semanal.",
-  "You came here from: adding a third place.": "Você veio daqui ao adicionar um terceiro local.",
+  "You came here from: adding a third place.": "Você chegou aqui ao adicionar um terceiro local.",
   "You can make a new account with the same email at any time.": "Você pode criar uma conta nova com o mesmo e-mail a qualquer momento.",
   "You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan.": "Você pode testar por 7 dias sem cartão; depois volta ao Grátis se não escolher um plano.",
   "You go back to Free when the pass ends.": "Quando o passe acabar, você volta ao Grátis.",
@@ -3374,7 +3374,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^(Free|Pro|Pro trial|Travel pass|Business|Staff) follows up to (\\d+) places, each a country or a city with a radius\\. You follow (.+)\\.$",
-   "$t1 segue até $2 locais, cada um um país ou uma cidade com raio. Você segue: $t3."
+   "Plano $t1: até $2 locais, países ou cidades com raio. Você segue: $t3."
   ],
   [
    "^Weekly brief for (.+)$",
@@ -3394,7 +3394,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
-   "$t1. $t2 Renova automaticamente até você cancelar. Cancele quando quiser em $t3; você mantém o Pro até o fim do período pago."
+   "$t1. $t2 Renova automaticamente até você cancelar. Cancele quando quiser via $t3; você mantém o Pro até o fim do período pago."
   ],
   [
    "^Travel pass until$",
@@ -3402,7 +3402,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^Payments go through (Google Play|the App Store|the web)\\.$",
-   "Os pagamentos passam pela $t1."
+   "O pagamento é feito via $t1."
   ],
   [
    "^(\\$[\\d.,]+) on (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
@@ -3410,7 +3410,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
-   "Cancele quando quiser em $t1."
+   "Cancele quando quiser via $t1."
   ],
   [
    "^Last 7 days, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) to (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
@@ -3430,7 +3430,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^: ([^:]+)\\.$",
-   ": $1."
+   ": $t1."
   ],
   [
    "^Week (\\d{1,2})$",
@@ -3442,23 +3442,23 @@ WWPL10N.add("pt", {
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe\\.$",
-   "Havia $1 notícias no globo."
+   "Notícias no globo: $1."
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe, from the (\\d+) days before\\. Labels and outlet counts are as they were at that time\\.$",
-   "Havia $1 notícias no globo, dos $2 dias anteriores. Etiquetas e número de veículos são os daquele momento."
+   "Notícias no globo: $1, dos $2 dias anteriores. Etiquetas e número de veículos são os daquele momento."
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe\\. Labels and outlet counts are as they were at that time\\.$",
-   "Havia $1 notícias no globo. Etiquetas e número de veículos são os daquele momento."
+   "Notícias no globo: $1. Etiquetas e número de veículos são os daquele momento."
   ],
   [
    "^The (\\d+) km around ([^,]+), (.+)\\.$",
-   "Os $1 km em volta de $2, $3."
+   "Num raio de $1 km de $2, $3."
   ],
   [
    "^The (\\d+) km around ([^,]+)\\.$",
-   "Os $1 km em volta de $2."
+   "Num raio de $1 km de $2."
   ],
   [
    "^All of (.+)\\.$",
@@ -3482,7 +3482,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^You came here from (the plans page|industry impact on a story|API access|Business settings|the alert limit|90 days of history|the weekly report|the place limit)\\.$",
-   "Você veio de $t1."
+   "Você veio de: $t1."
   ],
   [
    "^(Ukraine|Russia|Israel|Palestine|Lebanon|Iran|Syria|Yemen|Iraq|Sudan|Taiwan|China|North Korea|South Korea|Pakistan|India|Myanmar|Ethiopia|Venezuela|Turkey), (Ukraine|Russia|Israel|Palestine|Lebanon|Iran|Syria|Yemen|Iraq|Sudan|Taiwan|China|North Korea|South Korea|Pakistan|India|Myanmar|Ethiopia|Venezuela|Turkey)$",

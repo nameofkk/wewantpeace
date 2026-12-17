@@ -27,7 +27,7 @@ WWPL10N.add("ru", {
   ". No renewal and nothing more to pay.": "|. Без продления и доплат.",
   ". Pro": ". Pro",
   ". Quote it if you write to us.": "|. Укажите его, если напишете нам.",
-  ". The brief starts once you open it. The link works for 7 days.": "|. Сводка начнётся, когда вы откроете ссылку. Она действует 7 дней.",
+  ". The brief starts once you open it. The link works for 7 days.": "|. Сводки начнут приходить, когда откроете ссылку. Она действует 7 дней.",
   ". The globe also shows": ". Ещё на глобусе",
   ". Then you go back to Free unless you choose a plan. Nothing is charged.": "|. Потом, если не выбрать тариф, вернётся бесплатный. Ничего не списывается.",
   ". You can also write to": ". Можно также написать на",
@@ -191,7 +191,7 @@ WWPL10N.add("ru", {
   "Armed clashes": "Вооружённые столкновения",
   "Asia": "Азия",
   "Ask about Business": "Узнать о Business",
-  "Ask about it": "Спросить",
+  "Ask about it": "Вопросы",
   "Ask us": "Вопрос",
   "Ask us by email": "Попросите нас по почте",
   "Asylum-seekers": "Ищущие убежища",
@@ -520,7 +520,7 @@ WWPL10N.add("ru", {
   "Event": "Событие",
   "Events over time": "События во времени",
   "Every brief has a link to stop it.": "В каждой сводке есть ссылка для отписки.",
-  "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "Каждое изменение события записано здесь со временем. У изменённых строк черта на полях.",
+  "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "Каждое изменение события записано здесь с отметкой времени. У изменённых строк черта на полях.",
   "Every change to a story is listed with its time. The old wording stays in the file.": "Каждая правка события указана с отметкой времени. Прежний текст остаётся в досье.",
   "Every email has a link to stop it. You can also change this here at any time.": "В каждом письме есть ссылка, чтобы отписаться. Изменить это можно и здесь в любое время.",
   "Every event with a place was added.": "Все события с местом добавлены.",
@@ -573,7 +573,7 @@ WWPL10N.add("ru", {
   "Following": "Подписки",
   "For": "Для",
   "for 7 days": "на 7 дней",
-  "For a team, the Business plan adds industry impact, team alerts, Slack and Teams, CSV export and an API, from": "Для команд тариф Business добавляет влияние на отрасли, командные оповещения, Slack и Teams, выгрузку CSV и API, от",
+  "For a team, the Business plan adds industry impact, team alerts, Slack and Teams, CSV export and an API, from": "Для команд тариф Business добавляет оценку влияния на отрасли, командные оповещения, Slack и Teams, выгрузку CSV и API, от",
   "For everyone, no card needed": "Для всех, без карты",
   "For example: 40 staff travelling in East Africa, alerts to our security channel": "Например: 40 сотрудников в поездках по Восточной Африке, оповещения в наш канал безопасности",
   "for life": "навсегда",
@@ -613,7 +613,7 @@ WWPL10N.add("ru", {
   "getting worse": "ухудшается",
   "Globe card": "Карточка с глобусом",
   "Globe shows today": "Глобус: сегодня",
-  "Go back 30 days and share a moment": "Смотреть 30 дней назад и делиться моментом",
+  "Go back 30 days and share a moment": "Отматывать 30 дней и делиться моментом",
   "Go now": "Перейти",
   "Google Analytics counts visits. We never sell your data": "Google Analytics считает посещения. Мы не продаём ваши данные",
   "Google Play": "Google Play",
@@ -669,7 +669,7 @@ WWPL10N.add("ru", {
   "If an account uses": "Если есть аккаунт с адресом",
   "If it was merged": "Если его объединили",
   "If the English and Korean versions differ, the Korean version applies.": "Если английская и корейская версии расходятся, действует корейская.",
-  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Если вы живёте в ЕС, Великобритании или Швейцарии: перед оплатой мы попросим начать тариф сразу, и право на отказ в течение 14 дней закончится. Продление можно отключить в любой момент.",
+  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Если вы живёте в ЕС, Великобритании или Швейцарии: перед оплатой мы попросим включить тариф сразу, и право на отказ в течение 14 дней закончится. Продление можно отключить в любой момент.",
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Снимки: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "Import": "Импортировать",
   "Import trips from 3 calendars": "Поездки из 3 календарей",
@@ -721,7 +721,7 @@ WWPL10N.add("ru", {
   "It may have moved when we redesigned, or the link was cut short.": "Возможно, она переехала при обновлении дизайна или ссылка обрезана.",
   "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "Он печатает последние 7 дней на этой ленте: главные сюжеты, сколько пришло сообщений и сводку из еженедельного письма, а также PDF, который можно сохранить.",
   "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "Его объединили с другим событием или убрали после проверки. Ссылки из оповещений и писем ведут сюда.",
-  "Its outlets and corrections moved with it. Search the country to find the newer story.": "СМИ и исправления перенесены вместе с ним. Найдите новое событие через страну.",
+  "Its outlets and corrections moved with it. Search the country to find the newer story.": "СМИ и исправления перенесены вместе с ним. Ищите новое событие по стране.",
   "Jan": "янв.",
   "JAN": "ЯНВ",
   "January": "января",
@@ -1163,7 +1163,7 @@ WWPL10N.add("ru", {
   "Pro": "Pro",
   "Pro checks each story against satellite fire detection near the place.": "Pro сверяет каждое событие со спутниковыми данными о пожарах рядом с местом.",
   "Pro follows 10 places. Unfollow one first.": "В Pro можно подписаться на 10 мест. Сначала отпишитесь от одного.",
-  "Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.": "Pro на 30 дней с дня оплаты. Не продлевается, отменять нечего.",
+  "Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.": "Pro на 30 дней со дня оплаты. Не продлевается, отменять нечего.",
   "Pro for life: one payment of": "Pro навсегда: один платёж",
   "Pro is on": "Pro включён",
   "Pro is on for 7 days. No card needed.": "Pro включён на 7 дней. Карта не нужна.",
@@ -1353,7 +1353,7 @@ WWPL10N.add("ru", {
   "Show password": "Показать пароль",
   "Show the globe anyway": "Всё равно показать глобус",
   "Showing the list view.": "Показан список.",
-  "Shown as an area about 110 km across, after a delay, because it involves troops. Image: NASA Blue Marble.": "Затрагивает войска, поэтому показано с задержкой как область около 110 км. Снимок: NASA Blue Marble.",
+  "Shown as an area about 110 km across, after a delay, because it involves troops. Image: NASA Blue Marble.": "Касается войск, поэтому показано с задержкой в виде области шириной около 110 км. Снимок: NASA Blue Marble.",
   "Shown at city level.": "Показано с точностью до города.",
   "Shown for the whole country. Image: NASA Blue Marble.": "Показана вся страна. Снимок: NASA Blue Marble.",
   "Shown only once UCDP confirms": "Показывается только после подтверждения UCDP",
@@ -1398,7 +1398,7 @@ WWPL10N.add("ru", {
   "Start": "Начало",
   "Start 7 free days": "Начать 7 бесплатных дней",
   "Start 7-day free trial": "Начать 7 бесплатных дней",
-  "Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.": "Начать тариф сразу после подтверждения. Я понимаю, что после начала теряю право на отказ в течение 14 дней. Продление можно отключить в любой момент.",
+  "Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.": "Включить тариф сразу после подтверждения. Я понимаю, что после включения теряю право на отказ в течение 14 дней. Продление можно отключить в любой момент.",
   "Start with countries. You can add a city with a radius later. At most 5 alerts a day.": "Начните со стран. Город с радиусом можно добавить позже. Не больше 5 оповещений в день.",
   "Starting your 7 days": "Запускаем ваши 7 дней",
   "Step": "Шаг",
@@ -1419,7 +1419,7 @@ WWPL10N.add("ru", {
   "Stories grouped": "Группы событий",
   "stories on file": "в досье",
   "Stories placed by the hour of their latest report": "События расставлены по часу последнего сообщения",
-  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "События с СМИ, пометками и временем. Места стран. Исправления. Правила те же, что в приложении: без баллов, только заголовки и ссылки.",
+  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "События со СМИ, пометками и временем. Места стран. Исправления. Правила те же, что в приложении: без баллов, только заголовки и ссылки.",
   "Stories, alerts and the globe come back when you reconnect. Nothing you did is lost.": "События, оповещения и глобус вернутся после подключения. Ничего из сделанного не пропадёт.",
   "Stories, newest first": "События, сначала новые",
   "Storm": "Шторм",
@@ -1485,7 +1485,7 @@ WWPL10N.add("ru", {
   "The 3D globe, today": "3D-глобус, сегодня",
   "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "ВВС сообщили, что бомбардировщики выпустили крылатые ракеты над Саратовской областью. Этот же удар есть в сегодняшних событиях.",
   "the alert limit": "лимит оповещений",
-  "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "API нужен командам и организациям, которым события, пометки и исправления нужны в своих инструментах. Входит в Business: 3 ключа и 2000 запросов в день на команду.",
+  "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "API для команд и организаций, которым нужны события, пометки и исправления в своих инструментах. Входит в Business: 3 ключа и 2000 запросов в день на команду.",
   "the App Store": "App Store",
   "The board": "Доска",
   "The brief": "Сводка",
@@ -1565,8 +1565,8 @@ WWPL10N.add("ru", {
   "This week’s PDF isn’t ready yet. Try again later.": "PDF за эту неделю ещё не готов. Попробуйте позже.",
   "Thu": "чт",
   "Thursday": "четверг",
-  "Tick the box to continue.": "Отметьте поле, чтобы продолжить.",
-  "Tick the box to continue. This is required in the EU, UK and Switzerland.": "Отметьте поле, чтобы продолжить. Это обязательно в ЕС, Великобритании и Швейцарии.",
+  "Tick the box to continue.": "Отметьте пункт, чтобы продолжить.",
+  "Tick the box to continue. This is required in the EU, UK and Switzerland.": "Отметьте пункт, чтобы продолжить. Это обязательно в ЕС, Великобритании и Швейцарии.",
   "Time machine": "Машина времени",
   "Times in UTC, and": "Время UTC, и ещё",
   "Times, UTC": "Время, UTC",
@@ -1713,7 +1713,7 @@ WWPL10N.add("ru", {
   "We send a written quote. No payment is taken here.": "Мы пришлём письменное предложение. Здесь оплата не списывается.",
   "We send a written quote. No payment is taken on this page.": "Мы пришлём письменное предложение. На этой странице оплаты нет.",
   "We sent a link to": "Мы отправили ссылку на",
-  "We sent a link. The brief starts once you open it.": "Ссылка отправлена. Сводка начнётся, когда вы её откроете.",
+  "We sent a link. The brief starts once you open it.": "Ссылка отправлена. Откройте её, и сводки начнут приходить.",
   "We show headlines and link to the outlet. Full articles stay with their publishers.": "Мы показываем заголовки и ссылку на издание. Полные статьи остаются у издателей.",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "Мы показываем заголовок и ссылку на СМИ. Полные статьи остаются у издателей.",
   "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Мы используем аналитические файлы cookie (Google Analytics), чтобы видеть, какие экраны открывают. Пока вы не согласитесь, они выключены. Без рекламы, и мы ничего не продаём.",
@@ -1807,7 +1807,7 @@ WWPL10N.add("ru", {
   "WWP pages": "WWP: страницы",
   "WWP plans": "WWP: тарифы",
   "WWP plans / receipt": "WWP: тарифы / чек",
-  "WWP shared moment": "WWP: момент из ссылки",
+  "WWP shared moment": "WWP: момент по ссылке",
   "WWP trip card": "WWP: карточка поездки",
   "WWP uplink / Weekly report": "Канал WWP / Еженедельный отчёт",
   "WWP weekly brief": "WWP: еженедельная сводка",
@@ -3338,7 +3338,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^No corrections for (.+)\\.$",
-   "Исправлений по $1 нет."
+   "Исправлений нет: $1."
   ],
   [
    "^All (\\d+) places in use$",
@@ -3366,7 +3366,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
-   "$t1. $t2 Продлевается автоматически, пока вы не отмените. Отменить можно в любой момент в разделе $t3; Pro остаётся до конца оплаченного срока."
+   "$t1. $t2 Продлевается автоматически, пока вы не отмените. Отменить можно в любой момент через $t3; Pro остаётся до конца оплаченного срока."
   ],
   [
    "^Travel pass until$",
@@ -3382,7 +3382,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
-   "Отменить можно в любой момент в разделе $t1."
+   "Отменить можно в любой момент через $t1."
   ],
   [
    "^Last 7 days, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) to (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
@@ -3402,7 +3402,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^: ([^:]+)\\.$",
-   ": $1."
+   ": $t1."
   ],
   [
    "^Week (\\d{1,2})$",

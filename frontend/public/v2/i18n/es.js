@@ -19,7 +19,7 @@ WWPL10N.add("es", {
   ", open": ", abrir",
   ", plus Telegram channels,": ", además de canales de Telegram,",
   ", provisional": ", provisional",
-  ", UCDP's low and high estimates": ", estimación baja y alta de UCDP",
+  ", UCDP's low and high estimates": ", estimaciones baja y alta de UCDP",
   ". A is the highest. Political lean comes once we have lean ratings.": "|. A es la más alta. La orientación política llegará cuando tengamos esas valoraciones.",
   ". A key is shown once, when it is made.": "|. Cada clave se muestra una sola vez, al crearla.",
   ". For information only, not for safety decisions.": ". Solo informativo, no para decisiones de seguridad.",
@@ -153,7 +153,7 @@ WWPL10N.add("es", {
   "Alerts, history and email": "Alertas, historial y correo",
   "Alerts, none unread": "Alertas, ninguna sin leer",
   "All": "Todo",
-  "All 50 places are in use. Unfollow one first.": "Los 50 lugares están en uso. Deja de seguir uno primero.",
+  "All 50 places are in use. Unfollow one first.": "Los 50 lugares están en uso. Primero deja de seguir uno.",
   "Allowed under the Business license": "Permitido con la licencia Business",
   "Already have an account?": "¿Ya tienes una cuenta?",
   "Already paying?": "¿Ya pagas?",
@@ -962,7 +962,7 @@ WWPL10N.add("es", {
   "No renewals": "Sin renovaciones",
   "No renewals.": "Sin renovaciones.",
   "No stories": "Sin noticias",
-  "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own.": "No hay noticias en las últimas 48 horas. Un periodo tranquilo se ve como lista vacía, no baja el puesto por sí solo.",
+  "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own.": "No hay noticias en las últimas 48 horas. Un periodo tranquilo se ve como una lista vacía y por sí solo no baja el puesto.",
   "No stories in the last 7 days.": "No hay noticias en los últimos 7 días.",
   "No stories in the last 7 days. A quiet week shows as an empty list, not as a lower rank on its own.": "No hay noticias en los últimos 7 días. Una semana tranquila se ve como una lista vacía; por sí sola no baja el puesto.",
   "No stories this week": "Sin noticias esta semana",
@@ -1051,7 +1051,7 @@ WWPL10N.add("es", {
   "Open the first report": "Abrir el primer informe",
   "Open the list view": "Abrir la vista de lista",
   "Open the page": "Abrir la página",
-  "Open your account": "Abrir tu cuenta",
+  "Open your account": "Ir a tu cuenta",
   "Opening checkout": "Abriendo el pago",
   "Opening Google Play": "Abriendo Google Play",
   "Opening the App Store": "Abriendo App Store",
@@ -1269,7 +1269,7 @@ WWPL10N.add("es", {
   "SANCTIONS": "SANCIONES",
   "Saratov region, Russia": "Región de Sarátov, Rusia",
   "Sat": "sáb",
-  "Satellite fire, within 100 km and 24 h (NASA FIRMS)": "Incendios por satélite, a 100 km y en 24 h (NASA FIRMS)",
+  "Satellite fire, within 100 km and 24 h (NASA FIRMS)": "Incendios por satélite, hasta 100 km y 24 h (NASA FIRMS)",
   "Satellite view": "Vista satélite",
   "Saturday": "sábado",
   "Save": "Guardar",
@@ -1376,7 +1376,7 @@ WWPL10N.add("es", {
   "Small": "Pequeño",
   "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Las marcas sólidas son registros revisados de UCDP; las discontinuas se estiman a partir de noticias. Las ubicaciones se difuminan a unos 55 km. Las muertes solo aparecen a partir de registros de UCDP.",
   "Something else": "Otra cosa",
-  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Algo falló de nuestro lado al dibujarla. Tu cuenta y tus alertas no se ven afectadas.",
+  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Algo falló por nuestra parte al mostrarla. Tu cuenta y tus alertas no se ven afectadas.",
   "Something went wrong on our side. Try again in a minute.": "Algo falló por nuestra parte. Inténtalo de nuevo en un minuto.",
   "Something wrong?": "¿Hay un error?",
   "Sound": "Sonido",
@@ -1471,7 +1471,7 @@ WWPL10N.add("es", {
   "Thanks. I will wait for a third outlet.": "Gracias. Esperaré a un tercer medio.",
   "Thanks. You can continue.": "Gracias. Puedes continuar.",
   "That address is already on your list.": "Esa dirección ya está en tu lista.",
-  "That address is subscribed. To change countries, use the link at the bottom of any brief.": "Esa dirección ya está suscrita. Para cambiar países, usa el enlace al pie de cualquier resumen.",
+  "That address is subscribed. To change countries, use the link at the bottom of any brief.": "Esa dirección ya está suscrita. Para cambiar los países, usa el enlace al pie de cualquier resumen.",
   "That code has expired": "Ese código ha caducado",
   "That email already has an account. Log in instead.": "Ese correo ya tiene una cuenta. Inicia sesión.",
   "That email and password do not match. Check both, or reset your password.": "El correo y la contraseña no coinciden. Revisa ambos o restablece tu contraseña.",
@@ -3378,7 +3378,7 @@ WWPL10N.add("es", {
   ],
   [
    "^(Free|Pro|Pro trial|Travel pass|Business|Staff) follows up to (\\d+) places, each a country or a city with a radius\\. You follow (.+)\\.$",
-   "$t1 sigue hasta $2 lugares, cada uno un país o una ciudad con radio. Sigues: $t3."
+   "$t1: hasta $2 lugares, cada uno un país o una ciudad con radio. Sigues: $t3."
   ],
   [
    "^Weekly brief for (.+)$",
@@ -3434,7 +3434,7 @@ WWPL10N.add("es", {
   ],
   [
    "^: ([^:]+)\\.$",
-   ": $1."
+   ": $t1."
   ],
   [
    "^Week (\\d{1,2})$",
@@ -3446,15 +3446,15 @@ WWPL10N.add("es", {
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe\\.$",
-   "Había $1 noticias en el globo."
+   "Noticias en el globo: $1."
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe, from the (\\d+) days before\\. Labels and outlet counts are as they were at that time\\.$",
-   "Había $1 noticias en el globo, de los $2 días anteriores. Las etiquetas y el número de medios son los de ese momento."
+   "Noticias en el globo: $1, de los $2 días anteriores. Las etiquetas y el número de medios son los de ese momento."
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe\\. Labels and outlet counts are as they were at that time\\.$",
-   "Había $1 noticias en el globo. Las etiquetas y el número de medios son los de ese momento."
+   "Noticias en el globo: $1. Las etiquetas y el número de medios son los de ese momento."
   ],
   [
    "^The (\\d+) km around ([^,]+), (.+)\\.$",
@@ -3474,7 +3474,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Showing the (\\d+) most serious of (\\d+)\\.$",
-   "Mostramos las $1 más graves de $2."
+   "Mostramos los $1 más graves de $2."
   ],
   [
    "^No verified changes within (\\d+) km in the last 7 days\\.$",

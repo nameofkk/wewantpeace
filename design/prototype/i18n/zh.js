@@ -20,14 +20,14 @@ WWPL10N.add("zh", {
   ", plus Telegram channels,": "，以及 Telegram 频道、|",
   ", provisional": "，暂定",
   ", UCDP's low and high estimates": "|人，UCDP 估计的最低至最高值",
-  ". A is the highest. Political lean comes once we have lean ratings.": "|。A 为最高。政治倾向等有了倾向评级后再显示。",
+  ". A is the highest. Political lean comes once we have lean ratings.": "|。A 为最高。有了倾向评级后再显示政治倾向。",
   ". A key is shown once, when it is made.": "|。密钥只在创建时显示一次。",
   ". For information only, not for safety decisions.": "。仅供参考，不可用于安全决策。",
   ". iPhone app planned.": "。iPhone 应用正在筹备。",
   ". No renewal and nothing more to pay.": "|。不续费，也无需再付费。",
   ". Pro": "。Pro",
   ". Quote it if you write to us.": "|。联系我们时请提供此编号。",
-  ". The brief starts once you open it. The link works for 7 days.": "|。打开链接后简报即开始。链接 7 天内有效。",
+  ". The brief starts once you open it. The link works for 7 days.": "|。打开链接即完成订阅。链接 7 天内有效。",
   ". The globe also shows": "|。地球仪上还显示",
   ". Then you go back to Free unless you choose a plan. Nothing is charged.": "|。之后若不选择方案，会回到免费版。不会扣费。",
   ". You can also write to": "。你也可以直接写信到",
@@ -125,7 +125,7 @@ WWPL10N.add("zh", {
   "Address": "地址",
   "Address copied": "地址已复制",
   "Africa": "非洲",
-  "After": "之后",
+  "After": "改为",
   "ago": "|前",
   "Agree to all": "全部同意",
   "Agreements": "协议",
@@ -216,8 +216,8 @@ WWPL10N.add("zh", {
   "Bahasa Indonesia": "Bahasa Indonesia",
   "Basic": "Basic",
   "Basis": "依据",
-  "Before": "之前",
-  "Before (Basic)": "之前（Basic）",
+  "Before": "原为",
+  "Before (Basic)": "旧版（Basic）",
   "Before a third outlet confirms, so they can be wrong": "在第三家媒体确认之前发送，所以可能有误",
   "Before a third outlet confirms, so they can be wrong. Lift the cover to switch on": "在第三家媒体确认之前发送，所以可能有误。掀开保护盖才能开启",
   "Before you pay": "付款前须知",
@@ -345,7 +345,7 @@ WWPL10N.add("zh", {
   "Cookies": "Cookie",
   "Cookies accepted": "已接受 Cookie",
   "Cookies rejected": "已拒绝 Cookie",
-  "Cookies.": "Cookie。",
+  "Cookies.": "Cookie：",
   "Copernicus Emergency Management Service (© European Union, 2012-2026)": "Copernicus Emergency Management Service (© European Union, 2012-2026)",
   "Copy": "复制",
   "Copy link": "复制链接",
@@ -357,7 +357,7 @@ WWPL10N.add("zh", {
   "Corrections": "更正记录",
   "corrections": "|条更正",
   "Could not save that change.": "无法保存此更改。",
-  "Couldn't load the latest version. Showing what we had at": "无法加载最新版本。以下是此时间的内容：",
+  "Couldn't load the latest version. Showing what we had at": "无法加载最新版本。当前显示的内容截至",
   "Couldn't load the weekly report": "无法加载每周报告",
   "Couldn't load this link": "无法加载此链接",
   "Couldn't send. Nothing was lost; try again, or write to": "发送失败。内容没有丢失；请重试，或写信到",
@@ -669,7 +669,7 @@ WWPL10N.add("zh", {
   "If an account uses": "如果有账号使用|",
   "If it was merged": "如果已合并",
   "If the English and Korean versions differ, the Korean version applies.": "英文版与韩文版不一致时，以韩文版为准。",
-  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "如果你住在欧盟、英国或瑞士：付款前我们会请你同意立即开始方案，这会结束 14 天撤回权。你仍可随时关闭续费。",
+  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "如果你住在欧盟、英国或瑞士：付款前我们会请你同意立即开始方案，开始后即失去 14 天撤回权。你仍可随时关闭续费。",
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "影像：NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "Import": "导入",
   "Import trips from 3 calendars": "从 3 个日历导入行程",
@@ -720,8 +720,8 @@ WWPL10N.add("zh", {
   "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "链接可能已过期或不完整。请使用最近一封邮件里的链接，或在账号中关闭每周邮件。",
   "It may have moved when we redesigned, or the link was cut short.": "可能在改版时移动了位置，或链接不完整。",
   "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "它会把最近 7 天打印在这张纸条上：要闻、收到的报道数量和每周邮件的摘要，并附可保存的 PDF。",
-  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "它已并入另一条消息，或经审核后删除。提醒和邮件中的链接到此为止。",
-  "Its outlets and corrections moved with it. Search the country to find the newer story.": "它的媒体和更正记录也一起转移了。请在该国家下查找较新的消息。",
+  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "已并入另一条消息，或经审核后删除。提醒和邮件中的链接会转到此页。",
+  "Its outlets and corrections moved with it. Search the country to find the newer story.": "媒体和更正记录也已随之转移。请在该国家下查找较新的消息。",
   "Jan": "1月",
   "JAN": "1月",
   "January": "1月",
@@ -958,11 +958,11 @@ WWPL10N.add("zh", {
   "No past emails yet. The first goes out on Monday.": "还没有往期邮件。第一期将于周一发出。",
   "No place": "不写地点",
   "No place yet": "还没有地点",
-  "No purchases found for this account": "此账号没有找到购买记录",
+  "No purchases found for this account": "未找到此账号的购买记录",
   "No renewals": "不续费",
   "No renewals.": "不续费。",
   "No stories": "没有消息",
-  "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own.": "过去 48 小时没有消息。平静期只显示为空列表，不会单独因此降低排名。",
+  "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own.": "过去 48 小时没有消息。平静期只显示为空列表，本身不会拉低排名。",
   "No stories in the last 7 days.": "近 7 天没有消息。",
   "No stories in the last 7 days. A quiet week shows as an empty list, not as a lower rank on its own.": "近 7 天没有消息。平静的一周只会显示为空列表，不会因此单独降低排名。",
   "No stories this week": "本周没有消息",
@@ -1000,7 +1000,7 @@ WWPL10N.add("zh", {
   "NOV": "11月",
   "November": "11月",
   "now": "现在",
-  "Now (Rev A)": "现在（Rev A）",
+  "Now (Rev A)": "现行（Rev A）",
   "Now you can": "现在你可以",
   "number and issuing office": "编号及发证机关",
   "number and office": "编号和受理机关",
@@ -1056,7 +1056,7 @@ WWPL10N.add("zh", {
   "Opening Google Play": "正在打开 Google Play",
   "Opening the App Store": "正在打开 App Store",
   "Opening the payment page": "正在打开付款页面",
-  "Opening this page doesn't stop anything. Some mail apps open links on their own, so we wait for your press.": "仅打开此页面不会停止任何内容。有些邮件应用会自动打开链接，所以我们会等你点按钮。",
+  "Opening this page doesn't stop anything. Some mail apps open links on their own, so we wait for your press.": "仅打开此页面不会退订。有些邮件应用会自动打开链接，所以我们会等你点按钮。",
   "Optional": "选填",
   "Optional, shown above the stories": "选填，显示在报道上方",
   "Optional. Not agreed": "可选。未同意",
@@ -1112,7 +1112,7 @@ WWPL10N.add("zh", {
   "PDF not ready": "PDF 尚未就绪",
   "PDF to keep or share at work": "可保存或在工作中分享的 PDF",
   "people. The final price depends on team size and features.": "|人。最终价格取决于团队规模和功能。",
-  "Period": "期间",
+  "Period": "时间",
   "Phone": "电话",
   "Phone widgets": "手机小组件",
   "Photos": "照片",
@@ -1161,12 +1161,12 @@ WWPL10N.add("zh", {
   "Privacy Policy": "隐私政策",
   "Privacy policy": "隐私政策",
   "Pro": "Pro",
-  "Pro checks each story against satellite fire detection near the place.": "Pro 会把每条消息与当地附近的卫星火点探测比对。",
+  "Pro checks each story against satellite fire detection near the place.": "Pro 会把每条消息与事发地附近的卫星火点探测比对。",
   "Pro follows 10 places. Unfollow one first.": "Pro 最多关注 10 个地点。请先取消关注一个。",
   "Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.": "自付款当天起 30 天 Pro。不会续费，也无需取消。",
   "Pro for life: one payment of": "Pro 终身版：一次性支付",
   "Pro is on": "Pro 已开启",
-  "Pro is on for 7 days. No card needed.": "Pro 已开启 7 天，无需银行卡。",
+  "Pro is on for 7 days. No card needed.": "7 天 Pro 已开启，无需银行卡。",
   "Pro is on for 7 days. No card needed; after that you go back to Free.": "Pro 已开启，可用 7 天。无需银行卡；之后回到免费版。",
   "Pro plan": "Pro 方案",
   "Pro trial": "Pro 试用",
@@ -1233,7 +1233,7 @@ WWPL10N.add("zh", {
   "Removes your sign-in, places and alerts for good": "永久删除你的登录信息、地点和提醒",
   "Renews": "续订",
   "Replay the opening": "重看开场",
-  "Replay this moment": "重放这一刻",
+  "Replay this moment": "回放这一刻",
   "Replay this range": "回放此时间段",
   "Replaying": "正在回放",
   "Replaying,": "正在回放，",
@@ -1241,7 +1241,7 @@ WWPL10N.add("zh", {
   "Report one from any story. Every correction is printed here, with its time.": "可在任何一条消息中报告错误。每次更正都会连同时间刊登在这里。",
   "Report sent. A person reviews it.": "报告已发送，会由人工审核。",
   "Reports in the last 24 h": "最近 24 小时的报道",
-  "Reports read": "已读报道",
+  "Reports read": "读取报道",
   "Representative": "代表人",
   "Request Account & Data Deletion": "申请删除账号和数据",
   "Required": "必填",
@@ -1485,13 +1485,13 @@ WWPL10N.add("zh", {
   "The 3D globe, today": "今天的 3D 地球仪",
   "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "空军称，轰炸机在萨拉托夫州上空发射了巡航导弹。同一次袭击也在今天的消息中。",
   "the alert limit": "提醒上限",
-  "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "API 面向需要在自有工具中使用消息、标记和更正记录的团队与机构。它包含在 Business 方案中：每个团队 3 个密钥，每天 2,000 次调用。",
+  "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "API 面向需要在自有工具中使用消息、标记和更正记录的团队与机构。随 Business 方案提供：每个团队 3 个密钥，每天 2,000 次调用。",
   "the App Store": "App Store",
   "The board": "公告板",
   "The brief": "简报",
   "The brief is stopped": "简报已停止",
   "The Business plan is for companies that look after staff or operations abroad. Everything listed here works today.": "Business 方案面向在海外有员工或业务的公司。这里列出的功能现在都能用。",
-  "The Business plan shows which industries this could touch, with sources.": "Business 方案会附来源说明这可能影响哪些行业。",
+  "The Business plan shows which industries this could touch, with sources.": "Business 方案会说明这可能影响哪些行业，并附来源。",
   "The console": "控制台",
   "The daily email edition": "每日邮件版",
   "The email address you signed up with": "注册时使用的邮箱",
@@ -1706,14 +1706,14 @@ WWPL10N.add("zh", {
   "We emailed this receipt.": "我们已把这张收据发到你的邮箱。",
   "We keep your email, countries, language and when you agreed.": "我们会保存你的邮箱、国家、语言和同意时间。",
   "We opened an email to": "我们已打开一封写给",
-  "We rank a country once enough verified stories come in. Stories below still count toward it.": "已确认消息足够多时才给国家排名。下面的消息仍会计入。",
+  "We rank a country once enough verified stories come in. Stories below still count toward it.": "已确认消息足够多时才给国家排名。下面的消息仍计入排名。",
   "We read the place of each event, find the city and add it as a trip with the event's dates. Events we cannot place are listed so you can add them yourself.": "我们读取每个日程的地点，找到对应城市，并按日程日期添加为行程。无法定位的日程会列出来，方便你自己添加。",
   "We reply by email to": "我们会用邮件回复到",
   "We sell no ads or placement on the globe, and we offer no betting on conflicts.": "我们不在地球仪上出售广告或展示位，也不提供任何关于冲突的博彩。",
   "We send a written quote. No payment is taken here.": "我们会发送书面报价。这里不收取任何费用。",
   "We send a written quote. No payment is taken on this page.": "我们会发送书面报价。本页面不收取任何费用。",
   "We sent a link to": "我们已把链接发送到",
-  "We sent a link. The brief starts once you open it.": "链接已发送。打开后简报即开始。",
+  "We sent a link. The brief starts once you open it.": "链接已发送。打开后即完成订阅。",
   "We show headlines and link to the outlet. Full articles stay with their publishers.": "我们只显示标题并链接到媒体。全文保留在发布方网站。",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "我们只显示标题并链接到媒体，全文保留在各发布方。",
   "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "我们使用分析型 Cookie（Google Analytics）来了解大家打开了哪些页面。除非你同意，否则它们保持关闭。没有广告，也不出售任何信息。",
@@ -1821,7 +1821,7 @@ WWPL10N.add("zh", {
   "Yemen": "也门",
   "You": "你",
   "You already get this brief": "你已在接收这份简报",
-  "You already have Pro.": "你已经是 Pro。",
+  "You already have Pro.": "你已开通 Pro。",
   "You are on Free. There is nothing to cancel, and Free never runs out.": "你正在使用免费版。没有需要取消的内容，免费版永不过期。",
   "You came here from 90 days of history.": "你是从 90 天历史记录过来的。",
   "You came here from the place limit.": "你是从地点上限过来的。",
@@ -3302,7 +3302,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^([A-Z][^.!?]{0,40}) now$",
-   "$1 现况"
+   "$1 现状"
   ],
   [
    "^(.+) country file$",
@@ -3342,7 +3342,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(Free|Pro|Pro trial|Travel pass|Business|Staff) follows up to (\\d+) places, each a country or a city with a radius\\. You follow (.+)\\.$",
-   "$t1最多关注 $2 个地点，每个可以是一个国家，或一座带半径的城市。你正在关注：$t3。"
+   "$t1最多关注 $2 个地点，每个地点可以是国家或带半径的城市。你正在关注：$t3。"
   ],
   [
    "^Weekly brief for (.+)$",
@@ -3362,7 +3362,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
-   "|$t1。$t2自动续费，直到你取消。可随时在$t3中取消，已付费的期间结束前仍可使用 Pro。"
+   "|$t1。$t2取消前会自动续费。可随时在$t3中取消，已付费周期结束前仍可使用 Pro。"
   ],
   [
    "^Travel pass until$",
@@ -3398,7 +3398,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^: ([^:]+)\\.$",
-   "：$1。"
+   "：$t1。"
   ],
   [
    "^Week (\\d{1,2})$",
@@ -3414,11 +3414,11 @@ WWPL10N.add("zh", {
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe, from the (\\d+) days before\\. Labels and outlet counts are as they were at that time\\.$",
-   "地球仪上有此前 $2 天的 $1 条消息。标记和媒体数保持当时的样子。"
+   "地球仪上有此前 $2 天的 $1 条消息。标记和媒体数均为当时状态。"
   ],
   [
    "^(\\d+) (?:story was|stories were) on the globe\\. Labels and outlet counts are as they were at that time\\.$",
-   "地球仪上有 $1 条消息。标记和媒体数保持当时的样子。"
+   "地球仪上有 $1 条消息。标记和媒体数均为当时状态。"
   ],
   [
    "^The (\\d+) km around ([^,]+), (.+)\\.$",
@@ -3434,7 +3434,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Level ([1-4]) of 4:$",
-   "4 级中的第 $1 级："
+   "$1 级（共 4 级）："
   ],
   [
    "^Showing the (\\d+) most serious of (\\d+)\\.$",
@@ -3442,7 +3442,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^No verified changes within (\\d+) km in the last 7 days\\.$",
-   "过去 7 天内 $1 公里范围内没有已确认的变化。"
+   "过去 7 天，$1 公里范围内没有已确认的变化。"
   ],
   [
    "^No verified changes in (.+) in the last 7 days\\.$",
