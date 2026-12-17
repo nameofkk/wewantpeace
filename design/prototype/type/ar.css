@@ -1,0 +1,269 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ar) body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:normal}
+:root:lang(ar):root{--head:"Newsreader","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;--ui:"Inter","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,sans-serif;--num:"JetBrains Mono","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,ui-monospace,monospace}
+:root:lang(ar) body{font-family:var(--ui);line-height:1.5}
+:root:lang(ar) .num{font-family:var(--num)}
+:root:lang(ar) .ago{font-family:var(--ui)}
+:root:lang(ar) .btn{line-height:1}
+:root:lang(ar) #skel.fail{line-height:1.35}
+:root:lang(ar) #intro .iq{font-family:var(--head);line-height:1.3}
+:root:lang(ar) #intro figcaption{font-family:var(--ui);line-height:1.5}
+:root:lang(ar) #intro figcaption b{font-family:var(--ui);line-height:1.35}
+:root:lang(ar) #intro .iru{font-family:"PT Serif","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;line-height:1.5}
+:root:lang(ar) #inSkip{font-family:var(--ui);line-height:1}
+:root:lang(ar) #inSkip kbd{font-family:var(--mono,monospace);line-height:1}
+:root:lang(ar) .brand{font-family:var(--head);line-height:normal}
+:root:lang(ar) .clock{font-family:var(--num);line-height:normal}
+:root:lang(ar) .acc .av{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .top .pbi .sg{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
+:root:lang(ar) .top .pbi .ct{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
+:root:lang(ar) .top .cw .cw1{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1.25}
+:root:lang(ar) .top .cw .cw2{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.35}
+:root:lang(ar) .top .cw .cw3{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.3}
+:root:lang(ar) .top .cw .cwq{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
+:root:lang(ar) .top .cw .cwk{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
+:root:lang(ar) .sndpop h3{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .sndpop .sw small{line-height:1.35}
+:root:lang(ar) .sndpop .sn{line-height:1.4}
+:root:lang(ar) .sndpop .x{line-height:1}
+:root:lang(ar) .key{line-height:1}
+:root:lang(ar) .key .hk{font-family:var(--num);line-height:1}
+:root:lang(ar) .st h1{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .st h2{font-family:var(--head);line-height:1.25}
+:root:lang(ar) #lf .efr .ret{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.3}
+:root:lang(ar) #lf .efr .lab{font-family:Oswald,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Arial Narrow',sans-serif;line-height:1.15}
+:root:lang(ar) #lf .efr .lab small{font-family:Oswald,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Arial Narrow',sans-serif;line-height:1.3}
+:root:lang(ar) #lf .efr .to{font-family:Caveat,"Aref Ruqaa",cursive;line-height:1}
+:root:lang(ar) #lf .stp .t1{font-family:Oswald,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,sans-serif;line-height:1.2}
+:root:lang(ar) #lf .stp .vl{font-family:Newsreader,"Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;line-height:1}
+:root:lang(ar) #lf .stp .t2{font-family:Oswald,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,sans-serif;line-height:1.2}
+:root:lang(ar) #lf .lno{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.45}
+:root:lang(ar) #lf .lmt{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.4}
+:root:lang(ar) #lf .ldr{font-family:Caveat,"Aref Ruqaa",cursive;line-height:1.15}
+:root:lang(ar) #lf .lld{font-family:Georgia,"Noto Naskh Arabic","Geeza Pro",'Times New Roman',serif;line-height:1.5}
+:root:lang(ar) #lf .l3h{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.4}
+:root:lang(ar) #lf .l3 li>b{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.75}
+:root:lang(ar) #lf .l3 li>span{font-family:Inter,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,sans-serif;line-height:1.42}
+:root:lang(ar) #lf .l3 li>small{font-family:'Courier Prime',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,'Courier New',monospace;line-height:1.5}
+:root:lang(ar) #lf .lsg i{font-family:Caveat,"Aref Ruqaa",cursive;line-height:1.1}
+:root:lang(ar) #lf .lsg b{font-family:Caveat,"Aref Ruqaa",cursive;line-height:1}
+:root:lang(ar) .st .hlng{line-height:1.6}
+:root:lang(ar) .tour .hl{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .slip{line-height:1.4}
+:root:lang(ar) .slip button{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .newt{font-family:var(--num);line-height:1}
+:root:lang(ar) .caught b{font-family:var(--head);line-height:normal}
+:root:lang(ar) .lap{line-height:1.3}
+:root:lang(ar) .iph{line-height:1.3}
+:root:lang(ar) .lwc.lwg b{font-family:var(--ui);line-height:1.15}
+:root:lang(ar) .lkt{font-family:var(--ui);line-height:1}
+:root:lang(ar) .lwc b{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .lwc small{line-height:1.25}
+:root:lang(ar) .whead h2{font-family:var(--head);line-height:1}
+:root:lang(ar) .pbm{font-family:var(--ui);line-height:1}
+:root:lang(ar) .it h4{font-family:var(--head);line-height:1.22}
+:root:lang(ar) .it p{line-height:1.45}
+:root:lang(ar) .rdo b{font-family:var(--num);line-height:1.05}
+:root:lang(ar) .rdo .lt b{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .tsteps li i{font-family:var(--num);line-height:normal}
+:root:lang(ar) .tmain h3{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .fld input,:root:lang(ar) .code input{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .code input{font-family:var(--num);line-height:normal}
+:root:lang(ar) .fi input{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .tid .av{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .pdrh b{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .pdrh span{font-family:var(--num);line-height:1}
+:root:lang(ar) .pdr dl{line-height:1.3}
+:root:lang(ar) .pdrt>span{line-height:1.35}
+:root:lang(ar) .pdrt b{font-family:var(--num);line-height:1.3}
+:root:lang(ar) .anick input{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .alng select{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .hbiz p{line-height:1.7!important}
+:root:lang(ar) #ckb{line-height:1.45}
+:root:lang(ar) #ckb button{font-family:var(--ui,inherit);line-height:normal}
+:root:lang(ar) #card h3{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .q{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .ovb h2{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .pnm{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .tag{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .roll{font-family:var(--num);line-height:1.15}
+:root:lang(ar) .per{line-height:1.35}
+:root:lang(ar) .pway p{line-height:1.45}
+:root:lang(ar) .bzhd h3{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .bzpr p{line-height:1.45}
+:root:lang(ar) .bzpr b{font-family:var(--num);line-height:1}
+:root:lang(ar) .bzkv{line-height:1.35}
+:root:lang(ar) .bzno li{line-height:1.35}
+:root:lang(ar) .bzf input,:root:lang(ar) .bzf select,:root:lang(ar) .bzf textarea{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .bzf textarea{line-height:1.4}
+:root:lang(ar) .bzok p{line-height:1.45}
+:root:lang(ar) .bzlamp{font-family:var(--num);line-height:1}
+@media (min-width:1200px){:root:lang(ar) .ptab tbody th,:root:lang(ar) .ptab tbody td{line-height:1.3}:root:lang(ar) .ptab .grp::before,:root:lang(ar) .ptab .grp::after{font-family:var(--ui);line-height:1}}
+:root:lang(ar) .mth .sevk .skr>span:last-child{line-height:1.35}
+:root:lang(ar) .inav button{font-family:var(--ui);line-height:1}
+:root:lang(ar) .ialso a{line-height:1.3}
+:root:lang(ar) .ih{font-family:var(--head);line-height:1.16}
+:root:lang(ar) .ifacts>div{line-height:1.35}
+:root:lang(ar) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .ipane>p{line-height:1.5}
+:root:lang(ar) .isrc .n{font-family:var(--num);line-height:normal}
+:root:lang(ar) .ihl time{font-family:var(--num);line-height:normal}
+:root:lang(ar) .term.m#wIssue .ihl q{line-height:1.35}
+:root:lang(ar) .ipg button{font-family:var(--ui);line-height:1}
+:root:lang(ar) .clist li>a{line-height:1.3}
+:root:lang(ar) .paper{--nhead:"Old Standard TT","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;--nbody:"PT Serif","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;--nsans:"Libre Franklin","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,"Franklin Gothic Medium",Arial,sans-serif;font-family:var(--nbody);line-height:1.48}
+:root:lang(ar) .paper .num{font-family:inherit}
+:root:lang(ar) .prh{font-family:var(--nsans);line-height:1}
+:root:lang(ar) .pjmp{font-family:var(--nbody);line-height:1.2}
+:root:lang(ar) .pjmp.end{font-family:var(--nsans);line-height:1.2}
+:root:lang(ar) .nname{font-family:var(--nmast);line-height:1.02}
+:root:lang(ar) .near{font-family:var(--nsans);line-height:1.35}
+:root:lang(ar) .near.l{font-family:var(--nhead);line-height:1.28}
+:root:lang(ar) .near b{font-family:var(--nsans);line-height:1}
+:root:lang(ar) .nfolio{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .nidx{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .nidx .pq{font-family:var(--nsans);line-height:normal}
+:root:lang(ar) .ng>.pnone{font-family:var(--nbody);line-height:1.5}
+:root:lang(ar) .nkick{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .c-lead h2{font-family:var(--nhead);line-height:1.25}
+:root:lang(ar) .ng h3{font-family:var(--nhead);line-height:1.3}
+:root:lang(ar) .ndeck{font-family:var(--nhead);line-height:1.32}
+:root:lang(ar) .nby{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .nph figcaption{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .ncr{font-family:var(--nsans);line-height:1.2}
+:root:lang(ar) .ndl{font-family:var(--nsans);line-height:1}
+:root:lang(ar) .ng .nmeta{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .nwho h5{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .nwho ol{font-family:var(--nsans);line-height:1.35}
+:root:lang(ar) .nwho p{font-family:var(--nsans);line-height:1.35}
+:root:lang(ar) .ncols .njump{font-family:var(--nhead);line-height:1.35}
+:root:lang(ar) .nfirst{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .c-news h4,:root:lang(ar) .nbox h4,:root:lang(ar) .ncorr h4,:root:lang(ar) .nband h4{font-family:var(--nsans);line-height:1.2}
+:root:lang(ar) .wn p{font-family:var(--nbody);line-height:1.42}
+:root:lang(ar) .wn b{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .wnf{font-family:var(--nhead);line-height:1.35}
+:root:lang(ar) .nfx{font-family:var(--nbody);line-height:1.42}
+:root:lang(ar) .nfx time{font-family:var(--nsans);line-height:1.4}
+:root:lang(ar) .ncolo h4{font-family:var(--nsans);line-height:1.2}
+:root:lang(ar) .ncolo h4 a{font-family:var(--nsans);line-height:1.2}
+:root:lang(ar) .ncg p{font-family:var(--nbody);line-height:1.45}
+:root:lang(ar) .ncg b{font-family:var(--nsans)}
+:root:lang(ar) .nwt{font-family:var(--nbody);line-height:1.42}
+:root:lang(ar) .nwt b{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .ntab{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .ntab th{font-family:var(--nsans);line-height:1.3}
+:root:lang(ar) .nfoot{font-family:var(--nsans);line-height:1.45}
+@media(max-width:600px) and (max-height:760px){:root:lang(ar) .nfolio{line-height:1.3}:root:lang(ar) .ndeck{line-height:1.35}}
+:root:lang(ar) #coach h3{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .wall.m .fsel{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .board.hw .tkf>span{font-family:Doto,var(--num);line-height:1}
+:root:lang(ar) .it .vstp{font-family:var(--num);line-height:1}
+:root:lang(ar) .pgl{font-family:var(--num);line-height:1}
+:root:lang(ar) .pgw .pk{font-family:var(--ui);line-height:1}
+:root:lang(ar) .fx{line-height:1.45}
+:root:lang(ar) .board.hw .tkr{font-family:Doto,var(--num);line-height:1}
+:root:lang(ar) .board.hw .tkr>b{font-family:Doto,var(--num);line-height:1}
+:root:lang(ar) .cons.hw .whead h2{font-family:var(--ui);line-height:1}
+:root:lang(ar) .cons.hw .ph b{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .cons.hw .rdo>b{font-family:"Share Tech Mono","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
+:root:lang(ar) .shelf.hw .whead h2{font-family:var(--ui);line-height:1}
+:root:lang(ar) .shelf.hw .plank span{font-family:var(--num);line-height:15px}
+:root:lang(ar) #ovMethod .ovb::before{font-family:var(--num);line-height:1}
+:root:lang(ar) .ibplate h2{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .ibplate span{font-family:var(--num);line-height:1}
+:root:lang(ar) .ibled{font-family:var(--num);line-height:1}
+:root:lang(ar) .ibkey{font-family:var(--ui);line-height:1}
+:root:lang(ar) .ibpgr .num{font-family:var(--num);line-height:1}
+:root:lang(ar) .ibpap{font-family:var(--num);line-height:1.5}
+:root:lang(ar) .ibm .ibhl{line-height:1.35}
+:root:lang(ar) .ibm .ibbd{line-height:1.5}
+:root:lang(ar) .ibact>.ibbtn{line-height:1.25}
+:root:lang(ar) .ibbtn{font-family:var(--num);line-height:1}
+:root:lang(ar) .ibm .ibsp{line-height:1.55}
+:root:lang(ar) .ibempty .ibhl{line-height:1.35}
+:root:lang(ar) .ibnt{line-height:1.4}
+@media (max-width:620px){:root:lang(ar) .ibm .ibsp{line-height:1.5}:root:lang(ar) .ibm .ibbd{line-height:1.45}}
+:root:lang(ar) .fdlbl b{font-family:var(--ui);line-height:1.15}
+:root:lang(ar) .fdlbl span{font-family:var(--num);line-height:1}
+:root:lang(ar) .fdseg button{font-family:var(--ui);line-height:1}
+:root:lang(ar) .fdtop .x{line-height:1}
+:root:lang(ar) .fdrh,:root:lang(ar) .fdft{font-family:var(--num);line-height:1.2}
+:root:lang(ar) .fdtx{font-family:var(--ui);line-height:1.55}
+:root:lang(ar) .fdu h4{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .fdcont{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .fdkk{font-family:var(--num);line-height:1}
+:root:lang(ar) .fdhd h3{font-family:var(--ui);line-height:1.3}
+:root:lang(ar) .fdblank{font-family:var(--num);line-height:18px}
+:root:lang(ar) .fdnote{line-height:1.45}
+:root:lang(ar) .fdbox{line-height:1.45}
+:root:lang(ar) .fdbtn{font-family:var(--ui);line-height:1.2}
+:root:lang(ar) .fdsub{line-height:1.4}
+:root:lang(ar) .fdtab{font-family:var(--ui);line-height:1}
+:root:lang(ar) .fdnav .num{font-family:var(--num);line-height:1}
+@media (max-width:620px){:root:lang(ar) .fdtx{line-height:1.5}}
+:root:lang(ar) .wgh h2{font-family:var(--head);line-height:1.25}
+:root:lang(ar) .wgsim{font-family:var(--num);line-height:1}
+:root:lang(ar) .wgt button{font-family:var(--ui);line-height:1}
+:root:lang(ar) .wgi h3{font-family:var(--head);line-height:1.3}
+:root:lang(ar) .wgi dl{line-height:1.4}
+:root:lang(ar) .wdst figcaption{line-height:1.2}
+:root:lang(ar) .wdsc{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,Inter,system-ui,sans-serif;line-height:1.25}
+:root:lang(ar) .wph{line-height:1.25}
+:root:lang(ar) .wscr{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,Inter,system-ui,sans-serif}
+:root:lang(ar) .wscr .num,:root:lang(ar) .wdst .num{font-family:inherit}
+:root:lang(ar) .wgx b{line-height:1.1}
+:root:lang(ar) .wl{line-height:1.2}
+:root:lang(ar) .wltime{font-family:"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1}
+:root:lang(ar) .wcirc b{line-height:1.15}
+:root:lang(ar) .lpl{line-height:1.12}
+:root:lang(ar) .lhd{line-height:1.28}
+:root:lang(ar) .dxt b{line-height:1.15}
+:root:lang(ar) .dxn{line-height:1}
+:root:lang(ar) .wph.and .wscr{font-family:"Google Sans","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,Roboto,Inter,system-ui,sans-serif}
+:root:lang(ar) .wag b{line-height:1.1}
+:root:lang(ar) .wmsc{font-family:Inter,"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,sans-serif}
+:root:lang(ar) .acc .pp{font-family:var(--ui);line-height:1}
+:root:lang(ar) .fly{font-family:var(--ui);line-height:1}
+:root:lang(ar) .key .bdg{font-family:var(--num);line-height:19px}
+:root:lang(ar) .ti{line-height:1.38}
+:root:lang(ar) .sps{font-family:var(--ui);line-height:1.35}
+:root:lang(ar) .p-wh{font-family:var(--head);line-height:1}
+:root:lang(ar) .p-wc b{font-family:var(--head);line-height:1.15}
+:root:lang(ar) .p-sh1 b{line-height:1.3}
+:root:lang(ar) .p-av{font-family:var(--ui);line-height:1}
+:root:lang(ar) .p-ab b{font-family:var(--ui);line-height:1}
+:root:lang(ar) .p-ic b{font-family:var(--ui);line-height:1}
+:root:lang(ar) .p-in textarea{font-family:var(--ui);line-height:1.38}
+:root:lang(ar) .lpv .lt b{line-height:1.3}
+:root:lang(ar) .lpv .lt span{line-height:1.3}
+:root:lang(ar) .ipv b{font-family:var(--head);line-height:1}
+:root:lang(ar) .p-pw textarea{font-family:var(--ui);line-height:1.42}
+:root:lang(ar) .shc h2{font-family:var(--head);line-height:1.25}
+:root:lang(ar) #shT{font-family:var(--ui);line-height:1.45}
+:root:lang(ar) #shUrl{font-family:var(--num);line-height:normal}
+:root:lang(ar) .shn{line-height:1.5}
+:root:lang(ar) .lnk input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:normal}
+:root:lang(ar) .frs .num small{font-family:var(--ui)}
+:root:lang(ar) .fg input,:root:lang(ar) .fg select,:root:lang(ar) .fg textarea{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .fg textarea{line-height:1.45}
+:root:lang(ar) .byp b{font-family:var(--num);line-height:1.1}
+:root:lang(ar) .cons.short .upsell span{line-height:1.35}
+:root:lang(ar) .tkh{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .tki{font-family:Doto,var(--num);line-height:1}
+:root:lang(ar) .wmeta b{font-family:var(--ui);line-height:normal}
+:root:lang(ar) #hudT .rdl{font-family:var(--num);line-height:1}
+:root:lang(ar) #hudT .rdv{font-family:var(--num);line-height:1}
+:root:lang(ar) #hudT .pbi .pl,:root:lang(ar) #hudT .pbi .ps{font-family:var(--num);line-height:1}
+:root:lang(ar) #hudT .key2{line-height:1}
+:root:lang(ar) #hudT .tier::before{font-family:var(--num);line-height:1}
+:root:lang(ar) .lpb .pl,:root:lang(ar) .lpb .ps{font-family:var(--num);line-height:1}
+:root:lang(ar) .lpb .pro{font-family:var(--num);line-height:1}
+:root:lang(ar) .lyro{line-height:1.45}
+:root:lang(ar) .lyro .lyd{font-family:var(--num);line-height:1}
+:root:lang(ar) #layCred{line-height:1.4}
+:root:lang(ar) #card .lynum{font-family:var(--head);line-height:1}
+@media(max-width:600px){:root:lang(ar) .lyro{line-height:1.4}}
+:root:lang(ar){font-synthesis:weight small-caps}
+:root:lang(ar) .wag b{line-height:1.3}

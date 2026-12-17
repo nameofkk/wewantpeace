@@ -1,0 +1,291 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:normal}
+:root:lang(ja):root{--head:"Newsreader","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;--ui:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;--num:"JetBrains Mono","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,ui-monospace,monospace}
+:root:lang(ja) body{font-family:var(--ui);line-height:1.5}
+:root:lang(ja) .num{font-family:var(--num);letter-spacing:-.01em}
+:root:lang(ja) .ago{font-family:var(--ui);letter-spacing:0}
+:root:lang(ja) .btn{line-height:1}
+:root:lang(ja) #skel.fail{line-height:1.35}
+:root:lang(ja) #intro .iq{font-family:var(--head);line-height:1.3;letter-spacing:-.012em}
+:root:lang(ja) #intro figcaption{font-family:var(--ui);line-height:1.5}
+:root:lang(ja) #intro figcaption b{font-family:var(--ui);line-height:1.35;letter-spacing:.005em}
+:root:lang(ja) #intro .iru{font-family:"PT Serif","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;line-height:1.5}
+:root:lang(ja) #inSkip{font-family:var(--ui);line-height:1}
+:root:lang(ja) #inSkip kbd{font-family:var(--mono,monospace);line-height:1}
+:root:lang(ja) .brand{font-family:var(--head);line-height:normal;letter-spacing:-.01em}
+:root:lang(ja) .clock{font-family:var(--num);line-height:normal}
+:root:lang(ja) .acc .av{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .top .pbi .sg{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .top .pbi .ct{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1;letter-spacing:0}
+:root:lang(ja) .top .cw .cw1{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1.25;letter-spacing:.03em}
+:root:lang(ja) .top .cw .cw2{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.35}
+:root:lang(ja) .top .cw .cw3{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.3}
+:root:lang(ja) .top .cw .cwq{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1}
+:root:lang(ja) .top .cw .cwk{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.035em}
+:root:lang(ja) .sndpop h3{font-family:var(--ui);line-height:1.2;letter-spacing:.055em}
+:root:lang(ja) .sndpop .sw small{line-height:1.35}
+:root:lang(ja) .sndpop .sn{line-height:1.4}
+:root:lang(ja) .sndpop .x{line-height:1}
+:root:lang(ja) .key{line-height:1}
+:root:lang(ja) .key .hk{font-family:var(--num);line-height:1}
+:root:lang(ja) .st h1{font-family:var(--head);line-height:1.2;letter-spacing:-.02em}
+:root:lang(ja) .st h2{font-family:var(--head);line-height:1.2;letter-spacing:-.015em}
+:root:lang(ja) #lf .efr .ret{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.3;letter-spacing:.02em}
+:root:lang(ja) #lf .efr .lab{font-family:Oswald,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Arial Narrow',sans-serif;line-height:1.15;letter-spacing:.05em}
+:root:lang(ja) #lf .efr .lab small{font-family:Oswald,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Arial Narrow',sans-serif;line-height:1.3;letter-spacing:.065em}
+:root:lang(ja) #lf .efr .to{font-family:Caveat,"Klee One",cursive;line-height:1}
+:root:lang(ja) #lf .stp .t1{font-family:Oswald,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.2;letter-spacing:.055em}
+:root:lang(ja) #lf .stp .vl{font-family:Newsreader,"Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;line-height:1}
+:root:lang(ja) #lf .stp .t2{font-family:Oswald,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;line-height:1.2;letter-spacing:.05em}
+:root:lang(ja) #lf .lno{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.45;letter-spacing:.035em}
+:root:lang(ja) #lf .lmt{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.4}
+:root:lang(ja) #lf .ldr{font-family:Caveat,"Klee One",cursive;line-height:1.15}
+:root:lang(ja) #lf .lld{font-family:Georgia,"Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",'Times New Roman',serif;line-height:1.5}
+:root:lang(ja) #lf .l3h{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.4;letter-spacing:.03em}
+:root:lang(ja) #lf .l3 li>b{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.75}
+:root:lang(ja) #lf .l3 li>span{font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;line-height:1.42}
+:root:lang(ja) #lf .l3 li>small{font-family:'Courier Prime',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,'Courier New',monospace;line-height:1.5}
+:root:lang(ja) #lf .lsg i{font-family:Caveat,"Klee One",cursive;line-height:1.1}
+:root:lang(ja) #lf .lsg b{font-family:Caveat,"Klee One",cursive;line-height:1}
+:root:lang(ja) .st .hlng{line-height:1.6}
+:root:lang(ja) .tour .hl{font-family:var(--head);line-height:1.25}
+:root:lang(ja) .slip{line-height:1.4}
+:root:lang(ja) .slip button{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .newt{font-family:var(--num);line-height:1;letter-spacing:.035em}
+:root:lang(ja) .caught b{font-family:var(--head);line-height:normal}
+:root:lang(ja) .lap{line-height:1.3}
+:root:lang(ja) .iph{line-height:1.3}
+:root:lang(ja) .lwc.lwg b{font-family:var(--ui);line-height:1.15}
+:root:lang(ja) .lkt{font-family:var(--ui);line-height:1;letter-spacing:-.02em}
+:root:lang(ja) .lwc b{font-family:var(--ui);line-height:1.2}
+:root:lang(ja) .lwc small{line-height:1.25}
+:root:lang(ja) #zoomC output{letter-spacing:0}
+:root:lang(ja) .whead h2{font-family:var(--head);line-height:1;letter-spacing:-.015em}
+:root:lang(ja) .pbm{font-family:var(--ui);line-height:1}
+:root:lang(ja) .it h4{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .it p{line-height:1.45}
+@container pn (max-width:330px){:root:lang(ja) .tmsl button,:root:lang(ja) .cons.hw .tmsl button{letter-spacing:0}}
+:root:lang(ja) .rdo b{font-family:var(--num);line-height:1.05;letter-spacing:-.02em}
+:root:lang(ja) .rdo .lt b{font-family:var(--ui);line-height:1.3;letter-spacing:0}
+:root:lang(ja) .tsteps li i{font-family:var(--num);line-height:normal}
+:root:lang(ja) .tmain h3{font-family:var(--head);line-height:1.2;letter-spacing:-.015em}
+:root:lang(ja) .fld input,:root:lang(ja) .code input{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .code input{font-family:var(--num);line-height:normal}
+:root:lang(ja) .fi input{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .tid .av{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .pdrh b{font-family:var(--ui);line-height:1.2;letter-spacing:.01em}
+:root:lang(ja) .pdrh span{font-family:var(--num);line-height:1;letter-spacing:.035em}
+:root:lang(ja) .pdr dl{line-height:1.3}
+:root:lang(ja) .pdrt>span{line-height:1.35}
+:root:lang(ja) .pdrt b{font-family:var(--num);line-height:1.3;letter-spacing:-.01em}
+:root:lang(ja) .anick input{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .alng select{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .hbiz p{line-height:1.7!important}
+:root:lang(ja) #ckb{line-height:1.45}
+:root:lang(ja) #ckb button{font-family:var(--ui,inherit);line-height:normal}
+:root:lang(ja) #card h3{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .tn{letter-spacing:0}
+:root:lang(ja) .q{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .ovb h2{font-family:var(--head);line-height:1.2}
+:root:lang(ja) .pnm{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .tag{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .roll{font-family:var(--num);line-height:1.15;letter-spacing:-.02em}
+:root:lang(ja) .per{line-height:1.35}
+:root:lang(ja) .pway p{line-height:1.45}
+:root:lang(ja) .bzhd h3{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .bzpr p{line-height:1.45}
+:root:lang(ja) .bzpr b{font-family:var(--num);line-height:1;letter-spacing:-.02em}
+:root:lang(ja) .bzkv{line-height:1.35}
+:root:lang(ja) .bzno li{line-height:1.35}
+:root:lang(ja) .bzf input,:root:lang(ja) .bzf select,:root:lang(ja) .bzf textarea{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .bzf textarea{line-height:1.4}
+:root:lang(ja) .bzok p{line-height:1.45}
+:root:lang(ja) .bzlamp{font-family:var(--num);line-height:1;letter-spacing:.035em}
+@media (min-width:1200px){:root:lang(ja) .ptab tbody th,:root:lang(ja) .ptab tbody td{line-height:1.3}:root:lang(ja) .ptab .grp::before,:root:lang(ja) .ptab .grp::after{font-family:var(--ui);line-height:1;letter-spacing:.02em}}
+:root:lang(ja) .mth .sevk .skr>span:last-child{line-height:1.35}
+:root:lang(ja) .inav button{font-family:var(--ui);line-height:1}
+:root:lang(ja) .ialso a{line-height:1.3}
+:root:lang(ja) .ih{font-family:var(--head);line-height:1.16;letter-spacing:-.01em}
+:root:lang(ja) .ifacts>div{line-height:1.35}
+:root:lang(ja) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3;letter-spacing:0}
+:root:lang(ja) .ipane>p{line-height:1.5}
+:root:lang(ja) .isrc .n{font-family:var(--num);line-height:normal}
+:root:lang(ja) .ihl time{font-family:var(--num);line-height:normal}
+:root:lang(ja) .term.m#wIssue .ihl q{line-height:1.35}
+:root:lang(ja) .ipg button{font-family:var(--ui);line-height:1}
+:root:lang(ja) .clist li>a{line-height:1.3}
+:root:lang(ja) .paper{--nhead:"Old Standard TT","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;--nbody:"PT Serif","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;--nsans:"Libre Franklin","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,"Franklin Gothic Medium",Arial,sans-serif;font-family:var(--nbody);line-height:1.48}
+:root:lang(ja) .paper .num{font-family:inherit;letter-spacing:0}
+:root:lang(ja) .prh{font-family:var(--nsans);line-height:1}
+:root:lang(ja) .pjmp{font-family:var(--nbody);line-height:1.2}
+:root:lang(ja) .pjmp.end{font-family:var(--nsans);line-height:1.2}
+:root:lang(ja) .nname{font-family:var(--nmast);line-height:1.02}
+:root:lang(ja) .near{font-family:var(--nsans);line-height:1.35}
+:root:lang(ja) .near.l{font-family:var(--nhead);line-height:1.28}
+:root:lang(ja) .near b{font-family:var(--nsans);line-height:1}
+:root:lang(ja) .nfolio{font-family:var(--nsans);line-height:1.4;letter-spacing:.033em}
+:root:lang(ja) .nidx{font-family:var(--nsans);line-height:1.4}
+:root:lang(ja) .nidx .pq{font-family:var(--nsans);line-height:normal}
+:root:lang(ja) .ng>.pnone{font-family:var(--nbody);line-height:1.5}
+:root:lang(ja) .nkick{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .c-lead h2{font-family:var(--nhead);line-height:1.2;letter-spacing:-.01em}
+:root:lang(ja) .ng h3{font-family:var(--nhead);line-height:1.22}
+:root:lang(ja) .ndeck{font-family:var(--nhead);line-height:1.32}
+:root:lang(ja) .nby{font-family:var(--nsans);line-height:1.3;letter-spacing:.033em}
+:root:lang(ja) .nph figcaption{font-family:var(--nsans);line-height:1.4}
+:root:lang(ja) .ncr{font-family:var(--nsans);line-height:1.2;letter-spacing:.033em}
+:root:lang(ja) .ndl{font-family:var(--nsans);line-height:1;letter-spacing:.03em}
+:root:lang(ja) .ng .nmeta{font-family:var(--nsans);line-height:1.4}
+:root:lang(ja) .nwho h5{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .nwho ol{font-family:var(--nsans);line-height:1.35}
+:root:lang(ja) .nwho p{font-family:var(--nsans);line-height:1.35}
+:root:lang(ja) .ncols .njump{font-family:var(--nhead);line-height:1.35}
+:root:lang(ja) .nfirst{font-family:var(--nsans);line-height:1.4}
+:root:lang(ja) .c-news h4,:root:lang(ja) .nbox h4,:root:lang(ja) .ncorr h4,:root:lang(ja) .nband h4{font-family:var(--nsans);line-height:1.2}
+:root:lang(ja) .wn p{font-family:var(--nbody);line-height:1.42}
+:root:lang(ja) .wn b{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .wnf{font-family:var(--nhead);line-height:1.35}
+:root:lang(ja) .nfx{font-family:var(--nbody);line-height:1.42}
+:root:lang(ja) .nfx time{font-family:var(--nsans);line-height:1.4}
+:root:lang(ja) .ncolo h4{font-family:var(--nsans);line-height:1.2}
+:root:lang(ja) .ncolo h4 a{font-family:var(--nsans);line-height:1.2}
+:root:lang(ja) .ncg p{font-family:var(--nbody);line-height:1.45}
+:root:lang(ja) .ncg b{font-family:var(--nsans)}
+:root:lang(ja) .nwt{font-family:var(--nbody);line-height:1.42}
+:root:lang(ja) .nwt b{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .ntab{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .ntab th{font-family:var(--nsans);line-height:1.3}
+:root:lang(ja) .nfoot{font-family:var(--nsans);line-height:1.45}
+@media(max-width:600px) and (max-height:760px){:root:lang(ja) .nfolio{line-height:1.3}:root:lang(ja) .ndeck{line-height:1.35}}
+:root:lang(ja) #coach h3{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .wall.m .fsel{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .board.hw .tkf>span{font-family:Doto,"DotGothic16",var(--num);line-height:1}
+:root:lang(ja) .it .vstp{font-family:var(--num);line-height:1;letter-spacing:.055em}
+:root:lang(ja) .pgl{font-family:var(--num);line-height:1;letter-spacing:0}
+:root:lang(ja) .pgw .pk{font-family:var(--ui);line-height:1}
+:root:lang(ja) .fx{line-height:1.45}
+:root:lang(ja) .board.hw .tkr{font-family:Doto,"DotGothic16",var(--num);line-height:1}
+:root:lang(ja) .board.hw .tkr>b{font-family:Doto,"DotGothic16",var(--num);line-height:1;letter-spacing:.03em}
+:root:lang(ja) .cons.hw .whead h2{font-family:var(--ui);line-height:1;letter-spacing:.08em}
+:root:lang(ja) .cons.hw .lamps{letter-spacing:.03em}
+:root:lang(ja) .cons.hw .ph b{font-family:var(--ui);line-height:1.2;letter-spacing:.055em}
+:root:lang(ja) .cons.hw .tmsl button{letter-spacing:.04em}
+:root:lang(ja) .cons.hw .rdo>b{font-family:"Share Tech Mono","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1;letter-spacing:.03em}
+:root:lang(ja) .cons.hw .chip{letter-spacing:.03em}
+:root:lang(ja) .shelf.hw .whead h2{font-family:var(--ui);line-height:1;letter-spacing:.065em}
+:root:lang(ja) .shelf.hw .plank span{font-family:var(--num);line-height:15px;letter-spacing:.035em}
+:root:lang(ja) #ovMethod .ovb::before{font-family:var(--num);line-height:1;letter-spacing:.045em}
+:root:lang(ja) .ibplate h2{font-family:var(--ui);line-height:1.22;letter-spacing:.02em}
+:root:lang(ja) .ibplate span{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .ibled{font-family:var(--num);line-height:1;letter-spacing:.045em}
+:root:lang(ja) .ibkey{font-family:var(--ui);line-height:1}
+:root:lang(ja) .ibpgr .num{font-family:var(--num);line-height:1}
+:root:lang(ja) .ibpap{font-family:var(--num);line-height:1.5}
+:root:lang(ja) .iblh{letter-spacing:.03em}
+:root:lang(ja) .ibmh{letter-spacing:.03em}
+:root:lang(ja) .ibinv{letter-spacing:.035em}
+:root:lang(ja) .ibm .ibpl{letter-spacing:.03em}
+:root:lang(ja) .ibm .ibhl{line-height:1.35}
+:root:lang(ja) .ibm .ibbd{line-height:1.5}
+:root:lang(ja) .ibact>.ibbtn{line-height:1.25}
+:root:lang(ja) .ibbtn{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .ibuse{letter-spacing:.03em}
+:root:lang(ja) .ibsec{letter-spacing:.03em}
+:root:lang(ja) .ibm .ibsp{line-height:1.55}
+:root:lang(ja) .ibempty .ibpl{letter-spacing:.03em}
+:root:lang(ja) .ibempty .ibhl{line-height:1.35}
+:root:lang(ja) .ibnt{line-height:1.4}
+:root:lang(ja) .ibeot{letter-spacing:.075em}
+:root:lang(ja) .ibcont{letter-spacing:.03em}
+@media (max-width:620px){:root:lang(ja) .ibm .ibsp{line-height:1.5}:root:lang(ja) .ibm .ibbd{line-height:1.45}:root:lang(ja) .ibbtn{letter-spacing:0}}
+:root:lang(ja) .fdlbl b{font-family:var(--ui);line-height:1.15;letter-spacing:.01em}
+:root:lang(ja) .fdlbl span{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .fdseg button{font-family:var(--ui);line-height:1}
+:root:lang(ja) .fdtop .x{line-height:1}
+:root:lang(ja) .fdrh,:root:lang(ja) .fdft{font-family:var(--num);line-height:1.2;letter-spacing:.037em}
+:root:lang(ja) .fdtx{font-family:var(--ui);line-height:1.55}
+:root:lang(ja) .fdu h4{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .fdcont{font-family:var(--ui);line-height:1.3}
+:root:lang(ja) .fdkk{font-family:var(--num);line-height:1;letter-spacing:.045em}
+:root:lang(ja) .fdhd h3{font-family:var(--ui);line-height:1.22;letter-spacing:-.01em}
+:root:lang(ja) .fdblank{font-family:var(--num);line-height:18px}
+:root:lang(ja) .fdnote{line-height:1.45}
+:root:lang(ja) .fdbox{line-height:1.45}
+:root:lang(ja) .fdbtn{font-family:var(--ui);line-height:1.2}
+:root:lang(ja) .fdsub{line-height:1.4}
+:root:lang(ja) .fdtab{font-family:var(--ui);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .fdnav .num{font-family:var(--num);line-height:1}
+@media (max-width:620px){:root:lang(ja) .fdtx{line-height:1.5}}
+:root:lang(ja) .wgh h2{font-family:var(--head);line-height:1.2;letter-spacing:-.015em}
+:root:lang(ja) .wgsim{font-family:var(--num);line-height:1;letter-spacing:.045em}
+:root:lang(ja) .wgt button{font-family:var(--ui);line-height:1}
+:root:lang(ja) .wgi h3{font-family:var(--head);line-height:1.22}
+:root:lang(ja) .wgi dl{line-height:1.4}
+:root:lang(ja) .wdst figcaption{line-height:1.2}
+:root:lang(ja) .wdsc{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,Inter,system-ui,sans-serif;line-height:1.25}
+:root:lang(ja) .wph{line-height:1.25}
+:root:lang(ja) .wscr{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,Inter,system-ui,sans-serif}
+:root:lang(ja) .wsb .wtime{letter-spacing:-.01em}
+:root:lang(ja) .wscr .num,:root:lang(ja) .wdst .num{font-family:inherit}
+:root:lang(ja) .wgx b{line-height:1.1;letter-spacing:-.01em}
+:root:lang(ja) .wl{line-height:1.2}
+:root:lang(ja) .wltime{font-family:"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1;letter-spacing:-.025em}
+:root:lang(ja) .wcirc b{line-height:1.15}
+:root:lang(ja) .lpl{line-height:1.12;letter-spacing:-.01em}
+:root:lang(ja) .lpl small{letter-spacing:0}
+:root:lang(ja) .lhd{line-height:1.28}
+:root:lang(ja) .dxt b{line-height:1.15}
+:root:lang(ja) .dxn{line-height:1}
+:root:lang(ja) .wph.and .wscr{font-family:"Google Sans","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,Roboto,Inter,system-ui,sans-serif}
+:root:lang(ja) .wag b{line-height:1.1}
+:root:lang(ja) .wmsc{font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif}
+@media(max-width:600px){:root:lang(ja) .top .pbi .sg{letter-spacing:.03em}}
+:root:lang(ja) .acc .pp{font-family:var(--ui);line-height:1}
+:root:lang(ja) .fly{font-family:var(--ui);line-height:1}
+:root:lang(ja) .key .bdg{font-family:var(--num);line-height:19px}
+:root:lang(ja) .ti{line-height:1.38}
+:root:lang(ja) .sps{font-family:var(--ui);line-height:1.35}
+:root:lang(ja) .p-wh{font-family:var(--head);line-height:1}
+:root:lang(ja) .p-wc b{font-family:var(--head);line-height:1.15}
+:root:lang(ja) .p-sh1 b{line-height:1.3}
+:root:lang(ja) .p-av{font-family:var(--ui);line-height:1}
+:root:lang(ja) .p-ab b{font-family:var(--ui);line-height:1}
+:root:lang(ja) .p-ic b{font-family:var(--ui);line-height:1}
+:root:lang(ja) .p-in textarea{font-family:var(--ui);line-height:1.38}
+:root:lang(ja) .lpv .lt b{line-height:1.3}
+:root:lang(ja) .lpv .lt span{line-height:1.3}
+:root:lang(ja) .ipv b{font-family:var(--head);line-height:1}
+:root:lang(ja) .p-pw textarea{font-family:var(--ui);line-height:1.42}
+:root:lang(ja) .shc h2{font-family:var(--head);line-height:1.2}
+:root:lang(ja) #shT{font-family:var(--ui);line-height:1.45}
+:root:lang(ja) #shUrl{font-family:var(--num);line-height:normal}
+:root:lang(ja) .shn{line-height:1.5}
+:root:lang(ja) .lnk input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:normal}
+:root:lang(ja) .frs .num small{font-family:var(--ui);letter-spacing:0}
+:root:lang(ja) .fg input,:root:lang(ja) .fg select,:root:lang(ja) .fg textarea{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .fg textarea{line-height:1.45}
+:root:lang(ja) .byp b{font-family:var(--num);line-height:1.1;letter-spacing:-.02em}
+:root:lang(ja) .cons.short .upsell span{line-height:1.35}
+:root:lang(ja) .tkh{font-family:var(--ui);line-height:normal;letter-spacing:.03em}
+:root:lang(ja) .tki{font-family:Doto,"DotGothic16",var(--num);line-height:1;letter-spacing:0}
+:root:lang(ja) .wmeta b{font-family:var(--ui);line-height:normal}
+:root:lang(ja) #hudT .rdl{font-family:var(--num);line-height:1;letter-spacing:.055em}
+:root:lang(ja) #hudT .rdv{font-family:var(--num);line-height:1;letter-spacing:.033em}
+:root:lang(ja) #hudT .pbi .pl,:root:lang(ja) #hudT .pbi .ps{font-family:var(--num);line-height:1;letter-spacing:.06em}
+:root:lang(ja) #hudT .key2{line-height:1}
+:root:lang(ja) #hudT .tier::before{font-family:var(--num);line-height:1;letter-spacing:.065em}
+:root:lang(ja) .lpb .pl,:root:lang(ja) .lpb .ps{font-family:var(--num);line-height:1;letter-spacing:.04em}
+:root:lang(ja) .lpb .pro{font-family:var(--num);line-height:1;letter-spacing:.03em}
+:root:lang(ja) .lyro{line-height:1.45}
+:root:lang(ja) .lyro .lyd{font-family:var(--num);line-height:1}
+:root:lang(ja) #layCred{line-height:1.4}
+@media all{:root:lang(ja) #layCredB{letter-spacing:.01em}}
+:root:lang(ja) #card .lynum{font-family:var(--head);line-height:1}
+@media(max-width:600px){:root:lang(ja) .lyro{line-height:1.4}}
+@media(max-width:400px){:root:lang(ja) .lpb .pl,:root:lang(ja) .lpb .ps{letter-spacing:.04em}}
+:root:lang(ja){font-synthesis:weight small-caps}
+:root:lang(ja) .wag b{line-height:1.3}
+:root:lang(ja){text-autospace:normal}
+:root:lang(ja) :is(h1,h2,h3,h4,.pnm){word-break:auto-phrase}

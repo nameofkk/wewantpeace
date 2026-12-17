@@ -398,7 +398,11 @@ const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.mat
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
+/* a language's own fonts come in slices by character (Korean Pretendard, Noto Serif KR): the paper's words call for slices that were not needed before,
+   so they load only after the sheet is laid out and the lines move a little. Lay the pages out again whenever such a load ends while the paper is open,
+   or a page edge falls through the middle of a line (12-17, check/run.js linecut on the Korean and Japanese paper) */
+const npFontRefit=()=>{if(NP.fr||!document.fonts||!document.fonts.addEventListener)return;NP.fr=1;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(NP.ft);NP.ft=setTimeout(()=>{if(paperOn)npFit('keep')},80)})};
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});npFontRefit();paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);
@@ -1338,8 +1342,13 @@ const cPane=()=>{const cc=IS.c,nm=NM[cc]||cc,L=cSt(cc),t=IS.t,m=$('#iMain');
   const per=iFit(wI.classList.contains('m')?88:70,72);const pg=iPager(L.length,per),a=IS.pg*per;
   $('#iL').innerHTML=L.slice(a,a+per).map(cRow).join('')||'<li class="note">No stories in the last 7 days.</li>';
   m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
- const F=L.filter(o=>o.x.fix);
- m.innerHTML=`<div class="ipane"><h3>Corrections in ${esc(nm)}<small><span class="num">${F.length}</span></small></h3>${F.length?`<ul class="ilist cfx">${F.map(({x,j})=>`<li><div class="ifix"><b>Corrected</b><span>${esc(x.fix)}</span></div><a href="#story-${j}">${esc(x.h)}</a></li>`).join('')}</ul>`:`<p>No corrections for ${esc(nm)}. If we change a story here, it shows with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button></div></div>`};
+ /* corrections are long and their number grows with the live log, so they go in pages too: as many as fit on this glass, found by drawing
+    (each correction is a different length), and the count is kept while the pages are turned */
+ const F=L.filter(o=>o.x.fix),fk=cc+'|'+m.clientWidth+'x'+m.clientHeight;
+ const fDraw=per=>{const pg=F.length?iPager(F.length,per):'',a=IS.pg*per;
+  m.innerHTML=`<div class="ipane"><h3>Corrections in ${esc(nm)}<small><span class="num">${F.length}</span></small></h3>${F.length?`<ul class="ilist cfx">${F.slice(a,a+per).map(({x,j})=>`<li><div class="ifix"><b>Corrected</b><span>${esc(x.fix)}</span></div><a href="#story-${j}">${esc(x.h)}</a></li>`).join('')}</ul>`:`<p>No corrections for ${esc(nm)}. If we change a story here, it shows with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button></div>${pg}</div>`;
+  window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush()};
+ let per=IS.fk===fk&&IS.fper?IS.fper:Math.max(1,F.length);fDraw(per);while(per>1&&m.scrollHeight>m.clientHeight+1)fDraw(--per);IS.fk=fk;IS.fper=per};
 /* rows per page are guessed from a fixed row height; a longer language (or a long outlet name) can push the pager below the glass, so once the words are in place drop a row until it fits */
 const iTrim=(m,per)=>{window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(per>3&&(IS.cut||0)<8&&m.scrollHeight>m.clientHeight+1){IS.cut=(IS.cut||0)+1;iPane()}};
 const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=$('#iMain');
@@ -1356,7 +1365,9 @@ const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=
   const per=Math.max(3,iFit(wI.classList.contains('m')?84:62,72)-(IS.cut||0));const pg=iPager(os.length,per),a=IS.pg*per;
   $('#iL').innerHTML=os.slice(a,a+per).map(o=>`<li><time class="num" datetime="${esc(o.t)}">${utc(o.t).slice(0,5)}</time><div><q>${esc(o.h||s.h)}</q><span class="by"><span>${esc(o.n)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> the report at ${esc(o.n)}</span></a></span></div></li>`).join('');
   m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);iTrim(m,per);return}
- m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`};
+ m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`;
+ /* a long correction on a short phone: the note under it is the first thing to go, the buttons stay on the glass */
+ window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(m.scrollHeight>m.clientHeight+1){const n=m.querySelector('.ifix+.note');if(n)n.remove()}};
 const iDraw=()=>{IS.cut=0;if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
   $('#iNav').innerHTML=T.map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
   const of=fol.filter(c=>/^[A-Z]{2}$/.test(c)&&c!==cc);
@@ -2552,7 +2563,10 @@ const CON_P=new T.Vector3(0,-1.15,-1.2),CON_R=-1.0,CON_N=new T.Vector3(0,Math.si
    laid on the slab, so under the ceiling light the desk reads as one solid sloped instrument panel. Seen from the window it is not something you
    use, so the live panel (#wCons, which scrolls on a phone and showed its scroll bar there) appears only while you face it (owner 12-14) */
 const CFACE={m:null,a:1,upd(dt){const m=this.m;if(!m)return;const to=mode==='cabin'&&view==='console'?0:1;this.a+=(to-this.a)*Math.min(1,dt*9);if(Math.abs(to-this.a)<.01)this.a=to;m.material.opacity=this.a;m.visible=this.a>0}};
-new T.TextureLoader().load('/v2/tex/cons-face.webp',tx=>{tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
+/* other languages: the same picture taken on that language's console (cons-face-<lang>.webp, made by check/cons-face.js), so the
+   console under the glass does not read in English during the intro and from the window, then switch when you turn to it (12-17) */
+const CFL=(window.WWPL10N&&WWPL10N.lang)||'en',CFF=/^(ko|zh|es|ar|pt|fr|ja|ru|id)$/.test(CFL)?'/v2/tex/cons-face-'+CFL+'.webp':'/v2/tex/cons-face.webp';
+new T.TextureLoader().load(CFF,tx=>{tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
  const m=new T.Mesh(new T.PlaneGeometry(2.4,1.38),new T.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.3,roughness:.5,metalness:.28,transparent:true}));
  m.position.copy(CON_P).addScaledVector(CON_N,.004);m.rotation.x=CON_R;cabin.add(m);CFACE.m=m;$('#wCons').classList.add('baked')},undefined,()=>{});
 {const ledge=new T.Mesh(new T.BoxGeometry(.34,.05,DZ-.8),frameM);ledge.position.set(-CW+.17,-1.05,MZ);cabin.add(ledge)}
@@ -3561,8 +3575,17 @@ const inEnd=()=>{if(!IN.ph||IN.ph===9)return;inSndEnd();IN.tm.forEach(clearTimeo
  IN.tm.push(setTimeout(inDone,820))};
 const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home')return;
  if(scrollY)scrollTo(0,0);IN.ph=1;IN.on=true;IN.t0=tNow;IN.cOn=0;IN.win=0;IN.th=inTh0();IN.fov=inFovN();tw=null;seq=[];seqEnd=null;cabin.visible=true;
- let d=.7,h='';INL.forEach(ln=>{h+='<span class="ln">';ln.split(' ').forEach((w,k)=>{h+=(k?' ':'')+'<span class="w">'+[...w].map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=.019+(ch===','?.2:/[.!]/.test(ch)?.46:0);return x}).join('')+'</span>';d+=.028});h+='</span> '});
- const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
+ /* other languages: the dictionary has the whole quote (it is also the aria label). Its lines are not cut by hand, so each sentence is a line that
+    wraps on its own (text-wrap:balance). Chinese and Japanese have no spaces: Intl.Segmenter cuts words so a line never breaks inside one,
+    and their letters come a little slower (one letter carries about what three Latin letters do). Arabic letters join to the next one,
+    so a word comes in whole: a letter in a box of its own is drawn cut off and the word reads backwards */
+ const TQ=TR(INQ),own=TQ!==INQ,LG=(window.WWPL10N&&WWPL10N.lang)||'',cjk=own&&/^(zh|ja)/.test(LG),rtl=own&&/^ar/.test(LG);
+ const lines=own?(TQ.match(/[^.!?。！？]+[.!?。！？]+[”»」』"\s]*|[^.!?。！？]+$/g)||[TQ]).map(x=>x.trim()).filter(Boolean):INL;
+ const seg=cjk&&window.Intl&&Intl.Segmenter?new Intl.Segmenter(WWPL10N.lang,{granularity:'word'}):null;
+ /* a one-letter word (Korean 이, 더; I, a, y, e, à) is kept on the line of the word after it, so a line never ends on it */
+ const words=ln=>cjk?(seg?[...seg.segment(ln)].map(x=>x.segment):[...ln]):ln.split(' ').reduce((a,w)=>{const l=a[a.length-1];if(l!=null&&/^[\p{L}]$/u.test(l))a[a.length-1]=l+' '+w;else a.push(w);return a},[]);
+ let d=.7,h='';lines.forEach(ln=>{h+='<span class="ln">';words(ln).forEach((w,k)=>{h+=(k&&!cjk?' ':'')+'<span class="w">'+(rtl?[w]:[...w]).map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=(cjk?.06:.019*[...ch].length)+(/[,，、،]$/.test(ch)?.2:/[.!?。！？][”»"]*$/.test(ch)?.46:0);return x}).join('')+'</span>';d+=cjk?0:.028});h+='</span> '});
+ const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',own?TQ:INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
  $('#inC').classList.remove('on');$('#inCap').hidden=true;ov.classList.remove('out','gone','dip');ov.hidden=false;document.body.classList.add('intro');
  addEventListener('keydown',inKey,true);addEventListener('wheel',inAny,{passive:true});addEventListener('touchmove',inAny,{passive:true});
  /* sound from the first words (owner 12-15: "fade in slowly from when the words appear, so it plays at its normal level when the view comes into the cabin";

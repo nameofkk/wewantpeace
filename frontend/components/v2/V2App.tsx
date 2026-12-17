@@ -5,7 +5,8 @@
  *
  * 화면 자체는 개편 시안을 그대로 옮긴 public/v2/app.js·app.css 가 그린다
  * (scripts/sync_v2.py 가 design/prototype/index.html 에서 만든다 — 디자인 수정은 시안에서).
- * 여기서는 순서만 맡는다: 언어 사전(public/v2/i18n) → 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 신문 사진 → 실제 기능(lib/v2/bridge.ts) → 시안 시작.
+ * 여기서는 순서만 맡는다: 언어 사전(public/v2/i18n) → 3D 라이브러리 → 실제 데이터(lib/v2/brief.ts) → 글꼴 → 실제 기능(lib/v2/bridge.ts) → 시안 시작.
+ * 스크립트·글씨체 묶음은 HTML 안의 첫 스크립트(lib/v2/boot.ts earlyScript)가 React 보다 먼저 한꺼번에 받기 시작한다.
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/lib/store";
@@ -14,7 +15,8 @@ import { attachTeamFeatures } from "@/lib/v2/team/features";
 import { loadBrief, type V2Data, type V2Story } from "@/lib/v2/brief";
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
-import { applyDocumentLang, isRtl, legacyLang, screenLang, type AppLang } from "@/lib/languages";
+import { applyDocumentLang, screenLang, UI_LANGS, type AppLang } from "@/lib/languages";
+import { appScripts, baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, V2_REV, waitLangCss } from "@/lib/v2/boot";
 import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
@@ -29,6 +31,8 @@ declare global {
     WWPH?: { og: (s: V2Story) => string; ph: (s: V2Story) => string };
     __wwpBoot?: (root: HTMLElement) => void;
     __WWP_FONTS?: string[];
+    /** HTML 안 첫 스크립트(lib/v2/boot.ts)가 정한 화면 언어 */
+    __wwpLang?: string;
     __wwpStarted?: boolean;
     WWP_API?: V2Api;
     /** 화면 언어. en 이 아니면 /v2/i18n/<언어>.js 사전이 시안의 영어를 바꾼다 (없으면 영어 그대로) */
@@ -36,29 +40,8 @@ declare global {
   }
 }
 
-// 바뀌면 브라우저 캐시를 새로 받도록 (sync_v2.py 로 다시 만들 때 함께 올린다)
-const V = "2";
-
-function loadScript(src: string): Promise<void> {
-  return new Promise((ok, bad) => {
-    const found = document.querySelector<HTMLScriptElement>(`script[data-v2="${src}"]`);
-    if (found) {
-      if (found.dataset.ready) ok();
-      else found.addEventListener("load", () => ok(), { once: true });
-      return;
-    }
-    const el = document.createElement("script");
-    el.src = src;
-    el.async = false;
-    el.dataset.v2 = src;
-    el.onload = () => {
-      el.dataset.ready = "1";
-      ok();
-    };
-    el.onerror = () => bad(new Error(`load ${src}`));
-    document.head.appendChild(el);
-  });
-}
+// 판 번호: public/v2 파일 내용의 해시 (next.config.js). 파일이 바뀔 때만 브라우저가 새로 받는다
+const V = V2_REV;
 
 type Phase = "loading" | "ready" | "error";
 
@@ -76,21 +59,23 @@ const WAIT_TXT: Record<AppLang, [string, string, string]> = {
   id: ["Memuat berita terverifikasi hari ini", "Tidak dapat memuat berita hari ini. ", "Coba lagi"],
 };
 
-// 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다 (개편 화면은 자체 로딩 표시가 있다)
+// 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다 (개편 화면은 자체 로딩 표시가 있다. 전환 스위치가 켜진 빌드는 아예 그리지 않음)
+// 안내 글은 10개 언어를 다 넣어 두고 첫 스크립트가 정한 <html data-lang> 것만 보인다: 영어로 먼저 떴다가 바뀌지 않게
 const WAIT_CSS = `html:has(#v2root) #__splash,html:has(#v2root) #react-splash{display:none!important}
-.v2-wait{position:fixed;inset:0;display:grid;place-items:center;background:#05070b;color:#c9d3df;font:15px/1.5 Inter,system-ui,sans-serif;z-index:50;padding:0 max(5vw,16px)}
-.v2-wait button{font:inherit;color:#05070b;background:#e9eef5;border:0;border-radius:8px;padding:8px 14px;margin-left:8px;cursor:pointer;min-height:40px}`;
+.v2-wait{position:fixed;inset:0;display:grid;place-items:center;background:#05070b;color:#c9d3df;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;z-index:50;padding:0 max(5vw,16px);text-align:center}
+.v2-wait button{font:inherit;color:#05070b;background:#e9eef5;border:0;border-radius:8px;padding:8px 14px;margin-left:8px;cursor:pointer;min-height:40px}
+html[data-lang="ar"] .v2-wait>span{direction:rtl}
+${waitLangCss(UI_LANGS, "v2-wait")}`;
 
 export function V2App() {
   const root = useRef<HTMLDivElement>(null);
   const storeLang = useAppStore((s) => s.lang);
   // 언어 10개 중 하나 (lib/languages.ts): 직접 고른 언어 > 주소의 ?lang= > 기기·브라우저 언어 > 영어.
   // 서버 렌더와 첫 그림이 어긋나지 않게 브라우저에서 정한다 (정하기 전에는 영어 안내)
+  // 첫 스크립트(lib/v2/boot.ts)가 같은 규칙으로 이미 정해 두었으면 그 언어 (사전·글씨체를 그 언어로 받기 시작했다)
   const [lang, setLang] = useState<AppLang | null>(null);
-  useEffect(() => setLang(screenLang(storeLang)), [storeLang]);
-  const wait = WAIT_TXT[lang ?? "en"];
+  useEffect(() => setLang((cur) => cur ?? ((window.__wwpLang as AppLang | undefined) || screenLang(storeLang))), [storeLang]);
   const [phase, setPhase] = useState<Phase>("loading");
-  const [fonts, setFonts] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -98,9 +83,8 @@ export function V2App() {
     if (!lang) return;
     // 브리프·교전·실시간 반영·지도 레이어(lib/v2/brief·war·live·layers)는 10개 언어를 그대로 받는다
     // (이슈 제목은 서버 기계 번역이 있으면 그것, 없으면 영어: lib/v2/translations.ts. 레이어는 나라 이름만 그 언어로).
-    // 팀원 기능(lib/v2/team)은 자체 문구가 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다.
+    // 팀원 기능(lib/v2/team)도 10개 언어 문구를 쓴다(서버 API 만 ko·en).
     // 화면에 고정된 영어 문구는 언어 사전이 바꿔 준다.
-    const lg = legacyLang(lang);
     if (window.__wwpStarted) {
       // 다른 화면에 갔다 돌아온 경우: 실시간 반영만 다시 켠다
       if (window.__live) return startLive(lang);
@@ -115,13 +99,14 @@ export function V2App() {
         // 사전 파일이 없거나 못 읽으면 영어로 보인다 (대체 언어 = 영어)
         applyDocumentLang(lang);
         window.WWP_LANG = lang;
-        const libs = (async () => {
-          await loadScript(`/v2/i18n/l10n.js?v=${V}`);
-          if (lang !== "en") await loadScript(`/v2/i18n/${lang}.js?v=${V}`).catch((e) => console.warn("[v2] 사전 없음, 영어로 보입니다", e));
-          await loadScript(`/v2/vendor/three-r128.min.js`);
-          await loadScript(`/v2/vendor/CSS3DRenderer-r128.js`);
-          await loadScript(`/v2/app.js?v=${V}`);
-        })();
+        // 다섯 파일을 한꺼번에 받고 순서대로 실행한다 (첫 스크립트가 이미 붙였으면 그것을 기다린다)
+        const libs = Promise.all(
+          appScripts(lang).map((src) =>
+            src.includes(`/i18n/${lang}.js`) ? loadScript(src).catch((e) => console.warn("[v2] 사전 없음, 영어로 보입니다", e)) : loadScript(src),
+          ),
+        );
+        ensureTypeSheets(lang, "app");
+        // 신문 사진(위성 하프톤)용 지구 사진: 화면 시작을 붙잡지 않는다. 신문을 펼 때 그 기사 사진만 만든다
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
         const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
         const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
@@ -133,21 +118,40 @@ export function V2App() {
         ]).catch(() => null);
         const [data] = await Promise.all([loadBrief(lang), libs]);
         // 팀원 서버 기능(순위·정정·좌표 흐림·독자 제보)을 시안 데이터에 채운다. 서버에 없으면 그대로.
-        // 이 기능들의 문구는 아직 한국어·영어뿐이라 그 밖의 언어는 영어로 넘긴다 (lib/v2/team/strings.ts)
-        const [img, team] = await Promise.all([earth, enrichBrief(data, lg)]);
+        // 이 기능들의 문구는 10개 언어 (lib/v2/team/strings.ts, strings.l10n.ts). 서버 API 는 ko·en 만 받아 apiLang 으로 묻는다
+        // 화면을 보이기 전에 쓰는 글꼴이 다 왔는지 (최대 1.5초). 다 뜬 뒤 글꼴이 바뀌며 글자가 깜빡이지 않게
+        const [team] = await Promise.all([enrichBrief(data, lang), fontsReady(lang, "app", 1500)]);
         if (cancelled || !root.current || !window.__wwpBoot) return;
+        // 신문 사진: 예전에는 시작 전에 기사 수만큼 미리 만들어(약 3초) 화면을 붙잡았다. 이제 처음 부를 때 만들고,
+        // 화면이 뜬 뒤 쉬는 틈에 하나씩 미리 만들어 둔다
         const photos = new Map<string, string>();
-        if (img) for (const s of data.stories) photos.set(s.id, halftone(img, s.lat, s.lon));
+        let img: HTMLImageElement | null = null;
+        const photo = (s: V2Story) => {
+          let u = photos.get(s.id);
+          if (!u && img) photos.set(s.id, (u = halftone(img, s.lat, s.lon)));
+          return u || "";
+        };
+        earth.then((im) => {
+          img = im;
+          const idle = (f: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 200));
+          const queue = data.stories.slice();
+          const next = () => {
+            const s = queue.shift();
+            if (!s || cancelled) return;
+            photo(s);
+            idle(next);
+          };
+          setTimeout(() => idle(next), 3000);
+        });
         // 레이어는 브리핑이 다 온 뒤 4초까지만 더 기다린다. 늦으면 빈 레이어로 시작(견본 숫자를 오늘 것처럼 보이지 않게)
         const lay = await Promise.race([layers, new Promise<ReturnType<typeof emptyLayers>>((r) => setTimeout(() => r(emptyLayers()), 4000))]);
         window.WWP = Object.assign(data, { war: await war, layers: lay, daily: await daily });
         window.WWPH = {
           og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
-          ph: (s) => photos.get(s.id) || "",
+          ph: photo,
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
         window.WWP_API = withAlerts(WWP_API); // + 콘솔 알림·메일 설정 (lib/v2/alerts.ts)
-        setFonts(window.__WWP_FONTS || []);
         window.__wwpStarted = true;
         window.__wwpBoot(root.current);
         // 팀원 서버 기능을 시안이 그린 화면에 붙인다 (lib/v2/team/features.ts)
@@ -174,30 +178,35 @@ export function V2App() {
       .catch(() => {});
   }, [phase]);
 
+  // 그리는 순서가 중요하다: 첫 스크립트 → 안내 스타일·안내 → (여기서부터 app.css 를 다 받을 때까지 그리기가 멈춤) → 화면.
+  // 예전에는 app.css 가 맨 앞이라, 받는 동안 옛 로딩 화면(파란 눈 로고)이 잠깐 보였다
+  const T = phase === "error" ? 1 : 0;
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: earlyScript("app") }} suppressHydrationWarning />
+      {/* 글자 그대로 넣는다: <style>{...}</style> 는 서버가 " 와 > 를 &quot; &gt; 로 바꿔 규칙이 깨지고 첫 그림이 어긋났다 */}
+      <style dangerouslySetInnerHTML={{ __html: WAIT_CSS }} />
+      {phase !== "ready" && (
+        <div className="v2-wait" role="status" aria-live="polite">
+          {UI_LANGS.map((l) => (
+            <span key={l} data-l={l} lang={l}>
+              {WAIT_TXT[l][T]}
+              {T === 1 && (
+                <button type="button" onClick={() => setAttempt((a) => a + 1)}>
+                  {WAIT_TXT[l][2]}
+                </button>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
       {/* eslint-disable-next-line @next/next/no-css-tags */}
       <link rel="stylesheet" href={`/v2/app.css?v=${V}`} />
-      {fonts.map((f) => (
+      {baseFonts("app").map((f) => (
         // eslint-disable-next-line @next/next/no-page-custom-font
         <link key={f} rel="stylesheet" href={f} />
       ))}
-      <style>{WAIT_CSS}</style>
       <div ref={root} id="v2root" />
-      {phase !== "ready" && (
-        <div className="v2-wait" role="status" aria-live="polite" dir={lang && isRtl(lang) ? "rtl" : undefined}>
-          {phase === "loading" ? (
-            <span>{wait[0]}</span>
-          ) : (
-            <span>
-              {wait[1]}
-              <button type="button" onClick={() => setAttempt((a) => a + 1)}>
-                {wait[2]}
-              </button>
-            </span>
-          )}
-        </div>
-      )}
     </>
   );
 }

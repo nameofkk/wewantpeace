@@ -10,6 +10,7 @@
                                window.__wwpBoot(root) 를 부르면 root 안에 화면을 그리고 시작한다.
                                데이터는 부르기 전에 window.WWP 에 넣어 둔다 (frontend/lib/v2/brief.ts).
   frontend/public/v2/tex/      지구 텍스처 (시안이 실제로 쓰는 것만)
+  frontend/public/v2/type/     언어별 글씨체 묶음 (design/prototype/type/build.py 가 만든 CSS·글꼴)
   frontend/public/v2/i18n/     언어 사전 엔진(l10n.js)과 언어별 사전. 시안 원문은 영어, 사전이 화면 글자를 바꾼다
   frontend/public/v2/pages.html 캐빈 밖 페이지 시안(design/prototype/pages.html) 그대로 — 이슈·나라·설정·알림함·약관 등.
                                캐빈에서 넘어오면 그 화면의 데이터(sessionStorage wwp-brief)를 쓰고,
@@ -86,6 +87,8 @@ def main() -> None:
     js = must_sub(r"`url\(tex/paper-", "`url(/v2/tex/paper-", js, 4, "알림함 출력지·문서 바인더 구김·손때")
     # 창문 화면 아래로 보이는 콘솔 앞면 그림 (frontend/public/v2/tex/cons-face.webp, 2026-12-14 신혁님 요청: 스크롤바 대신 입체감 있는 그림)
     js = must_sub(r"'tex/cons-face\.webp'", "'/v2/tex/cons-face.webp'", js, 1, "콘솔 앞면 그림")
+    # 다른 언어는 그 언어로 찍은 콘솔 앞면 그림 (cons-face-<언어>.webp, design/prototype/check/cons-face.js 로 찍음, 2026-12-17)
+    js = must_sub(r"'tex/cons-face-'", "'/v2/tex/cons-face-'", js, 1, "언어별 콘솔 앞면 그림")
     # 위 막대 알림 표시등을 누르면 네온관이 켜지듯 지지직하는 소리 (frontend/public/v2/tex/snd/lamp-strike.mp3, 2026-12-14 로그인했을 때만 보이는 ALERTS 표시등)
     js = must_sub(r"'tex/snd/lamp-strike\.mp3'", "'/v2/tex/snd/lamp-strike.mp3'", js, 1, "알림 표시등 소리")
     if "tex/" in js.replace("/v2/tex/", ""):
@@ -165,6 +168,19 @@ def main() -> None:
     # 같은 시안을 실제 주소(/terms, /privacy, 404 …)에서 그릴 pages.js·pages.css (지시문 5-1, scripts/sync_v2_pages.py)
     from sync_v2_pages import build as build_pages
     build_pages(pages, OUT)
+
+    # 언어별 글씨체 묶음 (한국어·일본어·중국어·아랍어·러시아어): 시안 CSS 를 읽어 다시 만들고 글꼴 파일과 함께 복사한다
+    # (design/prototype/type/build.py 설명 참고). 운영 V2App·V2Pages 는 type/manifest.json 을 보고 언어에 맞는 파일을 읽는다
+    sys.path.insert(0, str(SRC.parent / "type"))
+    from build import build as build_type
+    tm = build_type()
+    type_src, type_out = SRC.parent / "type", OUT / "type"
+    if type_out.exists():
+        shutil.rmtree(type_out)
+    shutil.copytree(type_src / "fonts", type_out / "fonts")
+    for f in [*sorted(type_src.glob("*.css")), type_src / "manifest.json", type_src / "type.js"]:  # type.js: /v2/pages.html 미리보기용
+        shutil.copyfile(f, type_out / f.name)
+    print(f"[sync_v2] 글씨체 묶음: {', '.join(tm['langs'])}")
 
     if TEX_SRC:
         (OUT / "tex").mkdir(exist_ok=True)

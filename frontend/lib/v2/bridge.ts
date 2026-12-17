@@ -674,8 +674,8 @@ async function restore(): Promise<V2Result<V2Session>> {
     const out = await restoreStorePurchases(before.data.platform as Parameters<typeof restoreStorePurchases>[0], tok);
     if (out.restored) trackEvent("purchase_restored", { platform: before.data.platform, count: out.restored, source: "v2" });
     if (out.error === "owned_by_other") {
-      const [{ toast }, { tr }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings")]);
-      const lang = document.documentElement.dataset.lang === "ko" ? "ko" : "en";
+      const [{ toast }, { tr }, { matchLang }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings"), import("@/lib/languages")]);
+      const lang = matchLang(document.documentElement.dataset.lang) ?? "en";
       toast(tr(lang, "restore_owned"), { ic: "info", ms: 8000 });
     }
   }

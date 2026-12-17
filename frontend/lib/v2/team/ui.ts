@@ -93,6 +93,24 @@ export function sheet(html: string, labelId: string): HTMLElement {
   return c;
 }
 
+/**
+ * 휴대폰 벽(보드·콘솔·선반)과 덮개 창은 시안이 장(페이지)으로 잘라 보여 준다. 시안은 벽의 바로 아래 자식이 바뀔 때만
+ * 다시 자르므로, 패널 안에 팀원 칸을 넣거나 글이 바뀐 뒤에는 다시 자르라고 알려 준다 (안 하면 1장이 아래로 넘쳐 잘림).
+ * 시안이 이 길(window.__pgw.all)을 없애면 아무것도 하지 않는다.
+ */
+export function relayout() {
+  try {
+    const g = (window as unknown as { __pgw?: { all?: () => void; PS?: Map<Element, { key?: string | null }> } }).__pgw;
+    // 넓은 화면의 칸(.pb)은 벽 크기·글 길이가 같으면 다시 자르지 않는다. 칸 밑에 줄(.pf)을 더하면 칸만 낮아지므로 기억을 지워 다시 자르게 한다
+    g?.PS?.forEach((st) => {
+      st.key = null;
+    });
+    g?.all?.();
+  } catch {
+    /* 무시 */
+  }
+}
+
 export const sheetBody = () => document.getElementById("teamC");
 export const closeSheet = closeOv;
 
@@ -102,6 +120,7 @@ export const TEAM_CSS = `
 .tm-since{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(233,238,245,.03);font-size:13.5px;color:var(--dim)}
 .tm-since b{color:var(--ink);font-weight:600}
 .tm-since .tm-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.wall.m .tm-since{padding:6px 10px;margin-bottom:6px}.wall.m .tm-since .tm-x{display:none}.wall.m .tm-since .tm-tg{min-height:28px}
 .tm-since .tm-tg{margin-left:auto;background:none;border:0;color:var(--dim);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 2px}
 .tm-since ol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .tm-since li a,.tm-since li button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;border-top:1px solid var(--line)}
@@ -109,7 +128,8 @@ export const TEAM_CSS = `
 .tm-list{display:grid;gap:0;margin:0 0 12px;padding:0;list-style:none}
 .tm-list li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
 .tm-list li small,.tm-list time{display:block;color:var(--dim);font-size:12.5px;font-family:var(--mono,ui-monospace,Menlo,monospace)}
-.tm-list li a{color:var(--ink)}
+.tm-list li a{color:var(--ink);white-space:nowrap}
+.tm-list li .tm-lnk{display:block;color:var(--ink)}
 .tm-line{display:block;margin-top:6px;color:var(--dim);font-size:13px}
 .tm-lnk{background:none;border:0;padding:0;min-height:32px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 .tm-trk{color:var(--dim)}
