@@ -14,6 +14,8 @@ import { WWP_API } from "@/lib/v2/bridge";
 import { trackEvent } from "@/lib/analytics";
 import { API_BASE } from "@/lib/api";
 import { pageInput, type V2PageInput, type V2PageKey } from "@/lib/v2/pages-data";
+import { applyDocumentLang, screenLang } from "@/lib/languages";
+import { useAppStore } from "@/lib/store";
 import type { IssueDetail } from "@/lib/v2/pages-feed";
 
 declare global {
@@ -89,7 +91,10 @@ export function V2Pages({
     // 시안 스크립트는 문서마다 한 번만 시작한다 (전역 이벤트를 붙인다)
     if (window.__wwpPagesAt) return;
     window.__wwpPagesAt = location.pathname;
-    const lang = document.documentElement.dataset.lang || "en";
+    // 언어는 캐빈(V2App)과 같은 규칙으로 정한다: 직접 고른 언어 > ?lang= > 기기·브라우저 언어 > 영어.
+    // (루트 layout 의 첫 스크립트는 옛 화면용이라 data-lang 을 ko·en 둘로만 넣어, 그걸 읽으면 8개 언어가 영어로 남았음)
+    const lang = screenLang(useAppStore.getState().lang);
+    applyDocumentLang(lang);
     // 이야기 제목·나라 이름 언어는 캐빈(V2App)과 같은 규칙
     const feed = feedFor(k, a, lang === "ko" ? "ko" : "en", seed);
     feed?.catch((e) => console.error("[v2 pages] feed", e));
