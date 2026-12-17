@@ -318,7 +318,7 @@ function buildStory(c: ClusterOut, d: ClusterDetailOut | null, mt: string | unde
     prec: c.location_precision_km ?? null,
     ...(mt ? { h0 } : {}),
   };
-  // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 — 누가·이전 값은 넣지 않는다.
+  // 정정: 운영자가 48시간 안에 고친 것. 무엇을 고쳤는지만 넣고, 누가 고쳤는지·이전 값은 넣지 않는다.
   const log = d?.change_logs?.find((l) => now - +new Date(l.created_at) < 2 * H24 && FIELD_LABEL[l.field]);
   if (!log) return { s };
   const what = pick(FIELD_LABEL[log.field], lang);

@@ -330,6 +330,7 @@ WWPL10N.add("es", {
   "CONFLICT": "CONFLICTO",
   "Conflict layer": "Capa de conflictos",
   "Conflict record": "Registro del conflicto",
+  "Conflict replay": "Repetición de conflictos",
   "Consent records": "Registros de consentimiento",
   "Console": "Consola",
   "Construction": "Construcción",

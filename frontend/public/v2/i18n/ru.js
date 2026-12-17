@@ -330,6 +330,7 @@ WWPL10N.add("ru", {
   "CONFLICT": "КОНФЛИКТ",
   "Conflict layer": "Слой конфликтов",
   "Conflict record": "Данные о конфликте",
+  "Conflict replay": "Повтор конфликтов",
   "Consent records": "Записи о согласиях",
   "Console": "Пульт",
   "Construction": "Строительство",

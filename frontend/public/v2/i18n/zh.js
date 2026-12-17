@@ -330,6 +330,7 @@ WWPL10N.add("zh", {
   "CONFLICT": "冲突",
   "Conflict layer": "冲突图层",
   "Conflict record": "冲突记录",
+  "Conflict replay": "冲突回放",
   "Consent records": "同意记录",
   "Console": "控制台",
   "Construction": "建筑",

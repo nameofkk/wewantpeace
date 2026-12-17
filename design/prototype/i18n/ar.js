@@ -330,6 +330,7 @@ WWPL10N.add("ar", {
   "CONFLICT": "نزاع",
   "Conflict layer": "طبقة النزاعات",
   "Conflict record": "سجل النزاع",
+  "Conflict replay": "إعادة عرض النزاعات",
   "Consent records": "سجلات الموافقة",
   "Console": "التحكم",
   "Construction": "البناء",

@@ -3497,8 +3497,8 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
 #hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
  color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
 #hudT .tier{position:relative}
-#layD::before{content:"Map layers"}
-#warP::before{content:"Conflict replay"}
+#layD::before{content:attr(data-cap)}
+#warP::before{content:attr(data-cap)}
 @media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
 /* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
 #layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -3745,11 +3745,11 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 </main>
 
 <div class="hud" id="hudT"><span class="rdout" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="rdl" id="hudW">Today</span><span class="rdv" id="dateL"></span></span><button type="button" class="pbi" id="warBtn" aria-pressed="false" aria-controls="warP" aria-label="Conflict layer"><span class="pl" aria-hidden="true">Conflict</span><span class="ps" aria-hidden="true"><b class="off">Off</b><b class="on">On</b></span></button>
-<div class="tier" id="warP" hidden role="region" aria-label="Conflict layer">
+<div class="tier" id="warP" hidden role="region" aria-label="Conflict layer" data-cap="Conflict replay">
  <div class="wrow wleg">
   <span class="wk"><i class="kf"></i>Confirmed</span>
   <span class="wk"><i class="ke"></i>Estimated</span>
-  <span class="wk"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 11Q11 -3 21 11" fill="none" stroke="#ff6b57" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="21" cy="11" r="1.8" fill="#ffd9cf"/></svg><span class="wl">Strike path (24 h)</span><span class="ws">Path, 24 h</span></span>
+  <span class="wk wkp"><svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 11Q11 -3 21 11" fill="none" stroke="#ff6b57" stroke-width="1.4" stroke-dasharray="3 2"/><circle cx="21" cy="11" r="1.8" fill="#ffd9cf"/></svg><span class="wl">Strike path (24 h)</span><span class="ws">Path, 24 h</span></span>
   <span class="wk wka"><i class="ka"></i><span class="wl">Launch area (est.)</span><span class="ws">Launch area</span></span>
  </div>
  <div class="wrow wrep">
@@ -3759,7 +3759,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  </div>
  <div class="wnote"><span><span class="wl">Sample events for review. Deaths appear only from UCDP records, weeks later.</span><span class="ws">Sample events for review.</span></span><button type="button" id="wDemo">Simulate a new report</button></div>
 </div>
-<button type="button" class="pbi lyb" id="layBtn" aria-expanded="false" aria-controls="layD" aria-label="Map layers" data-on="false"><span class="pl" aria-hidden="true">Layers</span><span class="ps" aria-hidden="true"><b class="off">Off</b><b class="on" id="layN">0 on</b></span></button><div class="tier" id="layD" hidden role="group" aria-label="Map layers"><div class="lybk" id="layBk"></div><div class="lyro" id="layLeg" aria-live="polite"></div></div><span class="kgrp"><a class="key2" href="#console" aria-label="Time machine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.6-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1.8 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="kt">Time machine</span></a><a class="key2 kl" href="#list"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 5.5h7M4.5 8h7M4.5 10.5h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>List view</a></span><i class="scr c" aria-hidden="true"></i><i class="scr d" aria-hidden="true"></i><button type="button" class="hpull" id="hudPull" aria-controls="hudT" aria-expanded="true" aria-label="Hide controls"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true"><path d="M1.5 1.5L7 6.5l5.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<button type="button" class="pbi lyb" id="layBtn" aria-expanded="false" aria-controls="layD" aria-label="Map layers" data-on="false"><span class="pl" aria-hidden="true">Layers</span><span class="ps" aria-hidden="true"><b class="off">Off</b><b class="on" id="layN">0 on</b></span></button><div class="tier" id="layD" hidden role="group" aria-label="Map layers" data-cap="Map layers"><div class="lybk" id="layBk"></div><div class="lyro" id="layLeg" aria-live="polite"></div></div><span class="kgrp"><a class="key2" href="#console" aria-label="Time machine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 8a5.4 5.4 0 1 0 1.6-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M1.8 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="kt">Time machine</span></a><a class="key2 kl" href="#list"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 5.5h7M4.5 8h7M4.5 10.5h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>List view</a></span><i class="scr c" aria-hidden="true"></i><i class="scr d" aria-hidden="true"></i><button type="button" class="hpull" id="hudPull" aria-controls="hudT" aria-expanded="true" aria-label="Hide controls"><svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true"><path d="M1.5 1.5L7 6.5l5.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div class="hud" id="zoomC" role="group" aria-label="Zoom the globe"><button type="button" data-z="1" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><output id="zoomV" class="num" aria-live="polite">1.0×</output><button type="button" data-z="-1" aria-label="Zoom out" title="Zoom out (−)" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button></div>
 <div id="layCred" hidden><div id="layCredL"></div><button type="button" id="layCredB" aria-expanded="false" aria-controls="layCredL"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v4.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="1" fill="currentColor"/></svg><span>Sources</span></button></div>
 
@@ -7085,6 +7085,12 @@ const drawRing=()=>{const r=$('#coRing');if(co!==0||mode!=='cabin'||view!=='wind
 /* conflict layer: engagement marks (solid = confirmed, dashed = estimated), strike paths from an estimated launch area, replay. The prototype draws sample events; the live site draws only the server's (D.war) and nothing when it has none. */
 const DAY=864e5,HR=36e5,CAPms=+CAP,kmU=d=>d/6371*ER;
 const areaT=radial([[0,'rgba(255,255,255,.08)'],[.8,'rgba(255,255,255,.2)'],[.97,'rgba(255,255,255,.32)'],[1,'rgba(255,255,255,0)']]);
+/* estimated marks (owner 12-17: "I press replay and nothing shows"): the plain dashed ring was a hairline on the globe, about 7 px across
+   with a line under half a pixel, and every live event so far is estimated, so the layer looked empty. A thick dashed ring around a small
+   solid centre reads at that size and still says "estimated" next to the solid confirmed disc */
+const estT=cvTex(128,g=>{g.lineCap='round';g.setLineDash([21,13]);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=22;g.beginPath();g.arc(64,64,49,0,7);g.stroke();g.strokeStyle='#fff';g.lineWidth=12;g.beginPath();g.arc(64,64,49,0,7);g.stroke();g.setLineDash([]);g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.arc(64,64,19,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(64,64,14,0,7);g.fill()});
+/* the plate captions above the two tiers come from CSS (attr(data-cap)); the dictionary cannot reach CSS text, so they are translated here */
+document.querySelectorAll('[data-cap]').forEach(e=>e.dataset.cap=TR(e.dataset.cap));
 const discT=cvTex(64,g=>{const r=g.createRadialGradient(32,32,0,32,32,30);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.7,'rgba(255,255,255,1)');r.addColorStop(.86,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
 const WTY={shell:'Shelling',drone:'Drone strike',missile:'Missile strike',air:'Air strike',clash:'Armed clash',bomb:'Bombing',civ:'Attack on civilians',other:'Other attack'};
 const WPREC={city:'City-level location',town:'Town-level location',region:'Blurred to about 55 km, 110 km in the first 6 hours'};
@@ -7108,7 +7114,7 @@ if(!LIVEW)WE.push({place:'Kyiv',cc:'UA',area:'Kyiv',prec:'city',lat:50.42,lon:30
 const DEMO={place:'Kharkiv',cc:'UA',area:'Kharkiv oblast',land:'Ukraine',prec:'city',lat:49.97,lon:36.27,t:CAPms-6e4,ty:'drone',c:false,basis:'outlets',n:1,live:false,demo:true};if(!LIVEW)WE.push(DEMO);
 
 const WG=new T.Group();WG.visible=false;spin.add(WG);const WHIT=[],WARC=[];
-const wMark=e=>{e.core.material.map=e.c?discT:RD;e.core.material.color.copy(lin(e.c?COL.worse:COL.flat));e.core.material.needsUpdate=true;e.pr.material.color.copy(lin(e.c?COL.worse:COL.flat));const s=(e.c?.07+Math.min(.05,(e.deaths||e.n||2)*.004):.085)*(Math.min(innerWidth,innerHeight)<600?1.45:1);e.core.scale.setScalar(s/.05);e.sz=s;if(e.glow)e.glow.scale.setScalar(s*2.6)};
+const wMark=e=>{e.core.material.map=e.c?discT:estT;e.core.material.color.copy(lin(e.c?COL.worse:COL.flat));e.core.material.needsUpdate=true;e.pr.material.color.copy(lin(e.c?COL.worse:COL.flat));const s=(e.c?.07+Math.min(.05,(e.deaths||e.n||2)*.004):.11)*(Math.min(innerWidth,innerHeight)<600?1.45:1);e.core.scale.setScalar(s/.05);e.sz=s;if(e.glow)e.glow.scale.setScalar(s*2.6)};
 WE.forEach((e,k)=>{const g=onSurf(e.lat,e.lon,ER*1.0015),core=flat(.05,new T.MeshBasicMaterial({map:discT,transparent:true,depthWrite:false}),.002),gm=new T.SpriteMaterial({map:dotT,color:lin(COL.worse),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}),glow=new T.Sprite(gm);glow.position.y=.004;
  const pr=flat(1,new T.MeshBasicMaterial({map:thinRingT,transparent:true,depthWrite:false,opacity:0}),.003),hb=new T.Mesh(new T.SphereGeometry(.05,8,6),new T.MeshBasicMaterial({visible:false}));pr.visible=false;hb.userData.w=k;WHIT.push(hb);
  g.add(core,glow,pr,hb);WG.add(g);Object.assign(e,{g,core,glow,gm,pr,pop:-9,sz:.05,wi:k});wMark(e)});
@@ -7140,7 +7146,7 @@ const warUpd=(t,dt)=>{const on=warOn&&mode==='cabin';WG.visible=on;if(!on){WARC.
  const lv=RM?0:warLv;if(rp.on){rp.q=Math.min(1,rp.q+dt/rp.dur);if(rp.q>=1){rp.on=false;playIc();wCount()}}
  const cur=wFrom+wSpan*rp.q;
  WE.forEach(e=>{const vis=e.live!==false&&e.t>=wFrom&&e.t<=cur;e.g.visible=vis;if(!vis)return;if(rp.on&&e.t>prevCur)e.pop=t;
-  const age=clamp((cur-e.t)/wSpan);e.core.material.opacity=e.c?.4+.6*(1-age):.35+.5*(1-age);
+  const age=clamp((cur-e.t)/wSpan);e.core.material.opacity=e.c?.4+.6*(1-age):.6+.4*(1-age);
   e.gm.opacity=e.c&&cur-e.t<DAY&&lv>0?(lv===2?.32+.22*Math.sin(t*2.4+e.lat*3):.26):0;
   const q=(t-e.pop)/(lv===2?1.5:1.1);e.pr.visible=lv>0&&q>=0&&q<1;if(e.pr.visible){e.pr.scale.setScalar(e.sz*(1.2+q*(lv===2?8:5)));e.pr.material.opacity=Math.pow(1-q,1.5)*.9}});
  let lb=null,lbq=1e9;WARC.forEach(e=>{const A=e.arc;if(!(e.g.visible&&cur-e.t<DAY)||facing(A.c)<=.12)return;const lq=lv&&(rp.on||t-A.fire<6)?t-A.fire:(t+A.k*2.9)%9,w=evI===e.wi?-1e3:lv>0&&lq>-.3&&lq<5.4?lq:1e9;if(w<lbq){lbq=w;lb=A}});
@@ -7169,7 +7175,10 @@ let tierL=false;
 const tierSync=()=>{const lo=tierL,wo=warOn&&!lo;$('#layD').hidden=!lo;$('#warP').hidden=!wo;$('#hudT').classList.toggle('xp',lo||wo);$('#layBtn').setAttribute('aria-expanded',lo);requestAnimationFrame(measure)};
 const setWar=on=>{warOn=on;$('#warBtn').setAttribute('aria-pressed',on);if(on){tierL=false;if(hudC)hudCol(false)}tierSync();if(on){focusLL(41,36,.7);if(!demoDone){demoDone=true;setTimeout(()=>{if(warOn&&DEMO.live===false)runDemo()},4000)}}else{rp.on=false;rp.q=1;prevCur=CAPms;playIc();wCount()}};
 $('#warBtn').addEventListener('click',()=>setWar(!warOn));
-$('#wPlay').addEventListener('click',()=>{if(rp.on)rp.on=false;else{if(rp.q>=1)rp.q=0;prevCur=wFrom+wSpan*rp.q;rp.on=true;WARC.forEach(e=>e.arc.fire=-99)}playIc();wCount()});
+/* a replay starts just before the range's first event (owner 12-17: "I press replay and nothing shows": the live events so far all sit in
+   the last hours of the 24 h range, so the first half of the replay used to run over an empty globe) */
+const firstQ=()=>{const L=WE.filter(e=>e.live!==false&&e.t>=wFrom&&e.t<=CAPms);if(!L.length)return 0;return Math.max(0,(Math.min(...L.map(e=>e.t))-wFrom)/wSpan-.04)};
+$('#wPlay').addEventListener('click',()=>{if(rp.on)rp.on=false;else{if(rp.q>=1)rp.q=firstQ();prevCur=wFrom+wSpan*rp.q;rp.on=true;WARC.forEach(e=>e.arc.fire=-99)}playIc();wCount()});
 $('#wBars').addEventListener('click',ev=>{const b=$('#wBars').getBoundingClientRect();rp.on=false;rp.q=clamp((ev.clientX-b.left)/b.width);prevCur=wFrom+wSpan*rp.q;playIc();wCount()});
 $$('#warP .wseg button').forEach((b,k,A)=>b.addEventListener('click',()=>{const nb=b.getAttribute('aria-pressed')==='true'&&matchMedia('(max-width:600px)').matches?A[(k+1)%A.length]:b,t=$(`#tm button[data-r="${nb.dataset.r}"]`);if(t)t.click()}));
 const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;cardBack=HK.cardFrom||null;HK.cardFrom=null;focusLL(e.lat,e.lon,.8);const F=e.from;
@@ -7493,6 +7502,8 @@ window.__live={
   const j=TK.findIndex(y=>y.t&&y.t<x.t);TK.splice(j<0?TK.length:j,0,x);tkRender();return true}};
 /* with live conflict events the panel drops the sample note and the demo */
 if(LIVEW){const has=WE.some(e=>!e.demo),wd=$('#wDemo');if(wd)wd.style.display='none';
+ /* strike paths and launch areas need a stated launch area, which no live source gives yet: their keys stay off until one does */
+ if(!WARC.length)document.querySelectorAll('#warP .wkp,#warP .wka').forEach(e=>e.style.display='none');
  $('#warP .wnote .wl').textContent=has?'Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.':'No conflict events to show right now.';
  $('#warP .wnote .ws').textContent=has?'Locations blurred to about 55 km.':'No conflict events right now.'}
 

@@ -330,6 +330,7 @@ WWPL10N.add("ja", {
   "CONFLICT": "紛争",
   "Conflict layer": "紛争レイヤー",
   "Conflict record": "紛争の記録",
+  "Conflict replay": "紛争の再生",
   "Consent records": "同意の記録",
   "Console": "コンソール",
   "Construction": "建設",

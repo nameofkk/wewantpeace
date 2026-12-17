@@ -329,6 +329,7 @@ WWPL10N.add("ko", {
   "CONFLICT": "분쟁",
   "Conflict layer": "분쟁 레이어",
   "Conflict record": "분쟁 기록",
+  "Conflict replay": "분쟁 다시 보기",
   "Consent records": "동의 기록",
   "Console": "콘솔",
   "Construction": "건설",

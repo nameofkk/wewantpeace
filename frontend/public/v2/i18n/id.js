@@ -330,6 +330,7 @@ WWPL10N.add("id", {
   "CONFLICT": "KONFLIK",
   "Conflict layer": "Lapisan konflik",
   "Conflict record": "Catatan konflik",
+  "Conflict replay": "Putar ulang konflik",
   "Consent records": "Catatan persetujuan",
   "Console": "Konsol",
   "Construction": "Konstruksi",
