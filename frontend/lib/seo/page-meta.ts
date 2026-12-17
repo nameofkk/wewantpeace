@@ -11,7 +11,7 @@
 import type { Metadata } from "next";
 import { OG_IMAGE_URL, SITE } from "./jsonld";
 
-const OG_ALT = "WeWantPeace: what changed in the world today, and who reported it";
+const OG_ALT = "WeWantPeace: a world conflict briefing for people who want peace";
 
 export function pageMeta(opts: {
   path: string;

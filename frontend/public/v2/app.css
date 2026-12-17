@@ -349,6 +349,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
+/* first screen title (12-18 "A world conflict briefing for people who want peace"): on wide screens a slightly wider column and smaller type, so the title takes three lines instead of five or six thin ones */
+@media(min-width:1200px){.st.l[data-k="0"]{width:min(470px,30vw)}.st.l[data-k="0"] h1{font-size:clamp(34px,3vw,50px)}html:lang(ja) .st.l[data-k="0"] h1{font-size:clamp(30px,2.5vw,42px)}}
 .st.c{left:50%;width:min(780px,88vw);transform:translate(-50%,calc(-50% + var(--y,0px)));text-align:center}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}

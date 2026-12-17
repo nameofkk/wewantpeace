@@ -355,6 +355,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
+/* first screen title (12-18 "A world conflict briefing for people who want peace"): on wide screens a slightly wider column and smaller type, so the title takes three lines instead of five or six thin ones */
+@media(min-width:1200px){.st.l[data-k="0"]{width:min(470px,30vw)}.st.l[data-k="0"] h1{font-size:clamp(34px,3vw,50px)}html:lang(ja) .st.l[data-k="0"] h1{font-size:clamp(30px,2.5vw,42px)}}
 .st.c{left:50%;width:min(780px,88vw);transform:translate(-50%,calc(-50% + var(--y,0px)));text-align:center}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
@@ -3691,8 +3693,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <section class="st l" data-k="0">
   <div class="rp"><span class="dot live" aria-hidden="true"></span><span id="rpT">Live now</span></div>
   <div class="rpb" aria-hidden="true"><i id="rpB"></i></div>
-  <h1>What changed in the world today, and who reported it</h1>
-  <p id="heroP"></p>
+  <h1>A world conflict briefing for people who want peace</h1>
+  <p id="heroP">Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.</p>
   <p class="since" id="since"></p>
   <div class="row"><a class="btn solid" href="#window">Enter the cabin</a><span class="hint">or scroll to see how it works</span></div>
  </section>
@@ -4095,7 +4097,8 @@ const dFit=L=>{const el=$('#dateL'),lb=$('#hudW'),h=$('#hudT');if(!el||!lb||!h)r
 dFit([['Today',dRd(CAP)]]);new ResizeObserver(()=>dFit()).observe($('#hudT'));addEventListener('resize',()=>dFit());
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
 /* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
-$('#heroP').textContent=`${+(D.health||{}).feeds>0?`We read about ${+D.health.feeds}\u00A0news feeds around the clock.`:'We read news feeds from outlets around the world, around the clock.'} Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
+/* the line under the title is fixed copy (12-18, chosen by Shinhyuk). The live numbers sit in the small line below it */
+$('#since').textContent=`Stories checked today: ${D.checked}. In the brief: ${BRIEF.length}.`;
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
@@ -4167,7 +4170,7 @@ $('#fSel').addEventListener('change',e=>{const b=$('.flt .chip[data-f="'+e.targe
 const drawFollow=()=>{if(window.WWP_API&&!AU.user)try{localStorage.setItem(FOLK,JSON.stringify(fol))}catch(e){}const lim=LIM();$('#fCount').textContent=`${nAct()} of ${lim} on ${PLN()}`;
  $('#follow').innerHTML=(fol.length?fol.map(c=>{const p=PLC[c],cc=pCC(c),s=S.find(x=>x.cc===cc&&x.ver),r=D.rank.find(x=>x.cc===cc),tt=tripTx(c),off=ended(c);
   return`<div class="row3${c===fNew?' new':''}${off?' end':''}" data-cc="${c}"><span class="fn">${esc(pNm(c))}${p?`<span class="rad num">${p.r} km</span>`:RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s&&!off?agoTxt(s.t)+' ago':''}</span>${off?'<span class="spk"></span>':spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(pNm(c))}" title="Unfollow"></button><small>${tt?esc(tt)+(AU.plan&&!off&&HAS('pricing.shareTrip')?`<button type="button" class="tlink" data-trip="${c}">Share trip card</button>`:''):p?esc(`${NM[cc]||p.cn}: `)+(s?esc(s.h):'no verified change today'):s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any place. ${PLN()} follows up to ${lim}: a country, or a city with the area around it.</div>`)
- +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick>+ Add a place</button>${HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')?`<button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>`:''}${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
+ +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick><span aria-hidden="true">+</span> Add a place</button>${HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')?`<button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>`:''}${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
 drawFollow();
 $('#follow').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){pickOpen();return}if(e.target.closest('[data-ics]')){if(!AU.plan){lockT('Importing trips from a calendar is part of Pro.');shake(e.target.closest('[data-ics]'));return}icsOpen();return}const tr=e.target.closest('[data-trip]');if(tr){tripOpen(tr.dataset.trip);return}const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
 /* ranking, fixes, collection */

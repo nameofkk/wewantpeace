@@ -9,9 +9,9 @@ import { ldJson, siteGraph } from "@/lib/seo/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wewantpeace.live";
 const HOME_TITLE = "Live War Map & Global Conflict Tracker | WeWantPeace";
-const OG_ALT = "WeWantPeace: what changed in the world today, and who reported it";
+const OG_ALT = "WeWantPeace: a world conflict briefing for people who want peace";
 const HOME_DESC =
-  "Live war map and conflict tracker: what changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.";
+  "A world conflict briefing for people who want peace. Live war map with up to five changes a day, each confirmed by three separate outlets.";
 
 export const metadata: Metadata = {
   // 검색 제목·설명 (2026-12-17 서치 콘솔 유입 검색어 기준: war map live, war tracker, global conflict tracker, live conflict map).

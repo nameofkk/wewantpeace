@@ -2,7 +2,7 @@
  * 첫 화면(/) 검색 봇용 HTML 문구 : 한국어·영어 밖의 8개 언어.
  *
  * 한국어·영어 원문은 middleware.ts 의 META_KO / META_EN 에 있다. 그 문구를 바꾸면 여기 8개도 같이 바꾼다
- * (Claude 번역, 2026-12-13. 2026-12-15 캐빈 첫 화면 기준으로 nav 교체, 2026-12-17 최종 통합의 새 META_EN 에 맞춰 desc·본문(6줄) 교체.
+ * (Claude 번역, 2026-12-13. 2026-12-18 대표 문구(평화를 바라는 사람을 위한 세계 분쟁 브리핑)로 desc·intro 교체. 2026-12-15 캐빈 첫 화면 기준으로 nav 교체, 2026-12-17 최종 통합의 새 META_EN 에 맞춰 desc·본문(6줄) 교체.
  *  title·h1 은 그대로. 원어민 검수 전).
  * 언어별 주소는 영어 /, 나머지 /?lang=xx (lib/languages.ts, 이슈 페이지의 ?lang=ko 와 같은 방식).
  * 문자열은 HTML 에 그대로 들어가므로 & < > 는 &amp; 처럼 써야 한다.
@@ -52,9 +52,9 @@ function build(lang: AppLang, c: HomeCopy): HomeMeta {
 export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = {
   zh: build("zh", {
     title: "实时战争地图与全球冲突追踪 | WeWantPeace",
-    desc: "实时战争地图与冲突追踪：今天世界上有哪些变化、由谁报道。三家独立媒体都报道后，标为已确认。",
+    desc: "为渴望和平的人准备的全球冲突简报。实时战争地图，每天最多五项变化，每项都经三家不同媒体证实。",
     h1: "实时战争地图与冲突追踪",
-    intro: "今天世界上发生了哪些变化，又是谁报道的。",
+    intro: "为渴望和平的人准备的全球冲突简报。每天从世界各地的战事中整理出最多五项变化，每一项都经三家不同媒体证实。读完，今天就到这里。",
     items: [
       "核实标准：三家独立媒体报道同一事件时，标记为已确认。多家媒体转载的同一篇通讯社稿件只算一家。",
       "来源：每条新闻都列出报道媒体、报道时间和原文链接。",
@@ -67,9 +67,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   es: build("es", {
     title: "Mapa de guerra en vivo y seguimiento de conflictos en el mundo | WeWantPeace",
-    desc: "Mapa de guerra en vivo y seguimiento de conflictos: qué cambió hoy en el mundo y quién lo publicó. Un cambio se verifica cuando lo publican tres medios independientes.",
+    desc: "Un resumen de los conflictos del mundo para quienes quieren la paz. Mapa de guerras en vivo con hasta cinco cambios al día, cada uno confirmado por tres medios distintos.",
     h1: "Mapa de guerra en vivo y seguimiento de conflictos en el mundo",
-    intro: "Qué cambió hoy en el mundo y quién lo publicó.",
+    intro: "Un resumen de los conflictos del mundo para quienes quieren la paz. Hasta cinco cambios al día en las guerras del mundo, cada uno confirmado por tres medios distintos. Cuando los leas, ya estás al día.",
     items: [
       "Verificación: un cambio se marca como verificado cuando tres medios independientes informan del mismo hecho. Un despacho de agencia que repiten varios medios cuenta una sola vez.",
       "Fuentes: cada noticia indica los medios que la publicaron, con la hora de cada publicación y enlaces a los artículos originales.",
@@ -82,9 +82,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   ar: build("ar", {
     title: "خريطة مباشرة للحروب ومتابعة النزاعات في العالم | WeWantPeace",
-    desc: "خريطة مباشرة للحروب ومتابعة النزاعات: ما الذي تغيّر في العالم اليوم، ومن نقله. نعتبر التغيير مؤكدًا عندما تنقله ثلاث وسائل إعلام مستقلة.",
+    desc: "موجز نزاعات العالم لمن يريد السلام. خريطة حروب مباشرة تعرض حتى خمسة تغييرات في اليوم، أكّدت كلًّا منها ثلاث وسائل إعلام مختلفة.",
     h1: "خريطة مباشرة للحروب ومتابعة النزاعات في العالم",
-    intro: "ما الذي تغيّر في العالم اليوم، ومن نقله.",
+    intro: "موجز نزاعات العالم لمن يريد السلام. كل يوم حتى خمسة تغييرات في حروب العالم، أكّدت كلًّا منها ثلاث وسائل إعلام مختلفة. بعد قراءتها تكون قد عرفت ما يلزم لهذا اليوم.",
     items: [
       "التحقق: نعتبر التغيير مؤكدًا عندما تنقل ثلاث وسائل إعلام مستقلة الحدث نفسه، ونحتسب خبر الوكالة الذي تكرره عدة وسائل مرة واحدة.",
       "المصادر: يذكر كل خبر وسائل الإعلام التي نقلته، مع وقت النشر وروابط المقالات الأصلية.",
@@ -97,9 +97,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   pt: build("pt", {
     title: "Mapa de guerra ao vivo e monitor de conflitos no mundo | WeWantPeace",
-    desc: "Mapa de guerra ao vivo e monitor de conflitos: o que mudou no mundo hoje e quem noticiou. Uma mudança é marcada como verificada quando três veículos independentes a noticiam.",
+    desc: "Um resumo dos conflitos do mundo para quem quer paz. Mapa de guerras ao vivo com até cinco mudanças por dia, cada uma confirmada por três veículos diferentes.",
     h1: "Mapa de guerra ao vivo e monitor de conflitos no mundo",
-    intro: "O que mudou no mundo hoje e quem noticiou.",
+    intro: "Um resumo dos conflitos do mundo para quem quer paz. Até cinco mudanças por dia nas guerras do mundo, cada uma confirmada por três veículos diferentes. Depois de ler, você já está em dia.",
     items: [
       "Verificação: uma mudança é marcada como verificada quando três veículos independentes noticiam o mesmo fato. Um despacho de agência repetido por vários veículos conta uma vez só.",
       "Fontes: cada notícia lista os veículos que a publicaram, com o horário de cada publicação e links para as matérias originais.",
@@ -112,9 +112,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   fr: build("fr", {
     title: "Carte des guerres en direct et suivi des conflits mondiaux | WeWantPeace",
-    desc: "Carte des guerres en direct et suivi des conflits : ce qui a changé dans le monde aujourd’hui, et qui l’a rapporté. Un changement est marqué vérifié quand trois médias indépendants le rapportent.",
+    desc: "Le point quotidien sur les conflits du monde, pour ceux qui veulent la paix. Carte des guerres en direct : jusqu’à cinq changements par jour, chacun confirmé par trois médias différents.",
     h1: "Carte des guerres en direct et suivi des conflits mondiaux",
-    intro: "Ce qui a changé dans le monde aujourd’hui, et qui l’a rapporté.",
+    intro: "Le point quotidien sur les conflits du monde, pour ceux qui veulent la paix. Jusqu’à cinq changements par jour dans les guerres du monde, chacun confirmé par trois médias différents. Une fois lus, vous êtes à jour.",
     items: [
       "Vérification : un changement est marqué vérifié quand trois médias indépendants rapportent le même événement. Une dépêche d’agence reprise par plusieurs médias compte une seule fois.",
       "Sources : chaque information indique les médias qui l’ont rapportée, avec l’heure de publication et des liens vers les articles d’origine.",
@@ -127,9 +127,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   ja: build("ja", {
     title: "リアルタイム戦争マップ・世界の紛争トラッカー | WeWantPeace",
-    desc: "リアルタイム戦争マップ・紛争トラッカー。今日、世界で何が変わり、誰が報じたか。独立したメディア3社が報じた変化を「確認済み」と表示します。",
+    desc: "平和を願う人のための世界紛争ブリーフィング。リアルタイムの戦争マップで、別々のメディア3社が確認した変化を1日5件まで伝えます。",
     h1: "リアルタイム戦争マップ・世界の紛争トラッカー",
-    intro: "今日、世界で何が変わり、誰が報じたか。",
+    intro: "平和を願う人のための世界紛争ブリーフィング。世界の紛争で起きた変化を、1日5件までにまとめます。別々のメディア3社が確認したものだけを載せ、読み終えたら今日はおしまいです。",
     items: [
       "確認の基準：独立したメディア3社が同じ出来事を報じると「確認済み」と表示します。複数のメディアが転載した通信社の記事は1社と数えます。",
       "出典：記事ごとに、報じたメディア、報道時刻、元記事へのリンクを載せます。",
@@ -142,9 +142,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   ru: build("ru", {
     title: "Карта войн онлайн и мониторинг конфликтов в мире | WeWantPeace",
-    desc: "Карта войн и конфликтов онлайн: что изменилось в мире сегодня и кто об этом сообщил. Подтверждено то, о чём сообщили три независимых СМИ.",
+    desc: "Сводка о конфликтах в мире для тех, кто хочет мира. Карта войн в реальном времени: до пяти изменений в день, и каждое подтвердили три разных СМИ.",
     h1: "Карта войн онлайн и мониторинг конфликтов в мире",
-    intro: "Что изменилось в мире сегодня и кто об этом сообщил.",
+    intro: "Сводка о конфликтах в мире для тех, кто хочет мира. Каждый день до пяти изменений в войнах по всему миру, и каждое подтвердили три разных СМИ. Прочитали, и на сегодня всё.",
     items: [
       "Проверка: изменение отмечается как подтверждённое, когда о том же событии сообщают три независимых СМИ. Сообщение агентства, которое перепечатали несколько СМИ, считается один раз.",
       "Источники: у каждого сюжета указаны СМИ, которые о нём сообщили, время публикации и ссылки на исходные статьи.",
@@ -157,9 +157,9 @@ export const HOME_META_EXTRA: Record<Exclude<AppLang, "en" | "ko">, HomeMeta> = 
   }),
   id: build("id", {
     title: "Peta Perang Terkini &amp; Pemantau Konflik Dunia | WeWantPeace",
-    desc: "Peta perang terkini: apa yang berubah di dunia hari ini dan siapa yang melaporkannya. Perubahan ditandai terverifikasi bila dilaporkan tiga media independen.",
+    desc: "Ringkasan konflik dunia untuk Anda yang menginginkan perdamaian. Peta perang langsung dengan paling banyak lima perubahan sehari, masing-masing dikonfirmasi tiga media berbeda.",
     h1: "Peta Perang Terkini &amp; Pemantau Konflik",
-    intro: "Apa yang berubah di dunia hari ini, dan siapa yang melaporkannya.",
+    intro: "Ringkasan konflik dunia untuk Anda yang menginginkan perdamaian. Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini.",
     items: [
       "Verifikasi: perubahan ditandai terverifikasi bila tiga media independen melaporkan peristiwa yang sama. Naskah kantor berita yang dimuat ulang beberapa media dihitung satu kali.",
       "Sumber: setiap berita mencantumkan media yang melaporkannya, beserta waktu laporan dan tautan ke artikel aslinya.",

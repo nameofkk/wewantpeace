@@ -329,6 +329,7 @@ WWPL10N.add("ko", {
   "CONFLICT": "분쟁",
   "Conflict layer": "분쟁 레이어",
   "Conflict record": "분쟁 기록",
+  "Conflict replay": "분쟁 다시 보기",
   "Consent records": "동의 기록",
   "Console": "콘솔",
   "Construction": "건설",
@@ -1880,7 +1881,9 @@ WWPL10N.add("ko", {
   "“4-position-rotating-switch.flac”": "“4-position-rotating-switch.flac”",
   "“FADERS MIX”": "“FADERS MIX”",
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
-  "“switch_01.aif”": "“switch_01.aif”"
+  "“switch_01.aif”": "“switch_01.aif”",
+  "A world conflict briefing for people who want peace": "평화를 바라는 사람을 위한 세계 분쟁 브리핑",
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "전쟁 소식을 하루 다섯 가지 이내로 추립니다. 매체 세 곳이 확인한 것만 싣고, 다 읽으면 오늘 것은 끝입니다."
  },
  "patterns": [
   [
@@ -3474,6 +3477,10 @@ WWPL10N.add("ko", {
   [
    "^, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
    "|, $3년 $t2 $1일"
+  ],
+  [
+   "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
+   "오늘 확인한 기사 $1건, 브리핑에 오른 변화 $2건."
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}\n/* 편지 도장: 날짜 줄(\"WWP 데스크 · 2026년 12월 21일\")이 도장 테두리 밖으로 나가지 않게 글자 크기·자간을 줄임 */\nhtml:lang(ko) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:.5px}\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ko) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ko) body .lw3 div{gap:.3em}html:lang(ko) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ko) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 지도 레이어 한 줄 설명(휴대폰): 짧은 설명이 제목 뒤에서 두 줄로 갈라지지 않게, 남은 자리에 다 안 들어가면 통째로 다음 줄로 보냄 */\n@media(max-width:600px){html:lang(ko) body .lyro .lysh{display:inline-block;max-width:100%}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ko) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ko) body .rk .spk{display:none}}"

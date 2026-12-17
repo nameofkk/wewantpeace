@@ -60,7 +60,7 @@ const webApplication = {
   operatingSystem: "Web, Android",
   browserRequirements: "Requires JavaScript. Requires HTML5.",
   description:
-    "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it, and each story lists those outlets with their report times and links. Read it on a globe, a board or a newspaper page, and get alerts for the places you follow.",
+    "A world conflict briefing for people who want peace, with up to five changes a day from the world's wars. A change is marked verified when three independent outlets report it, and each story lists those outlets with their report times and links. Read it on a globe, a board or a newspaper page, and get alerts for the places you follow.",
   offers: [
     {
       "@type": "Offer",
@@ -112,7 +112,7 @@ export const FAQ: Partial<Record<AppLang, Faq>> = {
   en: [
     {
       q: "What is WeWantPeace?",
-      a: "WeWantPeace is a live war map and conflict tracker. It shows what changed in the world today and who reported it. It collects reports from international news feeds, Telegram channels and public data sources, groups reports about the same event, and marks a change as verified when three independent outlets report it. Each story lists those outlets with their report times and links to the original articles.",
+      a: "WeWantPeace is a world conflict briefing for people who want peace, read on a live war map. Each day it shows up to five changes from the world's wars and the outlets that reported them. It collects reports from international news feeds, Telegram channels and public data sources, groups reports about the same event, and marks a change as verified when three independent outlets report it. Each story lists those outlets with their report times and links to the original articles.",
     },
     {
       q: "When is a change marked verified?",
@@ -142,7 +142,7 @@ export const FAQ: Partial<Record<AppLang, Faq>> = {
   ko: [
     {
       q: "위원트피스(WeWantPeace)는 어떤 서비스인가요?",
-      a: "실시간 전쟁 지도이자 세계 분쟁 트래커입니다. 오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다. 국제 뉴스 RSS, 텔레그램 채널, 공개 데이터에서 보도를 모아 같은 사건끼리 묶고, 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다. 기사마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.",
+      a: "평화를 바라는 사람을 위한 세계 분쟁 브리핑이고, 실시간 전쟁 지도에서 봅니다. 하루 다섯 가지 이내의 변화와 그 일을 보도한 매체를 보여 줍니다. 국제 뉴스 RSS, 텔레그램 채널, 공개 데이터에서 보도를 모아 같은 사건끼리 묶고, 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다. 기사마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.",
     },
     {
       q: "언제 확인됨으로 표시되나요?",

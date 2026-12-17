@@ -144,10 +144,30 @@
     for (var i = 0; i < GLUE.length; i++) s = s.replace(GLUE[i][0], GLUE[i][1]);
     return s;
   };
+  /* 숫자와 단위가 서로 다른 글 조각에 있을 때(<span class="num">$49</span>起, <b>3</b> 곳): 앞 조각 끝이 숫자면 이 조각 머리를 붙입니다 */
+  var BLK = /^(P|DIV|LI|DD|DT|TD|TH|H[1-6]|SECTION|ARTICLE|ASIDE|HEADER|FOOTER|MAIN|NAV|BUTTON|LABEL|FIGCAPTION|BLOCKQUOTE|BODY|UL|OL|DL|TABLE|TR|FORM|FIELDSET)$/;
+  var prevTxt = function (n) {
+    var p = n;
+    while (!p.previousSibling) {
+      p = p.parentNode;
+      if (!p || p.nodeType !== 1 || BLK.test(p.nodeName)) return '';
+    }
+    var q = p.previousSibling;
+    while (q && q.nodeType === 1 && !BLK.test(q.nodeName) && q.lastChild) q = q.lastChild;
+    return q && q.nodeType === 3 ? q.data : '';
+  };
+  var glueHead = function (n, s) {
+    if (/^ko/.test(L.lang)) {
+      if (!new RegExp('^ ' + KO_CTR).test(s)) return s;
+      return new RegExp('(^|[\\s(])' + KO_NUM + '$').test(prevTxt(n)) ? '\u00a0' + s.slice(1) : s;
+    }
+    if (!/^(zh|ja)/.test(L.lang) || !/^[ \u3040-\u30ff\u3400-\u9fff]/.test(s) || !/\d$/.test(prevTxt(n))) return s;
+    return /^ [\u3400-\u9fff]/.test(s) ? '\u00a0' + s.slice(1) : /^[\u3040-\u30ff\u3400-\u9fff]/.test(s) ? '\u2060' + s : s;
+  };
   var glueNode = function (n) {
     if (GLUE === null) glue('');
     if (!GLUE.length || skipEl(n.parentNode)) return;
-    var g = glue(n.data);
+    var g = glueHead(n, glue(n.data));
     if (g !== n.data) n.data = g;
   };
 
@@ -160,7 +180,7 @@
     if (outs.has(k)) { seenT.set(n, k); return; }
     var v = tr(k);
     if (v == null) { seenT.set(n, k); miss(k); glueNode(n); return; }
-    var out = glue(withSpace(raw, v));
+    var out = glueHead(n, glue(withSpace(raw, v)));
     seenT.set(n, norm(out));
     outs.add(norm(out));
     if (out !== raw) n.data = out;
