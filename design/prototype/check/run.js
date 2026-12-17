@@ -24,6 +24,7 @@
 //   stage           (home) 무대 물건(기기 목업·편지)이 그 단계 글과 겹침
 //   vscroll         (pages·admin) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 //   emptyleaf       (admin) 장으로 나눴는데 그 장이 40% 도 안 차서 아래가 텅 빔
+// 첫 진입 덮개(wait)는 wait.html 을 10개 언어 × 단계 5개 + 실패로 열어, 표시등 칸 글자 잘림(cut)·창 묶음 가운데 어긋남(offcenter)·화면 밖·옆 스크롤·단추 크기를 봅니다.
 // 관리 콘솔(admin)은 admin.html 의 모든 화면을 열고, 탭마다·목록 쪽(첫 장·둘째 장·마지막 장)·패널 장마다, 서랍(drawer)·확인 창(confirm)까지 봅니다.
 //   휴대폰 크기에서는 전체 메뉴(아래에서 올라오는 시트)와 찾기(Ctrl K)도 봅니다. ADMIN=users,logs 로 화면을 골라 볼 수 있습니다.
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
@@ -34,7 +35,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages,admin').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages,admin,wait').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
@@ -43,6 +44,7 @@ fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.h
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/admin.html'), path.join(site, 'admin.html'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/wait.html'), path.join(site, 'wait.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
@@ -57,7 +59,7 @@ fs.mkdirSync(OUT, { recursive: true });
     const [w, h, mob] = SIZES[sz];
     const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const iv = views.filter(v => v !== 'pages' && v !== 'admin');
+    const iv = views.filter(v => v !== 'pages' && v !== 'admin' && v !== 'wait');
     if (iv.length) {
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
@@ -439,6 +441,36 @@ fs.mkdirSync(OUT, { recursive: true });
       for (const s of mob ? ['menu', 'cmd'] : ['cmd']) {
         await p.evaluate(s => { location.hash = 'dash!' + s }, s); await p.waitForTimeout(450);
         await audit(`${sz} admin:dash!${s}`, true, s === 'menu' ? '#sheet.on' : '#cmd.on');
+      }
+    }
+    // 첫 진입 덮개(wait.html): 10개 언어 × 단계(start·data·build·scene·done)와 실패(build 에서). 표시등 칸 글자가 칸 밖으로 나가는지(cut),
+    // 덮개 묶음이 화면 가운데인지(offcenter), 화면 밖으로 나가는지(offscreen)도 봅니다. 표시등 판은 화면 낭독에서 빼 두었으므로 따로 잽니다
+    if (views.includes('wait')) {
+      await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+      const WL = (process.env.WAITLANG || 'en,ko,zh,ja,es,pt,fr,ru,ar,id').split(',');
+      for (const lg of WL) for (const st of ['start', 'data', 'build', 'scene', 'done', 'err']) {
+        const q = st === 'err' ? 'stage=build&err=1' : 'stage=' + st;
+        await p.goto('file://' + site + `/wait.html?ui=0&lang=${lg}&${q}`); await p.waitForTimeout(st === 'start' ? 900 : 250);
+        const key = `${sz} wait:${lg}/${st}`;
+        const res = await p.evaluate(() => window.__fit('.v2-wait'));
+        const own = await p.evaluate(() => {
+          // 창·표시등 판·문구·흐르는 선을 한 묶음으로 잰다 (벽 그림은 일부러 화면 밖까지 그려지므로 빼고 창 상자만)
+          const out = [], vw = innerWidth, vh = innerHeight, R = [...document.querySelectorAll('.v2w-win,.v2w-pan,.v2w-t,.v2w-sw')].map(e => e.getBoundingClientRect());
+          const g = { left: Math.min(...R.map(r => r.left)), right: Math.max(...R.map(r => r.right)), top: Math.min(...R.map(r => r.top)), bottom: Math.max(...R.map(r => r.bottom)) };
+          if (Math.abs((g.left + g.right) / 2 - vw / 2) > 1) out.push({ kind: 'offcenter', el: '.v2-wait', text: 'centre ' + Math.round((g.left + g.right) / 2) + ' of ' + vw });
+          if (g.left < 0 || g.right > vw || g.top < 0 || g.bottom > vh) out.push({ kind: 'offscreen', el: '.v2-wait', text: [g.left, g.top, g.right, g.bottom].map(Math.round).join(',') });
+          for (const l of document.querySelectorAll('.v2w-l')) {
+            const b = [...l.querySelectorAll('b')].find(x => getComputedStyle(x).display !== 'none'); if (!b) { out.push({ kind: 'cut', el: l.className, text: 'no label' }); continue }
+            const lr = l.getBoundingClientRect(), br = b.getBoundingClientRect();
+            if (br.left < lr.left + 3 || br.right > lr.right - 3 || br.top < lr.top || br.bottom > lr.bottom) out.push({ kind: 'cut', el: l.className, text: b.textContent });
+          }
+          const bt = [...document.querySelectorAll('.v2-wait button')].find(x => x.offsetParent);
+          if (bt) { const r = bt.getBoundingClientRect(); if (r.height < 44 || r.width < 44) out.push({ kind: 'target', el: 'button', text: Math.round(r.width) + 'x' + Math.round(r.height) }) }
+          if (document.documentElement.scrollWidth > vw) out.push({ kind: 'hscroll', el: 'page', text: document.documentElement.scrollWidth + '' });
+          return out;
+        });
+        rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(own);
+        if (rep[key].length || ((lg === 'ko' || lg === 'ar' || lg === 'es') && (st === 'build' || st === 'err'))) await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })), await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-wait-${lg}-${st}.png`) });
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;
