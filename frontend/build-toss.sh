@@ -3,7 +3,7 @@ set -e
 
 # 토스 미니앱(앱인토스) 묶음 만들기: frontend 폴더에서 `npm run build:toss` → wewantpeace.ait
 # 화면은 웹과 같은 새 캐빈(NEXT_PUBLIC_V2_HOME=1). 토스 전용 차이는 lib/v2/toss.ts, app/layout.tsx(확대 막기·옛 주소 옮기기),
-# app/page.tsx(/ 에서 캐빈), granite.config.ts(토스 뒤로가기 끔).
+# app/page.tsx(/ 에서 캐빈), apps-in-toss.config.ts(토스 뒤로가기 끔, SDK 3.x 설정).
 # 올리기: npx ait deploy --api-key <토스 콘솔 API 키> (키는 저장소에 두지 않는다)
 
 # ── 토스 미니앱 빌드 환경변수 ──
@@ -64,7 +64,10 @@ cp next.config.toss.js next.config.js
 # 2) 정적 묶음에 못 들어가는 것 치우기
 stash
 
-# 3) granite build (.next-toss 에 정적 파일 → wewantpeace.ait)
-#    ait 는 .next-toss/web/index.html 이 이미 있으면 웹 빌드를 건너뛰고 옛 파일로 묶는다: 매번 지우고 새로 만든다
+# 3) 웹 빌드: .next-toss 에 정적 파일(index.html 등). 옛 결과물이 섞이지 않게 매번 지우고 새로 만든다
 rm -rf .next-toss
+npx next build
+
+# 4) 묶기: SDK 3.x 의 ait build 는 웹 빌드를 하지 않고 apps-in-toss.config.ts 의 webBundleDir(.next-toss)을
+#    그대로 wewantpeace.ait 에 담는다
 npx ait build
