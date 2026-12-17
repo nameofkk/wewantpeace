@@ -24,7 +24,7 @@ WWPL10N.add("zh", {
   ". A key is shown once, when it is made.": "|。密钥只在创建时显示一次。",
   ". For information only, not for safety decisions.": "。仅供参考，不可用于安全决策。",
   ". iPhone app planned.": "。iPhone 应用正在筹备。",
-  ". No renewal and nothing more to pay.": "|。不续费，也无需再付费。",
+  ". No renewal and nothing more to pay.": "|。不会续费，也无需再付费。",
   ". Pro": "。Pro",
   ". Quote it if you write to us.": "|。联系我们时请提供此编号。",
   ". The brief starts once you open it. The link works for 7 days.": "|。打开链接即完成订阅。链接 7 天内有效。",
@@ -37,14 +37,14 @@ WWPL10N.add("zh", {
   "1 like": "1 个赞",
   "1 more below": "下方还有 1 项",
   "1 of 5 today": "今天 1/5",
-  "1 or 2": "1–2 人",
+  "1 or 2": "1～2 人",
   "1 outlet": "1 家媒体",
   "1 safety check-in contact": "1 位平安确认联系人",
   "1 upvote": "1 个赞同",
   "1 year": "1 年",
   "10 or more deaths, or a country-wide emergency": "10 人以上死亡，或全国进入紧急状态",
   "10 places, 50 alerts a day, daily or weekly summaries, 30 days of history. 7 days free, no card": "10 个地点、每天 50 条提醒、每日或每周摘要、30 天历史记录。免费试用 7 天，无需银行卡",
-  "11 to 50": "11–50 人",
+  "11 to 50": "11～50 人",
   "2 by 2": "2×2",
   "2 outlets": "2 家媒体",
   "2 to 20 letters, numbers or _": "2 到 20 个字母、数字或 _",
@@ -52,9 +52,9 @@ WWPL10N.add("zh", {
   "24 h · Pro": "24 小时 · Pro",
   "3 calendars": "3 个日历",
   "3 independent outlets, at most 5 a day": "3 家独立媒体，每天最多 5 条",
-  "3 min read · sources and times inside": "3 分钟读完 · 内含来源和时间",
+  "3 min read · sources and times inside": "3 分钟读完 · 附来源和时间",
   "3 people, industry impact, team alerts to Slack or Teams, CSV and API": "3 人、行业影响、发到 Slack 或 Teams 的团队提醒、CSV 和 API",
-  "3 to 10": "3–10 人",
+  "3 to 10": "3～10 人",
   "3 years": "3 年",
   "30 days in the time machine": "时光机 30 天",
   "30 days of history": "30 天历史记录",
@@ -75,17 +75,17 @@ WWPL10N.add("zh", {
   "[ See Business ]": "[ 查看 Business ]",
   "[ Try again ]": "[ 重试 ]",
   "a budget decision, no one hurt": "预算决定，无人受伤",
-  "A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.": "3 家独立媒体报道后，变化才会标为已确认刊出。只有一两家时，先列在“等待第三家媒体”下。",
+  "A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.": "3 家独立媒体都报道后，才作为已确认的变化刊出。只有一两家时，先列在“等待第三家媒体”下。",
   "a day": "|条/天",
   "a day per person; critical events always arrive": "|条（每人每天）；重大事件一律送达",
   "A dedicated analyst": "专属分析师",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "桌面小组件显示地球仪。你关注的国家发生变化时，iPhone 会在灵动岛显示最长 8 小时，锁屏小组件会保留最新消息。安卓则有主屏幕小组件。",
   "A drop in both signals usually means a real cut, not one network's fault.": "两种信号同时下降，通常意味着真正的断网，而不是某个网络的故障。",
-  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "一枚瞄准利雅得的胡塞导弹被拦截，美国封锁导致伊朗海上石油出口中断。基辅一起汽车爆炸造成四人死亡，一次导弹袭击损坏了南桥。",
+  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "胡塞武装射向利雅得的一枚导弹遭拦截，美国的封锁使伊朗海上石油出口中断。基辅一起汽车爆炸造成四人死亡，南桥在导弹袭击中受损。",
   "A is the highest grade.": "A 为最高等级。",
   "A is the highest.": "A 为最高。",
   "A letter every Monday morning": "每周一早上的一封信",
-  "A link to the globe as it is now": "指向地球仪当前状态的链接",
+  "A link to the globe as it is now": "当前地球仪画面的链接",
   "a month": "|/月",
   "a month for": "|起，含",
   "a month for 3 people.": "|起（3 人）。",
@@ -93,11 +93,11 @@ WWPL10N.add("zh", {
   "A news globe that only shows changes three outlets agree on": "新闻地球仪：只显示三家媒体一致报道的变化",
   "A pin appears when three outlets agree": "三家媒体报道一致时会出现图钉",
   "a policy step, no one hurt": "政策措施，无人受伤",
-  "A quiet week: nothing new passed our three-outlet check.": "平静的一周：没有新消息通过我们的三家媒体核查。",
-  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "你关注地点的一条报道，一直计数到第三家独立媒体确认。结束后最多保留四小时。",
+  "Nothing new passed our three-outlet check this week.": "本周没有新消息通过三家媒体核查。",
+  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "你关注地点的报道，计数到第三家独立媒体确认为止。事件结束后最多保留四小时。",
   "A secure page from our payment provider opens here.": "这里会打开支付服务商的安全付款页面。",
   "A service level agreement": "服务等级协议（SLA）",
-  "A service level agreement (SLA)": "服务水平协议（SLA）",
+  "A service level agreement (SLA)": "服务等级协议（SLA）",
   "A small window for Windows and macOS that stays above your other windows.": "适用于 Windows 和 macOS 的小窗口，始终置顶显示。",
   "a year": "|/年",
   "A yearly composite.": "年度合成影像。",
@@ -117,7 +117,7 @@ WWPL10N.add("zh", {
   "Add a contact first. They confirm by email, then your check-ins reach them.": "请先添加联系人。对方通过邮件确认后，就能收到你的平安消息。",
   "Add a country": "添加国家",
   "Add a link": "添加链接",
-  "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "添加另一家媒体的报道链接，或指出错误的地点或主题。经核实的链接可获得贡献者徽章。",
+  "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "添加另一家媒体的报道链接，或指出错误的地点或主题。链接经核实后，可获得贡献者徽章。",
   "Add a place": "添加地点",
   "Add a source": "添加来源",
   "Add a widget": "添加小组件",
@@ -231,7 +231,7 @@ WWPL10N.add("zh", {
   "Board": "公告板",
   "Bombing": "轰炸",
   "Both plans include": "两种方案都包含",
-  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "两者默认开启。你第一次点按或按键后才会出声，你的选择会保存在这台设备上。",
+  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "两项默认开启。首次点按或按键后才会出声，选择会保存在这台设备上。",
   "Brief card": "简报卡片",
   "Browser": "浏览器",
   "Business": "Business",
@@ -285,6 +285,7 @@ WWPL10N.add("zh", {
   "Check in": "报平安",
   "Check the details and try again.": "请检查填写的内容后重试。",
   "Check the link. It should start with https://": "请检查链接，应以 https:// 开头。",
+  "Check your connection, then try again.": "请检查网络连接后重试。",
   "Check your email": "请查看你的邮箱",
   "Check your inbox": "请查看收件箱",
   "check-in contacts": "|位平安确认联系人",
@@ -309,7 +310,7 @@ WWPL10N.add("zh", {
   "Collapse": "收起",
   "Collection": "采集情况",
   "Collector heartbeat": "采集器状态",
-  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "哥伦比亚爆炸袭击显示有 12 个来源。只有 1 家媒体报道了 13 起袭击这个数字。已移至未确认。",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "哥伦比亚爆炸袭击曾显示 12 个来源。13 起袭击这一数字仅 1 家媒体报道，已移至未确认。",
   "Compact": "紧凑",
   "Company": "公司",
   "Compare plans": "比较方案",
@@ -356,6 +357,8 @@ WWPL10N.add("zh", {
   "correction": "|条更正",
   "Corrections": "更正记录",
   "corrections": "|条更正",
+  "Could not load this notice": "无法加载这条通知",
+  "Could not load this story": "无法加载这条报道",
   "Could not save that change.": "无法保存此更改。",
   "Couldn't load the latest version. Showing what we had at": "无法加载最新版本。当前显示的内容截至",
   "Couldn't load the weekly report": "无法加载每周报告",
@@ -380,13 +383,13 @@ WWPL10N.add("zh", {
   "Create account": "创建账号",
   "Create an account": "创建账号",
   "Create an account first": "请先创建账号",
-  "Create your account": "创建你的账号",
-  "Create your free account": "创建你的免费账号",
+  "Create your account": "创建账号",
+  "Create your free account": "创建免费账号",
   "Creating your account": "正在创建账号",
   "Crew documents": "乘员文件",
   "Critical": "严重",
   "critical": "严重",
-  "Critical events arrive even past the daily limit": "严重事件即使超过每日上限也会送达",
+  "Critical events arrive even past the daily limit": "重大事件即使超过每日上限也会送达",
   "Critical events arrive right away, past the limit and the summary": "重大事件不受上限和摘要限制，立即送达",
   "Critical events still arrive right away.": "重大事件仍会立即送达。",
   "Cross-checks": "交叉核对",
@@ -412,7 +415,7 @@ WWPL10N.add("zh", {
   "Data and images": "数据与图像",
   "Data deletion": "数据删除",
   "Date": "日期",
-  "date needed": "待定日期",
+  "date needed": "日期待定",
   "days in the time machine": "|天时光机记录",
   "days,": "|天，每次",
   "Dear reader,": "亲爱的读者：",
@@ -463,7 +466,7 @@ WWPL10N.add("zh", {
   "Done": "完成",
   "Donetsk oblast": "顿涅茨克州",
   "Dopinglab (registered in Korea as 도핑연구소)": "Dopinglab（韩国注册名：도핑연구소）",
-  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab（韩国注册名称：도핑연구소）· 代表",
+  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab（韩国注册名：도핑연구소）· 代表",
   "Dots: stories by hour": "圆点：每小时的消息",
   "Down": "中断",
   "Download PDF": "下载 PDF",
@@ -472,15 +475,15 @@ WWPL10N.add("zh", {
   "Drone strike on Odesa port": "敖德萨港遭无人机袭击",
   "drone strike on the port, 4 outlets": "港口遭无人机袭击，4 家媒体",
   "Dynamic Island": "灵动岛",
-  "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "每个琥珀色圆顶代表 EASA 向航空公司发出的一条冲突风险警告。它位于公告给出的位置，而非边境。",
+  "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "每个琥珀色圆顶是 EASA 向航空公司发出的一条冲突风险警告，标在公告给出的位置，而不是边境上。",
   "Each dot is a story, at the hour of its latest report": "每个圆点代表一条消息，按最新报道时间放置",
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "每个事件按类型绘制：风暴是云旋，袭击是闪光，导弹是飞行轨迹，封锁是海上的一条线。这些形状是放在报道地点的符号，不是卫星图像。",
   "Each friend who joins counts toward a free month of Pro.": "每位加入的朋友都计入一个月免费 Pro。",
-  "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "每个图层都来自发布该数据的机构。冲突图层绘制最近 24 小时的袭击，并把已确认与估计分开显示。时光机可回看 7 天，付费方案可回看 30 天和 90 天。",
+  "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "每个图层都来自发布该数据的机构。冲突图层绘制最近 24 小时的袭击，并把已确认与估计分开显示。时光机可回看 7 天，付费方案可回看 30 天或 90 天。",
   "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "每一家都是独立的编辑部。多家媒体转载的通讯社稿件只算一次。",
-  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "每家报道的媒体、报道时间和报道链接。我们修正地点或数量时，修正记录会公开。",
-  "Each size shows one thing, so it reads at a glance.": "每种尺寸只显示一件事，一眼就能看懂。",
-  "Each story opens on this tablet. Its sources and headlines are listed there.": "每条消息都在这台平板上打开，来源和标题列在那里。",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "报道该消息的每家媒体、时间和原文链接。修正地点或数量时，记录会公开。",
+  "Each size shows one thing.": "每种尺寸显示一项内容。",
+  "Each story opens on this tablet. Its sources and headlines are listed there.": "每条消息都会在这台平板上打开，并列出来源和标题。",
   "Earlier versions open from the revision list.": "可从版本列表打开旧版本。",
   "Earthquake": "地震",
   "Easing": "缓和",
@@ -507,7 +510,7 @@ WWPL10N.add("zh", {
   "Enter an email like name@example.com.": "请输入类似 name@example.com 的邮箱。",
   "Enter the cabin": "进入舱室",
   "Enter the email address they read.": "请输入对方会查看的邮箱地址。",
-  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "输入你登录用的邮箱。我们会发送设置新密码的链接，一小时内有效。",
+  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "请输入登录邮箱。我们会发送重设密码的链接，一小时内有效。",
   "Enter the year you were born, like 1990.": "请输入出生年份，例如 1990。",
   "Enter your password once more to delete": "再次输入密码即可删除",
   "Enter your password.": "请输入密码。",
@@ -518,7 +521,7 @@ WWPL10N.add("zh", {
   "Ethiopia": "埃塞俄比亚",
   "Europe": "欧洲",
   "Event": "事件发生",
-  "Events over time": "事件随时间变化",
+  "Events over time": "事件走势",
   "Every brief has a link to stop it.": "每期简报都附有退订链接。",
   "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "消息的每次改动都会连同时间列在这里。改过的行在页边有竖线。",
   "Every change to a story is listed with its time. The old wording stays in the file.": "每次修改都会连同时间列出，旧的措辞保留在档案中。",
@@ -526,7 +529,7 @@ WWPL10N.add("zh", {
   "Every event with a place was added.": "所有带地点的日程都已添加。",
   "Every morning,": "每天早上，",
   "Every pin lists its sources": "每个图钉都列出了来源",
-  "Every source count, label and correction": "每个来源数、标记和更正",
+  "Every source count, label and correction": "所有来源数、标记和更正",
   "Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.": "来源数、标记和更正对所有人免费。付费可以关注更多地点、收到更多提醒，并查看地球仪的历史记录。",
   "Everything in Pro": "Pro 的全部功能",
   "Exercise increased caution.": "提高警惕。",
@@ -539,7 +542,7 @@ WWPL10N.add("zh", {
   "FAST": "快速",
   "Fast alerts": "快速提醒",
   "Fast alerts off. Only verified changes reach you.": "快速提醒已关闭。只会收到已确认的变化。",
-  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "快速提醒已开启。它们在第三家媒体确认之前送达，所以每条都标为未确认。",
+  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "快速提醒已开启。提醒会在第三家媒体确认前送达，因此每条都标为“未确认”。",
   "Feb": "2月",
   "FEB": "2月",
   "February": "2月",
@@ -551,7 +554,7 @@ WWPL10N.add("zh", {
   "Finance": "金融",
   "Finish in your email app": "在邮件应用中完成",
   "Finish your account first.": "请先完成账号创建。",
-  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "火情数据：NASA FIRMS (MODIS, VIIRS NOAA-20)",
+  "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "火情数据：NASA FIRMS（MODIS、VIIRS NOAA-20）",
   "Fires": "火情",
   "First brief": "首期简报",
   "First issued": "首次发布",
@@ -588,7 +591,7 @@ WWPL10N.add("zh", {
   "Free for everyone": "对所有人免费",
   "Free includes": "免费版包括",
   "Free plan": "免费方案",
-  "Free, by email, no account. Monday mornings.": "免费，邮件发送，无需账号。每周一早上。",
+  "Free, by email, no account. Monday mornings.": "免费，无需账号，每周一早上发到邮箱。",
   "Free, no ads": "免费，无广告",
   "Free. 2 places, 5 alerts a day": "免费。2 个地点，每天 5 条提醒",
   "Free:": "免费：",
@@ -599,9 +602,9 @@ WWPL10N.add("zh", {
   "from": "|每月",
   "From": "每月",
   "From email": "来自邮件",
-  "From Pro": "来自 Pro",
+  "From Pro": "Pro 功能",
   "from the weekly email": "摘自每周邮件",
-  "From trade data for the countries involved. Not investment advice: we do not name securities or predict prices.": "依据相关国家的贸易数据。并非投资建议：我们不点名证券，也不预测价格。",
+  "From trade data for the countries involved. Not investment advice: we do not name securities or predict prices.": "依据相关国家的贸易数据。不构成投资建议：我们不列出具体证券，也不预测价格。",
   "Gaza City": "加沙城",
   "Gaza Civil Defence": "加沙民防部门",
   "Gaza Strip": "加沙地带",
@@ -611,7 +614,7 @@ WWPL10N.add("zh", {
   "Get up to 50 alerts a day, or a daily or weekly summary": "每天最多收到 50 条提醒，或每日、每周摘要",
   "Getting worse": "正在恶化",
   "getting worse": "|处恶化",
-  "Globe card": "地球卡片",
+  "Globe card": "地球仪卡片",
   "Globe shows today": "地球仪显示今天",
   "Go back 30 days and share a moment": "回看 30 天并分享某一刻",
   "Go now": "立即前往",
@@ -620,7 +623,7 @@ WWPL10N.add("zh", {
   "Google sign-in does not work in this in-app browser. Open the page in Chrome or Safari, or use email.": "此应用内浏览器无法使用 Google 登录。请在 Chrome 或 Safari 中打开此页面，或使用邮箱。",
   "Grouped under WeWantPeace, with the outlet count in the title.": "归在 WeWantPeace 下，标题中显示媒体数。",
   "Have a promo code?": "有优惠码？",
-  "Headline machine translated by AI. Original:": "标题由 AI 机器翻译。原文：|",
+  "Headline machine translated by AI. Original:": "标题由 AI 翻译。原文：|",
   "Headlines": "标题",
   "headlines only": "仅标题",
   "Headlines, outlet names and links. The full story is at the outlet.": "标题、媒体名称和链接。全文请见原媒体。",
@@ -646,7 +649,7 @@ WWPL10N.add("zh", {
   "Hollow": "空心",
   "Home screen": "主屏幕",
   "Home screen widgets": "主屏幕小组件",
-  "Home screen, lock screen and the Dynamic Island, with the same outlet counts.": "主屏幕、锁屏和灵动岛，媒体数完全一致。",
+  "Home screen, lock screen and the Dynamic Island, with the same outlet counts.": "主屏幕、锁屏和灵动岛显示相同的媒体数。",
   "Hosted in": "收容国",
   "hosted in": "按收容国",
   "Hosting": "托管服务",
@@ -669,8 +672,8 @@ WWPL10N.add("zh", {
   "If an account uses": "如果有账号使用|",
   "If it was merged": "如果已合并",
   "If the English and Korean versions differ, the Korean version applies.": "英文版与韩文版不一致时，以韩文版为准。",
-  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "如果你住在欧盟、英国或瑞士：付款前我们会请你同意立即开始方案，开始后即失去 14 天撤回权。你仍可随时关闭续费。",
-  "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "影像：NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
+  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "若你居住在欧盟、英国或瑞士，付款前我们会请你同意立即开始方案，开始后即失去 14 天撤回权。你仍可随时关闭续费。",
+  "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "影像：NASA GIBS / NASA Black Marble（VIIRS、NOAA-21）",
   "Import": "导入",
   "Import trips from 3 calendars": "从 3 个日历导入行程",
   "Import trips from a calendar": "从日历导入行程",
@@ -695,17 +698,17 @@ WWPL10N.add("zh", {
   "Industry impact": "行业影响",
   "Industry impact and team alerts": "行业影响和团队提醒",
   "industry impact on a story": "消息的行业影响",
-  "Industry impact summarizes the sources. It does not name securities or predict prices.": "行业影响是对来源的摘要，不点名任何证券，也不预测价格。",
+  "Industry impact summarizes the sources. It does not name securities or predict prices.": "行业影响是对来源的摘要，不列出具体证券，也不预测价格。",
   "Interested in": "感兴趣的功能",
   "Internally displaced": "境内流离失所者",
   "Internet outage · last 48 hours · Pro": "断网 · 最近 48 小时 · Pro",
   "Internet outages": "断网",
-  "Internet outages: IODA, Georgia Tech": "断网数据：IODA, Georgia Tech",
+  "Internet outages: IODA, Georgia Tech": "断网数据：IODA（Georgia Tech）",
   "Investment advice": "投资建议",
   "Invite": "邀请",
   "Invite 3 friends, get a month of Pro": "邀请 3 位朋友，获得一个月 Pro",
   "Invite friends": "邀请朋友",
-  "IODA, Georgia Tech": "IODA, Georgia Tech",
+  "IODA, Georgia Tech": "IODA（Georgia Tech）",
   "iOS sets how often, usually a few times an hour, and again when the app gets an alert.": "刷新频率由 iOS 决定，通常每小时几次，应用收到提醒时也会刷新。",
   "iPhone app:": "iPhone 应用：",
   "iPhone app: not in the App Store yet. The site and the weekly email work on iPhone today.": "iPhone 应用：尚未上架 App Store。网站和每周邮件现在就能在 iPhone 上使用。",
@@ -719,7 +722,7 @@ WWPL10N.add("zh", {
   "It may be old or cut short. Use the link in your latest brief.": "链接可能已过期或不完整。请使用最近一期简报里的链接。",
   "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "链接可能已过期或不完整。请使用最近一封邮件里的链接，或在账号中关闭每周邮件。",
   "It may have moved when we redesigned, or the link was cut short.": "可能在改版时移动了位置，或链接不完整。",
-  "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "它会把最近 7 天打印在这张纸条上：要闻、收到的报道数量和每周邮件的摘要，并附可保存的 PDF。",
+  "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "最近 7 天的内容会打印在这张纸条上：要闻、收到的报道数量和每周邮件的摘要，并附可保存的 PDF。",
   "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "已并入另一条消息，或经审核后删除。提醒和邮件中的链接会转到此页。",
   "Its outlets and corrections moved with it. Search the country to find the newer story.": "媒体和更正记录也已随之转移。请在该国家下查找较新的消息。",
   "Jan": "1月",
@@ -736,7 +739,7 @@ WWPL10N.add("zh", {
   "June": "6月",
   "Just now": "刚刚",
   "just now": "刚刚",
-  "Keep my account": "保留我的账号",
+  "Keep my account": "保留账号",
   "Keep this page open. Your receipt appears here.": "请保持此页面打开。收据会显示在这里。",
   "Kept, as the law requires": "依法保留",
   "Keys 1 to 5": "数字键 1 到 5",
@@ -753,8 +756,8 @@ WWPL10N.add("zh", {
   "Kursk": "库尔斯克",
   "Kursk oblast": "库尔斯克州",
   "Kyiv": "基辅",
-  "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "基辅南桥的消息显示有 36 个来源。只有 3 家媒体报道了这座桥本身，其余 33 家是同一组里无关的消息。数量已更正为 3。",
-  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "基辅南桥遇袭被归到了俄罗斯。已移至乌克兰：俄军袭击了基辅的这座桥。",
+  "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "基辅南桥一事曾显示 36 个来源。只有 3 家媒体报道的是这座桥，其余 33 家报道的是同组中无关的消息。数量已更正为 3。",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "基辅南桥遇袭原归在俄罗斯下，已移至乌克兰：俄军袭击的是基辅的这座桥。",
   "Kyiv, Haifa, Taipei": "Kyiv, Haifa, Taipei",
   "Landslide": "滑坡",
   "Language": "语言",
@@ -783,7 +786,7 @@ WWPL10N.add("zh", {
   "Lift the cover": "掀开保护盖",
   "Lights": "灯光",
   "Lights that vanish can mean a blackout. Compare a few nights, since cloud and moonlight add noise.": "灯光消失可能意味着停电。云层和月光会带来干扰，请对比几个夜晚。",
-  "Lines show 7 days; 30-day lines come with Pro.": "线条显示 7 天；30 天线条随 Pro 提供。",
+  "Lines show 7 days; 30-day lines come with Pro.": "线条显示 7 天；开通 Pro 可看 30 天。",
   "Lines show the last 7 days.": "线条显示最近 7 天。",
   "Link": "链接",
   "Link copied": "链接已复制",
@@ -793,7 +796,7 @@ WWPL10N.add("zh", {
   "Link sent for checking.": "链接已提交审核。",
   "Link sent. A person checks it before it shows.": "链接已发送。人工核对后才会显示。",
   "Link that shows it (optional)": "可佐证的链接（选填）",
-  "Link to share": "要分享的链接",
+  "Link to share": "分享链接",
   "Link to the report": "报道链接",
   "Link to the trip card": "行程卡片链接",
   "Link to this moment": "此刻的链接",
@@ -809,6 +812,8 @@ WWPL10N.add("zh", {
   "Live status": "实时状态",
   "Loading satellite imagery": "正在加载卫星图像",
   "Loading the brief": "正在加载简报",
+  "Loading this notice": "正在加载这条通知",
+  "Loading this story": "正在加载这条报道",
   "Loading. The page keeps what it already has while it refreshes.": "正在加载。刷新期间，页面会保留已有内容。",
   "Local authorities": "地方当局",
   "Location": "位置",
@@ -816,9 +821,9 @@ WWPL10N.add("zh", {
   "Locations blurred to about 55 km.": "位置已模糊到约 55 公里范围。",
   "Lock screen": "锁屏",
   "Log in": "登录",
-  "Log in first, then restore. Purchases belong to your account.": "请先登录，再恢复购买。购买记录属于你的账号。",
+  "Log in first, then restore. Purchases belong to your account.": "请先登录，再恢复购买。购买记录与账号绑定。",
   "Log in first.": "请先登录。",
-  "Log in so we can tell you what we changed.": "请登录，以便我们告诉你改了什么。",
+  "Log in so we can tell you what we changed.": "登录后可查看我们做了哪些更改。",
   "Log in to add": "登录后添加",
   "Log in to add a link.": "登录后才能添加链接。",
   "Log in to follow": "登录后关注",
@@ -869,8 +874,8 @@ WWPL10N.add("zh", {
   "Minimal": "最小",
   "Minimal, beside another app": "最小，在其他应用旁",
   "Mining": "采矿",
-  "Missile fired at Eilat, intercepted": "射向埃拉特的导弹被拦截",
-  "missile from Yemen intercepted, Israeli military": "来自也门的导弹被拦截，以色列军方",
+  "Missile fired at Eilat, intercepted": "射向埃拉特的导弹遭拦截",
+  "missile from Yemen intercepted, Israeli military": "来自也门的导弹遭拦截，以色列军方",
   "Missile strike": "导弹袭击",
   "missile strike": "导弹袭击",
   "Missile strike on Kyiv's Southern Bridge": "基辅南桥遭导弹袭击",
@@ -950,7 +955,7 @@ WWPL10N.add("zh", {
   "No contacts yet. Each one confirms by email before your check-ins reach them.": "还没有联系人。每位联系人需先通过邮件确认，才会收到你的平安消息。",
   "No corrections to this story. If we change anything, it shows here with the time.": "此消息没有更正。如有修改，会连同时间显示在这里。",
   "No earlier version to compare": "没有可对比的旧版本",
-  "No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.": "没有无尽的信息流。在公告板上读今天的简报，或翻阅今天的报纸。然后关掉，明天再来。",
+  "Read today's brief on the board or in today's paper. A new brief comes out every day.": "在公告板或今天的报纸上阅读今日简报。每天出一期新简报。",
   "No industry view for this story yet.": "这条消息暂无行业分析。",
   "No major stories in these 7 days.": "这 7 天没有重大报道。",
   "No major stories this week.": "本周没有重大消息。",
@@ -965,7 +970,7 @@ WWPL10N.add("zh", {
   "No stories": "没有消息",
   "No stories in the last 48 hours. A quiet spell shows as an empty list, not as a lower rank on its own.": "过去 48 小时没有消息。平静期只显示为空列表，本身不会拉低排名。",
   "No stories in the last 7 days.": "近 7 天没有消息。",
-  "No stories in the last 7 days. A quiet week shows as an empty list, not as a lower rank on its own.": "近 7 天没有消息。平静的一周只会显示为空列表，不会因此单独降低排名。",
+  "No stories in the last 7 days. A quiet week shows as an empty list, not as a lower rank on its own.": "近 7 天没有消息。平静的一周只显示为空列表，本身不会拉低排名。",
   "No stories this week": "本周没有消息",
   "No summary yet. It prints here once the weekly email is written.": "暂无摘要。每周邮件写好后会打印在这里。",
   "No trips added": "未添加行程",
@@ -992,10 +997,11 @@ WWPL10N.add("zh", {
   "Note (optional)": "备注（选填）",
   "Note from the person who shared it": "分享者的留言",
   "Notes": "备忘录",
-  "Nothing in the last 7 days": "近 7 天没有",
-  "Nothing is waiting.": "没有待处理的内容。",
+  "Nothing in the last 7 days": "7 天内无报道",
+  "Nothing is waiting.": "没有待确认的消息。",
   "Nothing there? Look in spam, or": "没收到？请查看垃圾邮件，或",
   "Notice": "通知",
+  "NOTICE": "通知",
   "Notifications": "通知",
   "Nov": "11月",
   "NOV": "11月",
@@ -1035,7 +1041,7 @@ WWPL10N.add("zh", {
   "One message to the people below: that you are safe, or that you need help. It names the place you pick here, never your phone's location.": "给下面的人发一条消息：你平安，或你需要帮助。消息里写的是你在这里选的地点，绝不是手机定位。",
   "One missed week does not reset the count.": "错过一周不会让计数归零。",
   "One payment, no renewals": "一次付费，不续费",
-  "One payment, no renewals.": "一次付款，不续费。",
+  "One payment, no renewals.": "一次付费，不续费。",
   "One place as a pin on the globe, its outlet count and when it last changed.": "以地球仪上的图钉显示一个地点，附媒体数和最后变化时间。",
   "one widget.": "1 个小组件。",
   "one.": "1 个。",
@@ -1048,7 +1054,6 @@ WWPL10N.add("zh", {
   "Open the binder": "打开文件夹",
   "Open the card": "打开卡片",
   "Open the console": "打开控制台",
-  "Open the file": "打开档案",
   "Open the first report": "打开首次报道",
   "Open the list view": "打开列表视图",
   "Open the page": "打开页面",
@@ -1103,7 +1108,7 @@ WWPL10N.add("zh", {
   "Path, 24 h": "轨迹，24 小时",
   "Pause the replay": "暂停回放",
   "Pay for Pro now instead": "不试用，直接购买 Pro",
-  "Pay once, keep it.": "一次付费，永久使用。",
+  "One payment, no renewal.": "一次付费，不续费。",
   "Pay with Google Play, in the app": "在应用中通过 Google Play 付款",
   "PAYMENT": "付款",
   "Payment didn't go through. Nothing was charged.": "付款未成功，没有扣费。",
@@ -1111,7 +1116,7 @@ WWPL10N.add("zh", {
   "Payment received": "付款成功",
   "Payment records": "付款记录",
   "PDF not ready": "PDF 尚未就绪",
-  "PDF to keep or share at work": "可保存或在工作中分享的 PDF",
+  "PDF to keep or share at work": "可存档或与同事分享的 PDF",
   "people. The final price depends on team size and features.": "|人。最终价格取决于团队规模和功能。",
   "Period": "时间",
   "Phone": "电话",
@@ -1145,6 +1150,7 @@ WWPL10N.add("zh", {
   "Position given by EASA": "EASA 给出的位置",
   "Post": "发布",
   "Post on X": "发布到 X",
+  "Posted": "发布于",
   "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "按 1 到 5，或使用这些按键来切换。列表会以报纸形式打开今天的简报，无需地球仪也能读。",
   "Press and hold: the place, the headline, each outlet and when it reported.": "长按：地点、标题、每家媒体及其报道时间。",
   "Preview": "预览",
@@ -1189,7 +1195,7 @@ WWPL10N.add("zh", {
   "Public log": "公开记录",
   "Purchases restored": "已恢复购买",
   "Push at night": "夜间推送",
-  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "把地球仪放到你的桌面和锁屏上，或分享一张始终带有来源数的卡片。",
+  "Put the globe on your desktop and lock screen, or share a card that always carries its source count.": "把地球仪放到桌面和锁屏上，或分享一张始终带有来源数的卡片。",
   "Put the tablet down": "放下平板",
   "QR code for the WeWantPeace Android app on Google Play": "Google Play 上 WeWantPeace 安卓应用的二维码",
   "Quiet hours": "免打扰时段",
@@ -1221,7 +1227,7 @@ WWPL10N.add("zh", {
   "Recorded events": "记录的事件",
   "Rectangle": "矩形",
   "Red and green": "红色和绿色",
-  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "红色表示报道量高于该国近期的正常范围；绿色表示低于。它描述的是报道量，不是谁对谁错。",
+  "Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.": "红色表示报道量高于该国自身的近期范围，绿色表示低于。颜色反映的是报道量，不代表谁对谁错。",
   "Reddit": "Reddit",
   "Reference": "编号",
   "Refresh": "刷新",
@@ -1242,7 +1248,7 @@ WWPL10N.add("zh", {
   "Report one from any story. Every correction is printed here, with its time.": "可在任何一条消息中报告错误。每次更正都会连同时间刊登在这里。",
   "Report sent. A person reviews it.": "报告已发送，会由人工审核。",
   "Reports in the last 24 h": "最近 24 小时的报道",
-  "Reports read": "读取报道",
+  "Reports read": "已读取报道",
   "Representative": "代表人",
   "Request Account & Data Deletion": "申请删除账号和数据",
   "Required": "必填",
@@ -1299,7 +1305,7 @@ WWPL10N.add("zh", {
   "See the phone widgets": "查看手机小组件",
   "See you next Monday,": "下周一见，",
   "See your account": "查看账号",
-  "See your list": "查看你的列表",
+  "See your list": "查看列表",
   "Seen it reported somewhere else, or spotted a mistake?": "在别处看到过这条报道，或发现了错误？",
   "Select the address and copy it": "请选中地址并复制",
   "Select the link to copy": "请选中链接后复制",
@@ -1342,7 +1348,7 @@ WWPL10N.add("zh", {
   "Share card": "分享卡片",
   "Share this moment": "分享此刻",
   "Share this story": "分享这条消息",
-  "Share your invite link": "分享你的邀请链接",
+  "Share your invite link": "分享邀请链接",
   "Shared moment": "分享的时刻",
   "Shelf": "架子",
   "Shelling": "炮击",
@@ -1373,7 +1379,7 @@ WWPL10N.add("zh", {
   "Skip intro": "跳过开场",
   "Skip tour": "跳过导览",
   "Slack and Teams": "Slack 和 Teams",
-  "Slack, Teams": "Slack, Teams",
+  "Slack, Teams": "Slack、Teams",
   "Small": "小",
   "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "实线标记是经过审核的 UCDP 记录，虚线是根据新闻报道估计的事件。位置已模糊到约 55 公里范围。死亡人数仅来自 UCDP 记录。",
   "Something else": "其他",
@@ -1408,15 +1414,15 @@ WWPL10N.add("zh", {
   "Still mapping": "制图中",
   "Still on Free after an hour? Write to": "过了一小时仍是免费版？请用收据上的邮箱写信至",
   "Stop sharing": "停止分享",
-  "Stop the brief": "停止简报",
-  "Stop the weekly brief?": "要停止每周简报吗？",
-  "Stop the weekly email": "停止每周邮件",
-  "Stop the weekly email?": "要停止每周邮件吗？",
+  "Stop the brief": "退订简报",
+  "Stop the weekly brief?": "要退订每周简报吗？",
+  "Stop the weekly email": "退订每周邮件",
+  "Stop the weekly email?": "要退订每周邮件吗？",
   "Stories": "消息",
   "stories": "条消息",
   "stories checked": "条消息已核查",
   "stories checked, updated": "条消息已核查，更新于",
-  "Stories come from the sources and our checks, not from a person assigned to your team.": "消息来自来源和我们的核查，而不是分配给你团队的专人。",
+  "Stories come from the sources and our checks, not from a person assigned to your team.": "消息来自各来源和我们的核查，没有为你的团队指派专人。",
   "Stories grouped": "已归组的消息",
   "stories on file": "条存档",
   "Stories placed by the hour of their latest report": "按最新报道时刻排列的消息",
@@ -1456,10 +1462,10 @@ WWPL10N.add("zh", {
   "Technology": "科技",
   "Telegram": "Telegram",
   "Telegram channels": "Telegram 频道",
-  "Tell people you trust that you are safe": "告诉你信任的人你平安",
+  "Tell people you trust that you are safe": "向信任的人报平安",
   "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "如果消息归错国家或事实有误，请告诉我们。每条都由人工审核。",
   "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "如果地点、主题或事实有误，请告诉我们，或添加其他媒体报道的链接。每条都由人工审核。",
-  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "告诉我们哪里看起来不对。每份报告都由人工审核，每次修正都会连同时间列在更正记录中。",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "告诉我们哪里有问题。每份报告都由人工审核，每次修正都会连同时间列在更正记录中。",
   "Terms": "条款",
   "Terms of Service": "服务条款",
   "Terms of service": "服务条款",
@@ -1484,13 +1490,13 @@ WWPL10N.add("zh", {
   "that outlet": "那家媒体",
   "The": "|",
   "The 3D globe, today": "今天的 3D 地球仪",
-  "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "空军称，轰炸机在萨拉托夫州上空发射了巡航导弹。同一次袭击也在今天的消息中。",
+  "The Air Force said cruise missiles were launched by bombers over the Saratov region. The same strike is in today's stories.": "空军称，轰炸机在萨拉托夫州上空发射了巡航导弹。这次袭击也列在今天的消息中。",
   "the alert limit": "提醒上限",
   "The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.": "API 面向需要在自有工具中使用消息、标记和更正记录的团队与机构。随 Business 方案提供：每个团队 3 个密钥，每天 2,000 次调用。",
   "the App Store": "App Store",
   "The board": "公告板",
   "The brief": "简报",
-  "The brief is stopped": "简报已停止",
+  "The brief is stopped": "简报已退订",
   "The Business plan is for companies that look after staff or operations abroad. Everything listed here works today.": "Business 方案面向在海外有员工或业务的公司。这里列出的功能现在都能用。",
   "The Business plan shows which industries this could touch, with sources.": "Business 方案会说明这可能影响哪些行业，并附来源。",
   "The console": "控制台",
@@ -1499,9 +1505,9 @@ WWPL10N.add("zh", {
   "the first person": "第一个",
   "The first place you follow, and its outlet count": "首个关注地点及媒体数",
   "the GDELT Project": "GDELT 项目",
-  "The globe is taking a while.": "地球仪加载需要一些时间。",
+  "The globe is taking a while.": "地球仪加载较慢。",
   "The globe showed no stories at that time.": "当时地球仪上没有消息。",
-  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.": "地球仪显示最近 24 小时。往前 7 天免费；30 天是 Pro，90 天是 Business 方案。",
+  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.": "地球仪显示最近 24 小时。回看 7 天免费；30 天需 Pro，90 天需 Business 方案。",
   "The globe with a dot at the place, and the count, 2/3.": "地球仪上标出地点的点，以及计数 2/3。",
   "the Houthi claim and the Israeli military": "胡塞武装的声明和以色列军方",
   "the invite card": "邀请卡片",
@@ -1516,15 +1522,15 @@ WWPL10N.add("zh", {
   "The payment did not go through, so nothing was charged. You can try again here.": "付款未成功，因此没有扣款。你可以在这里重试。",
   "The PDF downloads in the real app.": "PDF 会在正式应用中下载。",
   "The person who made it stopped sharing it, or removed the place.": "创建者已停止分享，或删除了该地点。",
-  "The person who made it turned it off, or the link was cut short when it was copied.": "创建者已关闭它，或复制时链接不完整。",
+  "The person who made it turned it off, or the link was cut short when it was copied.": "创建者已关闭链接，或复制时链接不完整。",
   "the place limit": "地点上限",
   "the plans page": "方案页面",
   "The same 1200 by 630 image a shared link shows. Every card carries its source count.": "与分享链接时显示的 1200×630 图片相同。每张卡片都带有来源数。",
   "The same alerts as the phone, through the system notifications.": "与手机相同的提醒，通过系统通知发送。",
   "The same brief and the same sources, printed": "同样的简报、同样的来源，印成报纸",
-  "The same globe, larger, with the whole brief beside it.": "同样的地球仪，更大，旁边附完整简报。",
+  "The same globe, larger, with the whole brief beside it.": "更大的同款地球仪，旁边附完整简报。",
   "The same information in Android's own widget style, tinted by your wallpaper.": "同样的信息，采用 Android 原生小组件样式，随壁纸着色。",
-  "The same sources for everyone.": "对所有人都是同样的来源。",
+  "The same sources for everyone.": "所有人看到的来源都一样。",
   "The satellite imagery did not load.": "卫星图像加载失败。",
   "The shelf": "架子",
   "the staff pages": "工作人员页面",
@@ -1535,19 +1541,19 @@ WWPL10N.add("zh", {
   "The week's summary from the weekly email": "每周邮件里的本周摘要",
   "The week's top stories and its summary on one page, with a PDF to keep.": "一页呈现本周要闻和摘要，并附可保存的 PDF。",
   "The weekly brief, by email": "每周简报，邮件发送",
-  "The weekly email is stopped": "每周邮件已停止",
+  "The weekly email is stopped": "每周邮件已退订",
   "The weekly report": "每周报告",
   "the weekly report": "每周报告",
   "The weekly report is part of the Business plan": "每周报告属于 Business 方案",
   "The weekly report is part of the Business plan.": "每周报告属于 Business 方案。",
-  "The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.": "每周报告属于 Business 方案。它会把最近 7 天打印在这张纸条上：要闻、收到的报道数量，以及每周邮件的摘要。",
+  "The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.": "每周报告属于 Business 方案。最近 7 天的内容会打印在这张纸条上：要闻、收到的报道数量，以及每周邮件的摘要。",
   "the WWP crew": "WWP 乘员组",
   "Then back to Free. Nothing is charged.": "之后回到免费版。不会收费。",
   "Then you go back to Free. Nothing renews.": "之后回到免费版，不会续费。",
   "There is nothing to renew.": "无需续费。",
   "There's no page at this address": "此地址没有页面",
-  "They drop down under the ALERTS lamp at the top": "它们会从顶部“提醒”指示灯下方落下",
-  "Things are easing": "局势正在缓和",
+  "They drop down under the ALERTS lamp at the top": "从顶部“提醒”指示灯下方落下",
+  "Reporting is easing": "报道正在减少",
   "This deletes": "将在网页和应用中删除",
   "This is not an emergency service. In an emergency call your local emergency number.": "这不是紧急救援服务。遇到紧急情况，请拨打当地的紧急电话。",
   "This is the last step. It deletes": "这是最后一步，将删除",
@@ -1580,13 +1586,13 @@ WWPL10N.add("zh", {
   "Today": "今天",
   "Today's brief": "今日简报",
   "Today's brief and every source": "今天的简报和所有来源",
-  "Today's brief on the globe, the top three with their counts; stretch it to show more.": "地球仪上的今日简报，前三个及其数量；拉大可显示更多。",
-  "Today's brief, 3 to 5 verified changes": "今天的简报，3 到 5 个已确认的变化",
+  "Today's brief on the globe, the top three with their counts; stretch it to show more.": "地球仪上的今日简报，显示前三条及媒体数；拉大可显示更多。",
+  "Today's brief, up to 5 verified changes": "今日简报，最多 5 个已确认的变化",
   "Today's brief, every source, 2 places and 5 alerts a day, free. No card.": "今天的简报、所有来源、2 个地点、每天 5 条提醒，免费。无需银行卡。",
   "Today's brief, every source, 2 places, 7 days of history": "今天的简报、所有来源、2 个地点、7 天历史记录",
   "Today's brief, list view": "今天的简报，列表视图",
-  "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "今日简报：每个已确认的变化是地球仪上的一个点，并列出前三个及其数量。",
-  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "今天的简报：最多五个变化，读完就好。每条都注明报道的媒体，红色或绿色表示报道在增加还是减少。",
+  "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "今日简报：每个已确认的变化在地球仪上显示为一个点，并列出前三条及媒体数。",
+  "Today's brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.": "今日简报最多列出五个变化。每条都注明报道的媒体，红色或绿色表示报道在增加还是减少。",
   "Today's paper": "今天的报纸",
   "Today's verified changes, each with its sources.": "今天已确认的变化，每条都附来源。",
   "Today's verified changes, newest first.": "今天已确认的变化，最新的在前。",
@@ -1599,7 +1605,7 @@ WWPL10N.add("zh", {
   "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "导览结束。按 1 到 5 或这些按键，在舱室中移动。",
   "Tourism": "旅游",
   "Town-level location": "城镇级位置",
-  "Travel advisories": "旅行警示",
+  "Travel advisories": "旅行警告",
   "Travel advisory": "旅行警告",
   "Travel pass": "旅行通行证",
   "Travel pass (30 days)": "旅行通行证（30 天）",
@@ -1646,7 +1652,7 @@ WWPL10N.add("zh", {
   "Unfollowed": "已取消关注",
   "UNHCR Refugee Population Statistics Database": "UNHCR Refugee Population Statistics Database",
   "Unlimited": "不限",
-  "Unlocked just now:": "刚刚解锁：",
+  "Now included:": "现已包含：",
   "Up to": "最多",
   "Up to 200 alerts a day": "每天最多 200 条提醒",
   "Up to 3 countries, every Monday, with sources. Free, no account.": "最多 3 个国家，每周一发送，附来源。免费，无需账号。",
@@ -1654,7 +1660,7 @@ WWPL10N.add("zh", {
   "Up to 5 alerts a day": "每天最多 5 条提醒",
   "Up to 50 alerts a day": "每天最多 50 条提醒",
   "Up to 50 alerts a day, or a daily or weekly summary": "每天最多 50 条提醒，或每日、每周摘要",
-  "Up to five changes, then you're done": "最多五个变化，读完就好",
+  "Each brief has up to five changes": "每期简报最多五个变化",
   "Updated": "更新于",
   "Upgrade": "升级",
   "Upgrade to Pro+": "升级到 Pro+",
@@ -1691,6 +1697,7 @@ WWPL10N.add("zh", {
   "Verified changes today.": "今天已确认的变化。",
   "Verified means three independent outlets": "已确认表示有三家独立媒体",
   "View": "查看",
+  "View details": "查看详情",
   "VIIRS": "VIIRS",
   "Volcano": "火山",
   "Waiting for a third": "等待第三家",
@@ -1699,10 +1706,10 @@ WWPL10N.add("zh", {
   "Waiting for Dodo Payments to confirm it. This usually takes a few seconds.": "正在等待 Dodo Payments 确认。通常只需几秒钟。",
   "Watch": "观察",
   "watch": "观察",
-  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "看基辅。第一篇报道留下一个淡淡的虚线圆圈，第二篇再叠加上去。第三家独立媒体确认后，图钉变为实心，这时才会发出提醒。",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.": "看基辅。第一篇报道留下一个淡淡的虚线圆圈，第二篇再叠加上去。第三家独立媒体确认后，图钉变为实心，并可发出提醒。",
   "Watched by": "监测方",
   "We are a small team and do not promise response or uptime times.": "我们是一个小团队，不承诺响应时间或可用率。",
-  "We could not find that.": "找不到。",
+  "We could not find that.": "未能找到。",
   "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "我们计算的是报道同一事件的媒体数，而不是关于这个国家的所有文章。不到三家时，该条保持未确认，不会发出提醒。",
   "We emailed this receipt.": "我们已把这张收据发到你的邮箱。",
   "We keep your email, countries, language and when you agreed.": "我们会保存你的邮箱、国家、语言和同意时间。",
@@ -1717,7 +1724,7 @@ WWPL10N.add("zh", {
   "We sent a link. The brief starts once you open it.": "链接已发送。打开后即完成订阅。",
   "We show headlines and link to the outlet. Full articles stay with their publishers.": "我们只显示标题并链接到媒体。全文保留在发布方网站。",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "我们只显示标题并链接到媒体，全文保留在各发布方。",
-  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "我们使用分析型 Cookie（Google Analytics）来了解大家打开了哪些页面。除非你同意，否则它们保持关闭。没有广告，也不出售任何信息。",
+  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "我们使用分析型 Cookie（Google Analytics）了解大家打开了哪些页面。你同意后才会启用。没有广告，也不出售任何信息。",
   "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "我们用 Google Analytics 统计访问量。在欧盟、英国和瑞士，只有你同意后才会开启。",
   "WE WANT PEACE": "WE WANT PEACE",
   "Weather": "天气",
@@ -1752,7 +1759,7 @@ WWPL10N.add("zh", {
   "What dropped": "下降的信号",
   "What gets in.": "收录标准。",
   "What happened in Burkina Faso?": "布基纳法索发生了什么？",
-  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "发生了什么，分四个等级，旁边总会写明理由。它与红色和绿色是分开的。空心标记表示在三家媒体确认之前仍可能变化。",
+  "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "按事件本身分四个等级，旁边始终写明理由，与红色和绿色无关。空心标记表示三家媒体确认前仍可能变化。",
   "What is free and what you pay for": "哪些免费，哪些付费",
   "What is going on with the oil tankers?": "油轮那边怎么回事？",
   "What is wrong": "哪里有误",
@@ -1772,7 +1779,7 @@ WWPL10N.add("zh", {
   "When a third outlet confirms it, or after 8 hours without one.": "第三家媒体确认时，或 8 小时内没有确认时。",
   "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "另一个应用也有实时活动时：地球仪位于随媒体数填满的圆环中。",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "7 天结束后会回到免费版。除非你选择方案，否则不会收费。",
-  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "我们修正地点、数量或标记时，修正会连同时间一起列出。不会悄悄修改任何内容。",
+  "Every fix to a place, a count or a label is listed with its time.": "对地点、数量或标记的每次修正都会连同时间列出。",
   "When, UTC": "时间（UTC）",
   "Where it comes from.": "来源。",
   "Where it ranks": "排名",
@@ -1789,7 +1796,7 @@ WWPL10N.add("zh", {
   "Widgets, sharing and invites": "小组件、分享和邀请",
   "Wildfire": "野火",
   "Window": "舷窗",
-  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "在控制台打开快速提醒后，你关注地点中尚未确认的报道会成为实时活动。它会计数媒体，直到第三家独立媒体确认。",
+  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "在控制台打开快速提醒后，你关注地点中尚未确认的报道会显示为实时活动，并持续计数媒体，直到第三家独立媒体确认。",
   "with the email on your receipt.": "|。",
   "with your message in it. Nothing is sent until you send that email.": "|的邮件，里面有你的留言。你发送那封邮件之前，什么都不会发出。",
   "Work email": "工作邮箱",
@@ -1841,23 +1848,23 @@ WWPL10N.add("zh", {
   "You're offline": "你已离线",
   "You're subscribed": "订阅成功",
   "you@example.com": "you@example.com",
-  "Your 7 free days start today.": "你的 7 天免费试用从今天开始。",
+  "Your 7 free days start today.": "7 天免费试用从今天开始。",
   "Your account": "我的账号",
-  "Your account is deleted": "你的账号已删除",
+  "Your account is deleted": "账号已删除",
   "your alerts": "你的提醒",
-  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "你的浏览器无法绘制 3D 地球仪，这里以报纸形式显示同样的简报。",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "当前浏览器无法显示 3D 地球仪，已改为以报纸形式显示同样的简报。",
   "Your countries": "你的国家",
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "你的设备开启了减少动态效果，所以地球仪已关闭，简报以报纸形式显示。",
-  "Your list is full again. Unfollow another place first.": "你的列表又满了。请先取消关注另一个地点。",
-  "Your name": "你的姓名",
+  "Your list is full again. Unfollow another place first.": "关注列表又满了。请先取消关注另一个地点。",
+  "Your name": "姓名",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "|会打开设备自带的分享面板，你装的任何应用都能用。在电脑上，X、Reddit、Telegram 和 WhatsApp 会打开各自的发帖页面，并填好这段文字和链接。无需连接任何账号：图片来自链接本身，和你在手机上看到的卡片相同。",
   "Your pass runs until": "通行证有效期至",
-  "Your places": "你的地点",
-  "Your plan": "你的方案",
+  "Your places": "我的地点",
+  "Your plan": "当前方案",
   "Your plan drops to Free if you cancel.": "取消后会降为免费版。",
-  "Your plan is billed by Google Play, so change or cancel it there.": "你的方案由 Google Play 计费，请在那里更改或取消。",
+  "Your plan is billed by Google Play, so change or cancel it there.": "方案由 Google Play 计费，请在其中更改或取消。",
   "Your plan, alerts and account live with your login.": "你的方案、提醒和账号都与登录绑定。",
-  "Your post is live": "你的帖子已发布",
+  "Your post is live": "帖子已发布",
   "Your sign-in": "你的登录信息",
   "your time": "|（本地）",
   "your time, in": "|（本地时间），还有",
@@ -1967,7 +1974,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Paused at (.+)$",
-   "停在 $t1"
+   "暂停于 $t1"
   ],
   [
    "^Replaying, (.+)$",
@@ -2019,7 +2026,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$",
-   "$1–$2"
+   "$1～$2"
   ],
   [
    "^Last (\\d+) days$",
@@ -2123,7 +2130,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Outlet grades, (\\d+) listed:$",
-   "媒体评级，共 $1 家："
+   "媒体等级，共 $1 家："
   ],
   [
    "^\\+ (.+)$",
@@ -2239,7 +2246,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
-   "图钉是今天已确认的变化。点按 $1 可查看报道它的 $2 家媒体及各自链接。"
+   "图钉表示今天已确认的变化。点按 $1 可查看报道该事件的 $2 家媒体及链接。"
   ],
   [
    "^Nothing in this edition matches (.+)\\. Try a country or a topic such as sanctions\\.$",
@@ -2247,7 +2254,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^We read about (\\d+) news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "我们全天候阅读约 $1 个新闻源。今天在核查的 $3 条消息中，有 $2 个已确认的变化进入简报，每一个都注明了报道它的媒体。"
+   "我们全天候读取约 $1 个新闻源。今天核查了 $3 条消息，其中 $2 个已确认的变化进入简报，每条都注明报道媒体。"
   ],
   [
    "^(\\d+) changes, about (\\d+) minutes to read\\.$",
@@ -2298,12 +2305,12 @@ WWPL10N.add("zh", {
    "$1 已取消，仍可使用至 $t2，之后不再扣费。"
   ],
   [
-   "^(Pro\\+?) continues\\. Nothing changes\\.$",
-   "$1 继续有效。没有任何变化。"
+   "^(Pro\\+?) stays on as before\\.$",
+   "$1 照常有效。"
   ],
   [
    "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
-   "你可以使用 $1 直到 $t2。之后将回到免费方案：2 个国家、每天 5 条提醒、7 天历史记录。你的列表会保留；超出前 2 个的国家会暂停，回来后恢复。"
+   "$1 可使用至 $t2，之后回到免费方案：2 个国家、每天 5 条提醒、7 天历史记录。列表会保留；前 2 个之外的国家会暂停，重新开通后恢复。"
   ],
   [
    "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
@@ -2367,11 +2374,11 @@ WWPL10N.add("zh", {
   ],
   [
    "^You need to be (\\d+) or older to create an account\\.$",
-   "你需要年满 $1 岁才能创建账号。"
+   "需年满 $1 岁才能创建账号。"
   ],
   [
    "^Your nickname shows only on what you add, like a source or a correction\\. You need to be (\\d+) or older\\.$",
-   "你的昵称只会显示在你添加的内容上，比如来源或更正。你需要年满 $1 岁。"
+   "昵称只显示在你添加的内容上，比如来源或更正。需年满 $1 岁。"
   ],
   [
    "^Connecting to (.+)$",
@@ -2403,7 +2410,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Widget (.+) added\\. It follows (.+); change it from the widget itself\\.$",
-   "已添加小组件 $1。它显示 $2；可直接在小组件上更改。"
+   "已添加小组件 $1，显示 $2；可直接在小组件上更改。"
   ],
   [
    "^Could not save that change\\. (.+)$",
@@ -2426,8 +2433,8 @@ WWPL10N.add("zh", {
    "$t1，Pro"
   ],
   [
-   "^(\\d+) countries\\. Darker, deeper drop\\.$",
-   "$1 个国家。越暗中断越严重。"
+   "^(\\d+) countries\\. Darker means a deeper drop\\.$",
+   "$1 个国家。越暗下降越严重。"
   ],
   [
    "^(\\d+) active$",
@@ -2442,16 +2449,16 @@ WWPL10N.add("zh", {
    "Copernicus 制图范围内的洪水、地震震动、火烧迹地和滑坡。扫动的线条表示仍在制图（$2 个中有 $1 个）。不可用于安全决策。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms are still displaced at home\\. Most fled from (.+): (.+)\\.$",
-   "每个点约代表 15 万人。移动的点跨越国境，聚集的点仍在本国境内流离失所。逃离人数最多的是$1：$2人。"
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters are displaced at home\\. Most fled from (.+): (.+)\\.$",
+   "每个点约代表 15 万人。移动的点跨越国境，聚集的点在本国境内流离失所。逃离人数最多的是$1：$2人。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms live in the host country\\. (.+) hosts the most: (.+)\\.$",
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters live in the host country\\. (.+) hosts the most: (.+)\\.$",
    "每个点约代表 15 万人。移动的点跨越国境，聚集的点生活在收容国。收容人数最多的是$1：$2人。"
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; No figures to show right now\\.$",
-   "每个点约代表 15 万人。移动的点跨越国境，目前没有可显示的数据。"
+   "^Each dot is about 150,000 people\\. No figures to show right now\\.$",
+   "每个点约代表 15 万人。目前没有可显示的数据。"
   ],
   [
    "^Each flicker is a satellite fire detection, whiter for more heat\\. Grey plumes drift with the wind\\. ([\\d,]+) of ([\\d,]+) shown\\.$",
@@ -2495,7 +2502,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^People from here who left their homes, in this country or abroad\\. Returnees and stateless people are not in the total\\.$",
-   "来自这里、离开家园的人，包括在本国境内或国外。返回者和无国籍者不计入总数。"
+   "从这里离开家园的人，无论身在本国境内还是国外。返回者和无国籍者不计入总数。"
   ],
   [
    "^People living here after fleeing, including people displaced inside the country\\. Returnees and stateless people are not in the total\\.$",
@@ -2527,7 +2534,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(.+)\\. EASA notes its pages can lag behind events, so check the bulletin itself\\.$",
-   "$t1。EASA 提示其页面可能滞后于事态，请查看公告本身。"
+   "$t1。EASA 提示其页面可能滞后于事态，请以公告原文为准。"
   ],
   [
    "^Cancel (Pro\\+?) in Google Play first$",
@@ -2535,7 +2542,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Deleting your account doesn't stop Google Play from billing you\\. It renews on (.+)\\.$",
-   "删除账号不会停止 Google Play 向你收费。它将于$t1续订。"
+   "删除账号不会让 Google Play 停止扣费。订阅将于$t1续订。"
   ],
   [
    "^(Pro\\+?), billed by Google Play\\. Renews (.+)$",
@@ -2547,7 +2554,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Deleting your account doesn't stop the App Store from billing you\\. It renews on (.+)\\.$",
-   "删除账号不会停止 App Store 向你收费。它将于$t1续订。"
+   "删除账号不会让 App Store 停止扣费。订阅将于$t1续订。"
   ],
   [
    "^(Pro\\+?), billed by the App Store\\. Renews (.+)$",
@@ -2603,7 +2610,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^We read news feeds from outlets around the world, around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "我们全天候阅读全球媒体的新闻源。今天在核查的 $2 条消息中，有 $1 个已确认的变化进入简报，每一个都注明了报道它的媒体。"
+   "我们全天候读取全球媒体的新闻源。今天核查了 $2 条消息，其中 $1 个已确认的变化进入简报，每条都注明报道媒体。"
   ],
   [
    "^About (\\d+) news feeds, read in a full pass about every (\\d+) minutes$",
@@ -2771,7 +2778,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Your plan: (.+)$",
-   "你的方案：$t1"
+   "当前方案：$t1"
   ],
   [
    "^([\\d,]+) reports read in these 7 days \\(sample\\)\\.$",
@@ -2802,28 +2809,28 @@ WWPL10N.add("zh", {
    "CABIN W1 · $3年$t2$1日 星期一"
   ],
   [
-   "^One change mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "本周最重要的变化有一项，经三家及以上独立媒体确认。"
+   "^This week's top change, confirmed by three or more independent outlets\\.$",
+   "本周最重要的变化，经三家及以上独立媒体确认。"
   ],
   [
-   "^Two changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "本周最重要的变化有两项，每项都经三家及以上独立媒体确认。"
+   "^This week's top two changes, each confirmed by three or more independent outlets\\.$",
+   "本周最重要的两项变化，每项都经三家及以上独立媒体确认。"
   ],
   [
-   "^Three changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "本周最重要的变化有三项，每项都经三家及以上独立媒体确认。"
+   "^This week's top three changes, each confirmed by three or more independent outlets\\.$",
+   "本周最重要的三项变化，每项都经三家及以上独立媒体确认。"
   ],
   [
    "^This week in one line$",
-   "本周一句话"
+   "一句话看本周"
   ],
   [
    "^This week in two lines$",
-   "本周两句话"
+   "两句话看本周"
   ],
   [
    "^This week in three lines$",
-   "本周三句话"
+   "三句话看本周"
   ],
   [
    "^(\\d+) outlets · (.+)$",
@@ -2847,7 +2854,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^Couldn[’']t load your plan$",
-   "无法加载你的方案"
+   "无法加载方案信息"
   ],
   [
    "^Pro trial: 1 day left\\.$",
@@ -2867,7 +2874,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^(\\d+) of (\\d+) on Business$",
-   "Business方案 $1/$2"
+   "Business 方案 $1/$2"
   ],
   [
    "^Remove (.+)$",
@@ -2963,7 +2970,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^#(\\d+) in verified reporting$",
-   "已确认报道第 $1 位"
+   "已确认报道排名第 $1"
   ],
   [
    "^([\\d.]+)M people$",
@@ -3039,11 +3046,11 @@ WWPL10N.add("zh", {
   ],
   [
    "^It opens the globe at (\\d\\d:\\d\\d) UTC on (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)), with the stories it showed from the last (\\d+) days\\. Search engines do not list it\\.$",
-   "它会打开 $t2 $1 UTC 时的地球仪，并显示当时过去 $3 天的报道。搜索引擎不会收录。"
+   "链接会打开 $t2 $1 UTC 时的地球仪，并显示当时过去 $3 天的报道。搜索引擎不会收录。"
   ],
   [
    "^It opens the globe at (\\d\\d:\\d\\d) UTC on (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)), with the stories it showed\\. Search engines do not list it\\.$",
-   "它会打开 $t2 $1 UTC 时的地球仪，并显示当时的报道。搜索引擎不会收录。"
+   "链接会打开 $t2 $1 UTC 时的地球仪，并显示当时的报道。搜索引擎不会收录。"
   ],
   [
    "^Make a link to the globe at (\\d\\d:\\d\\d) UTC on (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)), with the stories it showed from the last (\\d+) days\\. Anyone with the link can open it; search engines do not list it\\.$",
@@ -3071,7 +3078,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^If no email opened, write to (\\S+) and paste your message\\.$",
-   "如果没有打开邮件，请写信到 $1 并粘贴你的留言。"
+   "若未弹出邮件窗口，请写信到 $1 并粘贴留言。"
   ],
   [
    "^Today, (\\d+) verified$",
@@ -3183,7 +3190,7 @@ WWPL10N.add("zh", {
   ],
   [
    "^No corrections for (.+)\\. If we change a story here, it shows with the time\\.$",
-   "$1 没有更正。如果我们修改这里的消息，会连同时间一起显示。"
+   "$1 没有更正。如修改这里的消息，会连同时间一起显示。"
   ],
   [
    "^outlets, (\\d+) listed$",
