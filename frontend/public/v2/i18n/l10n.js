@@ -85,9 +85,17 @@
     return lead + v.replace(/^\||\|$/g, '') + trail;
   };
 
+  /* 중국어·일본어: 굵은 글씨·숫자 칸 바로 뒤에 홀로 남은 영어 마침표 "." 를 "。" 로 (라틴 글자가 없어 사전을 안 거치는 조각) */
+  var fullStop = function (n) {
+    if (!/^(zh|ja)/.test(L.lang) || !/^\.\s*$/.test(n.data)) return;
+    var p = n.previousSibling;
+    if (!p || p.nodeType !== 1 || skipEl(n.parentNode)) return;
+    n.data = '\u3002';
+  };
+
   var doText = function (n) {
     var raw = n.data;
-    if (!LATIN.test(raw)) return;
+    if (!LATIN.test(raw)) { fullStop(n); return; }
     var k = norm(raw);
     if (seenT.get(n) === k) return;
     if (skipEl(n.parentNode)) return;
