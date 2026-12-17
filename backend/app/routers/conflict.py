@@ -7,6 +7,9 @@
 
 좌표는 내보내기 직전에 흐린다 (services/geo_safety): 약 55km 격자 칸 가운데, 일어난 지 6시간이 안 된
 사건은 약 110km. 부대·진지·타격 지점을 짚는 데 쓰이지 않게 하려는 것이다. DB 의 원본 좌표는 그대로 둔다.
+
+발사 지역(origin_*)은 우크라이나 공군·이스라엘군 발표를 옮긴 기사에서 뽑은 추정값이다
+(worker/collector/launch_origin_collector.py). 같은 규칙으로 흐리고, 이름·출처·기사 링크를 같이 준다.
 """
 from __future__ import annotations
 
@@ -40,6 +43,11 @@ class ConflictEventOut(BaseModel):
     origin_lat: Optional[float]
     origin_lon: Optional[float]
     origin_estimated: bool
+    origin_name: Optional[str] = None   # 발사 지역 이름(영어 지명, 나라 단위면 빈 글). 나라 이름은 화면이 붙인다
+    origin_cc: Optional[str] = None     # 발사 지역 나라. 바다면 없음
+    origin_km: Optional[int] = None     # 발사 지역 원 반지름 (나라·바다는 크다)
+    origin_basis: Optional[str] = None  # ua_af(우크라이나 공군 발표) | idf(이스라엘군 발표) | news(보도)
+    origin_url: Optional[str] = None    # 발사 지역을 밝힌 기사
     fatalities: Optional[int]
     source_count: int
     confidence: float
@@ -50,12 +58,19 @@ class ConflictEventOut(BaseModel):
 def _out(e: ConflictEvent, now: Optional[datetime] = None) -> ConflictEventOut:
     p = blur_point(e.lat, e.lon, "conflict", e.occurred_at, now)
     o = blur_point(e.origin_lat, e.origin_lon, "conflict", e.occurred_at, now)
+    og = (e.raw or {}).get("origin") if o.lat is not None else None
+    og = og if isinstance(og, dict) else {}
+    og_url = og.get("url") if isinstance(og.get("url"), str) and og["url"].startswith(("http://", "https://")) else None
     return ConflictEventOut(
         id=str(e.id), source=e.source, event_type=e.event_type,
         occurred_at=e.occurred_at.isoformat() if e.occurred_at else "",
         country_code=e.country_code, place_name=e.place_name, lat=p.lat, lon=p.lon,
         geo_precision=e.geo_precision, precision_km=p.precision_km, origin_lat=o.lat, origin_lon=o.lon,
-        origin_estimated=bool(e.origin_estimated), fatalities=e.fatalities,
+        origin_estimated=bool(e.origin_estimated),
+        origin_name=og.get("name") if og else None, origin_cc=og.get("cc") if og else None,
+        origin_km=int(og["km"]) if isinstance(og.get("km"), (int, float)) else None,
+        origin_basis=og.get("basis") if og else None, origin_url=og_url,
+        fatalities=e.fatalities,
         source_count=e.source_count, confidence=e.confidence, is_estimated=bool(e.is_estimated),
         url=e.url,
     )

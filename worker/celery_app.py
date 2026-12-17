@@ -88,6 +88,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="5,20,35,50"),  # 같은 15분 묶음의 이벤트 파일 (conflict_events, 2026-12)
         "options": {"queue": "collect"},
     },
+    "collect-launch-origins": {
+        "task": "worker.tasks.collect_launch_origins",
+        "schedule": crontab(minute="9,24,39,54"),  # 교전 점이 들어온 4분 뒤, 발표 속 발사 지역을 붙인다 (2026-12-17)
+        "options": {"queue": "collect"},
+    },
     "collect-reliefweb": {
         "task": "worker.tasks.collect_reliefweb",
         "schedule": crontab(minute="*/30"),  # 30분마다
