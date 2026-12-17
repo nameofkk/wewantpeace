@@ -4,6 +4,7 @@
 from __future__ import annotations
 import logging
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -21,31 +22,13 @@ router = APIRouter(prefix="/subscriptions", tags=["subscriptions"])
 
 PROMO_CODES = {
     "PRODUCTHUNT": {"plan": "pro", "days": 7, "description": "Product Hunt launch offer"},
-    "THREADS": {"plan": "pro_plus", "days": 14, "description": "Threads 친구들 전용 Pro+ 2주 체험"},
-    "TESTERFORYOU": {"plan": "pro_plus", "days": 30, "description": "테스터 전용 Pro+ 1개월"},
-    "WWPRANKED1": {"plan": "pro_plus", "days": 14, "description": "Pro+ 2주 체험"},
+    "THREADS": {"plan": "pro", "days": 14, "description": "Threads 친구들 전용 Pro 2주 체험"},
+    "TESTERFORYOU": {"plan": "pro", "days": 30, "description": "테스터 전용 Pro 1개월"},
+    "WWPRANKED1": {"plan": "pro", "days": 14, "description": "Pro 2주 체험"},
 }
 
-PLANS = {
-    "pro": {"name": "Pro", "amount": 390, "features": [
-        {"ko": "관심 국가 5개", "en": "5 monitored countries"},
-        {"ko": "내 국가 변경", "en": "Change home country"},
-        {"ko": "실시간 이슈 지도", "en": "Real-time issue map"},
-        {"ko": "속보 알림 (미확인 포함)", "en": "Fast alerts (breaking news)"},
-        {"ko": "일일 알림 10건", "en": "10 daily alerts"},
-        {"ko": "KScore 필터 조정 (3.0~10.0)", "en": "KScore filter (3.0–10.0)"},
-        {"ko": "토픽 필터", "en": "Topic filter"},
-        {"ko": "방해금지 시간", "en": "Quiet hours"},
-        {"ko": "30일 히스토리", "en": "30-day history"},
-    ]},
-    "pro_plus": {"name": "Pro+", "amount": 690, "features": [
-        {"ko": "Pro 기능 전체", "en": "All Pro features"},
-        {"ko": "관심 국가 무제한", "en": "Unlimited monitored countries"},
-        {"ko": "일일 알림 50건", "en": "50 daily alerts"},
-        {"ko": "KScore 필터 조정 (1.5~10.0)", "en": "KScore filter (1.5–10.0)"},
-        {"ko": "90일 히스토리", "en": "90-day history"},
-    ]},
-}
+# 옛 기능 목록(10/50 알림, 390/690 금액)은 2026-12-14 요금제 개편으로 지웠다.
+# 요금제 표는 core/entitlements.py CATALOG 한 곳이 기준이고, GET /plans 와 이 길이 같은 값을 준다.
 
 
 # ── 스키마 ────────────────────────────────────────────────────────────────────
@@ -58,20 +41,27 @@ class RedeemPromoBody(BaseModel):
     code: str
 
 
+# ── Dodo 해지 헬퍼 ───────────────────────────────────────────────────────────
+
+async def _dodo_cancel_at_period_end(dodo_subscription_id: str) -> None:
+    """Dodo 정기 결제를 '이번 결제 기간이 끝나면 해지'로 바꾼다. 이미 낸 기간은 그대로 쓴다."""
+    import asyncio
+    from backend.app.routers.dodopayments import _get_dodo_client
+
+    def _call():
+        client = _get_dodo_client()
+        return client.subscriptions.update(dodo_subscription_id, cancel_at_next_billing_date=True)
+
+    await asyncio.to_thread(_call)
+
+
 # ── 엔드포인트 ────────────────────────────────────────────────────────────────
 
 @router.get("/plans")
 async def get_plans():
-    return [
-        {
-            "id": plan_id,
-            "name": info["name"],
-            "amount": info["amount"],
-            "currency": "USD",
-            "features": info["features"],
-        }
-        for plan_id, info in PLANS.items()
-    ]
+    """옛 주소. GET /plans 와 같은 요금제 표를 준다 (지금 화면은 쓰지 않음)."""
+    from backend.app.core.entitlements import catalog
+    return catalog()
 
 
 @router.get("/my")
@@ -143,7 +133,27 @@ async def cancel_subscription(
             "platform": sub.platform,
         }
 
-    # 웹 구독 취소 (기존 로직)
+    # 평생 이용권은 끊을 정기 결제가 없다. 예전엔 여기서 cancelled + 만료일 없음 → 즉시 free 가 돼서
+    # 평생권을 산 사람이 '다운그레이드'를 누르면 평생권을 잃었다.
+    if sub.billing_interval == "lifetime":
+        raise HTTPException(409, detail="평생 이용권은 해지할 정기 결제가 없어요. 환불은 고객지원에 문의해주세요.")
+
+    # 웹(Dodo) 정기 구독은 Dodo 쪽 자동 결제부터 멈춰야 한다.
+    # 예전엔 우리 DB 만 'cancelled' 로 바꿔서, 다음 달에도 카드 결제가 그대로 됐고
+    # 그 갱신 웹훅(subscription.renewed)이 구독을 다시 active 로 되살렸다 → "해지했는데 돈이 나감".
+    if sub.platform == "dodopayments":
+        if not sub.dodo_subscription_id:
+            logger.error("웹 해지 실패: dodo_subscription_id 없음 sub=%s user=%s", sub.id, current_user.id)
+            raise HTTPException(502, detail="결제사 구독 정보를 찾지 못했어요. 고객지원에 문의해주세요.")
+        try:
+            await _dodo_cancel_at_period_end(sub.dodo_subscription_id)
+        except Exception as e:  # 결제사 오류면 우리 DB 도 바꾸지 않는다 (해지된 줄 알고 돈이 나가는 일 방지)
+            logger.error("웹 해지 실패: Dodo API 오류 sub=%s dodo_sub=%s err=%s",
+                         sub.id, sub.dodo_subscription_id, e)
+            raise HTTPException(502, detail="결제사에 해지 요청을 보내지 못했어요. 잠시 후 다시 시도해주세요.")
+        sub.auto_renewing = False
+
+    # 우리 DB 해지 처리
     now = datetime.now(timezone.utc)
     sub.status = "cancelled"
     sub.cancelled_at = now
@@ -160,12 +170,18 @@ async def cancel_subscription(
     }
 
 
+class StartTrialBody(BaseModel):
+    session_id: Optional[str] = None   # 결제 단계 기록용 브라우저 세션 id (요금제 개편 P0-2)
+    trigger: Optional[str] = None
+
+
 @router.post("/start-trial")
 async def start_trial(
+    body: Optional[StartTrialBody] = None,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Pro 7일 무료 체험. Pro만 가능, Pro+ 제외. 무료 혜택 계정당 1회."""
+    """Pro 7일 무료 체험 (카드 없음). 무료 혜택 계정당 1회."""
     if current_user.plan != "free":
         raise HTTPException(409, detail="이미 유료 플랜을 사용 중입니다.")
 
@@ -208,6 +224,13 @@ async def start_trial(
     current_user.plan = "pro"
     current_user.admin_plan_override = False
     await sync_area_activation(current_user.id, "pro", db)
+    try:
+        from backend.app.services.paywall import log_paywall
+        await log_paywall(db, "trial", user_id=current_user.id, plan="pro", source="server",
+                          trigger=(body.trigger if body else None) or "trial",
+                          session_id=body.session_id if body else None)
+    except Exception:
+        pass
     await db.flush()
 
     return {

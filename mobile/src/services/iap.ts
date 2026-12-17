@@ -7,6 +7,7 @@ import {
   initConnection,
   endConnection,
   fetchProducts,
+  getAvailablePurchases,
   requestPurchase,
   finishTransaction,
   purchaseUpdatedListener,
@@ -177,6 +178,49 @@ export async function verifyPurchaseWithBackend(
     console.warn("[IAP] verifyPurchase 실패:", e);
     return false;
   }
+}
+
+/**
+ * 구매 복원: 이 기기 스토어 계정에 남아 있는 우리 구독을 서버에 다시 보내 지금 로그인한 계정에 붙인다.
+ * 서버(POST /subscriptions/store/restore, PR #24)가 스토어에 최신 상태를 물어 그대로 반영한다.
+ * 다른 회원 계정에 이미 묶인 구독이면 서버가 403 을 준다 → ownedByOther.
+ */
+export async function restorePurchases(authToken: string): Promise<{
+  success: boolean;
+  found: number;
+  restored: number;
+  ownedByOther: boolean;
+  error?: string;
+}> {
+  let purchases: Purchase[] = [];
+  try {
+    purchases = (await getAvailablePurchases({ onlyIncludeActiveItemsIOS: true })) || [];
+  } catch (e) {
+    console.warn("[IAP] getAvailablePurchases 실패:", e);
+    return { success: false, found: 0, restored: 0, ownedByOther: false, error: (e as Error).message };
+  }
+  const ours = purchases.filter((p) => (ALL_SKU_IDS as string[]).includes(p.productId));
+  let restored = 0;
+  let ownedByOther = false;
+  for (const p of ours) {
+    const body: { platform: string; purchase_token?: string; transaction_id?: string } =
+      Platform.OS === "android"
+        ? { platform: "android", purchase_token: p.purchaseToken || "" }
+        : { platform: "ios", transaction_id: (p as { transactionId?: string }).transactionId || p.id };
+    if (!body.purchase_token && !body.transaction_id) continue;
+    try {
+      const res = await fetch(`${API_BASE}/subscriptions/store/restore`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },
+        body: JSON.stringify(body),
+      });
+      if (res.ok) restored++;
+      else if (res.status === 403) ownedByOther = true;
+    } catch (e) {
+      console.warn("[IAP] restore 전송 실패:", e);
+    }
+  }
+  return { success: ours.length === 0 || restored > 0, found: ours.length, restored, ownedByOther };
 }
 
 export { ErrorCode };

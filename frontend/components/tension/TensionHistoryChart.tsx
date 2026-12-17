@@ -62,14 +62,13 @@ function CustomTooltip({
   const color = LEVEL_COLORS[d.tension_level] ?? "#6b7280";
   const label = getTensionLevelLabel(d.tension_level as 0 | 1 | 2 | 3 | 4, lang);
   const locale = lang === "en" ? "en-US" : "ko-KR";
-  const scoreUnit = t(lang, "chart_tooltip_score_unit");
   const pctLabel = t(lang, "chart_tooltip_percentile");
 
   return (
     <div className="rounded-lg border border-border bg-card/95 backdrop-blur-sm px-3 py-2 text-xs shadow-lg">
       <p className="text-muted-foreground mb-1">{new Date(d.time).toLocaleString(locale)}</p>
       <p className="font-bold" style={{ color }}>
-        {label} <span className="font-normal text-foreground">{d.raw_score.toFixed(1)}{scoreUnit}</span>
+        {label}
       </p>
       <p className="text-muted-foreground">{pctLabel} {d.percentile_30d.toFixed(0)}%</p>
     </div>
@@ -93,7 +92,7 @@ export function TensionHistoryChart({ data, range, lang }: TensionHistoryChartPr
     <div className="w-full overflow-hidden">
       <div className="h-48">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: -20 }}>
+        <LineChart data={data} margin={{ top: 4, right: 8, bottom: 0, left: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" vertical={false} />
 
           {/* 단계 경계선 (5단계) */}
@@ -110,13 +109,8 @@ export function TensionHistoryChart({ data, range, lang }: TensionHistoryChartPr
             tickLine={false}
             interval="preserveStartEnd"
           />
-          <YAxis
-            domain={[0, 100]}
-            tick={{ fontSize: 9, fill: "#6b7280" }}
-            axisLine={false}
-            tickLine={false}
-            ticks={[0, 20, 40, 60, 80, 100]}
-          />
+          {/* 0~100 눈금은 숨김 (점수 숫자 비노출 결정). 단계 경계선만 남김 */}
+          <YAxis domain={[0, 100]} hide />
           <Tooltip content={<CustomTooltip lang={lang} />} />
           <Line
             type="monotone"

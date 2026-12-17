@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { V2_HOME } from "@/lib/v2-home";
+import { V2Pages } from "@/components/v2/V2Pages";
 
-export default function Error({
+function OldError({
   error,
   reset,
 }: {
@@ -36,4 +38,18 @@ export default function Error({
       </button>
     </div>
   );
+}
+
+// 첫 화면 전환 스위치가 켜지면 새 디자인의 오류 화면(디자인 시안 pages.html#error)으로 (지시문 5-1). app/error.tsx 와 같다
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    if (V2_HOME) console.error("Unhandled error:", error);
+  }, [error]);
+  return V2_HOME ? <V2Pages k="error" errRef={error.digest} /> : <OldError error={error} reset={reset} />;
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t } from "@/lib/i18n";
-import { PRIVACY_KO, PRIVACY_EN, CONTACT_EMAIL } from "@/lib/legal-data";
+import { PRIVACY_KO, PRIVACY_EN, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/legal-data";
 
 export default function PrivacyPage() {
   const lang = useAppStore((s) => s.lang);
@@ -44,6 +44,10 @@ export default function PrivacyPage() {
           {t(lang, "privacy_contact")}:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
             {CONTACT_EMAIL}
+          </a>
+          {" · "}
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:underline">
+            {CONTACT_PHONE}
           </a>
           {" · "}
           <Link href="/terms" className="hover:underline">{t(lang, "privacy_terms_link")}</Link>

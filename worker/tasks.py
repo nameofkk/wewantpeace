@@ -38,19 +38,117 @@ async def _dispatch_with_ai_prefetch(raw_events) -> int:
     """
     from worker.processor.normalizer import prefetch_ai_classification, AI_PREFETCH_CHUNK
 
+    from worker.ai_source_policy import is_restricted
+
     evs = [e for e in raw_events if getattr(e, "id", None)]
     for start in range(0, len(evs), AI_PREFETCH_CHUNK):
         chunk = evs[start:start + AI_PREFETCH_CHUNK]
-        items = [(e.raw_text, _ai_source_title(e.source_type, e.raw_metadata))
-                 for e in chunk if _needs_ai(e.source_type, e.raw_metadata)]
-        if items:
+        # AI 학습 금지 출처(RFE/RL 등) 기사는 따로 묶어 Claude 로만 분류한다 (worker/ai_source_policy.py)
+        for paid_only in (False, True):
+            items = [(e.raw_text, _ai_source_title(e.source_type, e.raw_metadata))
+                     for e in chunk if _needs_ai(e.source_type, e.raw_metadata)
+                     and is_restricted(e.raw_metadata) == paid_only]
+            if not items:
+                continue
             try:
-                await asyncio.to_thread(prefetch_ai_classification, items)
+                await asyncio.to_thread(prefetch_ai_classification, items, ai_paid_only=paid_only)
             except Exception as e:
                 logger.warning("AI 묶음 분류 실패 — 단건 처리로 진행: %s", e)
         for e in chunk:
             process_raw_event.delay(str(e.id))
     return len(evs)
+
+
+# ── AI 묶음 분류 대기열 ───────────────────────────────────────────────────────
+# 수집 태스크가 AI 페이싱(Gemini 분당 한도 대기, 묶음마다 최대 240초)을 직접 기다리면
+# collect_rss 한 회차가 2~13분씩 늘어나 다음 회차가 건너뛰어졌다(2026-12-12 운영 로그 실측).
+# 수집 태스크는 ID만 대기열에 넣고 끝내고, drain_ai_prefetch 하나가 대기열을 비운다.
+AI_PENDING_KEY = "ai_prefetch:pending"
+AI_DRAIN_LOCK_KEY = "lock:ai_prefetch_drain"
+AI_PENDING_MAX = 3000        # 이만큼 쌓이면 AI 없이 바로 처리로 넘긴다 (process_raw_event 단건/키워드 폴백)
+AI_DRAIN_BUDGET_SEC = 1500   # drain 한 번에 최대 25분, 남은 건 새 drain 태스크가 이어받는다
+AI_DRAIN_LOCK_TTL = 600
+
+
+async def _release_lock(redis, key: str, token: str) -> None:
+    """내가 잡은 잠금일 때만 푼다 (잠금이 만료돼 다른 회차가 잡았으면 건드리지 않는다)."""
+    try:
+        if await redis.get(key) == token:
+            await redis.delete(key)
+    except Exception as e:
+        logger.warning("잠금 해제 실패 (%s): %s", key, e)
+
+
+async def _keep_lock_alive(redis, key: str, token: str, ttl: int, every: float) -> None:
+    """작업이 도는 동안 잠금을 연장한다. 워커가 죽으면 연장이 멈춰 ttl 뒤 저절로 풀린다."""
+    while True:
+        await asyncio.sleep(every)
+        try:
+            if await redis.get(key) != token:
+                return
+            await redis.expire(key, ttl)
+        except Exception as e:
+            logger.debug("잠금 연장 실패 (%s): %s", key, e)
+
+
+async def _enqueue_for_ai_prefetch(raw_events) -> int:
+    """새 RawEvent ID를 AI 묶음 분류 대기열에 넣고 drain 을 깨운다. 실패하면 바로 처리로 넘긴다."""
+    ids = [str(e.id) for e in raw_events if getattr(e, "id", None)]
+    if not ids:
+        return 0
+    from backend.app.core.redis import get_redis
+    try:
+        redis = get_redis()
+        if await redis.llen(AI_PENDING_KEY) >= AI_PENDING_MAX:
+            raise RuntimeError(f"대기열 {AI_PENDING_MAX}건 초과")
+        await redis.rpush(AI_PENDING_KEY, *ids)
+        await redis.expire(AI_PENDING_KEY, 6 * 3600)
+    except Exception as e:
+        logger.warning("AI 대기열 등록 실패 — AI 묶음 없이 바로 처리 (%d건): %s", len(ids), e)
+        for rid in ids:
+            process_raw_event.delay(rid)
+        return len(ids)
+    drain_ai_prefetch.delay()
+    return len(ids)
+
+
+async def _drain_ai_prefetch_once(redis, budget_sec: float = AI_DRAIN_BUDGET_SEC) -> dict:
+    """대기열을 AI_PREFETCH_CHUNK 건씩 꺼내 묶음 분류 후 process_raw_event 로 넘긴다 (잠금 1개만)."""
+    import time
+    import uuid
+    from sqlalchemy import select
+    from backend.app.models.raw_event import RawEvent
+    from worker.processor.normalizer import AI_PREFETCH_CHUNK
+
+    token = uuid.uuid4().hex
+    if not await redis.set(AI_DRAIN_LOCK_KEY, token, nx=True, ex=AI_DRAIN_LOCK_TTL):
+        return {"status": "skipped", "reason": "already_running"}
+    dispatched = 0
+    deadline = time.monotonic() + budget_sec
+    try:
+        while time.monotonic() < deadline:
+            ids = await redis.lpop(AI_PENDING_KEY, AI_PREFETCH_CHUNK)
+            if not ids:
+                break
+            uuids = []
+            for rid in dict.fromkeys(ids):  # 같은 ID가 두 번 들어왔어도 한 번만
+                try:
+                    uuids.append(uuid.UUID(rid))
+                except (ValueError, TypeError):
+                    logger.warning("AI 대기열: 잘못된 ID 건너뜀 %r", rid)
+            if uuids:
+                async with AsyncSessionLocal() as db:
+                    rows = await db.execute(
+                        select(RawEvent).where(RawEvent.id.in_(uuids), RawEvent.processed == False)  # noqa: E712
+                    )
+                    evs = list(rows.scalars().all())
+                if evs:
+                    dispatched += await _dispatch_with_ai_prefetch(evs)
+            await redis.expire(AI_DRAIN_LOCK_KEY, AI_DRAIN_LOCK_TTL)  # 아직 일하는 중
+    finally:
+        await _release_lock(redis, AI_DRAIN_LOCK_KEY, token)
+    remaining = await redis.llen(AI_PENDING_KEY)
+    return {"dispatched": dispatched, "remaining": remaining}
 
 # ── Sync Redis (heartbeat 기록용) ─────────────────────────────────────────────
 _sync_redis_client: _sync_redis.Redis | None = None
@@ -74,7 +172,8 @@ def _send_email(to: str, subject: str, html: str, from_addr: str | None = None):
         import json
         import urllib.request
         sender = from_addr or "WeWantPeace <noreply@wewantpeace.live>"
-        data = json.dumps({"from": sender, "to": [to], "subject": subject, "html": html}).encode()
+        reply_to = os.environ.get("MAIL_REPLY_TO", "WeWantPeace <hello@wewantpeace.live>")
+        data = json.dumps({"from": sender, "to": [to], "subject": subject, "html": html, "reply_to": reply_to}).encode()
         req = urllib.request.Request(
             "https://api.resend.com/emails",
             data=data,
@@ -160,9 +259,9 @@ def collect_telegram(self):
                 except Exception:
                     await db.rollback()
                     raise
-                # 10건씩 AI 묶음 분류 후 디스패치 (묶음 호출 자체가 페이싱 역할)
-                n = await _dispatch_with_ai_prefetch(all_evs)
-                logger.info("Telegram 수집 완료: 총 %d개 새 이벤트 → process_raw_event %d개 트리거", total, n)
+                # AI 묶음 분류 대기열에 넣고 바로 끝낸다 (페이싱 대기는 drain_ai_prefetch 가 맡는다)
+                n = await _enqueue_for_ai_prefetch(all_evs)
+                logger.info("Telegram 수집 완료: 총 %d개 새 이벤트 → AI 대기열 %d개", total, n)
             else:
                 logger.info("Telegram 수집 완료: 총 %d개 새 이벤트", total)
             return {"total_collected": total, "channels": len(results)}
@@ -174,6 +273,66 @@ def collect_telegram(self):
         raise self.retry(exc=exc)
 
 
+RSS_LOCK_TTL = 300  # 5분, 도는 동안 1분마다 연장
+
+# 수집 상태 패널(/health 의 collection)이 읽는 키. 화면에 "피드 몇 곳을 몇 분마다 한 바퀴" 를
+# 고정 숫자가 아니라 실제로 돈 값으로 보여 주려고 회차가 끝날 때마다 남긴다.
+RSS_PASS_KEY = "health:rss_pass"
+RSS_PASS_TTL = 7 * 86400
+
+
+async def _record_rss_pass(redis, results, started, total) -> None:
+    """RSS 한 바퀴의 피드 수·걸린 시간·끝난 시각을 Redis 에 남긴다. 실패해도 수집은 계속."""
+    import json
+    finished = datetime.now(UTC)
+    ok = sum(1 for r in results if not getattr(r, "errors", None))
+    payload = {
+        "feeds": len(results),
+        "feeds_ok": ok,
+        "collected": int(total),
+        "started_at": started.isoformat(),
+        "finished_at": finished.isoformat(),
+        "seconds": int((finished - started).total_seconds()),
+    }
+    # 같은 피드를 다시 보기까지 걸리는 실제 간격 = 지난 회차가 끝난 뒤 이번 회차가 끝날 때까지.
+    # 회차가 10분을 넘기면 다음 예약이 건너뛰어지므로 예약 주기(10분)보다 길어질 수 있다.
+    try:
+        prev = await redis.get(RSS_PASS_KEY)
+        if prev:
+            prev_end = datetime.fromisoformat(json.loads(prev)["finished_at"])
+            gap = int((finished - prev_end).total_seconds())
+            if 0 < gap <= 6 * 3600:  # 워커가 오래 멈췄던 뒤의 첫 회차는 간격으로 치지 않는다
+                payload["interval_seconds"] = gap
+    except Exception:
+        pass
+    try:
+        await redis.set(RSS_PASS_KEY, json.dumps(payload), ex=RSS_PASS_TTL)
+    except Exception as e:  # 상태 기록은 부가 기능
+        logger.warning("RSS 회차 기록 실패: %s", e)
+
+
+@app.task(
+    name="worker.tasks.drain_ai_prefetch",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def drain_ai_prefetch(self):
+    """AI 묶음 분류 대기열을 비운다. 동시에 하나만 돌고, 시간 예산이 끝나 남은 건 이어서 새 태스크로."""
+    async def _run():
+        from backend.app.core.redis import get_redis
+        redis = get_redis()
+        res = await _drain_ai_prefetch_once(redis)
+        if res.get("remaining"):
+            drain_ai_prefetch.apply_async(countdown=5)
+        if res.get("dispatched"):
+            logger.info("AI 대기열 처리: %d건 → process_raw_event, 남음 %d건",
+                        res["dispatched"], res.get("remaining", 0))
+        return res
+
+    return run_async(_run())
+
+
 @app.task(
     name="worker.tasks.collect_rss",
     queue="collect",
@@ -182,46 +341,53 @@ def collect_telegram(self):
     default_retry_delay=60,
 )
 def collect_rss(self):
-    """RSS 피드 수집 (5분마다). 이전 사이클이 실행 중이면 skip."""
+    """RSS 피드 수집 (10분마다). 이전 사이클이 실행 중이면 skip."""
     _record_heartbeat("collect_rss")
 
     async def _run():
+        import uuid
         from worker.collector.rss_collector import RSSCollector
         from backend.app.core.redis import get_redis
         redis = get_redis()
 
-        # 중복 실행 방지 (이전 사이클이 아직 실행 중이면 skip)
+        # 중복 실행 방지 (이전 사이클이 아직 실행 중이면 skip).
+        # 예전엔 잠금을 20분 고정으로 잡았는데 회차가 그보다 길어지면 잠금이 먼저 풀려 두 회차가 겹쳐 돌았다.
+        # 지금은 짧게(5분) 잡고 도는 동안 1분마다 연장한다 — 워커가 죽으면 5분 안에 저절로 풀린다.
         lock_key = "lock:collect_rss"
-        # lock TTL 20분 (64피드 순회에 ~10분 소요)
-        acquired = await redis.set(lock_key, "1", ex=1200, nx=True)
+        token = uuid.uuid4().hex
+        acquired = await redis.set(lock_key, token, ex=RSS_LOCK_TTL, nx=True)
         if not acquired:
-            # stale lock 감지: TTL이 원래 설정보다 많이 남아있으면 이전 배포 잔여 lock
+            # 예전 배포가 남긴 긴 잠금(20분짜리)이면 지금 도는 회차가 없다는 뜻 → 지우고 다시 잡는다
             ttl = await redis.ttl(lock_key)
-            if ttl and ttl > 1200:
+            if ttl and ttl > RSS_LOCK_TTL:
                 await redis.delete(lock_key)
                 logger.warning("RSS stale lock 삭제 (TTL=%ds), 재시도", ttl)
-                acquired = await redis.set(lock_key, "1", ex=1200, nx=True)
+                acquired = await redis.set(lock_key, token, ex=RSS_LOCK_TTL, nx=True)
             if not acquired:
                 logger.info("RSS 수집 skip: 이전 사이클 실행 중")
                 return {"status": "skipped", "reason": "already_running"}
 
+        keeper = asyncio.create_task(_keep_lock_alive(redis, lock_key, token, RSS_LOCK_TTL, 60))
         try:
             async with AsyncSessionLocal() as db:
                 collector = RSSCollector()
+                started = datetime.now(UTC)
                 # collect_all 내부에서 피드별 flush+commit 처리 완료
                 results = await collector.collect_all(db, redis=redis)
                 total = sum(r.collected for r in results)
+                await _record_rss_pass(redis, results, started, total)
                 # 처리 파이프라인 체이닝 (이미 commit 완료된 이벤트만)
                 all_evs = [raw_ev for r in results for raw_ev in r.raw_event_ids if raw_ev.id]
                 if all_evs:
-                    # 10건씩 AI 묶음 분류 후 디스패치 (묶음 호출 자체가 페이싱 역할)
-                    n = await _dispatch_with_ai_prefetch(all_evs)
-                    logger.info("RSS 수집 완료: 총 %d개 새 이벤트 → process_raw_event %d개 트리거", total, n)
+                    # AI 묶음 분류 대기열에 넣고 바로 끝낸다 (페이싱 대기는 drain_ai_prefetch 가 맡는다)
+                    n = await _enqueue_for_ai_prefetch(all_evs)
+                    logger.info("RSS 수집 완료: 총 %d개 새 이벤트 → AI 대기열 %d개", total, n)
                 else:
                     logger.info("RSS 수집 완료: 총 %d개 새 이벤트", total)
                 return {"total_collected": total, "feeds": len(results)}
         finally:
-            await redis.delete(lock_key)
+            keeper.cancel()
+            await _release_lock(redis, lock_key, token)
 
     try:
         return run_async(_run())
@@ -286,6 +452,43 @@ def collect_gdelt(self):
         return run_async(_run())
     except Exception as exc:
         logger.error("GDELT 수집 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.collect_gdelt_events",
+    queue="collect",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=300,
+)
+def collect_gdelt_events(self):
+    """GDELT 이벤트 15분 파일 → 교전 이벤트 표 (worker/collector/gdelt_events_collector.py).
+
+    여러 매체가 같은 곳을 보도하고, 그 나라에 우리 분쟁 이슈가 있을 때만 '추정' 점으로 넣는다.
+    """
+    _record_heartbeat("collect_gdelt_events")
+
+    async def _run():
+        from worker.collector.gdelt_events_collector import GDELTEventsCollector
+        from backend.app.core.redis import get_redis
+        async with AsyncSessionLocal() as db:
+            try:
+                r = await GDELTEventsCollector().collect(db, get_redis())
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                raise
+        logger.info(
+            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 오류 %s",
+            r.files, r.rows, r.candidates, r.saved, r.updated, r.errors[:3],
+        )
+        return {"files": r.files, "saved": r.saved, "updated": r.updated}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("GDELT 이벤트 수집 오류: %s", exc)
         raise self.retry(exc=exc)
 
 
@@ -564,7 +767,7 @@ def collect_economic_data(self):
     default_retry_delay=600,
 )
 def collect_market_data(self):
-    """시장 데이터 수집 (6시간마다) — yfinance 원자재/지수 + 구조화 여행경보"""
+    """시장 데이터 수집 (6시간마다) — EIA 원자재 + 구조화 여행경보 (주가 지수는 멈춤)"""
     _record_heartbeat("collect_market_data")
 
     async def _run():
@@ -775,6 +978,7 @@ def process_raw_event(self, raw_event_id: str):
 
                 # 2. 소스 tier 조회
                 tier = "C"
+                feed_url = None
                 if raw_event.source_channel_id:
                     ch_res = await db.execute(
                         select(SourceChannel).where(
@@ -784,6 +988,7 @@ def process_raw_event(self, raw_event_id: str):
                     ch = ch_res.scalar_one_or_none()
                     if ch:
                         tier = ch.tier
+                        feed_url = ch.feed_url
                 elif (raw_event.source_type == "api"
                       and raw_event.raw_metadata
                       and raw_event.raw_metadata.get("source_tier")):
@@ -828,6 +1033,10 @@ def process_raw_event(self, raw_event_id: str):
                                 published_at = None
 
                 image_url = (raw_event.raw_metadata or {}).get("image_url") if raw_event.raw_metadata else None
+                # AI 학습 금지 출처(RFE/RL 등)면 번역·분류·이슈 제목을 Claude 로만 (worker/ai_source_policy.py)
+                from worker.ai_source_policy import is_restricted
+                from worker.ai_config import paid_ai_only
+                ai_paid = is_restricted(raw_event.raw_metadata, feed_url)
 
                 # API 소스의 구조화 데이터: GDELT/ACLED는 이미 topic/severity/geo가 있으므로 GPT 스킵
                 structured_meta = raw_event.raw_metadata or {}
@@ -863,9 +1072,9 @@ def process_raw_event(self, raw_event_id: str):
                     s_geohash = _make_geohash(s_lat, s_lon)
                     s_confidence = _calculate_confidence(tier, s_severity)
                     s_dedup = _make_dedup_key(raw_event.raw_text)
-                    s_title_ko = _translate_to_korean(s_title)
-
-                    s_body_ko = _translate_to_korean(raw_event.raw_text[:500])
+                    with paid_ai_only(ai_paid):
+                        s_title_ko = _translate_to_korean(s_title)
+                        s_body_ko = _translate_to_korean(raw_event.raw_text[:500])
                     from worker.processor.normalizer import _classify_sub_topic
                     s_sub_topic = _classify_sub_topic(
                         (s_title + " " + raw_event.raw_text[:500]), s_topic,
@@ -902,6 +1111,7 @@ def process_raw_event(self, raw_event_id: str):
                         source_title=rss_title,
                         published_at=published_at,
                         image_url=image_url,
+                        ai_paid_only=ai_paid,
                     )
 
                 # 3-1. 관련성 필터: topic=unknown & 지리정보 없으면 버림
@@ -944,6 +1154,7 @@ def process_raw_event(self, raw_event_id: str):
                     geohash5=norm.geohash5,
                     country_code=norm.country_code,
                     severity=norm.severity,
+                    harm_level=getattr(norm, "harm_level", None),
                     source_tier=norm.source_tier,
                     confidence=norm.confidence,
                     dedup_key=norm.dedup_key,
@@ -961,8 +1172,11 @@ def process_raw_event(self, raw_event_id: str):
 
                 just_verified = False
                 should_alert_fast = False
+                _is_verified = False
+                _live_cc = None
                 if not is_dup:
-                    cluster, just_verified = await assign_cluster(ne, db)
+                    with paid_ai_only(ai_paid):
+                        cluster, just_verified = await assign_cluster(ne, db)
                     if cluster is not None:
                         cluster_id = str(cluster.id)
 
@@ -979,6 +1193,7 @@ def process_raw_event(self, raw_event_id: str):
 
                         # 트랜잭션 밖에서 사용하기 위해 로컬 변수에 저장
                         _is_verified = cluster.is_verified
+                        _live_cc = cluster.country_code
 
                 # 7. 처리 완료 플래그
                 raw_event.processed = True
@@ -991,6 +1206,16 @@ def process_raw_event(self, raw_event_id: str):
         elif just_verified and cluster_id:
             # fast 트리거 없이 verified만 전환된 경우에만 별도 발송
             push_alert.delay(cluster_id, "verified")
+
+        # 실시간 반영: 알림 기준을 넘었거나 막 '확인됨'이 된 이슈만 화면에 신호 (backend/app/core/live.py)
+        if cluster_id and (should_alert_fast or just_verified):
+            from backend.app.core.live import publish_live
+            from backend.app.core.redis import get_redis as _live_redis
+            await publish_live(
+                _live_redis(), "cluster",
+                id=cluster_id, country_code=_live_cc,
+                verified=bool(_is_verified), alert=bool(should_alert_fast),
+            )
 
         return {
             "status": "ok",
@@ -1415,10 +1640,14 @@ def reprocess_orphans(self):
                         break
                     logger.info("오펀 이벤트 %d개 배치 처리 시작 (batch %d/%d)", len(orphans), batch_num + 1, MAX_BATCHES)
 
+                    from worker.ai_source_policy import restricted_raw_ids
+                    from worker.ai_config import paid_ai_only
+                    restricted = await restricted_raw_ids(db, [ev.raw_event_id for ev in orphans])
                     for ev in orphans:
                         seen_ids.add(ev.id)
                         try:
-                            cluster, _ = await assign_cluster(ev, db)
+                            with paid_ai_only(ev.raw_event_id in restricted):
+                                cluster, _ = await assign_cluster(ev, db)
                             if cluster:
                                 reassigned += 1
                             else:
@@ -1573,6 +1802,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     redis=redis,
                     cluster_title_ko=cluster.title_ko,
                     signal_corroboration_count=getattr(cluster, "signal_corroboration_count", 0) or 0,
+                    lat=cluster.lat,
+                    lon=cluster.lon,
                 )
 
                 # 인앱 알림 저장
@@ -1584,6 +1815,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     notif_type=notif_type,
                     db=db,
                     cluster_topic=cluster.topic,
+                    lat=cluster.lat,
+                    lon=cluster.lon,
                 )
 
                 logger.info("push_alert 완료: kind=%s result=%s", alert_kind, result)
@@ -1628,6 +1861,132 @@ def flush_alert_digests(self):
     except Exception as exc:
         logger.error("flush_alert_digests 오류: %s", exc)
         raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.send_quiet_summaries",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def send_quiet_summaries(self):
+    """조용한 시간이 끝난 사람에게 그동안 걸러진 알림을 요약 1건으로 보낸다 (15분마다)."""
+
+    async def _run():
+        from worker.push.push_service import send_quiet_summaries as _send
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _send(db=db, redis=get_redis())
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("send_quiet_summaries 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.release_alert_summaries",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def release_alert_summaries(self):
+    """하루·주간 요약 알림: 그 사람 시간으로 8시(주간은 월요일 8시)가 된 사람의 대기열을 다이제스트로 옮긴다 (매시 5분).
+    다음 flush_alert_digests(15분마다)가 요약 1건으로 보낸다. 요금제 개편 PRD R-2."""
+
+    async def _run():
+        from worker.push.push_service import release_due_summaries
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await release_due_summaries(db=db, redis=get_redis())
+                logger.info("release_alert_summaries: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("release_alert_summaries 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.forward_team_alert",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def forward_team_alert(self, owner_ids: list, cluster: dict):
+    """업무용 팀 알림: 사건 1건을 업무용 사용자들의 팀 받는 사람(메일)과 Slack·Teams 웹훅으로. PRD H-4."""
+
+    async def _run():
+        from backend.app.services.team_alerts import forward_team_alert as _fwd
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _fwd(db, get_redis(), owner_ids, cluster)
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("forward_team_alert 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.sync_calendar_feeds",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def sync_calendar_feeds(self):
+    """일정 구독 주소(ICS)를 6시간마다 다시 읽어, 그 주소에서 만든 장소를 새 일정에 맞춘다. PRD H-4."""
+
+    async def _run():
+        from backend.app.services.calendar_import import sync_all_feeds
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await sync_all_feeds(db)
+                logger.info("sync_calendar_feeds: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("sync_calendar_feeds 오류: %s", exc)
+        return {"status": "error"}
+
+
+@app.task(
+    name="worker.tasks.push_live_activities",
+    queue="process",
+    bind=True,
+    max_retries=0,
+)
+def push_live_activities(self):
+    """iOS 다이내믹 아일랜드: 확인된 새 변화를 라이브 액티비티로 보낸다. APNS_* 설정이 없으면 아무것도 안 함."""
+
+    async def _run():
+        from worker.push.live_activity import push_live_activities as _push
+        from backend.app.core.redis import get_redis
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                result = await _push(db=db, redis=get_redis())
+                logger.info("push_live_activities: %s", result)
+                return result
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("push_live_activities 오류: %s", exc)
+        return {"status": "error"}
 
 
 @app.task(
@@ -2207,23 +2566,63 @@ async def _get_user_lang(user_id, db) -> str:
     return lang if lang in ("ko", "en") else "ko"
 
 
-async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict):
-    """Trial 관련 이메일 발송 (SMTP)."""
-    import smtplib
+async def _missed_since(db, user_id, since, lang: str, limit: int = 3) -> tuple[int, list[str]]:
+    """since 이후 이 유저가 놓친 알림 수와 최근 이슈 제목(최대 limit개, 중복 이슈 제외).
+
+    체험 만료 메일의 '놓친 위기 알림'·'최근 주요 이슈' 칸에 쓴다. 예전엔 기간 없이 전체를 세고
+    top_issues 는 늘 [] 로 넘겨서 '최근 주요 이슈' 칸이 한 번도 안 보였다.
+    """
+    from sqlalchemy import select, func
+    from backend.app.models.issue_cluster import IssueCluster
+    from backend.app.models.user_missed_spike import UserMissedAlertSummary
+
+    q = (select(func.count()).select_from(UserMissedAlertSummary)
+         .where(UserMissedAlertSummary.user_id == user_id))
+    if since is not None:
+        q = q.where(UserMissedAlertSummary.created_at >= since)
+    count = (await db.execute(q)).scalar() or 0
+
+    rows = await db.execute(
+        select(IssueCluster.id, IssueCluster.title, IssueCluster.title_ko, UserMissedAlertSummary.created_at)
+        .join(IssueCluster, IssueCluster.id == UserMissedAlertSummary.cluster_id)
+        .where(UserMissedAlertSummary.user_id == user_id,
+               *( [UserMissedAlertSummary.created_at >= since] if since is not None else [] ))
+        .order_by(UserMissedAlertSummary.created_at.desc())
+        .limit(limit * 5)
+    )
+    titles, seen = [], set()
+    for cid, title, title_ko, _ in rows.all():
+        if cid in seen:
+            continue
+        seen.add(cid)
+        t = (title_ko if lang == "ko" and title_ko else title) or ""
+        if t.strip():
+            titles.append(t.strip())
+        if len(titles) >= limit:
+            break
+    return count, titles
+
+
+def _offer_days_left(expires_at, now, window_days: int = 7) -> int:
+    """만료 다음 날부터 window_days 동안 유효한 할인의 남은 일수 (최소 1)."""
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    passed = (now.date() - expires_at.date()).days
+    return max(1, window_days - passed)
+
+
+async def _send_trial_email(user_email: str, user_name: str, subject: str, template_name: str, template_vars: dict,
+                            user_id=None):
+    """Trial 관련 이메일 발송 (Resend, backend/app/core/mailer.py).
+
+    예전엔 SMTP_USER/SMTP_PASS 가 없으면 여기서 그냥 끝났다. 프로덕션 worker 에는 SMTP 변수가 없어서
+    (Railway 가 SMTP 포트를 막아 Resend 만 씀) 체험 메일이 한 통도 안 나가는 구조였다.
+    user_id 가 있으면 원클릭 수신거부 헤더와 본문 수신거부 링크를 붙인다.
+    """
     import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
     import jinja2
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("SMTP 미설정 — trial 이메일 발송 건너뜀")
-        return
+    from backend.app.core.mailer import (ad_subject, member_unsubscribe_urls, one_click_headers,
+                                         send_email, sender_info_line)
 
     tpl_dir = os.path.join(os.path.dirname(__file__), "..", "backend", "app", "templates")
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(tpl_dir), autoescape=True)
@@ -2231,20 +2630,23 @@ async def _send_trial_email(user_email: str, user_name: str, subject: str, templ
         template = env.get_template(template_name)
     except jinja2.TemplateNotFound:
         logger.warning("이메일 템플릿 없음: %s", template_name)
-        return
+        return False
 
-    html_body = template.render(**template_vars)
+    headers = None
+    unsubscribe_url = "https://www.wewantpeace.live/settings"
+    if user_id is not None:
+        urls = member_unsubscribe_urls(user_id)
+        unsubscribe_url = urls["page"]
+        headers = one_click_headers(urls["one_click"])
 
-    msg = MIMEMultipart("alternative")
-    msg["From"] = sender
-    msg["To"] = user_email
-    msg["Subject"] = subject
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
-
-    try:
-        _send_email(user_email, subject, html_body, sender)
-    except Exception as e:
-        logger.error("trial 이메일 발송 실패: %s → %s", user_email, e)
+    html_body = template.render(**{**template_vars, "unsubscribe_url": unsubscribe_url,
+                                   "sender_line": sender_info_line()})
+    # 체험 메일은 마케팅 동의자에게만 가는 결제 권유라 광고성 메일로 본다 → 한국어 제목 앞에 (광고)
+    subject = ad_subject(subject, template_vars.get("lang", "ko"))
+    ok = send_email(user_email, subject, html_body, headers=headers)
+    if not ok:
+        logger.error("trial 이메일 발송 실패: %s", subject)
+    return ok
 
 
 @app.task(
@@ -2391,6 +2793,7 @@ def send_trial_nudges(self):
                     # 이메일 발송 (마케팅 동의 사용자만)
                     if user and user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2662,13 +3065,8 @@ def send_expired_trial_offers(self):
                     if active_sub.scalar_one_or_none():
                         continue
 
-                    # missed alerts
-                    missed_result = await db.execute(
-                        select(func.count())
-                        .select_from(UserMissedAlertSummary)
-                        .where(UserMissedAlertSummary.user_id == sub.user_id)
-                    )
-                    missed_count = missed_result.scalar() or 0
+                    # 체험이 끝난 뒤 놓친 알림 + 그중 최근 이슈 제목
+                    missed_count, top_issues = await _missed_since(db, sub.user_id, sub.expires_at, lang)
 
                     if lang == "en":
                         title = "30% off your first month · Get Pro back"
@@ -2698,6 +3096,7 @@ def send_expired_trial_offers(self):
                     # 이메일
                     if user.email and user.marketing_agreed_at:
                         await _send_trial_email(
+                            user_id=user.id,
                             user_email=user.email,
                             user_name=user.display_name or user.nickname or "",
                             subject=email_subject,
@@ -2705,8 +3104,8 @@ def send_expired_trial_offers(self):
                             template_vars={
                                 "user_name": user.display_name or user.nickname or "",
                                 "missed_count": missed_count,
-                                "days_left": 7,
-                                "top_issues": [],
+                                "days_left": _offer_days_left(sub.expires_at, now),
+                                "top_issues": top_issues,
                                 "lang": lang,
                                 "upgrade_url": "https://www.wewantpeace.live/upgrade",
                             },
@@ -2749,12 +3148,7 @@ def send_expired_trial_offers(self):
 
                     lang = await _get_user_lang(sub.user_id, db)
 
-                    missed_result = await db.execute(
-                        select(func.count())
-                        .select_from(UserMissedAlertSummary)
-                        .where(UserMissedAlertSummary.user_id == sub.user_id)
-                    )
-                    missed_count = missed_result.scalar() or 0
+                    missed_count, top_issues = await _missed_since(db, sub.user_id, sub.expires_at, lang)
 
                     if lang == "en":
                         email_subject = f"You've missed {missed_count} crisis alerts since your trial ended"
@@ -2762,6 +3156,7 @@ def send_expired_trial_offers(self):
                         email_subject = f"체험 이후 {missed_count}건의 위기 알림을 놓치셨습니다"
 
                     await _send_trial_email(
+                        user_id=user.id,
                         user_email=user.email,
                         user_name=user.display_name or user.nickname or "",
                         subject=email_subject,
@@ -2769,8 +3164,8 @@ def send_expired_trial_offers(self):
                         template_vars={
                             "user_name": user.display_name or user.nickname or "",
                             "missed_count": missed_count,
-                            "days_left": 4,
-                            "top_issues": [],
+                            "days_left": _offer_days_left(sub.expires_at, now),
+                            "top_issues": top_issues,
                             "lang": lang,
                             "upgrade_url": "https://www.wewantpeace.live/upgrade",
                         },
@@ -2794,22 +3189,9 @@ def send_expired_trial_offers(self):
 
 async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     """KPI drop alert 이메일을 admin 유저들에게 발송."""
-    import smtplib
-    import os
-    from email.mime.multipart import MIMEMultipart
-    from email.mime.text import MIMEText
+    # 예전엔 SMTP 변수가 없으면 멈췄다 (프로덕션엔 SMTP 가 없어 늘 멈춤). _send_email 은 Resend 를 쓴다.
     from sqlalchemy import select
     from backend.app.models.user import User
-
-    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER", "")
-    smtp_pass = os.getenv("SMTP_PASS", "")
-    sender = os.getenv("SMTP_FROM", smtp_user)
-
-    if not smtp_user or not smtp_pass:
-        logger.warning("_send_kpi_alert_email: SMTP 설정 누락, 발송 중단")
-        return
 
     # admin 유저 조회
     async with AsyncSessionLocal() as db:
@@ -2848,7 +3230,7 @@ async def _send_kpi_alert_email(alerts: list[dict], week_start) -> None:
     try:
         for admin in admins:
             try:
-                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html, sender)
+                _send_email(admin.email, f"[WeWantPeace] KPI Alert — Week of {week_start}", html)
             except Exception as e:
                 logger.warning("KPI alert 이메일 발송 실패 [%s]: %s", admin.email, e)
 
@@ -4393,7 +4775,13 @@ def collect_firms(self):
     default_retry_delay=60,
 )
 def collect_outage(self):
-    """IODA 인터넷 단절 수집 (15분마다)."""
+    """IODA 인터넷 단절 수집 (30분마다). Georgia Tech 서면 허락 전에는 아무것도 안 함."""
+    from backend.app.core.data_licenses import ioda_commercial_permitted
+    if not ioda_commercial_permitted():
+        # IODA 응답은 "All Rights Reserved"이고 공개 약관이 없어 유료 서비스엔 서면 허락이 필요하다.
+        # 허락을 받으면 IODA_COMMERCIAL_PERMISSION=true 를 넣는다(예약은 그대로 두고 여기서 건너뜀).
+        logger.info("collect_outage: IODA 상업 이용 허락 전이라 건너뜀 (IODA_COMMERCIAL_PERMISSION 없음)")
+        return {"disabled": True, "reason": "IODA 상업 이용 서면 허락 대기"}
     _record_heartbeat("collect_outage")
 
     async def _run():
@@ -4416,66 +4804,35 @@ def collect_outage(self):
         raise self.retry(exc=exc)
 
 
-@app.task(
-    name="worker.tasks.collect_cloudflare_radar",
-    queue="collect",
-    bind=True,
-    max_retries=3,
-    default_retry_delay=120,
-)
-def collect_cloudflare_radar(self):
-    """Cloudflare Radar 트래픽 이상 수집 (30분마다)."""
-    _record_heartbeat("collect_cloudflare_radar")
-
-    async def _run():
-        from worker.collector.cloudflare_radar_collector import CloudflareRadarCollector
-        async with AsyncSessionLocal() as db:
-            collector = CloudflareRadarCollector()
-            results = await collector.collect_all(db)
-            total = sum(r.collected for r in results)
-            if total > 0:
-                await db.commit()
-                logger.info("Cloudflare Radar 수집 완료: 총 %d개 저장", total)
-            else:
-                logger.info("Cloudflare Radar 수집 완료: 새 이상 없음")
-            return {"total_collected": total}
-
-    try:
-        return run_async(_run())
-    except Exception as exc:
-        logger.error("Cloudflare Radar 수집 오류: %s", exc)
-        raise self.retry(exc=exc)
+# Cloudflare Radar(트래픽 이상)·OpenSky(GPS 교란) 수집은 2026-12-13 중지했다.
+# 약관상 비상업 전용이라 Pro 구독을 파는 이 서비스에선 쓸 수 없다.
+#   - Cloudflare Radar API 데이터: CC BY-NC 4.0 (https://radar.cloudflare.com/about)
+#   - OpenSky Network: 비영리 연구·교육·정부 목적만 (https://openskynetwork.github.io/opensky-api)
+# 예약(celery_app.py)에서 뺐고 수집기 코드도 지웠다. 태스크 이름만 남겨 두는 건
+# 배포 직전에 큐에 들어가 있던 메시지가 "등록 안 된 태스크" 오류를 내지 않게 하려는 것.
+# 아무것도 가져오지 않고, 수집 heartbeat 도 찍지 않는다(상태 화면에서 자연히 사라짐).
+_LICENSE_DISABLED_COLLECTORS = {
+    "collect_cloudflare_radar": "Cloudflare Radar API 데이터는 CC BY-NC 4.0 (비상업 전용)",
+    "collect_gps_jam": "OpenSky Network 데이터는 비영리 연구·교육 전용",
+}
 
 
-@app.task(
-    name="worker.tasks.collect_gps_jam",
-    queue="collect",
-    bind=True,
-    max_retries=3,
-    default_retry_delay=120,
-)
-def collect_gps_jam(self):
-    """GPS 교란 탐지 수집 (15분마다)."""
-    _record_heartbeat("collect_gps_jam")
+def _skip_license_disabled(task_name: str) -> dict:
+    reason = _LICENSE_DISABLED_COLLECTORS[task_name]
+    logger.info("%s: 약관상 상업 이용 불가로 중지된 수집기, 건너뜀 (%s)", task_name, reason)
+    return {"disabled": True, "reason": reason}
 
-    async def _run():
-        from worker.collector.gps_jam_collector import GpsJamCollector
-        async with AsyncSessionLocal() as db:
-            collector = GpsJamCollector()
-            results = await collector.collect_all(db)
-            total = sum(r.collected for r in results)
-            if total > 0:
-                await db.commit()
-                logger.info("GPS 교란 수집 완료: 총 %d개 저장", total)
-            else:
-                logger.info("GPS 교란 수집 완료: 감지 없음")
-            return {"total_collected": total}
 
-    try:
-        return run_async(_run())
-    except Exception as exc:
-        logger.error("GPS 교란 수집 오류: %s", exc)
-        raise self.retry(exc=exc)
+@app.task(name="worker.tasks.collect_cloudflare_radar", queue="collect")
+def collect_cloudflare_radar():
+    """중지됨: Cloudflare Radar 트래픽 이상 (약관상 비상업 전용)."""
+    return _skip_license_disabled("collect_cloudflare_radar")
+
+
+@app.task(name="worker.tasks.collect_gps_jam", queue="collect")
+def collect_gps_jam():
+    """중지됨: OpenSky 기반 GPS 교란 (약관상 비상업 전용)."""
+    return _skip_license_disabled("collect_gps_jam")
 
 
 @app.task(
@@ -4491,18 +4848,25 @@ def collect_ucdp(self):
 
     async def _run():
         from worker.collector.ucdp_collector import UCDPCollector
+        from backend.app.core.redis import get_redis
+        redis = get_redis()
         async with AsyncSessionLocal() as db:
             collector = UCDPCollector()
-            results = await collector.collect_all(db)
+            # redis: 쓸 버전 캐시, 버전별 진행 페이지, 이미 넣은 사건 기록
+            results = await collector.collect_all(db, redis=redis)
             total = sum(r.collected for r in results)
             if total > 0:
                 await db.flush()
                 all_ids = []
+                ext_ids = []
                 for r in results:
                     for raw_ev in r.raw_event_ids:
                         if raw_ev.id:
                             all_ids.append(str(raw_ev.id))
+                            ext_ids.append(raw_ev.external_id)
                 await db.commit()
+                await UCDPCollector.remember_external_ids(redis, ext_ids)
+                await UCDPCollector.save_progress(redis, results)
                 for i, raw_id in enumerate(all_ids):
                     process_raw_event.delay(raw_id)
                     # 2026-09-16: 무료 AI 티어(Groq/Gemini) 일일 한도가 실제
@@ -4514,8 +4878,9 @@ def collect_ucdp(self):
                         await asyncio.sleep(1.0)
                 logger.info("UCDP 수집 완료: 총 %d개 → process_raw_event %d개 트리거", total, len(all_ids))
             else:
+                await UCDPCollector.save_progress(redis, results)
                 logger.info("UCDP 수집 완료: 새 이벤트 없음")
-            return {"total_collected": total}
+            return {"total_collected": total, "version": next((r.version for r in results if r.version), "")}
 
     try:
         return run_async(_run())
@@ -4584,6 +4949,32 @@ def beat_heartbeat():
 
 
 # ── 오래된 데이터 하드 삭제 ───────────────────────────────────────────────────
+
+@app.task(
+    name="worker.tasks.archive_stories",
+    queue="process",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=120,
+)
+def archive_stories(self):
+    """지난 이야기 보관함(story_archive)에 최근 바뀐 묶음을 옮긴다 (15분마다). worker/archive.py 참고."""
+    _record_heartbeat("archive_stories")
+
+    async def _run():
+        from worker.archive import archive_recent
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                n = await archive_recent(db)
+        logger.info("archive_stories: %d개 보관", n)
+        return {"status": "ok", "archived": n}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("archive_stories 오류: %s", exc)
+        raise self.retry(exc=exc)
+
 
 @app.task(
     name="worker.tasks.cleanup_old_data",
@@ -4660,6 +5051,14 @@ def cleanup_old_data(self):
                         break
                     results["tension_index"] += r.rowcount
 
+            # 4. 지난 이야기 보관함: 90일(Pro+ 약속) 지난 줄
+            try:
+                from worker.archive import prune_archive
+                async with db.begin():
+                    results["story_archive"] = await prune_archive(db)
+            except Exception as e:
+                logger.warning("story_archive 정리 실패: %s", e)
+
             logger.info(
                 "cleanup_old_data: raw_events=%d, noise_norm=%d, tension=%d 삭제",
                 results["raw_events"], results["noise_normalized"], results["tension_index"],
@@ -4691,6 +5090,16 @@ def build_weekly_edition(self):
         # sync_playwright 는 이벤트 루프 안에서 못 돈다
         loop = asyncio.get_running_loop()
         data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+        # 주간 편지 "우주에서 온 편지": 사실 모으기 → 8개 언어 번역 → 부품 굽기. 실패하면 예전 메일로 보낸다
+        try:
+            from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+            async with AsyncSessionLocal() as db:
+                data["letter"] = await letter_compose.compose(db, data)
+            data["letter"]["i18n"] = await loop.run_in_executor(None, lambda: letter_tr.translate_issue(data))
+            data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+        except Exception:
+            logger.exception("주간 편지 만들기 실패 — 이번 호는 예전 메일로")
+            data.pop("letter", None)
         async with AsyncSessionLocal() as db:
             row = await edition.save_edition(db, data)
             await db.commit()
@@ -4745,6 +5154,45 @@ def send_weekly_edition(self, lang: str, only: str | None = None, force: bool = 
             await send.log_send(db, data, result)
             await db.commit()
         logger.info("주간 브리핑 발송 %s: %s", lang, result)
+        return result
+
+    return run_async(_run())
+
+
+@app.task(bind=True, name="worker.tasks.send_daily_edition_due", queue="process", max_retries=0)
+def send_daily_edition_due(self, dry_run: bool = False):
+    """매일판(Pro) 정시 발송. 매시 정각에 돌며 그 사람 시간으로 아침 7시인 사람에게만 보낸다.
+
+    시간대를 모르는 사람은 11:00 UTC. 한 사람에게 하루 한 번(Redis daily:sent:u:{회원}:{현지 날짜}),
+    긴급 정지는 Redis daily:auto_send="0" (주간판 정지 토글 newsletter:auto_send 와는 따로).
+    """
+    _record_heartbeat("send_daily_edition_due")
+
+    async def _run():
+        from worker.daily.send import run_daily_due
+        async with AsyncSessionLocal() as db:
+            result = await run_daily_due(db, dry_run=dry_run)
+            await db.commit()
+        return result
+
+    return run_async(_run())
+
+
+@app.task(bind=True, name="worker.tasks.send_daily_edition", queue="process", max_retries=0)
+def send_daily_edition(self, lang: str, only: str | None = None, dry_run: bool = False):
+    """매일판 한 언어 판을 지금 바로 보낸다 (관리자 수동 발송·테스트용, 정시 발송은 send_daily_edition_due).
+
+    lang 은 10개 언어(en ko zh es ar pt fr ja ru id) 중 하나. 정시 발송과 같은 '사람마다 하루 한 번' 표시를 써서
+    오늘 이미 받은 사람은 건너뛴다. 긴급 정지는 Redis daily:auto_send="0".
+    only=이메일 하나에만(관리자 테스트), dry_run=True 면 보내지 않고 몇 통인지만 센다.
+    """
+    _record_heartbeat("send_daily_edition")
+
+    async def _run():
+        from worker.daily.send import run_daily
+        async with AsyncSessionLocal() as db:
+            result = await run_daily(db, lang, only=only, dry_run=dry_run)
+            await db.commit()
         return result
 
     return run_async(_run())

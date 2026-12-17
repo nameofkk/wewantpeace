@@ -11,7 +11,7 @@ DELETE /auth/account      — 회원 탈퇴
 import re
 import uuid
 import logging
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -275,7 +275,7 @@ def _decrypt_toss_user_data(encrypted_data: str) -> dict:
 @router.post("/toss-login", response_model=TossLoginOut)
 @limiter.limit("10/minute")
 async def toss_login(
-    request: Request,
+    request: Request, response: Response,
     body: TossLoginBody,
     db: AsyncSession = Depends(get_db),
 ):
@@ -386,56 +386,15 @@ async def register(
 
     await db.flush()
 
-    # 레퍼럴 코드 처리
-    if body.referral_code:
-        referrer_q = await db.execute(
-            select(User).where(User.referral_code == body.referral_code.strip().upper())
-        )
+    # 레퍼럴 코드 처리 (PRD: 친구 3명 가입마다 추천인 Pro 30일, 가입한 친구는 Pro 7일)
+    # 이미 추천 코드로 가입한 사용자가 register 를 다시 불러도 두 번 세지 않는다.
+    if body.referral_code and not user.referred_by_code:
+        code = body.referral_code.strip().upper()
+        referrer_q = await db.execute(select(User).where(User.referral_code == code))
         referrer = referrer_q.scalar_one_or_none()
         if referrer and referrer.id != user.id:
-            from sqlalchemy import text as sa_text
-            user.referred_by_code = body.referral_code.strip().upper()
-
-            # 피추천인에게 즉시 Pro 7일 부여
-            user.referral_pro_expires_at = now + timedelta(days=7)
-            if user.plan == "free":
-                user.plan = "pro"
-                from backend.app.services.area_activation import sync_area_activation
-                await sync_area_activation(user.id, "pro", db)
-
-            # referral_rewards 기록 (추천인 보상은 onboarding_complete 이벤트 후)
-            await db.execute(sa_text("""
-                INSERT INTO referral_rewards (referrer_id, referee_id, code, reward_type, referee_activated_at)
-                VALUES (:referrer_id, :referee_id, :code, 'pro_7d', now())
-            """), {
-                "referrer_id": str(referrer.id),
-                "referee_id": str(user.id),
-                "code": body.referral_code.strip().upper(),
-            })
-
-            # 추천인에게도 즉시 Pro 7일 보상 (최대 30일 상한)
-            MAX_REFERRAL_PRO_DAYS = 30
-            if not referrer.referral_pro_expires_at or referrer.referral_pro_expires_at < now:
-                referrer.referral_pro_expires_at = now + timedelta(days=7)
-            else:
-                max_allowed = now + timedelta(days=MAX_REFERRAL_PRO_DAYS)
-                new_expires = min(
-                    referrer.referral_pro_expires_at + timedelta(days=7),
-                    max_allowed,
-                )
-                referrer.referral_pro_expires_at = new_expires
-            if referrer.plan == "free":
-                referrer.plan = "pro"
-                from backend.app.services.area_activation import sync_area_activation
-                await sync_area_activation(referrer.id, "pro", db)
-
-            await db.execute(sa_text("""
-                UPDATE referral_rewards SET rewarded_at = now()
-                WHERE referrer_id = :referrer_id AND referee_id = :referee_id
-            """), {
-                "referrer_id": str(referrer.id),
-                "referee_id": str(user.id),
-            })
+            from backend.app.services.referral import apply_referral
+            await apply_referral(db, referrer, user, code, now)
 
     await db.flush()
 
@@ -593,7 +552,9 @@ async def delete_account(
     # 계정에 딸린 기기·관심 지역 데이터도 지운다 (Google Play 계정 삭제 요구사항: 계정 관련 데이터 삭제)
     from sqlalchemy import delete as _delete
     from backend.app.models.user import UserPushToken, UserArea
+    from backend.app.models.live_activity import LiveActivityToken
     await db.execute(_delete(UserPushToken).where(UserPushToken.user_id == current_user.id))
+    await db.execute(_delete(LiveActivityToken).where(LiveActivityToken.user_id == current_user.id))
     await db.execute(_delete(UserArea).where(UserArea.user_id == current_user.id))
     await db.flush()
 

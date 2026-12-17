@@ -756,7 +756,7 @@ export default function LoginPage() {
           }`}
         >
           {urlCopied
-            ? (lang === "en" ? "URL copied! Paste in your browser" : "URL 복사 완료! 브라우저에 붙여넣기 해주세요")
+            ? (lang === "en" ? "URL copied. Paste it in your browser." : "URL을 복사했습니다. 브라우저에 붙여넣어 주세요.")
             : (lang === "en" ? "Copy URL to open in browser" : "URL 복사하기 (브라우저에서 열기)")}
         </button>
       )}

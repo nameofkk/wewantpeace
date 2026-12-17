@@ -17,11 +17,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.core.auth import plan_required
 from backend.app.core.database import AsyncSessionLocal, get_db
 from backend.app.core.limiter import limiter
+from backend.app.services.place_label import place_label
 from backend.app.models.issue_cluster import IssueCluster, ClusterEvent
 from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.raw_event import RawEvent
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.cluster_change_log import ClusterChangeLog
+from backend.app.services.geo_safety import blur_point
+from backend.app.services.cause_relevance import assess_cluster
+from backend.app.services.severity_level import level_of
+from backend.app.services.source_terms import display_terms
 
 router = APIRouter(prefix="/issues", tags=["issues"])
 
@@ -36,8 +41,14 @@ class ClusterOut(BaseModel):
     title_ko: Optional[str] = None
     lat: Optional[float]
     lon: Optional[float]
+    # 군사 사건은 좌표를 흐려서 내보냄. 값이 있으면 "약 N km 범위" (None = 원래 위치)
+    location_precision_km: Optional[float] = None
+    # 원인 기사 관련성 검사 (나라 지정 없이): "show" / "unverified"(확인 중) / "hide"(브리프·띠에서 뺄 것)
+    cause_status: Optional[str] = None
     country_code: Optional[str]
     severity: int
+    # 피해 단계 1~4 (화면 정의). AI 가 매긴 harm_level, 없으면 severity 로 어림 (services/severity_level.py)
+    level: int = 1
     confidence: float
     event_count: int
     is_spike: bool = False  # v7: deprecated, always False
@@ -48,6 +59,16 @@ class ClusterOut(BaseModel):
     image_url: Optional[str] = None
     first_event_at: str
     last_event_at: str
+    # 장소 표기 (services/place_label.py). country_code 는 "기사가 다루는 나라", 아래는 "일어난 곳".
+    # 예) EU 가 브뤼셀에서 러시아 제재: country_code=RU, place_name="Brussels", place_country_code="BE",
+    #     place_label="Brussels, Belgium", place_abroad=True  → 화면은 "Brussels, Russia" 로 붙이지 말 것.
+    # 제목에 지명이 없으면 place_name=None, place_label=기사 나라 이름("Ukraine").
+    # 바다·해협·주권 분쟁 지역은 place_country_code=None, place_label=지명만("Strait of Hormuz", "Crimea").
+    place_name: Optional[str] = None
+    place_name_ko: Optional[str] = None
+    place_country_code: Optional[str] = None
+    place_label: Optional[str] = None
+    place_abroad: bool = False
 
     model_config = {"from_attributes": True}
 
@@ -81,6 +102,9 @@ class EventOut(BaseModel):
     source_name: Optional[str] = None   # 출처 채널/매체명
     source_url: Optional[str] = None    # 원문 링크 (RSS: 기사 URL, Telegram: t.me 링크)
     image_url: Optional[str] = None     # 기사 사진 — 링크 미리보기(OG) 배경 후보
+    # 출처 약관 표시 조건 (services/source_terms.display_terms). 표에 없는 출처면 None.
+    # 예: RFE/RL 은 {"excerpt": true, "translated_from": "fa", ...} → 화면이 "발췌 · 번역" 표시와 원문 링크를 단다
+    terms: Optional[dict] = None
     event_time: str
     country_code: Optional[str]
     entity_anchor: Optional[str]
@@ -106,16 +130,20 @@ class ClusterDetailOut(ClusterOut):
 # ── 헬퍼 ─────────────────────────────────────────────────────────────────────
 
 def _cluster_to_out(c: IssueCluster) -> ClusterOut:
+    point = blur_point(c.lat, c.lon, c.topic, c.last_event_at)
     return ClusterOut(
         id=str(c.id),
         cluster_key=c.cluster_key,
         topic=c.topic,
         title=c.title,
         title_ko=c.title_ko,
-        lat=c.lat,
-        lon=c.lon,
+        lat=point.lat,
+        lon=point.lon,
+        location_precision_km=point.precision_km,
+        cause_status=assess_cluster(c).status,
         country_code=c.country_code,
         severity=c.severity,
+        level=level_of(c),
         confidence=round(c.confidence, 3),
         event_count=c.event_count,
         is_spike=False,  # v7: deprecated
@@ -126,7 +154,20 @@ def _cluster_to_out(c: IssueCluster) -> ClusterOut:
         image_url=c.image_url,
         first_event_at=c.first_event_at.isoformat(),
         last_event_at=c.last_event_at.isoformat(),
+        **_place_fields(c),
     )
+
+
+def _place_fields(c: IssueCluster) -> dict:
+    """ClusterOut 의 place_* 칸. 규칙은 services/place_label.py."""
+    p = place_label(c.title, c.country_code)
+    return {
+        "place_name": p.name,
+        "place_name_ko": p.name_ko,
+        "place_country_code": p.country_code,
+        "place_label": p.label,
+        "place_abroad": p.abroad,
+    }
 
 
 def _build_source_url(raw: Optional[RawEvent], sc: Optional[SourceChannel]) -> Optional[str]:
@@ -165,6 +206,8 @@ def _event_to_out(
                      else None) or (sc.display_name if sc else None),
         source_url=_build_source_url(raw, sc),
         image_url=getattr(e, "image_url", None),
+        terms=display_terms(_build_source_url(raw, sc), sc.feed_url if sc else None,
+                            lang=raw.lang if raw is not None else None),
         event_time=e.event_time.isoformat(),
         country_code=e.country_code,
         entity_anchor=e.entity_anchor,
@@ -432,7 +475,8 @@ async def get_cluster(
                 old_value=log.old_value,
                 new_value=log.new_value,
                 reason=log.reason,
-                updated_by=log.updated_by,
+                # 공개 응답에 관리자 이메일을 내보내지 않는다 (예전엔 updated_by 에 이메일이 그대로 나갔음)
+                updated_by="admin" if log.reason == "admin_edit" else "system",
                 created_at=log.created_at.isoformat(),
             )
             for log in logs
@@ -468,10 +512,15 @@ async def get_cluster_signals(
         raise HTTPException(status_code=400, detail="Invalid cluster_id")
 
     from backend.app.models.signal_point import SignalPoint
+    from backend.app.core.data_licenses import active_signal_types
 
+    # 이용 허락이 없는 유형(IODA 허락 전, GPS 교란·트래픽 이상)으로 매칭된 행은 내보내지 않는다
     result = await db.execute(
         select(SignalPoint)
-        .where(SignalPoint.matched_cluster_id == uid)
+        .where(
+            SignalPoint.matched_cluster_id == uid,
+            SignalPoint.signal_type.in_(active_signal_types()),
+        )
         .order_by(SignalPoint.observed_at.desc())
         .limit(50)
     )

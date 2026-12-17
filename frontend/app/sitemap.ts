@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { UI_LANGS } from "@/lib/languages";
 
 // 2026-11-09: ISR(revalidate=120)로 두었더니 빌드 때 API 를 못 불러 만든 빈 결과(정적 18개)가 계속 나갔다
 // (서치 콘솔: 이슈 페이지 전부 "Google에 알려지지 않은 URL"). 요청마다 만들고, API 응답은 10분 메모리 캐시.
@@ -8,6 +9,10 @@ let _issuesCache: { at: number; data: Issue[] } | null = null;
 const ISSUES_TTL_MS = 10 * 60 * 1000;
 
 const BASE_URL = "https://www.wewantpeace.live";
+
+// 첫 화면 전환(NEXT_PUBLIC_V2_HOME=1, 캐빈이 /) 뒤에는 옛 화면 /home /feed /map /tension 이 캐빈 창으로 옮겨 가므로
+// (middleware → lib/v2-retired.ts) 사이트맵에서 뺀다. 디자인 이식 지시문 5-2
+import { V2_HOME } from "@/lib/v2-home";
 
 interface Issue {
   id: string;
@@ -43,14 +48,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const corePaths = [
     { path: "/", freq: "always" as const, pri: 1.0 },
-    { path: "/home", freq: "always" as const, pri: 0.9 },
-    { path: "/feed", freq: "always" as const, pri: 0.9 },
-    { path: "/map", freq: "always" as const, pri: 0.9 },
-    { path: "/tension", freq: "daily" as const, pri: 0.8 },
-    { path: "/search", freq: "daily" as const, pri: 0.6 },
+    ...(V2_HOME
+      ? []
+      : [
+          { path: "/home", freq: "always" as const, pri: 0.9 },
+          { path: "/feed", freq: "always" as const, pri: 0.9 },
+          { path: "/map", freq: "always" as const, pri: 0.9 },
+          { path: "/tension", freq: "daily" as const, pri: 0.8 },
+          { path: "/search", freq: "daily" as const, pri: 0.6 },
+        ]),
     { path: "/upgrade", freq: "weekly" as const, pri: 0.5 },
+    { path: "/brief", freq: "weekly" as const, pri: 0.5 },
     { path: "/terms", freq: "monthly" as const, pri: 0.3 },
     { path: "/privacy", freq: "monthly" as const, pri: 0.3 },
+    { path: "/refund", freq: "monthly" as const, pri: 0.3 },
+    { path: "/account-deletion", freq: "monthly" as const, pri: 0.3 },
   ];
 
   const staticPages: MetadataRoute.Sitemap = corePaths.flatMap(({ path, freq, pri }) => [
@@ -60,12 +72,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: freq,
       priority: pri,
     },
-    {
-      url: `${BASE_URL}${path}${path === "/" ? "?lang=en" : "?lang=en"}`,
+    // 첫 화면은 10개 언어 주소(영어 /, 나머지 /?lang=xx, middleware.ts 의 hreflang 과 같음). 다른 화면은 예전처럼 ?lang=en
+    ...(path === "/"
+      ? UI_LANGS.filter((l) => l !== "en").map((l) => `${BASE_URL}/?lang=${l}`)
+      : [`${BASE_URL}${path}?lang=en`]
+    ).map((url) => ({
+      url,
       lastModified: now,
       changeFrequency: freq,
       priority: pri * 0.9,
-    },
+    })),
   ]);
 
   const issues = await fetchIssues();

@@ -45,11 +45,11 @@ const FEATURES: Feature[] = [
   },
   {
     labelKo: "속보 알림",              labelEn: "Fast alerts",
-    free: { ko: "5건", en: "5" },      pro: { ko: "20건", en: "20" },    proplus: { ko: "100건", en: "100" },
+    free: { ko: "5건", en: "5" },      pro: { ko: "50건", en: "50" },    proplus: { ko: "100건", en: "100" },
   },
   {
     labelKo: "관심 국가",              labelEn: "Monitored countries",
-    free: { ko: "2개", en: "2" },      pro: { ko: "5개", en: "5" },      proplus: { ko: "무제한", en: "Unlimited" },
+    free: { ko: "2개", en: "2" },      pro: { ko: "10개", en: "10" },    proplus: { ko: "무제한", en: "Unlimited" },
   },
   {
     labelKo: "기준국가",               labelEn: "Home country",
@@ -116,6 +116,10 @@ const APPLE_PRODUCT_IDS: Record<string, string> = {
 };
 
 type BillingCycle = "monthly" | "annual" | "lifetime";
+
+// Pro+ 는 2026-12-14 요금제 개편으로 팔지 않는다(서버 웹 결제는 410). 이 페이지는 앱·토스 결제 화면으로 남으니
+// 카드와 비교 표의 Pro+ 칸을 숨긴다. 디자인 세션이 이 페이지를 새로 그릴 때 Pro+ 코드를 지운다.
+const SHOW_PRO_PLUS = false;
 
 const PRICING = {
   pro:      { monthly: 6.99, annual: 62.99, annualPerMonth: 5.25, lifetime: 149.99 },
@@ -221,8 +225,17 @@ function UpgradeContent() {
     },
   ], [lang]);
 
-  const [selected, setSelected] = useState<"pro" | "pro_plus">("pro");
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("annual");
+  // 로그인하고 돌아왔을 때 고른 요금제·주기를 그대로 (요금제 개편 2026-12-14, returnUrl 에 실어 보냄)
+  const qPlan = searchParams.get("plan");
+  const qCycle = searchParams.get("cycle");
+  const [selected, setSelected] = useState<"pro" | "pro_plus">(SHOW_PRO_PLUS && qPlan === "pro_plus" ? "pro_plus" : "pro");
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>(
+    qCycle === "monthly" || qCycle === "annual" || qCycle === "lifetime" ? (qCycle as BillingCycle) : "annual",
+  );
+  const loginUrl = (planId?: string) => {
+    const back = `/upgrade?plan=${encodeURIComponent(planId || selected)}&cycle=${encodeURIComponent(billingCycle)}${source ? `&source=${encodeURIComponent(source)}` : ""}`;
+    return `/login?returnUrl=${encodeURIComponent(back)}`;
+  };
   const [platform, setPlatform] = useState<AppPlatform>("web");
   const [cancelSuccess, setCancelSuccess] = useState<string | null>(null);
 
@@ -247,14 +260,13 @@ function UpgradeContent() {
   }, []);
 
   // 현재 플랜에 따라 기본 선택 변경
-  useEffect(() => {
-    if (currentPlan === "pro") setSelected("pro_plus");
-  }, [currentPlan]);
+  // Pro+ 는 판매 중단(2026-12-14)이라 Pro 사용자에게 Pro+ 를 먼저 고르게 하지 않는다
+
 
   async function handleSubscribe(planId: string) {
     if (planId === "free") return;
     if (authLoading) return;
-    if (!user) { window.location.href = "/login?returnUrl=/upgrade"; return; }
+    if (!user) { window.location.href = loginUrl(planId); return; }
 
     // 라이프타임 구독자가 월간/연간으로 전환 시도 → 차단
     if (currentPlan === planId && currentBillingInterval === "lifetime" && billingCycle !== "lifetime") {
@@ -335,7 +347,7 @@ function UpgradeContent() {
   }
 
   async function handleStartTrial() {
-    if (!user) { window.location.href = "/login?returnUrl=/upgrade"; return; }
+    if (!user) { window.location.href = loginUrl(); return; }
     setLoading("trial");
     setError(null);
     try {
@@ -359,7 +371,7 @@ function UpgradeContent() {
   }
 
   async function handleRedeemPromo() {
-    if (!user) { window.location.href = "/login?returnUrl=/upgrade"; return; }
+    if (!user) { window.location.href = loginUrl(); return; }
     if (!promoCode.trim()) return;
     setPromoLoading(true);
     setError(null);
@@ -719,7 +731,7 @@ function UpgradeContent() {
               </p>
               {billingCycle === "annual" && (
                 <p className="text-[11px] font-semibold text-green-500">
-                  {lang === "ko" ? "💡 연간 구독 시 3개월 무료!" : "💡 Get 3 months free with annual!"}
+                  {lang === "ko" ? "연간 구독은 3개월 무료" : "Annual plan: 3 months free"}
                 </p>
               )}
             </div>
@@ -844,7 +856,7 @@ function UpgradeContent() {
                 {[
                   lang === "ko" ? "관심 국가 5개 · 신뢰 알림 · 토픽 필터" : "5 countries · Verified alerts · Topic filter",
                   lang === "ko" ? "AI 영향 분석 · 산업별 리스크 개요" : "AI impact analysis · Sector risk overview",
-                  lang === "ko" ? "Intel 레이어 (위성·GPS·교역)" : "Intel layers (FIRMS·GPS·Trade)",
+                  lang === "ko" ? "Intel 레이어 (위성·교역)" : "Intel layers (FIRMS·Trade)",
                   lang === "ko" ? "KScore 3.0~ · 30일 히스토리" : "KScore 3.0+ · 30-day history",
                 ].map((text, i) => (
                   <div key={i} className="flex items-center gap-2.5">
@@ -1000,7 +1012,8 @@ function UpgradeContent() {
             </div>
           </div>
 
-          {/* Pro+ 카드 — 퍼플 프리미엄 */}
+          {/* Pro+ 카드 — 퍼플 프리미엄 (판매 중단, SHOW_PRO_PLUS) */}
+          {SHOW_PRO_PLUS && (
           <div
             className={cn(
               "card-enter card-enter-3 relative rounded-2xl p-[2px] cursor-pointer transition-all duration-300",
@@ -1165,6 +1178,7 @@ function UpgradeContent() {
               )}
             </div>
           </div>
+          )}
         </div>
 
         {/* ── 상세 비교 표 ── */}
@@ -1175,7 +1189,7 @@ function UpgradeContent() {
           <div className="rounded-2xl border border-border overflow-hidden overflow-x-auto">
             <div className="min-w-[420px]">
             {/* 헤더 */}
-            <div className="grid grid-cols-[2fr_1fr_1fr_1fr] bg-muted/30 text-[11px] font-bold">
+            <div className={cn("grid bg-muted/30 text-[11px] font-bold", SHOW_PRO_PLUS ? "grid-cols-[2fr_1fr_1fr_1fr]" : "grid-cols-[2fr_1fr_1fr]")}>
               <div className="p-3 text-muted-foreground">{lang === "ko" ? "기능" : "Feature"}</div>
               <div className={cn("p-3 text-center", currentPlan === "free" && "bg-green-500/5")}>
                 <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold bg-muted text-muted-foreground">Free</span>
@@ -1183,16 +1197,19 @@ function UpgradeContent() {
               <div className={cn("p-3 text-center", currentPlan === "pro" && "bg-blue-500/5")}>
                 <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold bg-gradient-to-r from-blue-500 to-cyan-400 text-white shadow-sm">Pro</span>
               </div>
+              {SHOW_PRO_PLUS && (
               <div className={cn("p-3 text-center", currentPlan === "pro_plus" && "bg-purple-500/5")}>
                 <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-sm">Pro+</span>
               </div>
+              )}
             </div>
             {/* 행 */}
             {FEATURES.map((f, i) => {
               const hasValue = (v: boolean | string | { ko: string; en: string }) => typeof v === "object" || (typeof v === "string");
               return (
                 <div key={f.labelKo} className={cn(
-                  "grid grid-cols-[2fr_1fr_1fr_1fr] items-center text-[11px] border-t border-border/50 transition-colors hover:bg-muted/20",
+                  "grid items-center text-[11px] border-t border-border/50 transition-colors hover:bg-muted/20",
+                  SHOW_PRO_PLUS ? "grid-cols-[2fr_1fr_1fr_1fr]" : "grid-cols-[2fr_1fr_1fr]",
                   i % 2 === 0 ? "bg-background" : "bg-muted/10"
                 )}>
                   <div className="p-3 text-muted-foreground font-medium" style={{ wordBreak: "keep-all" }}>
@@ -1204,9 +1221,11 @@ function UpgradeContent() {
                   <div className={cn("p-3 text-center", currentPlan === "pro" && "bg-blue-500/5", hasValue(f.pro) && "font-bold")} style={{ wordBreak: "keep-all" }}>
                     <FeatureValue val={f.pro} planId="pro" lang={lang} />
                   </div>
+                  {SHOW_PRO_PLUS && (
                   <div className={cn("p-3 text-center", currentPlan === "pro_plus" && "bg-purple-500/5", hasValue(f.proplus) && "font-bold")} style={{ wordBreak: "keep-all" }}>
                     <FeatureValue val={f.proplus} planId="pro_plus" lang={lang} />
                   </div>
+                  )}
                 </div>
               );
             })}

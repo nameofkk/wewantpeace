@@ -1,0 +1,52 @@
+{
+  "name": "wewantpeace-desktop-widget",
+  "productName": "WeWantPeace Globe",
+  "version": "0.1.0",
+  "description": "바탕화면에 떠 있는 돌아가는 지구본. 새로 확인된 소식이 핀으로 꽂힙니다.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "WeWantPeace",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test",
+    "shot": "node scripts/screenshot.js",
+    "dist:win": "electron-builder --win zip --x64",
+    "dist:mac": "electron-builder --mac dmg zip --universal",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.wewantpeace.globe",
+    "productName": "WeWantPeace Globe",
+    "copyright": "WeWantPeace",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "icon": "assets/icon.png",
+      "category": "public.app-category.news",
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "News"
+    }
+  }
+}

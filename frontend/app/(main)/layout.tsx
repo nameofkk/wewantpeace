@@ -14,6 +14,15 @@ import { useAppStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { updateLastActive, checkAndResetSession } from "@/lib/session";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
+import { useLiveEvents } from "@/lib/hooks/useLiveEvents";
+import { V2_HOME } from "@/lib/v2-home";
+import { v2OwnsPage } from "@/lib/v2/pages-paths";
+
+/** 실시간 반영: 서버 신호(SSE)를 받으면 목록을 바로 새로 고침 (lib/hooks/useLiveEvents.ts) */
+function LiveSync() {
+  useLiveEvents();
+  return null;
+}
 
 /** DB에 저장된 관심국가를 localStorage(Zustand)에 동기화 — DB가 항상 진실의 원천 */
 function CountrySync() {
@@ -63,7 +72,6 @@ function PlanSync() {
 function PrefsSync() {
   const { user } = useAuth();
   const { data: me } = useMe();
-  const lang = useAppStore((s) => s.lang);
   const patchPrefs = usePatchPreferences();
   const userId = (me as { id?: string } | undefined)?.id;
 
@@ -79,22 +87,27 @@ function PrefsSync() {
     try {
       timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     } catch {}
+    // 언어는 여기서 보내지 않는다: AccountLangSync(app/providers.tsx)가 10개 언어 기준으로
+    // 직접 고른 언어(chosen) 또는 기기 언어(device)를 따로 저장한다 (2026-12-13).
+    if (!timezone) {
+      try { localStorage.setItem(key, "1"); } catch {}
+      return;
+    }
     patchPrefs.mutate(
-      { language: lang, ...(timezone ? { timezone } : {}) },
+      { timezone },
       {
         onSuccess: () => {
           try { localStorage.setItem(key, "1"); } catch {}
         },
-        // 서버 tz 목록에 없는 이름이면 400 — 언어만이라도 저장하고 다시 시도하지 않는다
+        // 서버 tz 목록에 없는 이름이면 400. 다시 시도하지 않는다
         onError: () => {
-          patchPrefs.mutate({ language: lang });
           try { localStorage.setItem(key, "1"); } catch {}
         },
       },
     );
     // patchPrefs 객체는 렌더마다 새로 만들어져 의존성에 넣으면 되쓰기 고리가 된다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, userId, lang]);
+  }, [user, userId]);
 
   return null;
 }
@@ -153,9 +166,14 @@ function SessionTracker() {
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   // 레이아웃 마운트 시 사용자 정보 프리페치 (하위 페이지에서 캐시 히트)
   useMe();
+  const pathname = usePathname();
+
+  // 첫 화면 전환 스위치가 켜지면 새 디자인으로 옮긴 페이지는 옛 틀 없이 그린다 (지시문 5-1·5-4, lib/v2/pages-paths.ts)
+  if (V2_HOME && v2OwnsPage(pathname)) return <>{children}</>;
 
   return (
     <>
+      <LiveSync />
       <CountrySync />
       <PlanSync />
       <PrefsSync />

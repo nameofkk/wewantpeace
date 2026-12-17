@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { t } from "@/lib/i18n";
-import { TERMS_KO, TERMS_EN, CONTACT_EMAIL } from "@/lib/legal-data";
+import { TERMS_KO, TERMS_EN, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/legal-data";
 
 export default function TermsPage() {
   const lang = useAppStore((s) => s.lang);
@@ -48,6 +48,10 @@ export default function TermsPage() {
           {t(lang, "terms_contact")}:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">
             {CONTACT_EMAIL}
+          </a>
+          {" · "}
+          <a href={`tel:${CONTACT_PHONE_TEL}`} className="hover:underline">
+            {CONTACT_PHONE}
           </a>
           {" · "}
           <Link href="/privacy" className="hover:underline">{t(lang, "terms_privacy_link")}</Link>

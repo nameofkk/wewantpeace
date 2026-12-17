@@ -18,7 +18,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.app.models.normalized_event import NormalizedEvent
 from backend.app.models.issue_cluster import IssueCluster, ClusterEvent
 from worker.processor.trending_engine import _calc_kscore
+from backend.app.services.verification import verification_ok
+from backend.app.services.change_log import verification_change_log
 from worker.processor.ai_title import generate_ai_title
+
+
+def max_harm(*levels):
+    """피해 단계(1~4) 중 가장 높은 것. 모두 비어 있으면 None (예전 기사·규칙 폴백)."""
+    vals = [int(v) for v in levels if v]
+    return max(vals) if vals else None
+
 
 logger = logging.getLogger(__name__)
 
@@ -1255,6 +1264,8 @@ async def assign_cluster(
             event.severity,
             decayed_severity(cluster.severity, prev_last_event_at, event.event_time),
         )
+        # 피해 단계는 감쇠하지 않는다: 사망이 확인된 사건은 시간이 지나도 사망 확인 사건이다
+        cluster.harm_level = max_harm(cluster.harm_level, getattr(event, "harm_level", None))
         # independent_sources: trending_engine에서 실제 독립출처 수로 갱신
         # (여기서는 source_channel 중복 확인 불가 → 5분 주기 배치에서 정확히 계산)
         # source_tiers: 새 tier 추가
@@ -1354,6 +1365,7 @@ async def assign_cluster(
             title_ko=title_ko,
             event_count=1,
             severity=event.severity,
+            harm_level=getattr(event, "harm_level", None),
             confidence=event.confidence,
             kscore=initial_kscore,
             is_spike=False,
@@ -1373,11 +1385,9 @@ async def assign_cluster(
 
     # is_verified 양방향 자동 판별: confidence 하락 시 해제
     # confidence >= 0.70 AND "A" 티어 소스 포함
-    # v5 (소스 확장): 모든 severity에서 independent_sources >= 2 필요
-    # 단일 매체 보도로 verified 되면 안 됨
+    # AND 독립 매체 3곳 이상 (화면·PRD·#20 의 "확인됨 = 독립 매체 3곳" 약속과 같은 숫자, 12/13)
     tiers = cluster.source_tiers or []
-    sources_ok = (cluster.independent_sources or 1) >= 2
-    should_verify = cluster.confidence >= 0.70 and "A" in tiers and sources_ok
+    should_verify = verification_ok(cluster.confidence, tiers, cluster.independent_sources)
 
     just_verified = False
     if should_verify and not cluster.is_verified:
@@ -1395,6 +1405,8 @@ async def assign_cluster(
             cluster.id, cluster.confidence, tiers,
             cluster.independent_sources or 1,
         )
+        # "몰래 바꾸지 않는다"(방법 화면 약속): 자동 해제도 정정 기록에 남긴다
+        db.add(verification_change_log(cluster, False))
 
     return cluster, just_verified
 
@@ -1516,6 +1528,7 @@ async def merge_fragmented_clusters(
         total_events = best_target.event_count + small.event_count
         best_target.event_count = total_events
         best_target.severity = max(best_target.severity, small.severity)
+        best_target.harm_level = max_harm(best_target.harm_level, small.harm_level)
         if small.last_event_at and (not best_target.last_event_at or small.last_event_at > best_target.last_event_at):
             best_target.last_event_at = small.last_event_at
             best_target.window_end = small.last_event_at + timedelta(minutes=WINDOW_MINUTES)
@@ -1646,11 +1659,14 @@ async def split_oversized_clusters(
             # 대표 이벤트 (severity 최고)
             rep = max(sub_events, key=lambda e: e.severity)
 
-            # 제목 생성
-            ai = generate_ai_title(
-                [{"title": rep.title, "body": rep.body or ""}],
-                rep.topic, rep.country_code,
-            )
+            # 제목 생성 (AI 학습 금지 출처 기사면 Claude 로만: worker/ai_source_policy.py)
+            from worker.ai_source_policy import restricted_raw_ids
+            from worker.ai_config import paid_ai_only
+            with paid_ai_only(bool(await restricted_raw_ids(db, [rep.raw_event_id]))):
+                ai = generate_ai_title(
+                    [{"title": rep.title, "body": rep.body or ""}],
+                    rep.topic, rep.country_code,
+                )
             if ai:
                 new_title, _ko = ai
                 new_title_ko = _fix_translation_style(_ko) if _ko else _ko
@@ -1688,6 +1704,7 @@ async def split_oversized_clusters(
                 title_ko=new_title_ko,
                 event_count=len(sub_events),
                 severity=new_severity,
+                harm_level=max_harm(*(getattr(e, "harm_level", None) for e in sub_events)),
                 confidence=round(new_confidence, 3),
                 kscore=kscore,
                 is_spike=False,
@@ -1729,6 +1746,7 @@ async def split_oversized_clusters(
         keep_events = events_by_sub.get("general", []) + events_by_sub.get(largest_sub, [])
         if keep_events:
             cluster.severity = max(e.severity for e in keep_events)
+            cluster.harm_level = max_harm(*(getattr(e, "harm_level", None) for e in keep_events))
         cluster.updated_at = now
 
     if splits:

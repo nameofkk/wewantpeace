@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { V2_HOME } from "@/lib/v2-home";
 
 /**
  * Root page: client-side redirect.
@@ -15,24 +16,27 @@ export default function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
+    if (V2_HOME) {
+      router.replace("/v2");
+      return;
+    }
     const done = localStorage.getItem("onboarding_done");
     router.replace(done ? "/home" : "/onboarding");
   }, [router]);
 
   return (
     <div className="sr-only" aria-hidden="true">
-      <h1>WeWantPeace — Real-time War &amp; Conflict Tracker</h1>
+      <h1>WeWantPeace: what changed in the world today, and who reported it</h1>
       <p>
-        Track how war and conflict impact your daily life in real time.
-        Tension Index across 195 countries, personalized alerts, and global conflict map.
+        A change is marked verified when three independent outlets report the same event.
+        Each story lists those outlets with their report times and links.
       </p>
       <ul>
-        <li>Tension Index: Real-time country-level scores (0–100), updated every 15 minutes</li>
-        <li>KScore: AI-powered impact analysis personalized to your country</li>
-        <li>Risk Radar: Military, Energy, Trade, Food, Finance — 5-axis risk assessment</li>
-        <li>Market Snapshot: Oil, gold, gas prices &amp; exchange rates linked to conflicts</li>
-        <li>Global Conflict Map: Heatmap + real-time markers across 195 countries</li>
-        <li>Smart Alerts: KScore-based push notifications for your countries of interest</li>
+        <li>Verification: three independent outlets; wire copy repeated by several outlets counts once</li>
+        <li>Sources: every story lists its outlets, report times and links to the original articles</li>
+        <li>Views: a globe, a board and a newspaper page</li>
+        <li>Country ranking: by verified reporting over the last 7 days, updated every 15 minutes</li>
+        <li>Alerts: push notifications for verified changes in the places you follow</li>
       </ul>
     </div>
   );

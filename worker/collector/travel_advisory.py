@@ -337,10 +337,82 @@ class TravelAdvisoryCollector:
 # ═══════════════════════════════════════════════
 
 
+class _KoreaApiError(Exception):
+    """공공데이터포털이 정상 응답 대신 오류를 돌려준 경우."""
+
+
+def _kr_field(item: dict, *names: str):
+    """응답 필드 이름(snake_case/camelCase)이 바뀌어도 읽을 수 있게."""
+    for n in names:
+        if n in item and item[n] is not None:
+            return item[n]
+    return None
+
+
+def _parse_kr_response(text: str) -> tuple[list[dict], int | None]:
+    """공공데이터포털 응답에서 (항목 목록, 전체 건수)를 꺼낸다.
+
+    알려진 모양:
+      1) {"response": {"header": {...}, "body": {"items": {"item": [...]}, "totalCount": N}}}
+      2) {"currentCount": .., "data": [...], "totalCount": N, "resultCode": ..}
+    인증키 오류는 XML(<returnAuthMsg>)로 오기도 한다.
+    """
+    import json
+
+    stripped = text.lstrip()
+    if stripped.startswith("<"):
+        m = re.search(r"<returnAuthMsg>([^<]+)</returnAuthMsg>", text) or re.search(
+            r"<resultMsg>([^<]+)</resultMsg>", text
+        )
+        raise _KoreaApiError(f"API 오류: {m.group(1) if m else stripped[:120]}")
+
+    data = json.loads(text)
+    if not isinstance(data, dict):
+        raise _KoreaApiError(f"예상치 못한 응답 구조: {type(data).__name__}")
+
+    container = data
+    if "response" in data and isinstance(data["response"], dict):
+        resp = data["response"]
+        header = resp.get("header") or {}
+        code = str(header.get("resultCode", "00"))
+        if code not in ("00", "0", "000"):
+            raise _KoreaApiError(
+                f"API 오류 {code}: {header.get('resultMsg', '')}"
+            )
+        container = resp.get("body") or {}
+    else:
+        code = data.get("resultCode")
+        if code is not None and str(code) not in ("00", "0", "000"):
+            raise _KoreaApiError(f"API 오류 {code}: {data.get('resultMsg', '')}")
+
+    raw = container.get("items")
+    if raw is None:
+        raw = container.get("data")
+    if isinstance(raw, dict):
+        raw = raw.get("item", raw)
+    if raw is None or raw == "":
+        items: list = []
+    elif isinstance(raw, dict):
+        items = [raw]
+    elif isinstance(raw, list):
+        items = [x for x in raw if isinstance(x, dict)]
+    else:
+        raise _KoreaApiError(f"예상치 못한 응답 구조: {list(container.keys())}")
+
+    total_raw = container.get("totalCount")
+    try:
+        total = int(total_raw) if total_raw is not None else None
+    except (TypeError, ValueError):
+        total = None
+    return items, total
+
+
 class KoreaTravelAdvisoryCollector:
     """한국 외교부 여행경보 수집기 (공공데이터포털 API)."""
 
     TIMEOUT = 30  # seconds
+    PAGE_SIZE = 500
+    MAX_PAGES = 10
 
     async def collect(
         self,
@@ -359,49 +431,25 @@ class KoreaTravelAdvisoryCollector:
             result.errors.append("KOREA_DATA_API_KEY not set")
             return result
 
-        params = {
-            "serviceKey": api_key,
-            "returnType": "JSON",
-            "numOfRows": "200",
-        }
-
         try:
-            async with aiohttp.ClientSession(
-                timeout=aiohttp.ClientTimeout(total=self.TIMEOUT)
-            ) as session:
-                async with session.get(
-                    KR_ADVISORY_API_URL, params=params
-                ) as resp:
-                    if resp.status != 200:
-                        result.errors.append(f"HTTP {resp.status}")
-                        return result
-                    data = await resp.json(content_type=None)
+            items = await self._fetch_all_items(api_key)
         except asyncio.TimeoutError:
             result.errors.append("API 타임아웃")
+            return result
+        except _KoreaApiError as e:
+            result.errors.append(str(e))
             return result
         except Exception as e:
             result.errors.append(f"API 오류: {e}")
             return result
 
-        # 응답 구조: { "response": { "body": { "items": [...] } } }
-        try:
-            items = data["response"]["body"]["items"]
-        except (KeyError, TypeError):
-            result.errors.append(
-                f"예상치 못한 응답 구조: {list(data.keys()) if isinstance(data, dict) else type(data).__name__}"
-            )
-            return result
-
         if not items:
             return result
 
-        # items가 단일 객체일 수 있음 (1건일 때)
-        if isinstance(items, dict):
-            items = [items]
-
+        seen_ids: set[str] = set()
         for item in items:
-            alarm_lvl_raw = item.get("alarmLvl")
-            if alarm_lvl_raw is None:
+            alarm_lvl_raw = _kr_field(item, "alarm_lvl", "alarmLvl")
+            if alarm_lvl_raw in (None, ""):
                 result.skipped += 1
                 continue
 
@@ -416,10 +464,16 @@ class KoreaTravelAdvisoryCollector:
                 result.skipped += 1
                 continue
 
-            country_en = item.get("countryEnName", "").strip()
-            country_ko = item.get("countryName", "").strip()
-            country_code = (item.get("countryIsoAlp2") or "").strip().upper()
-            written_dt = item.get("writtenDt", "")
+            country_en = str(
+                _kr_field(item, "country_eng_nm", "countryEnName") or ""
+            ).strip()
+            country_ko = str(
+                _kr_field(item, "country_nm", "countryName") or ""
+            ).strip()
+            country_code = str(
+                _kr_field(item, "country_iso_alp2", "countryIsoAlp2") or ""
+            ).strip().upper()
+            written_dt = str(_kr_field(item, "written_dt", "writtenDt") or "")
 
             if not country_en and not country_ko:
                 result.skipped += 1
@@ -432,6 +486,12 @@ class KoreaTravelAdvisoryCollector:
                 f"kr-travel-advisory:"
                 f"{country_code or country_name}:{alarm_lvl}"
             )
+
+            # 같은 응답 안에 지역별로 여러 줄이 올 수 있어 한 번만 저장
+            if external_id in seen_ids:
+                result.skipped += 1
+                continue
+            seen_ids.add(external_id)
 
             # 중복 확인
             existing = await db.execute(
@@ -505,6 +565,29 @@ class KoreaTravelAdvisoryCollector:
             result.collected += 1
 
         return result
+
+    async def _fetch_all_items(self, api_key: str) -> list[dict]:
+        """모든 페이지를 돌며 경보 목록을 가져온다 (전체 1천 건 이상)."""
+        all_items: list[dict] = []
+        async with aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=self.TIMEOUT)
+        ) as session:
+            for page in range(1, self.MAX_PAGES + 1):
+                params = {
+                    "serviceKey": api_key,
+                    "returnType": "JSON",
+                    "numOfRows": str(self.PAGE_SIZE),
+                    "pageNo": str(page),
+                }
+                async with session.get(KR_ADVISORY_API_URL, params=params) as resp:
+                    if resp.status != 200:
+                        raise _KoreaApiError(f"HTTP {resp.status}")
+                    text = await resp.text()
+                items, total = _parse_kr_response(text)
+                all_items.extend(items)
+                if not items or total is None or len(all_items) >= total:
+                    break
+        return all_items
 
     async def collect_all(
         self, db: AsyncSession, redis=None

@@ -27,7 +27,7 @@ app = Celery(
     "wewantpeace",
     broker=REDIS_URL,
     backend=REDIS_URL,
-    include=["worker.tasks"],
+    include=["worker.tasks", "worker.translate_tasks"],
 )
 
 app.conf.update(
@@ -61,6 +61,12 @@ app.conf.update(
 )
 
 app.conf.beat_schedule = {
+    # 이슈 제목 다국어 번역 — Claude 묶음(50% 할인). TRANSLATION_TARGET_LANGS·ANTHROPIC_API_KEY 없으면 바로 끝남
+    "translate-cluster-titles": {
+        "task": "worker.translate_tasks.translate_cluster_titles",
+        "schedule": crontab(minute="7,37"),
+        "options": {"queue": "process"},
+    },
     "collect-telegram": {
         "task": "worker.tasks.collect_telegram",
         "schedule": crontab(minute="*/10"),  # 10분마다 (채널 5개, 8초 소요)
@@ -77,9 +83,9 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="3,18,33,48"),  # GKG 15분 파일이 올라온 3분 뒤 (2026-10-02 DOC API → 파일)
         "options": {"queue": "collect"},
     },
-    "collect-acled": {
-        "task": "worker.tasks.collect_acled",
-        "schedule": crontab(minute=30, hour=6),  # 매일 06:30 UTC
+    "collect-gdelt-events": {
+        "task": "worker.tasks.collect_gdelt_events",
+        "schedule": crontab(minute="5,20,35,50"),  # 같은 15분 묶음의 이벤트 파일 (conflict_events, 2026-12)
         "options": {"queue": "collect"},
     },
     "collect-reliefweb": {
@@ -132,6 +138,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute=0, hour=3),  # 매일 새벽 3시 UTC
         "options": {"queue": "process"},
     },
+    "archive-stories": {
+        "task": "worker.tasks.archive_stories",
+        "schedule": crontab(minute="7,22,37,52"),  # 15분마다: 지난 이야기 보관함(story_archive)
+        "options": {"queue": "process"},
+    },
     "cleanup-old-data": {
         "task": "worker.tasks.cleanup_old_data",
         "schedule": crontab(minute=30, hour=3),  # 매일 새벽 3시 30분 UTC
@@ -151,6 +162,26 @@ app.conf.beat_schedule = {
     "flush-alert-digests": {
         "task": "worker.tasks.flush_alert_digests",
         "schedule": crontab(minute="*/15"),  # 매 15분: 다이제스트 버퍼 플러시
+        "options": {"queue": "process"},
+    },
+    "send-quiet-summaries": {
+        "task": "worker.tasks.send_quiet_summaries",
+        "schedule": crontab(minute="2,17,32,47"),  # 15분마다: 조용한 시간이 끝난 사람에게 요약 1건
+        "options": {"queue": "process"},
+    },
+    "release-alert-summaries": {
+        "task": "worker.tasks.release_alert_summaries",
+        "schedule": crontab(minute=5),  # 매시 5분: 그 사람 시간 8시가 된 하루·주간 요약을 다이제스트로 (요금제 개편 R-2)
+        "options": {"queue": "process"},
+    },
+    "sync-calendar-feeds": {
+        "task": "worker.tasks.sync_calendar_feeds",
+        "schedule": crontab(minute=40, hour="*/6"),  # 6시간마다: 일정 구독 주소(ICS) 다시 읽기 (요금제 개편 H-4)
+        "options": {"queue": "process"},
+    },
+    "push-live-activities": {
+        "task": "worker.tasks.push_live_activities",
+        "schedule": crontab(minute="2-59/5"),  # 5분마다(+2분): 다이내믹 아일랜드. APNS_* 없으면 바로 끝남
         "options": {"queue": "process"},
     },
     "reconcile-delivery-logs": {
@@ -285,16 +316,9 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute="*/30"),  # 30분마다 (IODA)
         "options": {"queue": "collect"},
     },
-    "collect-cloudflare-radar": {
-        "task": "worker.tasks.collect_cloudflare_radar",
-        "schedule": crontab(minute="*/30"),  # 30분마다
-        "options": {"queue": "collect"},
-    },
-    "collect-gps-jam": {
-        "task": "worker.tasks.collect_gps_jam",
-        "schedule": crontab(minute="*/30"),  # 30분마다 (실행 8분 소요)
-        "options": {"queue": "collect"},
-    },
+    # Cloudflare Radar(트래픽 이상)·OpenSky(GPS 교란) 수집은 2026-12-13 중지.
+    # 둘 다 약관상 비상업 전용(Cloudflare Radar API 데이터 CC BY-NC 4.0, OpenSky 비영리 연구·교육만)이라
+    # Pro 구독을 파는 이 서비스에선 쓸 수 없다. 상업 이용 계약 없이 다시 넣지 말 것.
     "collect-ucdp": {
         "task": "worker.tasks.collect_ucdp",
         "schedule": crontab(minute=0, hour=6),  # 매일 06:00 UTC
@@ -354,6 +378,13 @@ app.conf.beat_schedule = {
         "args": ["en"],
         "options": {"queue": "process"},
     },
+    # ── 매일판 (Pro, 본인이 켠 사람만 · worker/daily) — 매시 정각에 돌며 그 사람 시간으로 아침 7시인 사람에게만 보낸다 ──
+    #   시간대를 모르는 사람은 11:00 UTC. 주간판이 같은 날 나가는 주간판 독자는 그날 빠진다 (worker/daily/send.py)
+    "daily-edition-send-due": {
+        "task": "worker.tasks.send_daily_edition_due",
+        "schedule": crontab(minute=0),
+        "options": {"queue": "process"},
+    },
     # ── Beat heartbeat ──
     "beat-heartbeat": {
         "task": "beat_heartbeat",
@@ -361,6 +392,15 @@ app.conf.beat_schedule = {
         "options": {"queue": "process"},
     },
 }
+
+# ACLED: 2026-12 기준 데이터 요청이 매일 403(토큰은 정상)이라 0건, 유료 라이선스는 쓰지 않기로 결정 → 기본 중지.
+# 접근 권한이 생겨 다시 켤 때만 ACLED_ENABLED=1 (ACLED 약관상 상업 이용 제한도 함께 확인할 것).
+if os.environ.get("ACLED_ENABLED") == "1":
+    app.conf.beat_schedule["collect-acled"] = {
+        "task": "worker.tasks.collect_acled",
+        "schedule": crontab(minute=30, hour=6),  # 매일 06:30 UTC
+        "options": {"queue": "collect"},
+    }
 
 
 @worker_process_init.connect

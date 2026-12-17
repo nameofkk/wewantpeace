@@ -6,19 +6,19 @@ GET/PATCH       /me/preferences    알림 설정
 POST            /me/push-tokens    FCM 토큰 등록
 DELETE          /me/push-tokens    FCM 토큰 삭제
 """
-from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone, time as dt_time
-from typing import Optional
+from datetime import date, datetime, timezone, time as dt_time
+from typing import Literal, Optional
 
 import structlog
-from fastapi import APIRouter, Depends, HTTPException, Body, Request
+from fastapi import APIRouter, Depends, HTTPException, Body, Request, Response
 from pydantic import BaseModel
 from sqlalchemy import select, delete, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.core.auth import get_current_user, get_optional_user, get_db, _PLAN_ORDER
+from backend.app.core.limiter import limiter
 from backend.app.models.user import User, UserArea, UserPushToken, UserPreference
 from backend.app.models.notification import Notification
 from backend.app.models.paywall_event import PaywallEvent
@@ -27,18 +27,42 @@ from backend.app.models.terms import UserConsent
 
 router = APIRouter(prefix="/me", tags=["me"])
 
-FREE_AREA_LIMIT = 2
-PRO_AREA_LIMIT = 5
+# 장소 개수 한도는 core/entitlements.py (2026-12-14 개편: 무료 2, Pro 10, 업무용 50). 옛 이름은 테스트·화면 호환용
+from backend.app.core.entitlements import limits_for as _limits_for, limit_detail as _limit_detail, plan_required_detail as _plan_required_detail  # noqa: E402
+FREE_AREA_LIMIT = _limits_for("free").places
+PRO_AREA_LIMIT = _limits_for("pro").places
 
 
 # ── Pydantic 스키마 ───────────────────────────────────────────────────────────
 
 class AreaCreate(BaseModel):
+    # country = 나라 전체, radius = 도시 + 반경 (요금제 개편 PRD R-1). 옛 값(region 등)도 그대로 받는다
     area_type: str = "country"
     country_code: Optional[str] = None
     label: Optional[str] = None
     notify_verified: bool = True
-    notify_fast: bool = True  # v7: 모든 플랜에서 기본 활성화
+    # 신속 알림(독립 매체 3곳 확인 전)은 틀릴 수 있어 직접 켠 사람에게만 (피벗 /v2 콘솔: 덮개를 올려야 켜짐)
+    notify_fast: bool = False
+    # 도시 + 반경: geonameid 를 주면 서버가 도시 자료에서 이름·나라·좌표를 채운다(화면이 보낸 좌표보다 우선)
+    geonameid: Optional[int] = None
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    radius_km: Optional[int] = None
+    # 여행 날짜 (Pro 이상, 선택)
+    starts_on: Optional[date] = None
+    ends_on: Optional[date] = None
+
+
+class AreaPatch(BaseModel):
+    """관심 지역 수정: 보낸 값만 바꾼다 (예전에는 AreaCreate 를 써서 빠진 값이 기본값으로 덮였다)."""
+    notify_verified: Optional[bool] = None
+    notify_fast: Optional[bool] = None
+    label: Optional[str] = None
+    radius_km: Optional[int] = None
+    # 날짜를 지우려면 clear_dates=true
+    starts_on: Optional[date] = None
+    ends_on: Optional[date] = None
+    clear_dates: bool = False
 
 
 class AreaOut(BaseModel):
@@ -50,6 +74,16 @@ class AreaOut(BaseModel):
     notify_fast: bool
     is_active: bool
     created_at: str
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    radius_km: Optional[int] = None
+    geonameid: Optional[int] = None
+    starts_on: Optional[str] = None
+    ends_on: Optional[str] = None
+    source: str = "manual"
+    feed_id: Optional[int] = None
+    share_slug: Optional[str] = None
+    share_show_dates: bool = False
 
 
 class PreferencesOut(BaseModel):
@@ -62,6 +96,10 @@ class PreferencesOut(BaseModel):
     timezone: str
     home_country: str = ""
     notify_engagement: bool = True
+    language_source: Optional[str] = None
+    # 알림 빈도: instant | daily | weekly (무료는 instant 만, 요금제 개편 PRD R-2). 실제로 쓰는 값
+    alert_frequency: str = "instant"
+    alert_frequency_saved: str = "instant"
 
 
 class PreferencesPatch(BaseModel):
@@ -74,6 +112,9 @@ class PreferencesPatch(BaseModel):
     timezone: Optional[str] = None
     home_country: Optional[str] = None
     notify_engagement: Optional[bool] = None
+    # "chosen" = 설정에서 직접 고른 언어, "device" = 기기·브라우저 언어 자동 저장 (chosen 을 덮지 않음)
+    language_source: Optional[Literal["chosen", "device"]] = None
+    alert_frequency: Optional[Literal["instant", "daily", "weekly"]] = None
 
 
 class PushTokenCreate(BaseModel):
@@ -112,10 +153,13 @@ class EventBody(BaseModel):
 
 class PaywallEventBody(BaseModel):
     trigger: str
-    action: str  # shown|dismissed|clicked_upgrade
+    # 단계 이름은 services/paywall.py ACTIONS (shown, click, login_required, resume, checkout_close,
+    # business_click, business_view 등). 옛 이름 dismissed·clicked_upgrade 도 받는다
+    action: str
     source: Optional[str] = None
     plan: Optional[str] = None
     session_id: Optional[str] = None
+    meta: Optional[dict] = None
 
 
 # ── 헬퍼 ─────────────────────────────────────────────────────────────────────
@@ -130,7 +174,38 @@ def _area_to_out(a: UserArea) -> AreaOut:
         notify_fast=a.notify_fast,
         is_active=a.is_active,
         created_at=a.created_at.isoformat(),
+        lat=a.lat,
+        lon=a.lon,
+        radius_km=a.radius_km,
+        geonameid=a.geonameid,
+        starts_on=a.starts_on.isoformat() if a.starts_on else None,
+        ends_on=a.ends_on.isoformat() if a.ends_on else None,
+        source=a.source or "manual",
+        feed_id=a.feed_id,
+        share_slug=a.share_slug,
+        share_show_dates=bool(a.share_show_dates),
     )
+
+
+def _check_dates(user: User, starts_on: Optional[date], ends_on: Optional[date]) -> None:
+    """여행 날짜는 Pro 이상. 끝 날짜가 시작보다 앞이면 422, 1년 넘는 여행도 422."""
+    if starts_on is None and ends_on is None:
+        return
+    if not _limits_for(user.plan).travel_dates:
+        raise HTTPException(403, detail=_plan_required_detail("pro", user.plan, "여행 날짜는 Pro 이상 요금제에서 쓸 수 있습니다."))
+    if starts_on and ends_on and ends_on < starts_on:
+        raise HTTPException(422, detail={"code": "BAD_DATES"})
+    if starts_on and ends_on and (ends_on - starts_on).days > 366:
+        raise HTTPException(422, detail={"code": "TRIP_TOO_LONG"})
+
+
+def _check_radius(radius_km: Optional[int]) -> int:
+    from backend.app.services.places import DEFAULT_RADIUS_KM, RADIUS_CHOICES_KM
+    if radius_km is None:
+        return DEFAULT_RADIUS_KM
+    if radius_km not in RADIUS_CHOICES_KM:
+        raise HTTPException(422, detail={"code": "BAD_RADIUS", "choices": list(RADIUS_CHOICES_KM)})
+    return radius_km
 
 
 def _parse_time(value: str, field: str) -> dt_time:
@@ -159,7 +234,19 @@ def _pref_to_out(p: UserPreference) -> PreferencesOut:
         timezone=p.timezone,
         home_country=getattr(p, "home_country", ""),
         notify_engagement=getattr(p, "notify_engagement", True),
+        language_source=getattr(p, "language_source", None),
+        alert_frequency=getattr(p, "alert_frequency", None) or "instant",
+        alert_frequency_saved=getattr(p, "alert_frequency", None) or "instant",
     )
+
+
+def _pref_to_out_for(p: UserPreference, user: User) -> PreferencesOut:
+    """저장한 알림 빈도와 실제로 쓰는 빈도(요금제가 허락하는 것만)를 같이 내려 준다."""
+    out = _pref_to_out(p)
+    saved = getattr(p, "alert_frequency", None) or "instant"
+    out.alert_frequency = saved if saved in _limits_for(user.plan).alert_frequencies else "instant"
+    out.alert_frequency_saved = saved
+    return out
 
 
 # ── /me (내 정보) ─────────────────────────────────────────────────────────────
@@ -254,53 +341,67 @@ async def create_area(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    # 플랜별 관심지역 개수 제한 (비활성 국가 제외)
+    # 요금제별 관심 장소 개수 제한 (비활성 장소 제외). 한도는 core/entitlements.py
     count_result = await db.execute(
         select(func.count()).select_from(UserArea)
         .where(UserArea.user_id == current_user.id, UserArea.is_active == True)
     )
     count = count_result.scalar() or 0
-    plan = current_user.plan.lower()
-    if plan == "free" and count >= FREE_AREA_LIMIT:
-        raise HTTPException(
-            status_code=403,
-            detail={
-                "code": "FREE_AREA_LIMIT",
-                "limit": FREE_AREA_LIMIT,
-                "message": f"Free 플랜은 관심 지역을 최대 {FREE_AREA_LIMIT}개까지 등록할 수 있습니다. 업그레이드해주세요.",
-            },
-        )
-    if plan == "pro" and count >= PRO_AREA_LIMIT:
-        raise HTTPException(
-            status_code=403,
-            detail={
-                "code": "PRO_AREA_LIMIT",
-                "limit": PRO_AREA_LIMIT,
-                "message": f"Pro 플랜은 관심 지역을 최대 {PRO_AREA_LIMIT}개까지 등록할 수 있습니다. Pro+로 업그레이드해주세요.",
-            },
-        )
+    limit = _limits_for(current_user.plan).places
+    if count >= limit:
+        detail = _limit_detail("places", limit, current_user.plan)
+        # 옛 화면이 보는 code 이름도 같이 (FREE_AREA_LIMIT / PRO_AREA_LIMIT)
+        detail["legacy_code"] = "FREE_AREA_LIMIT" if (current_user.plan or "free").lower() == "free" else "PRO_AREA_LIMIT"
+        raise HTTPException(status_code=403, detail=detail)
 
-    # 중복 방지: 같은 country_code가 이미 있으면 기존 레코드 반환
-    cc = body.country_code.upper() if body.country_code else None
-    if cc:
-        existing = await db.execute(
-            select(UserArea).where(
-                UserArea.user_id == current_user.id,
-                UserArea.country_code == cc,
+    _check_dates(current_user, body.starts_on, body.ends_on)
+
+    if body.area_type == "radius":
+        from backend.app.services.places import city_by_id
+        city = city_by_id(body.geonameid) if body.geonameid else None
+        if city is None and (body.lat is None or body.lon is None):
+            raise HTTPException(422, detail={"code": "RADIUS_NEEDS_PLACE"})
+        if body.lat is not None and not (-90 <= body.lat <= 90) or body.lon is not None and not (-180 <= body.lon <= 180):
+            raise HTTPException(422, detail={"code": "BAD_COORDS"})
+        radius = _check_radius(body.radius_km)
+        area = UserArea(
+            user_id=current_user.id,
+            area_type="radius",
+            country_code=(city.country if city else (body.country_code or "").upper()[:4] or None),
+            label=(body.label or (city.name if city else None)),
+            lat=city.lat if city else body.lat,
+            lon=city.lon if city else body.lon,
+            radius_km=radius,
+            geonameid=city.geonameid if city else body.geonameid,
+            starts_on=body.starts_on,
+            ends_on=body.ends_on,
+            notify_verified=body.notify_verified,
+            notify_fast=body.notify_fast,
+        )
+    else:
+        # 중복 방지: 같은 나라 장소가 이미 있으면 기존 레코드 반환 (도시+반경 장소는 같은 나라여도 따로)
+        cc = body.country_code.upper() if body.country_code else None
+        if cc:
+            existing = await db.execute(
+                select(UserArea).where(
+                    UserArea.user_id == current_user.id,
+                    UserArea.country_code == cc,
+                    UserArea.area_type != "radius",
+                )
             )
+            found = existing.scalars().first()
+            if found:
+                return _area_to_out(found)
+        area = UserArea(
+            user_id=current_user.id,
+            area_type=body.area_type,
+            country_code=cc,
+            label=body.label,
+            starts_on=body.starts_on,
+            ends_on=body.ends_on,
+            notify_verified=body.notify_verified,
+            notify_fast=body.notify_fast,
         )
-        found = existing.scalar_one_or_none()
-        if found:
-            return _area_to_out(found)
-
-    area = UserArea(
-        user_id=current_user.id,
-        area_type=body.area_type,
-        country_code=cc,
-        label=body.label,
-        notify_verified=body.notify_verified,
-        notify_fast=body.notify_fast,
-    )
     db.add(area)
     await db.flush()
 
@@ -316,7 +417,7 @@ async def create_area(
 @router.patch("/areas/{area_id}", response_model=AreaOut)
 async def update_area(
     area_id: int,
-    body: AreaCreate,
+    body: AreaPatch,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -342,6 +443,18 @@ async def update_area(
         area.notify_fast = body.notify_fast
     if body.label is not None:
         area.label = body.label
+    if body.radius_km is not None:
+        if area.area_type != "radius":
+            raise HTTPException(422, detail={"code": "NOT_RADIUS_AREA"})
+        area.radius_km = _check_radius(body.radius_km)
+    if body.clear_dates:
+        area.starts_on = None
+        area.ends_on = None
+    elif body.starts_on is not None or body.ends_on is not None:
+        new_start = body.starts_on if body.starts_on is not None else area.starts_on
+        new_end = body.ends_on if body.ends_on is not None else area.ends_on
+        _check_dates(current_user, new_start, new_end)
+        area.starts_on, area.ends_on = new_start, new_end
 
     await db.flush()
     return _area_to_out(area)
@@ -382,7 +495,7 @@ async def get_preferences(
         pref = UserPreference(user_id=current_user.id)
         db.add(pref)
         await db.flush()
-    return _pref_to_out(pref)
+    return _pref_to_out_for(pref, current_user)
 
 
 @router.patch("/preferences", response_model=PreferencesOut)
@@ -400,6 +513,14 @@ async def update_preferences(
         db.add(pref)
         await db.flush()
 
+    # 언어 출처: 기기 언어 자동 저장("device")은 사용자가 직접 고른 언어("chosen")를 덮지 않는다.
+    # 아래 language 처리(검증 실패 시 422 → 롤백)와 같이 묶여 저장된다.
+    if body.language_source is not None:
+        if body.language_source == "device" and getattr(pref, "language_source", None) == "chosen":
+            body.language = None
+        elif body.language is not None:
+            pref.language_source = body.language_source
+
     # v7: notify_fast는 모든 플랜에서 가능 (제한 제거)
     # notify_verified_global은 Pro 이상만 가능
     if getattr(body, "notify_verified_global", None) is True:
@@ -410,21 +531,22 @@ async def update_preferences(
             )
 
     if body.language is not None:
-        pref.language = body.language
+        # 아무 값이나 저장되던 것을 막는다 — 서버가 아는 언어만 받는다 (backend/app/core/languages.py)
+        from backend.app.core.languages import normalize_lang
+        lang = normalize_lang(body.language)
+        if lang is None:
+            raise HTTPException(status_code=422, detail="지원하지 않는 언어입니다.")
+        pref.language = lang
     if body.min_severity is not None:
         pref.min_severity = body.min_severity
     if body.min_kscore is not None:
         # Free 플랜은 4.0 고정, Pro는 3.0~10.0, Pro+는 1.5~10.0 (0-10 스케일)
-        plan_lower = current_user.plan.lower()
-        min_allowed = 4.0 if plan_lower == "free" else (1.5 if plan_lower == "pro_plus" else 3.0)
+        from backend.app.core.entitlements import limits_for
+        min_allowed = limits_for(current_user.plan).min_kscore
         pref.min_kscore = max(min_allowed, min(body.min_kscore, 10.0))
     if body.topics is not None:
-        # 토픽 필터는 Pro 이상만 허용
-        if body.topics and _PLAN_ORDER.get(current_user.plan.lower(), 0) < _PLAN_ORDER.get("pro", 1):
-            raise HTTPException(
-                status_code=403,
-                detail="토픽 필터 기능은 Pro 이상 플랜에서 사용할 수 있습니다.",
-            )
+        # 주제 숨기기는 모든 플랜 (피벗 PRD "특정 주제 한 번에 숨기기", /v2 콘솔 Hide topics 는 Free 포함).
+        # 지역·주제·출처 수를 함께 거는 "내 알림 규칙"이 Pro 기능이다.
         pref.topics = body.topics
     if body.timezone is not None:
         from zoneinfo import available_timezones
@@ -456,6 +578,14 @@ async def update_preferences(
     if body.notify_engagement is not None:
         pref.notify_engagement = body.notify_engagement
 
+    if body.alert_frequency is not None:
+        if body.alert_frequency not in _limits_for(current_user.plan).alert_frequencies:
+            raise HTTPException(
+                status_code=403,
+                detail=_plan_required_detail("pro", current_user.plan, "하루·주간 요약 알림은 Pro 이상 요금제에서 쓸 수 있습니다."),
+            )
+        pref.alert_frequency = body.alert_frequency
+
     if body.home_country is not None:
         new_hc = body.home_country.strip()
         if new_hc == "":
@@ -476,7 +606,7 @@ async def update_preferences(
             current_user.home_country = new_hc
 
     await db.flush()
-    return _pref_to_out(pref)
+    return _pref_to_out_for(pref, current_user)
 
 
 # ── /me/push-tokens ───────────────────────────────────────────────────────────
@@ -724,17 +854,20 @@ async def track_event(
     )
     db.add(ae)
 
-    # paywall events also go to dedicated table (authenticated only)
-    if body.name.startswith("paywall_") and current_user:
-        pe = PaywallEvent(
-            user_id=current_user.id,
-            trigger=body.props.get("trigger", body.name),
-            action=body.props.get("action", body.name),
-            source=body.props.get("source"),
-            plan=body.props.get("plan"),
-            session_id=body.props.get("session_id"),
+    # 결제 단계 기록: 로그인 전에도 적는다 (요금제 개편 PRD P0-2). 세션 id 로 묶는다
+    if body.name.startswith("paywall_"):
+        from backend.app.services.paywall import log_paywall
+        props = body.props or {}
+        await log_paywall(
+            db,
+            str(props.get("action") or body.name.removeprefix("paywall_")),
+            user_id=current_user.id if current_user else None,
+            trigger=props.get("trigger") or body.name,
+            source=props.get("source") or body.platform,
+            plan=props.get("plan"),
+            session_id=props.get("session_id") or body.session_id,
+            meta=props.get("meta") if isinstance(props.get("meta"), dict) else None,
         )
-        db.add(pe)
 
     # ── 퍼널 계측 (로그인 유저만) ──────────────────────────────────────────────
     if current_user:
@@ -762,25 +895,25 @@ async def track_event(
 
 
 @router.post("/paywall-event", status_code=201)
+@limiter.limit("120/minute")
 async def track_paywall_event(
+    request: Request, response: Response,
     body: PaywallEventBody,
-    current_user: User = Depends(get_current_user),
+    current_user: Optional[User] = Depends(get_optional_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Dedicated paywall event tracking."""
-    from backend.app.models.paywall_event import PaywallEvent
-    pe = PaywallEvent(
-        user_id=current_user.id,
-        trigger=body.trigger,
-        action=body.action,
-        source=body.source,
-        plan=body.plan,
-        session_id=body.session_id,
+    """결제 단계 기록. 로그인 전에도 받는다(user_id 비우고 session_id 로 묶음). 모르는 단계 이름은 버린다."""
+    from backend.app.services.paywall import log_paywall
+    pe = await log_paywall(
+        db, body.action,
+        user_id=current_user.id if current_user else None,
+        trigger=body.trigger, source=body.source, plan=body.plan,
+        session_id=body.session_id, meta=body.meta,
     )
-    db.add(pe)
     await db.flush()
-    logger.info("paywall_event", user_id=str(current_user.id), trigger=body.trigger, action=body.action)
-    return {"status": "ok"}
+    logger.info("paywall_event", user_id=str(current_user.id) if current_user else "anon",
+                trigger=body.trigger, action=body.action, stored=bool(pe))
+    return {"status": "ok" if pe else "ignored"}
 
 
 # ── /me/missed-alerts (v7: missed-spikes → missed-alerts) ─────────────────
@@ -879,6 +1012,9 @@ import secrets
 import string
 
 
+from backend.app.services.referral import REWARD_TYPE as REFERRAL_REWARD_TYPE, progress as referral_progress
+
+
 def _generate_referral_code() -> str:
     """8자리 대문자+숫자 레퍼럴 코드 생성."""
     chars = string.ascii_uppercase + string.digits
@@ -932,4 +1068,8 @@ async def get_referral(
         "total_invited": len(rewards),
         "total_activated": sum(1 for r in rewards if r["activated"]),
         "rewards": rewards,
+        # 3명마다 Pro 30일 — 다음 보상까지 남은 인원 (예전 규칙 'pro_7d' 줄은 세지 않는다)
+        "progress": referral_progress(sum(
+            1 for r in rewards if r["reward_type"] == REFERRAL_REWARD_TYPE and not r["rewarded"]
+        )),
     }

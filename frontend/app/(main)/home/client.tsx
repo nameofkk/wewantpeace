@@ -21,8 +21,7 @@ import {
   type TrendingItem,
 } from "@/lib/kscore-utils";
 import { SUPPORTED_HOME_COUNTRIES } from "@/lib/impact-factors";
-import { useCountUp } from "@/hooks/useCountUp";
-import { NoticeTicker } from "@/components/dashboard/NoticeTicker";
+import { LiveStrip } from "@/components/ui/live-strip";
 import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
 import { Disclaimer } from "@/components/ui/Disclaimer";
 import { NewsletterCTA } from "@/components/NewsletterCTA";
@@ -284,7 +283,6 @@ function ReportContent() {
   }, [isGlobalMode, allItems]);
 
   const homeScore = isGlobalMode ? globalAvgScore : singleCountryScore;
-  const animatedHomeScore = useCountUp(homeScore, 1000);
   const extremeCount = allItems.filter((i) => i.raw_score >= 80).length;
   const severeCount = allItems.filter((i) => i.raw_score >= 60 && i.raw_score < 80).length;
   const alertCount = allItems.filter((i) => i.raw_score >= 40 && i.raw_score < 60).length;
@@ -298,7 +296,6 @@ function ReportContent() {
   const allTensionMap = new Map(allItems.map((t) => [t.country_code, t]));
 
   const impactScore = summary?.score ?? 0;
-  const animatedImpact = useCountUp(impactScore, 900);
   const color = impactColor(impactScore);
   const levelKey = `dash_impact_level_${summary?.level || "low"}` as Parameters<typeof t>[1];
   const hasProData = isPro && !!(summary?.economy || summary?.trade || summary?.travel);
@@ -398,7 +395,7 @@ function ReportContent() {
         )}
       </div>
 
-      <NoticeTicker />
+      <LiveStrip />
       <PushPromptBanner lang={lang} isLoggedIn={!!meObj} />
 
       <div className="flex-1 overflow-y-auto">
@@ -425,20 +422,7 @@ function ReportContent() {
                 {/* Left: Impact Score */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-2 mb-1.5">
-                    <span className="text-3xl font-extrabold tabular-nums leading-none score-reveal" style={{ color }}>
-                      {Math.round(animatedImpact)}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">/100</span>
-                    <InfoTooltip
-                      text={lang === "ko"
-                        ? "75+: 직접적 영향 · 50-74: 간접 영향 가능 · 25-49: 제한적 · 0-24: 미미"
-                        : "75+: Direct impact · 50-74: Indirect possible · 25-49: Limited · 0-24: Minimal"}
-                      direction="down"
-                    />
-                    <span
-                      className="text-[9px] font-bold px-1.5 py-0.5 rounded shrink-0"
-                      style={{ color, backgroundColor: `${color}12` }}
-                    >
+                    <span className="text-2xl font-extrabold leading-none score-reveal" style={{ color }}>
                       {t(lang, levelKey)}
                     </span>
                   </div>
@@ -475,10 +459,7 @@ function ReportContent() {
                         ? (lang === "ko" ? "기준국가 긴장도" : "Home Tension")
                         : (lang === "ko" ? "글로벌 평균 긴장도" : "Global Avg. Tension")}
                     </span>
-                    <span className={cn("text-xs font-bold tabular-nums shrink-0", tensionColor(homeScore).text)}>
-                      {Math.round(animatedHomeScore)}
-                    </span>
-                    <span className={cn("text-[9px] font-medium px-1.5 py-0.5 rounded shrink-0", tensionColor(homeScore).text)}>
+                    <span className={cn("text-xs font-bold shrink-0", tensionColor(homeScore).text)}>
                       {tensionLabelShort(homeScore, lang)}
                     </span>
                   </div>
@@ -547,7 +528,7 @@ function ReportContent() {
                       className="shrink-0 flex items-center gap-1 rounded-full bg-muted/15 px-2 py-1 cursor-pointer hover:bg-muted/25 transition-colors"
                     >
                       <span className="text-xs">{getFlag(code)}</span>
-                      <span className={cn("text-[10px] font-bold tabular-nums", tc.text)}>{score}</span>
+                      <span className={cn("text-[10px] font-bold", tc.text)}>{tensionLabelShort(score, lang)}</span>
                       {isAnomaly && <span className="text-[7px] px-1 rounded bg-red-500/20 text-red-600 dark:text-red-400 font-bold">{t(lang, "dash_badge_anomaly" as any)}</span>}
                       {isConverging && <span className="text-[7px] px-1 rounded bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold">{t(lang, "dash_badge_convergence" as any)}</span>}
                     </div>

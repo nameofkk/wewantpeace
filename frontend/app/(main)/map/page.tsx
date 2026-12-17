@@ -6,7 +6,7 @@ const SITE_URL = "https://www.wewantpeace.live";
 export const metadata: Metadata = {
   title: "Interactive Global Conflict Map",
   description:
-    "Visualize active crises, wars, and security threats across 195 countries in real time. Heatmap, markers & satellite signals.",
+    "Turn the globe to any place with a verified change. A change is marked verified when three independent outlets report it.",
   alternates: {
     canonical: `${SITE_URL}/map`,
     languages: {
@@ -18,15 +18,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Interactive Global Conflict Map | WeWantPeace",
     description:
-      "Visualize active crises, wars, and security threats across 195 countries in real time.",
+      "Turn the globe to any place with a verified change.",
     type: "website",
     url: `${SITE_URL}/map`,
     siteName: "WeWantPeace",
     locale: "en_US",
     // openGraph 를 페이지에서 새로 적으면 루트의 이미지가 통째로 사라진다 — 여기서도 넣는다
-    images: [{ url: `${SITE_URL}/og-image.png?v=5`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: [`${SITE_URL}/og-image.png?v=5`] },
+  twitter: { card: "summary_large_image", images: [`${SITE_URL}/og-image.png?v=6`] },
 };
 
 export default function Page() {

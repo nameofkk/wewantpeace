@@ -494,7 +494,10 @@ async def generate_card_for_post(post, clusters=None) -> str | None:
                 "is_verified": getattr(c, "is_verified", False),
                 "event_count": getattr(c, "event_count", 0),
             })
-        bg_image_url = getattr(clusters[0], "image_url", None)
+        # 이용 허락이 확인된 사이트의 사진만 배경으로 (worker/media_policy.py). 아니면 사진 없는 카드.
+        from worker.media_policy import photo_allowed
+        _cover = getattr(clusters[0], "image_url", None)
+        bg_image_url = _cover if photo_allowed(_cover) else None
 
     # spike_alert: 첫 클러스터의 last_event_at을 시간 포함 date_str로
     date_str = None

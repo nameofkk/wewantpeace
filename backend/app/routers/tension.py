@@ -19,6 +19,7 @@ from backend.app.core.limiter import limiter
 from backend.app.models.user import User
 from backend.app.models.tension_index import TensionIndex
 from backend.app.models.issue_cluster import IssueCluster
+from backend.app.services.cause_relevance import filter_causes
 
 router = APIRouter(prefix="/tension", tags=["tension"])
 
@@ -38,6 +39,12 @@ class ClusterSummary(BaseModel):
     event_count: int = 0
     image_url: Optional[str] = None
     country_code: Optional[str] = None
+    # 원인 기사 관련성 검사 결과: "show"(확인) / "unverified"(미확인 라벨)
+    cause_status: Optional[str] = None
+
+
+# 원인 TOP5 를 고르기 전에 넉넉히 가져와서 엉뚱한 기사를 빼고 5개를 채운다.
+_TOP_CANDIDATES = 10
 
 
 class TensionOut(BaseModel):
@@ -150,9 +157,9 @@ async def _get_top5(country_code: str, db: AsyncSession, min_severity: int = 0) 
             IssueCluster.severity >= max(min_severity, 1),  # 최소 1 이상 유지
         )
         .order_by(IssueCluster.kscore.desc(), IssueCluster.severity.desc())
-        .limit(5)
+        .limit(_TOP_CANDIDATES)
     )
-    clusters = result.scalars().all()
+    kept = filter_causes(result.scalars().all(), target_country=country_code, limit=5)
     return [
         ClusterSummary(
             id=str(c.id),
@@ -165,8 +172,9 @@ async def _get_top5(country_code: str, db: AsyncSession, min_severity: int = 0) 
             event_count=c.event_count,
             image_url=c.image_url,
             country_code=c.country_code,
+            cause_status=check.status,
         )
-        for c in clusters
+        for c, check in kept
     ]
 
 
@@ -196,6 +204,8 @@ async def _get_top5_batch(
             IssueCluster.kscore,
             IssueCluster.event_count,
             IssueCluster.image_url,
+            IssueCluster.independent_sources,
+            IssueCluster.is_verified,
             rn_col,
         )
         .where(
@@ -208,27 +218,34 @@ async def _get_top5_batch(
 
     stmt = (
         select(subq)
-        .where(subq.c.rn <= 5)
+        .where(subq.c.rn <= _TOP_CANDIDATES)
         .order_by(subq.c.country_code, subq.c.rn)
     )
     result = await db.execute(stmt)
     rows = result.all()
 
-    top5_map: dict[str, list[ClusterSummary]] = {}
+    by_country: dict[str, list] = {}
     for row in rows:
-        cs = ClusterSummary(
-            id=str(row.id),
-            title=row.title,
-            title_ko=row.title_ko,
-            severity=row.severity,
-            confidence=round(row.confidence, 3),
-            topic=row.topic,
-            kscore=round(row.kscore, 2),
-            event_count=row.event_count,
-            image_url=row.image_url,
-            country_code=row.country_code,
-        )
-        top5_map.setdefault(row.country_code, []).append(cs)
+        by_country.setdefault(row.country_code, []).append(row)
+
+    top5_map: dict[str, list[ClusterSummary]] = {}
+    for code, country_rows in by_country.items():
+        top5_map[code] = [
+            ClusterSummary(
+                id=str(row.id),
+                title=row.title,
+                title_ko=row.title_ko,
+                severity=row.severity,
+                confidence=round(row.confidence, 3),
+                topic=row.topic,
+                kscore=round(row.kscore, 2),
+                event_count=row.event_count,
+                image_url=row.image_url,
+                country_code=row.country_code,
+                cause_status=check.status,
+            )
+            for row, check in filter_causes(country_rows, target_country=code, limit=5)
+        ]
     return top5_map
 
 
@@ -447,7 +464,7 @@ async def tension_country(
     return _tension_to_out(t, top5)
 
 
-_HISTORY_PLAN_DAYS = {"7d": ("free", 7), "30d": ("pro", 30), "90d": ("pro_plus", 90)}
+_HISTORY_PLAN_DAYS = {"7d": ("free", 7), "30d": ("pro", 30), "90d": ("business", 90)}  # 2026-12-14 개편
 
 
 @router.get("/country/{country_code}/history", response_model=list[TensionHistoryPoint])
