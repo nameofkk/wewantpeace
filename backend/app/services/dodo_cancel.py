@@ -60,6 +60,18 @@ async def _run(work):
         raise DodoCancelError(f"{type(e).__name__}: {e}") from e
 
 
+async def fetch(dodo_subscription_id: str):
+    """Dodo 에서 구독을 읽기만 한다 (아무것도 바꾸지 않음). Dodo 가 모르는 id(404)면 None.
+    읽지 못하면 DodoCancelError. (scripts/fix_dodo_cancelled_subscriptions.py 미리보기용)"""
+    def work():
+        try:
+            return _client().subscriptions.retrieve(dodo_subscription_id)
+        except NotFoundError:
+            return None
+
+    return await _run(work)
+
+
 async def cancel_at_period_end(dodo_subscription_id: str) -> str:
     """이번 결제 기간이 끝나면 해지한다. 그때까지는 이미 낸 기간을 쓴다.
 
@@ -150,6 +162,14 @@ async def end_web_subscriptions_for_deleted_account(user_id: uuid.UUID, db: Asyn
             log("계정 삭제: Dodo 구독 해지 user=%s dodo_sub=%s 결과=%s", user_id, sid, outcomes[sid])
 
     # Dodo 가 모두 확인해 준 뒤에만 우리 기록을 바꾼다. 지운 계정이라 남은 기간도 지금 끝낸다.
+    end_rows_now(rows)
+    await db.flush()
+    return sum(1 for v in outcomes.values() if v == "cancelled")
+
+
+def end_rows_now(rows) -> None:
+    """우리 DB 의 구독 행을 지금 끝낸다 (Dodo 는 건드리지 않음). 이미 끝난 행(expired 등)은 그대로 둔다.
+    Dodo 에서 결제가 멈춘 것을 확인한 뒤에만 부를 것."""
     now = datetime.now(timezone.utc)
     for sub in rows:
         if sub.status not in _LIVE_IN_DB:
@@ -162,5 +182,3 @@ async def end_web_subscriptions_for_deleted_account(user_id: uuid.UUID, db: Asyn
             sub.expires_at = now
         sub.next_billing_at = None
         sub.updated_at = now
-    await db.flush()
-    return sum(1 for v in outcomes.values() if v == "cancelled")
