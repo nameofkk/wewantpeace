@@ -439,7 +439,24 @@ const og=()=>sheet({book:'WWP share images',code:'OG/ALL/FIN',body:`<div class="
 const api=()=>sheet({nar:true,book:'WWP developers',code:'API/ALL/FIN',body:`<div class="pl">Developers</div><h1 id="h1">API access</h1><p class="lede">The API is for teams and organisations that need stories, labels and corrections in their own tools. It comes with the Business plan: 3 keys and 2,000 calls a day for the team.</p><dl class="kv"><dt>What you get</dt><dd>Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.</dd><dt>Ask about it</dt><dd>${CONTACT}</dd></dl><p class="note" style="margin-top:14px">Teams on Business make keys in <a class="tl nw" href="#bizset">Business settings</a>. A key is shown once, when it is made.</p>${ST.store==='web'?`<div class="acts" style="margin-top:12px"><a class="b s" href="#business/api">See Business</a></div>`:''}`});
 /* ---------- share links (P15, P16): anyone with the link can open them; the real pages send noindex ---------- */
 const momOf=()=>{let o=null;try{o=JSON.parse(sessionStorage.getItem('wwp-moment')||'null')}catch(e){}return o&&o.ts?o:{ts:new Date(NOW).toISOString(),rg:0,note:''}};
-const moment=a=>{const slug=a||'k7q2';if(ST.data==='loading')return skel('WWP shared moment','MOM/…',true);
+/* the live site (/m/{slug}, /trip/{slug}): the link is read from the server (backend sharing.py, no login). A link that was turned off or cut short answers 404.
+   The server lists only verified stories, gives the story ids of the issue pages and blurred story positions, and never gives the centre of a shared place */
+const SHR={},shGet=(k,slug)=>{const id=k+'/'+slug;if(!SHR[id]){SHR[id]={wait:1};apiGet('/share/'+k+'/'+encodeURIComponent(slug)).then(d=>{SHR[id]={d};redraw()},st=>{SHR[id]=st===404?{gone:1}:{err:1};redraw()})}return SHR[id]},
+ shErr=(book,code)=>sheet({nar:true,book,code,err:false,body:`<h1 id="h1">Couldn't load this link</h1><p class="lede">Try again in a minute.</p><div class="acts"><button class="b s" data-retry>Try again</button></div>`}),
+ shT=x=>(SITE&&SITE.lang==='ko'&&x.title_ko)||x.title||'',
+ shS=x=>({id:x.id,h:shT(x),ver:!!x.is_verified,n:Math.max(x.independent_sources||0,(x.outlets||[]).length),place:x.country_code?ccN(x.country_code):'',t:x.last_event_at,first:x.first_event_at||x.last_event_at,lat:x.lat,lon:x.lon}),
+ shRow=(s,tm)=>`<li><a href="/issues/${encodeURIComponent(s.id)}">${esc(s.h)}</a><span class="num note">${tm}</span><div class="m">${lab(s)}<span>${outl(s)}</span>${s.place?`<span>${esc(s.place)}</span>`:''}</div></li>`;
+const momentLive=slug=>{const book='WWP shared moment',r=shGet('moments',slug);if(r.wait)return skel(book,'MOM/…',true);if(r.err)return shErr(book,'MOM/'+esc(slug).toUpperCase()+'/ERR');
+ if(r.gone)return sheet({nar:true,book,code:'MOM/–/VOID',err:false,body:`<div class="pl">Shared moment</div><h1 id="h1">This link doesn't open any more</h1><p class="lede">The person who made it turned it off, or the link was cut short when it was copied.</p>`});
+ const d=r.d,t=Date.parse(d.at),L=(d.items||[]).map(shS).sort((x,y)=>Date.parse(y.first)-Date.parse(x.first));
+ const body=`<div class="pl">Shared moment</div><h1 id="h1">The globe at ${hm(t)} UTC, ${d8(t)}</h1>
+ ${d.note?`<figure class="mnote"><blockquote>${esc(d.note)}</blockquote><figcaption>Note from the person who shared it</figcaption></figure>`:''}
+ <p class="lede">${L.length} ${L.length===1?'story was':'stories were'} on the globe.</p>
+ ${L.length?`<ul class="rows">${L.map(s=>shRow(s,`${dshort(s.first)===dshort(t)?'':dshort(s.first)+', '}${hm(s.first)} UTC`)).join('')}</ul>`:`<p class="note">The globe showed no stories at that time.</p>`}
+ <div class="acts" style="margin-top:18px"><a class="b s" href="/v2?moment=${encodeURIComponent(d.slug||slug)}">Replay this moment</a></div>
+ <p class="note" style="margin-top:12px">Anyone with this link can open it. Search engines do not list it. Stories that came later are not shown.</p>`;
+ return sheet({nar:true,book,code:'MOM/'+esc(slug).toUpperCase()+'/FIN',err:false,body})};
+const moment=a=>{const slug=a||'k7q2';if(SITE)return momentLive(slug);if(ST.data==='loading')return skel('WWP shared moment','MOM/…',true);
  if(ST.data==='empty'||slug==='x')return sheet({nar:true,book:'WWP shared moment',code:'MOM/–/VOID',err:false,body:`<div class="pl">Shared moment</div><h1 id="h1">This link doesn't open any more</h1><p class="lede">The person who made it turned it off, or the link was cut short when it was copied.</p>`});
  const o=momOf(),t=Date.parse(o.ts),from=t-(o.rg||1)*DAY;
  const L=S.map((s,i)=>[s,i]).filter(([s])=>{const x=Date.parse(s.t);return x<=t&&x>=from}).sort((x,y)=>Date.parse(y[0].t)-Date.parse(x[0].t));
@@ -457,7 +474,21 @@ const ADV={UA:4,RU:4,IR:4,IL:3,LB:4,SY:4,IQ:4,YE:4,AF:4,SD:4,HT:4,VE:4,PK:3,CD:3
 const ADVT=['','Exercise normal precautions','Exercise increased caution','Reconsider travel','Do not travel'];
 const kmTo=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const tripOf=()=>{let o=null;try{o=JSON.parse(sessionStorage.getItem('wwp-trip')||'null')}catch(e){}return o&&o.nm?o:{nm:'Kyiv',cc:'UA',cn:'Ukraine',r:50,s:null,e:null}};
-const trip=a=>{const slug=a||'r8m3';if(ST.data==='loading')return skel('WWP trip card','TRIP/…');
+/* the live trip card: the server gives the 3 most serious verified stories of the last 7 days and how many there were. It keeps the centre of a city place to itself,
+   so a city card shows no map and no distances; a country card shows the satellite view around its first story, as the sample does when it has no city */
+const tripLive=slug=>{const book='WWP trip card',r=shGet('trips',slug);if(r.wait)return skel(book,'TRIP/…');if(r.err)return shErr(book,'TRIP/'+esc(slug).toUpperCase()+'/ERR');
+ if(r.gone)return sheet({nar:true,book,code:'TRIP/–/VOID',err:false,body:`<div class="pl">Trip card</div><h1 id="h1">This trip card was turned off</h1><p class="lede">The person who made it stopped sharing it, or removed the place.</p>`});
+ const d=r.d,cc=d.country_code||'',cn=cc?ccN(cc):'',nm=d.label||cn||'Trip card',rk=d.radius_km,city=d.area_type==='radius'&&!!rk,dates=!!(d.starts_on&&d.ends_on);
+ const top=(d.top||[]).map(shS),all=Math.max(d.verified_stories_7d||0,top.length),st0=top.find(s=>s.lat!=null&&s.lon!=null);
+ const us=d.advisory&&d.advisory.by_source&&d.advisory.by_source.us_state_dept,lv=us&&us.level>=1&&us.level<=4?us.level:0;
+ const map=!city&&st0?`<figure class="loc o1" style="margin-top:14px"><div class="lmap" data-lat="${st0.lat}" data-lon="${st0.lon}" data-km="0" data-w="26.0" role="img" aria-label="Satellite view of ${esc(nm)}"><span class="ll num">${Math.abs(st0.lat).toFixed(1)}°${st0.lat>=0?'N':'S'} ${Math.abs(st0.lon).toFixed(1)}°${st0.lon>=0?'E':'W'}</span></div><figcaption>Shown for the whole country. Image: NASA Blue Marble.</figcaption></figure>`:'';
+ const adv=lv?`<div class="box o3"><h3>Travel advisory</h3><p style="margin:0"><b>Level ${lv} of 4:</b> ${ADVT[lv]}.</p><p class="note" style="margin:6px 0 0">U.S. Department of State.</p></div>`:'';
+ const main=`<section class="o2" style="margin-top:8px"><h2>Verified changes<small>last 7 days</small></h2>${top.length?`<ul class="rows">${top.map(s=>shRow(s,dshort(s.t))).join('')}</ul>${all>top.length?`<p class="note">Showing the ${top.length} most serious of ${all}.</p>`:''}`:`<p class="note">No verified changes ${city?`within ${rk} km`:`in ${esc(cn)}`} in the last 7 days.</p>`}</section>
+  <div class="o4" style="margin-top:18px"><p class="note" style="margin:0">Anyone with this link can open it. Search engines do not list it.${dates?'':' The person who shared it chose not to show trip dates.'}</p>${d.attribution?`<p class="note" style="margin:6px 0 0">${esc(d.attribution)}</p>`:''}</div>`;
+ const body=`<div class="pl">Trip card</div><h1 id="h1">${esc(nm)}</h1><p class="lede">${city?`The ${rk} km around ${esc(nm)}${cn&&cn!==nm?`, ${esc(cn)}`:''}.`:`All of ${esc(cn||nm)}.`}${dates?` Trip from <span class="num">${d8(d.starts_on)}</span> to <span class="num">${d8(d.ends_on)}</span>.`:''}</p>
+ ${map||adv?`<div class="cols"><div class="main">${main}</div><aside class="side">${map}${adv}</aside></div>`:main}`;
+ return sheet({book:'WWP trip card / '+esc(nm),code:'TRIP/'+esc(slug).toUpperCase()+'/FIN',tab:'TRIP',tc:'#2f5d4a',err:false,body})};
+const trip=a=>{const slug=a||'r8m3';if(SITE)return tripLive(slug);if(ST.data==='loading')return skel('WWP trip card','TRIP/…');
  if(ST.data==='empty'||slug==='x')return sheet({nar:true,book:'WWP trip card',code:'TRIP/–/VOID',err:false,body:`<div class="pl">Trip card</div><h1 id="h1">This trip card was turned off</h1><p class="lede">The person who made it stopped sharing it, or removed the place.</p>`});
  const p=tripOf(),city=!!p.r,st0=S.find(x=>x.cc===p.cc),ll=CLL[p.nm]||(st0?[st0.lat,st0.lon]:[20,0]),cn=p.cn||NM[p.cc]||p.cc,dates=!!(p.s&&p.e),lv=ADV[p.cc]||2;
  const wk=S.map((s,i)=>[s,i]).filter(([s])=>s.ver&&NOW-Date.parse(s.t)<=7*DAY);
@@ -477,7 +508,13 @@ const trip=a=>{const slug=a||'r8m3';if(ST.data==='loading')return skel('WWP trip
 const BZFROM={plans:'the plans page',places:'the place limit',history:'90 days of history',story:'industry impact on a story',weekly:'the weekly report',api:'API access',settings:'Business settings',alerts:'the alert limit'};
 const BZNO=[['Text messages (SMS)','Delivery and cost differ by country, so alerts go by push, email, Slack and Teams.'],['A service level agreement (SLA)','We are a small team and do not promise response or uptime times.'],['A dedicated analyst','Stories come from the sources and our checks, not from a person assigned to your team.'],['Investment advice','Industry impact summarizes the sources. It does not name securities or predict prices.']];
 const BZINT=[['place_alerts','Alerts for places'],['team_alerts','Alerts to a team'],['sector_analysis','Industry impact'],['checkin_broadcast','Check-ins and team notices'],['csv','CSV export'],['api','API']];
-const business=a=>{const from=BZFROM[a];if(ST.data==='loading')return skel('WWP for teams','BIZ/…');
+/* the live site (/business): where the visitor came from is the ?from= of the address (the cabin's plans and the server's upgrade_url send it).
+   The inquiry goes to the server (backend pricing.py POST /business/inquiries, 3 an hour from one address), the page view to the paywall log, as the old page did */
+const bzLive=a=>{const P=window.WWP_API&&window.WWP_API.pricing;if(!UI.bzLog&&P&&P.logPaywall){UI.bzLog=1;try{P.logPaywall('business_view',a||'direct',{plan:'business'})}catch(e){}}},
+ bzSend=v=>{const P=window.WWP_API&&window.WWP_API.pricing,b={email:v.em,use_case:v.need,name:v.nm||undefined,company:v.co||undefined,team_size:v.sz||undefined,interests:v.int||[],lang:String(SITE.lang||'en').slice(0,8),source:(new URLSearchParams(location.search).get('from')||'direct').slice(0,120)};
+  (P&&P.sendInquiry?P.sendInquiry(b).then(r=>r&&r.ok?r:Promise.reject(r&&r.status||0)):apiPost('/business/inquiries',b))
+  .then(()=>{UI.biz='sent';redraw()},st=>{if(st===429)UI.biz='many';else if(st===422){UI.biz=null;UI.bzs=1;UI.bzMiss=['em']}else UI.biz='err';redraw()})};
+const business=a=>{if(SITE){const f=new URLSearchParams(location.search).get('from')||'';bzLive(f);a=BZFROM[f]?f:''}const from=BZFROM[a];if(ST.data==='loading')return skel('WWP for teams','BIZ/…');
  const v=UI.bzv||{},miss=UI.bzMiss||[],bad=k=>miss.includes(k)?' aria-invalid="true"':'';
  const hd=`<div class="acts" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Ask about Business</h3><span class="note">Step <span class="num">${UI.bzs===2?2:1}</span> of <span class="num">2</span></span></div>`;
  const form=UI.biz==='sent'?`<h3>Thanks, we have it</h3><p class="note" style="margin:0 0 10px">We reply by email to ${esc(v.em||'')}. You can also write to ${CONTACT}.</p><button class="b" data-bzagain>Send another</button>`:
@@ -637,6 +674,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
  else if(k==='biz'){const v=Object.assign(UI.bzv||{},{int:fd.getAll('int').map(String),need:String(fd.get('need')||'').trim()});UI.bzv=v;
   if(String(fd.get('website')||'')){UI.biz='sent';redraw();return}
   UI.bzMiss=v.need?[]:['need'];if(UI.bzMiss.length){UI.biz=null;redraw();return}
+  if(SITE){UI.biz='sending';redraw();bzSend(v);return}
   if(BZN>=3){UI.biz='many';redraw();return}UI.biz='sending';redraw();setTimeout(()=>{if(ST.data==='error'){UI.biz='err'}else{BZN++;UI.biz='sent'}redraw()},800)}
  else if(k==='team'){const n=String(fd.get('n')||'').trim(),em=String(fd.get('e')||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){UI.tmErr='Enter an email address.';redraw();return}if(TM.length>=50){UI.tmErr='50 recipients is the most.';redraw();return}if(TM.some(m=>m.e===em)){UI.tmErr='That address is already on the team.';redraw();return}UI.tmErr='';TM.push({n:n||em.split('@')[0],e:em,ok:0});toast('Confirmation sent to '+em);redraw()}
  else if(k==='wh'){const u=String(fd.get('u')||'').trim(),sl=/^https:\/\/hooks\.slack\.com\/services\/\S+$/.test(u),tm=/^https:\/\/[\w.-]+\.(webhook\.office\.com|logic\.azure\.com|environment\.api\.powerplatform\.com)(:443)?\/\S+$/.test(u);if(!sl&&!tm){UI.whErr='That is not a Slack or Teams webhook address. Slack ones start with https://hooks.slack.com/services/.';redraw();return}if(WH.length>=5){UI.whErr='5 webhooks is the most. Remove one first.';redraw();return}UI.whErr='';WH.push({k:sl?'Slack':'Teams',u,ch:sl?'Slack channel, added '+dshort(NOW):'Teams channel, added '+dshort(NOW)});toast('Webhook added. Press Test to check it.');redraw()}
