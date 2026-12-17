@@ -272,8 +272,8 @@ WWPL10N.add("ja", {
   "Cancel any time": "いつでも解約可能",
   "Cancel plan": "プランを解約",
   "Cancelled.": "解約しました。",
-  "Card (Dodo Payments)": "カード（Dodo Payments）",
-  "Card, through Dodo Payments": "カード（Dodo Payments）",
+  "Card (Dodo Payments)": "カード (Dodo Payments)",
+  "Card, through Dodo Payments": "カード (Dodo Payments)",
   "CC BY 3.0": "CC BY 3.0",
   "CC BY 4.0": "CC BY 4.0",
   "Challenge to the government": "反政府の動き",
@@ -1091,7 +1091,7 @@ WWPL10N.add("ja", {
   "Paid": "支払額",
   "Paid in Pro time and a badge, never cash.": "報酬はProの利用期間とバッジで、現金ではありません。",
   "Paid once": "1回払い",
-  "Paid with": "お支払い方法",
+  "Paid with": "支払い方法",
   "Pakistan": "パキスタン",
   "Palestine": "パレスチナ",
   "PAR AVION": "PAR AVION",
@@ -1107,14 +1107,14 @@ WWPL10N.add("ja", {
   "PAYMENT": "支払い",
   "Payment didn't go through. Nothing was charged.": "支払いが完了しませんでした。請求はされていません。",
   "Payment done": "支払い完了",
-  "Payment received": "お支払いを受け付けました",
+  "Payment received": "お支払い完了",
   "Payment records": "支払いの記録",
   "PDF not ready": "PDF準備中",
   "PDF to keep or share at work": "保存や社内共有に使えるPDF",
   "people. The final price depends on team size and features.": "|人分。最終価格はチームの規模と機能によって変わります。",
   "Period": "期間",
   "Phone": "電話",
-  "Phone widgets": "スマートフォンのウィジェット",
+  "Phone widgets": "スマホ用ウィジェット",
   "Photos": "写真",
   "Pick a layer. While it is on, its source stays printed on the glass.": "レイヤーを選んでください。オンの間は、出典がガラスに表示されたままになります。",
   "Pick at least one country.": "国を1つ以上選んでください。",
@@ -3469,5 +3469,5 @@ WWPL10N.add("ja", {
    "|、$3年$t2$1日"
   ]
  ],
- "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ja) body :is(p,li,dd) b{hyphens:manual}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,.tfoot a){white-space:nowrap}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
+ "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ja) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ja) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,#cdH,.tfoot a){white-space:nowrap}\n\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ja) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ja) body .lw3 div{gap:.3em}html:lang(ja) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ja) body .st h1{font-size:clamp(28px,3vw,40px)}}\n/* 휴대폰 아래 탭: \"コンソール\" 다섯 글자가 단추 폭을 넘어 두 줄로 가므로 탭 글자만 조금 작게 */\n@media(max-width:400px){html:lang(ja) body .tabs .key{font-size:9.5px}}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"
 });

@@ -421,7 +421,7 @@ WWPL10N.add("fr", {
   "Deaths appear only from UCDP records, weeks later.": "Les morts n’apparaissent qu’à partir des données UCDP, des semaines plus tard.",
   "Deaths come only from UCDP records.": "Les morts proviennent uniquement des données UCDP.",
   "Deaths confirmed": "Morts confirmés",
-  "deaths confirmed by the mayor": "morts confirmés par le maire",
+  "deaths confirmed by the mayor": "des morts confirmés par le maire",
   "Dec": "déc.",
   "DEC": "DÉC.",
   "December": "décembre",
@@ -466,7 +466,7 @@ WWPL10N.add("fr", {
   "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab (immatriculée en Corée sous le nom 도핑연구소) · Représentant",
   "Dots: stories by hour": "Points : actualités par heure",
   "Down": "En panne",
-  "Download PDF": "Télécharger le PDF",
+  "Download PDF": "Version PDF",
   "Drone strike": "Frappe de drone",
   "drone strike": "frappe de drone",
   "Drone strike on Odesa port": "Frappe de drone sur le port d’Odessa",
@@ -999,7 +999,7 @@ WWPL10N.add("fr", {
   "Nov": "nov.",
   "NOV": "NOV.",
   "November": "novembre",
-  "now": "maintenant",
+  "now": "à l’instant",
   "Now (Rev A)": "Maintenant (Rev A)",
   "Now you can": "Vous pouvez maintenant",
   "number and issuing office": "numéro et service émetteur",
@@ -1735,7 +1735,7 @@ WWPL10N.add("fr", {
   "Weekly email": "E-mail hebdomadaire",
   "weekly email": "e-mail hebdo",
   "Weekly report": "Rapport hebdomadaire",
-  "Weekly summary": "Résumé hebdomadaire",
+  "Weekly summary": "Résumé hebdo",
   "Welcome back": "Bon retour",
   "West Bank": "Cisjordanie",
   "WeWantPeace": "WeWantPeace",
@@ -3106,7 +3106,7 @@ WWPL10N.add("fr", {
   ],
   [
    "^Today, (\\d+) verified$",
-   "Aujourd’hui, $1 vérifiés"
+   "Aujourd’hui : $1"
   ],
   [
    "^Updated (\\d\\d:\\d\\d)$",
@@ -3501,5 +3501,5 @@ WWPL10N.add("fr", {
    "|, $1 $t2 $3"
   ]
  ],
- "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(fr) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(fr) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(fr) body #layCredL a~a, html:lang(fr) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(fr) body :is(p,li,dd) b{hyphens:manual}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(fr) #lf .lvf text:nth-of-type(2){font-size:11px;letter-spacing:0.8px}html:lang(fr) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(fr) body .pn.pgc>.ph b::after{content:\", suite\"}"
+ "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(fr) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(fr) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(fr) body #layCredL a~a, html:lang(fr) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(fr) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(fr) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}\n/* 잠금 화면 알림 목업: \"Iran: подтвердили 13 СМИ\" 같은 제목이 두 줄로 가지 않게 알림 폭만 조금 넓힘 */\nhtml:lang(fr) body .dnt{width:18.6em}\n/* 데스크톱 알림 목업의 시각(\"à l’instant\")은 한 줄로 */\nhtml:lang(fr) body .dwg .dt .num{white-space:nowrap}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(fr) #lf .lvf text:nth-of-type(2){font-size:11px;letter-spacing:0.8px}html:lang(fr) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(fr) body .pn.pgc>.ph b::after{content:\", suite\"}"
 });

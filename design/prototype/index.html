@@ -4397,7 +4397,7 @@ const npShow=k=>{const pr=$('#ppr'),L=NP.L[k];if(!L)return;NP.k=k;const off=k?NP
  rh.hidden=!k;if(k)rh.innerHTML=`<span><b>A${k+1}</b>WeWantPeace</span><span>${npDate()}</span>`;
  const last=k===NP.n-1;jm.hidden=!L.cont&&!last;jm.className=last?'pjmp end':'pjmp';if(last)jm.innerHTML=`<b>You're caught up.</b> Next edition in <span class="num cdn">${cdTxt()}</span>.`;else jm.textContent=`Continued on A${k+2}`;
  const pg=$('#ppg');pg.querySelector('.pgl').textContent=`Page ${k+1} of ${NP.n}`;pg.querySelector('[data-np="-1"]').disabled=k<=0;pg.querySelector('[data-np="1"]').disabled=k>=NP.n-1};
-const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)return;if(NP.anim)NP.anim.finish();
+const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)return;window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(NP.anim)NP.anim.finish();
  /* measured only while the sheet lies flat and still: during the unfold it is tilted and scaled, and the folded flaps already show page 1 */
  if(!F.classList.contains('flat')){NP.want=NP.want==='reset'?'reset':mode;return}NP.want=null;
  const keep=(mode==='resize'||mode==='keep')&&NP.on?NP.k/Math.max(1,NP.n-1):0;npReset(pr);NP.on=false;pg.hidden=true;
@@ -5270,6 +5270,8 @@ const cPane=()=>{const cc=IS.c,nm=NM[cc]||cc,L=cSt(cc),t=IS.t,m=$('#iMain');
   m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
  const F=L.filter(o=>o.x.fix);
  m.innerHTML=`<div class="ipane"><h3>Corrections in ${esc(nm)}<small><span class="num">${F.length}</span></small></h3>${F.length?`<ul class="ilist cfx">${F.map(({x,j})=>`<li><div class="ifix"><b>Corrected</b><span>${esc(x.fix)}</span></div><a href="#story-${j}">${esc(x.h)}</a></li>`).join('')}</ul>`:`<p>No corrections for ${esc(nm)}. If we change a story here, it shows with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button></div></div>`};
+/* rows per page are guessed from a fixed row height; a longer language (or a long outlet name) can push the pager below the glass, so once the words are in place drop a row until it fits */
+const iTrim=(m,per)=>{window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(per>3&&(IS.cut||0)<8&&m.scrollHeight>m.clientHeight+1){IS.cut=(IS.cut||0)+1;iPane()}};
 const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=$('#iMain');
  if(t==='sum'){const need=s.need>0?s.need:Math.max(0,3-s.n);m.innerHTML=`<div class="ipane sum"><div class="ipl">${s.region&&s.region!==s.place?esc(s.region)+', ':''}<a href="#place-${s.cc}">${esc(s.place)}</a>${s.loc?'. '+esc(s.loc):''}</div><h2 class="ih" id="issH">${esc(s.h)}</h2>
   <div class="itr">${lab(s)}<span>${s.ver?`<b class="num">${s.n}</b> independent outlets reported this`:`<b class="num">${s.n}</b> ${s.n===1?'outlet':'outlets'} so far. Needs <b class="num">${need}</b> more to be verified`}</span>${dirTxt(s.dir)}</div>
@@ -5277,15 +5279,15 @@ const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=
   <h3>Why it matters</h3><p>${esc(s.why)}</p>
   <div class="acts" id="iActs">${iFol(s.cc)}<button class="btn" data-share="${i}">Share</button><button class="btn" data-fb="bad">Report a mistake</button></div><p class="devn" id="iDev"${iDev(s.cc)?'':' hidden'}>${iDev(s.cc)}</p></div>`;return}
  if(t==='src'){m.innerHTML=`<div class="ipane"><h3>Sources, earliest first<small><span class="num">${s.n}</span> outlets${s.more?`, ${os.length} listed`:''}</small></h3><ol class="ilist isrc" id="iL"></ol><p class="note">Each one is a separate newsroom. Wire copy repeated by several outlets counts once.</p></div>`;
-  const per=iFit(40,72);const pg=iPager(os.length,per),a=IS.pg*per;
+  const per=Math.max(3,iFit(40,72)-(IS.cut||0));const pg=iPager(os.length,per),a=IS.pg*per;
   $('#iL').innerHTML=os.slice(a,a+per).map((o,k)=>`<li><span class="n num">${a+k+1}</span><span class="o">${onm(o)}</span><span class="g">Grade ${esc(o.tier)}</span><span class="num">${utc(o.t).slice(0,5)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> ${esc(o.n)}</span></a></li>`).join('')+(s.more&&a+per>=os.length?`<li><span class="n"></span><span class="o note">and ${s.more} more</span></li>`:'');
-  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
+  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);iTrim(m,per);return}
  if(t==='hl'){m.innerHTML=`<div class="ipane"><h3>What outlets reported<small>headlines only</small></h3><ol class="ilist ihl" id="iL"></ol><p class="note">We show the headline and link to the outlet. Full articles stay with their publishers.</p></div>`;
-  const per=iFit(wI.classList.contains('m')?84:62,72);const pg=iPager(os.length,per),a=IS.pg*per;
+  const per=Math.max(3,iFit(wI.classList.contains('m')?84:62,72)-(IS.cut||0));const pg=iPager(os.length,per),a=IS.pg*per;
   $('#iL').innerHTML=os.slice(a,a+per).map(o=>`<li><time class="num" datetime="${esc(o.t)}">${utc(o.t).slice(0,5)}</time><div><q>${esc(o.h||s.h)}</q><span class="by"><span>${esc(o.n)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> the report at ${esc(o.n)}</span></a></span></div></li>`).join('');
-  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
+  m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);iTrim(m,per);return}
  m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`};
-const iDraw=()=>{if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
+const iDraw=()=>{IS.cut=0;if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
   $('#iNav').innerHTML=T.map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
   const of=fol.filter(c=>/^[A-Z]{2}$/.test(c)&&c!==cc);
   $('#iAlso').innerHTML=of.length?`<span>Other places you follow</span>${of.map(c=>{const n=cSt(c).length;return`<a href="#place-${c}"><b>${esc(NM[c]||c)}</b><span class="num">${n}</span> ${n===1?'story':'stories'} on file</a>`}).join('')}`:'';
@@ -5305,7 +5307,7 @@ wI.addEventListener('click',e=>{const k=e.target.closest('[data-it]');if(k){IS.t
  const sh=e.target.closest('[data-share]');if(sh){shareOpen(+sh.dataset.share);return}
  const fb=e.target.closest('[data-fb]');if(fb)fbOpen(fb.dataset.fb,IS.c?((cSt(IS.c)[0]||{j:-1}).j):IS.i)});
 wI.addEventListener('keydown',e=>{const k=e.target.closest('[data-it]');if(!k||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const T=curTabs().map(x=>x[0]),i=T.indexOf(k.dataset.it),n=T.length,f=e.key==='ArrowRight'||e.key==='ArrowDown';IS.t=T[e.key==='Home'?0:e.key==='End'?n-1:(i+(f?1:-1)+n)%n];IS.pg=0;iDraw();$('#ik-'+IS.t).focus()});
-addEventListener('resize',()=>{if(TB.k==='iss'&&TB.el.classList.contains('on')&&IS.t!=='sum'&&IS.t!=='csum')iPane()});
+addEventListener('resize',()=>{if(TB.k==='iss'&&TB.el.classList.contains('on')&&IS.t!=='sum'&&IS.t!=='csum'){IS.cut=0;iPane()}});
 setInterval(()=>{if(TB.k==='iss'&&TB.el.classList.contains('on'))$('#iClk').textContent=new Date().toISOString().slice(11,19)+' UTC'},1000);
 addEventListener('resize',()=>{if(TB.el.classList.contains('on'))tabLay()});
 wA.addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#tErr'),sb=f.querySelector('[type=submit]'),t0=sb.textContent;
@@ -5976,7 +5978,7 @@ const fdDraw=()=>{const ko=FD.lg==='ko',d=FDOC[FD.k];
  $('#fdRh').innerHTML=`<span>WWP FDF / LEGAL / ${d.key}</span><span>${FD.k==='deletion'?'REV A':'BASIC'}</span>`;
  $('#fdFt').innerHTML=`<span>${d.code}/ALL/${FD.k==='deletion'?'FIN A':'FIN'}</span><span>hello@wewantpeace.live</span>`;fdPages()};
 /* even pages, as the alerts printer does: as few as the text needs, then cut where the emptiest page is as full as it can be */
-const fdPages=()=>{const tx=$('#fdTx'),U=[...tx.querySelectorAll(':scope>.fdu')],ct=tx.querySelector('.fdcont');U.forEach(u=>u.hidden=false);ct.hidden=false;ct.textContent='…';
+const fdPages=()=>{window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();const tx=$('#fdTx'),U=[...tx.querySelectorAll(':scope>.fdu')],ct=tx.querySelector('.fdcont');U.forEach(u=>u.hidden=false);ct.hidden=false;ct.textContent='…';
  const cH=ct.offsetHeight+parseFloat(getComputedStyle(ct).marginBottom);ct.hidden=true;const av=tx.clientHeight-2,hs=U.map(u=>u.offsetHeight);
  let P=[],cur=[],room=av;hs.forEach((h,k)=>{if(cur.length&&h>room){P.push(cur);cur=[];room=av-cH}cur.push(k);room-=h});if(cur.length)P.push(cur);if(!P.length)P=[[]];
  if(P.length>1){const N=P.length,m=hs.length,pre=[0];hs.forEach((h,k)=>pre.push(pre[k]+h));const B=[[]];

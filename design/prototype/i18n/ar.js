@@ -330,7 +330,7 @@ WWPL10N.add("ar", {
   "Conflict layer": "طبقة النزاعات",
   "Conflict record": "سجل النزاع",
   "Consent records": "سجلات الموافقة",
-  "Console": "لوحة التحكم",
+  "Console": "التحكم",
   "Construction": "البناء",
   "contact address": "عنوان التواصل",
   "Contacts": "جهات الاتصال",
@@ -421,7 +421,7 @@ WWPL10N.add("ar", {
   "Deaths appear only from UCDP records, weeks later.": "تظهر الوفيات فقط من سجلات UCDP، بعد أسابيع.",
   "Deaths come only from UCDP records.": "تأتي أعداد الوفيات من سجلات UCDP فقط.",
   "Deaths confirmed": "وفيات مؤكدة",
-  "deaths confirmed by the mayor": "وفيات أكدها رئيس البلدية",
+  "deaths confirmed by the mayor": "وفيات أكّدها رئيس بلدية المدينة",
   "Dec": "ديسمبر",
   "DEC": "ديسمبر",
   "December": "ديسمبر",
@@ -3485,5 +3485,5 @@ WWPL10N.add("ar", {
    "|، $1 $t2 $3"
   ]
  ],
- "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ar) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ar) body #layCredL a~a, html:lang(ar) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ar) body :is(p,li,dd) b{hyphens:manual}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"
+ "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ar) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ar) body #layCredL a~a, html:lang(ar) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ar) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ar) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"
 });

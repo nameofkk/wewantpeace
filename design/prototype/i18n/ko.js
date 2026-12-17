@@ -3468,5 +3468,5 @@ WWPL10N.add("ko", {
    "|, $3년 $t2 $1일"
   ]
  ],
- "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}\n/* 편지 도장: 날짜 줄(\"WWP 데스크 · 2026년 12월 21일\")이 도장 테두리 밖으로 나가지 않게 글자 크기·자간을 줄임 */\nhtml:lang(ko) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:.5px}"
+ "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}\n/* 편지 도장: 날짜 줄(\"WWP 데스크 · 2026년 12월 21일\")이 도장 테두리 밖으로 나가지 않게 글자 크기·자간을 줄임 */\nhtml:lang(ko) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:.5px}\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ko) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ko) body .lw3 div{gap:.3em}html:lang(ko) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ko) body .st h1{font-size:clamp(28px,3vw,44px)}}"
 });
