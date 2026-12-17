@@ -140,8 +140,8 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico?v=6" sizes="48x48" />
         <link rel="icon" href="/favicon-32x32.png?v=6" type="image/png" sizes="32x32" />
         <link rel="icon" href="/favicon-16x16.png?v=6" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" sizes="180x180" />
-        <meta name="msapplication-TileImage" content="/mstile-150x150.png?v=6" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7" sizes="180x180" />
+        <meta name="msapplication-TileImage" content="/mstile-150x150.png?v=7" />
         <meta name="msapplication-TileColor" content="#04070c" />
         {/* GA4 Analytics — NEXT_PUBLIC_GA4_ID 환경변수 설정 시에만 로드 */}
         {process.env.NEXT_PUBLIC_GA4_ID && (
