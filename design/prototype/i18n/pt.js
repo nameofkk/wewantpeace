@@ -67,7 +67,7 @@ WWPL10N.add("pt", {
   "A dedicated analyst": "Um analista dedicado",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Um widget de desktop mostra o globo. Quando um país que você segue muda, seu iPhone mostra isso na Dynamic Island por até 8 horas, e um widget da tela de bloqueio guarda a novidade mais recente. No Android há um widget para a tela inicial.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Uma queda nos dois sinais costuma indicar um corte real, não falha de uma só rede.",
-  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Um míssil houthi dirigido a Riad foi interceptado, e um bloqueio dos EUA interrompeu as exportações marítimas de petróleo do Irã. Em Kiev, a explosão de um carro matou quatro pessoas e um ataque com mísseis danificou a Ponte Sul.",
+  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Míssil houthi contra Riad foi interceptado, e um bloqueio dos EUA parou o petróleo iraniano por mar. Em Kiev, uma explosão de carro matou quatro e um míssil danificou a Ponte Sul.",
   "A is the highest grade.": "A é a nota mais alta.",
   "A is the highest.": "A é a mais alta.",
   "A letter every Monday morning": "Uma carta toda segunda de manhã",
@@ -243,7 +243,7 @@ WWPL10N.add("pt", {
   "Check the details and try again.": "Confira os dados e tente de novo.",
   "Check your email": "Confira seu e-mail",
   "check-in contacts": "contatos de aviso",
-  "Check-ins and team notices": "Avisos de que está tudo bem e comunicados à equipe",
+  "Check-ins and team notices": "Check-ins e avisos à equipe",
   "Checking": "Verificando",
   "Choose": "Escolher",
   "Choose a .ics file or paste an address.": "Escolha um arquivo .ics ou cole um endereço.",
@@ -758,7 +758,7 @@ WWPL10N.add("pt", {
   "Next alert, preview": "Próximo alerta, prévia",
   "Next brief at": "Próximo resumo às",
   "Next brief in": "Resumo em",
-  "Next charge": "Próxima cobrança",
+  "Next charge": "Renova",
   "Next edition at": "Próxima edição às",
   "Next page": "Próxima página",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Em seguida você escolhe um apelido e aceita os Termos e a Política de Privacidade. Nunca vendemos seus dados.",
@@ -895,7 +895,7 @@ WWPL10N.add("pt", {
   "Pages": "Páginas",
   "Paid in Pro time and a badge, never cash.": "Pago em tempo de Pro e um selo, nunca em dinheiro.",
   "Paid once": "Pago uma vez",
-  "Paid with": "Pago com",
+  "Paid with": "Pago",
   "PAR AVION": "PAR AVION",
   "Password": "Senha",
   "Paste a full address that starts with https:// or webcal://": "Cole um endereço completo que comece com https:// ou webcal://",
@@ -1132,7 +1132,7 @@ WWPL10N.add("pt", {
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Fontes",
   "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "As fontes que você sugeriu e os erros que você relatou continuam nas matérias, creditados a “uma conta excluída” em vez do seu nome.",
-  "Sources, earliest first": "Fontes, da primeira",
+  "Sources, earliest first": "Fontes, por hora",
   "South Lebanon": "Sul do Líbano",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque à Ponte Sul movido de Rússia para Ucrânia, agora 3 veículos",
   "Southern District": "Distrito Sul",
@@ -1340,7 +1340,7 @@ WWPL10N.add("pt", {
   "Verified alerts on. At most 5 a day, never the same event twice.": "Alertas verificados ligados. No máximo 5 por dia, nunca o mesmo evento duas vezes.",
   "Verified at": "Verificado às",
   "Verified at 3": "Verificado com 3",
-  "verified by 3 or more outlets": "verificadas por 3 veículos ou mais",
+  "verified by 3 or more outlets": "verificadas",
   "Verified by three outlets or more. Free.": "Verificado por três veículos ou mais. Grátis.",
   "verified changes": "mudanças verificadas",
   "Verified changes": "Mudanças verificadas",
@@ -1402,7 +1402,7 @@ WWPL10N.add("pt", {
   "What is going on with the oil tankers?": "O que está acontecendo com os petroleiros?",
   "What is wrong": "O que está errado",
   "What it includes": "O que está incluído",
-  "What outlets reported": "O que os veículos noticiaram",
+  "What outlets reported": "O que publicaram",
   "What should it say?": "O que deveria dizer?",
   "What the app puts on your phone and your computer: the same outlet counts as the site, never a score.": "O que o app coloca no seu celular e no seu computador: o mesmo número de veículos do site, nunca uma pontuação.",
   "What the globe draws": "O que o globo desenha",
@@ -2829,7 +2829,7 @@ WWPL10N.add("pt", {
   ],
   [
    "^outlets, (\\d+) listed$",
-   "veículos, $1 na lista"
+   "veículos, $1 listados"
   ],
   [
    "^Grade ([A-D])$",
@@ -2884,5 +2884,5 @@ WWPL10N.add("pt", {
    "$t1 é uma camada Pro. No Grátis há luzes noturnas, mapas de danos, deslocamento e espaço aéreo."
   ]
  ],
- "css": "/* 포르투갈어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(pt) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(pt) body .lnt .t span, html:lang(pt) body .ck a{white-space:nowrap}html:lang(pt) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(pt) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(pt) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(pt) body #layCredL a~a, html:lang(pt) body #dEdT{white-space:nowrap}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(pt) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(pt) #lf .lvf text:nth-of-type(2){font-size:10.2px;letter-spacing:0.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(pt) body .pn.pgc>.ph b::after{content:\", continuação\"}"
+ "css": "/* 포르투갈어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(pt) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(pt) body .lnt .t span, html:lang(pt) body .ck a{white-space:nowrap}html:lang(pt) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(pt) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(pt) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(pt) body #layCredL a~a, html:lang(pt) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(pt) body :is(p,li,dd) b{hyphens:manual}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(pt) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(pt) #lf .lvf text:nth-of-type(2){font-size:10.2px;letter-spacing:0.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(pt) body .pn.pgc>.ph b::after{content:\", continuação\"}"
 });

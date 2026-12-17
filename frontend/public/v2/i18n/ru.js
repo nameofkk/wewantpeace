@@ -67,7 +67,7 @@ WWPL10N.add("ru", {
   "A dedicated analyst": "Персональный аналитик",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Виджет на рабочем столе показывает глобус. Когда в стране, на которую вы подписаны, что-то меняется, iPhone показывает это в Dynamic Island до 8 часов, а виджет на экране блокировки хранит последнее событие. На Android есть виджет для главного экрана.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Если пропали оба сигнала, обычно это настоящее отключение, а не сбой одной сети.",
-  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Ракета хуситов, нацеленная на Эр-Рияд, была перехвачена, а блокада США остановила морской экспорт иранской нефти. В Киеве при взрыве автомобиля погибли четыре человека, а ракетный удар повредил Южный мост.",
+  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Ракету хуситов по Эр-Рияду перехватили, блокада США остановила вывоз иранской нефти морем. В Киеве взрыв автомобиля унёс четыре жизни, ракета повредила Южный мост.",
   "A is the highest grade.": "A это высший рейтинг.",
   "A is the highest.": "Высшая оценка: A.",
   "A letter every Monday morning": "Письмо каждый понедельник утром",
@@ -243,7 +243,7 @@ WWPL10N.add("ru", {
   "Check the details and try again.": "Проверьте данные и попробуйте снова.",
   "Check your email": "Проверьте почту",
   "check-in contacts": "контактов «я в порядке»",
-  "Check-ins and team notices": "Отметки «я в порядке» и объявления для команды",
+  "Check-ins and team notices": "Отметки и объявления",
   "Checking": "Проверка",
   "Choose": "Выбрать",
   "Choose a .ics file or paste an address.": "Выберите файл .ics или вставьте адрес.",
@@ -394,7 +394,7 @@ WWPL10N.add("ru", {
   "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Каждое событие рисуется по своему типу: шторм в виде спирали облаков, удар в виде вспышки, ракета в виде её траектории, блокада в виде линии в море. Это значки в месте, указанном в сообщениях, а не спутниковые снимки.",
   "Each friend who joins counts toward a free month of Pro.": "Каждый друг, который присоединится, приближает бесплатный месяц Pro.",
   "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "Каждый слой берётся у ведомства, которое его публикует. Слой конфликтов рисует удары за последние 24 часа и отделяет подтверждённое от оценок. Машина времени отматывает 7 дней, а на платных тарифах 30 и 90.",
-  "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "Каждое из них отдельная редакция. Заметка агентства, повторённая несколькими СМИ, считается один раз.",
+  "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "Каждое из них отдельная редакция. Заметку агентства в нескольких СМИ считаем один раз.",
   "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Каждое СМИ, сообщившее об этом, время и ссылка на материал. Когда мы исправляем место или число, исправление публикуется.",
   "Each size shows one thing, so it reads at a glance.": "Каждый размер показывает что-то одно, чтобы читалось с одного взгляда.",
   "Each story opens on this tablet. Its sources and headlines are listed there.": "Каждое событие открывается на этом планшете, там же его источники и заголовки.",
@@ -454,7 +454,7 @@ WWPL10N.add("ru", {
   "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "Пожары",
   "First issued": "Впервые выпущено",
-  "First report": "Первое сообщение",
+  "First report": "Впервые",
   "Flag a mistake": "Сообщить об ошибке",
   "Fled from": "Откуда",
   "fled from": "по стране исхода",
@@ -749,7 +749,7 @@ WWPL10N.add("ru", {
   "new in Following": "новое в подписках",
   "New report": "Новое сообщение",
   "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Новое сообщение: возможный удар дронов в Харькове. Пока только одно СМИ, поэтому показано как оценка.",
-  "News and offers": "Новости и предложения",
+  "News and offers": "Новости и акции",
   "News feeds": "Новостные ленты",
   "News feeds from outlets around the world, read in full passes through the day": "Новостные ленты СМИ со всего мира, которые мы полностью прочитываем несколько раз в день",
   "News feeds read": "Прочитано лент",
@@ -758,7 +758,7 @@ WWPL10N.add("ru", {
   "Next alert, preview": "Пример оповещения",
   "Next brief at": "Следующая сводка в",
   "Next brief in": "До сводки",
-  "Next charge": "Следующее списание",
+  "Next charge": "Списание",
   "Next edition at": "Следующий выпуск в",
   "Next page": "Следующая страница",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Дальше вы выберете ник и примете Условия и Политику конфиденциальности. Мы никогда не продаём ваши данные.",
@@ -1132,7 +1132,7 @@ WWPL10N.add("ru", {
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Источники",
   "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Предложенные вами источники и ошибки, о которых вы сообщили, остаются в материалах, но подписаны «удалённый аккаунт» вместо вашего имени.",
-  "Sources, earliest first": "Источники, сначала ранние",
+  "Sources, earliest first": "Источники по времени",
   "South Lebanon": "Южный Ливан",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Удар по Южному мосту перенесён из России в Украину, теперь 3 СМИ",
   "Southern District": "Южный округ",
@@ -1340,7 +1340,7 @@ WWPL10N.add("ru", {
   "Verified alerts on. At most 5 a day, never the same event twice.": "Проверенные оповещения включены. Не больше 5 в день, каждое событие только один раз.",
   "Verified at": "Подтверждено в",
   "Verified at 3": "Проверено при 3",
-  "verified by 3 or more outlets": "подтверждены 3 и более СМИ",
+  "verified by 3 or more outlets": "подтверждены",
   "Verified by three outlets or more. Free.": "Подтверждено тремя СМИ или больше. Бесплатно.",
   "verified changes": "проверенных изменений",
   "Verified changes": "Проверенные изменения",
@@ -2689,7 +2689,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Today, (\\d+) verified$",
-   "Сегодня проверено: $1"
+   "Сегодня: $1"
   ],
   [
    "^Updated (\\d\\d:\\d\\d)$",
@@ -2856,5 +2856,5 @@ WWPL10N.add("ru", {
    "$t1: слой Pro. Бесплатно доступны ночные огни, карты разрушений, перемещение людей и воздушное пространство."
   ]
  ],
- "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ru) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ru) body #layCredL a~a, html:lang(ru) body #dEdT{white-space:nowrap}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}\n/* 다이내믹 아일랜드 목업: \"17 СМИ проверили\" 가 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(ru) body .dix{gap:.4em}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(ru) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(ru) #lf .lvf text:nth-of-type(3){font-size:8px;letter-spacing:0.8px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ru) body .pn.pgc>.ph b::after{content:\", продолжение\"}"
+ "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ru) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ru) body #layCredL a~a, html:lang(ru) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ru) body :is(p,li,dd) b{hyphens:manual}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}\n/* 다이내믹 아일랜드 목업: \"17 СМИ проверили\" 가 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(ru) body .dix{gap:.4em}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(ru) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(ru) #lf .lvf text:nth-of-type(3){font-size:8px;letter-spacing:0.8px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ru) body .pn.pgc>.ph b::after{content:\", продолжение\"}"
 });

@@ -67,7 +67,7 @@ WWPL10N.add("es", {
   "A dedicated analyst": "Un analista dedicado",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Un widget de escritorio muestra el globo. Cuando cambia algo en un país que sigues, tu iPhone lo muestra en la Dynamic Island hasta 8 horas, y un widget de la pantalla de bloqueo guarda lo último. Android tiene un widget para la pantalla de inicio.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Si caen ambas señales, suele ser un corte real y no un fallo de una sola red.",
-  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Un misil hutí dirigido a Riad fue interceptado y un bloqueo de EE. UU. detuvo las exportaciones marítimas de petróleo de Irán. En Kiev, la explosión de un coche mató a cuatro personas y un ataque con misiles dañó el Puente Sur.",
+  "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Interceptado un misil hutí contra Riad, y un bloqueo de EE. UU. frenó el petróleo iraní por mar. En Kiev, una explosión de coche mató a cuatro y un misil dañó el Puente Sur.",
   "A is the highest grade.": "A es el grado más alto.",
   "A is the highest.": "A es la más alta.",
   "A letter every Monday morning": "Una carta cada lunes por la mañana",
@@ -243,7 +243,7 @@ WWPL10N.add("es", {
   "Check the details and try again.": "Revisa los datos e inténtalo de nuevo.",
   "Check your email": "Revisa tu correo",
   "check-in contacts": "contactos de aviso",
-  "Check-ins and team notices": "Avisos de que están bien y comunicados al equipo",
+  "Check-ins and team notices": "Check-ins y avisos al equipo",
   "Checking": "Comprobando",
   "Choose": "Elegir",
   "Choose a .ics file or paste an address.": "Elige un archivo .ics o pega una dirección.",
@@ -758,7 +758,7 @@ WWPL10N.add("es", {
   "Next alert, preview": "Próxima alerta, vista previa",
   "Next brief at": "Próximo resumen a las",
   "Next brief in": "Resumen en",
-  "Next charge": "Próximo cargo",
+  "Next charge": "Renueva",
   "Next edition at": "Próxima edición a las",
   "Next page": "Página siguiente",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Después eliges un apodo y aceptas los Términos y la Política de privacidad. Nunca vendemos tus datos.",
@@ -895,7 +895,7 @@ WWPL10N.add("es", {
   "Pages": "Páginas",
   "Paid in Pro time and a badge, never cash.": "Se paga en tiempo de Pro y una insignia, nunca en dinero.",
   "Paid once": "Pago único",
-  "Paid with": "Pagado con",
+  "Paid with": "Pago",
   "PAR AVION": "PAR AVION",
   "Password": "Contraseña",
   "Paste a full address that starts with https:// or webcal://": "Pega una dirección completa que empiece por https:// o webcal://",
@@ -1132,7 +1132,7 @@ WWPL10N.add("es", {
   "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
   "Sources": "Fuentes",
   "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Las fuentes que sugeriste y los errores que reportaste se quedan en sus historias, atribuidos a «una cuenta eliminada» en lugar de a tu nombre.",
-  "Sources, earliest first": "Fuentes, de la primera",
+  "Sources, earliest first": "Fuentes, por hora",
   "South Lebanon": "Sur del Líbano",
   "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque al Puente Sur pasado de Rusia a Ucrania, ahora 3 medios",
   "Southern District": "Distrito Sur",
@@ -1340,7 +1340,7 @@ WWPL10N.add("es", {
   "Verified alerts on. At most 5 a day, never the same event twice.": "Alertas verificadas activadas. Como máximo 5 al día, nunca el mismo hecho dos veces.",
   "Verified at": "Verificado a las",
   "Verified at 3": "Verificado con 3",
-  "verified by 3 or more outlets": "verificadas por 3 medios o más",
+  "verified by 3 or more outlets": "verificadas",
   "Verified by three outlets or more. Free.": "Verificado por tres medios o más. Gratis.",
   "verified changes": "cambios verificados",
   "Verified changes": "Cambios verificados",
@@ -1402,7 +1402,7 @@ WWPL10N.add("es", {
   "What is going on with the oil tankers?": "¿Qué pasa con los petroleros?",
   "What is wrong": "Qué está mal",
   "What it includes": "Lo que incluye",
-  "What outlets reported": "Lo que informaron los medios",
+  "What outlets reported": "Qué publicaron",
   "What should it say?": "¿Qué debería decir?",
   "What the app puts on your phone and your computer: the same outlet counts as the site, never a score.": "Lo que la app pone en tu teléfono y tu ordenador: el mismo número de medios que la web, nunca una puntuación.",
   "What the globe draws": "Qué dibuja el globo",
@@ -2833,7 +2833,7 @@ WWPL10N.add("es", {
   ],
   [
    "^outlets, (\\d+) listed$",
-   "medios, $1 en la lista"
+   "medios, $1 listados"
   ],
   [
    "^Grade ([A-D])$",
@@ -2888,5 +2888,5 @@ WWPL10N.add("es", {
    "$t1 es una capa Pro. Gratis tienes luces nocturnas, mapas de daños, desplazamiento y espacio aéreo."
   ]
  ],
- "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(es) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(es) body #layCredL a~a, html:lang(es) body #dEdT{white-space:nowrap}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(es) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(es) #lf .lvf text:nth-of-type(2){font-size:10.5px;letter-spacing:0.6px}html:lang(es) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"
+ "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(es) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(es) body #layCredL a~a, html:lang(es) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(es) body :is(p,li,dd) b{hyphens:manual}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(es) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(es) #lf .lvf text:nth-of-type(2){font-size:10.5px;letter-spacing:0.6px}html:lang(es) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"
 });

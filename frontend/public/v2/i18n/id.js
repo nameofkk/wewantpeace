@@ -243,7 +243,7 @@ WWPL10N.add("id", {
   "Check the details and try again.": "Periksa detailnya lalu coba lagi.",
   "Check your email": "Periksa email Anda",
   "check-in contacts": "kontak kabar keselamatan",
-  "Check-ins and team notices": "Kabar keselamatan dan pengumuman tim",
+  "Check-ins and team notices": "Cek kabar dan pengumuman tim",
   "Checking": "Memeriksa",
   "Choose": "Pilih",
   "Choose a .ics file or paste an address.": "Pilih file .ics atau tempel alamat.",
@@ -758,7 +758,7 @@ WWPL10N.add("id", {
   "Next alert, preview": "Peringatan berikutnya, pratinjau",
   "Next brief at": "Ringkasan berikutnya pukul",
   "Next brief in": "Sisa waktu",
-  "Next charge": "Tagihan berikutnya",
+  "Next charge": "Tagihan",
   "Next edition at": "Edisi berikutnya pukul",
   "Next page": "Halaman berikutnya",
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Berikutnya Anda memilih nama panggilan dan menyetujui Ketentuan serta Kebijakan Privasi. Kami tidak pernah menjual data Anda.",
@@ -895,7 +895,7 @@ WWPL10N.add("id", {
   "Pages": "Halaman",
   "Paid in Pro time and a badge, never cash.": "Dibayar dengan waktu Pro dan lencana, tidak pernah uang tunai.",
   "Paid once": "Dibayar sekali",
-  "Paid with": "Dibayar dengan",
+  "Paid with": "Metode",
   "PAR AVION": "PAR AVION",
   "Password": "Kata sandi",
   "Paste a full address that starts with https:// or webcal://": "Tempel alamat lengkap yang diawali https:// atau webcal://",
@@ -1340,7 +1340,7 @@ WWPL10N.add("id", {
   "Verified alerts on. At most 5 a day, never the same event twice.": "Peringatan terverifikasi dinyalakan. Paling banyak 5 sehari, kejadian yang sama tidak dikirim dua kali.",
   "Verified at": "Terverifikasi pukul",
   "Verified at 3": "Terverifikasi di 3",
-  "verified by 3 or more outlets": "diverifikasi 3 media atau lebih",
+  "verified by 3 or more outlets": "terverifikasi",
   "Verified by three outlets or more. Free.": "Diverifikasi oleh tiga media atau lebih. Gratis.",
   "verified changes": "perubahan terverifikasi",
   "Verified changes": "Perubahan terverifikasi",
@@ -2852,5 +2852,5 @@ WWPL10N.add("id", {
    "$t1 adalah lapisan Pro. Gratis mencakup cahaya malam, peta kerusakan, pengungsian, dan wilayah udara."
   ]
  ],
- "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"17 media melapor\" 와 나라 이름이 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(id) body .dix{gap:.4em}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(id) #lf .lvf text:nth-of-type(1){font-size:22px;letter-spacing:1.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
+ "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(id) body :is(p,li,dd) b{hyphens:manual}\n/* 다이내믹 아일랜드 목업: \"17 media melapor\" 와 나라 이름이 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(id) body .dix{gap:.4em}\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(id) #lf .lvf text:nth-of-type(1){font-size:22px;letter-spacing:1.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
 });

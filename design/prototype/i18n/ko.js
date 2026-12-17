@@ -1339,7 +1339,7 @@ WWPL10N.add("ko", {
   "Verified alerts on. At most 5 a day, never the same event twice.": "확인된 알림을 켰습니다. 하루 5건까지, 같은 사건은 두 번 보내지 않습니다.",
   "Verified at": "확인 시각",
   "Verified at 3": "3곳이면 확인됨",
-  "verified by 3 or more outlets": "|건은 3곳 이상 매체가 확인",
+  "verified by 3 or more outlets": "|건 확인됨",
   "Verified by three outlets or more. Free.": "매체 세 곳 이상이 확인한 소식. 무료.",
   "verified changes": "|건의 확인된 변화",
   "Verified changes": "확인된 변화",
