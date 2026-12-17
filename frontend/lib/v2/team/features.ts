@@ -9,7 +9,7 @@
  *   .pn.brief .flt            지난 방문 이후 칸을 이 아래에 넣음 (#22)
  *   .pn.bFx                   정정 칸 바닥에 "전체 기록 보기" (#22)
  *   #cardC .cmeta, #cardH     카드에 긴장도 순위 한 줄 (#21)
- *   #wCons .tg[aria-label="Daily edition"]   매일판 스위치 (#29)
+ *   #wCons .tg[data-off="Daily edition off."]   매일판 스위치 (#29)
  *   [data-invite] #invP #invN 초대 버튼·진행 막대 (#25)
  *   #share #shc #shUrl [data-p] [data-app]   공유 창의 실제 링크 (#28 share_landing)
  *   #wShelf [data-fb="src"]   Help verify 칸에 기여 배지 (#27)
@@ -244,7 +244,11 @@ function cardRank(d: V2Data, ctx: TeamCtx) {
 /* ── #29 매일판 스위치 ────────────────────────────────────── */
 
 function dailyEdition(lang: Lang): Refresh {
-  const sw = $<HTMLButtonElement>('#wCons .tg[aria-label="Daily edition"]');
+  // aria-label 로 찾으면 안 된다: 사전(l10n.js)이 aria-label 을 화면 언어로 바꿔 영어 밖 9개 언어에서 못 찾았다
+  // (12/17 운영: ko·ja 등에서 스위치가 서버에 안 붙어 눌러도 저장 안 됨). data-* 는 사전이 안 건드린다
+  const sw =
+    $<HTMLButtonElement>('#wCons .tg[data-off="Daily edition off."]') ??
+    $<HTMLButtonElement>('#wCons .tg[aria-label="Daily edition"]');
   if (!sw) return () => {};
   let live = false; // 서버에 매일판 API 가 있는지
   let state: api.DailyEdition | null = null;
