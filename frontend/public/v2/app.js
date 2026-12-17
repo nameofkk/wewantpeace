@@ -398,7 +398,11 @@ const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.mat
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
+/* a language's own fonts come in slices by character (Korean Pretendard, Noto Serif KR): the paper's words call for slices that were not needed before,
+   so they load only after the sheet is laid out and the lines move a little. Lay the pages out again whenever such a load ends while the paper is open,
+   or a page edge falls through the middle of a line (12-17, check/run.js linecut on the Korean and Japanese paper) */
+const npFontRefit=()=>{if(NP.fr||!document.fonts||!document.fonts.addEventListener)return;NP.fr=1;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(NP.ft);NP.ft=setTimeout(()=>{if(paperOn)npFit('keep')},80)})};
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});npFontRefit();paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);
@@ -2552,7 +2556,10 @@ const CON_P=new T.Vector3(0,-1.15,-1.2),CON_R=-1.0,CON_N=new T.Vector3(0,Math.si
    laid on the slab, so under the ceiling light the desk reads as one solid sloped instrument panel. Seen from the window it is not something you
    use, so the live panel (#wCons, which scrolls on a phone and showed its scroll bar there) appears only while you face it (owner 12-14) */
 const CFACE={m:null,a:1,upd(dt){const m=this.m;if(!m)return;const to=mode==='cabin'&&view==='console'?0:1;this.a+=(to-this.a)*Math.min(1,dt*9);if(Math.abs(to-this.a)<.01)this.a=to;m.material.opacity=this.a;m.visible=this.a>0}};
-new T.TextureLoader().load('/v2/tex/cons-face.webp',tx=>{tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
+/* other languages: the same picture taken on that language's console (cons-face-<lang>.webp, made by check/cons-face.js), so the
+   console under the glass does not read in English during the intro and from the window, then switch when you turn to it (12-17) */
+const CFL=(window.WWPL10N&&WWPL10N.lang)||'en',CFF=/^(ko|zh|es|ar|pt|fr|ja|ru|id)$/.test(CFL)?'/v2/tex/cons-face-'+CFL+'.webp':'/v2/tex/cons-face.webp';
+new T.TextureLoader().load(CFF,tx=>{tx.encoding=T.sRGBEncoding;tx.anisotropy=Math.min(8,rd.capabilities.getMaxAnisotropy());
  const m=new T.Mesh(new T.PlaneGeometry(2.4,1.38),new T.MeshStandardMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.3,roughness:.5,metalness:.28,transparent:true}));
  m.position.copy(CON_P).addScaledVector(CON_N,.004);m.rotation.x=CON_R;cabin.add(m);CFACE.m=m;$('#wCons').classList.add('baked')},undefined,()=>{});
 {const ledge=new T.Mesh(new T.BoxGeometry(.34,.05,DZ-.8),frameM);ledge.position.set(-CW+.17,-1.05,MZ);cabin.add(ledge)}

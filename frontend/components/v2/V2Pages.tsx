@@ -6,6 +6,7 @@
  * 화면은 디자인 시안 design/prototype/pages.html 을 그대로 옮긴 public/v2/pages.js·pages.css 가 그린다
  * (scripts/sync_v2.py → sync_v2_pages.py 가 만든다. 디자인 수정은 시안에서).
  * 여기서는 어느 페이지인지와 실제 글·연락처(lib/v2/pages-data.ts), 로그인 상태용 WWP_API 를 넘기고 시작만 한다.
+ * 사전·화면 스크립트·글씨체 묶음은 HTML 안의 첫 스크립트(lib/v2/boot.ts earlyScript)가 React 보다 먼저 받기 시작한다.
  * 첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜졌을 때만 쓰인다. 꺼지면 옛 페이지 그대로.
  */
 import { useEffect, useRef } from "react";
@@ -14,7 +15,8 @@ import { WWP_API } from "@/lib/v2/bridge";
 import { trackEvent } from "@/lib/analytics";
 import { API_BASE } from "@/lib/api";
 import { pageInput, type V2PageInput, type V2PageKey } from "@/lib/v2/pages-data";
-import { applyDocumentLang, screenLang } from "@/lib/languages";
+import { applyDocumentLang, screenLang, type AppLang } from "@/lib/languages";
+import { baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, pagesScripts, V2_REV } from "@/lib/v2/boot";
 import { useAppStore } from "@/lib/store";
 import type { IssueDetail } from "@/lib/v2/pages-feed";
 
@@ -26,12 +28,6 @@ declare global {
     __wwpPagesAt?: string;
   }
 }
-
-// 바뀌면 브라우저 캐시를 새로 받도록 (sync_v2.py 로 다시 만들 때 함께 올린다)
-const V = "2";
-
-// 화면 사전이 있는 언어 (영어는 원문이라 사전 없음). 캐빈(V2App)과 같은 /v2/i18n 사전을 쓴다
-const L10N_LANGS = ["ko", "zh", "ja", "es", "pt", "fr", "ru", "ar", "id"];
 
 // 옛 화면의 로딩 스플래시는 숨긴다 (시안 페이지는 바로 그려진다)
 const WAIT_CSS = "html:has(#wwpPages) #__splash,html:has(#wwpPages) #react-splash{display:none!important}";
@@ -60,17 +56,6 @@ const PAY: NonNullable<V2PageInput["pay"]> = {
   promo: (code) => import("@/lib/v2/store-buy").then((m) => m.redeemPromo(code)),
 };
 
-function loadScript(src: string): Promise<void> {
-  return new Promise((ok, bad) => {
-    const el = document.createElement("script");
-    el.src = src;
-    el.async = false;
-    el.onload = () => ok();
-    el.onerror = () => bad(new Error(`load ${src}`));
-    document.head.appendChild(el);
-  });
-}
-
 export function V2Pages({
   k,
   a,
@@ -93,7 +78,7 @@ export function V2Pages({
     window.__wwpPagesAt = location.pathname;
     // 언어는 캐빈(V2App)과 같은 규칙으로 정한다: 직접 고른 언어 > ?lang= > 기기·브라우저 언어 > 영어.
     // (루트 layout 의 첫 스크립트는 옛 화면용이라 data-lang 을 ko·en 둘로만 넣어, 그걸 읽으면 8개 언어가 영어로 남았음)
-    const lang = screenLang(useAppStore.getState().lang);
+    const lang = (window.__wwpLang as AppLang | undefined) || screenLang(useAppStore.getState().lang);
     applyDocumentLang(lang);
     // 이야기 제목·나라 이름 언어는 캐빈(V2App)과 같은 규칙
     const feed = feedFor(k, a, lang === "ko" ? "ko" : "en", seed);
@@ -108,29 +93,17 @@ export function V2Pages({
       pay: k === "upgrade" ? PAY : undefined,
     });
     window.WWP_API = WWP_API;
-    const fonts = () => {
-      for (const f of window.__WWP_PAGES_FONTS || []) {
-        if (document.querySelector(`link[href="${f}"]`)) continue;
-        const l = document.createElement("link");
-        l.rel = "stylesheet";
-        l.href = f;
-        document.head.appendChild(l);
-      }
-    };
     // 화면 글자: 시안은 영어로만 쓴다. 다른 언어는 사전 엔진 + 그 언어 사전을 pages.js 보다 먼저 읽어 두면
     // pages.js 가 그리는 글자를 바로 바꾼다. 사전에 없는 문장(약관 영어 본문, 기사 제목 같은 데이터)은 그대로.
-    // 사전을 못 읽으면 영어로 보인다 (대체 언어 = 영어)
-    const dicted = L10N_LANGS.includes(lang);
-    if (dicted) window.WWP_LANG = lang;
-    const dict = dicted
-      ? loadScript(`/v2/i18n/l10n.js?v=${V}`)
-          .then(() => loadScript(`/v2/i18n/${lang}.js?v=${V}`))
-          .catch((e) => console.warn("[v2 pages] 사전 없음, 영어로 보입니다", e))
-      : Promise.resolve();
-    dict
-      .then(() => loadScript(`/v2/pages.js?v=${V}`))
+    // 사전을 못 읽으면 영어로 보인다 (대체 언어 = 영어). 세 파일은 한꺼번에 받고 순서대로 실행한다
+    if (lang !== "en") window.WWP_LANG = lang;
+    ensureTypeSheets(lang, "pages");
+    const scripts = pagesScripts(lang).map((src) =>
+      src.includes("/i18n/") ? loadScript(src).catch((e) => console.warn("[v2 pages] 사전 없음, 영어로 보입니다", e)) : loadScript(src),
+    );
+    // 글꼴은 최대 1.2초까지 기다렸다가 그린다 (다 그린 뒤 글꼴이 바뀌며 글자가 깜빡이지 않게)
+    Promise.all([...scripts, fontsReady(lang, "pages", 1200)])
       .then(() => {
-        fonts();
         if (root.current && window.__wwpPages) window.__wwpPages(root.current);
       })
       .catch((e) => console.error("[v2 pages]", e));
@@ -147,11 +120,17 @@ export function V2Pages({
     [],
   );
 
+  // 첫 스크립트 → 옛 로딩 화면 숨김 → (pages.css 를 받을 때까지 그리기 멈춤) → 화면. 숨김 스타일이 먼저 와야 옛 화면이 안 보인다
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-css-tags */}
-      <link rel="stylesheet" href={`/v2/pages.css?v=${V}`} />
+      <script dangerouslySetInnerHTML={{ __html: earlyScript("pages") }} suppressHydrationWarning />
       <style>{WAIT_CSS}</style>
+      {/* eslint-disable-next-line @next/next/no-css-tags */}
+      <link rel="stylesheet" href={`/v2/pages.css?v=${V2_REV}`} />
+      {baseFonts("pages").map((f) => (
+        // eslint-disable-next-line @next/next/no-page-custom-font
+        <link key={f} rel="stylesheet" href={f} />
+      ))}
       <div ref={root} id="wwpPages" />
     </>
   );
