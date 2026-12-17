@@ -465,7 +465,8 @@ def collect_gdelt(self):
 def collect_gdelt_events(self):
     """GDELT 이벤트 15분 파일 → 교전 이벤트 표 (worker/collector/gdelt_events_collector.py).
 
-    여러 매체가 같은 곳을 보도하고, 그 나라에 우리 분쟁 이슈가 있을 때만 '추정' 점으로 넣는다.
+    무력 분쟁 나라에서 여러 매체가 같은 곳을 보도하고, 그중 2곳 이상이 전쟁 기사일 때만 '추정' 점으로 넣는다
+    (worker/collector/conflict_event_rules.py).
     """
     _record_heartbeat("collect_gdelt_events")
 
@@ -480,10 +481,10 @@ def collect_gdelt_events(self):
                 await db.rollback()
                 raise
         logger.info(
-            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 오류 %s",
-            r.files, r.rows, r.candidates, r.saved, r.updated, r.errors[:3],
+            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 예전 규칙 지움 %d, 오류 %s",
+            r.files, r.rows, r.candidates, r.saved, r.updated, r.removed, r.errors[:3],
         )
-        return {"files": r.files, "saved": r.saved, "updated": r.updated}
+        return {"files": r.files, "saved": r.saved, "updated": r.updated, "removed": r.removed}
 
     try:
         return run_async(_run())
@@ -794,9 +795,12 @@ def collect_market_data(self):
 def pregenerate_impact_briefs(self):
     """Impact Brief 사전 생성 — 상위 이슈 × 주요 홈 국가 조합을 미리 캐싱.
 
-    Batch API 대신 일반 API를 사용하되, 스케줄러로 오프피크 시간에 실행하여
-    사용자 요청 시 캐시 히트율을 극대화합니다.
     캐시 TTL 12시간 → 12시간마다 실행.
+
+    AI 는 부르지 않고 규칙 기반 문장만 만든다 (use_ai=False). 2026-12-17 운영에서 한 번에 300번을
+    공용 AI 로 몰아 부르자 Groq 429 194번, Gemini 429 144번(뉴스 묶음 분류 몫 하루 500회를 깎음),
+    Claude 57번(유료, 답이 잘려 전부 버림)이 나고 300건 중 297건이 결국 규칙 문장이었다.
+    배포 전에도 이 작업은 AI 키가 없어 규칙 문장만 만들었다. AI 로 미리 만들려면 유료 호출 예산부터 정할 것.
     """
     _record_heartbeat("pregenerate_impact_briefs")
 
@@ -845,7 +849,7 @@ def pregenerate_impact_briefs(self):
                         continue
 
                     try:
-                        brief = await _generate_impact_brief(cluster, home, "ko", db)
+                        brief = await _generate_impact_brief(cluster, home, "ko", db, use_ai=False)
                         response_data = {
                             "cluster_id": str(cluster.id),
                             "title": cluster.title or "",
@@ -866,8 +870,7 @@ def pregenerate_impact_briefs(self):
                             cluster.id, home, e,
                         )
 
-                    # Rate limiting: OpenAI API 보호
-                    await asyncio.sleep(0.3)
+                    await asyncio.sleep(0.05)  # DB 를 잠깐씩 쉬게 한다 (AI 는 안 부름)
 
         logger.info(
             "pregenerate_impact_briefs 완료: generated=%d skipped=%d",
@@ -2498,19 +2501,19 @@ def reconcile_delivery_logs(self):
                     )
                 )
                 for log in suppressed_logs.scalars().all():
-                    if log.spike_event_id is None:
-                        continue
+                    # build_missed_alert_summary 와 같은 기준(묶음 id)으로 중복을 보고 같은 값을 넣는다.
+                    # 예전엔 여기만 spike_event_id 를 넣어서, 0079 로 외래 키가 issue_clusters 로 바뀐 뒤엔 어긋난다.
                     existing = await db.execute(
                         select(UserMissedAlertSummary).where(
                             UserMissedAlertSummary.user_id == log.user_id,
-                            UserMissedAlertSummary.alert_cluster_id == log.spike_event_id,
+                            UserMissedAlertSummary.alert_cluster_id == log.cluster_id,
                         ).limit(1)
                     )
                     if existing.scalar_one_or_none() is None:
                         summary = UserMissedAlertSummary(
                             user_id=log.user_id,
                             cluster_id=log.cluster_id,
-                            alert_cluster_id=log.spike_event_id,
+                            alert_cluster_id=log.cluster_id,
                             reason=log.suppression_reason,
                         )
                         db.add(summary)

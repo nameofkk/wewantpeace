@@ -7,18 +7,21 @@ from sqlalchemy import select
 
 from backend.app.models.conflict_event import ConflictEvent
 from backend.app.models.issue_cluster import IssueCluster
+from worker.collector import conflict_event_rules as rules
 from worker.collector import gdelt_events_collector as G
 from worker.collector.ucdp_collector import _conflict_event, _geo_precision, _save_conflict_events
 
 
-def _row(code="193", root="19", geo_type="4", geo_cc="IS", lat="31.77", lon="35.23", feat="-781", url="https://a.example/1",
-         name="Jerusalem, Israel (general), Israel", added="20261212144500", sqldate="20261212"):
+def _row(code="193", root="19", geo_type="4", geo_cc="IS", lat="31.77", lon="35.23", feat="-781",
+         url="https://a.example/israeli-strike-1", name="Jerusalem, Israel (general), Israel",
+         added="20261212144500", sqldate="20261212", a1type="", a2type=""):
     r = [""] * G.N_COLS
     r[G.C_ID], r[G.C_SQLDATE], r[G.C_A1NAME], r[G.C_A2NAME] = "1", sqldate, "ISRAEL", "HAMAS"
     r[G.C_CODE], r[G.C_ROOT] = code, root
     r[G.C_GEO_TYPE], r[G.C_GEO_NAME], r[G.C_GEO_CC] = geo_type, name, geo_cc
     r[G.C_GEO_LAT], r[G.C_GEO_LON], r[G.C_GEO_FEAT] = lat, lon, feat
     r[G.C_DATEADDED], r[G.C_URL] = added, url
+    r[12], r[22] = a1type, a2type  # Actor1Type1Code, Actor2Type1Code
     return r
 
 
@@ -31,6 +34,20 @@ def _cluster(cc, topic="conflict", hours_ago=2):
         first_event_at=last - timedelta(hours=1), last_event_at=last, window_start=last - timedelta(hours=1),
         window_end=last + timedelta(hours=1), is_active=True,
     )
+
+
+def _ucdp(cc, i, days_ago=10):
+    return ConflictEvent(source="ucdp", external_id=f"u-{cc}-{i}", event_type="battle",
+                         occurred_at=datetime.now(timezone.utc) - timedelta(days=days_ago),
+                         country_code=cc, lat=0.0, lon=0.0, is_estimated=False)
+
+
+def _old_gdelt(ext, cc, url, raw=None):
+    """규칙을 바꾸기 전에 들어간 행처럼 raw 에 rule 이 없다."""
+    return ConflictEvent(source="gdelt", external_id=ext, event_type="battle",
+                         occurred_at=datetime.now(timezone.utc) - timedelta(days=1),
+                         country_code=cc, lat=1.0, lon=1.0, is_estimated=True, source_count=3, url=url,
+                         raw=raw if raw is not None else {"sqldate": "20261217"})
 
 
 def test_event_types_and_filters():
@@ -53,7 +70,7 @@ def test_event_types_and_filters():
     assert c.country_code == "IL"  # FIPS IS = 이스라엘 (아이슬란드 아님)
     assert c.geo_precision == 1 and c.outlet == "a.example"
     assert c.occurred_at == datetime(2026, 12, 12, 14, 45, tzinfo=timezone.utc)
-
+    assert c.evidence  # 주소에 strike
 
 
 def test_country_fixes_gaza_and_old_fips():
@@ -69,36 +86,138 @@ def test_country_fixes_gaza_and_old_fips():
     ])
     assert [c.country_code for c in out] == ["PS", "PS", "EG", "RS", "ME", "BW", "IL"]
 
+
 async def test_ingest_needs_three_outlets_and_conflict_country(db, redis_mock):
-    db.add(_cluster("IL"))
-    await db.flush()
     col = G.GDELTEventsCollector()
-    # 파일 1: 같은 장소를 두 매체 → 아직 안 넣음. 캐나다(분쟁 이슈 없음)는 매체가 많아도 제외
-    rows1 = [_row(url="https://a.example/1"), _row(url="https://b.example/2"),
-             _row(geo_cc="CA", feat="-1", name="Toronto", url="https://c.example/x"),
-             _row(geo_cc="CA", feat="-1", name="Toronto", url="https://d.example/x"),
-             _row(geo_cc="CA", feat="-1", name="Toronto", url="https://e.example/x")]
+    # 파일 1: 같은 장소를 두 매체 → 아직 안 넣음. 캐나다(무력 분쟁 나라 아님)는 전쟁 낱말 기사가 많아도 제외
+    toronto = dict(geo_cc="CA", feat="-1", name="Toronto, Ontario, Canada")
+    rows1 = [_row(url="https://a.example/israeli-strike-1"), _row(url="https://b.example/idf-troops-2"),
+             _row(url="https://c.example/drone-attack", **toronto),
+             _row(url="https://d.example/missile-attack", **toronto),
+             _row(url="https://e.example/war-news", **toronto)]
     r1 = await col.ingest(db, redis_mock, rows1)
     assert r1.saved == 0 and r1.candidates == 2
-    # 파일 2 (15분 뒤): 세 번째 매체 → 저장, '추정'
-    r2 = await col.ingest(db, redis_mock, [_row(url="https://c.example/3", added="20261212150000")])
+    # 파일 2 (15분 뒤): 세 번째 매체 → 저장, '추정'. 세 번째는 전쟁 기사가 아니어도 된다 (전쟁 기사 2곳이면 충분)
+    r2 = await col.ingest(db, redis_mock, [_row(url="https://c.example/news/3", added="20261212150000")])
     assert r2.saved == 1
-    ev = (await db.execute(select(ConflictEvent))).scalars().one()
-    assert ev.source == "gdelt" and ev.is_estimated and ev.source_count == 3 and ev.country_code == "IL"
+    q = select(ConflictEvent).where(ConflictEvent.source == "gdelt", ConflictEvent.country_code == "IL")
+    ev = (await db.execute(q)).scalars().one()
+    assert ev.is_estimated and ev.source_count == 3
     assert ev.event_type == "battle" and abs(ev.confidence - 0.6) < 1e-9
+    assert ev.raw["rule"] == G.RULE_VERSION and ev.raw["evidence_outlets"] == 2
     # 파일 3: 네 번째 매체 → 같은 점의 매체 수만 늘어난다
-    r3 = await col.ingest(db, redis_mock, [_row(url="https://www.d.example/4")])
+    r3 = await col.ingest(db, redis_mock, [_row(url="https://www.d.example/israel-gaza-war-4")])
     assert r3.saved == 0 and r3.updated == 1
-    ev = (await db.execute(select(ConflictEvent))).scalars().one()
-    assert ev.source_count == 4
+    ev = (await db.execute(q)).scalars().one()
+    assert ev.source_count == 4 and ev.raw["evidence_outlets"] == 3
 
 
-async def test_old_or_non_conflict_clusters_do_not_open_a_country(db, redis_mock):
-    db.add_all([_cluster("IL", hours_ago=100), _cluster("IL", topic="diplomacy")])
+async def test_conflict_issue_clusters_no_longer_open_a_country(db, redis_mock):
+    """예전엔 그 나라에 분쟁 이슈가 하나라도 있으면 문이 열렸다. 영국 '생선튀김 가게 다툼' 이 conflict 로 묶이면 술집 총격까지 들어왔다."""
+    db.add(_cluster("GB"))
     await db.flush()
-    rows = [_row(url=f"https://o{i}.example/") for i in range(5)]
+    london = dict(geo_cc="UK", feat="-2601889", name="London, London, City of, United Kingdom", lat="51.5", lon="-0.12")
+    rows = [_row(url=f"https://o{i}.example/london-pub-shooting-war-veteran", **london) for i in range(5)]
     r = await G.GDELTEventsCollector().ingest(db, redis_mock, rows)
     assert r.candidates == 0 and r.saved == 0
+
+
+async def test_crime_stories_in_conflict_country_are_not_war(db, redis_mock):
+    """인도는 카슈미르·마니푸르 때문에 분쟁 나라지만, 델리 법원·화재·조직 범죄 기사는 증거가 아니다."""
+    delhi = dict(geo_cc="IN", feat="-2106102", name="New Delhi, Delhi, India", lat="28.6", lon="77.2", a1type="UAF")
+    urls = ["https://a.example/delhi-court-sentenced-gang-member", "https://b.example/man-jailed-for-murder",
+            "https://c.example/nightclub-shooting-delhi", "https://d.example/fire-kills-five-in-delhi"]
+    r = await G.GDELTEventsCollector().ingest(db, redis_mock, [_row(url=u, **delhi) for u in urls])
+    assert r.candidates == 4 and r.saved == 0
+
+
+async def test_armed_actor_counts_as_evidence_without_title_words(db, redis_mock):
+    """주소가 숫자뿐인 매체도 GDELT 가 군(MIL)·반군(REB)으로 붙였으면 전쟁 기사로 센다. 정체불명 무장(UAF)은 안 센다."""
+    kharkiv = dict(geo_cc="UP", feat="-33", name="Kharkiv, Kharkiv, Ukraine", lat="49.99", lon="36.23")
+    izium = dict(geo_cc="UP", feat="-34", name="Izium, Kharkiv, Ukraine", lat="49.2", lon="37.3")
+    rows = [
+        _row(url="https://a.example/article/123", a1type="MIL", **kharkiv),
+        _row(url="https://b.example/123", a2type="REB", **kharkiv),
+        _row(url="https://c.example/99", a1type="UAF", **kharkiv),
+        _row(url="https://a.example/article/124", a1type="MIL", **izium),  # 전쟁 기사 1곳뿐 → 안 넣음
+        _row(url="https://b.example/124", a1type="UAF", **izium),
+        _row(url="https://c.example/100", **izium),
+    ]
+    r = await G.GDELTEventsCollector().ingest(db, redis_mock, rows)
+    assert r.saved == 1
+    q = select(ConflictEvent).where(ConflictEvent.source == "gdelt", ConflictEvent.country_code == "UA")
+    ev = (await db.execute(q)).scalars().one()
+    assert ev.external_id == G.external_id_of("20261212:-33:battle") and ev.raw["evidence_outlets"] == 2
+
+
+async def test_ucdp_countries_and_env_override_open_the_gate(db, monkeypatch):
+    db.add_all([_ucdp("KE", i) for i in range(3)] + [_ucdp("TZ", 0)] + [_ucdp("ZW", i, days_ago=400) for i in range(3)])
+    await db.flush()
+    col = G.GDELTEventsCollector()
+    allowed = await col._conflict_countries(db)
+    assert {"UA", "PS", "IL", "IN", "KE"} <= allowed          # 검토한 목록 + UCDP 최근 1년 3건 이상
+    assert not {"TZ", "ZW", "GB", "CA", "AU", "FR"} & allowed  # 1건뿐 / 1년보다 오래됨 / 분쟁 나라 아님
+    monkeypatch.setenv("GDELT_CONFLICT_COUNTRIES", "ua, ve")
+    allowed = await col._conflict_countries(db)
+    assert {"UA", "VE", "KE"} <= allowed and "IL" not in allowed  # 환경 변수는 목록 전체를 대신한다 (UCDP 는 그대로 더함)
+
+
+def test_url_and_actor_signals():
+    assert rules.url_signal("https://x.example/world/2026/12/17/israeli-airstrike-kills-5") == (True, False)
+    assert rules.url_signal("https://x.example/news/pub-shooting-london-man-arrested") == (False, True)
+    assert rules.url_signal("https://x.example/a?id=missile") == (False, False)       # 주소 경로만 본다
+    assert rules.url_signal("https://x.example/ai-battlefield-startup") == (False, False)  # 사업 기사 비유
+    both = "https://x.example/army-officer-jailed-for-spying"
+    assert rules.url_signal(both) == (True, True)
+    row = [""] * G.N_COLS
+    assert rules.row_is_evidence(row, both)                     # 전쟁 낱말이 있으면 범죄 낱말이 있어도 증거
+    assert not rules.row_is_evidence(row, "https://x.example/123")
+    row[12] = "MIL"
+    assert rules.armed_actor(row) and rules.row_is_evidence(row, "https://x.example/123")
+    assert not rules.row_is_evidence(row, "https://x.example/court-verdict")  # 범죄 기사면 행위자가 군이어도 아님
+    row[12], row[22] = "", "UAF"
+    assert not rules.armed_actor(row)
+    assert not rules.armed_actor(["MIL"])
+
+
+async def test_recheck_removes_old_rows_that_fail_new_rules(db):
+    db.add_all([
+        _old_gdelt("old-gb", "GB", "https://x.example/london-pub-shooting"),          # 분쟁 나라 아님 → 지움
+        _old_gdelt("old-in-court", "IN", "https://x.example/delhi-court-sentenced"),  # 범죄 기사 → 지움
+        _old_gdelt("old-in-plain", "IN", "https://x.example/news/12345"),             # 일부 분쟁 나라 + 낱말 없음 → 지움
+        _old_gdelt("old-ps", "PS", "https://x.example/news/1"),                       # 전역 분쟁 나라 → 남김
+        _old_gdelt("old-sa", "SA", "https://x.example/houthi-missile-jizan"),         # 전쟁 낱말 → 남김
+        _old_gdelt("new-in", "IN", "https://x.example/court", raw={"rule": G.RULE_VERSION}),  # 새 규칙 행 → 안 봄
+    ])
+    await db.flush()
+    col = G.GDELTEventsCollector()
+    checked, removed = await col.recheck_old_rows(db, await col._conflict_countries(db))
+    assert removed == 3 and checked >= 5
+    left = {e.external_id: e for e in (await db.execute(select(ConflictEvent).where(ConflictEvent.source == "gdelt"))).scalars()}
+    assert {"old-ps", "old-sa", "new-in"} <= set(left)
+    assert not {"old-gb", "old-in-court", "old-in-plain"} & set(left)
+    assert left["old-ps"].raw["rule"] == f"{G.RULE_VERSION}-recheck" and left["old-ps"].raw["sqldate"] == "20261217"
+    assert left["new-in"].raw == {"rule": G.RULE_VERSION}
+    assert await col.recheck_old_rows(db, await col._conflict_countries(db)) == (0, 0)
+
+
+async def test_collect_rechecks_until_clean_then_stops(db, redis_mock, monkeypatch):
+    col = G.GDELTEventsCollector()
+
+    async def no_files(_redis):
+        return []
+    monkeypatch.setattr(col, "_export_urls", no_files)
+    db.add(_old_gdelt("old-gb-2", "GB", "https://x.example/pub-shooting"))
+    await db.flush()
+    r = await col.collect(db, redis_mock)
+    assert r.removed == 1 and not r.errors
+    assert not await redis_mock.get(G._RECHECK_DONE_KEY)  # 지운 회차엔 아직 표시 안 함 (롤백될 수 있어서)
+    r = await col.collect(db, redis_mock)
+    assert r.removed == 0 and await redis_mock.get(G._RECHECK_DONE_KEY) == "1"
+    db.add(_old_gdelt("old-gb-3", "GB", "https://x.example/pub-shooting-2"))
+    await db.flush()
+    r = await col.collect(db, redis_mock)
+    assert r.removed == 0  # 표시가 있으면 더 훑지 않는다
 
 
 def test_ucdp_precision_and_event_mapping():
@@ -115,7 +234,7 @@ async def test_ucdp_save_skips_existing(db):
     mk = lambda i: _conflict_event({"type_of_violence": 1, "where_prec": 3}, i, when, "UA", 48.0, 37.8, "Russia", "Ukraine", "Donetsk", 2)
     assert await _save_conflict_events(db, [mk(1), mk(2)]) == 2
     assert await _save_conflict_events(db, [mk(2), mk(3)]) == 1
-    n = len((await db.execute(select(ConflictEvent))).scalars().all())
+    n = len((await db.execute(select(ConflictEvent).where(ConflictEvent.source == "ucdp", ConflictEvent.country_code == "UA"))).scalars().all())
     assert n == 3
 
 

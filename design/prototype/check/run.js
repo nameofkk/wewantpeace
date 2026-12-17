@@ -2,6 +2,7 @@
 // 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
 //   예) node design/prototype/check/run.js before
 //       node design/prototype/check/run.js after t1024,l1280 console,board
+//       L10N=ko node design/prototype/check/run.js ko  → 그 언어 사전(i18n)과 글씨체 묶음(type)으로 열어 검사 (en ko zh es ar pt fr ja ru id)
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
 // 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
@@ -10,6 +11,7 @@
 // 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
 // 인트로(intro)는 가가린 인용문과 출처가 다 나온 순간을 보고, 줄 끝에 짧은 낱말(I, a, the …)이 혼자 남거나 줄 첫머리에 is. it! 같은 꼬리가 오거나 마지막 줄에 낱말 하나만 남으면 badbreak 로 잡습니다.
 // 캐빈 태블릿(story, place)은 이야기 파일의 요약·출처·헤드라인·정정 탭, 나라 파일의 요약·이야기·정정 탭을 봅니다.
+// story 는 지구본에 없는 이야기(#issue-, 서버에서 받아 온 것)·공지(#notice-)·받지 못한 모습도 봅니다 (xstory-*, notice, xfail).
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -41,6 +43,8 @@ fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.joi
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
+for (const d of ['i18n', 'type']) if (fs.existsSync(path.join(ROOT_DIR, 'design/prototype', d))) fs.cpSync(path.join(ROOT_DIR, 'design/prototype', d), path.join(site, d), { recursive: true });
+const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
 (async () => {
   // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
@@ -58,7 +62,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    await p.goto('file://' + site + '/index.html' + Q + '#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of iv) {
@@ -99,13 +103,17 @@ fs.mkdirSync(OUT, { recursive: true });
           const out = [], lines = [];
           for (const w of document.querySelectorAll('#inQ .w')) { const t = w.getClientRects()[0].top, L = lines.find(l => Math.abs(l.t - t) < 4); L ? L.w.push(w.textContent) : lines.push({ t, w: [w.textContent] }) }
           lines.sort((a, b) => a.t - b.t);
-          const bare = x => x.replace(/[\u201C\u201D.,!?;:]/g, '').replace(/\u00A0/g, ' ');
+          const bare = x => x.replace(/[\u201C\u201D\u00AB\u00BB\u300C\u300D.,!?;:\u3001\u3002\uFF01\uFF0C]/g, '').replace(/\u00A0/g, ' ');
+          // 다른 언어는 사전의 인용문 한 문장을 문장마다 줄로 나눠 흐르게 둔다(시안 inStart). 짧은 낱말 규칙은 영어 기준이라 영어에만,
+          // 중국어·일본어는 낱말(Intl.Segmenter)이 한두 글자라 마지막 줄이 4글자 미만인지만 본다
+          const en = !document.documentElement.lang || /^en/.test(document.documentElement.lang), cjk = /^(zh|ja)/.test(document.documentElement.lang);
           lines.forEach((l, k) => {
             const last = bare(l.w[l.w.length - 1]), first = l.w[0];
-            if (k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
-            if (k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
+            if (en && k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
+            if (en && k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
           });
-          if (lines.length > 1 && lines[lines.length - 1].w.length < 2) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'one word: ' + lines[lines.length - 1].w[0] });
+          const lastL = lines[lines.length - 1];
+          if (lines.length > 1 && (cjk ? bare(lastL.w.join('')).length < 4 : lastL.w.length < 2)) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'too short: ' + lastL.w.join(cjk ? '' : ' ') });
           const ir = document.querySelector('#intro .iq').getBoundingClientRect();
           if (ir.top < 0 || ir.bottom > innerHeight) out.push({ kind: 'offscreen', el: '#intro .iq', text: Math.round(ir.top) + '..' + Math.round(ir.bottom) + ' of ' + innerHeight });
           return out });
@@ -194,6 +202,8 @@ fs.mkdirSync(OUT, { recursive: true });
         continue;
       }
       await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
+      // 언어 글꼴 조각(한국어 Pretendard 등)을 이 화면에서 처음 쓰는 글자 때문에 새로 받는 중이면, 다 받고 신문이 장을 다시 나눈 뒤에 잽니다
+      await p.evaluate(() => document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 20000))]) : 1); await p.waitForTimeout(400);
       // the payment stamp lands after the tablet is up; on the slow software renderer finish it before measuring
       if (v === 'paid') await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
@@ -337,12 +347,36 @@ fs.mkdirSync(OUT, { recursive: true });
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-${t}.png`) });
         }
       }
+      // 지구본에 없는 이야기·고정 공지를 캐빈 태블릿에 연 모습 (2026-12-17 신혁님: "새로운 창으로 들어가는거 웬만한거 없게"):
+      // 서버에서 받아 온 이야기(#issue-<id>, 요약·출처·헤드라인·정정 탭), 공지(#notice-<id>), 받지 못했을 때(다시 시도). 받기는 가짜 WWP_API 로
+      if (v === 'story') {
+        await p.evaluate(() => {
+          const s = JSON.parse(JSON.stringify(window.WWP.stories[0])); s.id = 'x-check-0001'; // story-0 과 같은 내용: 받아 온 이야기도 같은 모양으로 그려지는지
+          window.WWP_API = Object.assign({}, window.WWP_API || {}, {
+            story: id => Promise.resolve(id === 'x-check-0001' ? s : null),
+            notice: id => Promise.resolve(id === 'n-check-0001' ? { h: 'Scheduled maintenance on 19 December', b: 'The service will be read-only for about 20 minutes from 02:00 UTC.\n\nAlerts sent during that time arrive once it ends, in the order they happened.', t: '2026-12-17T09:00:00Z' } : null),
+          });
+          location.hash = 'issue-x-check-0001';
+        });
+        await p.waitForTimeout(1500);
+        for (const t of ['sum', 'src', 'hl', 'fix']) {
+          if (t !== 'sum') { await p.evaluate(t => { const b = document.querySelector('#ik-' + t); if (b) b.click() }, t); await p.waitForTimeout(600) }
+          rep[sz + ' xstory-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-xstory-${t}.png`) });
+        }
+        for (const [nm, h] of [['notice', 'notice-n-check-0001'], ['xfail', 'issue-x-check-gone']]) {
+          await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(1500);
+          rep[sz + ' ' + nm] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${nm}.png`) });
+        }
+        await p.evaluate(() => { delete window.WWP_API.story; delete window.WWP_API.notice; location.hash = 'window' }); await p.waitForTimeout(800);
+      }
     }
     }
     // 남는 페이지: 화면마다, 장이 여러 장이면 장마다
     if (views.includes('pages')) {
       if (!iv.length) await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-      await p.goto('file://' + site + '/pages.html#' + PAGES[0]); await p.waitForTimeout(1500);
+      await p.goto('file://' + site + '/pages.html' + Q + '#' + PAGES[0]); await p.waitForTimeout(1500);
       // 넘김 애니메이션 겹·손, 시안 검토용 상태 버튼(배포 안 함)은 빼고 봅니다
       await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
       for (const r of PAGES) {

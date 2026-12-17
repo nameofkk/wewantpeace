@@ -121,6 +121,8 @@ body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!importan
 #intro .ln{display:block}
 #intro .ln:first-child{text-indent:-.4em}
 #intro .w{white-space:nowrap}
+/* the Arabic dictionary isolates every span (unicode-bidi:plaintext); here the line takes its direction from the quote and the words stay in it */
+html:lang(ar) #intro .ln{unicode-bidi:plaintext}html:lang(ar) #intro .w,html:lang(ar) #intro .c{unicode-bidi:normal}
 #intro .c{opacity:0;filter:blur(6px);animation:inC .55s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
 @keyframes inC{to{opacity:1;filter:blur(0)}}
 @media (prefers-reduced-motion:reduce){#intro .c{opacity:1;filter:none}}
@@ -601,7 +603,7 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(26,29,34,.66);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
 .lnt .aico{grid-row:span 2;width:3em;height:3em;border-radius:.75em}
 .lnt .t{display:flex;justify-content:space-between;gap:.6em;font-weight:600}
-.lnt .t span{font-weight:400;color:rgba(233,238,245,.65)}
+.lnt .t span{font-weight:400;color:rgba(233,238,245,.65);white-space:nowrap}
 .lnt p{margin:0;color:rgba(233,238,245,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .lkb{position:absolute;bottom:2.3em;width:3.8em;height:3.8em;border-radius:50%;background:rgba(233,238,245,.16)}
 .lkb.l{left:3em}.lkb.r{right:3em}
@@ -3489,8 +3491,8 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
 #hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
  color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
 #hudT .tier{position:relative}
-#layD::before{content:"Map layers"}
-#warP::before{content:"Conflict replay"}
+#layD::before{content:attr(data-cap)}
+#warP::before{content:attr(data-cap)}
 @media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
 /* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
 #layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}

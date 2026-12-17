@@ -285,6 +285,7 @@ WWPL10N.add("ru", {
   "Check in": "Отметиться",
   "Check the details and try again.": "Проверьте данные и попробуйте снова.",
   "Check the link. It should start with https://": "Проверьте ссылку. Она должна начинаться с https://",
+  "Check your connection, then try again.": "Проверьте подключение и попробуйте снова.",
   "Check your email": "Проверьте почту",
   "Check your inbox": "Проверьте почту",
   "check-in contacts": "контактов «я в порядке»",
@@ -329,6 +330,7 @@ WWPL10N.add("ru", {
   "CONFLICT": "КОНФЛИКТ",
   "Conflict layer": "Слой конфликтов",
   "Conflict record": "Данные о конфликте",
+  "Conflict replay": "Повтор конфликтов",
   "Consent records": "Записи о согласиях",
   "Console": "Пульт",
   "Construction": "Строительство",
@@ -356,6 +358,8 @@ WWPL10N.add("ru", {
   "correction": "исправление",
   "Corrections": "Исправления",
   "corrections": "исправл.",
+  "Could not load this notice": "Не удалось загрузить это уведомление",
+  "Could not load this story": "Не удалось загрузить это событие",
   "Could not save that change.": "Не удалось сохранить изменение.",
   "Couldn't load the latest version. Showing what we had at": "Не удалось загрузить последнюю версию. Показываем данные на",
   "Couldn't load the weekly report": "Не удалось загрузить еженедельный отчёт",
@@ -809,6 +813,8 @@ WWPL10N.add("ru", {
   "Live status": "Состояние в реальном времени",
   "Loading satellite imagery": "Загружаем спутниковые снимки",
   "Loading the brief": "Загружаем сводку",
+  "Loading this notice": "Загружаем это уведомление",
+  "Loading this story": "Загружаем это событие",
   "Loading. The page keeps what it already has while it refreshes.": "Загрузка. Пока страница обновляется, загруженное остаётся на месте.",
   "Local authorities": "Местные власти",
   "Location": "Место",
@@ -996,6 +1002,7 @@ WWPL10N.add("ru", {
   "Nothing is waiting.": "Ожидающих нет.",
   "Nothing there? Look in spam, or": "Ничего нет? Проверьте спам или",
   "Notice": "Уведомление",
+  "NOTICE": "ОБЪЯВЛЕНИЕ",
   "Notifications": "Уведомления",
   "Nov": "нояб.",
   "NOV": "НОЯ",
@@ -1048,7 +1055,6 @@ WWPL10N.add("ru", {
   "Open the binder": "Открыть папку",
   "Open the card": "Открыть карточку",
   "Open the console": "Открыть пульт",
-  "Open the file": "Открыть досье",
   "Open the first report": "Открыть первое сообщение",
   "Open the list view": "Открыть список",
   "Open the page": "Открыть страницу",
@@ -1145,6 +1151,7 @@ WWPL10N.add("ru", {
   "Position given by EASA": "Место указано EASA",
   "Post": "Опубликовать",
   "Post on X": "Опубликовать в X",
+  "Posted": "Опубликовано",
   "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "Нажимайте 1–5 или эти клавиши, чтобы перемещаться. «Список» открывает сегодняшнюю сводку как газету, которую можно читать без глобуса.",
   "Press and hold: the place, the headline, each outlet and when it reported.": "Долгое нажатие: место, заголовок, каждое СМИ и время сообщения.",
   "Preview": "Просмотр",
@@ -1691,6 +1698,7 @@ WWPL10N.add("ru", {
   "Verified changes today.": "Проверенные изменения за сегодня.",
   "Verified means three independent outlets": "«Проверено» значит, что сообщили три независимых СМИ",
   "View": "Смотреть",
+  "View details": "Подробнее",
   "VIIRS": "VIIRS",
   "Volcano": "Вулкан",
   "Waiting for a third": "Ждём третье",
@@ -3474,5 +3482,5 @@ WWPL10N.add("ru", {
    "|, $1 $t2 $3 г."
   ]
  ],
- "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ru) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ru) body #layCredL a~a, html:lang(ru) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ru) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ru) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}\n/* 다이내믹 아일랜드 목업: \"17 СМИ проверили\" 가 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(ru) body .dix{gap:.4em}\n/* 잠금 화면 알림 목업: \"Iran: подтвердили 13 СМИ\" 같은 제목이 두 줄로 가지 않게 알림 폭만 조금 넓힘 */\nhtml:lang(ru) body .dnt{width:18.6em}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ru) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 게시판 새 소식의 \"ПРОВЕРЕНО\" 도장이 카드 밖으로 3px 나가므로 자간만 줄임 */\nhtml:lang(ru) body .it .vstp{letter-spacing:.08em}\n/* 태블릿 세로 신문: 번역이 길어 마지막 장에 \"이 신문에 대해\" 상자만 남는 것을 막으려고 정정 글·순위 표만 조금 줄임 */\n@media(min-width:700px) and (max-width:899.98px){html:lang(ru) body .nfx{font-size:13px;line-height:1.36}html:lang(ru) body .ntab td{padding:3px 4px}html:lang(ru) body .ntab{font-size:13px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ru) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ru) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(ru) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(ru) #lf .lvf text:nth-of-type(3){font-size:8px;letter-spacing:0.8px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ru) body .pn.pgc>.ph b::after{content:\", продолжение\"}"
+ "css": "/* 러시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(ru) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ru) body .lnt .t span, html:lang(ru) body .ck a{white-space:nowrap}html:lang(ru) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ru) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ru) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ru) body #layCredL a~a, html:lang(ru) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ru) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ru) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 심각도 설명표의 이름 칸: \"Критический\" 가 옆 설명과 겹치지 않게 조금 넓힘 */\nhtml:lang(ru) body .mth .sevk .skr{grid-template-columns:34px 6.6em minmax(0,1fr)}\n/* 다이내믹 아일랜드 목업: \"17 СМИ проверили\" 가 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(ru) body .dix{gap:.4em}\n/* 잠금 화면 알림 목업: \"Iran: подтвердили 13 СМИ\" 같은 제목이 두 줄로 가지 않게 알림 폭만 조금 넓힘 */\nhtml:lang(ru) body .dnt{width:18.6em}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ru) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 게시판 새 소식의 \"ПРОВЕРЕНО\" 도장이 카드 밖으로 3px 나가므로 자간만 줄임 */\nhtml:lang(ru) body .it .vstp{letter-spacing:.08em}\n/* 콘솔 알림 받는 방식 밀대: \"Еженедельная сводка\" 가 넓은 화면에서도 두 줄로 가므로 러시아어는 늘 짧은 이름(Ежедневно, Еженедельно) */\nhtml:lang(ru) body .tmsl.t3 .lbl-l{display:none}html:lang(ru) body .tmsl.t3 .lbl-s{display:inline}\n/* 태블릿 세로 신문: 번역이 길어 마지막 장에 \"이 신문에 대해\" 상자만 남는 것을 막으려고 정정 글·순위 표만 조금 줄임 */\n@media(min-width:700px) and (max-width:899.98px){html:lang(ru) body .nfx{font-size:13px;line-height:1.36}html:lang(ru) body .ntab td{padding:3px 4px}html:lang(ru) body .ntab{font-size:13px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ru) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ru) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(ru) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(ru) #lf .lvf text:nth-of-type(3){font-size:8px;letter-spacing:0.8px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ru) body .pn.pgc>.ph b::after{content:\", продолжение\"}"
 });
