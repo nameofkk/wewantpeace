@@ -143,20 +143,24 @@ function drawEnd(s, n, local, len) {
   E.querySelector('.fn').style.opacity = out3(ramp(local, 1.4, 2.0));
 }
 
-/* the opening: the homepage's own intro, quicker. The quote's lines come up at twice speed, the full quote holds, it fades at
-   twice speed, then a cut inside the black gap the page itself leaves before the window comes up. Whole-number speeds only,
-   so nothing judders. */
-const PA2 = 2.9, PCUT = 8.15, T0 = 3.5;
-const proCi = l => l < .85 ? .7 + 2 * l : l < 2.55 ? 2.4 + (l - .85) : l < PA2 ? 6.9 + 2 * (l - 2.55) : PCUT + (l - PA2);
+/* the opening: the homepage's own intro. The quote's three bursts of words come up at twice speed and the still gaps between
+   them are skipped (the frames either side are identical, so the jump does not show). The whole quote then holds, and from
+   there everything plays at the page's own speed: the quote fades (0.7 s), a short black, the window comes up and the Earth
+   brightens. The clip changes from the quote recording to the window recording inside the black, where both are the same
+   empty dark sky. Whole-number speeds only while anything moves, so nothing judders. */
+const PRO_K = [   // [local time, clip time, speed]; each piece runs until the next starts
+  [0, .7, 2], [.85, 2.4, 1], [1.05, 2.95, 2], [2.0, 4.85, 1], [2.15, 5.35, 2], [2.6, 6.25, .6 / .7], [3.3, 6.85, 1],
+  [4.3, 8.0, 1]];
+const PSW = 4.3, T0 = 5.0;   // clip switch (in the black); title
+const proCi = l => { let k = PRO_K[0]; for (const q of PRO_K) if (l >= q[0]) k = q; return k[1] + (l - k[0]) * k[2] };
 const HQ = () => (COUNTS.homeq || 0) >= 228 ? 'homeq' : 'home';
 function drawPro(s, n, local, len) {
   const im = n.querySelector('.pi'), l = clamp(local, 0, len + .4), ci = proCi(l);
   let c;
-  if (l < PA2) { const u = l / PA2; c = lr([351, 182, 1200], [411, 216, 1080], .4 * u + .6 * sine(u)); img(im, fr(HQ(), ci)) }
-  else { const u = clamp((l - PA2) / (len - PA2)); c = lr([0, 0, 1920], [150, 46, 1640], .4 * u + .6 * sine(u)); img(im, fr('home', ci)) }
+  if (l < PSW) { const u = l / PSW; c = lr([351, 182, 1200], [411, 216, 1080], .4 * u + .6 * sine(u)); img(im, fr(HQ(), ci)) }
+  else { const u = clamp((l - PSW) / (len - PSW)); c = lr([0, 0, 1920], [150, 46, 1640], .4 * u + .6 * sine(u)); img(im, fr('home', ci)) }
   place(im, c, 1920);
-  const k = Math.max(1 - out3(local / .6), 1 - clamp(Math.abs(l - PA2) / .16));
-  n.querySelector('.blk').style.opacity = k.toFixed(3);
+  n.querySelector('.blk').style.opacity = (1 - out3(local / .6)).toFixed(3);
   n.querySelector('.scr.pro').style.opacity = out3(ramp(local, T0 - .4, T0 + .5)).toFixed(3);
   rise(n.querySelector('#pt h1'), local, T0, .07, .6, 40);
   rise(n.querySelector('#pt p'), local, T0 + .35, .035, .5, 20);

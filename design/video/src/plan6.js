@@ -8,7 +8,7 @@
   const hold = (s, min) => Math.max(min, s.replace(/\|/g, '').length / CPS - .25);
   const onBeat = x => Math.ceil(x / B - 1e-6) * B;
   const segs = [
-    { k: 'pro', len: 6.5, title: 'WeWantPeace, redesigned.',
+    { k: 'pro', len: 7.5, title: 'WeWantPeace, redesigned.',
       sub: 'A cabin in orbit. You watch the Earth,<br>and the news appears where it happens.' },
 
     { k: 'rv2', title: 'Home page',

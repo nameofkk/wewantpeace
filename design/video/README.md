@@ -1,8 +1,26 @@
-# 서비스 개편 전후 영상 (2026-12-17, 6차 편집)
+# 서비스 개편 전후 영상 (2026-12-17, 6차 편집 + 수정 1)
 
-- `redesign-before-after.mp4`: 1920×1080, 30fps, **51초**, 음악만 (효과음 없음), H.264 + AAC, 약 −16 LUFS
-- `poster.jpg`: 대표 이미지 (이슈 상세 화면이 설계도에서 새 화면으로 채워지는 순간)
+- `redesign-before-after.mp4`: 1920×1080, 30fps, **52초**, 음악만 (효과음 없음), H.264 + AAC, 약 −16 LUFS
+- `poster.jpg`: 대표 이미지 (홈 화면이 설계도에서 새 화면으로 채워지는 순간)
 - `src/`: 6차 파일은 `plan6.js`(장면 계획), `timeline6.js`(그리는 코드), `edit6.html`, `audio6.html`·`audio6-run.js`(음악), `mk-edges.sh`(설계도 선 그림). 앞 편집 파일도 그대로 둠
+
+## 6차 수정 1: 처음 글귀 → 지구 전환 (2026-12-17)
+
+지적: "처음에 글자 나오고 지구 나올 때 너무 갑자기 전환됨".
+
+원인: 6차는 시작을 줄이려고 홈페이지 인트로의 뒷부분을 몰아서 틀었습니다. 글귀가 "this beauty,"까지 써지다가 녹화의 4.1초에서 6.9초로 건너뛰어, 마지막 줄 "not destroy it!"과 이름이 한꺼번에 툭 생겼고, 글귀는 2배속으로 0.35초 만에 사라진 뒤 바로 창문 장면으로 잘라 붙였습니다.
+
+| 6차 | 수정 1 |
+|---|---|
+| 글귀 넷째 줄과 이름이 한 번에 나타남 | 글귀가 끝까지 써짐. 줄과 줄 사이 녹화가 멈춰 있는 구간만 건너뜀 (앞뒤 프레임이 같아서 건너뛴 티가 안 남) |
+| 다 써진 글귀가 거의 안 보이고 0.35초 만에 사라짐 | 다 써진 글귀를 0.7초 보여 준 뒤, 홈페이지 속도 그대로 0.7초에 걸쳐 사라짐 |
+| 암전 0.3초 + 화면을 잘라 붙임 | 짧은 암전(약 0.4초) 뒤 창틀이 서서히 밝아지고 지구가 떠오름. 글귀 녹화에서 창문 녹화로 바꾸는 곳은 두 녹화가 똑같이 빈 하늘인 암전 한가운데 |
+| 제목이 3.5초, 창문이 뜨기 전 | 제목이 5.0초, 지구가 밝아지는 동안 |
+| 시작 6.5초, 전체 51초 | 시작 7.5초, 전체 52초 (뒤 장면은 그대로 1초씩 뒤로) |
+
+녹화 밝기를 프레임마다 재서 정했습니다: 글귀는 0.8~2.4초, 3.0~4.8초, 5.4~6.2초 세 번에 나눠 써지고, 6.9~7.6초에 사라지고, 7.6~8.1초는 빈 하늘, 8.1초부터 창틀이 밝아져 9.6초에 지구가 다 밝아집니다. 음악도 창문이 뜨는 4.4초에 화음과 베이스가 들어오도록 옮겼습니다.
+
+확인: 끊김 검사에서 처음 7.5초 안에 튀는 프레임 0개. 남은 두 곳은 녹화 속 실제 동작(17.2초 이슈 화면 탭 바뀜, 39.5초 요금제 Yearly → Lifetime). 음량 −15.2 LUFS, 최고 −4.1dB.
 
 ## 6차에서 바꾼 것
 
@@ -10,7 +28,7 @@
 
 | 5차 | 6차 |
 |---|---|
-| 64.6초 | 51초 (20% 짧게) |
+| 64.6초 | 51초 (20% 짧게). 수정 1에서 시작을 1초 늘려 52초 |
 | 설명 글자를 어두운 상자(카드) 위에 띄움 | 상자 없음. 흰 선이 바뀐 곳 둘레를 따라 그려지고, 짧은 선이 뻗은 끝에서 글자가 왼쪽부터 쓰이듯 나타남 (A안) |
 | 새 화면이 바뀐 곳에서 동그랗게 열림 | 가로선이 내려가며 옛 화면을 설계도(선 그림)로 바꾸고, 설계도가 새 화면 모양으로 다시 그려진 뒤, 두 번째 선이 실제 새 화면을 채움 (B안) |
 | 소리: 장면마다 바람 소리, 바뀔 때마다 상승음과 쿵, 타일 딸깍, 종소리, 화면 버튼 소리 | 음악만. 새 화면이 채워지는 순간은 음악 자체가 표시 (그 박자로 올라가는 네 음 + 한 옥타브 밝아지는 화음) |
@@ -25,7 +43,7 @@
 | TV 광고 연구 (MacLachlan & Logan 1991, WARC 인용) | 광고 한 컷 평균 2초 미만 | 장면 안의 변화 단위를 1~2초로 |
 | 광고 길이 연구 (iSpot, ARF) | 10초 광고 주목도가 가장 높았고, 7초 광고가 15초 광고와 거의 같은 효과 | 비교 한 장을 5~6초로 |
 | 자막 읽는 속도 (Netflix 영어 자막 규칙: 성인 초당 20자) | 글자가 화면에 떠 있어야 하는 최소 시간 | 설명 한 줄의 시간 = 글자 수 ÷ 22 + 그리는 시간 0.45초. 짧은 문장이 많아 20보다 조금 빠르게 |
-| 기능 소개 영상 길이 (advids 집계) | 소셜·홈페이지용 30~60초, 기능 출시 영상 중간값 1분 13초 | 51초 |
+| 기능 소개 영상 길이 (advids 집계) | 소셜·홈페이지용 30~60초, 기능 출시 영상 중간값 1분 13초 | 52초 |
 
 ## 효과음을 뺀 기준 ("짜치는" 효과음)
 
@@ -43,22 +61,22 @@
 
 그래서 6차는 효과음을 하나도 넣지 않고, 바뀌는 순간을 음악 안의 음으로만 표시했습니다.
 
-## 구성 (51초)
+## 구성 (52초)
 
 | 시간 | 장면 | 화면 |
 |---|---|---|
-| 0~2.9초 | 시작 | 홈페이지 인트로 그대로: 가가린 문장이 줄마다 올라옴 (2배속), 잠시 멈춤 |
-| 2.9~6.5초 | 창문 | 캐빈 창문에 지구가 떠오르고 "WeWantPeace, redesigned." + 한 줄 설명 |
-| 6.5~12초 | Home page | 옛: "A headline about real-time monitoring" → 설계도 → 새: "What changed today, and who reported it" |
-| 12~18초 | Issue page | 옛: "Numbers only" → 새: "Verified by 17 outlets, in plain words" → 탭이 바뀌며 선이 옮겨 가 "Every outlet, earliest first" |
-| 18~23.5초 | News list | 옛: "A list ranked by score" → 새: "A printed daily brief" → "Who reported it, in order" |
-| 23.5~28.5초 | Dashboard | 옛: "One impact score" → 새: "What changed since you last looked" |
-| 28.5~34초 | Country page | 옛: "Tension score: 100, Extreme" → 새: "Its rank, from verified reporting" |
-| 34~39.5초 | Plans | 옛: "Three cards: Free, Pro, Pro+" → 새: "One table: Free and Pro, row by row" |
-| 39.5~41.5초 | 몰아 보기 | 6화면이 옛 → 새로 차례로 뒤집힘 |
-| 41.5~43.5초 | 지도 층 | 공개 자료 6칸 (NASA, Copernicus, UNHCR, EASA, NASA FIRMS, 교전) |
-| 43.5~47초 | 기능 둘 | 타임머신 7·30·90일, 확인 안 된 알림은 덮개 아래 |
-| 47~51초 | 끝 | 창문이 멀어지며 별 사이 작은 팔각 창 → 이름, 한 줄 소개, 주소, "표본 데이터" 안내 |
+| 0~4.3초 | 시작 | 홈페이지 인트로 그대로: 가가린 문장이 끝까지 올라옴 (2배속, 줄 사이 멈춤은 건너뜀), 다 써진 문장을 잠시 보여 준 뒤 홈페이지 속도로 사라짐, 짧은 암전 |
+| 4.3~7.5초 | 창문 | 창틀이 밝아지고 지구가 떠오름, 5.0초에 "WeWantPeace, redesigned." + 한 줄 설명 |
+| 7.5~13초 | Home page | 옛: "A headline about real-time monitoring" → 설계도 → 새: "What changed today, and who reported it" |
+| 13~19초 | Issue page | 옛: "Numbers only" → 새: "Verified by 17 outlets, in plain words" → 탭이 바뀌며 선이 옮겨 가 "Every outlet, earliest first" |
+| 19~24.5초 | News list | 옛: "A list ranked by score" → 새: "A printed daily brief" → "Who reported it, in order" |
+| 24.5~29.5초 | Dashboard | 옛: "One impact score" → 새: "What changed since you last looked" |
+| 29.5~35초 | Country page | 옛: "Tension score: 100, Extreme" → 새: "Its rank, from verified reporting" |
+| 35~40.5초 | Plans | 옛: "Three cards: Free, Pro, Pro+" → 새: "One table: Free and Pro, row by row" |
+| 40.5~42.5초 | 몰아 보기 | 6화면이 옛 → 새로 차례로 뒤집힘 |
+| 42.5~44.5초 | 지도 층 | 공개 자료 6칸 (NASA, Copernicus, UNHCR, EASA, NASA FIRMS, 교전) |
+| 44.5~48초 | 기능 둘 | 타임머신 7·30·90일, 확인 안 된 알림은 덮개 아래 |
+| 48~52초 | 끝 | 창문이 멀어지며 별 사이 작은 팔각 창 → 이름, 한 줄 소개, 주소, "표본 데이터" 안내 |
 
 ## 만든 방법 (초보자용 설명)
 
@@ -67,13 +85,13 @@
 3. **선 그리기**: 흰 선은 SVG 둥근 네모입니다. 선 길이를 1로 정해 두고(`pathLength=1`), 보이는 길이를 0에서 1로 늘려 왼쪽 위 모서리부터 그려지게 했습니다. 글자는 왼쪽부터 가림막을 걷어 내듯 나타납니다.
 4. **어디에 글자를 둘지**: 감싼 네모 아래에 자리가 있으면 아래, 제목과 안 겹치면 위, 둘 다 안 되면 오른쪽이나 왼쪽. 한 번 정하면 그 설명이 끝날 때까지 바꾸지 않아 글자가 튀지 않습니다.
 5. **박자 맞추기**: 120BPM은 한 박이 0.5초입니다. 장면이 바뀌는 시각과 새 화면이 채워지기 시작하는 시각을 모두 0.5초 단위에 놓고(`plan6.js`의 `onBeat`), 음악의 올라가는 네 음이 그 박에 닿게 했습니다.
-6. **그리기와 인코딩**: `edit6.html`을 헤드리스 크롬으로 열어 1/30초씩 1,530장을 찍고(`edit-run2.js`), ffmpeg로 음악과 합쳤습니다.
+6. **그리기와 인코딩**: `edit6.html`을 헤드리스 크롬으로 열어 1/30초씩 1,560장을 찍고(`edit-run2.js`), ffmpeg로 음악과 합쳤습니다.
 
 ## 6차에서 확인한 것
 
 - 효과음 0개 (음악 파일만 합침)
 - 끊김 검사(`src/motion-check.py`): 갑자기 튀는 프레임을 찾아 3가지를 고침. ① 어두워지는 막이 0.25초에 켜져 툭 튐 → 0.45초로. ② 설계도가 새 화면으로 바뀌는 0.3초가 급함 → 0.5초로. ③ 이슈 상세에서 녹화 속 탭 전환이 선이 옮겨 가기 0.26초 전에 일어나 잠깐 엉뚱한 곳을 가리킴 → 선이 옮겨 가는 순간에 탭이 바뀌게 맞춤
-- 남은 튀는 프레임은 녹화 속 실제 동작뿐 (요금제 표의 Yearly → Lifetime 바뀜)
+- 남은 튀는 프레임은 녹화 속 실제 동작뿐 (이슈 화면 탭 바뀜, 요금제 표의 Yearly → Lifetime 바뀜)
 - 화면에 개인 메일 주소 없음. 표본 데이터 안내는 끝 화면에
 - 설명 글자 뒤에는 테두리 없는 그늘을 깔고 나머지 화면은 74% 어둡게 해서 글자 대비 4.5:1 이상
 
@@ -82,10 +100,10 @@
 ```bash
 bash mk-edges.sh                                         # edges/<장면>/ 설계도 선 그림 (frames/ 와 같은 번호)
 cp audio6.html site/ && (cd site && python3 -m http.server 8765 --bind 127.0.0.1)
-MUSIC_ONLY=1 node audio6-run.js                          # audio6m.wav (51초, 음악만)
-PAGE=edit6.html OUT=e6 node edit-run2.js                 # e6-frames/ 1530장
-python3 motion-check.py e6-frames 1530 d.npy             # 끊김 검사
-ffmpeg -framerate 30 -i e6-frames/%05d.jpg -i audio6m.wav -c:v libx264 -crf 19 -preset slow -pix_fmt yuv420p \
+MUSIC_ONLY=1 node audio6-run.js                          # audio6m.wav (52초, 음악만)
+PAGE=edit6.html OUT=e6 node edit-run2.js                 # e6-frames/ 1560장
+python3 motion-check.py e6-frames 1560 d.npy             # 끊김 검사
+ffmpeg -framerate 30 -i e6-frames/%05d.jpg -i audio6m.wav -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p \
   -profile:v high -af loudnorm=I=-16:TP=-1.5:LRA=7 -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4
 ```
 

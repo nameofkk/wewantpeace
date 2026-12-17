@@ -19,7 +19,7 @@ for (const s of SEG) {
 }
 ev.sort((a, b) => a.t - b.t);
 const end = SEG.find(s => s.k === 'end2'), go = SEG[1].t0, nameAt = end.t0 + 1.6;
-const P = { musicOnly: !!process.env.MUSIC_ONLY, total: TOTAL, B: window.PLAN6.B, lifts, sec: { win: 2.9, title: 3.5, go, end: end.t0 }, events: ev, whooshes: wh, reveals,
+const P = { musicOnly: !!process.env.MUSIC_ONLY, total: TOTAL, B: window.PLAN6.B, lifts, sec: { win: 4.4, title: 5.0, go, end: end.t0 }, events: ev, whooshes: wh, reveals,
   bells: [[nameAt + .05, 880, -22], [nameAt + .38, 1174.66, -25], [nameAt + .86, 1479.98, -33]] };
 console.log('total', TOTAL.toFixed(2), 'reveals', reveals.map(x => x.toFixed(2)).join(' '));
 console.log(ev.map(e => e.n + '@' + e.t.toFixed(2)).join(' '));
