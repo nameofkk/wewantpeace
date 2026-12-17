@@ -74,13 +74,23 @@ function markSeen(now: string) {
 }
 
 function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
-  const host = $(".pn.brief .flt");
-  if (!host) return () => {};
+  const list = $(".pn.brief #brief");
+  if (!list) return () => {};
   const box = document.createElement("div");
   box.className = "tm-since";
   box.hidden = true;
   box.setAttribute("aria-live", "polite");
-  host.insertAdjacentElement("afterend", box);
+  /* 칸은 목록(#brief)의 맨 앞 한 칸으로 둔다: 시안의 "Since you were last here" 쪽지(.slip)와 같은 자리라 휴대폰 벽이 장을 나눌 때
+     한 덩이로 옮겨진다(목록 위 머리 쪽에 두면 머리+칸+첫 소식이 짧은 휴대폰 한 장보다 길어 넘쳤다).
+     시안이 목록을 다시 그리면(필터 등) 칸이 빠지므로 다시 넣고, 쪽지가 있으면 같은 말을 두 번 하지 않게 뺀다.
+     숨길 때 display:none 대신 빼는 까닭: 시안의 장 나누기는 숨은 칸의 높이를 잘못 잰다 */
+  const place = () => {
+    const want = !box.hidden && !list.querySelector(":scope>.slip");
+    if (want) {
+      if (list.firstElementChild !== box) list.prepend(box);
+    } else if (box.parentElement) box.remove();
+  };
+  new MutationObserver(place).observe(list, { childList: true });
   // 목록은 보드 안에서 펼치지 않고 덮개 창으로 연다: 벽(보드)은 높이가 정해져 있어 펼치면 아래가 잘린다
   let sheetHtml = "";
 
@@ -90,6 +100,7 @@ function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
     if (!r) {
       const was = !box.hidden;
       box.hidden = true;
+      place();
       if (was) relayout();
       return;
     }
@@ -121,10 +132,12 @@ function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
           "",
         )}</ol><div class="fba"><button type="button" class="tbtn solid" data-tx>${esc(tr(lang, "close"))}</button></div>`
       : "";
-    box.innerHTML = `<div class="tm-row"><b>${esc(head)}</b>${when ? `<span>${esc(when)}</span>` : ""}<span>${esc(scope)}</span>${
+    // 휴대폰 벽(.wall.m)에서는 언제·어느 나라 줄(.tm-x)을 숨겨 두 줄로 줄인다: 칸이 길면 보드 첫 장에 안 들어가 장이 넘쳤다. 두 줄은 목록 창 머리에 그대로 있다
+    box.innerHTML = `<div class="tm-row"><b>${esc(head)}</b>${when ? `<span class="tm-x">${esc(when)}</span>` : ""}<span class="tm-x">${esc(scope)}</span></div><div class="tm-row"><span>${esc(body)}</span>${
       sheetHtml ? `<button type="button" class="tm-tg" aria-haspopup="dialog">${esc(tr(lang, "since_show"))}</button>` : ""
-    }</div><div class="tm-row"><span>${esc(body)}</span></div>`;
+    }</div>`;
     box.hidden = false;
+    place();
     relayout();
   };
 

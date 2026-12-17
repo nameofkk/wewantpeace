@@ -1338,8 +1338,13 @@ const cPane=()=>{const cc=IS.c,nm=NM[cc]||cc,L=cSt(cc),t=IS.t,m=$('#iMain');
   const per=iFit(wI.classList.contains('m')?88:70,72);const pg=iPager(L.length,per),a=IS.pg*per;
   $('#iL').innerHTML=L.slice(a,a+per).map(cRow).join('')||'<li class="note">No stories in the last 7 days.</li>';
   m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);return}
- const F=L.filter(o=>o.x.fix);
- m.innerHTML=`<div class="ipane"><h3>Corrections in ${esc(nm)}<small><span class="num">${F.length}</span></small></h3>${F.length?`<ul class="ilist cfx">${F.map(({x,j})=>`<li><div class="ifix"><b>Corrected</b><span>${esc(x.fix)}</span></div><a href="#story-${j}">${esc(x.h)}</a></li>`).join('')}</ul>`:`<p>No corrections for ${esc(nm)}. If we change a story here, it shows with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button></div></div>`};
+ /* corrections are long and their number grows with the live log, so they go in pages too: as many as fit on this glass, found by drawing
+    (each correction is a different length), and the count is kept while the pages are turned */
+ const F=L.filter(o=>o.x.fix),fk=cc+'|'+m.clientWidth+'x'+m.clientHeight;
+ const fDraw=per=>{const pg=F.length?iPager(F.length,per):'',a=IS.pg*per;
+  m.innerHTML=`<div class="ipane"><h3>Corrections in ${esc(nm)}<small><span class="num">${F.length}</span></small></h3>${F.length?`<ul class="ilist cfx">${F.slice(a,a+per).map(({x,j})=>`<li><div class="ifix"><b>Corrected</b><span>${esc(x.fix)}</span></div><a href="#story-${j}">${esc(x.h)}</a></li>`).join('')}</ul>`:`<p>No corrections for ${esc(nm)}. If we change a story here, it shows with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button></div>${pg}</div>`;
+  window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush()};
+ let per=IS.fk===fk&&IS.fper?IS.fper:Math.max(1,F.length);fDraw(per);while(per>1&&m.scrollHeight>m.clientHeight+1)fDraw(--per);IS.fk=fk;IS.fper=per};
 /* rows per page are guessed from a fixed row height; a longer language (or a long outlet name) can push the pager below the glass, so once the words are in place drop a row until it fits */
 const iTrim=(m,per)=>{window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(per>3&&(IS.cut||0)<8&&m.scrollHeight>m.clientHeight+1){IS.cut=(IS.cut||0)+1;iPane()}};
 const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=$('#iMain');
@@ -1356,7 +1361,9 @@ const iPane=()=>{if(IS.c){cPane();return}const i=IS.i,s=S[i],os=iOs(s),t=IS.t,m=
   const per=Math.max(3,iFit(wI.classList.contains('m')?84:62,72)-(IS.cut||0));const pg=iPager(os.length,per),a=IS.pg*per;
   $('#iL').innerHTML=os.slice(a,a+per).map(o=>`<li><time class="num" datetime="${esc(o.t)}">${utc(o.t).slice(0,5)}</time><div><q>${esc(o.h||s.h)}</q><span class="by"><span>${esc(o.n)}</span><a href="${esc(o.u)}" rel="noopener" target="_blank">Open<span class="vh"> the report at ${esc(o.n)}</span></a></span></div></li>`).join('');
   m.querySelector('.ipane').insertAdjacentHTML('beforeend',pg);iTrim(m,per);return}
- m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`};
+ m.innerHTML=`<div class="ipane"><h3>Changes to this story</h3>${s.fix?`<div class="ifix"><b>Corrected</b><span>${esc(s.fix)}</span></div><p class="note">Every change to a story is listed with its time. The old wording stays in the file.</p>`:`<p>No corrections to this story. If we change anything, it shows here with the time.</p>`}<h3>Something wrong?</h3><p>Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.</p><div class="acts"><button class="btn" data-fb="bad">Report a mistake</button><button class="btn" data-fb="src">Add a source</button></div></div>`;
+ /* a long correction on a short phone: the note under it is the first thing to go, the buttons stay on the glass */
+ window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();if(m.scrollHeight>m.clientHeight+1){const n=m.querySelector('.ifix+.note');if(n)n.remove()}};
 const iDraw=()=>{IS.cut=0;if(IS.c){const cc=IS.c,T=cTabs(cc);$('#iTt').textContent='Country file';$('#iMode').textContent=NM[cc]||cc;$('#iNav').setAttribute('aria-label','Country file');$('#iNav').style.setProperty('--nt',T.length);
   $('#iNav').innerHTML=T.map(([k,l,n])=>`<button type="button" role="tab" id="ik-${k}" aria-selected="${k===IS.t}" tabindex="${k===IS.t?0:-1}" data-it="${k}"><span>${l}</span>${n?`<span class="num">${n}</span>`:''}</button>`).join('');
   const of=fol.filter(c=>/^[A-Z]{2}$/.test(c)&&c!==cc);
@@ -3568,7 +3575,8 @@ const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home')return;
  const TQ=TR(INQ),own=TQ!==INQ,LG=(window.WWPL10N&&WWPL10N.lang)||'',cjk=own&&/^(zh|ja)/.test(LG),rtl=own&&/^ar/.test(LG);
  const lines=own?(TQ.match(/[^.!?。！？]+[.!?。！？]+[”»」』"\s]*|[^.!?。！？]+$/g)||[TQ]).map(x=>x.trim()).filter(Boolean):INL;
  const seg=cjk&&window.Intl&&Intl.Segmenter?new Intl.Segmenter(WWPL10N.lang,{granularity:'word'}):null;
- const words=ln=>cjk?(seg?[...seg.segment(ln)].map(x=>x.segment):[...ln]):ln.split(' ');
+ /* a one-letter word (Korean 이, 더; I, a, y, e, à) is kept on the line of the word after it, so a line never ends on it */
+ const words=ln=>cjk?(seg?[...seg.segment(ln)].map(x=>x.segment):[...ln]):ln.split(' ').reduce((a,w)=>{const l=a[a.length-1];if(l!=null&&/^[\p{L}]$/u.test(l))a[a.length-1]=l+' '+w;else a.push(w);return a},[]);
  let d=.7,h='';lines.forEach(ln=>{h+='<span class="ln">';words(ln).forEach((w,k)=>{h+=(k&&!cjk?' ':'')+'<span class="w">'+(rtl?[w]:[...w]).map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=(cjk?.06:.019*[...ch].length)+(/[,，、،]$/.test(ch)?.2:/[.!?。！？][”»"]*$/.test(ch)?.46:0);return x}).join('')+'</span>';d+=cjk?0:.028});h+='</span> '});
  const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',own?TQ:INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
  $('#inC').classList.remove('on');$('#inCap').hidden=true;ov.classList.remove('out','gone','dip');ov.hidden=false;document.body.classList.add('intro');

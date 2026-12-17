@@ -120,6 +120,7 @@ export const TEAM_CSS = `
 .tm-since{margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(233,238,245,.03);font-size:13.5px;color:var(--dim)}
 .tm-since b{color:var(--ink);font-weight:600}
 .tm-since .tm-row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.wall.m .tm-since{padding:6px 10px;margin-bottom:6px}.wall.m .tm-since .tm-x{display:none}.wall.m .tm-since .tm-tg{min-height:28px}
 .tm-since .tm-tg{margin-left:auto;background:none;border:0;color:var(--dim);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 2px}
 .tm-since ol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .tm-since li a,.tm-since li button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;border-top:1px solid var(--line)}
