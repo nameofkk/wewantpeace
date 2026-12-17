@@ -58,8 +58,8 @@ const S = {
   since_caught: { ko: "그사이 바뀐 것이 없습니다.", en: "Nothing has changed since then." },
   since_new: { ko: "새로", en: "New" },
   since_upd: { ko: "보도 이어짐", en: "Updated" },
-  since_ver: { ko: "확인됨, 매체 {n}곳", en: "Verified, {n} outlets" },
-  since_unv: { ko: "미확인, 매체 {n}곳", en: "Unconfirmed, {n} outlet(s)" },
+  since_ver: { ko: "확인됨, 매체 {n}곳", en: "Verified, outlets: {n}" },
+  since_unv: { ko: "미확인, 매체 {n}곳", en: "Unconfirmed, outlets: {n}" },
   since_fix: { ko: "정정", en: "Corrected" },
   since_show: { ko: "목록 보기", en: "Show the list" },
 
@@ -187,5 +187,12 @@ export function ago(lang: Lang, iso: string | null | undefined, now = Date.now()
 
 /** 팀원 서버 API(/changes, /corrections, /widget)는 아직 ko·en 만 받는다. 그 밖의 언어는 영어 제목으로 묻는다 */
 export const apiLang = (lang: Lang): "ko" | "en" => (lang === "ko" ? "ko" : "en");
+
+/* 문구 조각을 이을 때 쓰는 부호. 중국어·일본어는 전각 부호를 띄우지 않고, 아랍어는 아랍어 쉼표, 프랑스어는 쌍점 앞을 띄운다 */
+export function pn(lang: Lang): { stop: string; comma: string; colon: string; open: string; close: string } {
+  if (lang === "zh") return { stop: "。", comma: "，", colon: "：", open: "（", close: "）" };
+  if (lang === "ja") return { stop: "。", comma: "、", colon: "：", open: "（", close: "）" };
+  return { stop: ". ", comma: lang === "ar" ? "، " : ", ", colon: lang === "fr" ? " : " : ": ", open: " (", close: ")" };
+}
 
 export const hmUTC = (iso: string) => `${new Date(iso).toISOString().slice(11, 16)} UTC`;

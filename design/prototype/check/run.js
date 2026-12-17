@@ -99,13 +99,17 @@ fs.mkdirSync(OUT, { recursive: true });
           const out = [], lines = [];
           for (const w of document.querySelectorAll('#inQ .w')) { const t = w.getClientRects()[0].top, L = lines.find(l => Math.abs(l.t - t) < 4); L ? L.w.push(w.textContent) : lines.push({ t, w: [w.textContent] }) }
           lines.sort((a, b) => a.t - b.t);
-          const bare = x => x.replace(/[\u201C\u201D.,!?;:]/g, '').replace(/\u00A0/g, ' ');
+          const bare = x => x.replace(/[\u201C\u201D\u00AB\u00BB\u300C\u300D.,!?;:\u3001\u3002\uFF01\uFF0C]/g, '').replace(/\u00A0/g, ' ');
+          // 다른 언어는 사전의 인용문 한 문장을 문장마다 줄로 나눠 흐르게 둔다(시안 inStart). 짧은 낱말 규칙은 영어 기준이라 영어에만,
+          // 중국어·일본어는 낱말(Intl.Segmenter)이 한두 글자라 마지막 줄이 4글자 미만인지만 본다
+          const en = !document.documentElement.lang || /^en/.test(document.documentElement.lang), cjk = /^(zh|ja)/.test(document.documentElement.lang);
           lines.forEach((l, k) => {
             const last = bare(l.w[l.w.length - 1]), first = l.w[0];
-            if (k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
-            if (k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
+            if (en && k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
+            if (en && k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
           });
-          if (lines.length > 1 && lines[lines.length - 1].w.length < 2) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'one word: ' + lines[lines.length - 1].w[0] });
+          const lastL = lines[lines.length - 1];
+          if (lines.length > 1 && (cjk ? bare(lastL.w.join('')).length < 4 : lastL.w.length < 2)) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'too short: ' + lastL.w.join(cjk ? '' : ' ') });
           const ir = document.querySelector('#intro .iq').getBoundingClientRect();
           if (ir.top < 0 || ir.bottom > innerHeight) out.push({ kind: 'offscreen', el: '#intro .iq', text: Math.round(ir.top) + '..' + Math.round(ir.bottom) + ' of ' + innerHeight });
           return out });

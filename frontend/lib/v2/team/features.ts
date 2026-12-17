@@ -21,7 +21,7 @@ import { trackEvent } from "@/lib/analytics";
 import * as api from "./api";
 import { fixLine, type TeamCtx } from "./enrich";
 import { req, signedIn } from "./http";
-import { ago, apiLang, tr, type Lang } from "./strings";
+import { ago, apiLang, pn, tr, type Lang } from "./strings";
 import { $, closeSheet, esc, injectCss, relayout, sheet, sheetBody, toast } from "./ui";
 
 type Refresh = () => void;
@@ -97,6 +97,7 @@ function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
     const c = r.counts;
     const head = r.since_defaulted ? tr(lang, "since_first") : tr(lang, "since_h");
     const when = r.since_defaulted ? "" : tr(lang, "since_ago", { t: ago(lang, r.since) });
+    const p = pn(lang);
     const scope = r.scope === "global" ? tr(lang, "since_scope_global") : tr(lang, "since_scope_followed");
     const items = r.items.slice(0, 5);
     const fixes = r.corrections.slice(0, 3);
@@ -104,15 +105,15 @@ function sinceLastVisit(d: V2Data, lang: Lang): Refresh {
     const rows = [
       ...items.map(
         (x) =>
-          `<li><button type="button" class="tm-lnk" data-tm-open="${esc(x.id)}">${esc(x.title)}</button><small>${esc(placeOf(d, x.country_code))}, ${esc(
+          `<li><button type="button" class="tm-lnk" data-tm-open="${esc(x.id)}">${esc(x.title)}</button><small>${esc(placeOf(d, x.country_code))}${p.comma}${esc(
             x.kind === "new" ? tr(lang, "since_new") : tr(lang, "since_upd"),
-          )}, ${esc(tr(lang, x.verified ? "since_ver" : "since_unv", { n: x.sources }))}</small></li>`,
+          )}${p.comma}${esc(tr(lang, x.verified ? "since_ver" : "since_unv", { n: x.sources }))}</small></li>`,
       ),
       ...fixes.map(
         (f) =>
           `<li>${f.issue_id ? `<button type="button" class="tm-lnk" data-tm-open="${esc(f.issue_id)}">` : "<span>"}${esc(fixLine(lang, f, d.names))}${
             f.issue_id ? "</button>" : "</span>"
-          }<small>${esc(tr(lang, "since_fix"))}, ${esc(tr(lang, "ago_t", { t: ago(lang, f.at) }))}</small></li>`,
+          }<small>${esc(tr(lang, "since_fix"))}${p.comma}${esc(tr(lang, "ago_t", { t: ago(lang, f.at) }))}</small></li>`,
       ),
     ];
     sheetHtml = rows.length
@@ -220,7 +221,7 @@ function cardRank(d: V2Data, ctx: TeamCtx) {
     el.className = "tm-trk";
     // 숫자만 고정폭(.num)으로, 문장은 본문 서체로
     const nums = (t: string) => esc(t).replace(/\d+/g, (n) => `<span class="num">${n}</span>`);
-    el.innerHTML = `${nums(tr(ctx.lang, "card_rank", { r: r.rank, t: total }))}, ${nums(ch)}`;
+    el.innerHTML = `${nums(tr(ctx.lang, "card_rank", { r: r.rank, t: total }))}${pn(ctx.lang).comma}${nums(ch)}`;
     meta.append(el);
   };
   new MutationObserver(paint).observe(card, { childList: true, subtree: true });
@@ -430,7 +431,8 @@ function verifyBadge(lang: Lang): Refresh {
     const parts = [me.badge ? tr(lang, "badge_have", { b: name(me.badge), n: me.accepted }) : tr(lang, "badge_none", { n: me.accepted })];
     if (me.next) parts.push(tr(lang, "badge_next", { b: name(me.next.badge), n: me.next.remaining }));
     if (me.pending) parts.push(tr(lang, "badge_pending", { n: me.pending }));
-    line.textContent = parts.join(". ") + ".";
+    const p = pn(lang);
+    line.textContent = parts.join(p.stop) + p.stop.trim();
     line.hidden = false;
     relayout();
   };
@@ -456,12 +458,13 @@ function widgetPreview(d: V2Data, lang: Lang): Refresh {
       line.hidden = true;
       return;
     }
+    const p = pn(lang);
     const cut = (s: string) => (s.length > 60 ? s.slice(0, 60).replace(/\s+\S*$/, "") + "…" : s);
     const rows = w.countries.length
       ? w.countries.map((c) => tr(lang, "widget_line", { place: placeOf(d, c.code), n: c.verified_24h }))
-      : w.top.slice(0, 2).map((x) => `${placeOf(d, x.country_code)}: ${cut(x.title)}`);
+      : w.top.slice(0, 2).map((x) => `${placeOf(d, x.country_code)}${p.colon}${cut(x.title)}`);
     if (!rows.length) rows.push(tr(lang, "widget_none"));
-    line.textContent = `${rows.join(" · ")}${w.updated_at ? ` (${tr(lang, "widget_upd", { t: ago(lang, w.updated_at) })})` : ""}`;
+    line.textContent = `${rows.join(" · ")}${w.updated_at ? `${p.open}${tr(lang, "widget_upd", { t: ago(lang, w.updated_at) })}${p.close}` : ""}`;
     line.hidden = false;
     relayout();
   };

@@ -100,7 +100,12 @@ export function sheet(html: string, labelId: string): HTMLElement {
  */
 export function relayout() {
   try {
-    (window as unknown as { __pgw?: { all?: () => void } }).__pgw?.all?.();
+    const g = (window as unknown as { __pgw?: { all?: () => void; PS?: Map<Element, { key?: string | null }> } }).__pgw;
+    // 넓은 화면의 칸(.pb)은 벽 크기·글 길이가 같으면 다시 자르지 않는다. 칸 밑에 줄(.pf)을 더하면 칸만 낮아지므로 기억을 지워 다시 자르게 한다
+    g?.PS?.forEach((st) => {
+      st.key = null;
+    });
+    g?.all?.();
   } catch {
     /* 무시 */
   }

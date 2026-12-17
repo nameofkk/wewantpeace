@@ -126,6 +126,8 @@ body.intro.inout #css3d{opacity:0!important;transition:opacity .8s ease!importan
 #intro .ln{display:block}
 #intro .ln:first-child{text-indent:-.4em}
 #intro .w{white-space:nowrap}
+/* the Arabic dictionary isolates every span (unicode-bidi:plaintext); here the line takes its direction from the quote and the words stay in it */
+html:lang(ar) #intro .ln{unicode-bidi:plaintext}html:lang(ar) #intro .w,html:lang(ar) #intro .c{unicode-bidi:normal}
 #intro .c{opacity:0;filter:blur(6px);animation:inC .55s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
 @keyframes inC{to{opacity:1;filter:blur(0)}}
 @media (prefers-reduced-motion:reduce){#intro .c{opacity:1;filter:none}}
@@ -7491,8 +7493,16 @@ const inEnd=()=>{if(!IN.ph||IN.ph===9)return;inSndEnd();IN.tm.forEach(clearTimeo
  IN.tm.push(setTimeout(inDone,820))};
 const inStart=()=>{const ov=$('#intro');if(!ov||IN.ph||mode!=='home')return;
  if(scrollY)scrollTo(0,0);IN.ph=1;IN.on=true;IN.t0=tNow;IN.cOn=0;IN.win=0;IN.th=inTh0();IN.fov=inFovN();tw=null;seq=[];seqEnd=null;cabin.visible=true;
- let d=.7,h='';INL.forEach(ln=>{h+='<span class="ln">';ln.split(' ').forEach((w,k)=>{h+=(k?' ':'')+'<span class="w">'+[...w].map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=.019+(ch===','?.2:/[.!]/.test(ch)?.46:0);return x}).join('')+'</span>';d+=.028});h+='</span> '});
- const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
+ /* other languages: the dictionary has the whole quote (it is also the aria label). Its lines are not cut by hand, so each sentence is a line that
+    wraps on its own (text-wrap:balance). Chinese and Japanese have no spaces: Intl.Segmenter cuts words so a line never breaks inside one,
+    and their letters come a little slower (one letter carries about what three Latin letters do). Arabic letters join to the next one,
+    so a word comes in whole: a letter in a box of its own is drawn cut off and the word reads backwards */
+ const TQ=TR(INQ),own=TQ!==INQ,LG=(window.WWPL10N&&WWPL10N.lang)||'',cjk=own&&/^(zh|ja)/.test(LG),rtl=own&&/^ar/.test(LG);
+ const lines=own?(TQ.match(/[^.!?。！？]+[.!?。！？]+[”»」』"\s]*|[^.!?。！？]+$/g)||[TQ]).map(x=>x.trim()).filter(Boolean):INL;
+ const seg=cjk&&window.Intl&&Intl.Segmenter?new Intl.Segmenter(WWPL10N.lang,{granularity:'word'}):null;
+ const words=ln=>cjk?(seg?[...seg.segment(ln)].map(x=>x.segment):[...ln]):ln.split(' ');
+ let d=.7,h='';lines.forEach(ln=>{h+='<span class="ln">';words(ln).forEach((w,k)=>{h+=(k&&!cjk?' ':'')+'<span class="w">'+(rtl?[w]:[...w]).map(ch=>{const x=`<span class="c" style="--d:${d.toFixed(3)}s">${esc(ch)}</span>`;d+=(cjk?.06:.019*[...ch].length)+(/[,，、،]$/.test(ch)?.2:/[.!?。！？][”»"]*$/.test(ch)?.46:0);return x}).join('')+'</span>';d+=cjk?0:.028});h+='</span> '});
+ const q=$('#inQ');q.innerHTML=h;q.setAttribute('aria-label',own?TQ:INQ);q.querySelectorAll('.w').forEach(w=>w.setAttribute('aria-hidden','true'));IN.qe=d+.55;
  $('#inC').classList.remove('on');$('#inCap').hidden=true;ov.classList.remove('out','gone','dip');ov.hidden=false;document.body.classList.add('intro');
  addEventListener('keydown',inKey,true);addEventListener('wheel',inAny,{passive:true});addEventListener('touchmove',inAny,{passive:true});
  /* sound from the first words (owner 12-15: "fade in slowly from when the words appear, so it plays at its normal level when the view comes into the cabin";
