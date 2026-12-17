@@ -87,7 +87,9 @@ LANGS: dict[str, dict] = {
         "rtl": True,
     },
     "ru": {
-        "google": "family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900",
+        # 광학 크기를 제목용(60)으로 고정: 본문용 크기로 자동으로 바뀌면 키릴 제목이 예전(Georgia)보다 12% 넓어져 짧은 휴대폰에서 두 줄이 됨.
+        # 60 이면 Newsreader 제목과 너비·대비가 비슷하다 (같은 문장 34px: 예전 Georgia 480, 자동 523, 고정 488)
+        "google": "family=Source+Serif+4:ital,opsz,wght@0,60,200..900;1,60,200..900",
         "self": [],
         # Inter·JetBrains Mono·Caveat·Oswald·PT Serif·Old Standard TT 는 키릴 글자가 있다. 없는 것만 잇는다
         "only": {"Newsreader": ['"Source Serif 4"'], "Libre Franklin": ["Inter"]},
