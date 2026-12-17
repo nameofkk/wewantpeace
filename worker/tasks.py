@@ -794,9 +794,12 @@ def collect_market_data(self):
 def pregenerate_impact_briefs(self):
     """Impact Brief 사전 생성 — 상위 이슈 × 주요 홈 국가 조합을 미리 캐싱.
 
-    Batch API 대신 일반 API를 사용하되, 스케줄러로 오프피크 시간에 실행하여
-    사용자 요청 시 캐시 히트율을 극대화합니다.
     캐시 TTL 12시간 → 12시간마다 실행.
+
+    AI 는 부르지 않고 규칙 기반 문장만 만든다 (use_ai=False). 2026-12-17 운영에서 한 번에 300번을
+    공용 AI 로 몰아 부르자 Groq 429 194번, Gemini 429 144번(뉴스 묶음 분류 몫 하루 500회를 깎음),
+    Claude 57번(유료, 답이 잘려 전부 버림)이 나고 300건 중 297건이 결국 규칙 문장이었다.
+    배포 전에도 이 작업은 AI 키가 없어 규칙 문장만 만들었다. AI 로 미리 만들려면 유료 호출 예산부터 정할 것.
     """
     _record_heartbeat("pregenerate_impact_briefs")
 
@@ -845,7 +848,7 @@ def pregenerate_impact_briefs(self):
                         continue
 
                     try:
-                        brief = await _generate_impact_brief(cluster, home, "ko", db)
+                        brief = await _generate_impact_brief(cluster, home, "ko", db, use_ai=False)
                         response_data = {
                             "cluster_id": str(cluster.id),
                             "title": cluster.title or "",
@@ -866,8 +869,7 @@ def pregenerate_impact_briefs(self):
                             cluster.id, home, e,
                         )
 
-                    # Rate limiting: OpenAI API 보호
-                    await asyncio.sleep(0.3)
+                    await asyncio.sleep(0.05)  # DB 를 잠깐씩 쉬게 한다 (AI 는 안 부름)
 
         logger.info(
             "pregenerate_impact_briefs 완료: generated=%d skipped=%d",

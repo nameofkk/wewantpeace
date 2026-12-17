@@ -1014,19 +1014,45 @@ def _parse_json_object(text: str | None) -> dict | None:
     return out if isinstance(out, dict) else None
 
 
+# 한국어 JSON(네 칸 × 2~3문장)은 800토큰을 넘기기 쉽다. 잘리면 닫는 } 가 없어 ai_no_json 으로 버려졌다
+# (2026-12-17 운영: Claude 가 200 으로 답한 57건이 전부 버려짐).
+IMPACT_AI_MAX_TOKENS = 1500
+
+
+def _impact_ai_provider() -> str | None:
+    """영향 분석에 쓸 제공자. 기사 1건 분류와 같은 순서(Groq → Claude → OpenAI)를 따른다.
+    Gemini 는 하루 500회 한도를 뉴스 묶음 분류 몫으로 남겨야 해서 쓰지 않는다. 모두 막혔으면 None."""
+    try:
+        from worker.ai_config import get_single_provider
+        return get_single_provider()
+    except Exception:
+        return None
+
+
 def _shared_ai_json(system_prompt: str, user_prompt: str) -> dict | None:
     """공용 AI 를 한 번 부른다 (별도 스레드에서). JSON 모드를 모든 제공자가 받지 않아 글에서 JSON 을 꺼낸다."""
-    from worker.ai_config import get_client, get_model
-    client = get_client(timeout=IMPACT_AI_TIMEOUT_S)
-    response = client.chat.completions.create(
-        model=get_model(),
-        messages=[
-            {"role": "system", "content": system_prompt + "\nReturn only one JSON object, no other text."},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=0,
-        max_tokens=800,
-    )
+    from worker.ai_config import get_client_for, get_model_for
+    provider = _impact_ai_provider()
+    if provider is None:
+        raise RuntimeError("impact_ai_no_provider")
+    client = get_client_for(provider, timeout=IMPACT_AI_TIMEOUT_S)
+    try:
+        response = client.chat.completions.create(
+            model=get_model_for(provider),
+            messages=[
+                {"role": "system", "content": system_prompt + "\nReturn only one JSON object, no other text."},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=0,
+            max_tokens=IMPACT_AI_MAX_TOKENS,
+        )
+    except Exception as exc:
+        # 429 를 받으면 그 제공자를 잠시 막아 다음 호출이 다음 제공자로 넘어가게 한다.
+        # 예전엔 표시를 안 해서 미리 만들기 한 번에 Groq 429 194번·Gemini 429 144번을 계속 두드렸다.
+        if provider == "groq" and (getattr(exc, "status_code", None) == 429 or "429" in str(exc)[:200]):
+            from worker.ai_config import mark_rate_limited
+            mark_rate_limited(60.0)
+        raise  # Claude 는 claude_client 가 스스로 표시한다
     return _parse_json_object(response.choices[0].message.content)
 
 
@@ -1063,8 +1089,11 @@ async def _generate_impact_brief(
     lang: str,
     db: AsyncSession,
     commodity_prices: dict | None = None,
+    use_ai: bool = True,
 ) -> dict:
-    """AI를 사용하여 클러스터의 경제/무역/여행 영향 분석을 생성합니다."""
+    """AI를 사용하여 클러스터의 경제/무역/여행 영향 분석을 생성합니다.
+
+    use_ai=False 면 AI 를 부르지 않고 규칙 기반 문장만 만든다 (미리 만들기용, worker 참고)."""
 
     # 요금제 개편 P0-3: 기사 제목·본문은 AI 에 보내지 않는다. 묶음 제목(우리 글)·나라·심각도·교역 숫자만.
     # 묶음 제목이 'AI 학습 금지' 출처 기사 제목 그대로면(AI 제목 실패 시) 나라+분야 제목으로 바꿔 보낸다.
@@ -1133,7 +1162,7 @@ async def _generate_impact_brief(
     )
     tension_score = tension_q.scalar_one_or_none() or 0
 
-    if _shared_ai_available():
+    if use_ai and _shared_ai_available() and _impact_ai_provider() is not None:
         try:
             system_prompt = """You are an expert geopolitical risk analyst providing impact assessments for a conflict monitoring platform.
 
