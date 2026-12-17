@@ -47,13 +47,13 @@ const META_KO = {
   body: `<p>오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다.</p>
 <ul>
 <li>확인 기준: 서로 다른 매체 세 곳이 같은 일을 보도하면 확인됨으로 표시합니다. 여러 매체가 받아 쓴 통신사 기사는 한 곳으로 셉니다.</li>
-<li>출처: 기사마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.</li>
-<li>보는 방법: 지구본, 상황판, 신문 세 가지 화면</li>
+<li>출처: 소식마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.</li>
+<li>보는 방법: 지구본, 게시판, 신문 세 가지 화면</li>
 <li>나라별 순위: 최근 7일 동안 확인된 보도 수 기준, 15분마다 갱신</li>
-<li>알림: 내가 고른 곳에서 확인된 변화가 생기면 푸시 알림</li>
+<li>알림: 팔로우한 곳에 확인된 변화가 생기면 푸시 알림</li>
 <li>수집: 뉴스 RSS와 텔레그램 10분마다, GDELT 15분마다, ReliefWeb, USGS</li>
 </ul>`,
-  nav: `<a href="${SITE}/brief">주간 브리프</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/business">팀용 요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보처리방침</a>`,
+  nav: `<a href="${SITE}/brief">주간 브리핑</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/business">팀용 요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보 처리방침</a>`,
 };
 
 // app/layout.tsx 의 HOME_TITLE·HOME_DESC 와 같은 문장 (서치 콘솔 유입 검색어 war map live, global conflict tracker 기준, 12/17)
