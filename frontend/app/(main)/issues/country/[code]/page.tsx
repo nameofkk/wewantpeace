@@ -38,7 +38,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const code = params.code.toUpperCase();
   const isKo = searchParams.lang === "ko";
   const country = COUNTRY_NAMES[code];
-  const nameKo = country?.ko || code;
+  let nameKo = country?.ko || code;
+  if (!country) {
+    try {
+      nameKo = new Intl.DisplayNames(["ko"], { type: "region" }).of(code) || code;
+    } catch {
+      /* 코드 그대로 */
+    }
+  }
   let nameEn = country?.en || code;
   if (!country) {
     try {
@@ -50,8 +57,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
   const titleEn = `${nameEn}: live conflict tracker and weekly brief`;
   const descEn = `What is happening in ${nameEn} right now, checked against multiple independent sources. Free weekly email brief.`;
-  const title = isKo ? `${nameKo} 긴장도` : titleEn;
-  const desc = isKo ? "오늘 세계에서 달라진 일과 그 일을 보도한 곳" : descEn;
+  // 12/17 검색 점검: 한국어 제목 "긴장도"는 숨긴 0~100 점수(12/13 결정) 시절 말이라 바꿨다
+  const title = isKo ? `${nameKo}: 실시간 분쟁 트래커와 주간 브리프` : titleEn;
+  const desc = isKo
+    ? `${nameKo}에서 지금 달라진 일과 그 일을 보도한 매체. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다. 무료 주간 메일 브리프.`
+    : descEn;
   const canonicalUrl = `https://www.wewantpeace.live/issues/country/${code.toLowerCase()}`;
   const ogImage = `${canonicalUrl}/og`;
 
@@ -69,7 +79,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       url: canonicalUrl,
       siteName: "WeWantPeace",
       locale: "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, type: "image/png" }],
+      images: [{ url: ogImage, width: 1200, height: 630, type: "image/png", alt: titleEn }],
     },
     twitter: {
       card: "summary_large_image",
