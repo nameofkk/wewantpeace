@@ -6,6 +6,7 @@ import { OnboardingGuard } from "@/components/ui/onboarding-guard";
 import { LANG_COOKIE, UI_LANGS } from "@/lib/languages";
 import { V2_HOME } from "@/lib/v2-home";
 import { ldJson, siteGraph } from "@/lib/seo/jsonld";
+import { RETIRED_TABLE } from "@/lib/v2-retired";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wewantpeace.live";
 const HOME_TITLE = "Live War Map & Global Conflict Tracker | WeWantPeace";
@@ -82,13 +83,22 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#04070c",
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-};
+// 토스 미니앱 묶음(build-toss.sh)인지. 빌드 때 정해지는 값이라 웹 빌드 결과에는 아래 토스 전용 부분이 안 들어간다
+const IS_TOSS = process.env.NEXT_PUBLIC_IS_TOSS_MINIAPP === "true";
+
+export const viewport: Viewport = IS_TOSS
+  ? // 토스: 불필요한 확대·축소 금지(2026-03-28 반려·노출 중단 사유, 앱인토스 "확대·축소(핀치 줌) 막기"). 지구본 확대는 캐빈이 직접 처리
+    { themeColor: "#04070c", width: "device-width", initialScale: 1, maximumScale: 1, userScalable: false }
+  : {
+      themeColor: "#04070c",
+      width: "device-width",
+      initialScale: 1,
+      maximumScale: 5,
+      userScalable: true,
+    };
+
+// 토스 묶음 전용 첫 스크립트: 옛 화면 주소(/home 등, 토스 콘솔 주요 기능 바로가기)를 캐빈 창으로 (웹은 middleware.ts 가 한다)
+const TOSS_ROUTES = `(function(){try{var T=${JSON.stringify(RETIRED_TABLE)};var p=location.pathname.replace(/[/]+$/,'')||'/';var t=Object.prototype.hasOwnProperty.call(T.exact,p)?T.exact[p]:null;if(!t)for(var i=0;i<T.prefix.length;i++){var x=T.prefix[i];if(p===x[0]||p.indexOf(x[0]+'/')===0){t=x[1];break}}if(t)location.replace(t)}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -98,7 +108,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="" suppressHydrationWarning>
       <head>
-        {/* SAFE: 테마/언어 깜빡임 방지 인라인 스크립트. 개발자 작성 리터럴만 사용, 사용자 입력 없음 */}
+        {/* SAFE: 토스 묶음 전용 주소 옮기기. 개발자 작성 상수(lib/v2-retired.ts)만 직렬화, 사용자 입력 없음 */}
+        {IS_TOSS && V2_HOME && <script dangerouslySetInnerHTML={{ __html: TOSS_ROUTES }} />}
         {/* SAFE: 테마/언어 깜빡임 방지 인라인 스크립트. 개발자 작성 리터럴만 사용, 사용자 입력 없음 */}
         <script dangerouslySetInnerHTML={{ __html: `try {
               var s = JSON.parse(localStorage.getItem('wwp-store') || '{}');

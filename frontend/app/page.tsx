@@ -3,6 +3,11 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { V2_HOME } from "@/lib/v2-home";
+import { V2App } from "@/components/v2/V2App";
+
+// 토스 미니앱 묶음(build-toss.sh, 정적 파일)은 미들웨어가 없어 / 를 /v2 로 바꿔 보여 줄 수 없다.
+// 그래서 / 에서 캐빈을 바로 그린다 (캐빈 안의 / 링크·#창 주소가 웹과 똑같이 동작). 웹 빌드에는 영향 없음
+const TOSS_CABIN = V2_HOME && process.env.NEXT_PUBLIC_IS_TOSS_MINIAPP === "true";
 
 /**
  * Root page: client-side redirect.
@@ -13,6 +18,10 @@ import { V2_HOME } from "@/lib/v2-home";
  * SEO: Hidden content for search bots that don't execute JavaScript.
  */
 export default function RootPage() {
+  return TOSS_CABIN ? <V2App /> : <RedirectRoot />;
+}
+
+function RedirectRoot() {
   const router = useRouter();
 
   useEffect(() => {

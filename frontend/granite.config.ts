@@ -19,8 +19,10 @@ export default defineConfig({
   webViewProps: {
     type: 'partner',
   },
+  // 토스 내비게이션 바의 뒤로가기는 끈다: 캐빈은 창마다 자기 Back 이 있어서 둘이 같이 보이면 반려된다
+  // (2026-03-28 반려·노출 중단 사유 1). 휴대폰 뒤로가기는 캐빈 주소의 # 기록으로 창을 닫는다.
   navigationBar: {
-    withBackButton: true,
+    withBackButton: false,
     withHomeButton: false,
   },
   permissions: [],
