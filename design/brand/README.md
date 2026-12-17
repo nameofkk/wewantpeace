@@ -53,6 +53,8 @@
 | 시작 화면 | 둥근 네모를 투명 판 가운데에 (Expo 62.5%, TWA 61.9%, 예전과 같음) | Expo `splash-icon.png` · TWA `drawable-*/splash.png` 5가지 |
 | 플레이 대표 그림 | `proposal-1217/feature-graphic-1024x500.png` 를 그대로 복사 | `docs/store-assets/2026-12/feature-graphic-1024x500.png` |
 
+시안·`/v2` 속 기기 목업(같은 날): 홈 5단계와 위젯 창(`#widgets`)에서 앱 아이콘이 나오는 자리, 곧 PC 알림·PC 독·휴대폰 잠금화면 알림·위젯 창의 PC 알림과 독·아이폰 홈 화면 아이콘을 `icon-1024.png` 를 192px로 줄인 그림(시안 CSS 의 `--appico`)으로 바꿨습니다. 안드로이드 테마 아이콘(바탕화면 색으로 물드는 단색 아이콘), 위젯 머리 글자 옆, PC 메뉴 막대, 단색 잠금화면 위젯은 실제 기기에서도 단색이라 줄 마크 그대로입니다. 아이콘을 다시 바꾸면 `--appico` 도 같이 다시 만듭니다.
+
 바꾸지 않은 것: 16·32px 탭 아이콘(`favicon.ico`, `favicon-16/32`), Expo `favicon.png`(48px 줄 마크), 단색 아이콘(`icon-monochrome-512.png`, `android-icon-monochrome.png`), 알림 아이콘·배지, 메일·옛 화면 로고, 링크 공유 미리보기(`og-image*`). 작은 자리에서는 줄 마크가 더 잘 읽혀서입니다.
 
 남은 일(신혁님): 플레이 콘솔·앱 스토어 커넥트·토스 콘솔에 새 아이콘과 대표 그림 올리기. 운영 웹 반영은 `claude/redesign-v2` 를 `main` 에 합칠 때 함께 나갑니다.
