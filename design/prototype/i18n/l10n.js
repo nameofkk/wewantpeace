@@ -128,6 +128,7 @@
 
   /* 줄바꿈 손질: 숫자와 그 뒤 단위가 서로 다른 줄로 갈라지지 않게 그 사이 공백을 줄바꿈 없는 공백(U+00A0)으로 바꿉니다.
    * 한국어 "다섯 개", "세 곳", "할 수 있습니다"의 "할 수", 중국어·일본어 "5 家" 처럼 숫자 뒤에 띄운 한자.
+   * 중국어·일본어에서 숫자 바로 뒤에 붙은 한자·가나("17日", "2つ")는 글자 사이에서도 줄이 바뀌므로 단어 잇개(U+2060)를 넣습니다.
    * 번역한 글과, 사전을 안 거치는 그 언어 글(서버가 보낸 기사 제목 등) 모두에 씁니다. norm() 이 U+00A0 을 공백으로 되돌려 사전 찾기는 그대로입니다 */
   var KO_NUM = '(\\d[\\d,.]*|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|스무|몇|여러|수십|수백|수천|첫|한두|두세|서너)';
   var KO_CTR = '(?:개|곳|명|건|번|가지|시간|분|초|일|주|달|개월|년|해|살|배|장|쪽|줄|칸|단계|차례|군데|개국|번째|위|계단|매체|나라|사람|편|회|차|대|자|글자|국|종|점|%)';
@@ -137,15 +138,36 @@
       GLUE = /^ko/.test(L.lang)
         ? [[new RegExp('(^|[\\s(\\[\u201c"\u2018\'])' + KO_NUM + ' (?=' + KO_CTR + ')', 'g'), '$1$2\u00a0'],
            [/(\S) 수 (?=(?:있|없))/g, '$1\u00a0수 ']]
-        : /^(zh|ja)/.test(L.lang) ? [[/(\d) (?=[\u3400-\u9fff])/g, '$1\u00a0']] : [];
+        : /^(zh|ja)/.test(L.lang) ? [[/(\d) (?=[\u3400-\u9fff])/g, '$1\u00a0'],
+           [/(\d)(?=[\u3040-\u30ff\u3400-\u9fff])/g, '$1\u2060']] : [];
     }
     for (var i = 0; i < GLUE.length; i++) s = s.replace(GLUE[i][0], GLUE[i][1]);
     return s;
   };
+  /* 숫자와 단위가 서로 다른 글 조각에 있을 때(<span class="num">$49</span>起, <b>3</b> 곳): 앞 조각 끝이 숫자면 이 조각 머리를 붙입니다 */
+  var BLK = /^(P|DIV|LI|DD|DT|TD|TH|H[1-6]|SECTION|ARTICLE|ASIDE|HEADER|FOOTER|MAIN|NAV|BUTTON|LABEL|FIGCAPTION|BLOCKQUOTE|BODY|UL|OL|DL|TABLE|TR|FORM|FIELDSET)$/;
+  var prevTxt = function (n) {
+    var p = n;
+    while (!p.previousSibling) {
+      p = p.parentNode;
+      if (!p || p.nodeType !== 1 || BLK.test(p.nodeName)) return '';
+    }
+    var q = p.previousSibling;
+    while (q && q.nodeType === 1 && !BLK.test(q.nodeName) && q.lastChild) q = q.lastChild;
+    return q && q.nodeType === 3 ? q.data : '';
+  };
+  var glueHead = function (n, s) {
+    if (/^ko/.test(L.lang)) {
+      if (!new RegExp('^ ' + KO_CTR).test(s)) return s;
+      return new RegExp('(^|[\\s(])' + KO_NUM + '$').test(prevTxt(n)) ? '\u00a0' + s.slice(1) : s;
+    }
+    if (!/^(zh|ja)/.test(L.lang) || !/^[ \u3040-\u30ff\u3400-\u9fff]/.test(s) || !/\d$/.test(prevTxt(n))) return s;
+    return /^ [\u3400-\u9fff]/.test(s) ? '\u00a0' + s.slice(1) : /^[\u3040-\u30ff\u3400-\u9fff]/.test(s) ? '\u2060' + s : s;
+  };
   var glueNode = function (n) {
     if (GLUE === null) glue('');
     if (!GLUE.length || skipEl(n.parentNode)) return;
-    var g = glue(n.data);
+    var g = glueHead(n, glue(n.data));
     if (g !== n.data) n.data = g;
   };
 
@@ -158,7 +180,7 @@
     if (outs.has(k)) { seenT.set(n, k); return; }
     var v = tr(k);
     if (v == null) { seenT.set(n, k); miss(k); glueNode(n); return; }
-    var out = glue(withSpace(raw, v));
+    var out = glueHead(n, glue(withSpace(raw, v)));
     seenT.set(n, norm(out));
     outs.add(norm(out));
     if (out !== raw) n.data = out;

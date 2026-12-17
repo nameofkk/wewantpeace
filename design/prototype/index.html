@@ -2438,6 +2438,8 @@ body.fdon #ckb{visibility:hidden}
 .fdft{padding-top:6px;margin-top:4px;border-top:1px solid rgba(31,33,38,.2);font-weight:500}
 .fdrh span,.fdft span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fdtx{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;font:14.5px/1.55 var(--ui)}
+/* 한국어 약관은 다른 언어 화면에서 열어도 어절 단위로 줄을 바꿈("7 / 일"처럼 숫자와 단위가 갈라지지 않게) */
+.fdtx:lang(ko){word-break:keep-all}
 .fdtx a{color:#1b3f88;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .fdu{padding-bottom:8px}
 .fdu.fdli{padding-bottom:3px}
