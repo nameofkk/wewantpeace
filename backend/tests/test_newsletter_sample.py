@@ -17,5 +17,6 @@ async def test_sample_uses_latest_weekly_edition(db):
         r = await newsletter_sample(lang=lang, refresh=0, db=db)
         html = r.body.decode()
         assert "TENSION INDEX" not in html
-        assert "195" not in html
+        # 옛 틀의 "195개국" 문구만 본다 (맨 숫자 "195" 는 기사 링크의 무작위 UUID 에도 나와 가끔 틀렸음)
+        assert "195 countries" not in html and "195개국" not in html
         assert "{{" not in html and "{%" not in html
