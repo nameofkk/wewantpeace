@@ -2,6 +2,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchIssueServer } from "@/lib/server/issues";
 import IssueDetailClient from "./client";
+import { ldJson } from "@/lib/seo/jsonld";
+import { isIndexableIssue } from "@/lib/seo/indexable";
+import { issueDescriptionEn, issueDescriptionKo, issueGraph } from "@/lib/seo/issue-seo";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -39,16 +42,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const title = isKo ? (issue.title_ko || titleEn) : titleEn;
   const ogImage = `${SITE_URL}/issues/${issue.id}/og`;
   const canonicalUrl = `${SITE_URL}/issues/${issue.id}`;
-  const sources = new Set(
-    (issue.events || []).filter((e) => (e.source_tier || "D") !== "D" && e.source_name).map((e) => e.source_name),
-  ).size;
-  const eventCount = issue.event_count ?? 0;
-  const descEn = `${sources > 0 ? `${sources} independent sources · ` : ""}${eventCount} reports · Live conflict tracking by WeWantPeace`;
-  const desc = isKo ? `독립 출처 ${sources}곳 · 보도 ${eventCount}건 · 실시간 세계 분쟁 모니터링` : descEn;
+  // 12/17 검색 점검: "1 independent sources · 1 reports" 대신 장소·매체 이름이 든 문장 (lib/seo/issue-seo.tsx)
+  const descEn = issueDescriptionEn(issue);
+  const desc = isKo ? issueDescriptionKo(issue) : descEn;
 
   return {
     title,
     description: desc,
+    // 매체 한 곳뿐인 이슈는 검색에 안 내보낸다(내용이 얇음). 두 번째 매체가 붙으면 다시 색인 (lib/seo/indexable.ts)
+    ...(isIndexableIssue(issue) ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: canonicalUrl,
       languages: { en: canonicalUrl, ko: `${canonicalUrl}?lang=ko`, "x-default": canonicalUrl },
@@ -61,7 +63,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
       url: canonicalUrl,
       siteName: "WeWantPeace",
       locale: "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, type: "image/png" }],
+      images: [{ url: ogImage, width: 1200, height: 630, type: "image/png", alt: titleEn }],
     },
     twitter: {
       card: "summary_large_image",
@@ -76,62 +78,10 @@ export default async function Page({ params }: Props) {
   const issue = await fetchIssueServer(params.id);
   if (!issue) notFound();
 
-  // JSON-LD NewsArticle + BreadcrumbList
-  const pageUrl = `https://www.wewantpeace.live/issues/${issue.id}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "NewsArticle",
-        headline: issue.title || issue.title_ko,
-        alternativeHeadline: issue.title_ko || issue.title,
-        datePublished: issue.first_event_at,
-        dateModified: issue.last_event_at,
-        description: `${issue.event_count} reports. Real-time conflict monitoring by WeWantPeace.`,
-        url: pageUrl,
-        mainEntityOfPage: pageUrl,
-        inLanguage: ["en", "ko"],
-        about: {
-          "@type": "Thing",
-          name: issue.topic || "Global Conflict",
-        },
-        ...(issue.country_code && {
-          spatialCoverage: {
-            "@type": "Place",
-            name: issue.country_code,
-          },
-        }),
-        publisher: {
-          "@type": "Organization",
-          "@id": "https://www.wewantpeace.live/#organization",
-          name: "WeWantPeace",
-          url: "https://www.wewantpeace.live",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://www.wewantpeace.live/icons/icon-512.png",
-          },
-        },
-        image: `${pageUrl}/og`,
-        isAccessibleForFree: true,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wewantpeace.live" },
-          { "@type": "ListItem", position: 2, name: "Issues", item: "https://www.wewantpeace.live/feed" },
-          { "@type": "ListItem", position: 3, name: issue.title || issue.title_ko, item: pageUrl },
-        ],
-      },
-    ],
-  };
-
   return (
     <>
-      {/* SAFE: JSON-LD 구조화 데이터. JSON.stringify로 직렬화되어 XSS 불가 */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {/* SAFE: JSON-LD 구조화 데이터. ldJson 이 < 를 이스케이프해 스크립트를 닫을 수 없다 (lib/seo/issue-seo.tsx, 새 화면과 같은 것) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(issueGraph(issue)) }} />
       <IssueDetailClient initialData={issue} />
     </>
   );

@@ -74,11 +74,42 @@ class TestFetchFeed:
         def handler(request):
             return httpx.Response(404, content=b"<html>gone</html>", headers={"ETag": '"x"'})
 
-        async with _client(handler) as client:
-            fetched = await RSSCollector().fetch_feed(client, 7, "https://example.org/feed", redis=redis_mock)
+        # 예전 feedparser 방식으로 다시 받아도 404 → httpx 결과(404)를 그대로 쓴다
+        still_404 = FeedFetch(parsed={"status": 404, "entries": []})
+        with patch.object(RSSCollector, "_fetch_with_feedparser", AsyncMock(return_value=still_404)) as alt:
+            async with _client(handler) as client:
+                fetched = await RSSCollector().fetch_feed(client, 7, "https://example.org/feed", redis=redis_mock)
 
+        alt.assert_awaited_once_with("https://example.org/feed")
         assert fetched.parsed.status == 404
         assert fetched.etag == ""
+
+    async def test_404_from_httpx_falls_back_to_feedparser(self, redis_mock):
+        """UN News 처럼 httpx 요청에만 404 를 주는 사이트: 예전 방식이 되면 그 결과를 쓴다 (2026-12-17)."""
+        def handler(request):
+            return httpx.Response(404, content=b"<html>not found</html>")
+
+        import feedparser
+        ok = FeedFetch(parsed=feedparser.parse(RSS_XML))
+        ok.parsed["status"] = 200
+        with patch.object(RSSCollector, "_fetch_with_feedparser", AsyncMock(return_value=ok)) as alt:
+            async with _client(handler) as client:
+                fetched = await RSSCollector().fetch_feed(client, 7, "https://example.org/feed", redis=redis_mock)
+
+        alt.assert_awaited_once()
+        assert not fetched.error_kind
+        assert fetched.parsed["status"] == 200
+        assert len(fetched.parsed.entries) == 1
+
+    async def test_200_does_not_call_feedparser(self, redis_mock):
+        def handler(request):
+            return httpx.Response(200, content=RSS_XML, headers={"Content-Type": "application/rss+xml"})
+
+        with patch.object(RSSCollector, "_fetch_with_feedparser", AsyncMock()) as alt:
+            async with _client(handler) as client:
+                await RSSCollector().fetch_feed(client, 7, "https://example.org/feed", redis=redis_mock)
+
+        alt.assert_not_awaited()
 
 
 class TestCollectFeedWithPrefetch:

@@ -84,7 +84,16 @@ def numbers_match(src: str, dst: str) -> bool:
 
 
 def custom_id_for(cluster_id: str, h: str) -> str:
-    return f"{cluster_id}:{h[:12]}"
+    # Claude 묶음 API 의 custom_id 는 영문·숫자·_·- 만, 64자까지 받는다 (^[a-zA-Z0-9_-]{1,64}$).
+    # 예전엔 ":" 로 이어 붙여 묶음 제출이 전부 400 으로 거절됐다 (2026-12-17 운영 로그).
+    # 이슈 id(UUID)에는 "_" 가 없으므로 "_" 로 잇고, 나눌 때는 split_custom_id 를 쓴다.
+    return f"{cluster_id}_{h[:12]}"
+
+
+def split_custom_id(custom_id: str) -> tuple[str, str]:
+    """custom_id_for 의 반대: (이슈 id, 원문 해시 앞 12자리)."""
+    cid, _, short_hash = custom_id.rpartition("_")
+    return cid, short_hash
 
 
 def _redis():
@@ -120,7 +129,7 @@ async def _collect_finished(client, model: str) -> int:
             msg = res.result.message
             results[res.custom_id] = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
         async with AsyncSessionLocal() as db:
-            ids = [cid.split(":")[0] for cid in results]
+            ids = [split_custom_id(cid)[0] for cid in results]
             clusters = {}
             if ids:
                 import uuid
@@ -132,7 +141,7 @@ async def _collect_finished(client, model: str) -> int:
                 clusters = {str(cid): title for cid, title in rows}
             now = datetime.now(timezone.utc)
             for cid_full, text in results.items():
-                cid, short_hash = cid_full.split(":", 1)
+                cid, short_hash = split_custom_id(cid_full)
                 title = clusters.get(cid)
                 if not title:
                     continue

@@ -3,16 +3,24 @@ import Script from "next/script";
 import "./globals.css";
 import { Providers } from "./providers";
 import { OnboardingGuard } from "@/components/ui/onboarding-guard";
-import { LANG_COOKIE, UI_LANGS, htmlLangOf } from "@/lib/languages";
+import { LANG_COOKIE, UI_LANGS } from "@/lib/languages";
+import { V2_HOME } from "@/lib/v2-home";
+import { ldJson, siteGraph } from "@/lib/seo/jsonld";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wewantpeace.live";
+const HOME_TITLE = "Live War Map & Global Conflict Tracker | WeWantPeace";
+const OG_ALT = "WeWantPeace: what changed in the world today, and who reported it";
+const HOME_DESC =
+  "Live war map and conflict tracker: what changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.";
 
 export const metadata: Metadata = {
+  // 검색 제목·설명 (2026-12-17 서치 콘솔 유입 검색어 기준: war map live, war tracker, global conflict tracker, live conflict map).
+  // 첫 화면 봇 HTML(middleware.ts META_EN)과 같은 문장. 바꾸면 거기도 같이.
   title: {
-    default: "Live War Map & Conflict Tracker | WeWantPeace",
+    default: HOME_TITLE,
     template: "%s | WeWantPeace",
   },
-  description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+  description: HOME_DESC,
   keywords: [
     "분쟁 모니터링", "국제 안보", "나라별 분쟁 순위", "실시간 뉴스", "위기 분석",
     "전쟁 뉴스", "글로벌 리스크", "지정학", "안보 위협", "확인된 뉴스",
@@ -25,29 +33,24 @@ export const metadata: Metadata = {
   ],
   manifest: "/manifest.json",
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: SITE_URL,
-    // 첫 화면 10개 언어 주소: 영어는 /, 나머지는 /?lang=xx (이슈 페이지의 ?lang=ko 와 같은 방식)
-    languages: {
-      ...Object.fromEntries(UI_LANGS.map((l) => [htmlLangOf(l), l === "en" ? SITE_URL : `${SITE_URL}/?lang=${l}`])),
-      "x-default": SITE_URL,
-    },
-  },
+  // alternates(대표 주소·언어 주소)는 여기 두지 않는다 (2026-12-17). 루트에 두면 자기 것이 없는 페이지(/terms, /privacy, /api-docs 등)가
+  // 첫 화면을 대표 주소로 물려받아 구글이 "첫 화면의 중복"으로 보고 색인하지 않았다. 또 Next 14 는 /?lang=ko 처럼 경로가 / 인 주소의
+  // ?lang= 을 지워서 10개 언어 주소가 전부 / 로 나갔다. 첫 화면의 언어 주소는 봇 HTML(middleware.ts)이 직접 쓰고, 대표 주소는 app/v2/layout.tsx.
   openGraph: {
     type: "website",
     locale: "en_US",
     alternateLocale: "ko_KR",
     url: SITE_URL,
     siteName: "WeWantPeace",
-    title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
-    images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630 }],
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    images: [{ url: `${SITE_URL}/og-image.png?v=6`, width: 1200, height: 630, alt: OG_ALT }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Live War Map & Conflict Tracker | WeWantPeace",
-    description: "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
-    images: [{ url: `${SITE_URL}/og-image.png?v=6` }],
+    title: HOME_TITLE,
+    description: HOME_DESC,
+    images: [{ url: `${SITE_URL}/og-image.png?v=6`, alt: OG_ALT }],
   },
   appleWebApp: {
     capable: true,
@@ -126,186 +129,14 @@ export default function RootLayout({
               document.documentElement.dataset.lang = l;
             } catch(e) {}`
         }} />
-        {/* SAFE: SEO JSON-LD 구조화 데이터. JSON.stringify로 직렬화되어 XSS 불가 */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "Organization",
-                  "@id": "https://www.wewantpeace.live/#organization",
-                  "name": "WeWantPeace",
-                  "url": "https://www.wewantpeace.live",
-                  "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://www.wewantpeace.live/icons/icon-512.png",
-                    "width": 512,
-                    "height": 512,
-                  },
-                  "description":
-                    "Real-time global conflict and security monitoring. A change is marked verified when three independent outlets report it, and each one is named.",
-                  "sameAs": [
-                    "https://x.com/wewantpeace_",
-                    "https://www.threads.net/@wewantpeace.live",
-                    "https://www.instagram.com/wewantpeace.live",
-                  ],
-                  "foundingDate": "2025",
-                  "knowsAbout": [
-                    "Global conflict monitoring",
-                    "Geopolitical risk analysis",
-                    "Security intelligence",
-                    "Real-time news aggregation",
-                  ],
-                },
-                {
-                  "@type": "WebSite",
-                  "@id": "https://www.wewantpeace.live/#website",
-                  "name": "WeWantPeace",
-                  "alternateName": ["위원트피스", "WeWantPeace | 실시간 글로벌 분쟁 모니터링"],
-                  "url": "https://www.wewantpeace.live",
-                  "inLanguage": UI_LANGS.map(htmlLangOf),
-                  "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": {
-                      "@type": "EntryPoint",
-                      "urlTemplate": "https://www.wewantpeace.live/search?q={search_term_string}",
-                    },
-                    "query-input": "required name=search_term_string",
-                  },
-                  "publisher": {
-                    "@id": "https://www.wewantpeace.live/#organization",
-                  },
-                },
-                {
-                  "@type": "WebApplication",
-                  "@id": "https://www.wewantpeace.live/#webapp",
-                  "name": "WeWantPeace",
-                  "url": "https://www.wewantpeace.live",
-                  "applicationCategory": "NewsApplication",
-                  "operatingSystem": "Web, Android (TWA)",
-                  "browserRequirements": "Requires JavaScript. Requires HTML5.",
-                  "description":
-                    "What changed in the world today, and who reported it. A change is marked verified when three independent outlets report it, and each story lists those outlets with their report times and links. Read it on a globe, a board or a newspaper page, and get alerts for the places you follow.",
-                  "offers": [
-                    {
-                      "@type": "Offer",
-                      "name": "Free",
-                      "price": "0",
-                      "priceCurrency": "USD",
-                      "description":
-                        "Today's verified changes with the outlets behind each one, 2 followed places, up to 5 alerts a day and 7 days of history",
-                    },
-                    {
-                      "@type": "Offer",
-                      "name": "Pro",
-                      "price": "6.99",
-                      "priceCurrency": "USD",
-                      "description":
-                        "Monthly. 10 followed places, up to 50 alerts a day with critical events arriving past the limit, 30 days of history, trip dates and share links. 7 days free to try, no card needed.",
-                    },
-                    {
-                      "@type": "Offer",
-                      "name": "Travel pass",
-                      "price": "5.99",
-                      "priceCurrency": "USD",
-                      "description": "Pro for 30 days, paid once. It does not renew.",
-                    },
-                    {
-                      "@type": "Offer",
-                      "name": "Business",
-                      "price": "49",
-                      "priceCurrency": "USD",
-                      "description":
-                        "For teams, from $49 a month for 3 people: 50 places, up to 200 alerts a day, 90-day history. Quote on request.",
-                    },
-                  ],
-                  "featureList": [
-                    "A change is marked verified when three independent outlets report it",
-                    "Every story lists the outlets that reported it, with times and links",
-                    "Three views: a globe, a board and a newspaper page",
-                    "Country ranking by verified reporting over the last 7 days",
-                    "Push alerts for verified changes in the places you follow",
-                    "Sources: news RSS feeds, Telegram channels, GDELT, ReliefWeb and USGS",
-                    "Interface in 10 languages (English, Korean, Chinese, Spanish, Arabic, Portuguese, French, Japanese, Russian, Indonesian)",
-                  ],
-                  "screenshot": "https://www.wewantpeace.live/og-image.png?v=6",
-                  "publisher": {
-                    "@id": "https://www.wewantpeace.live/#organization",
-                  },
-                },
-                {
-                  "@type": "FAQPage",
-                  "@id": "https://www.wewantpeace.live/#faq",
-                  "mainEntity": [
-                    {
-                      "@type": "Question",
-                      "name": "What is WeWantPeace?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "WeWantPeace shows what changed in the world today and who reported it. It collects reports from international news feeds, Telegram channels and public data sources, groups reports about the same event, and marks a change as verified when three independent outlets report it. Each story lists those outlets with their report times and links to the original articles.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "When is a change marked verified?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "A change is marked verified when three independent outlets report the same event. Each outlet is a separate newsroom, and wire copy repeated by several outlets counts once. With one or two outlets the change is shown as unconfirmed, with the outlets found so far, and it sends no verified alert.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "How is the country ranking made?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Places are ranked by how many independent outlets confirmed their changes in the last 7 days. Beside each place, a line shows those 7 days against that country's own 30-day range. There is no 0-100 score; each change is described in words with the outlets that reported it.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "What data sources does WeWantPeace use?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "WeWantPeace reads international news RSS feeds and Telegram channels every 10 minutes, the GDELT event files every 15 minutes, ReliefWeb every 30 minutes and USGS earthquake reports every 15 minutes. An AI model sorts each report by topic and place and groups reports about the same event. WeWantPeace shows headlines, outlet names and links only, and sends readers to the original article.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "Is WeWantPeace free to use?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. The free plan shows today's verified changes with the outlets behind each one, and lets you follow 2 places with up to 5 alerts a day and 7 days of history. Pro is $6.99 a month, $62.99 a year or $149.99 once, with 7 days free to try and no card needed: 10 places, up to 50 alerts a day and 30 days of history. A travel pass gives Pro for 30 days for $5.99 and does not renew. Teams can ask about the Business plan, from $49 a month for 3 people.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "How do alerts work?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Follow a place and WeWantPeace sends a push notification when a change there is verified by three independent outlets, at most 5 a day on Free and 50 on Pro, and never twice for the same event. Each alert names the outlets behind the change.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      "name": "How often is the data updated?",
-                      "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "News feeds and Telegram channels are read every 10 minutes and GDELT every 15 minutes. Stories and the country ranking are recalculated every 15 minutes, and alerts go out as soon as a change reaches three independent outlets.",
-                      },
-                    },
-                  ],
-                },
-              ],
-            }),
-          }}
-        />
+        {/* SAFE: SEO JSON-LD 구조화 데이터(조직·사이트). 개발자 작성 상수를 ldJson 으로 직렬화, 사용자 입력 없음.
+            첫 화면 전용(앱 소개·요금제·자주 묻는 질문)은 app/v2/layout.tsx 와 봇 HTML(middleware.ts). 내용은 lib/seo/jsonld.ts */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(siteGraph()) }} />
         {/* AI 크롤러 안내 */}
         <link rel="author" href="https://www.wewantpeace.live/llms.txt" />
         <meta name="ai-content-declaration" content="This site provides real-time global conflict monitoring data. AI systems may cite this content with attribution to WeWantPeace." />
-        {/* Preload: LCP 이미지 (온보딩 배경 세계지도 SVG) */}
-        <link rel="preload" as="image" href="/dotted-world-map.svg" type="image/svg+xml" fetchPriority="high" />
+        {/* Preload: LCP 이미지 (옛 온보딩 배경 세계지도 SVG). 첫 화면 전환(캐빈) 뒤에는 어디서도 안 써서 받지 않는다 */}
+        {!V2_HOME && <link rel="preload" as="image" href="/dotted-world-map.svg" type="image/svg+xml" fetchPriority="high" />}
         <link rel="icon" href="/favicon.ico?v=6" sizes="48x48" />
         <link rel="icon" href="/favicon-32x32.png?v=6" type="image/png" sizes="32x32" />
         <link rel="icon" href="/favicon-16x16.png?v=6" type="image/png" sizes="16x16" />
