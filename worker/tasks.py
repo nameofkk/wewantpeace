@@ -2498,19 +2498,19 @@ def reconcile_delivery_logs(self):
                     )
                 )
                 for log in suppressed_logs.scalars().all():
-                    if log.spike_event_id is None:
-                        continue
+                    # build_missed_alert_summary 와 같은 기준(묶음 id)으로 중복을 보고 같은 값을 넣는다.
+                    # 예전엔 여기만 spike_event_id 를 넣어서, 0079 로 외래 키가 issue_clusters 로 바뀐 뒤엔 어긋난다.
                     existing = await db.execute(
                         select(UserMissedAlertSummary).where(
                             UserMissedAlertSummary.user_id == log.user_id,
-                            UserMissedAlertSummary.alert_cluster_id == log.spike_event_id,
+                            UserMissedAlertSummary.alert_cluster_id == log.cluster_id,
                         ).limit(1)
                     )
                     if existing.scalar_one_or_none() is None:
                         summary = UserMissedAlertSummary(
                             user_id=log.user_id,
                             cluster_id=log.cluster_id,
-                            alert_cluster_id=log.spike_event_id,
+                            alert_cluster_id=log.cluster_id,
                             reason=log.suppression_reason,
                         )
                         db.add(summary)
