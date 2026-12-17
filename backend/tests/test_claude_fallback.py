@@ -178,3 +178,18 @@ def test_numbers_must_match():
 def test_custom_id_fits_batch_limit():
     cid = tt.custom_id_for("0b5f3c1e-8d2a-4c7e-9f10-1234567890ab", tt.source_hash("x"))
     assert len(cid) <= 64
+
+
+def test_custom_id_matches_batch_api_pattern():
+    """Claude 묶음 API 는 custom_id 로 ^[a-zA-Z0-9_-]{1,64}$ 만 받는다 (":" 가 들어가면 묶음 전체 400)."""
+    import re
+    cid = tt.custom_id_for("0b5f3c1e-8d2a-4c7e-9f10-1234567890ab", tt.source_hash("Strike near Kharkiv"))
+    assert re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", cid)
+
+
+def test_split_custom_id_round_trip():
+    h = tt.source_hash("Strike near Kharkiv")
+    cid = tt.custom_id_for("0b5f3c1e-8d2a-4c7e-9f10-1234567890ab", h)
+    issue_id, short_hash = tt.split_custom_id(cid)
+    assert issue_id == "0b5f3c1e-8d2a-4c7e-9f10-1234567890ab"
+    assert h.startswith(short_hash) and len(short_hash) == 12

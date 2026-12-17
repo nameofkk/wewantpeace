@@ -42,6 +42,8 @@ RSS_DB_CONCURRENCY = max(1, int(os.environ.get("RSS_DB_CONCURRENCY", "3")))
 RSS_FETCH_TIMEOUT = 30.0
 # 바뀐 피드만 받기 위한 검증값(ETag/Last-Modified) 보관 기간
 RSS_VALIDATOR_TTL = 7 * 86400
+# httpx 가 이 상태를 받으면 404 로 세기 전에 예전 feedparser 방식으로 한 번 더 받아 본다
+_RETRY_WITH_FEEDPARSER = (403, 404, 410)
 
 
 @dataclass
@@ -500,6 +502,19 @@ class RSSCollector:
         parsed["status"] = resp.status_code
         parsed["href"] = str(resp.url)
         ok = resp.status_code < 400
+        if resp.status_code in _RETRY_WITH_FEEDPARSER:
+            # 일부 사이트는 이 httpx 요청에만 404/403 을 돌려준다. 2026-12-17 배포 직후
+            # UN News·UN 안보리 보도자료(둘 다 Fastly 뒤)가 그랬다: 예전 feedparser 방식으로는
+            # 배포 몇 분 전까지 정상이었는데 바뀐 뒤 세 번 연속 404 → 자동 비활성화.
+            # 404 로 세기 전에 예전 방식으로 한 번 더 받아 보고, 그쪽이 되면 그 결과를 쓴다.
+            alt = await self._fetch_with_feedparser(feed_url)
+            alt_status = alt.parsed.get("status") if alt.parsed is not None else None
+            if not alt.error_kind and isinstance(alt_status, int) and alt_status < 400:
+                logger.info(
+                    "RSS httpx %d, feedparser 방식은 %d → feedparser 결과 사용: %s",
+                    resp.status_code, alt_status, feed_url,
+                )
+                return alt
         return FeedFetch(
             parsed=parsed,
             etag=(resp.headers.get("etag") or "") if ok else "",
