@@ -29,7 +29,7 @@ def is_configured() -> bool:
     return bool(X_API_KEY and X_API_SECRET and X_ACCESS_TOKEN and X_ACCESS_SECRET)
 
 
-_CTA = "— WeWantPeace · 실시간 분쟁 추적"
+_CTA = "WeWantPeace · 실시간 분쟁 추적"
 
 # 토픽 → 해시태그 매핑 (국가 해시태그와 조합하여 1-2개 선택)
 _TOPIC_HASHTAGS: dict[str, str] = {
@@ -207,32 +207,29 @@ def _upload_media(image_source: str) -> str | None:
 
 
 def _build_reply_text(post: SocialPost) -> str | None:
-    """소스 링크를 포함한 답글 텍스트 생성.
+    """첫 답글(링크·출처). 링크는 본문이 아닌 첫 답글에 게시해야 노출 페널티 없음.
 
-    링크는 본문이 아닌 첫 번째 답글에 게시해야 노출 페널티 없음.
-    클러스터 ID가 있으면 이슈 상세 링크, 없으면 메인 링크.
-    클릭 유도 문구 포함.
+    생성기가 만든 출처 답글(post.reply_text)이 있으면 그것을 쓴다 (Threads 와 같은 글).
+    없을 때만 이슈 상세 링크 또는 메인 링크를 짧게 단다.
+    2026-12-17: 근거 없는 "195 countries · Updated every 3 min" 문구를 뺐다 (#30 과 같은 정리,
+    실제로는 뉴스 피드 10분·GDELT 15분 주기).
     """
-    base_url = "https://www.wewantpeace.live"
+    own = (getattr(post, "reply_text", None) or "").strip().replace("ref=threads", "ref=x")
+    if own and len(own) <= 280:  # 길면 자르지 않고(링크가 잘릴 수 있음) 아래 짧은 답글로
+        return own
 
-    tg = "https://t.me/wewantpeace_live"
+    base_url = "https://www.wewantpeace.live"
 
     if post.source_cluster_id:
         link = f"{base_url}/issues/{post.source_cluster_id}?lang=en"
         return (
-            "📊 Full timeline · sources · severity breakdown\n"
-            "타임라인 · 출처 · 심각도 분석 보기\n\n"
-            f"🔗 {link}\n"
-            f"📡 Telegram: {tg}\n\n"
-            "🆓 Free · 195 countries · Updated every 3 min"
+            "Timeline, sources and corrections for this story:\n"
+            f"{link}"
         )
 
     return (
-        "🌐 Real-time conflict monitoring across 195 countries\n"
-        "195개국 분쟁 상황 실시간 모니터링\n\n"
-        f"🔗 {base_url}\n"
-        f"📡 Telegram: {tg}\n\n"
-        "🆓 Free · No signup required"
+        "Verified conflict reports on a live globe. Free to read:\n"
+        f"{base_url}"
     )
 
 
