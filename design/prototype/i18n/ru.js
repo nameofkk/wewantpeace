@@ -3390,7 +3390,7 @@ WWPL10N.add("ru", {
   ],
   [
    "^Log in to see (the weekly report|your alerts|Business settings|the staff pages)$",
-   "Войдите, чтобы увидеть: $t1"
+   "Войдите, чтобы увидеть $t1"
   ],
   [
    "^(\\d) of 3$",
