@@ -2,6 +2,7 @@
 // 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
 //   예) node design/prototype/check/run.js before
 //       node design/prototype/check/run.js after t1024,l1280 console,board
+//       L10N=ko node design/prototype/check/run.js ko  → 그 언어 사전(i18n)과 글씨체 묶음(type)으로 열어 검사 (en ko zh es ar pt fr ja ru id)
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
 // 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
@@ -41,6 +42,8 @@ fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.joi
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
+for (const d of ['i18n', 'type']) if (fs.existsSync(path.join(ROOT_DIR, 'design/prototype', d))) fs.cpSync(path.join(ROOT_DIR, 'design/prototype', d), path.join(site, d), { recursive: true });
+const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
 (async () => {
   // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
@@ -58,7 +61,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    await p.goto('file://' + site + '/index.html' + Q + '#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of iv) {
@@ -194,6 +197,8 @@ fs.mkdirSync(OUT, { recursive: true });
         continue;
       }
       await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
+      // 언어 글꼴 조각(한국어 Pretendard 등)을 이 화면에서 처음 쓰는 글자 때문에 새로 받는 중이면, 다 받고 신문이 장을 다시 나눈 뒤에 잽니다
+      await p.evaluate(() => document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 20000))]) : 1); await p.waitForTimeout(400);
       // the payment stamp lands after the tablet is up; on the slow software renderer finish it before measuring
       if (v === 'paid') await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
@@ -342,7 +347,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // 남는 페이지: 화면마다, 장이 여러 장이면 장마다
     if (views.includes('pages')) {
       if (!iv.length) await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-      await p.goto('file://' + site + '/pages.html#' + PAGES[0]); await p.waitForTimeout(1500);
+      await p.goto('file://' + site + '/pages.html' + Q + '#' + PAGES[0]); await p.waitForTimeout(1500);
       // 넘김 애니메이션 겹·손, 시안 검토용 상태 버튼(배포 안 함)은 빼고 봅니다
       await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
       for (const r of PAGES) {

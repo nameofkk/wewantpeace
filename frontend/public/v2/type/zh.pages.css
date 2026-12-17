@@ -1,8 +1,6 @@
 /* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
  * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
 
-:root:lang(zh){font-synthesis:weight}
-:root:lang(zh){text-autospace:normal}
 :root:lang(zh):root{--head:"Newsreader","Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,Georgia,serif;--ui:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;--num:"JetBrains Mono","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",ui-monospace,monospace}
 :root:lang(zh) body{font-family:var(--ui);line-height:1.55}
 :root:lang(zh) .num{font-family:var(--num);letter-spacing:-.01em}
@@ -81,3 +79,6 @@ html:root:lang(zh).paged .rh{font-family:var(--num);line-height:1.25;letter-spac
 :root:lang(zh) .pcount{font-family:var(--num);line-height:normal}
 :root:lang(zh) .ov-bt{font-family:var(--num);line-height:1;letter-spacing:.03em}
 @media (max-width:640px){:root:lang(zh) .pbi .sg{letter-spacing:.033em}:root:lang(zh) .stack td[data-l]::before{font-family:var(--ui);line-height:normal}}
+:root:lang(zh){font-synthesis:weight small-caps}
+:root:lang(zh) .wag b{line-height:1.3}
+:root:lang(zh){text-autospace:normal}

@@ -398,7 +398,11 @@ const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.mat
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
+/* a language's own fonts come in slices by character (Korean Pretendard, Noto Serif KR): the paper's words call for slices that were not needed before,
+   so they load only after the sheet is laid out and the lines move a little. Lay the pages out again whenever such a load ends while the paper is open,
+   or a page edge falls through the middle of a line (12-17, check/run.js linecut on the Korean and Japanese paper) */
+const npFontRefit=()=>{if(NP.fr||!document.fonts||!document.fonts.addEventListener)return;NP.fr=1;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(NP.ft);NP.ft=setTimeout(()=>{if(paperOn)npFit('keep')},80)})};
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});npFontRefit();paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);

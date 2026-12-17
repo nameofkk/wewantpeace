@@ -1,9 +1,6 @@
 /* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
  * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
 
-:root:lang(ja){font-synthesis:weight}
-:root:lang(ja){text-autospace:normal}
-:root:lang(ja) :is(h1,h2,h3,h4,.pnm){word-break:auto-phrase}
 :root:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:normal}
 :root:lang(ja):root{--head:"Newsreader","Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",Georgia,serif;--ui:"Inter","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;--num:"JetBrains Mono","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,ui-monospace,monospace}
 :root:lang(ja) body{font-family:var(--ui);line-height:1.5}
@@ -288,3 +285,7 @@
 :root:lang(ja) #card .lynum{font-family:var(--head);line-height:1}
 @media(max-width:600px){:root:lang(ja) .lyro{line-height:1.4}}
 @media(max-width:400px){:root:lang(ja) .lpb .pl,:root:lang(ja) .lpb .ps{letter-spacing:.04em}}
+:root:lang(ja){font-synthesis:weight small-caps}
+:root:lang(ja) .wag b{line-height:1.3}
+:root:lang(ja){text-autospace:normal}
+:root:lang(ja) :is(h1,h2,h3,h4,.pnm){word-break:auto-phrase}

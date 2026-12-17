@@ -607,7 +607,7 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .lnt{position:absolute;left:1em;right:1em;bottom:6.8em;border-radius:1.8em;padding:.95em 1.1em;background:rgba(26,29,34,.66);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-columns:auto minmax(0,1fr);gap:.3em .8em;text-align:left;font-size:1.08em}
 .lnt .aico{grid-row:span 2;width:3em;height:3em;border-radius:.75em}
 .lnt .t{display:flex;justify-content:space-between;gap:.6em;font-weight:600}
-.lnt .t span{font-weight:400;color:rgba(233,238,245,.65)}
+.lnt .t span{font-weight:400;color:rgba(233,238,245,.65);white-space:nowrap}
 .lnt p{margin:0;color:rgba(233,238,245,.92);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .lkb{position:absolute;bottom:2.3em;width:3.8em;height:3.8em;border-radius:50%;background:rgba(233,238,245,.16)}
 .lkb.l{left:3em}.lkb.r{right:3em}
@@ -4335,7 +4335,11 @@ const paperEv=(root,inList)=>{root.addEventListener('input',e=>{if(!e.target.mat
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pst'))go(e.target)})};
 paperEv($('#ppr'),false);
 const mkFlap=(F,pr,c)=>{const fl=document.createElement('div');fl.className='flap '+c;fl.setAttribute('aria-hidden','true');const fc=document.createElement('div');fc.className='fc';const cl=pr.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));cl.querySelectorAll('img').forEach(x=>x.loading='eager');fc.append(cl);fl.append(fc);F.append(fl);cl.scrollTop=pr.scrollTop;return fl};
-const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
+/* a language's own fonts come in slices by character (Korean Pretendard, Noto Serif KR): the paper's words call for slices that were not needed before,
+   so they load only after the sheet is laid out and the lines move a little. Lay the pages out again whenever such a load ends while the paper is open,
+   or a page edge falls through the middle of a line (12-17, check/run.js linecut on the Korean and Japanese paper) */
+const npFontRefit=()=>{if(NP.fr||!document.fonts||!document.fonts.addEventListener)return;NP.fr=1;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(NP.ft);NP.ft=setTimeout(()=>{if(paperOn)npFit('keep')},80)})};
+const openPaper=()=>{const P=$('#paper'),F=$('#pfr'),pr=$('#ppr');HK.closeCard&&HK.closeCard();pr.innerHTML=paperHTML();pr.scrollTop=0;F.className='pfr flat rd';npFit('reset');if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(paperOn)npFit('keep')});npFontRefit();paperOn=true;document.body.classList.add('reading');markKeys();P.classList.add('on');
  clearTimeout(F._t1);clearTimeout(F._t2);clearTimeout(F._t3);clearTimeout(F._t4);F.querySelectorAll('.flap').forEach(x=>x.remove());if(RM){F.className='pfr flat';return}
  // the paper slides up from below the screen folded in four: the right half swings out from behind, then the bottom half, then it settles
  const mk=c=>mkFlap(F,pr,c);

@@ -349,8 +349,11 @@ def global_css(lang: str, cfg: dict) -> str:
     r = f":root:lang({lang})"
     out = []
     if cfg.get("cjk") or cfg.get("rtl"):
-        # 한글·한자·아랍 글자에는 기울임 글꼴이 없다. 억지로 기울이지 않게 (영어 글자는 그대로 기울임 글꼴)
-        out.append(f"{r}{{font-synthesis:weight}}")
+        # 한글·한자·아랍 글자에는 기울임 글꼴이 없다. 억지로 기울이지 않게 (영어 글자는 그대로 기울임 글꼴).
+        # 기울임만 막는다: 작은 대문자(신문 날짜줄 all-small-caps)까지 막으면 큰 대문자로 그려져 신문이 넘친다 (12-17 검사)
+        out.append(f"{r}{{font-synthesis:weight small-caps}}")
+        # 안드로이드 위젯 요일(큰 글자 한 줄, 행간 1.1): 한중일·아랍 글꼴은 글자 몸통이 영어보다 커서 아래 날짜 줄과 겹친다
+        out.append(f"{r} .wag b{{line-height:1.3}}")
     if lang in ("ja", "zh"):
         # 한자·가나와 영어·숫자 사이에 1/8 칸 띄움 (지원하는 브라우저만)
         out.append(f"{r}{{text-autospace:normal}}")
@@ -429,7 +432,8 @@ def build() -> dict:
             props |= {"lead"}; cfg["lead"] = LEAD_AR
         g = f"https://fonts.googleapis.com/css2?{cfg['google']}&display=swap"
         for suffix, items in parsed.items():
-            parts = [banner, face_css(lang, cfg), global_css(lang, cfg), "\n".join(rules_for(items, lang, cfg, props))]
+            # 언어 전체 규칙(global_css)은 맨 뒤: 같은 세기의 시안 규칙 복사본(.wag b 행간 등)보다 나중이어야 이긴다
+            parts = [banner, face_css(lang, cfg), "\n".join(rules_for(items, lang, cfg, props)), global_css(lang, cfg)]
             (HERE / f"{lang}{suffix}.css").write_text("\n".join(p for p in parts if p) + "\n", encoding="utf-8")
         manifest["langs"][lang] = {"google": g, "preload": preload_slices(lang) if "pretendard" in cfg.get("self", []) else []}
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

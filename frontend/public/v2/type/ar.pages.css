@@ -1,7 +1,6 @@
 /* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
  * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
 
-:root:lang(ar){font-synthesis:weight}
 :root:lang(ar):root{--head:"Newsreader","Noto Naskh Arabic","Geeza Pro","Times New Roman",Georgia,serif;--ui:"Inter","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;--num:"JetBrains Mono","Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,ui-monospace,monospace}
 :root:lang(ar) body{font-family:var(--ui);line-height:1.55}
 :root:lang(ar) .num{font-family:var(--num)}
@@ -80,3 +79,5 @@ html:root:lang(ar).paged .rh{font-family:var(--num);line-height:1.25}
 :root:lang(ar) .pcount{font-family:var(--num);line-height:normal}
 :root:lang(ar) .ov-bt{font-family:var(--num);line-height:1}
 @media (max-width:640px){:root:lang(ar) .stack td[data-l]::before{font-family:var(--ui);line-height:normal}}
+:root:lang(ar){font-synthesis:weight small-caps}
+:root:lang(ar) .wag b{line-height:1.3}
