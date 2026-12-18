@@ -125,6 +125,18 @@ def _handle_error(exc: Exception) -> None:
         mark_claude_unavailable(3600.0, str(exc))
 
 
+def _caller_name() -> str:
+    """이 모듈·ai_config 밖에서 Claude 를 부른 첫 함수 이름 (사용량 로그용)."""
+    import sys
+    f = sys._getframe(1)
+    while f is not None:
+        fn = f.f_code.co_filename
+        if not (fn.endswith("claude_client.py") or fn.endswith("ai_config.py")):
+            return f.f_code.co_name
+        f = f.f_back
+    return "?"
+
+
 def create_message(
     system: str,
     user: str,
@@ -156,8 +168,10 @@ def create_message(
     text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
     try:
         u = msg.usage
-        logger.debug("Claude usage in=%s cache_read=%s cache_write=%s out=%s",
-                     u.input_tokens, u.cache_read_input_tokens, u.cache_creation_input_tokens, u.output_tokens)
+        # 운영 로그로 하루 사용량·비용을 잴 수 있게 INFO 로 남긴다 (어느 기능이 불렀는지 함께)
+        logger.info("Claude 사용: caller=%s in=%s cache_read=%s cache_write=%s out=%s",
+                    _caller_name(), u.input_tokens, u.cache_read_input_tokens or 0,
+                    u.cache_creation_input_tokens or 0, u.output_tokens)
     except Exception:
         pass
     return _clean_json_text(text) if json_mode else text.strip()
