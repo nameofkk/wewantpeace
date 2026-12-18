@@ -172,17 +172,14 @@ export async function signInWithToss(): Promise<{
   user: FirebaseUser | null;
   isNewUser: boolean;
 }> {
-  const { createAsyncBridge } = await import("@apps-in-toss/bridge-core");
-  const appLogin = createAsyncBridge<
-    [],
-    { authorizationCode: string; referrer: string }
-  >("appLogin");
+  // SDK 3.x: 옛 @apps-in-toss/bridge-core 는 없어지고 web-framework 의 TossAuth.login 을 쓴다 (주고받는 값은 같다)
+  const { TossAuth } = await import("@apps-in-toss/web-framework");
 
   // 1. 토스 네이티브 로그인 → authorizationCode 획득
   let authorizationCode: string;
   let referrer: string = "DEFAULT";
   try {
-    const result = await appLogin();
+    const result = await TossAuth.login();
     authorizationCode = result.authorizationCode;
     referrer = result.referrer || "DEFAULT";
   } catch (e) {

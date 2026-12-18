@@ -309,7 +309,67 @@ def _send_email_bulk(recipients: list[tuple], from_addr: str | None = None):
 
     return {"sent": sent, "failed": failed, "errors": errors}
 
-ADMIN_SETTINGS_KEY = "admin:settings:v1"
+from backend.app.services.site_settings import (  # noqa: E402
+    SITE_SETTINGS_KEY as ADMIN_SETTINGS_KEY,
+    APPLIED as _SETTINGS_APPLIED,
+    PENDING_UI as _SETTINGS_PENDING,
+    NOTICE_MAX as _NOTICE_MAX,
+    read_site_settings,
+    write_site_settings,
+)
+
+# 관리 콘솔에는 관리자 이름·개인 메일을 보이지 않는다. 누가 했는지는 역할 이름으로만 (2026-12-17 콘솔 개편)
+_ROLE_LABELS = {"admin": "운영팀 · 관리자", "moderator": "운영팀 · 운영자"}
+_EMAIL_RE = re.compile(r"([A-Za-z0-9._%+-]{1,2})[A-Za-z0-9._%+-]*@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")
+# 주소 안의 키·토큰 쿼리 (?api_key=..., &token=..., &sig=...) 와 주소 안 아이디:비밀번호@
+_SECRET_QS_RE = re.compile(
+    r"((?:^|[?&;])[A-Za-z0-9_.\-]*(?:key|token|secret|sig|signature|password|passwd|auth|credential)[A-Za-z0-9_.\-]*=)[^&#\s\"']+",
+    re.I,
+)
+_URL_USERINFO_RE = re.compile(r"(https?://)[^/@\s]+@", re.I)
+
+
+def _role_label(role: str | None) -> str:
+    return _ROLE_LABELS.get(role or "", "운영팀")
+
+
+def _mask_email(text_value: str) -> str:
+    return _EMAIL_RE.sub(lambda m: f"{m.group(1)}•••••@{m.group(2)}", text_value)
+
+
+def _mask_detail(value):
+    """감사 기록 detail 안의 메일 주소를 가린다 (예전 기록에 남아 있는 것까지)."""
+    if isinstance(value, str):
+        return _mask_email(value)
+    if isinstance(value, dict):
+        return {k: _mask_detail(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_mask_detail(v) for v in value]
+    return value
+
+
+def _mask_secret_url(value):
+    """응답에 내보내는 주소·오류 문구에서 키·토큰 값을 ••• 로 바꾼다. 저장된 값은 그대로 둔다."""
+    if not value or not isinstance(value, str):
+        return value
+    value = _URL_USERINFO_RE.sub(r"\1•••@", value)
+    return _SECRET_QS_RE.sub(r"\1•••", value)
+
+
+def _mask_secrets_deep(value):
+    if isinstance(value, str):
+        return _mask_secret_url(value)
+    if isinstance(value, dict):
+        return {k: _mask_secrets_deep(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_mask_secrets_deep(v) for v in value]
+    return value
+
+
+def _reason(text_value: str | None) -> str | None:
+    """관리자가 적은 사유. 비었으면 None, 길면 500자에서 자른다."""
+    t = (text_value or "").strip()
+    return t[:500] or None
 
 
 @router.get("/ping")
@@ -484,8 +544,13 @@ class UserPatch(BaseModel):
     plan: Optional[str] = None
     status: Optional[str] = None
     role: Optional[str] = None
-    suspended_until: Optional[str] = None
+    suspended_until: Optional[str] = None  # 정지 끝 시각. null 을 보내면 '풀 때까지'
     suspend_reason: Optional[str] = None
+    reason: Optional[str] = None  # 관리자 기록에 남길 사유 (사용자에게는 안 보임)
+
+
+_USER_STATUSES = ("active", "suspended", "deleted")
+_USER_ROLES = ("user", "moderator", "admin")
 
 
 @router.get("/users")
@@ -676,11 +741,25 @@ async def update_user(
     if not user:
         raise HTTPException(404, detail="사용자를 찾을 수 없습니다.")
 
+    sent = body.model_fields_set
+    if body.status is not None and body.status not in _USER_STATUSES:
+        raise HTTPException(422, detail="status 는 active, suspended, deleted 중 하나입니다.")
+    if body.role is not None and body.role not in _USER_ROLES:
+        raise HTTPException(422, detail="role 은 user, moderator, admin 중 하나입니다.")
+    # 자기 계정을 정지·탈퇴시키거나 관리자 역할을 내려놓으면 콘솔에 다시 못 들어온다
+    if user.id == admin.id and (
+        (body.status is not None and body.status != "active")
+        or (body.role is not None and body.role != "admin")
+    ):
+        raise HTTPException(400, detail="내 계정의 상태와 역할은 여기서 바꿀 수 없습니다.")
+
     changes = {}
+    before = {}
     if body.plan is not None:
         # 요금제 개편(2026-12-14): 업무용(business)은 문의 뒤 관리자가 여기서 올린다. Pro+ 는 판매 중단
         if body.plan not in ("free", "pro", "business"):
             raise HTTPException(422, detail="plan 은 free, pro, business 중 하나입니다.")
+        before["plan"] = user.plan
         user.plan = body.plan
         changes["plan"] = body.plan
         # 어드민 수동 플랜 설정 플래그 (expire_subscriptions 다운그레이드 방지)
@@ -698,18 +777,41 @@ async def update_user(
             for sub in active_subs.scalars().all():
                 sub.status = "cancelled"
                 changes.setdefault("cancelled_subscriptions", []).append(str(sub.id))
-    if body.status is not None:
+    if body.status is not None and body.status != user.status:
+        before["status"] = user.status
         user.status = body.status
         changes["status"] = body.status
-    if body.role is not None:
+        if body.status == "active":
+            # 정지 풀기: 정지 끝 시각·사유도 같이 지운다 (남아 있으면 다시 정지된 것처럼 보임)
+            if user.suspended_until is not None or user.suspend_reason:
+                before["suspended_until"] = user.suspended_until.isoformat() if user.suspended_until else None
+                before["suspend_reason"] = user.suspend_reason
+            user.suspended_until = None
+            user.suspend_reason = None
+    if body.role is not None and body.role != user.role:
+        before["role"] = user.role
         user.role = body.role
         changes["role"] = body.role
-    if body.suspended_until is not None:
-        user.suspended_until = datetime.fromisoformat(body.suspended_until)
-        changes["suspended_until"] = body.suspended_until
-    if body.suspend_reason is not None:
-        user.suspend_reason = body.suspend_reason
-        changes["suspend_reason"] = body.suspend_reason
+    if "suspended_until" in sent and (body.status or user.status) == "suspended":
+        try:
+            until = datetime.fromisoformat(body.suspended_until) if body.suspended_until else None
+        except ValueError:
+            raise HTTPException(422, detail="suspended_until 은 ISO 시각이어야 합니다.")
+        if until is not None and until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        user.suspended_until = until
+        changes["suspended_until"] = until.isoformat() if until else None
+    elif body.status == "suspended":
+        # 기간 없이 정지 = 풀 때까지
+        user.suspended_until = None
+        changes["suspended_until"] = None
+    if body.suspend_reason is not None and (body.status or user.status) == "suspended":
+        user.suspend_reason = body.suspend_reason.strip()[:500] or None
+        changes["suspend_reason"] = user.suspend_reason
+    if before:
+        changes["before"] = before
+    if _reason(body.reason):
+        changes["reason"] = _reason(body.reason)
 
     await db.flush()
     await _log_action(db, admin, "update_user", "user", user_id, changes)
@@ -719,6 +821,7 @@ async def update_user(
 @router.delete("/users/{user_id}", status_code=204)
 async def delete_user(
     user_id: str,
+    reason: Optional[str] = Query(None, max_length=1000),
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
@@ -730,9 +833,14 @@ async def delete_user(
     user = result.scalar_one_or_none()
     if not user:
         raise HTTPException(404, detail="사용자를 찾을 수 없습니다.")
+    if user.id == admin.id:
+        raise HTTPException(400, detail="내 계정은 여기서 탈퇴 처리할 수 없습니다.")
+    detail = {"before": {"status": user.status}}
+    if _reason(reason):
+        detail["reason"] = _reason(reason)
     user.status = "deleted"
     await db.flush()
-    await _log_action(db, admin, "delete_user", "user", user_id)
+    await _log_action(db, admin, "delete_user", "user", user_id, detail)
 
 
 # ── 신고 관리 ─────────────────────────────────────────────────────────────────
@@ -926,7 +1034,9 @@ async def list_subscriptions(
         "total": total,
         "items": [
             {
-                "id": str(u.id),
+                # 구독을 고치는 PATCH /admin/subscriptions/{id} 에는 구독 id 를 보낸다. 관리자 부여(구독 없음)면 회원 id
+                "id": str(s.id) if s else str(u.id),
+                "subscription_id": str(s.id) if s else None,
                 "user_id": str(u.id),
                 "email": u.email,
                 "nickname": u.nickname,
@@ -1001,24 +1111,20 @@ async def list_payments(
 # ── 앱 설정 ──────────────────────────────────────────────────────────────────
 
 class AppSettings(BaseModel):
-    maintenance_mode: bool = False
-    allow_signup: bool = True
-    pro_price: int = 699
-    pro_plus_price: int = 999
-    notice_banner: str = ""
+    """가격(pro_price 등)은 받지 않는다. 스토어가 정한 가격을 쓴다. 보내도 무시."""
+    maintenance_mode: Optional[bool] = None
+    allow_signup: Optional[bool] = None
+    notice_banner: Optional[str] = None
+
+
+def _settings_out(values: dict) -> dict:
+    # effective: 모든 항목이 앱·웹에 반영되는지. applied 는 지금 반영되는 항목, pending 은 저장만 되는 항목
+    return {**values, "effective": not _SETTINGS_PENDING, "applied": list(_SETTINGS_APPLIED), "pending": list(_SETTINGS_PENDING)}
 
 
 @router.get("/settings")
 async def get_settings(admin: User = Depends(require_admin)):
-    import json
-    try:
-        redis = get_redis()
-        cached = await redis.get(ADMIN_SETTINGS_KEY)
-        if cached:
-            return json.loads(cached)
-    except Exception as e:
-        logger.debug("admin: %s", e)
-    return AppSettings().dict()
+    return _settings_out(await read_site_settings())
 
 
 @router.patch("/settings")
@@ -1027,14 +1133,21 @@ async def update_settings(
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
-    import json
+    if body.notice_banner is not None and len(body.notice_banner.strip()) > _NOTICE_MAX:
+        raise HTTPException(422, detail=f"공지 띠 문구는 {_NOTICE_MAX}자까지입니다.")
+    current = await read_site_settings()
+    new = dict(current)
+    for k, v in body.model_dump(exclude_none=True).items():
+        new[k] = v.strip() if isinstance(v, str) else v
     try:
-        redis = get_redis()
-        await redis.set(ADMIN_SETTINGS_KEY, json.dumps(body.dict()))
+        saved = await write_site_settings(new)
     except Exception as e:
-        logger.debug("admin: %s", e)
-    await _log_action(db, admin, "update_settings", detail=body.dict())
-    return body
+        logger.warning("admin settings save failed: %s", e)
+        raise HTTPException(503, detail="설정을 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.")
+    diff = {k: saved[k] for k in saved if saved[k] != current.get(k)}
+    if diff:
+        await _log_action(db, admin, "update_settings", detail={**diff, "before": {k: current.get(k) for k in diff}})
+    return _settings_out(saved)
 
 
 # ── 클러스터 관리 ───────────────────────────────────────────────────────────
@@ -1059,6 +1172,7 @@ async def list_clusters(
     limit: int = Query(20, ge=1, le=100),
     search: Optional[str] = Query(None),
     severity: Optional[int] = Query(None),
+    severity_min: Optional[int] = Query(None, ge=0, le=5),
     topic: Optional[str] = Query(None),
     country: Optional[str] = Query(None),
     flagged: Optional[bool] = Query(None),
@@ -1079,6 +1193,8 @@ async def list_clusters(
         )
     if severity is not None:
         q = q.where(IssueCluster.severity == severity)
+    if severity_min is not None:
+        q = q.where(IssueCluster.severity >= severity_min)
     if topic:
         q = q.where(IssueCluster.topic == topic)
     if country:
@@ -1723,13 +1839,14 @@ async def list_sources(
                 "tier": ch.tier,
                 "base_confidence": round(ch.base_confidence, 2),
                 "language": ch.language,
-                "feed_url": ch.feed_url,
-                "api_endpoint": ch.api_endpoint,
+                # 키·토큰이 쿼리에 붙은 주소가 있어서 응답에서는 가린다 (DB 값은 그대로)
+                "feed_url": _mask_secret_url(ch.feed_url),
+                "api_endpoint": _mask_secret_url(ch.api_endpoint),
                 "topics": ch.topics or [],
                 "geo_focus": ch.geo_focus or [],
                 "is_active": ch.is_active,
                 "created_at": ch.created_at.isoformat(),
-                "collect_status": collect_statuses.get(ch.id),
+                "collect_status": _mask_secrets_deep(collect_statuses.get(ch.id)),
                 "events_24h": activity.get(ch.id, {}).get("events_24h", 0),
                 "last_event_at": (activity[ch.id]["last_event_at"].isoformat()
                                   if activity.get(ch.id, {}).get("last_event_at") else None),
@@ -1939,9 +2056,9 @@ async def list_feedbacks(
     nickname_map: dict[uuid.UUID, str] = {}
     if user_ids:
         user_result = await db.execute(
-            select(User.id, User.nickname, User.email).where(User.id.in_(user_ids))
+            select(User.id, User.nickname).where(User.id.in_(user_ids))
         )
-        nickname_map = {row.id: (row.nickname or row.email or "익명") for row in user_result.all()}
+        nickname_map = {row.id: (row.nickname or "익명") for row in user_result.all()}
 
     return {
         "total": total,
@@ -2125,26 +2242,42 @@ async def list_admin_logs(
     logs = result.scalars().all()
 
     admin_ids = list({l.admin_id for l in logs if l.admin_id})
-    nickname_map: dict[uuid.UUID, str] = {}
+    role_map: dict[uuid.UUID, str] = {}
     if admin_ids:
-        ur = await db.execute(select(User.id, User.nickname).where(User.id.in_(admin_ids)))
-        nickname_map = {row.id: row.nickname for row in ur.all()}
+        ur = await db.execute(select(User.id, User.role).where(User.id.in_(admin_ids)))
+        role_map = {row.id: row.role for row in ur.all()}
 
     return {
         "total": total,
         "items": [
             {
                 "id": l.id,
-                "admin_nickname": nickname_map.get(l.admin_id) if l.admin_id else None,
+                # 관리자 이름·메일 대신 역할 이름만 (예: "운영팀 · 관리자")
+                "admin_label": _role_label(role_map.get(l.admin_id)) if l.admin_id else "자동 작업",
                 "action": l.action,
                 "target_type": l.target_type,
                 "target_id": l.target_id,
-                "detail": l.detail,
+                "detail": _mask_detail(l.detail),
                 "created_at": l.created_at.isoformat(),
             }
             for l in logs
         ],
     }
+
+
+class EmailViewBody(BaseModel):
+    target_type: str
+    target_id: str
+
+
+@router.post("/audit/email-view", status_code=204)
+async def log_email_view(
+    body: EmailViewBody,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """관리 콘솔에서 가려 둔 메일 주소를 '보기'로 열면 기록만 남긴다 (메일 주소 자체는 남기지 않음)."""
+    await _log_action(db, admin, "email_view", body.target_type[:32], body.target_id[:64])
 
 
 # ── 마케팅 동의 관리 ──────────────────────────────────────────────────────────
@@ -2185,6 +2318,7 @@ async def list_marketing_users(
 @router.get("/marketing/export-csv")
 async def export_marketing_csv(
     plan: Optional[str] = Query(None),
+    reason: Optional[str] = Query(None, max_length=1000),
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
@@ -2205,7 +2339,10 @@ async def export_marketing_csv(
     for row in rows:
         writer.writerow([row.email, row.nickname or "", row.plan])
 
-    await _log_action(db, admin, "export_marketing_csv", detail={"count": len(rows)})
+    detail = {"rows": len(rows), "plan_filter": plan or "all"}
+    if _reason(reason):
+        detail["purpose"] = _reason(reason)
+    await _log_action(db, admin, "export_marketing_csv", detail=detail)
 
     output.seek(0)
     return StreamingResponse(
@@ -3056,9 +3193,11 @@ async def list_partners(
     segment: Optional[str] = Query(None),
     channel: Optional[str] = Query(None),
     search: Optional[str] = Query(None),
+    q_param: Optional[str] = Query(None, alias="q"),
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
+    search = search or q_param  # 다른 목록과 같이 q 로도 검색 (예전 search 도 그대로)
     q = select(Partner)
     filters = []
     if status:
@@ -3069,7 +3208,11 @@ async def list_partners(
         filters.append(Partner.channel == channel)
     if search:
         safe_search = search.replace("%", r"\%").replace("_", r"\_")
-        filters.append((Partner.name.ilike(f"%{safe_search}%")) | (Partner.contact_email.ilike(f"%{safe_search}%")))
+        filters.append(
+            (Partner.name.ilike(f"%{safe_search}%"))
+            | (Partner.contact_email.ilike(f"%{safe_search}%"))
+            | (Partner.contact_name.ilike(f"%{safe_search}%"))
+        )
     if filters:
         q = q.where(and_(*filters))
 
@@ -3194,6 +3337,13 @@ class LinkPatch(BaseModel):
     expires_at: Optional[str] = None
 
 
+SHORT_LINK_BASE = os.getenv("SHORT_LINK_BASE", "https://www.wewantpeace.live").rstrip("/")
+
+
+def _short_url(code: str) -> str:
+    return f"{SHORT_LINK_BASE}/r/{code}"
+
+
 @router.get("/links")
 async def list_links(
     page: int = Query(1, ge=1),
@@ -3223,6 +3373,7 @@ async def list_links(
             {
                 "id": str(l.id),
                 "code": l.code,
+                "short_url": _short_url(l.code),
                 "target_url": l.target_url,
                 "title": l.title,
                 "utm_source": l.utm_source,
@@ -3264,7 +3415,7 @@ async def create_link(
     db.add(link)
     await db.flush()
     await _log_action(db, admin, "create_link", "link", str(link.id))
-    return {"status": "ok", "id": str(link.id), "code": code}
+    return {"status": "ok", "id": str(link.id), "code": code, "short_url": _short_url(code)}
 
 
 @router.patch("/links/{link_id}")
@@ -3332,11 +3483,10 @@ async def get_link_clicks(
         .limit(100)
     )
     clicks = result.scalars().all()
+    # 관리 화면에는 나라·들어온 곳·시각만. IP 해시와 기기 정보는 내보내지 않는다
     return [
         {
             "id": str(c.id),
-            "ip_hash": c.ip_hash,
-            "user_agent": c.user_agent,
             "referer": c.referer,
             "country_code": c.country_code,
             "created_at": c.created_at.isoformat(),
@@ -3378,20 +3528,32 @@ async def update_subscription(
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
-    result = await db.execute(select(Subscription).where(Subscription.id == uuid.UUID(sub_id)))
+    try:
+        sid = uuid.UUID(sub_id)
+    except ValueError:
+        raise HTTPException(400, detail="구독 id 가 아닙니다. 회원 플랜은 PATCH /admin/users/{id} 로 바꿉니다.")
+    result = await db.execute(select(Subscription).where(Subscription.id == sid))
     sub = result.scalar_one_or_none()
     if not sub:
-        raise HTTPException(404)
+        raise HTTPException(404, detail="구독을 찾을 수 없습니다. 회원 플랜은 PATCH /admin/users/{id} 로 바꿉니다.")
+    if body.plan and body.plan not in ("free", "pro", "business"):
+        raise HTTPException(422, detail="plan 은 free, pro, business 중 하나입니다.")
+    if body.status and body.status not in ("active", "trial", "grace_period", "billing_retry", "cancelled", "expired", "refunded"):
+        raise HTTPException(422, detail="알 수 없는 구독 상태입니다.")
     changes = {}
     if body.plan:
         # Update the user's plan too
         user_result = await db.execute(select(User).where(User.id == sub.user_id))
         user = user_result.scalar_one_or_none()
         if user:
+            changes["before"] = {"plan": user.plan}
             user.plan = body.plan
+            # /admin/users PATCH 와 같은 규칙: 관리자가 정한 유료 플랜은 만료 작업이 내리지 않게
+            user.admin_plan_override = body.plan != "free"
             await sync_area_activation(user.id, body.plan, db)
         changes["plan"] = body.plan
     if body.status:
+        changes.setdefault("before", {})["status"] = sub.status
         sub.status = body.status
         changes["status"] = body.status
     await db.flush()
@@ -3550,7 +3712,7 @@ async def list_social_posts(
             "status": p.status,
             "created_at": p.created_at.isoformat(),
             "approved_at": p.approved_at.isoformat() if p.approved_at else None,
-            "approved_by": p.approved_by,
+            "approved_by": "운영팀" if p.approved_by else None,
             "published_at": p.published_at.isoformat() if p.published_at else None,
             "platforms": plats,
         })
@@ -3636,199 +3798,6 @@ async def update_auto_approve_rules(
     return rules
 
 
-@router.get("/social/{post_id}")
-async def get_social_post(
-    post_id: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-
-    plat_result = await db.execute(
-        select(SocialPostPlatform).where(SocialPostPlatform.post_id == post.id)
-    )
-    platforms = [
-        {
-            "platform": pp.platform,
-            "status": pp.status,
-            "platform_post_id": pp.platform_post_id,
-            "error_message": pp.error_message,
-            "published_at": pp.published_at.isoformat() if pp.published_at else None,
-        }
-        for pp in plat_result.scalars().all()
-    ]
-
-    return {
-        "id": str(post.id),
-        "content_type": post.content_type,
-        "lang": post.lang,
-        "body_text": post.body_text,
-        "hashtags": post.hashtags or [],
-        "image_url": post.image_url,
-        "risk_level": post.risk_level,
-        "source_cluster_id": str(post.source_cluster_id) if post.source_cluster_id else None,
-        "source_spike_id": str(post.source_spike_id) if post.source_spike_id else None,
-        "dedup_key": post.dedup_key,
-        "status": post.status,
-        "created_at": post.created_at.isoformat(),
-        "approved_at": post.approved_at.isoformat() if post.approved_at else None,
-        "approved_by": post.approved_by,
-        "published_at": post.published_at.isoformat() if post.published_at else None,
-        "platforms": platforms,
-    }
-
-
-@router.post("/social/{post_id}/approve")
-async def approve_social_post(
-    post_id: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-
-    post.status = "approved"
-    post.approved_at = datetime.now(timezone.utc)
-    post.approved_by = admin.nickname or admin.email or str(admin.id)
-    await db.flush()
-    await _log_action(db, admin, "approve_social", "social_post", post_id)
-    return {"status": "ok"}
-
-
-@router.post("/social/{post_id}/reject")
-async def reject_social_post(
-    post_id: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-
-    post.status = "rejected"
-    await db.flush()
-    await _log_action(db, admin, "reject_social", "social_post", post_id)
-    return {"status": "ok"}
-
-
-@router.post("/social/{post_id}/retry")
-async def retry_social_post(
-    post_id: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-    if post.status != "failed":
-        raise HTTPException(400, "Only failed posts can be retried")
-
-    post.status = "approved"
-    post.approved_at = datetime.now(timezone.utc)
-    post.approved_by = admin.nickname or admin.email or str(admin.id)
-
-    # 실패한 플랫폼 레코드 삭제 (재시도)
-    await db.execute(
-        delete(SocialPostPlatform).where(
-            SocialPostPlatform.post_id == post.id,
-            SocialPostPlatform.status == "failed",
-        )
-    )
-
-    await db.flush()
-    await _log_action(db, admin, "retry_social", "social_post", post_id)
-    return {"status": "ok"}
-
-
-@router.get("/social/{post_id}/preview")
-async def preview_social_post(
-    post_id: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    """플랫폼별 미리보기 텍스트 반환."""
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-
-    from worker.social.adapters.x_adapter import _build_text as x_build
-    from worker.social.adapters.threads_adapter import _build_text as threads_build
-
-    x_text = x_build(post)
-    threads_text = threads_build(post)
-
-    return {
-        "x": {"text": x_text, "char_count": len(x_text), "max": 280},
-        "threads": {"text": threads_text, "char_count": len(threads_text), "max": 500},
-    }
-
-
-@router.post("/social/{post_id}/approve/{platform}")
-async def approve_social_post_platform(
-    post_id: str,
-    platform: str,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    """플랫폼별 승인 — platform: x | threads | all."""
-    if platform not in ("x", "threads", "all"):
-        raise HTTPException(400, "platform must be x, threads, or all")
-
-    result = await db.execute(
-        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
-    )
-    post = result.scalar_one_or_none()
-    if not post:
-        raise HTTPException(404)
-
-    post.status = "approved"
-    post.approved_at = datetime.now(timezone.utc)
-    post.approved_by = admin.nickname or admin.email or str(admin.id)
-
-    # 플랫폼별 승인: 나머지 플랫폼은 skipped 처리
-    skip_platforms = []
-    if platform == "x":
-        skip_platforms = ["threads"]
-    elif platform == "threads":
-        skip_platforms = ["x"]
-
-    for skip_plat in skip_platforms:
-        existing = await db.execute(
-            select(SocialPostPlatform).where(
-                SocialPostPlatform.post_id == post.id,
-                SocialPostPlatform.platform == skip_plat,
-            )
-        )
-        if not existing.scalar_one_or_none():
-            db.add(SocialPostPlatform(
-                post_id=post.id,
-                platform=skip_plat,
-                status="skipped",
-            ))
-
-    await db.flush()
-    await _log_action(db, admin, "approve_social", "social_post", post_id, {"platform": platform})
-    return {"status": "ok"}
-
-
 @router.get("/social/chart-data")
 async def social_chart_data(
     days: int = 14,
@@ -3911,6 +3880,199 @@ async def social_chart_data(
         "content_types": content_types,
         "langs": langs,
     }
+
+
+@router.get("/social/{post_id}")
+async def get_social_post(
+    post_id: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+
+    plat_result = await db.execute(
+        select(SocialPostPlatform).where(SocialPostPlatform.post_id == post.id)
+    )
+    platforms = [
+        {
+            "platform": pp.platform,
+            "status": pp.status,
+            "platform_post_id": pp.platform_post_id,
+            "error_message": pp.error_message,
+            "published_at": pp.published_at.isoformat() if pp.published_at else None,
+        }
+        for pp in plat_result.scalars().all()
+    ]
+
+    return {
+        "id": str(post.id),
+        "content_type": post.content_type,
+        "lang": post.lang,
+        "body_text": post.body_text,
+        "hashtags": post.hashtags or [],
+        "image_url": post.image_url,
+        "risk_level": post.risk_level,
+        "source_cluster_id": str(post.source_cluster_id) if post.source_cluster_id else None,
+        "source_spike_id": str(post.source_spike_id) if post.source_spike_id else None,
+        "dedup_key": post.dedup_key,
+        "status": post.status,
+        "created_at": post.created_at.isoformat(),
+        "approved_at": post.approved_at.isoformat() if post.approved_at else None,
+        "approved_by": "운영팀" if post.approved_by else None,
+        "published_at": post.published_at.isoformat() if post.published_at else None,
+        "platforms": platforms,
+    }
+
+
+@router.post("/social/{post_id}/approve")
+async def approve_social_post(
+    post_id: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+
+    post.status = "approved"
+    post.approved_at = datetime.now(timezone.utc)
+    post.approved_by = str(admin.id)  # 메일·이름은 남기지 않는다
+    await db.flush()
+    await _log_action(db, admin, "approve_social", "social_post", post_id)
+    return {"status": "ok"}
+
+
+@router.post("/social/{post_id}/reject")
+async def reject_social_post(
+    post_id: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+
+    post.status = "rejected"
+    await db.flush()
+    await _log_action(db, admin, "reject_social", "social_post", post_id)
+    return {"status": "ok"}
+
+
+@router.post("/social/{post_id}/retry")
+async def retry_social_post(
+    post_id: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+    if post.status != "failed":
+        raise HTTPException(400, "Only failed posts can be retried")
+
+    post.status = "approved"
+    post.approved_at = datetime.now(timezone.utc)
+    post.approved_by = str(admin.id)  # 메일·이름은 남기지 않는다
+
+    # 실패한 플랫폼 레코드 삭제 (재시도)
+    await db.execute(
+        delete(SocialPostPlatform).where(
+            SocialPostPlatform.post_id == post.id,
+            SocialPostPlatform.status == "failed",
+        )
+    )
+
+    await db.flush()
+    await _log_action(db, admin, "retry_social", "social_post", post_id)
+    return {"status": "ok"}
+
+
+@router.get("/social/{post_id}/preview")
+async def preview_social_post(
+    post_id: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """플랫폼별 미리보기 텍스트 반환."""
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+
+    from worker.social.adapters.x_adapter import _build_text as x_build
+    from worker.social.adapters.threads_adapter import _build_text as threads_build
+
+    x_text = x_build(post)
+    threads_text = threads_build(post)
+
+    return {
+        "x": {"text": x_text, "char_count": len(x_text), "max": 280},
+        "threads": {"text": threads_text, "char_count": len(threads_text), "max": 500},
+    }
+
+
+@router.post("/social/{post_id}/approve/{platform}")
+async def approve_social_post_platform(
+    post_id: str,
+    platform: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """플랫폼별 승인 — platform: x | threads | all."""
+    if platform not in ("x", "threads", "all"):
+        raise HTTPException(400, "platform must be x, threads, or all")
+
+    result = await db.execute(
+        select(SocialPost).where(SocialPost.id == uuid.UUID(post_id))
+    )
+    post = result.scalar_one_or_none()
+    if not post:
+        raise HTTPException(404)
+
+    post.status = "approved"
+    post.approved_at = datetime.now(timezone.utc)
+    post.approved_by = str(admin.id)  # 메일·이름은 남기지 않는다
+
+    # 플랫폼별 승인: 나머지 플랫폼은 skipped 처리
+    skip_platforms = []
+    if platform == "x":
+        skip_platforms = ["threads"]
+    elif platform == "threads":
+        skip_platforms = ["x"]
+
+    for skip_plat in skip_platforms:
+        existing = await db.execute(
+            select(SocialPostPlatform).where(
+                SocialPostPlatform.post_id == post.id,
+                SocialPostPlatform.platform == skip_plat,
+            )
+        )
+        if not existing.scalar_one_or_none():
+            db.add(SocialPostPlatform(
+                post_id=post.id,
+                platform=skip_plat,
+                status="skipped",
+            ))
+
+    await db.flush()
+    await _log_action(db, admin, "approve_social", "social_post", post_id, {"platform": platform})
+    return {"status": "ok"}
 
 
 @router.patch("/social/{post_id}")
@@ -4127,23 +4289,9 @@ async def send_weekly_report_test(
 
 
 @router.post("/weekly-report/send")
-async def send_weekly_report_all(
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    """이번 주 호를 지금 발송 (자동 발송 토글과 무관하게, 한·영 두 판을 큐에 넣는다)."""
-    from worker.tasks import send_weekly_edition
-    from worker.weekly.edition import latest_edition
-
-    row = await latest_edition(db, max_age_days=2)
-    if row is None:
-        raise HTTPException(404, detail="보낼 호가 없습니다")
-    if row.status != "ready":
-        raise HTTPException(409, detail=f"호 상태가 {row.status} 입니다 (AI 브리프 부족 등) — 확인 후 다시 만들어 주세요")
-    for lang in ("ko", "en"):
-        send_weekly_edition.apply_async(args=[lang], kwargs={"force": True}, queue="process")
-    await _log_action(db, admin, "weekly_report_send", detail={"week": row.week_key, "queued": True})
-    return {"status": "queued", "sent": 0, "failed": 0, "week": row.week_key}
+async def send_weekly_report_all(admin: User = Depends(require_admin)):
+    """닫힘(2026-12-17): 12.15 이후 주간 브리핑은 월요일 자동 발송만 쓴다. 관리 콘솔도 부르지 않는다."""
+    raise HTTPException(410, detail="지금 보내기는 닫혔습니다. 주간 브리핑은 월요일 자동 발송으로 나갑니다.")
 
 
 @router.get("/weekly-report/recipients")
@@ -4440,116 +4588,9 @@ class NewsletterSendAllBody(BaseModel):
 
 
 @router.post("/newsletter/send")
-async def send_newsletter_all(
-    body: NewsletterSendAllBody,
-    admin: User = Depends(require_admin),
-    db: AsyncSession = Depends(get_db),
-):
-    """전체 마케팅 동의 유저에게 뉴스레터 발송."""
-    import chevron
-    import smtplib
-    from email.mime.text import MIMEText
-    from email.mime.multipart import MIMEMultipart
-    from backend.app.core.config import settings
-
-    if not settings.smtp_user or not settings.smtp_password:
-        raise HTTPException(503, detail="SMTP not configured")
-
-    # 대상 유저
-    result = await db.execute(
-        select(User).where(
-            User.marketing_agreed_at != None, User.status != "deleted", User.email != None
-        )
-    )
-    users = result.scalars().all()
-    if not users:
-        raise HTTPException(400, detail="No recipients")
-
-    # 렌더링
-    tpl_dir = _newsletter_template_dir()
-    tpl_name = "newsletter-v1-final-ko.html" if body.lang == "kr" else "newsletter-v1-final-en.html"
-    tpl_path = tpl_dir / tpl_name
-    if not tpl_path.exists():
-        raise HTTPException(404, detail=f"Template not found: {tpl_name}")
-
-    with open(tpl_path, "r", encoding="utf-8") as f:
-        template = f.read()
-
-    vol = body.data.get("vol_number", body.vol)
-    # 이메일 제목: hero_headline_html → preheader_text 순서로 fallback
-    import re as _re
-    from datetime import datetime as _dt, timedelta as _td
-    def _clean_html(s: str) -> str:
-        s = _re.sub(r'<br\s*/?>', ' ', s)
-        s = _re.sub(r'<[^>]+>', '', s).replace('\n', ' ')
-        return _re.sub(r'\s+', ' ', s).strip()
-    _headline_text = _clean_html(body.data.get("hero_headline_html", ""))
-    if not _headline_text:
-        # hero 없으면 preheader(stats 포함)의 — 이전 부분 사용
-        _pre = _clean_html(body.data.get("preheader_text", ""))
-        _headline_text = _pre.split(" — ")[0].strip() if _pre else ""
-    _date_range = ""
-    try:
-        _end = _dt.strptime(body.data.get("issue_date", ""), "%Y.%m.%d")
-        _start = _end - _td(days=6)
-        _date_range = f"{_start.month}.{_start.day}~{_end.month}.{_end.day}"
-    except Exception:
-        pass
-    _suffix = f" — WeWantPeace Vol.{vol}"
-    if _date_range:
-        _suffix += f" ({_date_range})"
-    subject_text = f"{_headline_text}{_suffix}" if _headline_text else f"WeWantPeace Newsletter Vol.{vol}"
-
-    # 로그 생성
-    log = MarketingEmailLog(
-        admin_id=admin.id,
-        subject=subject_text,
-        body=f"[newsletter-vol{vol}-{body.lang}]",
-        sent_count=0,
-        failed_count=0,
-        status="sending",
-    )
-    db.add(log)
-    await db.flush()
-
-    # 유저별 렌더링 + 발송
-    recipients = []
-    for u in users:
-        try:
-            from backend.app.core.mailer import member_unsubscribe_urls, one_click_headers
-            # apex(wewantpeace.live)는 DNS 레코드가 없어 열리지 않는다 — 반드시 www를 쓸 것 (mailer.SITE).
-            urls = member_unsubscribe_urls(u.id)
-            user_data = {**body.data, "unsubscribe_url": urls["page"]}
-            user_html = chevron.render(template, user_data)
-            recipients.append((u.email, subject_text, user_html, one_click_headers(urls["one_click"])))
-        except Exception:
-            pass
-
-    try:
-        result = _send_email_bulk(recipients)
-        sent = result["sent"]
-        failed = result["failed"]
-    except Exception as e:
-        log.status = "failed"
-        log.failed_count = len(users)
-        await db.flush()
-        raise HTTPException(500, detail=f"이메일 발송 실패: {str(e)}")
-
-    log.sent_count = sent
-    log.failed_count = failed
-    log.status = "completed"
-    await db.flush()
-    await _log_action(db, admin, "newsletter_send", detail={"vol": vol, "lang": body.lang, "sent": sent, "failed": failed})
-
-    # 아카이브용 HTML 저장 (수신거부 URL을 #으로 대체한 범용 버전)
-    try:
-        archive_html = chevron.render(template, {**body.data, "unsubscribe_url": "#"})
-        r = get_redis()
-        await r.set(f"newsletter:archive:{log.id}", archive_html, ex=365 * 86400)
-    except Exception:
-        pass  # 아카이브 저장 실패해도 발송은 성공으로 처리
-
-    return {"status": "ok", "sent": sent, "failed": failed}
+async def send_newsletter_all(admin: User = Depends(require_admin)):
+    """닫힘(2026-12-17): 옛 뉴스레터 전체 발송. 12.15 이후 쓰지 않는다."""
+    raise HTTPException(410, detail="옛 뉴스레터 전체 발송은 닫혔습니다. 주간 브리핑은 월요일 자동 발송으로 나갑니다.")
 
 
 @router.get("/newsletter/history")
@@ -4578,27 +4619,35 @@ async def newsletter_history(
     ]
 
 
-@router.post("/newsletter/schedule")
-async def schedule_newsletter_send(
-    body: dict = Body(...),
+class WeeklyScheduleBody(BaseModel):
+    enabled: bool
+
+
+@router.get("/weekly-report/schedule")
+async def get_weekly_schedule(admin: User = Depends(require_admin)):
+    """주간 브리핑 자동 발송 켜짐 여부 (worker send_weekly_edition 이 같은 키를 읽는다)."""
+    enabled = (await get_redis().get("newsletter:auto_send")) != "0"
+    return {"enabled": enabled, "schedule": {"ko": "월요일 07:00 KST", "en": "월요일 20:00 KST"}}
+
+
+@router.post("/weekly-report/schedule")
+async def set_weekly_schedule(
+    body: WeeklyScheduleBody,
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ):
-    """뉴스레터 자동 발송 ON/OFF 토글. body: {enabled: true/false}"""
-    enabled = body.get("enabled", True)
+    """주간 브리핑 자동 발송 켜기·끄기. 옛 /admin/newsletter/schedule 과 갈라 둔 전용 주소."""
+    redis = get_redis()
+    before = (await redis.get("newsletter:auto_send")) != "0"
+    await redis.set("newsletter:auto_send", "1" if body.enabled else "0")
+    await _log_action(db, admin, "weekly_auto_send_toggle", detail={"enabled": body.enabled, "before": {"enabled": before}})
+    return {"enabled": body.enabled}
 
-    redis = await get_redis()
-    await redis.set("newsletter:auto_send", "1" if enabled else "0")
-    await _log_action(db, admin, "newsletter_auto_send_toggle", detail={"enabled": enabled})
 
-    return {
-        "enabled": enabled,
-        "schedule": {
-            "asia": "Monday 09:00 KST (00:00 UTC)",
-            "europe": "Monday 09:00 CET (08:00 UTC)",
-            "americas": "Monday 09:00 EST (14:00 UTC)",
-        },
-    }
+@router.post("/newsletter/schedule")
+async def schedule_newsletter_send(admin: User = Depends(require_admin)):
+    """닫힘(2026-12-17): 옛 뉴스레터 화면이 주간 브리핑 자동 발송을 같이 끄던 주소. 위 /admin/weekly-report/schedule 을 쓴다."""
+    raise HTTPException(410, detail="이 주소는 닫혔습니다. 주간 브리핑 자동 발송은 POST /admin/weekly-report/schedule 로 바꿉니다.")
 
 
 @router.get("/newsletter/schedule")

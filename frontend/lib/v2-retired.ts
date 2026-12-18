@@ -34,6 +34,12 @@ const RETIRED: Record<string, string> = {
 /** 아래 주소로 시작하는 곳은 전부 같은 창으로 (정확한 주소만 보는 RETIRED 와 따로) */
 const RETIRED_PREFIX: [string, string][] = [["/community", "/#list"]];
 
+/**
+ * 토스 미니앱 묶음(정적 파일, build-toss.sh)은 미들웨어가 없어서 app/layout.tsx 의 첫 스크립트가 같은 표로 옮긴다.
+ * 토스 콘솔의 주요 기능 바로가기(intoss://wewantpeace/home·/tension·/map)가 옛 화면 대신 캐빈 창을 열게 하려는 것.
+ */
+export const RETIRED_TABLE = { exact: RETIRED, prefix: RETIRED_PREFIX };
+
 /** 스위치가 켜져 있고 옛 주소면 캐빈 쪽 주소(해시 포함), 아니면 null. 끝의 / 는 무시한다. */
 export function retiredTarget(pathname: string, on: boolean = V2_HOME): string | null {
   if (!on) return null;

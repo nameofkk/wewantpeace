@@ -1,8 +1,8 @@
 # WeWantPeace
 
-> What changed in the world today, and who reported it. A change is marked verified when three independent outlets report the same event, and each story lists those outlets with their report times and links.
+> A world conflict briefing for people who want peace. Up to five changes a day from the world's wars. A change is marked verified when three independent outlets report the same event, and each story lists those outlets with their report times and links.
 
-WeWantPeace (Korean name: 위원트피스) is a live war map and global conflict tracker. Last updated: 2026-12-17.
+WeWantPeace (Korean name: 위원트피스) is a world conflict briefing for people who want peace, read on a live war map and global conflict tracker. Last updated: 2026-12-18.
 
 WeWantPeace reads international news RSS feeds and Telegram channels every 10 minutes, the GDELT event files every 15 minutes, ReliefWeb every 30 minutes and USGS earthquake reports every 15 minutes. An AI model sorts each report by topic and place and groups reports about the same event. Stories and the country ranking are recalculated every 15 minutes.
 

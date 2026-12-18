@@ -24,7 +24,12 @@
 //   linecut         장 경계(clip-path)가 글줄 한가운데를 지나감. 장 밖으로 넘어간 나머지 글은 다음 장에 있으니 문제가 아님
 //   badbreak        (intro) 인용문 줄이 짧은 낱말 하나에서 끊기거나 마지막 줄이 낱말 하나
 //   stage           (home) 무대 물건(기기 목업·편지)이 그 단계 글과 겹침
-//   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
+//   vscroll         (pages·admin) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
+//   emptyleaf       (admin) 장으로 나눴는데 그 장이 40% 도 안 차서 아래가 텅 빔
+// 관리 콘솔(admin)은 admin.html 의 모든 화면을 열고, 탭마다·목록 쪽(첫 장·둘째 장·마지막 장)·패널 장마다, 서랍(drawer)·확인 창(confirm)까지 봅니다.
+//   휴대폰 크기에서는 전체 메뉴(아래에서 올라오는 시트)와 찾기(Ctrl K)도 봅니다. ADMIN=users,logs 로 화면을 골라 볼 수 있습니다.
+//   ADMIN_URL=http://localhost:3000/admin 을 주면 시안 대신 실제 운영 화면(next dev + 가짜 서버)을 검사합니다.
+//   개발 모드라 X-Dev-UID(localStorage dev_uid)로 들어가고, 사이트 보안 정책(CSP)은 검사 중에만 끕니다.
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
 // 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
 const { chromium } = require('playwright');
@@ -33,7 +38,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages,admin').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
@@ -41,6 +46,7 @@ const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/admin.html'), path.join(site, 'admin.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const d of ['i18n', 'type']) if (fs.existsSync(path.join(ROOT_DIR, 'design/prototype', d))) fs.cpSync(path.join(ROOT_DIR, 'design/prototype', d), path.join(site, d), { recursive: true });
@@ -55,9 +61,10 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
   for (const sz of sizes) {
     if (rep._done.includes(sz)) { console.log(sz, '이미 끝남, 건너뜀'); continue }
     const [w, h, mob] = SIZES[sz];
-    const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
+    const PO = process.env.ADMIN_URL ? { bypassCSP: true } : {};
+    const p = await b.newPage(mob ? { ...PO, viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { ...PO, viewport: { width: w, height: h } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const iv = views.filter(v => v !== 'pages');
+    const iv = views.filter(v => v !== 'pages' && v !== 'admin');
     if (iv.length) {
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
@@ -402,6 +409,78 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
           rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
           if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_').replace('@', '-').replace('!', '~')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
         }
+      }
+    }
+
+    // 관리 콘솔 시안: 화면 → 탭 → 목록 쪽·패널 장, 그리고 서랍·확인 창
+    if (views.includes('admin')) {
+      await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+      if (process.env.ADMIN_URL) {
+        // 실제 화면: 개발용 관리자 표시를 넣고 주소로 연다. 엔진 뼈대(#scr)가 뜰 때까지 기다린다
+        await p.addInitScript(() => { try { localStorage.setItem('dev_uid', 'fitcheck-admin'); localStorage.setItem('onboarding_done', '1'); } catch (e) { /* 미리 보기 iframe(sandbox)에는 저장소가 없음 */ } });
+        await p.goto(process.env.ADMIN_URL + '#dash'); await p.waitForSelector('#scr', { timeout: 60000 }); await p.waitForTimeout(2500);
+        await p.addStyleTag({ content: '.tsqd-open-btn-container,.tsqd-parent-container,nextjs-portal{display:none!important}' });
+      } else { await p.goto('file://' + site + '/admin.html#dash'); await p.waitForTimeout(1500); }
+      await p.addStyleTag({ content: '#drw,#sheet,#dlg,#cmd{transition:none!important}#toasts{display:none!important}' });
+      const AP = process.env.ADMIN ? process.env.ADMIN.split(',') : await p.evaluate(() => window.__ad.pages());
+      const ROOTS = '#tb,#rail,#scr,#tabs,#pop.on,#drw.on,#dlg.on,#sheet.on,#cmd.on';
+      // 화면이 창보다 길어지거나, 칸 안에서 아래로 스크롤이 생기거나(긴 내용은 장으로 나눔), 장이 40% 도 안 차면 문제
+      const extra = () => p.evaluate(() => {
+        const out = [], doc = document.documentElement.scrollHeight - innerHeight;
+        if (doc > 2) out.push({ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + doc + 'px' });
+        for (const e of document.querySelectorAll('#scr *, #scr')) {
+          const s = getComputedStyle(e); if (!/auto|scroll/.test(s.overflowY) || !e.offsetHeight) continue;
+          const o = e.scrollHeight - e.clientHeight; if (o > 2) out.push({ kind: 'vscroll', el: e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + [...e.classList].join('.'), text: 'scrolls by ' + o + 'px' });
+        }
+        const pn = document.querySelector('#pgr .pn'), lst = document.querySelector('#lst');
+        if (pn && lst && / \/ [2-9]|\/ \d\d/.test(pn.textContent)) {
+          const kids = [...lst.querySelectorAll('.cards>*, tbody>tr')].filter(k => k.offsetHeight);
+          if (kids.length) { const b = lst.getBoundingClientRect(), f = (Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) - b.top) / b.height; if (f < .4) out.push({ kind: 'emptyleaf', el: '#lst', text: Math.round(f * 100) + '% filled' }) }
+        }
+        const L = window.__ad.leaves(), box = window.__ad.lbox && window.__ad.lbox();
+        if (L.on && L.n > 1 && box) {
+          const kids = [...box.children].filter(k => !k.hidden && k.offsetHeight), gap = parseFloat(getComputedStyle(box).rowGap) || 0;
+          const f = (kids.reduce((a, k) => a + k.offsetHeight, 0) + gap * Math.max(0, kids.length - 1)) / box.clientHeight;
+          if (f < .4) out.push({ kind: 'emptyleaf', el: (box.id ? '#' + box.id : box.className) + ' leaf ' + (L.k + 1), text: Math.round(f * 100) + '% filled' });
+        }
+        return out;
+      });
+      // 서랍·확인 창·메뉴 시트·찾기 창이 열렸을 땐 그 창만 봅니다(뒤에 깔린 화면은 가려져 있어 겹침이 아님)
+      const audit = async (key, shot, roots) => {
+        const res = await p.evaluate(sel => window.__fit(sel), roots || ROOTS);
+        // 뒤에 깔린 화면의 장·스크롤은 그 화면을 볼 때 이미 검사했으므로, 창이 열렸을 땐 창만 봅니다
+        rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(roots ? [] : await extra());
+        const el = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text); if (el.length) rep[key + ' (ellipsis)'] = el;
+        if (shot || rep[key].length || el.length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-admin-${key.slice(sz.length + 7).replace(/[\/ !]/g, '_')}.png`) });
+      };
+      // 지금 탭의 목록 쪽(1·2·마지막)과 패널 장(전부)을 넘기며 검사
+      const flip = async (base, shot) => {
+        const L = await p.evaluate(() => window.__ad.leaves());
+        if (L.on && L.n > 1) { for (let k = 0; k < L.n; k++) { await p.evaluate(k => window.__ad.leaf(k), k); await p.waitForTimeout(120); await audit(`${base} leaf ${k + 1}/${L.n}`, shot && !k) } return }
+        const N = await p.evaluate(() => { const t = document.querySelector('#pgr .pn'); return t ? +(t.textContent.match(/\/\s*(\d+)/) || [0, 1])[1] : 1 });
+        await audit(N > 1 ? `${base} 1/${N}` : base, shot);
+        for (const k of [...new Set([1, N - 1])].filter(k => k > 0 && k < N)) {
+          await p.evaluate(k => { for (let i = 0; i < 400; i++) { const t = document.querySelector('#pgr .pn b'); if (!t || +t.textContent - 1 >= k) break; const b = document.querySelector('#pgr [data-act=pgn]'); if (!b || b.disabled) break; b.click() } }, k);
+          await p.waitForTimeout(150); await audit(`${base} ${k + 1}/${N}`);
+        }
+      };
+      for (const pg of AP) {
+        await p.evaluate(h => { window.__ad.reset(); location.hash = h }, pg); await p.waitForTimeout(450);
+        const tabs = await p.evaluate(() => [...document.querySelectorAll('#pb .seg [data-act=tab]')].map(b => b.dataset.k));
+        await flip(`${sz} admin:${pg}`, true);
+        for (const t of tabs.slice(1)) {
+          await p.evaluate(t => document.querySelector(`#pb .seg [data-act=tab][data-k="${t}"]`).click(), t); await p.waitForTimeout(350);
+          await flip(`${sz} admin:${pg}/${t}`, true);
+        }
+        for (const s of ['drawer', 'confirm']) {
+          await p.evaluate(([h, s]) => { window.__ad.reset(); location.hash = h + '!' + s }, [pg, s]); await p.waitForTimeout(450);
+          const sel = s === 'drawer' ? '#drw.on' : '#dlg.on';
+          if (await p.evaluate(sel => !!document.querySelector(sel), sel)) await audit(`${sz} admin:${pg}!${s}`, true, sel);
+        }
+      }
+      for (const s of mob ? ['menu', 'cmd'] : ['cmd']) {
+        await p.evaluate(s => { location.hash = 'dash!' + s }, s); await p.waitForTimeout(450);
+        await audit(`${sz} admin:dash!${s}`, true, s === 'menu' ? '#sheet.on' : '#cmd.on');
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;

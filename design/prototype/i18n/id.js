@@ -7,11 +7,11 @@ WWPL10N.add("id", {
  "text": {
   "\"Only what three outlets confirm.\"": "\"Hanya yang dikonfirmasi tiga media.\"",
   "(Business)": "(Business)",
-  "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(dikutip sesuai ketentuan tiap set data), ReliefWeb, USGS, peringatan perjalanan, dan NASA FIRMS. Media disebut namanya dalam teks; kami tidak menampilkan logo dan tidak menyiratkan kemitraan.",
+  "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(dikutip sesuai ketentuan tiap set data), ReliefWeb, USGS, imbauan perjalanan, dan NASA FIRMS. Nama media kami sebut dalam teks; kami tidak memasang logo dan tidak menyiratkan kemitraan.",
   "(Pro)": "(Pro)",
   "(sample)": "(contoh)",
-  ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", tautan untuk membuat kata sandi baru sedang dikirim. Bisa butuh semenit; periksa juga folder spam.",
-  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": ", semuanya CC0 atau CC BY, kami potong dan samakan volumenya; udara kabin dan nada lembut dibuat di browser Anda, bukan rekaman. Terima kasih untuk",
+  ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", tautan untuk membuat kata sandi baru sedang dikirim. Mungkin perlu semenit; periksa juga folder spam.",
+  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": ", semuanya CC0 atau CC BY, kami potong dan samakan volumenya; udara kabin dan nada lembut dibuat di browser Anda, bukan rekaman. Terima kasih kepada",
   ", and": ", dan",
   ", each a country or a city with a radius": ", masing-masing negara atau kota dengan radius",
   ", latest": ", terbaru",
@@ -22,14 +22,14 @@ WWPL10N.add("id", {
   ", UCDP's low and high estimates": ", perkiraan terendah dan tertinggi UCDP",
   ". A is the highest. Political lean comes once we have lean ratings.": "|. A yang tertinggi. Kecenderungan politik ditampilkan setelah penilaiannya tersedia.",
   ". A key is shown once, when it is made.": "|. Kunci hanya ditampilkan sekali, saat dibuat.",
-  ". For information only, not for safety decisions.": ". Hanya untuk informasi, bukan untuk keputusan keselamatan.",
+  ". For information only, not for safety decisions.": ". Hanya untuk informasi, bukan dasar keputusan keselamatan.",
   ". iPhone app planned.": ". Aplikasi iPhone sedang disiapkan.",
   ". No renewal and nothing more to pay.": "|. Tanpa perpanjangan dan tanpa biaya lagi.",
   ". Pro": ". Pro",
   ". Quote it if you write to us.": "|. Sebutkan nomor ini jika menghubungi kami.",
   ". The brief starts once you open it. The link works for 7 days.": "|. Langganan aktif setelah Anda membukanya. Tautan berlaku 7 hari.",
   ". The globe also shows": ". Globe juga menampilkan",
-  ". Then you go back to Free unless you choose a plan. Nothing is charged.": "|. Setelah itu kembali ke Gratis kecuali memilih paket. Tidak ada tagihan.",
+  ". Then you go back to Free unless you choose a plan. Nothing is charged.": "|. Setelah itu Anda kembali ke Gratis, kecuali memilih paket. Tidak ada tagihan.",
   ". You can also write to": ". Anda juga bisa menulis ke",
   ". Your account and alerts stay as they are.": "|. Akun dan peringatan Anda tetap seperti semula.",
   "1 dot ≈ 150,000 people.": "1 titik ≈ 150.000 orang.",
@@ -77,7 +77,7 @@ WWPL10N.add("id", {
   "a budget decision, no one hurt": "keputusan anggaran, tidak ada yang terluka",
   "A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.": "Perubahan dicetak sebagai terverifikasi begitu 3 media independen melaporkannya. Jika baru satu atau dua, masuk ke bagian Menunggu media ketiga.",
   "a day": "sehari",
-  "a day per person; critical events always arrive": "sehari per orang; kejadian kritis selalu dikirim",
+  "a day per person; critical events always arrive": "sehari per orang; peristiwa kritis selalu dikirim",
   "A dedicated analyst": "Analis khusus",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Widget desktop menampilkan globe. Saat negara yang Anda ikuti berubah, iPhone menampilkannya di Dynamic Island hingga 8 jam, dan widget layar kunci menyimpan kabar terbaru. Android mendapat widget layar utama.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Penurunan kedua sinyal biasanya berarti pemutusan nyata, bukan gangguan satu jaringan.",
@@ -93,7 +93,7 @@ WWPL10N.add("id", {
   "A news globe that only shows changes three outlets agree on": "Globe berita yang hanya menampilkan perubahan yang disepakati tiga media",
   "A pin appears when three outlets agree": "Pin muncul saat tiga media sepakat",
   "a policy step, no one hurt": "langkah kebijakan, tidak ada yang terluka",
-  "A quiet week: nothing new passed our three-outlet check.": "Minggu yang tenang: tidak ada hal baru yang lolos pemeriksaan tiga media kami.",
+  "Nothing new passed our three-outlet check this week.": "Minggu ini tidak ada hal baru yang lolos pemeriksaan tiga media kami.",
   "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "Laporan di tempat yang Anda ikuti, dihitung sampai media independen ketiga mengonfirmasinya. Tetap tampil hingga empat jam setelah selesai.",
   "A secure page from our payment provider opens here.": "Halaman aman dari penyedia pembayaran kami terbuka di sini.",
   "A service level agreement": "Perjanjian tingkat layanan",
@@ -145,7 +145,7 @@ WWPL10N.add("id", {
   "Alerts now arrive as they happen.": "Kini peringatan datang saat kejadian berlangsung.",
   "Alerts now come as one summary at 08:00 your time. Critical events still arrive right away.": "Kini peringatan datang sebagai satu ringkasan pukul 08:00 waktu Anda. Peristiwa kritis tetap langsung dikirim.",
   "Alerts now come as one summary on Mondays at 08:00 your time. Critical events still arrive right away.": "Kini peringatan datang sebagai satu ringkasan setiap Senin pukul 08:00 waktu Anda. Peristiwa kritis tetap langsung dikirim.",
-  "Alerts off": "Peringatan mati",
+  "Alerts off": "Peringatan nonaktif",
   "Alerts on": "Peringatan aktif",
   "Alerts only for verified changes": "Peringatan hanya untuk perubahan terverifikasi",
   "Alerts sent to you": "Peringatan untuk Anda",
@@ -153,7 +153,7 @@ WWPL10N.add("id", {
   "Alerts, history and email": "Peringatan, riwayat, dan email",
   "Alerts, none unread": "Peringatan, tidak ada yang belum dibaca",
   "All": "Semua",
-  "All 50 places are in use. Unfollow one first.": "Semua 50 tempat terpakai. Berhenti ikuti satu dulu.",
+  "All 50 places are in use. Unfollow one first.": "Semua 50 tempat terpakai. Berhenti mengikuti satu dulu.",
   "Allowed under the Business license": "Diizinkan dengan lisensi Business",
   "Already have an account?": "Sudah punya akun?",
   "Already paying?": "Sudah membayar?",
@@ -231,7 +231,7 @@ WWPL10N.add("id", {
   "Board": "Papan",
   "Bombing": "Pengeboman",
   "Both plans include": "Kedua paket mencakup",
-  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "Keduanya menyala sejak awal. Suara mulai setelah ketukan atau tekanan tombol pertama Anda, dan pilihan Anda diingat di perangkat ini.",
+  "Both start on. Sound begins after your first tap or key press, and we remember your choice on this device.": "Keduanya menyala sejak awal. Suara mulai setelah Anda pertama kali mengetuk atau menekan tombol, dan pilihan Anda kami ingat di perangkat ini.",
   "Brief card": "Kartu ringkasan",
   "Browser": "Browser",
   "Business": "Business",
@@ -239,7 +239,7 @@ WWPL10N.add("id", {
   "Business details": "Detail usaha",
   "Business includes everything in Pro.": "Business mencakup semua fitur Pro.",
   "Business plan": "Paket Business",
-  "Business plan. To change seats or billing, write to hello@wewantpeace.live": "Paket Business. Untuk mengubah kursi atau tagihan, tulis ke hello@wewantpeace.live",
+  "Business plan. To change seats or billing, write to hello@wewantpeace.live": "Paket Business. Untuk mengubah kursi atau tagihan, hubungi hello@wewantpeace.live",
   "Business registration": "Nomor registrasi usaha",
   "Business settings": "Pengaturan Business",
   "Business, from": "Business, mulai",
@@ -310,7 +310,7 @@ WWPL10N.add("id", {
   "Collapse": "Tutup",
   "Collection": "Pengumpulan",
   "Collector heartbeat": "Status kolektor",
-  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Berita serangan bahan peledak di Kolombia mencantumkan 12 sumber. Hanya 1 media yang melaporkan angka 13 serangan. Dipindahkan ke belum dikonfirmasi.",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Berita serangan bahan peledak di Kolombia mencantumkan 12 sumber. Hanya 1 media yang melaporkan angka 13 serangan. Kami pindahkan ke daftar belum terkonfirmasi.",
   "Compact": "Ringkas",
   "Company": "Perusahaan",
   "Compare plans": "Bandingkan paket",
@@ -319,9 +319,9 @@ WWPL10N.add("id", {
   "Complaint records": "Catatan pengaduan",
   "Confirm": "Konfirmasi",
   "Confirm it's you": "Pastikan ini Anda",
-  "Confirmation links work for 7 days. Sign up again and we’ll send a new one.": "Tautan konfirmasi berlaku 7 hari. Daftar lagi dan kami kirim tautan baru.",
+  "Confirmation links work for 7 days. Sign up again and we’ll send a new one.": "Tautan konfirmasi berlaku 7 hari. Daftar lagi, nanti kami kirim tautan baru.",
   "Confirmed": "Dikonfirmasi",
-  "Confirmed by an official statement. Outlet reports are still coming in.": "Dikonfirmasi oleh pernyataan resmi. Laporan media masih berdatangan.",
+  "Confirmed by an official statement. Outlet reports are still coming in.": "Dikonfirmasi lewat pernyataan resmi. Laporan media masih berdatangan.",
   "Confirmed changes": "Perubahan yang dikonfirmasi",
   "Confirming payment": "Konfirmasi pembayaran",
   "Confirming with your account": "Mengonfirmasi dengan akun Anda",
@@ -352,7 +352,7 @@ WWPL10N.add("id", {
   "Copy": "Salin",
   "Copy link": "Salin tautan",
   "Copy the message": "Salin pesan",
-  "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Menyalin diblokir di sini. Tautan sudah dipilih: tekan Ctrl+C, atau Cmd+C di Mac.",
+  "Copying is blocked here. The link is selected: press Ctrl+C, or Cmd+C on a Mac.": "Tidak bisa menyalin di sini. Tautan sudah dipilih: tekan Ctrl+C, atau Cmd+C di Mac.",
   "Corrected": "Dikoreksi",
   "Correction": "Koreksi",
   "correction": "koreksi",
@@ -365,10 +365,10 @@ WWPL10N.add("id", {
   "Couldn't load the weekly report": "Laporan mingguan tidak bisa dimuat",
   "Couldn't load this link": "Tautan ini tidak bisa dimuat",
   "Couldn't send. Nothing was lost; try again, or write to": "Gagal mengirim. Tidak ada yang hilang; coba lagi, atau kirim email ke",
-  "Couldn’t get the PDF just now. Try again in a minute.": "Belum bisa mengambil PDF. Coba lagi sebentar lagi.",
+  "Couldn’t get the PDF just now. Try again in a minute.": "Belum bisa mengambil PDF. Coba lagi dalam semenit.",
   "Couldn’t load this just now.": "Belum bisa dimuat sekarang.",
-  "Couldn’t save just now. Try again in a minute.": "Belum bisa menyimpan. Coba lagi sebentar lagi.",
-  "Couldn’t send just now. Try again in a minute.": "Belum bisa mengirim. Coba lagi sebentar lagi.",
+  "Couldn’t save just now. Try again in a minute.": "Belum bisa menyimpan. Coba lagi dalam semenit.",
+  "Couldn’t send just now. Try again in a minute.": "Belum bisa mengirim. Coba lagi dalam semenit.",
   "Count by": "Hitung menurut",
   "Countries": "Negara",
   "Countries and alerts": "Negara dan peringatan",
@@ -378,9 +378,9 @@ WWPL10N.add("id", {
   "Country file": "Berkas negara",
   "Country reference point (EASA gave no position)": "Titik acuan negara (EASA tidak memberi posisi)",
   "COUP": "KUDETA",
-  "Cover closed, so fast alerts are off. Only verified changes reach you.": "Penutup ditutup, jadi peringatan cepat mati. Hanya perubahan terverifikasi yang sampai ke Anda.",
+  "Cover closed, so fast alerts are off. Only verified changes reach you.": "Penutup tertutup, jadi peringatan cepat nonaktif. Hanya perubahan terverifikasi yang sampai ke Anda.",
   "Create a free account": "Buat akun gratis",
-  "Create a free account first. Your plan attaches to it, on the web and in the app.": "Buat akun gratis dulu. Paket Anda terikat ke akun itu, di web dan di aplikasi.",
+  "Create a free account first. Your plan attaches to it, on the web and in the app.": "Buat akun gratis dulu. Paket Anda tercatat di akun itu, di web maupun aplikasi.",
   "Create account": "Buat akun",
   "Create an account": "Buat akun",
   "Create an account first": "Buat akun dulu",
@@ -391,8 +391,8 @@ WWPL10N.add("id", {
   "Critical": "Kritis",
   "critical": "kritis",
   "Critical events arrive even past the daily limit": "Peristiwa kritis tetap masuk walau melewati batas harian",
-  "Critical events arrive right away, past the limit and the summary": "Kejadian kritis langsung dikirim, di luar batas dan ringkasan",
-  "Critical events still arrive right away.": "Kejadian kritis tetap langsung dikirim.",
+  "Critical events arrive right away, past the limit and the summary": "Peristiwa kritis langsung dikirim, di luar batas dan ringkasan",
+  "Critical events still arrive right away.": "Peristiwa kritis tetap langsung dikirim.",
   "Cross-checks": "Cek silang",
   "CSV export": "Ekspor CSV",
   "CUE CARD": "KARTU",
@@ -462,12 +462,12 @@ WWPL10N.add("id", {
   "Do not travel.": "Jangan bepergian.",
   "DOCS": "DOKUMEN",
   "Documents": "Dokumen",
-  "Dodo Payments has not confirmed the payment to us yet. If you were charged, your plan switches on by itself once they do, so you do not need to pay again.": "Dodo Payments belum mengonfirmasi pembayaran kepada kami. Jika Anda sudah ditagih, paket Anda akan aktif sendiri begitu dikonfirmasi, jadi tidak perlu membayar lagi.",
+  "Dodo Payments has not confirmed the payment to us yet. If you were charged, your plan switches on by itself once they do, so you do not need to pay again.": "Dodo Payments belum mengonfirmasi pembayaran kepada kami. Jika Anda sudah ditagih, paket Anda akan otomatis aktif begitu dikonfirmasi, jadi tidak perlu membayar lagi.",
   "Dome = bulletin point, not the border.": "Kubah = titik buletin, bukan perbatasan.",
   "Done": "Selesai",
   "Donetsk oblast": "Oblast Donetsk",
   "Dopinglab (registered in Korea as 도핑연구소)": "Dopinglab (terdaftar di Korea sebagai 도핑연구소)",
-  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab (terdaftar di Korea sebagai 도핑연구소) · Perwakilan",
+  "Dopinglab (registered in Korea as 도핑연구소) · Representative": "Dopinglab (terdaftar di Korea sebagai 도핑연구소) · Pimpinan",
   "Dots: stories by hour": "Titik: berita per jam",
   "Down": "Mati",
   "Download PDF": "Unduh PDF",
@@ -478,12 +478,12 @@ WWPL10N.add("id", {
   "Dynamic Island": "Dynamic Island",
   "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "Setiap kubah kuning adalah peringatan EASA kepada maskapai tentang risiko konflik. Letaknya di titik buletin, bukan di perbatasan.",
   "Each dot is a story, at the hour of its latest report": "Setiap titik adalah satu berita, pada jam laporan terbarunya",
-  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Setiap kejadian digambar menurut jenisnya: badai sebagai pusaran awan, serangan sebagai kilatan, rudal sebagai lintasannya, blokade sebagai garis di laut. Bentuk-bentuk ini adalah simbol yang diletakkan di tempat yang dilaporkan, bukan foto satelit.",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Setiap kejadian digambar menurut jenisnya: badai sebagai pusaran awan, serangan sebagai kilatan, rudal sebagai lintasannya, blokade sebagai garis di laut. Bentuk itu simbol yang kami letakkan di tempat yang dilaporkan, bukan foto satelit.",
   "Each friend who joins counts toward a free month of Pro.": "Setiap teman yang bergabung dihitung untuk sebulan Pro gratis.",
   "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "Setiap lapisan berasal dari lembaga yang menerbitkannya. Lapisan konflik menggambar serangan 24 jam terakhir dan memisahkan yang terkonfirmasi dari perkiraan. Mesin waktu mundur 7 hari, atau 30 dan 90 hari di paket berbayar.",
-  "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "Masing-masing redaksi terpisah. Naskah kantor berita yang dimuat ulang beberapa media dihitung sekali.",
+  "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "Tiap media punya redaksi sendiri. Naskah kantor berita yang dimuat ulang beberapa media dihitung sekali.",
   "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Setiap media yang melaporkannya, kapan, dan tautan ke laporannya. Saat kami memperbaiki tempat atau jumlah, perbaikannya dicatat secara terbuka.",
-  "Each size shows one thing, so it reads at a glance.": "Setiap ukuran menampilkan satu hal, jadi terbaca sekilas.",
+  "Each size shows one thing.": "Setiap ukuran menampilkan satu hal.",
   "Each story opens on this tablet. Its sources and headlines are listed there.": "Setiap berita terbuka di tablet ini, lengkap dengan sumber dan judulnya.",
   "Earlier versions open from the revision list.": "Buka versi sebelumnya dari daftar revisi.",
   "Earthquake": "Gempa bumi",
@@ -510,7 +510,7 @@ WWPL10N.add("id", {
   "Enter an email address like name@example.com.": "Masukkan alamat email seperti nama@contoh.com.",
   "Enter an email like name@example.com.": "Masukkan email seperti name@example.com.",
   "Enter the cabin": "Masuk ke kabin",
-  "Enter the email address they read.": "Masukkan alamat email yang ia baca.",
+  "Enter the email address they read.": "Masukkan email yang biasa ia buka.",
   "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "Masukkan email yang Anda pakai untuk masuk. Kami mengirim tautan untuk membuat kata sandi baru; tautan berlaku satu jam.",
   "Enter the year you were born, like 1990.": "Masukkan tahun lahir Anda, misalnya 1990.",
   "Enter your password once more to delete": "Masukkan kata sandi sekali lagi untuk menghapus",
@@ -572,8 +572,8 @@ WWPL10N.add("id", {
   "Follow 2 places, each a country or a city with a radius": "Ikuti 2 tempat, negara atau kota dengan radius",
   "Follow 50 places": "Ikuti 50 tempat",
   "Follow more with Pro": "Ikuti lebih banyak dengan Pro",
-  "Follow up to 10 places, with trip dates": "Mengikuti hingga 10 tempat, dengan tanggal perjalanan",
-  "Follow up to 2 places on Free: a country, or a city with a radius. You hear about a verified change there, never the same event twice, and at most 5 a day.": "Di paket Gratis, ikuti hingga 2 tempat: negara, atau kota dengan radius. Anda diberi tahu tentang perubahan terverifikasi di sana, kejadian yang sama tidak dikirim dua kali, dan paling banyak 5 sehari.",
+  "Follow up to 10 places, with trip dates": "Ikuti hingga 10 tempat, dengan tanggal perjalanan",
+  "Follow up to 2 places on Free: a country, or a city with a radius. You hear about a verified change there, never the same event twice, and at most 5 a day.": "Di paket Gratis, ikuti hingga 2 tempat: negara, atau kota dengan radius. Anda mendapat kabar saat ada perubahan terverifikasi di sana; kejadian yang sama tidak dikirim dua kali, paling banyak 5 sehari.",
   "Following": "Mengikuti",
   "For": "Untuk",
   "for 7 days": "selama 7 hari",
@@ -588,7 +588,7 @@ WWPL10N.add("id", {
   "Français": "Français",
   "Free": "Gratis",
   "free": "gratis",
-  "Free follows 2 places. Unfollow one, or follow 10 with Pro.": "Batas Gratis 2 tempat. Berhenti ikuti satu, atau ikuti 10 dengan Pro.",
+  "Free follows 2 places. Unfollow one, or follow 10 with Pro.": "Batas Gratis 2 tempat. Berhenti mengikuti satu, atau ikuti 10 dengan Pro.",
   "Free for everyone": "Gratis untuk semua orang",
   "Free includes": "Gratis mencakup",
   "Free plan": "Paket Gratis",
@@ -612,7 +612,7 @@ WWPL10N.add("id", {
   "GDELT Project": "GDELT Project",
   "Get it by email": "Terima lewat email",
   "Get Pro": "Beli Pro",
-  "Get up to 50 alerts a day, or a daily or weekly summary": "Menerima hingga 50 peringatan sehari, atau ringkasan",
+  "Get up to 50 alerts a day, or a daily or weekly summary": "Hingga 50 peringatan sehari, atau rekap harian/mingguan",
   "Getting worse": "Memburuk",
   "getting worse": "memburuk",
   "Globe card": "Kartu globe",
@@ -699,7 +699,7 @@ WWPL10N.add("id", {
   "Industry impact": "Dampak industri",
   "Industry impact and team alerts": "Dampak industri dan peringatan tim",
   "industry impact on a story": "dampak industri pada berita",
-  "Industry impact summarizes the sources. It does not name securities or predict prices.": "Dampak industri merangkum sumber. Tidak menyebut efek atau memprediksi harga.",
+  "Industry impact summarizes the sources. It does not name securities or predict prices.": "Dampak industri merangkum sumber, tanpa menyebut surat berharga atau prediksi harga.",
   "Interested in": "Tertarik pada",
   "Internally displaced": "Pengungsi internal",
   "Internet outage · last 48 hours · Pro": "Gangguan internet · 48 jam terakhir · Pro",
@@ -710,7 +710,7 @@ WWPL10N.add("id", {
   "Invite 3 friends, get a month of Pro": "Undang 3 teman, dapatkan sebulan Pro",
   "Invite friends": "Undang teman",
   "IODA, Georgia Tech": "IODA, Georgia Tech",
-  "iOS sets how often, usually a few times an hour, and again when the app gets an alert.": "iOS yang mengatur seberapa sering, biasanya beberapa kali per jam, dan lagi saat aplikasi menerima peringatan.",
+  "iOS sets how often, usually a few times an hour, and again when the app gets an alert.": "iOS yang menentukan seberapa sering: biasanya beberapa kali per jam, ditambah saat aplikasi menerima peringatan.",
   "iPhone app:": "Aplikasi iPhone:",
   "iPhone app: not in the App Store yet. The site and the weekly email work on iPhone today.": "Aplikasi iPhone: belum ada di App Store. Situs dan email mingguan sudah bisa dipakai di iPhone.",
   "Iran": "Iran",
@@ -720,8 +720,8 @@ WWPL10N.add("id", {
   "Israeli military statement and 6 outlets": "Pernyataan militer Israel dan 6 media",
   "ISSUE": "BERITA",
   "It ends on": "Berakhir pada",
-  "It may be old or cut short. Use the link in your latest brief.": "Mungkin sudah lama atau terpotong. Pakai tautan di ringkasan terbaru.",
-  "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "Mungkin sudah lama atau terpotong. Pakai tautan di email terbaru, atau matikan email mingguan di akun Anda.",
+  "It may be old or cut short. Use the link in your latest brief.": "Mungkin kedaluwarsa atau terpotong. Pakai tautan di ringkasan terbaru.",
+  "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "Mungkin kedaluwarsa atau terpotong. Pakai tautan di email terbaru, atau matikan email mingguan di akun Anda.",
   "It may have moved when we redesigned, or the link was cut short.": "Mungkin pindah saat desain diperbarui, atau tautannya terpotong.",
   "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "Laporan ini mencetak 7 hari terakhir di kertas ini: berita utama, jumlah laporan yang masuk, dan ringkasan dari email mingguan, beserta PDF untuk disimpan.",
   "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "Berita ini digabung ke berita lain atau dihapus setelah ditinjau. Tautan dari peringatan dan email berakhir di sini.",
@@ -758,7 +758,7 @@ WWPL10N.add("id", {
   "Kursk oblast": "Oblast Kursk",
   "Kyiv": "Kyiv",
   "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "Berita Jembatan Selatan Kyiv mencantumkan 36 sumber. Hanya 3 media yang melaporkan jembatan itu sendiri; 33 lainnya meliput berita tak terkait dalam kelompok yang sama. Jumlah dikoreksi menjadi 3.",
-  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "Serangan di Jembatan Selatan Kyiv dimasukkan ke Rusia. Dipindahkan ke Ukraina: pasukan Rusia menyerang jembatan di Kyiv.",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "Serangan di Jembatan Selatan Kyiv tadinya tercatat di Rusia. Kami pindahkan ke Ukraina: pasukan Rusia menyerang jembatan di Kyiv.",
   "Kyiv, Haifa, Taipei": "Kyiv, Haifa, Taipei",
   "Landslide": "Tanah longsor",
   "Language": "Bahasa",
@@ -795,7 +795,7 @@ WWPL10N.add("id", {
   "Link preview": "Pratinjau tautan",
   "Link ready": "Tautan siap",
   "Link sent for checking.": "Tautan dikirim untuk diperiksa.",
-  "Link sent. A person checks it before it shows.": "Tautan terkirim. Seseorang memeriksanya sebelum ditampilkan.",
+  "Link sent. A person checks it before it shows.": "Tautan terkirim. Petugas kami memeriksanya sebelum ditampilkan.",
   "Link that shows it (optional)": "Tautan buktinya (opsional)",
   "Link to share": "Tautan untuk dibagikan",
   "Link to the report": "Tautan ke laporan",
@@ -822,7 +822,7 @@ WWPL10N.add("id", {
   "Locations blurred to about 55 km.": "Lokasi disamarkan sekitar 55 km.",
   "Lock screen": "Layar kunci",
   "Log in": "Masuk",
-  "Log in first, then restore. Purchases belong to your account.": "Masuk dulu, lalu pulihkan. Pembelian terikat ke akun Anda.",
+  "Log in first, then restore. Purchases belong to your account.": "Masuk dulu, lalu pulihkan. Pembelian tercatat di akun Anda.",
   "Log in first.": "Masuk dulu.",
   "Log in so we can tell you what we changed.": "Masuk agar kami bisa memberi tahu apa yang diubah.",
   "Log in to add": "Masuk untuk menambah",
@@ -922,7 +922,7 @@ WWPL10N.add("id", {
   "New here?": "Baru di sini?",
   "new in Following": "baru di Mengikuti",
   "New report": "Laporan baru",
-  "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Laporan baru: kemungkinan serangan drone di Kharkiv. Baru satu media sejauh ini, jadi ditampilkan sebagai perkiraan.",
+  "New report: a possible drone strike in Kharkiv. One outlet so far, so it shows as estimated.": "Laporan baru: kemungkinan serangan drone di Kharkiv. Sejauh ini baru satu media, jadi ditampilkan sebagai perkiraan.",
   "News and offers": "Kabar dan penawaran",
   "News feeds": "Sumber berita",
   "News feeds from outlets around the world, read in full passes through the day": "Sumber berita dari media di seluruh dunia, dibaca penuh beberapa kali sehari",
@@ -956,7 +956,7 @@ WWPL10N.add("id", {
   "No contacts yet. Each one confirms by email before your check-ins reach them.": "Belum ada kontak. Setiap kontak mengonfirmasi lewat email sebelum kabar Anda sampai kepadanya.",
   "No corrections to this story. If we change anything, it shows here with the time.": "Tidak ada koreksi untuk berita ini. Setiap perubahan akan tampil di sini beserta waktunya.",
   "No earlier version to compare": "Tidak ada versi sebelumnya untuk dibandingkan",
-  "No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.": "Tidak ada feed tanpa akhir. Baca ringkasan hari ini di papan, atau balik halaman koran hari ini. Lalu tutup dan kembali besok.",
+  "Read today's brief on the board or in today's paper. A new brief comes out every day.": "Baca ringkasan hari ini di papan atau di koran hari ini. Ringkasan baru terbit setiap hari.",
   "No industry view for this story yet.": "Belum ada analisis industri untuk berita ini.",
   "No major stories in these 7 days.": "Tidak ada berita besar dalam 7 hari ini.",
   "No major stories this week.": "Tidak ada berita besar minggu ini.",
@@ -974,7 +974,7 @@ WWPL10N.add("id", {
   "No stories in the last 7 days. A quiet week shows as an empty list, not as a lower rank on its own.": "Tidak ada berita dalam 7 hari terakhir. Minggu yang tenang tampil sebagai daftar kosong, bukan peringkat lebih rendah.",
   "No stories this week": "Tidak ada berita minggu ini",
   "No summary yet. It prints here once the weekly email is written.": "Belum ada ringkasan. Ringkasan dicetak di sini setelah email mingguan ditulis.",
-  "No trips added": "Tidak ada perjalanan yang ditambahkan",
+  "No trips added": "Belum ada perjalanan",
   "No UCDP record for this country.": "Tidak ada catatan UCDP untuk negara ini.",
   "No verified change today": "Tidak ada perubahan terverifikasi hari ini",
   "Nobody has confirmed yet. Check-ins go only to people who confirmed by email.": "Belum ada yang mengonfirmasi. Kabar hanya dikirim ke orang yang sudah mengonfirmasi lewat email.",
@@ -1000,7 +1000,7 @@ WWPL10N.add("id", {
   "Notes": "Catatan",
   "Nothing in the last 7 days": "Tidak ada dalam 7 hari terakhir",
   "Nothing is waiting.": "Tidak ada yang menunggu.",
-  "Nothing there? Look in spam, or": "Tidak ada? Cek folder spam, atau",
+  "Nothing there? Look in spam, or": "Belum masuk? Cek folder spam, atau",
   "Notice": "Pemberitahuan",
   "NOTICE": "INFO",
   "Notifications": "Notifikasi",
@@ -1026,7 +1026,7 @@ WWPL10N.add("id", {
   "oil exports halted": "ekspor minyak terhenti",
   "OK": "OK",
   "Omdurman": "Omdurman",
-  "On": "Aktif",
+  "On": "Nyala",
   "On a phone": "Di ponsel,",
   "On Android you can also cancel in Google Play subscriptions. Restore and cancel work the same on the web and in the app.": "Di Android, Anda juga bisa membatalkan di langganan Google Play. Pemulihan dan pembatalan berjalan sama di web dan di aplikasi.",
   "on any plan.": "di paket apa pun.",
@@ -1063,7 +1063,7 @@ WWPL10N.add("id", {
   "Opening Google Play": "Membuka Google Play",
   "Opening the App Store": "Membuka App Store",
   "Opening the payment page": "Membuka halaman pembayaran",
-  "Opening this page doesn't stop anything. Some mail apps open links on their own, so we wait for your press.": "Membuka halaman ini tidak menghentikan apa pun. Sebagian aplikasi email membuka tautan sendiri, jadi kami menunggu Anda menekan tombol.",
+  "Opening this page doesn't stop anything. Some mail apps open links on their own, so we wait for your press.": "Membuka halaman ini tidak menghentikan apa pun. Sebagian aplikasi email otomatis membuka tautan, jadi kami menunggu Anda menekan tombol.",
   "Optional": "Opsional",
   "Optional, shown above the stories": "Opsional, tampil di atas berita",
   "Optional. Not agreed": "Opsional. Belum setuju",
@@ -1097,7 +1097,7 @@ WWPL10N.add("id", {
   "Pages": "Halaman",
   "Paid": "Dibayar",
   "Paid in Pro time and a badge, never cash.": "Dibayar dengan waktu Pro dan lencana, bukan uang tunai.",
-  "Paid once": "Dibayar sekali",
+  "Paid once": "Sekali bayar",
   "Paid with": "Metode",
   "Pakistan": "Pakistan",
   "Palestine": "Palestina",
@@ -1109,7 +1109,7 @@ WWPL10N.add("id", {
   "Path, 24 h": "Lintasan, 24 jam",
   "Pause the replay": "Jeda putar ulang",
   "Pay for Pro now instead": "Bayar Pro sekarang tanpa uji coba",
-  "Pay once, keep it.": "Bayar sekali, pakai selamanya.",
+  "One payment, no renewal.": "Sekali bayar, tanpa perpanjangan.",
   "Pay with Google Play, in the app": "Bayar dengan Google Play, di aplikasi",
   "PAYMENT": "PEMBAYARAN",
   "Payment didn't go through. Nothing was charged.": "Pembayaran tidak berhasil. Tidak ada tagihan.",
@@ -1127,7 +1127,7 @@ WWPL10N.add("id", {
   "Pick at least one country.": "Pilih setidaknya satu negara.",
   "Pick both trip dates, or leave both empty.": "Pilih kedua tanggal perjalanan, atau kosongkan keduanya.",
   "Pick up to": "Pilih hingga",
-  "Pick what is wrong.": "Pilih yang salah.",
+  "Pick what is wrong.": "Apa yang salah?",
   "Ping replies": "Balasan ping",
   "Place": "Tempat",
   "Place in the message": "Tempat dalam pesan",
@@ -1140,7 +1140,7 @@ WWPL10N.add("id", {
   "Plan offers and product news": "Penawaran paket dan kabar produk",
   "Planet Earth": "Planet Bumi",
   "planned.": "direncanakan.",
-  "planned. Tap the island to expand it.": "direncanakan. Ketuk pulau untuk membukanya.",
+  "planned. Tap the island to expand it.": "direncanakan. Ketuk Island untuk membukanya.",
   "Plans": "Paket",
   "PLANS": "PAKET",
   "Play again": "Putar lagi",
@@ -1170,7 +1170,7 @@ WWPL10N.add("id", {
   "Privacy policy": "Kebijakan privasi",
   "Pro": "Pro",
   "Pro checks each story against satellite fire detection near the place.": "Pro mencocokkan setiap berita dengan deteksi api satelit di dekat lokasi.",
-  "Pro follows 10 places. Unfollow one first.": "Batas Pro 10 tempat. Berhenti ikuti satu tempat dulu.",
+  "Pro follows 10 places. Unfollow one first.": "Batas Pro 10 tempat. Berhenti mengikuti satu tempat dulu.",
   "Pro for 30 days from the day you pay. It does not renew and there is nothing to cancel.": "Pro selama 30 hari sejak hari pembayaran. Tidak diperpanjang dan tidak perlu dibatalkan.",
   "Pro for life: one payment of": "Pro selamanya: sekali bayar",
   "Pro is on": "Pro aktif",
@@ -1201,7 +1201,7 @@ WWPL10N.add("id", {
   "QR code for the WeWantPeace Android app on Google Play": "Kode QR aplikasi Android WeWantPeace di Google Play",
   "Quiet hours": "Jam tenang",
   "Quiet hours are part of Pro.": "Jam tenang termasuk dalam Pro.",
-  "Quiet hours off": "Jam tenang mati",
+  "Quiet hours off": "Jam tenang nonaktif",
   "Quiet hours on": "Jam tenang aktif",
   "Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00.": "Jam tenang aktif. Tidak ada bunyi dari 23:00 sampai 07:00; Anda mendapat satu ringkasan pukul 07:00.",
   "Quiet today": "Tenang hari ini",
@@ -1247,7 +1247,7 @@ WWPL10N.add("id", {
   "Replaying,": "Memutar ulang,",
   "Report a mistake": "Laporkan kesalahan",
   "Report one from any story. Every correction is printed here, with its time.": "Laporkan dari berita mana pun. Setiap koreksi dicetak di sini, dengan waktunya.",
-  "Report sent. A person reviews it.": "Laporan terkirim. Seseorang akan meninjaunya.",
+  "Report sent. A person reviews it.": "Laporan terkirim. Petugas kami akan meninjaunya.",
   "Reports in the last 24 h": "Laporan 24 jam",
   "Reports read": "Laporan dibaca",
   "Representative": "Pimpinan",
@@ -1284,7 +1284,7 @@ WWPL10N.add("id", {
   "Save 25%": "−25%",
   "Saved on this device.": "Disimpan di perangkat ini.",
   "Saved. This browser blocks notifications from us. Allow them in its site settings to get alerts here.": "Tersimpan. Browser ini memblokir notifikasi dari kami. Izinkan di pengaturan situs agar peringatan muncul di sini.",
-  "Saved. This browser cannot show notifications. The app can.": "Tersimpan. Browser ini tidak bisa menampilkan notifikasi. Aplikasi bisa.",
+  "Saved. This browser cannot show notifications. The app can.": "Tersimpan. Notifikasi tidak bisa tampil di browser ini, tapi bisa di aplikasi.",
   "Saving": "Menyimpan",
   "Saw something about Japan's budget": "Aku lihat berita anggaran Jepang",
   "Scan with your phone, or": "Pindai dengan ponsel, atau",
@@ -1346,7 +1346,7 @@ WWPL10N.add("id", {
   "Share a moment from the time machine": "Bagikan momen dari mesin waktu",
   "Share a trip card": "Bagikan kartu perjalanan",
   "Share again": "Bagikan lagi",
-  "Share card": "Kartu bagikan",
+  "Share card": "Kartu berbagi",
   "Share this moment": "Bagikan momen ini",
   "Share this story": "Bagikan berita ini",
   "Share your invite link": "Bagikan tautan undangan Anda",
@@ -1360,7 +1360,7 @@ WWPL10N.add("id", {
   "Show my trip dates": "Tampilkan tanggal perjalanan saya",
   "Show password": "Tampilkan kata sandi",
   "Show the globe anyway": "Tetap tampilkan globe",
-  "Showing the list view.": "Menampilkan tampilan daftar.",
+  "Showing the list view.": "Tampilan daftar aktif.",
   "Shown as an area about 110 km across, after a delay, because it involves troops. Image: NASA Blue Marble.": "Karena melibatkan pasukan, ditampilkan tertunda sebagai area selebar sekitar 110 km. Citra: NASA Blue Marble.",
   "Shown at city level.": "Ditampilkan di tingkat kota.",
   "Shown for the whole country. Image: NASA Blue Marble.": "Ditampilkan untuk seluruh negara. Citra: NASA Blue Marble.",
@@ -1384,7 +1384,7 @@ WWPL10N.add("id", {
   "Small": "Kecil",
   "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Tanda garis penuh adalah catatan UCDP yang sudah ditinjau, garis putus-putus diperkirakan dari laporan berita. Lokasi disamarkan sekitar 55 km. Jumlah korban tewas hanya dari catatan UCDP.",
   "Something else": "Lainnya",
-  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Ada yang rusak di pihak kami saat menampilkannya. Akun dan peringatan Anda tidak terpengaruh.",
+  "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Terjadi kesalahan di pihak kami saat menampilkannya. Akun dan peringatan Anda tidak terpengaruh.",
   "Something went wrong on our side. Try again in a minute.": "Ada masalah di pihak kami. Coba lagi dalam semenit.",
   "Something wrong?": "Ada yang salah?",
   "Sound": "Suara",
@@ -1408,7 +1408,7 @@ WWPL10N.add("id", {
   "Start 7-day free trial": "Mulai uji coba gratis 7 hari",
   "Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.": "Mulai paket saya begitu saya konfirmasi. Saya paham hak pembatalan 14 hari hilang setelah dimulai. Perpanjangan tetap bisa dimatikan kapan saja.",
   "Start with countries. You can add a city with a radius later. At most 5 alerts a day.": "Mulai dari negara. Kota dengan radius bisa ditambahkan nanti. Paling banyak 5 peringatan sehari.",
-  "Starting your 7 days": "Memulai 7 hari Anda",
+  "Starting your 7 days": "Memulai 7 hari Pro",
   "Step": "Langkah",
   "Steps for the app updated to the new Account screen": "Langkah di aplikasi diperbarui untuk layar Akun baru",
   "Still confirming your payment": "Masih mengonfirmasi pembayaran Anda",
@@ -1454,7 +1454,7 @@ WWPL10N.add("id", {
   "Syria": "Suriah",
   "Taiwan": "Taiwan",
   "Taken. Try another.": "Sudah dipakai. Coba yang lain.",
-  "Taking you back to the cabin, where your account shows the receipt.": "Membawa Anda kembali ke kabin, tempat akun Anda menampilkan tanda terima.",
+  "Taking you back to the cabin, where your account shows the receipt.": "Kembali ke kabin; tanda terima ada di akun Anda.",
   "Talk to us": "Hubungi kami",
   "Tap again to send": "Ketuk lagi untuk mengirim",
   "Team": "Tim",
@@ -1464,9 +1464,9 @@ WWPL10N.add("id", {
   "Telegram": "Telegram",
   "Telegram channels": "Kanal Telegram",
   "Tell people you trust that you are safe": "Beri tahu orang yang Anda percaya bahwa Anda aman",
-  "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "Beri tahu kami jika berita masuk negara yang salah atau faktanya keliru. Seseorang memeriksa setiap laporan.",
-  "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "Beri tahu kami jika tempat, topik, atau faktanya keliru, atau tambahkan tautan berita media lain. Seseorang memeriksa setiap laporan.",
-  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Beri tahu kami apa yang terlihat salah. Seseorang meninjau setiap laporan, dan setiap perbaikan dicantumkan di Koreksi beserta waktunya.",
+  "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "Beri tahu kami jika berita masuk negara yang salah atau faktanya keliru. Petugas kami memeriksa setiap laporan.",
+  "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "Beri tahu kami jika tempat, topik, atau faktanya keliru, atau tambahkan tautan berita media lain. Petugas kami memeriksa setiap laporan.",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Beri tahu kami apa yang terlihat salah. Petugas kami meninjau setiap laporan, dan setiap perbaikan dicantumkan di Koreksi beserta waktunya.",
   "Terms": "Ketentuan",
   "Terms of Service": "Ketentuan Layanan",
   "Terms of service": "Ketentuan layanan",
@@ -1506,7 +1506,7 @@ WWPL10N.add("id", {
   "the first person": "manusia pertama",
   "The first place you follow, and its outlet count": "Tempat pertama yang Anda ikuti dan jumlah medianya",
   "the GDELT Project": "Proyek GDELT",
-  "The globe is taking a while.": "Globe butuh waktu.",
+  "The globe is taking a while.": "Globe masih dimuat.",
   "The globe showed no stories at that time.": "Saat itu globe tidak menampilkan berita.",
   "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.": "Globe menampilkan 24 jam terakhir. Mundur 7 hari gratis; 30 hari dengan Pro dan 90 hari dengan paket Business.",
   "The globe with a dot at the place, and the count, 2/3.": "Globe dengan titik di tempat itu, dan hitungannya, 2/3.",
@@ -1519,7 +1519,7 @@ WWPL10N.add("id", {
   "The last 7 days on the printer beside you: top stories and the weekly email's summary. Business": "7 hari terakhir di printer di samping Anda: berita utama dan ringkasan email mingguan. Business",
   "The latest verified change: a pin on the globe where it happened, the place and its outlet count.": "Perubahan terverifikasi terbaru: pin di globe tempat kejadian, nama tempat, dan jumlah medianya.",
   "The latest verified change: a pin on the globe, the place and its outlet count.": "Perubahan terverifikasi terbaru: pin di globe, tempat, dan jumlah medianya.",
-  "The pass ends by itself. There is nothing to cancel.": "Pas berakhir sendiri. Tidak ada yang perlu dibatalkan.",
+  "The pass ends by itself. There is nothing to cancel.": "Pas berakhir otomatis. Tidak ada yang perlu dibatalkan.",
   "The payment did not go through, so nothing was charged. You can try again here.": "Pembayaran tidak berhasil, jadi tidak ada biaya yang ditagih. Anda bisa mencoba lagi di sini.",
   "The PDF downloads in the real app.": "PDF diunduh di aplikasi sungguhan.",
   "The person who made it stopped sharing it, or removed the place.": "Pembuatnya berhenti membagikannya atau menghapus tempatnya.",
@@ -1554,11 +1554,11 @@ WWPL10N.add("id", {
   "There is nothing to renew.": "Tidak ada yang perlu diperpanjang.",
   "There's no page at this address": "Tidak ada halaman di alamat ini",
   "They drop down under the ALERTS lamp at the top": "Di bawah lampu PERINGATAN di atas",
-  "Things are easing": "Situasi mulai mereda",
+  "Reporting is easing": "Pemberitaan mereda",
   "This deletes": "Ini menghapus",
   "This is not an emergency service. In an emergency call your local emergency number.": "Ini bukan layanan darurat. Dalam keadaan darurat, hubungi nomor darurat setempat.",
   "This is the last step. It deletes": "Ini langkah terakhir. Yang dihapus:",
-  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "Ini pratinjau yang ditampilkan tautan, dengan jumlah medianya. Siapa pun yang memiliki tautan bisa membuka berita ini dan sumbernya.",
+  "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "Ini pratinjau tautannya, lengkap dengan jumlah media. Siapa pun yang memiliki tautan bisa membuka berita ini dan sumbernya.",
   "This is the window": "Ini jendelanya",
   "This layer is part of Pro.": "Lapisan ini termasuk dalam Pro.",
   "This layer is part of Pro. Log in first.": "Lapisan ini termasuk dalam Pro. Masuk dulu.",
@@ -1588,12 +1588,12 @@ WWPL10N.add("id", {
   "Today's brief": "Ringkasan hari ini",
   "Today's brief and every source": "Ringkasan hari ini dan semua sumber",
   "Today's brief on the globe, the top three with their counts; stretch it to show more.": "Ringkasan hari ini di globe, tiga teratas dengan jumlahnya; perbesar untuk melihat lebih banyak.",
-  "Today's brief, 3 to 5 verified changes": "Ringkasan hari ini, 3 sampai 5 perubahan terverifikasi",
+  "Today's brief, up to 5 verified changes": "Ringkasan hari ini, hingga 5 perubahan terverifikasi",
   "Today's brief, every source, 2 places and 5 alerts a day, free. No card.": "Ringkasan hari ini, semua sumber, 2 tempat dan 5 peringatan sehari, gratis. Tanpa kartu.",
   "Today's brief, every source, 2 places, 7 days of history": "Ringkasan hari ini, semua sumber, 2 tempat, riwayat 7 hari",
   "Today's brief, list view": "Ringkasan hari ini, tampilan daftar",
   "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "Ringkasan hari ini: setiap perubahan terverifikasi sebagai titik di globe, tiga teratas dengan jumlahnya.",
-  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "Ringkasan hari ini: paling banyak lima perubahan, lalu selesai. Masing-masing menyebut medianya, dan merah atau hijau menunjukkan apakah pemberitaan naik atau mereda.",
+  "Today's brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.": "Ringkasan hari ini memuat paling banyak lima perubahan. Tiap perubahan menyebut medianya; merah atau hijau menunjukkan pemberitaan sedang naik atau mereda.",
   "Today's paper": "Koran hari ini",
   "Today's verified changes, each with its sources.": "Perubahan terverifikasi hari ini, masing-masing dengan sumbernya.",
   "Today's verified changes, newest first.": "Perubahan terverifikasi hari ini, terbaru dulu.",
@@ -1607,7 +1607,7 @@ WWPL10N.add("id", {
   "Tourism": "Pariwisata",
   "Town-level location": "Lokasi tingkat kota kecil",
   "Travel advisories": "Imbauan perjalanan",
-  "Travel advisory": "Peringatan perjalanan",
+  "Travel advisory": "Imbauan perjalanan",
   "Travel pass": "Pas perjalanan",
   "Travel pass (30 days)": "Pas perjalanan (30 hari)",
   "Travel pass,": "Pas perjalanan,",
@@ -1626,7 +1626,7 @@ WWPL10N.add("id", {
   "Try 7 days": "Coba 7 hari",
   "Try 7 days free": "Coba gratis 7 hari",
   "Try again": "Coba lagi",
-  "Try again in a minute.": "Coba lagi sebentar lagi.",
+  "Try again in a minute.": "Coba lagi dalam semenit.",
   "Try again in a moment.": "Coba sebentar lagi.",
   "Try Pro for 7 days": "Coba Pro selama 7 hari",
   "Try Pro free for 7 days": "Coba Pro gratis 7 hari",
@@ -1649,19 +1649,19 @@ WWPL10N.add("id", {
   "Unconfirmed": "Belum dikonfirmasi",
   "Unconfirmed today": "Belum dikonfirmasi hari ini",
   "Undo": "Urungkan",
-  "Unfollow": "Berhenti ikuti",
-  "Unfollowed": "Berhenti diikuti",
+  "Unfollow": "Berhenti mengikuti",
+  "Unfollowed": "Batal mengikuti",
   "UNHCR Refugee Population Statistics Database": "UNHCR Refugee Population Statistics Database",
   "Unlimited": "Tanpa batas",
-  "Unlocked just now:": "Baru saja terbuka:",
+  "Now included:": "Kini termasuk:",
   "Up to": "Hingga",
   "Up to 200 alerts a day": "Hingga 200 peringatan sehari",
   "Up to 3 countries, every Monday, with sources. Free, no account.": "Hingga 3 negara, setiap Senin, dengan sumber. Gratis, tanpa akun.",
   "Up to 30 links a day": "Hingga 30 tautan sehari",
   "Up to 5 alerts a day": "Hingga 5 peringatan sehari",
   "Up to 50 alerts a day": "Hingga 50 peringatan sehari",
-  "Up to 50 alerts a day, or a daily or weekly summary": "Hingga 50 peringatan sehari, atau ringkasan harian atau mingguan",
-  "Up to five changes, then you're done": "Paling banyak lima perubahan, lalu selesai",
+  "Up to 50 alerts a day, or a daily or weekly summary": "Hingga 50 peringatan sehari, atau rekap harian/mingguan",
+  "Each brief has up to five changes": "Tiap ringkasan berisi hingga lima perubahan",
   "Updated": "Diperbarui",
   "Upgrade": "Tingkatkan",
   "Upgrade to Pro+": "Tingkatkan ke Pro+",
@@ -1707,11 +1707,11 @@ WWPL10N.add("id", {
   "Waiting for Dodo Payments to confirm it. This usually takes a few seconds.": "Menunggu konfirmasi dari Dodo Payments. Biasanya hanya beberapa detik.",
   "Watch": "Pantau",
   "watch": "pantau",
-  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "Perhatikan Kyiv. Laporan pertama meninggalkan cincin putus-putus samar dan laporan kedua memperkuatnya. Saat media ketiga yang independen mengonfirmasi, pin menjadi penuh. Baru saat itu peringatan bisa dikirim.",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.": "Perhatikan Kyiv. Laporan pertama meninggalkan cincin putus-putus samar dan laporan kedua memperkuatnya. Saat media ketiga yang independen mengonfirmasi, pin menjadi penuh dan peringatan bisa dikirim.",
   "Watched by": "Dipantau oleh",
   "We are a small team and do not promise response or uptime times.": "Kami tim kecil dan tidak menjanjikan waktu respons atau waktu aktif.",
   "We could not find that.": "Kami tidak menemukannya.",
-  "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "Kami menghitung media yang melaporkan kejadian yang sama, bukan setiap artikel tentang negara itu. Di bawah tiga, item tetap belum dikonfirmasi dan tidak mengirim peringatan.",
+  "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "Kami menghitung media yang melaporkan kejadian yang sama, bukan setiap artikel tentang negara itu. Jika kurang dari tiga, item tetap belum dikonfirmasi dan tidak mengirim peringatan.",
   "We emailed this receipt.": "Tanda terima ini sudah kami kirim lewat email.",
   "We keep your email, countries, language and when you agreed.": "Kami menyimpan email, negara, bahasa, dan waktu persetujuan Anda.",
   "We opened an email to": "Kami buatkan email ke",
@@ -1725,8 +1725,8 @@ WWPL10N.add("id", {
   "We sent a link. The brief starts once you open it.": "Tautan terkirim. Langganan aktif setelah Anda membukanya.",
   "We show headlines and link to the outlet. Full articles stay with their publishers.": "Kami hanya menampilkan judul dan tautan ke media. Artikel lengkap tetap ada di penerbitnya.",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "Kami menampilkan judul dan tautan ke media. Artikel lengkap tetap di penerbitnya.",
-  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Kami memakai cookie analitik (Google Analytics) untuk melihat layar mana yang dibuka orang. Cookie ini tetap mati kecuali Anda menerimanya. Tanpa iklan, dan tidak ada yang dijual.",
-  "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "Kami memakai Google Analytics untuk menghitung kunjungan. Di UE, Inggris, dan Swiss alat ini mati kecuali Anda setuju.",
+  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Kami memakai cookie analitik (Google Analytics) untuk melihat layar mana yang dibuka orang. Cookie ini tetap nonaktif kecuali Anda menerimanya. Tanpa iklan, dan tidak ada yang dijual.",
+  "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "Kami memakai Google Analytics untuk menghitung kunjungan. Di UE, Inggris, dan Swiss alat ini nonaktif kecuali Anda setuju.",
   "WE WANT PEACE": "WE WANT PEACE",
   "Weather": "Cuaca",
   "Website": "Situs web",
@@ -1780,7 +1780,7 @@ WWPL10N.add("id", {
   "When a third outlet confirms it, or after 8 hours without one.": "Saat media ketiga mengonfirmasi, atau setelah 8 jam tanpa konfirmasi.",
   "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "Saat aplikasi lain juga punya Aktivitas Langsung: globe di dalam cincin yang terisi per media.",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "Setelah 7 hari berakhir, Anda kembali ke Gratis. Tidak ada biaya kecuali Anda memilih paket.",
-  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "Saat kami memperbaiki tempat, jumlah, atau label, perbaikannya dicantumkan beserta waktunya. Tidak ada yang diubah diam-diam.",
+  "Every fix to a place, a count or a label is listed with its time.": "Setiap perbaikan tempat, jumlah, atau label dicantumkan beserta waktunya.",
   "When, UTC": "Kapan, UTC",
   "Where it comes from.": "Asalnya.",
   "Where it ranks": "Peringkat",
@@ -1793,7 +1793,7 @@ WWPL10N.add("id", {
   "Widgets and the Dynamic Island": "Widget dan Dynamic Island",
   "Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.": "Widget ditambahkan di perangkat: pasang aplikasi WeWantPeace di ponsel atau widget desktop di komputer, lalu pilih negara di widget.",
   "Widgets for your desktop and phone": "Widget untuk desktop dan ponsel Anda",
-  "Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.": "Widget di sini tampil satu warna, mengikuti wallpaper. Aktivitas Langsung tetap dengan warnanya sendiri.",
+  "Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.": "Widget di sini tampil satu warna, mengikuti wallpaper. Aktivitas Langsung tetap memakai warnanya sendiri.",
   "Widgets, sharing and invites": "Widget, berbagi, dan undangan",
   "Wildfire": "Kebakaran hutan",
   "Window": "Jendela",
@@ -1831,11 +1831,11 @@ WWPL10N.add("id", {
   "You": "Anda",
   "You already get this brief": "Anda sudah menerima ringkasan ini",
   "You already have Pro.": "Anda sudah punya Pro.",
-  "You are on Free. There is nothing to cancel, and Free never runs out.": "Anda memakai Gratis. Tidak ada yang perlu dibatalkan, dan Gratis tidak pernah habis.",
-  "You came here from 90 days of history.": "Anda datang dari riwayat 90 hari.",
-  "You came here from the place limit.": "Anda datang dari batas tempat.",
-  "You came here from the weekly report.": "Anda datang dari laporan mingguan.",
-  "You came here from: adding a third place.": "Anda datang ke sini saat menambah tempat ketiga.",
+  "You are on Free. There is nothing to cancel, and Free never runs out.": "Anda di paket Gratis. Tidak ada yang perlu dibatalkan, dan Gratis tidak pernah habis.",
+  "You came here from 90 days of history.": "Dibuka dari riwayat 90 hari.",
+  "You came here from the place limit.": "Dibuka dari batas tempat.",
+  "You came here from the weekly report.": "Dibuka dari laporan mingguan.",
+  "You came here from: adding a third place.": "Dibuka saat menambah tempat ketiga.",
   "You can make a new account with the same email at any time.": "Anda bisa membuat akun baru dengan email yang sama kapan saja.",
   "You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan.": "Anda bisa mencobanya 7 hari tanpa kartu; setelah itu kembali ke Gratis kecuali memilih paket.",
   "You go back to Free when the pass ends.": "Anda kembali ke Gratis saat pas berakhir.",
@@ -1853,10 +1853,10 @@ WWPL10N.add("id", {
   "Your account": "Akun Anda",
   "Your account is deleted": "Akun Anda sudah dihapus",
   "your alerts": "peringatan Anda",
-  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "Browser Anda tidak bisa menggambar globe 3D, jadi ini ringkasan yang sama dalam bentuk koran.",
+  "Your browser can't draw the 3D globe, so here is the same brief as a paper.": "Browser Anda tidak bisa menampilkan globe 3D, jadi ini ringkasan yang sama dalam bentuk koran.",
   "Your countries": "Negara Anda",
-  "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Perangkat Anda meminta gerakan dikurangi, jadi globe dimatikan dan ringkasan ditampilkan sebagai koran.",
-  "Your list is full again. Unfollow another place first.": "Daftar Anda penuh lagi. Berhenti ikuti tempat lain dulu.",
+  "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Perangkat Anda disetel untuk mengurangi gerakan, jadi globe dimatikan dan ringkasan ditampilkan sebagai koran.",
+  "Your list is full again. Unfollow another place first.": "Daftar Anda penuh lagi. Berhenti mengikuti tempat lain dulu.",
   "Your name": "Nama Anda",
   "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "lembar bagikan bawaannya terbuka, jadi aplikasi apa pun yang Anda punya bisa dipakai. Di komputer, X, Reddit, Telegram, dan WhatsApp membuka halaman posting mereka dengan teks dan tautan ini sudah terisi. Tidak ada yang perlu dihubungkan: gambarnya berasal dari tautan itu sendiri, kartu yang sama dengan yang Anda lihat di ponsel.",
   "Your pass runs until": "Pas Anda berlaku sampai",
@@ -1864,7 +1864,7 @@ WWPL10N.add("id", {
   "Your plan": "Paket Anda",
   "Your plan drops to Free if you cancel.": "Paket Anda turun ke Gratis jika dibatalkan.",
   "Your plan is billed by Google Play, so change or cancel it there.": "Paket Anda ditagih oleh Google Play, jadi ubah atau batalkan di sana.",
-  "Your plan, alerts and account live with your login.": "Paket, peringatan, dan akun Anda tersimpan di login Anda.",
+  "Your plan, alerts and account live with your login.": "Paket, peringatan, dan akun Anda melekat pada login Anda.",
   "Your post is live": "Posting Anda sudah tayang",
   "Your sign-in": "Info masuk Anda",
   "your time": "(waktu Anda)",
@@ -1882,7 +1882,9 @@ WWPL10N.add("id", {
   "“4-position-rotating-switch.flac”": "“4-position-rotating-switch.flac”",
   "“FADERS MIX”": "“FADERS MIX”",
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
-  "“switch_01.aif”": "“switch_01.aif”"
+  "“switch_01.aif”": "“switch_01.aif”",
+  "A world conflict briefing for people who want peace": "Ringkasan konflik dunia untuk Anda yang menginginkan perdamaian",
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini."
  },
  "patterns": [
   [
@@ -2215,7 +2217,7 @@ WWPL10N.add("id", {
   ],
   [
    "^(.+): (.+)\\. Unconfirmed so far, (\\d+) outlets?\\.$",
-   "$1: $2. Belum dikonfirmasi sejauh ini, $3 media."
+   "$1: $2. Sejauh ini belum dikonfirmasi, $3 media."
   ],
   [
    "^Verified by (\\d+) independent outlets$",
@@ -2223,7 +2225,7 @@ WWPL10N.add("id", {
   ],
   [
    "^Unconfirmed, (\\d+) outlets? so far$",
-   "Belum dikonfirmasi, $1 media sejauh ini"
+   "Belum dikonfirmasi, sejauh ini $1 media"
   ],
   [
    "^Confirmed by (\\d+) independent outlets\\.$",
@@ -2231,7 +2233,7 @@ WWPL10N.add("id", {
   ],
   [
    "^(One outlet|\\d+ outlets) so far\\. It stays estimated until 3 independent outlets or an official statement agree\\.$",
-   "Sejauh ini $t1. Tetap perkiraan sampai 3 media independen atau pernyataan resmi sepakat."
+   "Sejauh ini $t1. Masih perkiraan sampai 3 media independen atau pernyataan resmi sepakat."
   ],
   [
    "^One outlet$",
@@ -2306,8 +2308,8 @@ WWPL10N.add("id", {
    "$1 dibatalkan. Tetap aktif sampai $t2, dan tidak ada tagihan lagi."
   ],
   [
-   "^(Pro\\+?) continues\\. Nothing changes\\.$",
-   "$1 berlanjut. Tidak ada yang berubah."
+   "^(Pro\\+?) stays on as before\\.$",
+   "$1 tetap aktif seperti sebelumnya."
   ],
   [
    "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
@@ -2319,7 +2321,7 @@ WWPL10N.add("id", {
   ],
   [
    "^No purchases found for (.+)\\. Bought in the app\\? Open the app on that phone and log in to this same account\\.$",
-   "Tidak ada pembelian untuk $1. Beli di aplikasi? Buka aplikasi di ponsel itu dan masuk ke akun yang sama ini."
+   "Tidak ada pembelian untuk $1. Membeli di aplikasi? Buka aplikasi di ponsel itu dan masuk ke akun yang sama."
   ],
   [
    "^Welcome to (Pro\\+?)\\. (.+)$",
@@ -2399,7 +2401,7 @@ WWPL10N.add("id", {
   ],
   [
    "^(.+) joined\\. (\\d) of 3: (\\d) more for a free month of Pro\\.$",
-   "$1 bergabung. $2 dari 3: $3 lagi untuk sebulan gratis Pro."
+   "$1 bergabung. $2 dari 3: $3 lagi untuk sebulan Pro gratis."
   ],
   [
    "^Sent to (.+)\\. The card carries its (\\d+)-outlet count\\.$",
@@ -2434,8 +2436,8 @@ WWPL10N.add("id", {
    "$t1, Pro"
   ],
   [
-   "^(\\d+) countries\\. Darker, deeper drop\\.$",
-   "$1 negara. Makin gelap, makin besar penurunan."
+   "^(\\d+) countries\\. Darker means a deeper drop\\.$",
+   "$1 negara. Makin gelap, makin besar penurunannya."
   ],
   [
    "^(\\d+) active$",
@@ -2450,16 +2452,16 @@ WWPL10N.add("id", {
    "Banjir, guncangan gempa, bekas kebakaran, dan tanah longsor di dalam area yang dipetakan Copernicus. Garis yang menyapu: masih dipetakan ($1 dari $2). Bukan untuk keputusan keselamatan."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms are still displaced at home\\. Most fled from (.+): (.+)\\.$",
-   "Setiap titik mewakili sekitar 150.000 orang. Titik yang bergerak melintasi perbatasan; kerumunan masih mengungsi di negaranya. Paling banyak melarikan diri dari $1: $2."
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters are displaced at home\\. Most fled from (.+): (.+)\\.$",
+   "Setiap titik mewakili sekitar 150.000 orang. Titik yang bergerak melintasi perbatasan; titik yang bergerombol mengungsi di dalam negeri. Terbanyak mengungsi dari $1: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms live in the host country\\. (.+) hosts the most: (.+)\\.$",
-   "Setiap titik mewakili sekitar 150.000 orang. Titik yang bergerak melintasi perbatasan; kerumunan tinggal di negara penampung. Penampung terbanyak adalah $1: $2."
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters live in the host country\\. (.+) hosts the most: (.+)\\.$",
+   "Setiap titik mewakili sekitar 150.000 orang. Titik yang bergerak melintasi perbatasan; titik yang bergerombol tinggal di negara penampung. Penampung terbanyak $1: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; No figures to show right now\\.$",
-   "Setiap titik mewakili sekitar 150.000 orang. Titik yang bergerak melintasi perbatasan; saat ini belum ada angka untuk ditampilkan."
+   "^Each dot is about 150,000 people\\. No figures to show right now\\.$",
+   "Setiap titik mewakili sekitar 150.000 orang. Saat ini belum ada angka untuk ditampilkan."
   ],
   [
    "^Each flicker is a satellite fire detection, whiter for more heat\\. Grey plumes drift with the wind\\. ([\\d,]+) of ([\\d,]+) shown\\.$",
@@ -2810,16 +2812,16 @@ WWPL10N.add("id", {
    "CABIN W1 · SEN $1 $t2 $3"
   ],
   [
-   "^One change mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Satu perubahan paling penting minggu ini, dikonfirmasi oleh tiga media independen atau lebih."
+   "^This week's top change, confirmed by three or more independent outlets\\.$",
+   "Perubahan utama minggu ini, dikonfirmasi tiga media independen atau lebih."
   ],
   [
-   "^Two changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Dua perubahan paling penting minggu ini, masing-masing dikonfirmasi oleh tiga media independen atau lebih."
+   "^This week's top two changes, each confirmed by three or more independent outlets\\.$",
+   "Dua perubahan utama minggu ini, masing-masing dikonfirmasi tiga media independen atau lebih."
   ],
   [
-   "^Three changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Tiga perubahan paling penting minggu ini, masing-masing dikonfirmasi oleh tiga media independen atau lebih."
+   "^This week's top three changes, each confirmed by three or more independent outlets\\.$",
+   "Tiga perubahan utama minggu ini, masing-masing dikonfirmasi tiga media independen atau lebih."
   ],
   [
    "^This week in one line$",
@@ -3015,31 +3017,31 @@ WWPL10N.add("id", {
   ],
   [
    "^Could not place 1 event: (.+)\\. Add it with Add a place\\.$",
-   "1 acara tidak bisa ditempatkan: $1. Tambahkan lewat Tambah tempat."
+   "1 acara tidak bisa dipetakan: $1. Tambahkan lewat Tambah tempat."
   ],
   [
    "^Could not place (\\d+) events: (.+)\\. Add them with Add a place\\.$",
-   "$1 acara tidak bisa ditempatkan: $2. Tambahkan lewat Tambah tempat."
+   "$1 acara tidak bisa dipetakan: $2. Tambahkan lewat Tambah tempat."
   ],
   [
    "^(.+\\.) We read the address again every day\\.$",
-   "$t1 Kami membaca alamat itu lagi setiap hari."
+   "$t1 Kami memeriksa alamat itu lagi setiap hari."
   ],
   [
    "^We read the address again every day\\.$",
-   "Kami membaca alamat itu lagi setiap hari."
+   "Kami memeriksa alamat itu lagi setiap hari."
   ],
   [
    "^Anyone with this link sees (.+), the (\\d+) km around it, verified changes from the last 7 days and the travel advisory, with your trip dates\\. Search engines do not list it\\.$",
-   "Siapa pun yang punya tautan ini bisa melihat $t1, area $2 km di sekitarnya, perubahan terverifikasi 7 hari terakhir, dan peringatan perjalanan, beserta tanggal perjalanan Anda. Mesin pencari tidak mencantumkannya."
+   "Siapa pun yang punya tautan ini bisa melihat $t1, area $2 km di sekitarnya, perubahan terverifikasi 7 hari terakhir, dan imbauan perjalanan, beserta tanggal perjalanan Anda. Mesin pencari tidak mencantumkannya."
   ],
   [
    "^Anyone with this link sees (.+), the (\\d+) km around it, verified changes from the last 7 days and the travel advisory\\. Search engines do not list it\\.$",
-   "Siapa pun yang punya tautan ini bisa melihat $t1, area $2 km di sekitarnya, perubahan terverifikasi 7 hari terakhir, dan peringatan perjalanan. Mesin pencari tidak mencantumkannya."
+   "Siapa pun yang punya tautan ini bisa melihat $t1, area $2 km di sekitarnya, perubahan terverifikasi 7 hari terakhir, dan imbauan perjalanan. Mesin pencari tidak mencantumkannya."
   ],
   [
    "^A page for (.+) and the (\\d+) km around it: verified changes from the last 7 days and the travel advisory\\. Anyone with the link can open it; search engines do not list it\\.$",
-   "Halaman untuk $t1 dan area $2 km di sekitarnya: perubahan terverifikasi 7 hari terakhir dan peringatan perjalanan. Siapa pun yang punya tautan bisa membukanya; mesin pencari tidak mencantumkannya."
+   "Halaman untuk $t1 dan area $2 km di sekitarnya: perubahan terverifikasi 7 hari terakhir dan imbauan perjalanan. Siapa pun yang punya tautan bisa membukanya; mesin pencari tidak mencantumkannya."
   ],
   [
    "^(\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)) to (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec))\\. Off unless you turn it on$",
@@ -3079,7 +3081,7 @@ WWPL10N.add("id", {
   ],
   [
    "^If no email opened, write to (\\S+) and paste your message\\.$",
-   "Jika email tidak terbuka, tulis ke $1 lalu tempel pesan Anda."
+   "Jika email tidak terbuka, kirim email ke $1 lalu tempel pesan Anda."
   ],
   [
    "^Today, (\\d+) verified$",
@@ -3159,7 +3161,7 @@ WWPL10N.add("id", {
   ],
   [
    "^Dodo Payments emails the receipt to (\\S+)\\. The pass ends by itself; there is nothing to cancel\\.$",
-   "Dodo Payments mengirim kuitansi ke $1. Pas berakhir sendiri; tidak ada yang perlu dibatalkan."
+   "Dodo Payments mengirim kuitansi ke $1. Pas berakhir otomatis; tidak ada yang perlu dibatalkan."
   ],
   [
    "^Dodo Payments emails the receipt to (\\S+)\\. There is nothing to renew\\.$",
@@ -3175,7 +3177,7 @@ WWPL10N.add("id", {
   ],
   [
    "^(Google Play|App Store) emails the receipt to your (Google|Apple) account\\. The pass ends by itself; there is nothing to cancel\\.$",
-   "$1 mengirim kuitansi ke akun $2 Anda. Pas berakhir sendiri; tidak ada yang perlu dibatalkan."
+   "$1 mengirim kuitansi ke akun $2 Anda. Pas berakhir otomatis; tidak ada yang perlu dibatalkan."
   ],
   [
    "^, (.+ ago)$",
@@ -3459,7 +3461,7 @@ WWPL10N.add("id", {
   ],
   [
    "^You came here from (the plans page|industry impact on a story|API access|Business settings|the alert limit|90 days of history|the weekly report|the place limit)\\.$",
-   "Anda datang dari $t1."
+   "Dibuka dari $t1."
   ],
   [
    "^(Ukraine|Russia|Israel|Palestine|Lebanon|Iran|Syria|Yemen|Iraq|Sudan|Taiwan|China|North Korea|South Korea|Pakistan|India|Myanmar|Ethiopia|Venezuela|Turkey), (Ukraine|Russia|Israel|Palestine|Lebanon|Iran|Syria|Yemen|Iraq|Sudan|Taiwan|China|North Korea|South Korea|Pakistan|India|Myanmar|Ethiopia|Venezuela|Turkey)$",
@@ -3476,6 +3478,10 @@ WWPL10N.add("id", {
   [
    "^, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
    "|, $1 $t2 $3"
+  ],
+  [
+   "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
+   "Berita yang dicek hari ini: $1. Masuk ringkasan: $2."
   ]
  ],
  "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(id) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(id) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"17 media melapor\" 와 나라 이름이 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(id) body .dix{gap:.4em}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(id) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 태블릿 세로 신문: 번역이 길어 마지막 장에 \"이 신문에 대해\" 상자만 남는 것을 막으려고 정정 글·순위 표만 조금 줄임 */\n@media(min-width:700px) and (max-width:899.98px){html:lang(id) body .nfx{font-size:13px;line-height:1.36}html:lang(id) body .ntab td{padding:3px 4px}html:lang(id) body .ntab{font-size:13px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(id) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(id) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(id) #lf .lvf text:nth-of-type(1){font-size:22px;letter-spacing:1.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"

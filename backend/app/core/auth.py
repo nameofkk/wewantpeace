@@ -87,6 +87,14 @@ async def _get_or_create_user(firebase_uid: str, db: AsyncSession, email: Option
     user = result.scalar_one_or_none()
 
     if not user:
+        # 관리 콘솔 > 설정 > '새 가입 받기'를 끄면 새 계정을 만들지 않는다. 이미 가입한 회원은 그대로 쓴다.
+        # 설정을 못 읽으면 가입을 연 채로 둔다 (site_settings 기본값).
+        from backend.app.services.site_settings import read_site_settings
+        if not (await read_site_settings()).get("allow_signup", True):
+            raise HTTPException(
+                status_code=403,
+                detail={"code": "signup_closed", "message": "New sign-ups are paused for now."},
+            )
         # DISABLE_AUTH 개발 환경에서 "dev-admin" UID는 자동으로 admin 역할 부여
         role = "admin" if (DISABLE_AUTH and firebase_uid == "dev-admin") else "user"
         nickname = "개발자어드민" if firebase_uid == "dev-admin" else None
@@ -153,6 +161,27 @@ async def get_current_user(
         raise HTTPException(status_code=401, detail="인증이 필요합니다.")
 
     user = await _get_or_create_user(firebase_uid, db, email=firebase_email)
+
+    # 관리 콘솔에서 정지한 회원: 정지 동안은 로그인한 기능(댓글·글쓰기 등)을 막는다.
+    # 정지 끝 시각이 지났으면 여기서 풀어 준다. 끝 시각이 없으면 관리자가 풀 때까지.
+    if user.status == "suspended":
+        until = user.suspended_until
+        if until is not None and until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        if until is not None and until <= datetime.now(timezone.utc):
+            user.status = "active"
+            user.suspended_until = None
+            user.suspend_reason = None
+            await db.flush()
+        else:
+            raise HTTPException(
+                status_code=403,
+                detail={
+                    "code": "account_suspended",
+                    "message": "This account is suspended.",
+                    "until": until.isoformat() if until else None,
+                },
+            )
 
     # last_active 갱신 (1시간 이상 경과 시만 업데이트 — DB 부하 최소화)
     # sqlite 등 일부 백엔드는 timezone-naive datetime을 돌려주므로, aware now와 빼기 전에 UTC aware로 보정(naive-aware 혼합 TypeError 방지).
