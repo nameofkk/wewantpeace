@@ -44,7 +44,7 @@ export const TERMS_KO = [
   },
   {
     title: "제11조 (회원 탈퇴 및 계정 삭제)",
-    content: `① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 인앱결제(Google Play/App Store) 구독은 탈퇴만으로 자동 해지되지 않으므로 해당 스토어에서 별도로 취소해야 합니다. 웹 결제(DodoPayments) 구독은 탈퇴할 때 함께 해지됩니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
+    content: `① 회원은 내 계정 > 계정 삭제에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 인앱결제(Google Play/App Store) 구독은 탈퇴만으로 자동 해지되지 않으므로 해당 스토어에서 별도로 취소해야 합니다. 웹 결제(DodoPayments) 구독은 탈퇴할 때 함께 해지됩니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
   },
   {
     title: "제12조 (미성년자 보호)",
@@ -95,7 +95,7 @@ export const TERMS_EN = [
   },
   {
     title: "Article 11 (Account Deletion and Withdrawal)",
-    content: `① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ In-app subscriptions (Google Play/App Store) are not canceled by account deletion alone and must be canceled separately in that store. Web subscriptions (DodoPayments) are canceled together with the account.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
+    content: `① Members may delete their account at any time through Your account > Delete account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ In-app subscriptions (Google Play/App Store) are not canceled by account deletion alone and must be canceled separately in that store. Web subscriptions (DodoPayments) are canceled together with the account.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
   },
   {
     title: "Article 12 (Protection of Minors)",
@@ -114,7 +114,7 @@ export const PRIVACY_KO = [
   },
   {
     title: "3. 보유 및 이용 기간",
-    content: `• 회원 탈퇴 시 즉시 파기 (닉네임 및 이메일 익명 처리)\n• 회원 탈퇴 방법: 설정 > 계정 > 회원 탈퇴 버튼 클릭\n• 단, 관련 법령에 따라 보관:\n  - 계약/청약 철회 기록: 5년 (전자상거래법)\n  - 소비자 불만 처리: 3년 (전자상거래법)\n  - 부정 이용 방지: 1년`,
+    content: `• 회원 탈퇴 시 즉시 파기 (닉네임 및 이메일 익명 처리)\n• 회원 탈퇴 방법: 내 계정 > 계정 삭제 버튼 클릭\n• 단, 관련 법령에 따라 보관:\n  - 계약/청약 철회 기록: 5년 (전자상거래법)\n  - 소비자 불만 처리: 3년 (전자상거래법)\n  - 부정 이용 방지: 1년`,
   },
   {
     title: "4. 개인정보 제3자 제공",
@@ -126,7 +126,7 @@ export const PRIVACY_KO = [
   },
   {
     title: "6. 이용자 권리 행사 방법",
-    content: `이용자는 언제든지 다음 권리를 행사할 수 있습니다:\n• 개인정보 열람, 정정, 삭제 요청\n• 개인정보 처리 정지 요청\n• 데이터 삭제 요청 방법:\n  1) 앱 내 설정 > 계정 > 회원 탈퇴\n  2) 이메일 요청: ${CONTACT_EMAIL}\n• 요청 처리: 14일 이내`,
+    content: `이용자는 언제든지 다음 권리를 행사할 수 있습니다:\n• 개인정보 열람, 정정, 삭제 요청\n• 개인정보 처리 정지 요청\n• 데이터 삭제 요청 방법:\n  1) 앱·웹의 내 계정 > 계정 삭제\n  2) 이메일 요청: ${CONTACT_EMAIL}\n• 요청 처리: 14일 이내`,
   },
   {
     title: "7. 자동 수집 장치 (쿠키)",
@@ -169,7 +169,7 @@ export const PRIVACY_EN = [
   },
   {
     title: "3. Retention and Use Period",
-    content: `• Immediately destroyed upon membership withdrawal (nickname and email anonymized)\n• How to withdraw: Settings > Account > Delete Account\n• Retained as required by law:\n  - Contract/subscription withdrawal records: 5 years (E-Commerce Act)\n  - Consumer complaint handling: 3 years (E-Commerce Act)\n  - Abuse prevention: 1 year`,
+    content: `• Immediately destroyed upon membership withdrawal (nickname and email anonymized)\n• How to withdraw: Your account > Delete account\n• Retained as required by law:\n  - Contract/subscription withdrawal records: 5 years (E-Commerce Act)\n  - Consumer complaint handling: 3 years (E-Commerce Act)\n  - Abuse prevention: 1 year`,
   },
   {
     title: "4. Third-Party Provision of Personal Information",
@@ -181,7 +181,7 @@ export const PRIVACY_EN = [
   },
   {
     title: "6. How to Exercise User Rights",
-    content: `Users may exercise the following rights at any time:\n• Request access, correction, or deletion of personal information\n• Request suspension of personal information processing\n• How to request data deletion:\n  1) In-app: Settings > Account > Delete Account\n  2) Email: ${CONTACT_EMAIL}\n• Requests handled within 14 days`,
+    content: `Users may exercise the following rights at any time:\n• Request access, correction, or deletion of personal information\n• Request suspension of personal information processing\n• How to request data deletion:\n  1) In the app or on the web: Your account > Delete account\n  2) Email: ${CONTACT_EMAIL}\n• Requests handled within 14 days`,
   },
   {
     title: "7. Automated Collection Devices (Cookies)",
