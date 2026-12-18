@@ -5156,6 +5156,60 @@ def build_weekly_edition(self):
         raise self.retry(exc=exc)
 
 
+@app.task(bind=True, name="worker.tasks.build_weekly_preview", queue="process", max_retries=0,
+          soft_time_limit=15 * 60, time_limit=16 * 60)
+def build_weekly_preview(self):
+    """관리 콘솔 "다음 호 미리 만들기": 지금 데이터로 다음 호를 만들어 Redis 에만 둔다 (worker/weekly/preview.py).
+
+    순서는 build_weekly_edition 과 같고, 8개 언어 번역만 건너뛴다(한국어판·영어판만 본다). DB 에 넣지 않는다.
+    """
+    async def _run():
+        from backend.app.core.redis import get_redis
+        from worker.weekly import edition, preview as WP, render
+
+        redis = get_redis()
+        started = datetime.now(timezone.utc).isoformat()
+        try:
+            async with AsyncSessionLocal() as db:
+                data = await edition.build_edition(db)
+            loop = asyncio.get_running_loop()
+            data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+            try:
+                from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+                async with AsyncSessionLocal() as db:
+                    data["letter"] = await letter_compose.compose(db, data)
+                # 한국어판 빈 칸(엽서 장소·매체 제목)만 옮긴다. translate_issue 는 langs 가 비면 8개 언어를 다 옮겨서 부르지 않는다
+                await loop.run_in_executor(None, lambda: letter_tr.translate_ko_bits(data))
+                data["letter"]["i18n"] = {}
+                data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+            except Exception:
+                logger.exception("주간 편지 미리보기 만들기 실패 — 예전 메일 모양으로")
+                data.pop("letter", None)
+            data["preview"] = True
+            built = datetime.now(timezone.utc).isoformat()
+            status = "needs_review" if data.get("status_reason") else "ready"
+            await redis.set(WP.DATA_KEY, WP.dumps(data), ex=WP.TTL)
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "ready", "started_at": started, "built_at": built, "week": data["week_key"],
+                "stories": len(data.get("stories") or []), "status": status,
+                "status_reason": data.get("status_reason"), "ai": data.get("ai"),
+            }), ex=WP.TTL)
+            logger.info("주간 브리핑 미리보기 %s: status=%s stories=%d ai=%s", data["week_key"], status,
+                        len(data.get("stories") or []), data.get("ai"))
+            return {"week": data["week_key"], "status": status}
+        except Exception as exc:
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "failed", "started_at": started, "error": str(exc)[:200],
+            }), ex=WP.TTL)
+            raise
+
+    try:
+        return run_async(_run())
+    except Exception:
+        logger.exception("build_weekly_preview 실패")
+        return {"status": "failed"}
+
+
 @app.task(bind=True, name="worker.tasks.send_weekly_edition", queue="process", max_retries=0)
 def send_weekly_edition(self, lang: str, only: str | None = None, force: bool = False):
     """이번 주 호를 lang 판 받는 사람에게 발송. ko=일 22:00 UTC(월 07시 KST), en=월 11:00 UTC.

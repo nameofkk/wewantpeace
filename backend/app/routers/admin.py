@@ -4362,6 +4362,143 @@ async def weekly_report_recipients(
     }
 
 
+# ── 주간 브리핑 미리보기 (2026-12-18) ─────────────────────────────────────────
+# 관리 콘솔 주간 브리핑 화면의 "미리보기" 칸. 지난 호는 weekly_editions 에서, 다음 호는 worker 가
+# 지금 데이터로 만든 미리보기(Redis, worker/weekly/preview.py)에서 그린다. 메일과 같은 render_mail 을 쓴다.
+
+_WEEK_KEY_RE = re.compile(r"^\d{4}-W\d{2}$")
+
+
+async def _weekly_preview_state(redis) -> dict | None:
+    import json as _json
+    try:
+        raw = await redis.get("admin:weekly:preview:state")
+        return _json.loads(raw) if raw else None
+    except Exception as e:
+        logger.debug("admin: weekly preview state: %s", e)
+        return None
+
+
+@router.get("/weekly-report/editions")
+async def weekly_report_editions(
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """미리보기에서 고를 호 목록: 다음 호(이번에 나갈 것) + 최근 실제 호 12개."""
+    from backend.app.models.weekly_edition import WeeklyEdition
+    from worker.weekly import preview as WP
+
+    now = datetime.now(timezone.utc)
+    rows = (await db.execute(
+        select(WeeklyEdition).order_by(WeeklyEdition.created_at.desc()).limit(12)
+    )).scalars().all()
+
+    def _iso(d):
+        return d.isoformat() if d else None
+
+    editions = []
+    for r in rows:
+        d = r.data or {}
+        editions.append({
+            "week": r.week_key, "status": r.status, "status_reason": d.get("status_reason"),
+            "created_at": _iso(r.created_at), "start": d.get("start"), "end": d.get("end"),
+            "stories": len(d.get("stories") or []),
+            "sent_ko_at": _iso(r.sent_ko_at), "sent_en_at": _iso(r.sent_en_at),
+        })
+
+    latest = rows[0] if rows else None
+    redis = get_redis()
+    state = WP.state_view(await _weekly_preview_state(redis), now)
+    ok, why = WP.can_build(state, now)
+    if latest is not None and WP.next_is_saved(latest.created_at, latest.sent_ko_at, latest.sent_en_at, now):
+        # 일요일 밤에 만든 실제 호가 아직 다 안 나갔다: 그게 이번에 나갈 호
+        nxt = {"kind": "saved", "week": latest.week_key}
+    else:
+        current = state["state"] != "ready" or WP.preview_is_current(state, latest.created_at if latest else None)
+        nxt = {"kind": "preview", **(state if current else {"state": "none"})}
+        nxt.pop("ai", None)
+    nxt["can_build"] = ok
+    nxt["blocked"] = why
+    return {"next": nxt, "editions": editions}
+
+
+@router.get("/weekly-report/preview")
+async def weekly_report_preview(
+    week: str = Query(..., max_length=10),
+    lang: str = Query("ko", pattern="^(ko|en)$"),
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """한 호를 메일과 똑같이 그린다. week=next 는 worker 가 만든 다음 호 미리보기."""
+    import json as _json
+    from backend.app.models.weekly_edition import WeeklyEdition
+    from worker.weekly import preview as WP
+    from worker.weekly.letter import render_mail
+
+    if week == "next":
+        redis = get_redis()
+        raw = None
+        try:
+            raw = await redis.get(WP.DATA_KEY)
+        except Exception as e:
+            logger.warning("admin: weekly preview read: %s", e)
+        if not raw:
+            raise HTTPException(404, detail="아직 만든 다음 호 미리보기가 없습니다.")
+        data = _json.loads(raw)
+        state = await _weekly_preview_state(redis) or {}
+        meta = {"kind": "preview", "week": data.get("week_key"), "status": state.get("status"),
+                "status_reason": data.get("status_reason"), "built_at": state.get("built_at")}
+    else:
+        if not _WEEK_KEY_RE.match(week):
+            raise HTTPException(400, detail="호 이름은 2026-W50 처럼 씁니다.")
+        row = (await db.execute(select(WeeklyEdition).where(WeeklyEdition.week_key == week))).scalar_one_or_none()
+        if row is None:
+            raise HTTPException(404, detail="그 호를 찾지 못했습니다.")
+        data = row.data or {}
+        sent = row.sent_ko_at if lang == "ko" else row.sent_en_at
+        meta = {"kind": "saved", "week": row.week_key, "status": row.status,
+                "status_reason": data.get("status_reason"),
+                "built_at": row.created_at.isoformat() if row.created_at else None,
+                "sent_at": sent.isoformat() if sent else None}
+    try:
+        mail = render_mail(data, lang)
+    except Exception:
+        logger.exception("admin: weekly preview render %s %s", week, lang)
+        raise HTTPException(500, detail="이 호를 그리지 못했습니다.")
+    return {**meta, "lang": lang, "subject": mail.get("subject"), "preheader": mail.get("preheader"),
+            "html": mail.get("html") or "", "size_kb": round(len((mail.get("html") or "").encode()) / 1024)}
+
+
+@router.post("/weekly-report/preview/build", status_code=202)
+async def weekly_report_preview_build(
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """다음 호 미리보기를 worker 에 맡긴다 (2~5분). 만드는 중·막 만든 뒤·일요일 낮엔 409."""
+    from worker.weekly import preview as WP
+
+    now = datetime.now(timezone.utc)
+    redis = get_redis()
+    ok, why = WP.can_build(await _weekly_preview_state(redis), now)
+    if not ok:
+        msg = {
+            "building": "지금 만드는 중입니다. 몇 분 뒤에 다시 보세요.",
+            "cooldown": "방금 만들었습니다. 30분 뒤에 다시 만들 수 있습니다.",
+            "sunday": "일요일 오후 5시(한국 시간)부터는 실제 호를 만드는 날이라 미리보기를 만들지 않습니다. 월요일 05:00에 실제 호가 이 화면에 나옵니다.",
+        }.get(why, "지금은 만들 수 없습니다.")
+        raise HTTPException(409, detail={"code": why, "message": msg})
+    started = now.isoformat()
+    try:
+        await redis.set(WP.STATE_KEY, WP.dumps({"state": "building", "started_at": started}), ex=WP.TTL)
+    except Exception as e:
+        logger.warning("admin: weekly preview state write: %s", e)
+        raise HTTPException(503, detail="지금은 미리보기를 맡길 수 없습니다. 잠시 뒤 다시 해 주세요.")
+    from worker.celery_app import app as celery_app
+    celery_app.send_task("worker.tasks.build_weekly_preview", queue="process")
+    await _log_action(db, admin, "weekly_preview_build", detail={"started_at": started})
+    return {"state": "building", "started_at": started}
+
+
 @router.get("/weekly-report/history")
 async def weekly_report_history(
     admin: User = Depends(require_admin),
