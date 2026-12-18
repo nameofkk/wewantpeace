@@ -49,9 +49,7 @@ WeWantPeace reads international news RSS feeds and Telegram channels every 10 mi
 
 - Website: https://www.wewantpeace.live
 - Email: hello@wewantpeace.live
-- X (Twitter): https://x.com/wewantpeace_
-- Instagram: https://www.instagram.com/wewantpeace.live
-- Threads: https://www.threads.net/@wewantpeace.live
+- Telegram: https://t.me/wewantpeace_live
 - Google Play: https://play.google.com/store/apps/details?id=com.wewantpeace.app
 
 ## Optional
