@@ -266,6 +266,14 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
           await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500) };
         await p.evaluate(() => { document.querySelector('#alLamp').click(); window.__ib.st().L.forEach(a => a.r = 1); window.__lamp() }); await p.waitForTimeout(500);
         await lamp('read');
+        // 안 읽은 알림이 뒷장에도 있으면 줄에 "Mark all read" 단추가 붙는다 (2026-12-18 신혁님: "알람 다 확인하기 기능도 있어야").
+        // 좁은 화면·긴 언어에서는 단추가 한 줄 아래로 내려가야 하고, 글자가 접히거나 넘치면 안 됩니다
+        await p.evaluate(() => { window.__ib.st().L.forEach(a => a.r = 0); window.__lamp() }); await p.waitForTimeout(300);
+        await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(700);
+        { const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          if (!(await p.$('#cw [data-cwall]'))) r.push({ kind: 'missing', el: '#cw', text: 'no Mark all read while later pages hold unread alerts' });
+          rep[sz + ' inbox unread'] = r; if (r.length || sz === 'p360' || sz === 'p390' || sz === 'l1440') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-unread.png`) }); }
+        await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500);
         await p.evaluate(() => { window.__ib.st().L = []; window.__lamp() }); await lamp('none');
       }
       if (v === 'plans') {

@@ -1846,7 +1846,12 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     lon=cluster.lon,
                 )
 
-                # 인앱 알림 저장
+                # 인앱 알림 저장. 같은 소식을 이미 알린 경우(같은 이슈 7일 안 dedup, 비슷한 다른 이슈 cross_dedup)에는
+                # 푸시처럼 인앱 알림도 다시 만들지 않는다. 예전에는 푸시는 건너뛰고 알림함에만 쌓여서, 12/17~18 12시간 동안
+                # 알림 처리 460번 중 106번(23%)이 이미 알린 소식으로 알림함 숫자만 늘렸다 (2026-12-18)
+                if isinstance(result, dict) and result.get("status") in ("dedup", "cross_dedup"):
+                    logger.info("push_alert 완료(인앱 생략, 이미 알린 소식): kind=%s result=%s", alert_kind, result)
+                    return result
                 notif_type = "verified" if alert_kind == "verified" else "fast"
                 await save_in_app_notifications(
                     cluster_id=cluster_id,
