@@ -361,6 +361,8 @@ async def test_weekly_preview_lists_and_renders_saved_editions(db, redis_mock):
         for lang in ("ko", "en"):
             p = await admin_mod.weekly_report_preview(week="2026-W50", lang=lang, admin=admin, db=db)
             assert p["kind"] == "saved" and p["sent_at"] and p["subject"]
+            # 새 편지 디자인이 들어가기 전에 만든 호: 예전 모양이라고 알린다
+            assert p["design"] == "old" and p["letter_error"] is None
             assert "<html" in p["html"].lower() and "{{" not in p["html"]
         with pytest.raises(HTTPException) as e:
             await admin_mod.weekly_report_preview(week="2026-W49", lang="ko", admin=admin, db=db)
@@ -392,7 +394,7 @@ async def test_weekly_preview_build_queues_worker_and_shows_next(db, redis_mock,
         n = (await admin_mod.weekly_report_editions(admin=admin, db=db))["next"]
         assert n["state"] == "building" and n["can_build"] is False
         # worker 가 다 만들었다
-        data = {**_edition(), "week_key": "2026-W51", "preview": True}
+        data = {**_edition(), "week_key": "2026-W51", "preview": True, "letter_error": "RuntimeError: 굽기 실패"}
         now = datetime.now(timezone.utc).isoformat()
         await redis_mock.set(WP.DATA_KEY, WP.dumps(data))
         await redis_mock.set(WP.STATE_KEY, WP.dumps({"state": "ready", "built_at": now, "week": "2026-W51",
@@ -401,6 +403,7 @@ async def test_weekly_preview_build_queues_worker_and_shows_next(db, redis_mock,
         assert n["state"] == "ready" and n["week"] == "2026-W51" and "ai" not in n and n["blocked"] == "cooldown"
         p = await admin_mod.weekly_report_preview(week="next", lang="ko", admin=admin, db=db)
         assert p["kind"] == "preview" and p["week"] == "2026-W51" and p["built_at"] == now and p["html"]
+        assert p["design"] == "old" and p["letter_error"] == "RuntimeError: 굽기 실패"
     logs = (await db.execute(select(AdminLog).where(AdminLog.action == "weekly_preview_build"))).scalars().all()
     assert len(logs) == 1
 
@@ -456,10 +459,20 @@ def test_weekly_preview_task_stores_in_redis_not_db(monkeypatch):
         r = T.build_weekly_preview()
         state = json.loads(loop.run_until_complete(fake.get(WP.STATE_KEY)))
         data = json.loads(loop.run_until_complete(fake.get(WP.DATA_KEY)))
+        # 편지 만들기가 실패하면 예전 메일 모양으로 두되, 실패 이유를 남긴다
+        async def broken_compose(db, data):
+            raise RuntimeError("굽기 실패")
+        monkeypatch.setattr(compose, "compose", broken_compose)
+        r2 = T.build_weekly_preview()
+        state2 = json.loads(loop.run_until_complete(fake.get(WP.STATE_KEY)))
+        data2 = json.loads(loop.run_until_complete(fake.get(WP.DATA_KEY)))
     finally:
         loop.close()
         asyncio.set_event_loop(prev)
     assert r == {"week": "2026-W51", "status": "ready"}
-    assert calls == ["build", "ko_bits"]
+    assert calls == ["build", "ko_bits", "build"]   # 두 번째는 편지 만들기가 실패해 번역까지 가지 않는다
     assert state["state"] == "ready" and state["week"] == "2026-W51" and state["built_at"]
     assert data["preview"] is True and data["letter"]["i18n"] == {} and data["images"]["map"]
+    assert state["letter"] is True and state["letter_error"] is None
+    assert r2["status"] == "ready" and state2["state"] == "ready" and state2["letter"] is False
+    assert "letter" not in data2 and data2["letter_error"] == "RuntimeError: 굽기 실패" == state2["letter_error"]

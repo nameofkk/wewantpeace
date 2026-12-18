@@ -5138,9 +5138,10 @@ def build_weekly_edition(self):
                 data["letter"] = await letter_compose.compose(db, data)
             data["letter"]["i18n"] = await loop.run_in_executor(None, lambda: letter_tr.translate_issue(data))
             data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
-        except Exception:
+        except Exception as exc:
             logger.exception("주간 편지 만들기 실패 — 이번 호는 예전 메일로")
             data.pop("letter", None)
+            data["letter_error"] = f"{type(exc).__name__}: {exc}"[:200]
         async with AsyncSessionLocal() as db:
             row = await edition.save_edition(db, data)
             await db.commit()
@@ -5182,9 +5183,10 @@ def build_weekly_preview(self):
                 await loop.run_in_executor(None, lambda: letter_tr.translate_ko_bits(data))
                 data["letter"]["i18n"] = {}
                 data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
-            except Exception:
+            except Exception as exc:
                 logger.exception("주간 편지 미리보기 만들기 실패 — 예전 메일 모양으로")
                 data.pop("letter", None)
+                data["letter_error"] = f"{type(exc).__name__}: {exc}"[:200]
             data["preview"] = True
             built = datetime.now(timezone.utc).isoformat()
             status = "needs_review" if data.get("status_reason") else "ready"
@@ -5193,6 +5195,7 @@ def build_weekly_preview(self):
                 "state": "ready", "started_at": started, "built_at": built, "week": data["week_key"],
                 "stories": len(data.get("stories") or []), "status": status,
                 "status_reason": data.get("status_reason"), "ai": data.get("ai"),
+                "letter": "letter" in data, "letter_error": data.get("letter_error"),
             }), ex=WP.TTL)
             logger.info("주간 브리핑 미리보기 %s: status=%s stories=%d ai=%s", data["week_key"], status,
                         len(data.get("stories") or []), data.get("ai"))

@@ -4433,7 +4433,7 @@ async def weekly_report_preview(
     import json as _json
     from backend.app.models.weekly_edition import WeeklyEdition
     from worker.weekly import preview as WP
-    from worker.weekly.letter import render_mail
+    from worker.weekly.letter import has_letter, render_mail
 
     if week == "next":
         redis = get_redis()
@@ -4460,6 +4460,9 @@ async def weekly_report_preview(
                 "status_reason": data.get("status_reason"),
                 "built_at": row.created_at.isoformat() if row.created_at else None,
                 "sent_at": sent.isoformat() if sent else None}
+    # 새 편지 디자인이 없는 호(12/17 배포 전에 만든 호, 편지 만들기가 실패한 호)는 예전 메일로 그려진다. 화면에서 이유를 알린다
+    meta["design"] = "letter" if has_letter(data) else "old"
+    meta["letter_error"] = data.get("letter_error")
     try:
         mail = render_mail(data, lang)
     except Exception:
