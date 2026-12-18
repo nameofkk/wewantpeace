@@ -1899,9 +1899,66 @@ WWPL10N.add("ko", {
   "Checking your account": "계정을 확인하는 중",
   "One moment. Your plan and places load here.": "잠시 기다려 주세요. 플랜과 장소를 여기로 불러옵니다.",
   "It can't be moved to a new account.": "새 계정으로 옮길 수 없습니다.",
-  "Cancelling": "해지하는 중"
+  "Cancelling": "해지하는 중",
+  "Switch to yearly": "연간으로 바꾸기",
+  "Switch to monthly": "월간으로 바꾸기",
+  "Switch to yearly?": "연간으로 바꿀까요?",
+  "Switch to monthly?": "월간으로 바꿀까요?",
+  "Working out today’s price": "오늘 낼 금액을 계산하는 중",
+  "Couldn’t get today’s price. Try again in a minute.": "오늘 낼 금액을 불러오지 못했습니다. 1분 뒤 다시 시도해 주세요.",
+  "Keep monthly": "월간 유지",
+  "Keep yearly": "연간 유지",
+  "Switch at renewal": "갱신일에 바꾸기",
+  "Stay on yearly": "연간 그대로 두기",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "결제를 확인하는 중입니다. 결제가 끝나면 플랜이 연간으로 표시됩니다.",
+  "You stay on yearly.": "연간 플랜을 그대로 씁니다.",
+  "Switching": "바꾸는 중",
+  "You go back to Free when the 7 days end.": "7일이 지나면 무료로 돌아갑니다.",
+  "your account": "내 계정",
+  "Your plan can’t switch right now. Reload the page and check it.": "지금은 주기를 바꿀 수 없습니다. 페이지를 새로고침해 플랜을 확인해 주세요.",
+  "30 days of Pro": "Pro 30일",
+  "It does not renew, so there is nothing to cancel.": "자동 갱신되지 않아 해지할 것이 없습니다.",
+  "for your team": "팀용",
+  "Set up with us": "저희와 직접 설정한 플랜",
+  "To change seats or billing, write to": "인원이나 결제를 바꾸려면 메일 주세요:"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "오늘 $1 결제됩니다. 연간 요금에서 이번 달에 남은 기간만큼 뺀 금액입니다. 그 뒤 $t3부터 1년에 $$2입니다."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "$t1까지 연간 플랜을 씁니다. 그 뒤 매달 $$2입니다. 오늘은 결제되지 않습니다."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "바꾸고 $1 결제하기"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "$t1까지 연간"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "그 뒤 매달 $$1입니다."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "연간으로 바꿨습니다. $t1에 갱신됩니다."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "$t1부터 월간 플랜으로 바뀝니다."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, 연간. $t2부터 월간"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments가 $1 로 영수증을 보냅니다. 내 계정에서 언제든 해지할 수 있습니다."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1은(는) Google Play에서 결제됩니다. 바꾸거나 해지하려면 Google Play에서 하세요."
@@ -3435,7 +3492,7 @@ WWPL10N.add("ko", {
    "$1의 다른 곳"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "|$t1. $t2 해지할 때까지 자동으로 갱신됩니다. 언제든 $t3에서 해지할 수 있고 결제한 기간이 끝날 때까지 Pro를 쓸 수 있습니다."
   ],
   [
@@ -3451,7 +3508,7 @@ WWPL10N.add("ko", {
    "$1, $4년 $t3 $2일"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "언제든 $t1에서 해지할 수 있습니다."
   ],
   [
@@ -3535,7 +3592,7 @@ WWPL10N.add("ko", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "이 영수증을 메일로 보냈습니다. $t1"
   ],
   [

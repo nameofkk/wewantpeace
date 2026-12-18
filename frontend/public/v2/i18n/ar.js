@@ -1900,9 +1900,66 @@ WWPL10N.add("ar", {
   "Checking your account": "نتحقق من حسابك",
   "One moment. Your plan and places load here.": "لحظة واحدة. تظهر خطتك وأماكنك هنا.",
   "It can't be moved to a new account.": "لا يمكن نقلها إلى حساب جديد.",
-  "Cancelling": "جارٍ الإلغاء"
+  "Cancelling": "جارٍ الإلغاء",
+  "Switch to yearly": "التحويل إلى السنوي",
+  "Switch to monthly": "التحويل إلى الشهري",
+  "Switch to yearly?": "التحويل إلى السنوي؟",
+  "Switch to monthly?": "التحويل إلى الشهري؟",
+  "Working out today’s price": "نحسب مبلغ اليوم",
+  "Couldn’t get today’s price. Try again in a minute.": "تعذّر جلب مبلغ اليوم. حاول مرة أخرى بعد دقيقة.",
+  "Keep monthly": "الإبقاء على الشهري",
+  "Keep yearly": "الإبقاء على السنوي",
+  "Switch at renewal": "التحويل عند التجديد",
+  "Stay on yearly": "البقاء على السنوي",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "نتحقق من الدفع. ستظهر خطتك سنوية بعد اكتماله.",
+  "You stay on yearly.": "تبقى على الخطة السنوية.",
+  "Switching": "جارٍ التحويل",
+  "You go back to Free when the 7 days end.": "تعود إلى الخطة المجانية عند انتهاء الأيام السبعة.",
+  "your account": "حسابك",
+  "Your plan can’t switch right now. Reload the page and check it.": "لا يمكن تحويل خطتك الآن. أعد تحميل الصفحة وتحقق منها.",
+  "30 days of Pro": "30 يومًا من Pro",
+  "It does not renew, so there is nothing to cancel.": "لا يتجدد، لذا لا يوجد ما يُلغى.",
+  "for your team": "لفريقك",
+  "Set up with us": "مُعدّ بالتنسيق معنا",
+  "To change seats or billing, write to": "لتغيير عدد المقاعد أو الفوترة، راسلنا على"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "تدفع $1 اليوم: السعر السنوي ناقص الجزء غير المستخدم من هذا الشهر. ثم $$2 سنويًا بدءًا من $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "تبقى على السنوي حتى $t1. ثم $$2 شهريًا. لا يُحصَّل شيء اليوم."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "التحويل ودفع $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "سنوي حتى $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "ثم $$1 شهريًا."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "تم التحويل إلى السنوي. يتجدد في $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "تتحول خطتك إلى الشهري في $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1، سنوي. شهري من $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "ترسل Dodo Payments الإيصال إلى $1. يمكنك الإلغاء في أي وقت من حسابك."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "يُحصَّل $1 عبر Google Play. غيّره أو ألغِه من هناك."
@@ -3452,7 +3509,7 @@ WWPL10N.add("ar", {
    "في أماكن أخرى من $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 يتجدد تلقائيًا حتى تلغي. ألغِ متى شئت من $t3، ويبقى لديك Pro حتى نهاية الفترة المدفوعة."
   ],
   [
@@ -3468,7 +3525,7 @@ WWPL10N.add("ar", {
    "$1 في $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "ألغِ متى شئت من $t1."
   ],
   [
@@ -3552,7 +3609,7 @@ WWPL10N.add("ar", {
    "$t1، $t2، $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "أرسلنا هذا الإيصال بالبريد. $t1"
   ],
   [
