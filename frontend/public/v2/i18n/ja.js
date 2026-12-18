@@ -863,6 +863,7 @@ WWPL10N.add("ja", {
   "March": "3月",
   "Maritime": "海上",
   "MARITIME": "海上",
+  "Mark all read": "すべて既読にする",
   "Mark as seen": "既読にする",
   "Marker": "マーカー位置",
   "May": "5月",
@@ -1213,7 +1214,7 @@ WWPL10N.add("ja", {
   "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "1位は確認済みの報道が最も多い国です。30日分たまると、順位の推移がここに出ます。",
   "Ranking": "順位",
   "RCV": "RCV",
-  "Read": "読む",
+  "Read": "既読",
   "Read at": "取得時刻",
   "Read it at the outlet": "メディアのサイトで読む",
   "Read past weekly emails for free": "過去の週刊メールを無料で読む",
@@ -1888,6 +1889,18 @@ WWPL10N.add("ja", {
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "平和を願う人のための世界紛争ブリーフィング",
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "世界の紛争で起きた変化を、1日5件までにまとめます。別々のメディア3社が確認したものだけを載せ、読み終えたら今日はおしまいです。",
+  "Checking your account. Try again in a moment.": "アカウントを確認しています。少ししてからもう一度押してください。",
+  "on your account": "アカウントで有効",
+  "Nothing to pay": "お支払いなし",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "こちらで有効にしたプランです。カードの登録がないので、解約するものはありません。",
+  "from a promo code": "プロモコードで有効",
+  "7 free days": "7日間無料",
+  "Pay for Pro now": "今すぐProを購入",
+  "Paying now starts your paid plan today, and the free days end.": "今支払うと今日から有料プランが始まり、無料期間は終わります。",
+  "Checking your account": "アカウントを確認中",
+  "One moment. Your plan and places load here.": "少々お待ちください。プランと場所をここに読み込みます。",
+  "It can't be moved to a new account.": "新しいアカウントには移せません。",
+  "Cancelling": "解約中",
   "Hide this notice": "このお知らせを閉じる",
   "SIGN-UPS PAUSED": "新規登録停止中",
   "New sign-ups are paused": "新規登録を一時停止しています",
@@ -1899,6 +1912,54 @@ WWPL10N.add("ja", {
   "New sign-ups are paused for now.": "現在、新規登録を停止しています。"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1はGoogle Playで請求されています。変更や解約はGoogle Playで行ってください。"
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1はApp Storeで請求されています。変更や解約はApp Storeで行ってください。"
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Google Playで請求されます。"
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "App Storeで請求されます。"
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Google Playで請求しているプランなので、変更や解約もGoogle Playで行ってください。ウェブでもアプリでも、このアカウントで使えます。"
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "App Storeで請求しているプランなので、変更や解約もApp Storeで行ってください。ウェブでもアプリでも、このアカウントで使えます。"
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1（こちらで有効化）。請求なし"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$t2まで$1が無料。その後は無料プランへ"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1買い切り。1回払い"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "買い切りの$1もアカウントと一緒に消えます"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "$1は請求がないので、ほかに解約するものはありません。"
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "$t2まで$1を使えます。その後は無料プラン（場所2か所、1日5件のアラート、7日分の履歴）に戻ります。リストは残り、3か所目以降は一時停止して、戻ってくると再開します。"
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "フォローする国を$1か国まで選んでください"

@@ -863,6 +863,7 @@ WWPL10N.add("ar", {
   "March": "مارس",
   "Maritime": "بحري",
   "MARITIME": "بحري",
+  "Mark all read": "تحديد الكل كمقروء",
   "Mark as seen": "وضع علامة كمقروء",
   "Marker": "العلامة",
   "May": "مايو",
@@ -1213,7 +1214,7 @@ WWPL10N.add("ar", {
   "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "المرتبة 1 للبلد الأكثر تقارير مؤكدة. يظهر تطوّر الترتيب هنا حين يكتمل سجل 30 يومًا.",
   "Ranking": "الترتيب",
   "RCV": "RCV",
-  "Read": "قراءة",
+  "Read": "مقروء",
   "Read at": "قُرئ في",
   "Read it at the outlet": "اقرأه لدى الوسيلة",
   "Read past weekly emails for free": "اقرأ الرسائل الأسبوعية السابقة مجانًا",
@@ -1888,6 +1889,18 @@ WWPL10N.add("ar", {
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "موجز نزاعات العالم لمن يريد السلام",
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "كل يوم حتى خمسة تغييرات في حروب العالم، أكّدت كلًّا منها ثلاث وسائل إعلام مختلفة. بعد قراءتها تكون قد عرفت ما يلزم لهذا اليوم.",
+  "Checking your account. Try again in a moment.": "نتحقق من حسابك. حاول مرة أخرى بعد قليل.",
+  "on your account": "مفعّلة على حسابك",
+  "Nothing to pay": "لا شيء للدفع",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "فعّلناها لك. لا توجد بطاقة مسجّلة، لذا لا يوجد ما يُلغى.",
+  "from a promo code": "من رمز ترويجي",
+  "7 free days": "7 أيام مجانية",
+  "Pay for Pro now": "ادفع مقابل Pro الآن",
+  "Paying now starts your paid plan today, and the free days end.": "إذا دفعت الآن تبدأ الخطة المدفوعة اليوم وتنتهي الأيام المجانية.",
+  "Checking your account": "نتحقق من حسابك",
+  "One moment. Your plan and places load here.": "لحظة واحدة. تظهر خطتك وأماكنك هنا.",
+  "It can't be moved to a new account.": "لا يمكن نقلها إلى حساب جديد.",
+  "Cancelling": "جارٍ الإلغاء",
   "Hide this notice": "إخفاء هذا الإشعار",
   "SIGN-UPS PAUSED": "التسجيل متوقف",
   "New sign-ups are paused": "التسجيلات الجديدة متوقفة مؤقتًا",
@@ -1899,6 +1912,54 @@ WWPL10N.add("ar", {
   "New sign-ups are paused for now.": "التسجيلات الجديدة متوقفة مؤقتًا في الوقت الحالي."
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "يُحصَّل $1 عبر Google Play. غيّره أو ألغِه من هناك."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "يُحصَّل $1 عبر App Store. غيّره أو ألغِه من هناك."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "يُحصَّل عبر Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "يُحصَّل عبر App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "يُحصِّل Google Play رسوم هذه الخطة، لذا غيّرها أو ألغِها من هناك. تبقى على حسابك في الويب والتطبيق."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "يُحصِّل App Store رسوم هذه الخطة، لذا غيّرها أو ألغِها من هناك. تبقى على حسابك في الويب والتطبيق."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1، فعّلناها لك. دون رسوم"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 مجانًا حتى $t2. ثم تعود إلى الخطة المجانية"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 مدى الحياة. مدفوع مرة واحدة"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "ينتهي $1 مدى الحياة مع حسابك"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "لا تُفرض رسوم على $1، لذا لا يوجد شيء آخر لإلغائه."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "يبقى لديك $1 حتى $t2. ثم تعود إلى الخطة المجانية: مكانان و5 تنبيهات يوميًا وسجل 7 أيام. تبقى قائمتك؛ تتوقف الأماكن بعد أول مكانين وتعود إذا رجعت."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "اختر حتى $1 دول لمتابعتها"

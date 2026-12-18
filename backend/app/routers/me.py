@@ -699,6 +699,7 @@ async def list_notifications(
     limit: int = 30,
     offset: int = 0,
     lang: Optional[str] = None,
+    unread_first: bool = False,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -706,6 +707,8 @@ async def list_notifications(
 
     lang(화면 언어)을 주면 이슈 알림의 제목·본문을 그 언어로 다시 고른다. 저장된 글은 받는 사람 계정 언어라서
     화면 언어를 바꾸면 달라질 수 있다 (예전 알림은 제목이 늘 한국어였다, 2026-12-18). lang 이 없으면 저장된 그대로.
+    unread_first: 안 읽은 알림을 먼저(그 안에서 새것 먼저), 그 뒤에 읽은 알림. 캐빈의 ALERTS 줄이 쓴다:
+      안 읽은 알림이 30개보다 많으면 새것 30개만 받아서는 줄이 숫자와 안 맞았다 (2026-12-18).
     """
     from backend.app.core.languages import normalize_lang
     from backend.app.models.issue_cluster import IssueCluster
@@ -715,7 +718,7 @@ async def list_notifications(
         select(Notification, IssueCluster.title, IssueCluster.title_ko, IssueCluster.country_code, IssueCluster.topic)
         .outerjoin(IssueCluster, IssueCluster.id == Notification.cluster_id)
         .where(Notification.user_id == current_user.id)
-        .order_by(Notification.created_at.desc())
+        .order_by(*((Notification.is_read.asc(),) if unread_first else ()), Notification.created_at.desc())
         .offset(offset)
         .limit(min(limit, 100))
     )).all()

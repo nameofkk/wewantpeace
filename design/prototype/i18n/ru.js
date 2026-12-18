@@ -863,6 +863,7 @@ WWPL10N.add("ru", {
   "March": "марта",
   "Maritime": "На море",
   "MARITIME": "МОРЕ",
+  "Mark all read": "Прочитать все",
   "Mark as seen": "Отметить как просмотренное",
   "Marker": "Метка",
   "May": "мая",
@@ -1213,7 +1214,7 @@ WWPL10N.add("ru", {
   "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "На 1-м месте страна с наибольшим числом подтверждённых сообщений. Динамика появится здесь, когда накопится 30 дней.",
   "Ranking": "Рейтинг",
   "RCV": "RCV",
-  "Read": "Читать",
+  "Read": "Прочитано",
   "Read at": "Считано в",
   "Read it at the outlet": "Читать на сайте СМИ",
   "Read past weekly emails for free": "Читать прошлые письма бесплатно",
@@ -1888,6 +1889,18 @@ WWPL10N.add("ru", {
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "Сводка о конфликтах в мире для тех, кто хочет мира",
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Каждый день до пяти изменений в войнах по всему миру, и каждое подтвердили три разных СМИ. Прочитали, и на сегодня всё.",
+  "Checking your account. Try again in a moment.": "Проверяем аккаунт. Попробуйте ещё раз чуть позже.",
+  "on your account": "в вашем аккаунте",
+  "Nothing to pay": "Платить не нужно",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "Мы включили его для вас. Карта не привязана, поэтому отменять нечего.",
+  "from a promo code": "по промокоду",
+  "7 free days": "7 бесплатных дней",
+  "Pay for Pro now": "Оплатить Pro сейчас",
+  "Paying now starts your paid plan today, and the free days end.": "Если оплатить сейчас, платный тариф начнётся сегодня, а бесплатные дни закончатся.",
+  "Checking your account": "Проверяем аккаунт",
+  "One moment. Your plan and places load here.": "Секунду. Здесь появятся ваш тариф и места.",
+  "It can't be moved to a new account.": "Его нельзя перенести в новый аккаунт.",
+  "Cancelling": "Отменяем",
   "Hide this notice": "Скрыть это объявление",
   "SIGN-UPS PAUSED": "РЕГИСТРАЦИЯ ЗАКРЫТА",
   "New sign-ups are paused": "Регистрация новых аккаунтов приостановлена",
@@ -1899,6 +1912,54 @@ WWPL10N.add("ru", {
   "New sign-ups are paused for now.": "Регистрация новых аккаунтов пока приостановлена."
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1 оплачивается через Google Play. Изменить или отменить его можно там."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1 оплачивается через App Store. Изменить или отменить его можно там."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Оплата через Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "Оплата через App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Этот тариф оплачивается через Google Play, поэтому меняйте или отменяйте его там. Он остаётся в вашем аккаунте и на сайте, и в приложении."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Этот тариф оплачивается через App Store, поэтому меняйте или отменяйте его там. Он остаётся в вашем аккаунте и на сайте, и в приложении."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, включён нами. Без оплаты"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 бесплатно до $t2. Потом бесплатный тариф"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 навсегда. Оплачено один раз"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "Ваш бессрочный $1 исчезнет вместе с аккаунтом"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "За ваш $1 ничего не списывается, поэтому больше отменять нечего."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "$1 остаётся у вас до $t2. Потом снова бесплатный тариф: 2 места, 5 оповещений в день и 7 дней истории. Список сохранится; места после первых двух встанут на паузу и вернутся, если вы вернётесь."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Выберите до $1 стран для подписки"
