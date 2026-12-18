@@ -4981,7 +4981,11 @@ async def sync_dodo_subscriptions(
 
         if existing:
             # 이미 존재하면 상태만 업데���트
-            if existing.status != "active":
+            # 기간 끝 해지를 걸어 둔 구독도 Dodo 에선 기간이 끝날 때까지 status=active 다. 예전엔 이 동기화를 누르면
+            # 사용자가 해지한 구독이 전부 active 로 돌아갔다. 우리 DB 가 cancelled 이고 Dodo 도 해지 예약이면 그대로 둔다.
+            # (Dodo 가 해지 예약 없이 결제 중이면 예전처럼 active 로 맞춘다: 실제로 돈이 나가고 있는 구독이다.)
+            scheduled_cancel = existing.status == "cancelled" and bool(getattr(dsub, "cancel_at_next_billing_date", False))
+            if existing.status != "active" and not scheduled_cancel:
                 existing.status = "active"
                 existing.updated_at = now
                 synced += 1

@@ -20,6 +20,7 @@ from backend.app.core.config import settings
 from backend.app.models.user import User
 from backend.app.models.subscription import Subscription, PaymentHistory
 from backend.app.services.area_activation import sync_area_activation
+from backend.app.services import dodo_cancel
 
 logger = logging.getLogger(__name__)
 
@@ -526,6 +527,16 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
 
     # 기존 DodoPayments 구독이 있으면 업데이트
     existing = await _find_sub_by_dodo_id(dodo_sub_id, db)
+    if existing and _cancel_confirmed(existing):
+        # 해지한 구독에 subscription.active 가 다시 와도(웹훅 재전송 등) 되살리지 않는다. 갱신 웹훅과 같은 원칙.
+        # 예전엔 여기서 active 로 바꾸고, 아래 '기존 구독 정리'가 사용자의 다른(지금 쓰는) 구독을 cancelled 로 바꿨다.
+        existing.auto_renewing = False
+        existing.updated_at = now
+        await db.flush()
+        await _link_orphan_payments(db, existing)
+        logger.info("DodoPayments subscription.active: 해지한 구독이라 되살리지 않음 dodo_sub=%s user=%s",
+                    dodo_sub_id, existing.user_id)
+        return
     if existing:
         existing.status = "active"
         existing.plan = plan
@@ -564,6 +575,10 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
     target_sub = existing if existing else sub
 
     # 기존 trial/active 구독 만료 처리 (체크아웃 시작이 아닌 결제 확정 시점에 정리)
+    # 먼저 flush 해서 새 구독에 id 를 받는다. 예전엔 flush 전이라 id 가 None 이었고, 'id != None' 은 SQL 로
+    # 'id IS NOT NULL' 이 돼서 방금 만든 새 구독까지 cancelled 로 정리됐다. 그래서 새 웹 구독자는 첫 결제 기간 내내
+    # 우리 DB 에서 cancelled 였고(첫 갱신 웹훅이 되살릴 때까지), 그동안 해지 API 는 '활성 구독 없음'(404)이었다.
+    await db.flush()
     new_sub_id = target_sub.id
     old_subs_result = await db.execute(
         select(Subscription).where(
@@ -625,7 +640,8 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
 
 
 async def _handle_subscription_renewed(data, db: AsyncSession) -> None:
-    """subscription.renewed: expires_at 갱신, PaymentHistory 기록."""
+    """subscription.renewed: expires_at 갱신 (PaymentHistory 는 payment.succeeded 에서).
+    해지한 구독·지운 계정의 구독은 되살리지 않는다 (_keep_cancelled_after_renewal)."""
     dodo_sub_id = data.subscription_id
     sub = await _find_sub_by_dodo_id(dodo_sub_id, db)
     if not sub:
@@ -642,6 +658,12 @@ async def _handle_subscription_renewed(data, db: AsyncSession) -> None:
         expires_at = next_billing
     else:
         expires_at = data.expires_at or next_billing
+
+    owner = (await db.execute(select(User).where(User.id == sub.user_id))).scalar_one_or_none()
+    owner_deleted = owner is not None and owner.status == "deleted"
+    if _cancel_confirmed(sub) or owner_deleted:
+        await _keep_cancelled_after_renewal(sub, expires_at, owner_deleted, now, db)
+        return
 
     sub.status = "active"
     sub.expires_at = expires_at
@@ -703,6 +725,66 @@ async def _handle_subscription_plan_changed(data, db: AsyncSession) -> None:
                 dodo_sub_id, changed, sub.billing_interval, sub.next_billing_at)
 
 
+def _cancel_confirmed(sub: Subscription) -> bool:
+    """Dodo 까지 닿은 해지인가: 해지 API(Dodo 확인 뒤 auto_renewing=False)나 Dodo 의 subscription.cancelled 웹훅으로
+    cancelled 가 된 구독. 이런 구독은 웹훅이 와도 되살리지 않는다.
+
+    status 가 cancelled 여도 auto_renewing 이 True 면 여기 들지 않는다. Dodo 는 아직 결제 중일 수 있는 행이라서다.
+    - 활성화 웹훅이 새 구독을 스스로 cancelled 로 정리하던 버그(이번에 고침)로 생긴 행: 결제 중인 정상 구독이다.
+    - 2026-12-12 전 DB 만 바꾼 해지, 요금제를 바꿀 때 DB 만 정리된 옛 구독, 관리자 free 전환으로 DB 만 정리된 구독.
+    이 행들은 갱신 웹훅이 예전처럼 active 로 되돌린다(실제로 결제가 되고 있으므로). 결제를 멈추려면 따로 정리한다.
+    """
+    return sub.status == "cancelled" and not sub.auto_renewing
+
+
+async def _keep_cancelled_after_renewal(sub: Subscription, expires_at, owner_deleted: bool, now, db: AsyncSession) -> None:
+    """Dodo 까지 닿은 해지(_cancel_confirmed)나 지운 계정의 구독에 갱신 결제가 들어왔을 때.
+
+    예전엔 갱신 웹훅이 무조건 active·자동 갱신·cancelled_at=None 으로 되돌렸다. 이런 경우에 생긴다.
+    (1) 해지 직전에 이미 긁힌 갱신의 웹훅이 해지 뒤에 도착 (Dodo 는 해지 예약 상태 → 결제 더 없음)
+    (2) Dodo 쪽 해지 예약이 어떤 이유로 풀림 (해지 뒤 결제 → 환불 검토)
+    (3) 계정을 지웠는데 Dodo 구독이 남은 경우 (12-17 전 탈퇴는 Dodo 를 해지하지 않았다)
+
+    해지 상태는 그대로 두고, 이미 낸 기간만큼 만료일을 늘린다(돈을 낸 기간은 쓰게). 그리고 Dodo 에 해지를 다시 요청한다
+    (지운 계정은 바로 해지). Dodo 가 아직 자동 결제로 알고 있었다면 해지 뒤에 결제된 것이라 환불 검토가 필요해서
+    error 로 남긴다. Dodo 오류는 웹훅을 실패시키지 않는다(다른 이벤트까지 재전송·차단되지 않게). 남긴 로그로 직접 처리한다.
+    해지한 구독을 다시 살리는 길은 지금 앱에 없다. 관리자가 Dodo 관리 화면에서 해지를 되돌렸다면 이 행도 직접 active 로 바꿔야 한다.
+    """
+    sub.status = "cancelled"
+    sub.auto_renewing = False
+    if not sub.cancelled_at:
+        sub.cancelled_at = now
+    if expires_at and (sub.expires_at is None or _aware(expires_at) > _aware(sub.expires_at)):
+        sub.expires_at = expires_at
+    sub.updated_at = now
+    await db.flush()
+
+    try:
+        if owner_deleted:
+            outcome = await dodo_cancel.cancel_now(sub.dodo_subscription_id)
+        else:
+            outcome = await dodo_cancel.cancel_at_period_end(sub.dodo_subscription_id)
+    except dodo_cancel.DodoCancelError as e:
+        logger.error(
+            "DodoPayments renewed: 해지한 구독이 갱신 결제됨, Dodo 재해지 실패. 다음 결제 전에 Dodo 관리 화면에서 직접 해지·환불 검토 필요 "
+            "dodo_sub=%s sub=%s user=%s 계정삭제=%s err=%s",
+            sub.dodo_subscription_id, sub.id, sub.user_id, owner_deleted, e,
+        )
+        return
+
+    if outcome in ("scheduled", "cancelled"):
+        logger.error(
+            "DodoPayments renewed: 해지한 구독이 갱신 결제됨 → Dodo 해지 다시 요청함(%s). 이번 결제 환불 검토 필요 "
+            "dodo_sub=%s sub=%s user=%s 계정삭제=%s 해지일=%s",
+            outcome, sub.dodo_subscription_id, sub.id, sub.user_id, owner_deleted, sub.cancelled_at,
+        )
+    else:
+        logger.info(
+            "DodoPayments renewed: 해지 상태 유지 (Dodo 에도 이미 해지됨: %s) dodo_sub=%s expires_at=%s",
+            outcome, sub.dodo_subscription_id, sub.expires_at,
+        )
+
+
 async def _handle_subscription_cancelled(data, db: AsyncSession) -> None:
     """subscription.cancelled: status=cancelled, auto_renewing=False."""
     dodo_sub_id = data.subscription_id
@@ -716,7 +798,13 @@ async def _handle_subscription_cancelled(data, db: AsyncSession) -> None:
     sub.cancelled_at = data.cancelled_at or now
     sub.auto_renewing = False
     if data.expires_at:
-        sub.expires_at = data.expires_at
+        new_expires = data.expires_at
+        # 월·연 구독은 Dodo 가 expires_at 에 2045 같은 값을 보내는 일이 있다(subscription.active 주석).
+        # 그래서 다음 결제일(=낸 기간의 끝)보다 늦게는 두지 않는다. 바로 해지처럼 더 이른 날짜는 그대로 따른다.
+        next_billing = getattr(data, "next_billing_date", None)
+        if sub.billing_interval in ("monthly", "annual") and next_billing and _aware(new_expires) > _aware(next_billing):
+            new_expires = next_billing
+        sub.expires_at = new_expires
     sub.updated_at = now
     await db.flush()
 
