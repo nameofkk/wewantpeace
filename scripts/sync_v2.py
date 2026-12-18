@@ -182,6 +182,11 @@ def main() -> None:
         shutil.copyfile(f, type_out / f.name)
     print(f"[sync_v2] 글씨체 묶음: {', '.join(tm['langs'])}")
 
+    # 첫 진입 덮개(셔터 닫힌 캐빈 창): design/prototype/wait.html → frontend/components/v2/waitCover.ts (scripts/sync_v2_wait.py)
+    from sync_v2_wait import build as build_wait
+    wr = build_wait()
+    print(f"[sync_v2] 첫 진입 덮개: CSS {wr['css']:,}바이트, 그림 {wr['art']:,}바이트")
+
     if TEX_SRC:
         (OUT / "tex").mkdir(exist_ok=True)
         for name in TEXTURES:

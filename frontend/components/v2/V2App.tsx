@@ -17,6 +17,7 @@ import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
 import { applyDocumentLang, screenLang, UI_LANGS, type AppLang } from "@/lib/languages";
 import { appScripts, baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, V2_REV, waitLangCss } from "@/lib/v2/boot";
+import { WAIT_ART, WAIT_CSS_BASE } from "./waitCover";
 import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
@@ -107,13 +108,23 @@ const WAIT_TXT: Record<AppLang, [string, string, string]> = {
   id: ["Memuat berita terverifikasi hari ini", "Tidak dapat memuat berita hari ini. ", "Coba lagi"],
 };
 
-// 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다 (개편 화면은 자체 로딩 표시가 있다. 전환 스위치가 켜진 빌드는 아예 그리지 않음)
-// 안내 글은 10개 언어를 다 넣어 두고 첫 스크립트가 정한 <html data-lang> 것만 보인다: 영어로 먼저 떴다가 바뀌지 않게
-const WAIT_CSS = `html:has(#v2root) #__splash,html:has(#v2root) #react-splash{display:none!important}
-.v2-wait{position:fixed;inset:0;display:grid;place-items:center;background:#05070b;color:#c9d3df;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;z-index:50;padding:0 max(5vw,16px);text-align:center}
-.v2-wait button{font:inherit;color:#05070b;background:#e9eef5;border:0;border-radius:8px;padding:8px 14px;margin-left:8px;cursor:pointer;min-height:40px}
-html[data-lang="ar"] .v2-wait>span{direction:rtl}
+// 첫 진입 덮개: 셔터가 닫힌 캐빈 창 + 준비 단계 표시등 네 칸(소식·지도·캐빈·지구, data-stage 를 따라 켜짐). 디자인 12-17,
+// 시안 design/prototype/wait.html → waitCover.ts (scripts/sync_v2_wait.py). 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다.
+// 안내 글·표시등 글자는 10개 언어를 다 넣어 두고 첫 스크립트가 정한 <html data-lang> 것만 보인다: 영어로 먼저 떴다가 바뀌지 않게
+const WAIT_CSS = `${WAIT_CSS_BASE}
 ${waitLangCss(UI_LANGS, "v2-wait")}`;
+// 걷힘: 네 칸 모두 초록(done)을 잠깐 보인 뒤 out 클래스(셔터 열림 0.55초, 창을 지나 들어가기 0.5~1.28초). 창이 다 사라지면
+// (창 opacity 의 transitionend) 덮개를 없앤다. 느린 기기에서 시계로 1.3초에 없애면 창이 커지던 중에 뚝 사라져서 끝 신호를 쓴다.
+// 끝 신호가 오지 않을 때(창이 안 그려진 경우 등)를 위해 3초 뒤엔 무조건 없앤다
+const LIFT_GREEN_MS = 180;
+const LIFT_MAX_MS = 3000;
+// dangerouslySetInnerHTML 에 넘기는 객체는 모듈에 한 번만 만든다. 렌더마다 새 객체를 넘기면 React 가 같은 글이어도
+// innerHTML 을 다시 넣는다(12-18 실측: 처음 언어를 정할 때와 준비가 끝날 때 두 번). 그러면 창 그림이 새로 만들어져
+// 켜질 때 깜빡임이 다시 돌고, 열리는 연출이 opacity 0 에서 시작해 셔터가 열리지 않고 창이 바로 사라졌다
+const WAIT_CSS_HTML = { __html: WAIT_CSS };
+const WAIT_ART_HTML = { __html: WAIT_ART };
+const CONTENTS = { display: "contents" } as const;
+const EARLY_HTML = { __html: earlyScript("app") };
 
 export function V2App() {
   const root = useRef<HTMLDivElement>(null);
@@ -129,6 +140,8 @@ export function V2App() {
   useEffect(() => setLang((cur) => cur ?? ((window.__wwpLang as AppLang | undefined) || screenLang(storeLang))), [storeLang]);
   const [phase, setPhase] = useState<Phase>("loading");
   const [attempt, setAttempt] = useState(0);
+  // 덮개가 열리는 연출까지 끝나 없앴는지 (phase 가 ready 가 된 뒤 약 1.5초)
+  const [lifted, setLifted] = useState(false);
 
   useEffect(() => {
     // 시안 스크립트는 페이지당 한 번만 시작할 수 있다 (전역 이벤트·렌더 루프를 붙인다)
@@ -147,6 +160,8 @@ export function V2App() {
     (async () => {
       try {
         setPhase("loading");
+        // 다시 시도면 표시등을 첫 칸부터 (data-stage 는 ref 로 바꾸는 속성이라 React 가 되돌려 주지 않는다)
+        stage("start");
         // 시안 원문은 영어. 다른 언어는 사전 엔진 + 그 언어 사전을 먼저 읽어 두면, 시안이 그린 화면을 바로 바꾼다.
         // 사전 파일이 없거나 못 읽으면 영어로 보인다 (대체 언어 = 영어)
         applyDocumentLang(lang);
@@ -237,7 +252,35 @@ export function V2App() {
     };
   }, [lang, attempt]);
 
-  // 덮개가 걷히면 미뤄 둔 홈 첫 인용 연출을 시작한다
+  // 다 준비되면 덮개를 연다: 네 칸 모두 초록 → 셔터가 열리고 창을 지나 들어간다. out 이 붙는 순간 바탕이 투명해지고
+  // 누르기가 통과해서(pointer-events:none) 홈이 바로 반응한다. 움직임 줄이기 사용자는 CSS 가 0.2초 사라지기로 줄인다
+  useEffect(() => {
+    if (phase !== "ready") return;
+    const el = wait.current;
+    if (!el) {
+      setLifted(true);
+      return;
+    }
+    el.setAttribute("data-stage", "done");
+    // 없애는 시계는 out 을 붙인 뒤부터 잰다: 준비 직후 페이지가 바빠 out 이 늦게 붙어도 열리는 연출을 끝까지 보인다
+    const end = (e: TransitionEvent) => {
+      const t = e.target as Element | null;
+      if (e.propertyName === "opacity" && t && t.classList.contains("v2w-win")) setLifted(true);
+    };
+    let t2: ReturnType<typeof setTimeout> | undefined;
+    const t1 = setTimeout(() => {
+      el.addEventListener("transitionend", end);
+      el.classList.add("out");
+      t2 = setTimeout(() => setLifted(true), LIFT_MAX_MS);
+    }, LIFT_GREEN_MS);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      el.removeEventListener("transitionend", end);
+    };
+  }, [phase]);
+
+  // 덮개가 열리기 시작하면 미뤄 둔 홈 첫 인용 연출을 시작한다 (열리는 창 너머로 인용이 시작되는 게 보인다)
   useEffect(() => {
     if (phase !== "ready") return;
     window.__wwpHold = false;
@@ -260,21 +303,26 @@ export function V2App() {
   const T = phase === "error" ? 1 : 0;
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: earlyScript("app") }} suppressHydrationWarning />
+      <script dangerouslySetInnerHTML={EARLY_HTML} suppressHydrationWarning />
       {/* 글자 그대로 넣는다: <style>{...}</style> 는 서버가 " 와 > 를 &quot; &gt; 로 바꿔 규칙이 깨지고 첫 그림이 어긋났다 */}
-      <style dangerouslySetInnerHTML={{ __html: WAIT_CSS }} />
-      {phase !== "ready" && (
-        <div ref={wait} className="v2-wait" role="status" aria-live="polite" data-stage="start">
-          {UI_LANGS.map((l) => (
-            <span key={l} data-l={l} lang={l}>
-              {WAIT_TXT[l][T]}
-              {T === 1 && (
-                <button type="button" onClick={() => setAttempt((a) => a + 1)}>
-                  {WAIT_TXT[l][2]}
-                </button>
-              )}
-            </span>
-          ))}
+      <style dangerouslySetInnerHTML={WAIT_CSS_HTML} />
+      {!lifted && (
+        <div ref={wait} className={`v2-wait${phase === "error" ? " err" : ""}`} role="status" aria-live="polite" data-stage="start">
+          {/* 창 묶음과 표시등 판: 사용자 데이터가 없는 고정 그림(SVG). 화면 낭독에서는 빠지고(aria-hidden) 아래 문구 한 줄만 읽힌다 */}
+          <div style={CONTENTS} dangerouslySetInnerHTML={WAIT_ART_HTML} />
+          <p className="v2w-t">
+            {UI_LANGS.map((l) => (
+              <span key={l} data-l={l} lang={l}>
+                {WAIT_TXT[l][T]}
+                {T === 1 && (
+                  <button type="button" onClick={() => setAttempt((a) => a + 1)}>
+                    {WAIT_TXT[l][2]}
+                  </button>
+                )}
+              </span>
+            ))}
+          </p>
+          <i className="v2w-sw" aria-hidden="true" />
         </div>
       )}
       {/* eslint-disable-next-line @next/next/no-css-tags */}
