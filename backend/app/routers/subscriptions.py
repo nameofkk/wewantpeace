@@ -41,6 +41,10 @@ class RedeemPromoBody(BaseModel):
     code: str
 
 
+class CycleBody(BaseModel):
+    interval: str  # "monthly" | "annual" (웹 정기 결제의 결제 주기)
+
+
 # ── Dodo 해지 헬퍼 ───────────────────────────────────────────────────────────
 
 async def _dodo_cancel_at_period_end(dodo_subscription_id: str) -> None:
@@ -65,6 +69,98 @@ async def _dodo_resume_renewal(dodo_subscription_id: str) -> None:
         return client.subscriptions.update(dodo_subscription_id, cancel_at_next_billing_date=False)
 
     await asyncio.to_thread(_call)
+
+
+def _store_info(platform: str) -> dict:
+    """앱 스토어 구독: 스토어 이름과 구독 관리 주소 (해지·주기 변경은 거기서만 된다)."""
+    android = platform == "android"
+    return {
+        "store": "Google Play" if android else "App Store",
+        "manage_url": "https://play.google.com/store/account/subscriptions" if android
+        else "https://apps.apple.com/account/subscriptions",
+        "platform": platform,
+    }
+
+
+# 결제 주기 바꾸기 (2026-12-18). 웹(Dodo) 정기 결제만.
+#  - 월간 → 연간: 지금 바꾼다. 이번 달 남은 날만큼 빼고 연간 요금을 오늘 결제하고, 다음 결제일은 1년 뒤
+#    (Dodo prorated_immediately). 결제가 안 되면 바꾸지 않는다(prevent_change). DB 는 subscription.plan_changed 웹훅이 바꾼다.
+#  - 연간 → 월간: 지금은 아무것도 결제하지 않고, 이미 낸 연간 기간이 끝나는 날부터 월간 (effective_at next_billing_date).
+#  - 같은 주기를 다시 고르면 예약해 둔 변경을 취소한다.
+CYCLES = ("monthly", "annual")
+
+
+def _cycle_product(interval: str) -> str | None:
+    # Pro+ 는 판매 중단(12/14)이라 바꿀 때는 Pro 상품으로 옮긴다 (권한은 같다)
+    from backend.app.routers.dodopayments import _plan_to_dodo_product
+    return _plan_to_dodo_product("pro", interval) or None
+
+
+def _dodo_interval_of(product_id: str | None) -> str | None:
+    from backend.app.routers.dodopayments import _dodo_product_to_billing_interval
+    return _dodo_product_to_billing_interval(product_id) if product_id else None
+
+
+async def _dodo_call(fn):
+    import asyncio
+    from backend.app.routers.dodopayments import _get_dodo_client
+
+    def _call():
+        return fn(_get_dodo_client())
+
+    return await asyncio.wait_for(asyncio.to_thread(_call), timeout=20)
+
+
+async def _dodo_scheduled_change(dodo_subscription_id: str) -> dict | None:
+    """Dodo 에 예약된 요금제 변경 (연간 → 월간 등). 없거나 못 읽으면 None."""
+    import asyncio
+    from backend.app.core.config import settings
+    from backend.app.routers.dodopayments import _get_dodo_client
+
+    if not settings.dodo_api_key:
+        return None
+
+    def _call():
+        return _get_dodo_client().subscriptions.retrieve(dodo_subscription_id)
+
+    try:
+        d = await asyncio.wait_for(asyncio.to_thread(_call), timeout=4)
+    except Exception as e:  # 결제사가 느리거나 오류면 화면에 예약만 안 보일 뿐이다
+        logger.warning("예약된 주기 변경 읽기 실패 dodo_sub=%s err=%s", dodo_subscription_id, e)
+        return None
+    sc = getattr(d, "scheduled_change", None)
+    if not sc:
+        return None
+    interval = _dodo_interval_of(getattr(sc, "product_id", None))
+    if interval not in CYCLES:
+        return None
+    at = getattr(sc, "effective_at", None)
+    return {"interval": interval, "at": at.isoformat() if hasattr(at, "isoformat") else at}
+
+
+async def _web_sub_for_cycle(user: User, db: AsyncSession):
+    """주기를 바꿀 구독. 스토어 구독이면 dict(스토어 안내), 웹 정기 결제면 Subscription."""
+    result = await db.execute(
+        select(Subscription).where(
+            Subscription.user_id == user.id,
+            Subscription.status.in_(["active", "grace_period", "trial", "cancelled"]),
+        ).order_by(Subscription.created_at.desc()).limit(1)
+    )
+    sub = result.scalar_one_or_none()
+    if not sub:
+        raise HTTPException(404, detail="바꿀 요금제가 없어요.")
+    if sub.platform in ("android", "ios"):
+        return {"status": "store_change_required", "code": "STORE_CHANGE_REQUIRED", **_store_info(sub.platform)}
+    if sub.platform != "dodopayments" or sub.billing_interval not in CYCLES:
+        raise HTTPException(409, detail="결제 주기를 바꿀 수 있는 정기 결제가 아니에요.")
+    if sub.status == "cancelled" or sub.auto_renewing is False:
+        raise HTTPException(409, detail={"code": "RESUME_FIRST", "message": "해지한 요금제는 먼저 해지를 취소해야 주기를 바꿀 수 있어요."})
+    if sub.status != "active":
+        raise HTTPException(409, detail={"code": "NOT_ACTIVE", "message": "결제가 정상일 때만 주기를 바꿀 수 있어요."})
+    if not sub.dodo_subscription_id:
+        logger.error("주기 변경 실패: dodo_subscription_id 없음 sub=%s user=%s", sub.id, user.id)
+        raise HTTPException(502, detail="결제사 구독 정보를 찾지 못했어요. 고객지원에 문의해주세요.")
+    return sub
 
 
 # ── 엔드포인트 ────────────────────────────────────────────────────────────────
@@ -100,8 +196,16 @@ async def get_my_subscription(
     if not sub:
         return {"plan": "free", "status": "free", "admin_granted": granted}
 
+    # 예약된 주기 변경 (연간 → 월간은 결제일에 바뀐다). 웹 연간 정기 결제만 결제사에 물어본다
+    scheduled = None
+    if (sub.platform == "dodopayments" and sub.billing_interval == "annual" and sub.status == "active"
+            and sub.auto_renewing is not False and sub.dodo_subscription_id):
+        scheduled = await _dodo_scheduled_change(sub.dodo_subscription_id)
+
     return {
         "admin_granted": granted,
+        "scheduled_interval": scheduled["interval"] if scheduled else None,
+        "scheduled_at": scheduled["at"] if scheduled else None,
         "plan": sub.plan,
         "status": sub.status,
         "amount": sub.amount,
@@ -212,14 +316,7 @@ async def resume_subscription(
         return {"status": "active", "code": "ALREADY_ACTIVE"}  # 이미 갱신 중이면 그대로
 
     if sub.platform in ("android", "ios"):
-        store_name = "Google Play" if sub.platform == "android" else "App Store"
-        manage_url = (
-            "https://play.google.com/store/account/subscriptions"
-            if sub.platform == "android"
-            else "https://apps.apple.com/account/subscriptions"
-        )
-        return {"status": "store_resume_required", "code": "STORE_RESUME_REQUIRED",
-                "store": store_name, "manage_url": manage_url, "platform": sub.platform}
+        return {"status": "store_resume_required", "code": "STORE_RESUME_REQUIRED", **_store_info(sub.platform)}
     if sub.platform != "dodopayments" or sub.billing_interval in ("lifetime", "pass_30d"):
         raise HTTPException(409, detail="자동 갱신이 없는 이용권이라 되돌릴 해지가 없어요.")
     if not sub.dodo_subscription_id:
@@ -246,6 +343,89 @@ async def resume_subscription(
         "expires_at": sub.expires_at.isoformat() if sub.expires_at else None,
         "next_billing_at": sub.next_billing_at.isoformat() if sub.next_billing_at else None,
     }
+
+
+@router.post("/change-cycle/preview")
+async def preview_change_cycle(
+    body: CycleBody,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """결제 주기를 바꾸면 오늘 얼마를 내는지 (바꾸기 전 확인 창). 아무것도 바꾸지 않는다."""
+    if body.interval not in CYCLES:
+        raise HTTPException(422, detail="interval 은 monthly 또는 annual 이에요.")
+    sub = await _web_sub_for_cycle(current_user, db)
+    if isinstance(sub, dict):
+        return sub
+    if body.interval == sub.billing_interval:
+        return {"status": "same", "code": "ALREADY_ON_INTERVAL", "interval": body.interval}
+    if body.interval == "monthly":  # 연간 → 월간: 오늘은 0원, 연간이 끝나는 날부터 월간
+        return {"status": "ok", "when": "next_billing_date", "interval": "monthly", "charge": 0,
+                "currency": sub.currency, "at": sub.next_billing_at.isoformat() if sub.next_billing_at else None}
+    product_id = _cycle_product("annual")
+    if not product_id:
+        raise HTTPException(500, detail="연간 상품 ID 가 설정되지 않았어요.")
+    try:
+        pv = await _dodo_call(lambda c: c.subscriptions.preview_change_plan(
+            sub.dodo_subscription_id, product_id=product_id, quantity=1,
+            proration_billing_mode="prorated_immediately", effective_at="immediately"))
+    except Exception as e:
+        logger.error("주기 변경 미리보기 실패 sub=%s dodo_sub=%s err=%s", sub.id, sub.dodo_subscription_id, e)
+        raise HTTPException(502, detail="결제사에서 금액을 받아 오지 못했어요. 잠시 후 다시 시도해주세요.")
+    summary = pv.immediate_charge.summary
+    nb = getattr(pv.new_plan, "next_billing_date", None)
+    return {"status": "ok", "when": "now", "interval": "annual", "charge": summary.total_amount,
+            "currency": str(summary.currency), "next_billing_at": nb.isoformat() if hasattr(nb, "isoformat") else nb}
+
+
+@router.post("/change-cycle")
+async def change_cycle(
+    body: CycleBody,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """웹 정기 결제의 결제 주기 바꾸기 (월간 ↔ 연간). 캐빈 요금제 창 '연간으로 바꾸기'·'월간으로 바꾸기'."""
+    if body.interval not in CYCLES:
+        raise HTTPException(422, detail="interval 은 monthly 또는 annual 이에요.")
+    sub = await _web_sub_for_cycle(current_user, db)
+    if isinstance(sub, dict):
+        return sub
+    dodo_id = sub.dodo_subscription_id
+    if body.interval == sub.billing_interval:
+        # 같은 주기를 고르면 예약해 둔 변경(연간 → 월간)을 취소한다
+        if await _dodo_scheduled_change(dodo_id):
+            try:
+                await _dodo_call(lambda c: c.subscriptions.cancel_change_plan(dodo_id))
+            except Exception as e:
+                logger.error("주기 변경 예약 취소 실패 sub=%s dodo_sub=%s err=%s", sub.id, dodo_id, e)
+                raise HTTPException(502, detail="결제사에 요청을 보내지 못했어요. 잠시 후 다시 시도해주세요.")
+            logger.info("주기 변경 예약 취소: user=%s sub=%s", current_user.id, sub.id)
+            return {"status": "active", "code": "CYCLE_CHANGE_CANCELLED", "interval": sub.billing_interval}
+        return {"status": "active", "code": "ALREADY_ON_INTERVAL", "interval": sub.billing_interval}
+
+    product_id = _cycle_product(body.interval)
+    if not product_id:
+        raise HTTPException(500, detail="상품 ID 가 설정되지 않았어요.")
+    meta = {"user_id": str(current_user.id), "plan": "pro", "billing_interval": body.interval, "source": "change_cycle"}
+    now_change = body.interval == "annual"
+    try:
+        if now_change:
+            await _dodo_call(lambda c: c.subscriptions.change_plan(
+                dodo_id, product_id=product_id, quantity=1, proration_billing_mode="prorated_immediately",
+                effective_at="immediately", on_payment_failure="prevent_change", metadata=meta))
+        else:
+            await _dodo_call(lambda c: c.subscriptions.change_plan(
+                dodo_id, product_id=product_id, quantity=1, proration_billing_mode="full_immediately",
+                effective_at="next_billing_date", metadata=meta))
+    except Exception as e:  # 결제사가 거절하면 우리 DB 는 그대로
+        logger.error("주기 변경 실패 sub=%s dodo_sub=%s to=%s err=%s", sub.id, dodo_id, body.interval, e)
+        raise HTTPException(502, detail="결제사에 요청을 보내지 못했어요. 잠시 후 다시 시도해주세요.")
+    logger.info("주기 변경 요청: user=%s sub=%s %s -> %s", current_user.id, sub.id, sub.billing_interval, body.interval)
+    if now_change:
+        # 결제가 끝나면 subscription.plan_changed 웹훅이 DB 를 연간으로 바꾼다 (보통 몇 초)
+        return {"status": "pending", "code": "CYCLE_CHANGE_PENDING", "interval": "annual"}
+    return {"status": "scheduled", "code": "CYCLE_CHANGE_SCHEDULED", "interval": "monthly",
+            "at": sub.next_billing_at.isoformat() if sub.next_billing_at else None}
 
 
 class StartTrialBody(BaseModel):

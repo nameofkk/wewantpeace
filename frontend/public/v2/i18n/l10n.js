@@ -46,12 +46,14 @@
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i], m = p[0].exec(k);
       if (!m) continue;
+      /* 번역한 조각이 마침표로 끝나는데(러시아어 날짜 "18 дек. 2027 г.") 문장도 바로 마침표가 오면 하나만 남깁니다 */
       return p[1].replace(/\$(t?)(\d)/g, function (_, t, n) {
         var g = m[+n] == null ? '' : m[+n];
         if (!t) return g;
         var v = tr(norm(g));
-        return v == null ? g : v.replace(/^\||\|$/g, '');
-      });
+        v = v == null ? g : v.replace(/^\||\|$/g, '');
+        return /\.$/.test(v) ? v + '\u0000' : v;
+      }).replace(/\.\u0000\./g, '.').replace(/\u0000/g, '');
     }
     var r = region(k);
     if (r != null) return r;

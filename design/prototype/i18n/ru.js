@@ -1900,9 +1900,66 @@ WWPL10N.add("ru", {
   "Checking your account": "Проверяем аккаунт",
   "One moment. Your plan and places load here.": "Секунду. Здесь появятся ваш тариф и места.",
   "It can't be moved to a new account.": "Его нельзя перенести в новый аккаунт.",
-  "Cancelling": "Отменяем"
+  "Cancelling": "Отменяем",
+  "Switch to yearly": "Перейти на годовой",
+  "Switch to monthly": "Перейти на месячный",
+  "Switch to yearly?": "Перейти на годовой?",
+  "Switch to monthly?": "Перейти на месячный?",
+  "Working out today’s price": "Считаем сумму на сегодня",
+  "Couldn’t get today’s price. Try again in a minute.": "Не удалось получить сумму на сегодня. Попробуйте ещё раз через минуту.",
+  "Keep monthly": "Оставить месячный",
+  "Keep yearly": "Оставить годовой",
+  "Switch at renewal": "Перейти при продлении",
+  "Stay on yearly": "Остаться на годовом",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "Подтверждаем оплату. Когда она пройдёт, тариф будет показан как годовой.",
+  "You stay on yearly.": "Вы остаётесь на годовом тарифе.",
+  "Switching": "Переключаем",
+  "You go back to Free when the 7 days end.": "Через 7 дней вернётся бесплатный тариф.",
+  "your account": "ваш аккаунт",
+  "Your plan can’t switch right now. Reload the page and check it.": "Сейчас тариф нельзя переключить. Обновите страницу и проверьте его.",
+  "30 days of Pro": "30 дней Pro",
+  "It does not renew, so there is nothing to cancel.": "Не продлевается, поэтому отменять нечего.",
+  "for your team": "для вашей команды",
+  "Set up with us": "Настроено вместе с нами",
+  "To change seats or billing, write to": "Чтобы изменить число мест или оплату, напишите на"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "Сегодня вы платите $1: годовая цена минус неиспользованная часть этого месяца. Затем $$2 в год с $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "Годовой тариф действует до $t1. Затем $$2 в месяц. Сегодня ничего не списывается."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "Перейти и оплатить $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "Годовой до $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "Затем $$1 в месяц."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "Вы перешли на годовой тариф. Продление $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "Тариф станет месячным с $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, ежегодно. Ежемесячно с $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments пришлёт чек на $1. Отменить можно в любое время в вашем аккаунте."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1 оплачивается через Google Play. Изменить или отменить его можно там."
@@ -3440,7 +3497,7 @@ WWPL10N.add("ru", {
    "В других частях: $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 Продлевается автоматически, пока вы не отмените. Отменить можно в любой момент через $t3; Pro остаётся до конца оплаченного срока."
   ],
   [
@@ -3456,7 +3513,7 @@ WWPL10N.add("ru", {
    "$1, $2 $t3 $4 г."
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "Отменить можно в любой момент через $t1."
   ],
   [
@@ -3540,7 +3597,7 @@ WWPL10N.add("ru", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "Мы отправили этот чек на почту. $t1"
   ],
   [
