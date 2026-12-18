@@ -17,6 +17,9 @@
 :root:lang(ja) .brand{font-family:var(--head);line-height:normal;letter-spacing:-.01em}
 :root:lang(ja) .clock{font-family:var(--num);line-height:normal}
 :root:lang(ja) .acc .av{font-family:var(--ui);line-height:normal}
+:root:lang(ja) .ntl{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.15;letter-spacing:.055em}
+:root:lang(ja) .ntx{font-family:var(--ui);line-height:1.42}
+:root:lang(ja) .slamp b{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.045em}
 :root:lang(ja) .top .pbi .sg{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1;letter-spacing:.04em}
 :root:lang(ja) .top .pbi .ct{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1;letter-spacing:0}
 :root:lang(ja) .top .cw .cw1{font-family:'B612 Mono',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--num);line-height:1.25;letter-spacing:.03em}
@@ -107,6 +110,7 @@
 :root:lang(ja) .mth .sevk .skr>span:last-child{line-height:1.35}
 :root:lang(ja) .inav button{font-family:var(--ui);line-height:1}
 :root:lang(ja) .ialso a{line-height:1.3}
+:root:lang(ja) .ilamp{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.1;letter-spacing:.05em}
 :root:lang(ja) .ih{font-family:var(--head);line-height:1.16;letter-spacing:-.01em}
 :root:lang(ja) .ifacts>div{line-height:1.35}
 :root:lang(ja) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3;letter-spacing:0}

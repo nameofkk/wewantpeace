@@ -110,6 +110,9 @@
 :root:lang(ko) .brand{font-family:var(--head);line-height:normal;letter-spacing:-.01em}
 :root:lang(ko) .clock{font-family:var(--num);line-height:normal}
 :root:lang(ko) .acc .av{font-family:var(--ui);line-height:normal}
+:root:lang(ko) .ntl{font-family:'B612',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--ui);line-height:1.15;letter-spacing:.055em}
+:root:lang(ko) .ntx{font-family:var(--ui);line-height:1.42}
+:root:lang(ko) .slamp b{font-family:'B612',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--ui);line-height:1;letter-spacing:.045em}
 :root:lang(ko) .top .pbi .sg{font-family:'B612',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--ui);line-height:1;letter-spacing:.04em}
 :root:lang(ko) .top .pbi .ct{font-family:'B612 Mono',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--num);line-height:1;letter-spacing:0}
 :root:lang(ko) .top .cw .cw1{font-family:'B612 Mono',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--num);line-height:1.25;letter-spacing:.03em}
@@ -200,6 +203,7 @@
 :root:lang(ko) .mth .sevk .skr>span:last-child{line-height:1.35}
 :root:lang(ko) .inav button{font-family:var(--ui);line-height:1}
 :root:lang(ko) .ialso a{line-height:1.3}
+:root:lang(ko) .ilamp{font-family:'B612',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--ui);line-height:1.1;letter-spacing:.05em}
 :root:lang(ko) .ih{font-family:var(--head);line-height:1.16;letter-spacing:-.01em}
 :root:lang(ko) .ifacts>div{line-height:1.35}
 :root:lang(ko) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3;letter-spacing:0}

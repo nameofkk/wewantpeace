@@ -4,17 +4,6 @@
  * 이 파일은 WWPL10N.add("ko", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("ko", {
  "text": {
-  "Receiving": "수신 중",
-  "Not received": "수신 실패",
-  "Hide this notice": "이 공지 숨기기",
-  "SIGN-UPS PAUSED": "가입 잠시 중단",
-  "New sign-ups are paused": "새 가입을 잠시 받지 않습니다",
-  "We are not taking new accounts for now. If you already have one, you can log in.": "지금은 새 계정을 만들 수 없습니다. 이미 계정이 있다면 로그인할 수 있습니다.",
-  "Back to the cabin": "캐빈으로 돌아가기",
-  "Open without an account": "계정 없이 쓸 수 있는 것",
-  "The globe, the board and the list": "지구본, 게시판, 목록",
-  "Following places on this device": "이 기기에서 장소 팔로우",
-  "New sign-ups are paused for now.": "지금은 새 가입을 받지 않습니다.",
   "\"Only what three outlets confirm.\"": "\"매체 세 곳이 확인한 것만.\"",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(데이터마다 정한 방식으로 인용), ReliefWeb, USGS, 여행경보, NASA FIRMS를 읽습니다. 매체 이름은 글자로만 적고, 로고를 쓰거나 제휴를 내세우지 않습니다.",
@@ -1931,13 +1920,20 @@ WWPL10N.add("ko", {
   "It does not renew, so there is nothing to cancel.": "자동 갱신되지 않아 해지할 것이 없습니다.",
   "for your team": "팀용",
   "Set up with us": "저희와 직접 설정한 플랜",
-  "To change seats or billing, write to": "인원이나 결제를 바꾸려면 메일 주세요:"
+  "To change seats or billing, write to": "인원이나 결제를 바꾸려면 메일 주세요:",
+  "Receiving": "수신 중",
+  "Not received": "수신 실패",
+  "Hide this notice": "이 공지 숨기기",
+  "SIGN-UPS PAUSED": "가입 잠시 중단",
+  "New sign-ups are paused": "새 가입을 잠시 받지 않습니다",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "지금은 새 계정을 만들 수 없습니다. 이미 계정이 있다면 로그인할 수 있습니다.",
+  "Back to the cabin": "캐빈으로 돌아가기",
+  "Open without an account": "계정 없이 쓸 수 있는 것",
+  "The globe, the board and the list": "지구본, 게시판, 목록",
+  "Following places on this device": "이 기기에서 장소 팔로우",
+  "New sign-ups are paused for now.": "지금은 새 가입을 받지 않습니다."
  },
  "patterns": [
-  [
-   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
-   "$1 로그인은 됐지만 계정은 만들어지지 않았습니다. 이 화면에서 $1 로그인도 해제했습니다."
-  ],
   [
    "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
    "오늘 $1 결제됩니다. 연간 요금에서 이번 달에 남은 기간만큼 뺀 금액입니다. 그 뒤 $t3부터 1년에 $$2입니다."
@@ -3617,6 +3613,10 @@ WWPL10N.add("ko", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "오늘 확인한 기사 $1건, 브리핑에 오른 변화 $2건."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 로그인은 됐지만 계정은 만들어지지 않았습니다. 이 화면에서 $1 로그인도 해제했습니다."
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}\n/* 편지 도장: 날짜 줄(\"WWP 데스크 · 2026년 12월 21일\")이 도장 테두리 밖으로 나가지 않게 글자 크기·자간을 줄임 */\nhtml:lang(ko) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:.5px}\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ko) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ko) body .lw3 div{gap:.3em}html:lang(ko) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ko) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 지도 레이어 한 줄 설명(휴대폰): 짧은 설명이 제목 뒤에서 두 줄로 갈라지지 않게, 남은 자리에 다 안 들어가면 통째로 다음 줄로 보냄 */\n@media(max-width:600px){html:lang(ko) body .lyro .lysh{display:inline-block;max-width:100%}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ko) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ko) body .rk .spk{display:none}}"
