@@ -862,6 +862,7 @@ WWPL10N.add("ko", {
   "March": "3월",
   "Maritime": "해상",
   "MARITIME": "해상",
+  "Mark all read": "모두 읽음",
   "Mark as seen": "읽음으로 표시",
   "Marker": "표시 위치",
   "May": "5월",
@@ -1212,7 +1213,7 @@ WWPL10N.add("ko", {
   "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "1위는 확인된 보도가 가장 많은 나라입니다. 30일 기록이 쌓이면 순위 변화가 여기 나옵니다.",
   "Ranking": "순위",
   "RCV": "RCV",
-  "Read": "읽기",
+  "Read": "읽음",
   "Read at": "읽은 시각",
   "Read it at the outlet": "매체에서 읽기",
   "Read past weekly emails for free": "지난 주간 메일 무료로 보기",
@@ -1886,9 +1887,69 @@ WWPL10N.add("ko", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "평화를 바라는 사람을 위한 세계 분쟁 브리핑",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "전쟁 소식을 하루 다섯 가지 이내로 추립니다. 매체 세 곳이 확인한 것만 싣고, 다 읽으면 오늘 것은 끝입니다."
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "전쟁 소식을 하루 다섯 가지 이내로 추립니다. 매체 세 곳이 확인한 것만 싣고, 다 읽으면 오늘 것은 끝입니다.",
+  "Checking your account. Try again in a moment.": "계정을 확인하는 중입니다. 잠시 뒤 다시 눌러 주세요.",
+  "on your account": "내 계정에 켜져 있음",
+  "Nothing to pay": "결제 없음",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "저희가 켜 드린 플랜입니다. 등록된 카드가 없어 해지할 것이 없습니다.",
+  "from a promo code": "프로모 코드로 받음",
+  "7 free days": "7일 무료",
+  "Pay for Pro now": "지금 Pro 결제하기",
+  "Paying now starts your paid plan today, and the free days end.": "지금 결제하면 오늘부터 유료 플랜이 시작되고 무료 기간은 끝납니다.",
+  "Checking your account": "계정을 확인하는 중",
+  "One moment. Your plan and places load here.": "잠시 기다려 주세요. 플랜과 장소를 여기로 불러옵니다.",
+  "It can't be moved to a new account.": "새 계정으로 옮길 수 없습니다.",
+  "Cancelling": "해지하는 중"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1은(는) Google Play에서 결제됩니다. 바꾸거나 해지하려면 Google Play에서 하세요."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1은(는) App Store에서 결제됩니다. 바꾸거나 해지하려면 App Store에서 하세요."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Google Play에서 결제됩니다."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "App Store에서 결제됩니다."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Google Play에서 결제하는 플랜이라 바꾸거나 해지하는 것도 Google Play에서 합니다. 웹과 앱 어디서나 내 계정에 그대로 있습니다."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "App Store에서 결제하는 플랜이라 바꾸거나 해지하는 것도 App Store에서 합니다. 웹과 앱 어디서나 내 계정에 그대로 있습니다."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, 저희가 켜 드림. 결제 없음"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$t2까지 $1 무료. 그 뒤 무료 플랜으로"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "평생 $1. 한 번 결제"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "평생 $1도 계정과 함께 사라집니다"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "$1은(는) 결제되는 것이 없어 따로 해지할 것이 없습니다."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "$t2까지 $1을(를) 쓸 수 있습니다. 그다음에는 무료 플랜(장소 2곳, 하루 알림 5건, 7일 기록)으로 돌아갑니다. 목록은 남고, 앞의 2곳을 넘는 장소는 멈췄다가 다시 결제하면 돌아옵니다."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "팔로우할 나라를 $1곳까지 고르세요"

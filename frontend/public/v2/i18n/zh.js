@@ -863,6 +863,7 @@ WWPL10N.add("zh", {
   "March": "3月",
   "Maritime": "海上",
   "MARITIME": "海上",
+  "Mark all read": "全部标为已读",
   "Mark as seen": "标为已读",
   "Marker": "标记位置",
   "May": "5月",
@@ -1887,9 +1888,69 @@ WWPL10N.add("zh", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "为渴望和平的人准备的全球冲突简报",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "每天从世界各地的战事中整理出最多五项变化，每一项都经三家不同媒体证实。读完，今天就到这里。"
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "每天从世界各地的战事中整理出最多五项变化，每一项都经三家不同媒体证实。读完，今天就到这里。",
+  "Checking your account. Try again in a moment.": "正在确认你的账号，请稍后再试。",
+  "on your account": "已在你的账号上开通",
+  "Nothing to pay": "无需付费",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "这是我们为你开通的方案。没有绑定银行卡，所以无需取消。",
+  "from a promo code": "来自优惠码",
+  "7 free days": "7 天免费",
+  "Pay for Pro now": "现在购买 Pro",
+  "Paying now starts your paid plan today, and the free days end.": "现在付费，付费方案今天开始，免费天数随之结束。",
+  "Checking your account": "正在确认账号",
+  "One moment. Your plan and places load here.": "请稍候。你的方案和地点会在这里加载。",
+  "It can't be moved to a new account.": "无法转移到新账号。",
+  "Cancelling": "正在取消"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1 由 Google Play 收费，请在 Google Play 中更改或取消。"
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1 由 App Store 收费，请在 App Store 中更改或取消。"
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "由 Google Play 收费。"
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "由 App Store 收费。"
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "此方案由 Google Play 收费，更改或取消也请在 Google Play 中进行。网页和应用中都会保留在你的账号上。"
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "此方案由 App Store 收费，更改或取消也请在 App Store 中进行。网页和应用中都会保留在你的账号上。"
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1，由我们为你开通。不收费"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$t2前免费使用 $1。之后回到免费版"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "终身 $1。一次付费"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "终身 $1 会随账号一起删除"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "你的 $1 不收费，所以无需再取消其他内容。"
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "你可以使用 $1 至 $t2。之后回到免费版：2 个地点、每天 5 条提醒、7 天历史。列表会保留；前 2 个之后的地点会暂停，回来后恢复。"
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "最多选择 $1 个要关注的国家"

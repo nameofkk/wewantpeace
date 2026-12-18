@@ -55,6 +55,18 @@ async def _dodo_cancel_at_period_end(dodo_subscription_id: str) -> None:
     await asyncio.to_thread(_call)
 
 
+async def _dodo_resume_renewal(dodo_subscription_id: str) -> None:
+    """'기간 끝나면 해지'를 되돌려 Dodo 정기 결제를 다시 이어지게 한다 (해지 취소)."""
+    import asyncio
+    from backend.app.routers.dodopayments import _get_dodo_client
+
+    def _call():
+        client = _get_dodo_client()
+        return client.subscriptions.update(dodo_subscription_id, cancel_at_next_billing_date=False)
+
+    await asyncio.to_thread(_call)
+
+
 # ── 엔드포인트 ────────────────────────────────────────────────────────────────
 
 @router.get("/plans")
@@ -83,10 +95,13 @@ async def get_my_subscription(
         ).order_by(Subscription.created_at.desc()).limit(1)
     )
     sub = result.scalar_one_or_none()
+    # admin_granted: 관리자가 직접 켠 등급(admin_plan_override). 돈이 나가지 않으니 화면은 '해지'를 보여 주지 않는다
+    granted = bool(getattr(current_user, "admin_plan_override", False))
     if not sub:
-        return {"plan": "free", "status": "free"}
+        return {"plan": "free", "status": "free", "admin_granted": granted}
 
     return {
+        "admin_granted": granted,
         "plan": sub.plan,
         "status": sub.status,
         "amount": sub.amount,
@@ -167,6 +182,69 @@ async def cancel_subscription(
         "status": "cancelled",
         "code": "SUBSCRIPTION_CANCELLED",
         "expires_at": sub.expires_at.isoformat() if sub.expires_at else None,
+    }
+
+
+@router.post("/resume")
+async def resume_subscription(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """해지 취소: 웹(Dodo)에서 해지했지만 아직 기간이 남은 구독을 다시 자동 갱신으로 돌린다.
+
+    캐빈 요금제 창의 'Pro 계속 쓰기' 버튼. 스토어 구독은 스토어에서만 되돌릴 수 있고,
+    기간이 이미 끝났으면 새로 결제해야 한다.
+    """
+    now = datetime.now(timezone.utc)
+    result = await db.execute(
+        select(Subscription).where(
+            Subscription.user_id == current_user.id,
+            Subscription.status.in_(["cancelled", "active", "grace_period"]),
+        ).order_by(Subscription.created_at.desc()).limit(1)
+    )
+    sub = result.scalar_one_or_none()
+    expires = sub.expires_at if sub and sub.expires_at else None
+    if expires is not None and expires.tzinfo is None:
+        expires = expires.replace(tzinfo=timezone.utc)
+    if not sub or (sub.status == "cancelled" and (expires is None or expires <= now)):
+        raise HTTPException(404, detail="되돌릴 해지가 없어요. 요금제에서 다시 고를 수 있어요.")
+    if sub.status != "cancelled" and sub.auto_renewing is not False:
+        return {"status": "active", "code": "ALREADY_ACTIVE"}  # 이미 갱신 중이면 그대로
+
+    if sub.platform in ("android", "ios"):
+        store_name = "Google Play" if sub.platform == "android" else "App Store"
+        manage_url = (
+            "https://play.google.com/store/account/subscriptions"
+            if sub.platform == "android"
+            else "https://apps.apple.com/account/subscriptions"
+        )
+        return {"status": "store_resume_required", "code": "STORE_RESUME_REQUIRED",
+                "store": store_name, "manage_url": manage_url, "platform": sub.platform}
+    if sub.platform != "dodopayments" or sub.billing_interval in ("lifetime", "pass_30d"):
+        raise HTTPException(409, detail="자동 갱신이 없는 이용권이라 되돌릴 해지가 없어요.")
+    if not sub.dodo_subscription_id:
+        logger.error("해지 취소 실패: dodo_subscription_id 없음 sub=%s user=%s", sub.id, current_user.id)
+        raise HTTPException(502, detail="결제사 구독 정보를 찾지 못했어요. 고객지원에 문의해주세요.")
+    try:
+        await _dodo_resume_renewal(sub.dodo_subscription_id)
+    except Exception as e:  # 결제사가 못 받으면 우리 DB 도 그대로 둔다 (갱신될 줄 알았는데 끊기는 일 방지)
+        logger.error("해지 취소 실패: Dodo API 오류 sub=%s dodo_sub=%s err=%s", sub.id, sub.dodo_subscription_id, e)
+        raise HTTPException(502, detail="결제사에 요청을 보내지 못했어요. 잠시 후 다시 시도해주세요.")
+
+    sub.status = "active"
+    sub.cancelled_at = None
+    sub.auto_renewing = True
+    sub.updated_at = now
+    if current_user.plan == "free" and not getattr(current_user, "admin_plan_override", False):
+        current_user.plan = sub.plan
+        await sync_area_activation(current_user.id, sub.plan, db)
+    await db.flush()
+    logger.info("해지 취소: user=%s sub=%s dodo_sub=%s", current_user.id, sub.id, sub.dodo_subscription_id)
+    return {
+        "status": "active",
+        "code": "SUBSCRIPTION_RESUMED",
+        "expires_at": sub.expires_at.isoformat() if sub.expires_at else None,
+        "next_billing_at": sub.next_billing_at.isoformat() if sub.next_billing_at else None,
     }
 
 
