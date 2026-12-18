@@ -2180,6 +2180,33 @@ def sync_store_subscriptions(self):
 
 
 @app.task(
+    name="worker.tasks.sync_google_refunds",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def sync_google_refunds(self):
+    """구글 플레이 환불 목록(최근 30일)과 결제 기록을 맞춘다 (하루 한 번).
+
+    RTDN 환불 알림(voidedPurchaseNotification)을 놓쳐도 여기서 '환불' 줄이 채워진다. 같은 환불은 한 번만 남는다.
+    서비스 계정에 Play Console '재무 데이터 보기' 권한이 없으면 403 으로 실패한다(로그로 남김).
+    """
+    async def _run():
+        from backend.app.services.google_refunds import sync_google_refunds as _sync
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _sync(db)
+
+    try:
+        result = run_async(_run())
+        return {"status": "ok", "checked": result["checked"], "recorded": result["recorded"]}
+    except Exception as exc:
+        logger.error("sync_google_refunds 오류: %s", exc)
+        return {"status": "error", "error": str(exc)[:300]}
+
+
+@app.task(
     name="worker.tasks.expire_subscriptions",
     queue="process",
     bind=True,
@@ -2301,6 +2328,29 @@ def expire_subscriptions(self):
                         await sync_area_activation(trial_user.id, "free", db)
                         trial_expired += 1
 
+                # 끝난 구독 행 정리: 만료일이 3일 넘게 지났는데 active/trial 로 남은 행을 expired 로 바꾼다.
+                # 위 회원 등급 처리는 등급만 free 로 내리고 행은 그대로 둬서, 프로모 코드(promo:*)로 받은 무료 Pro+
+                # 같은 행이 몇 달째 '사용 중'으로 남았다(2026-12-18 확인 6건, 2026-04 만료). 회원 등급은 건드리지 않는다.
+                # 3일 여유: 스토어 갱신 알림이 늦게 오는 동안 sync_store_subscriptions 가 먼저 맞추도록(같은 3일 기준).
+                stale_result = await db.execute(
+                    select(Subscription).where(
+                        Subscription.status.in_(["active", "trial"]),
+                        Subscription.expires_at.isnot(None),
+                        Subscription.expires_at < now - timedelta(days=3),
+                        Subscription.billing_interval != "lifetime",
+                    )
+                )
+                stale_closed = 0
+                for stale in stale_result.scalars().all():
+                    logger.info(
+                        "expire_subscriptions: 끝난 구독 행 정리 sub=%s user=%s platform=%s status=%s expires_at=%s",
+                        stale.id, stale.user_id, stale.platform, stale.status, stale.expires_at.isoformat(),
+                    )
+                    stale.status = "expired"
+                    stale.auto_renewing = False
+                    stale.updated_at = now
+                    stale_closed += 1
+
                 # Referral Pro 만료 처리: referral_pro_expires_at <= now
                 referral_expired = 0
                 referral_result = await db.execute(
@@ -2326,10 +2376,11 @@ def expire_subscriptions(self):
                         referral_expired += 1
 
                 logger.info(
-                    "expire_subscriptions: %d명 → free 다운그레이드, trial 만료 %d명, referral 만료 %d명",
-                    downgraded, trial_expired, referral_expired,
+                    "expire_subscriptions: %d명 → free 다운그레이드, trial 만료 %d명, referral 만료 %d명, 끝난 구독 행 정리 %d건",
+                    downgraded, trial_expired, referral_expired, stale_closed,
                 )
-                return {"status": "ok", "downgraded": downgraded, "trial_expired": trial_expired, "referral_expired": referral_expired}
+                return {"status": "ok", "downgraded": downgraded, "trial_expired": trial_expired,
+                        "referral_expired": referral_expired, "stale_closed": stale_closed}
 
     try:
         return run_async(_run())

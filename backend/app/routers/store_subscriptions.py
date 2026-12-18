@@ -322,6 +322,22 @@ async def google_rtdn_webhook(
     except Exception:
         raise HTTPException(400, detail="메시지 디코딩 실패")
 
+    # 환불·지불 거절(구독·평생권 모두): 결제 기록에 '환불' 줄을 남기고, 마지막 결제였으면 혜택을 끝낸다.
+    # 예전엔 not_subscription 으로 버려서 환불된 결제가 관리자 화면에 '성공'으로 남았다(2026-12-03 주문, 12-05 환불).
+    voided = data.get("voidedPurchaseNotification")
+    if voided:
+        from backend.app.services.google_refunds import describe_voided, record_google_refund
+        from backend.app.services.subscription_service import _parse_store_timestamp
+
+        res = await record_google_refund(
+            db,
+            order_id=voided.get("orderId"),
+            purchase_token=voided.get("purchaseToken"),
+            voided_at=_parse_store_timestamp(data.get("eventTimeMillis")),
+            detail=describe_voided({**voided, "via": "rtdn"}),
+        )
+        return {"status": "voided", "result": res.get("status")}
+
     notification = data.get("subscriptionNotification", {})
     if not notification:
         return {"status": "not_subscription"}

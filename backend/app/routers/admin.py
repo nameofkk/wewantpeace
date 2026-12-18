@@ -101,6 +101,20 @@ def _store_charged(pg_response) -> tuple[str | None, int | None]:
         return None, None
 
 
+async def _net_revenue_since(db: AsyncSession, since: datetime) -> int:
+    """기간 매출 = 성공 결제 합 - 환불 합 (최소 단위). 환불 줄은 환불된 날짜로 들어간다.
+
+    예전엔 성공만 더해서, 2026-12-03 결제 뒤 12-05 구글이 환불한 €9.99 가 12월 매출로 남았다.
+    """
+    rows = (await db.execute(
+        select(PaymentHistory.status, func.coalesce(func.sum(PaymentHistory.amount), 0))
+        .where(PaymentHistory.status.in_(["success", "refunded"]), PaymentHistory.created_at >= since)
+        .group_by(PaymentHistory.status)
+    )).all()
+    totals = {status: int(total or 0) for status, total in rows}
+    return totals.get("success", 0) - totals.get("refunded", 0)
+
+
 def _dau_query(today_start: datetime):
     """오늘(KST) 활동한 distinct 사용자 수 쿼리 — 일자별 활동 로그(app_events daily_active) 기준.
 
@@ -155,7 +169,7 @@ async def bot_stats(
     promo_subscribers = (await db.execute(select(func.count()).select_from(Subscription).where(
         _active_not_expired(now), _IS_PROMO_SUB,
     ))).scalar() or 0
-    monthly_revenue = (await db.execute(select(func.coalesce(func.sum(PaymentHistory.amount), 0)).where(PaymentHistory.status == "success", PaymentHistory.created_at >= month_start))).scalar() or 0
+    monthly_revenue = await _net_revenue_since(db, month_start)
     active_clusters = (await db.execute(select(func.count()).select_from(IssueCluster).where(IssueCluster.severity > 0))).scalar() or 0
     events_today = (await db.execute(select(func.count()).select_from(NormalizedEvent).where(NormalizedEvent.created_at >= today_start))).scalar() or 0
     push_tokens = (await db.execute(select(func.count()).select_from(UserPushToken))).scalar() or 0
@@ -424,10 +438,7 @@ async def get_stats(
 
     # 이번달 1일 0시를 한국시간 기준으로 잡는다 (UTC로 끊으면 한국 새벽 0~9시 매출이 전달로 빠진다)
     month_start = _kst_boundary(datetime.now(KST).replace(day=1, hour=0, minute=0, second=0, microsecond=0))
-    monthly_revenue = (await db.execute(
-        select(func.coalesce(func.sum(PaymentHistory.amount), 0))
-        .where(PaymentHistory.status == "success", PaymentHistory.created_at >= month_start)
-    )).scalar() or 0
+    monthly_revenue = await _net_revenue_since(db, month_start)
 
     pending_reports = (await db.execute(
         select(func.count()).select_from(Report).where(Report.status == "pending")
@@ -1083,6 +1094,18 @@ async def list_payments(
         stmt.order_by(PaymentHistory.created_at.desc()).offset((page - 1) * 20).limit(20)
     )).all()
     platforms = [r[0] for r in (await db.execute(select(PaymentHistory.platform).distinct())).all()]
+    # 성공 결제 중 나중에 환불된 것: 같은 경로·주문번호의 환불 줄이 있음. 화면에서 '결제 뒤 환불'로 보이게
+    success_orders = [p.pg_transaction_id for p, _, _ in rows if p.status == "success" and p.pg_transaction_id]
+    refunded_keys = set()
+    if success_orders:
+        refunded_keys = {
+            (plat, tx) for plat, tx in (await db.execute(
+                select(PaymentHistory.platform, PaymentHistory.pg_transaction_id).where(
+                    PaymentHistory.status == "refunded",
+                    PaymentHistory.pg_transaction_id.in_(success_orders),
+                )
+            )).all()
+        }
     items = []
     for p, u, s in rows:
         # 무료 체험(0원)은 다음 결제 예정가가 실려 있어도 청구액이 아니다
@@ -1100,6 +1123,7 @@ async def list_payments(
             "charged_currency": cur,
             "charged_amount": amt,
             "order_id": p.pg_transaction_id,
+            "refunded_later": p.status == "success" and (p.platform, p.pg_transaction_id) in refunded_keys,
             "plan": s.plan if s else None,
             "sub_status": s.status if s else None,
             "expires_at": s.expires_at.isoformat() if s and s.expires_at else None,

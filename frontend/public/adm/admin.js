@@ -837,9 +837,9 @@ PG.users={t:'사용자',ic:'users',sub:'회원을 찾고 플랜·역할·정지�
 /* ── 구독·결제 ── */
 const SST={active:['이용 중','ok'],admin_granted:['관리자 부여','info'],cancelled:['해지 예약','warn'],expired:['만료','bad'],trial:['체험 중','info'],grace_period:['결제 유예','warn'],billing_retry:['결제 재시도','warn'],on_hold:['보류','warn'],paused:['일시 정지','mu']};
 const sst=s=>SST[s]||[s||'—','mu'];
-const PKIND={ok:['결제됨','ok'],trial:['무료 체험','mu'],refund:['환불','mu'],fail:['실패','bad']};
+const PKIND={ok:['결제됨','ok'],trial:['무료 체험','mu'],refund:['환불','mu'],refunded:['결제 뒤 환불','mu'],fail:['실패','bad']};
 const subRow=s=>({id:s.id,uid:s.user_id||s.id,nick:s.nickname||'',email:s.email,plan:s.plan,st:s.status,plat:s.platform,cur:s.currency,amt:s.amount,start:D(s.started_at),exp:D(s.expires_at||s.next_billing_at),next:D(s.next_billing_at)});
-const payRow=p=>{const kind=p.status==='failed'?'fail':p.status==='refunded'?'refund':(!p.amount&&!p.charged_amount)?'trial':'ok';return{id:p.id,at:D(p.paid_at),email:p.email,nick:p.nickname||'',plat:p.platform,plan:p.plan||p.user_plan,cur:p.charged_currency||p.currency,amt:p.charged_amount??p.amount,cur0:p.currency,amt0:p.amount,kind,sst:p.sub_status,exp:D(p.expires_at),order:p.order_id,auto:p.auto_renewing}};
+const payRow=p=>{const kind=p.status==='failed'?'fail':p.status==='refunded'?'refund':p.refunded_later?'refunded':(!p.amount&&!p.charged_amount)?'trial':'ok';return{id:p.id,at:D(p.paid_at),email:p.email,nick:p.nickname||'',plat:p.platform,plan:p.plan||p.user_plan,cur:p.charged_currency||p.currency,amt:p.charged_amount??p.amount,cur0:p.currency,amt0:p.amount,kind,sst:p.sub_status,exp:D(p.expires_at),order:p.order_id,auto:p.auto_renewing}};
 PG.subscriptions={t:'구독·결제',ic:'card',sub:'유료 회원의 구독 상태와 앱·웹 결제 기록입니다',auto:'자동 갱신 없음',
  tabs:[
   {k:'sub',l:'구독',unit:'건',load:async()=>(await all('/admin/subscriptions',{noLimit:true,per:20,max:5000})).rows.map(subRow),
