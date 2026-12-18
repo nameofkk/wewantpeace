@@ -837,9 +837,9 @@ PG.users={t:'사용자',ic:'users',sub:'회원을 찾고 플랜·역할·정지�
 /* ── 구독·결제 ── */
 const SST={active:['이용 중','ok'],admin_granted:['관리자 부여','info'],cancelled:['해지 예약','warn'],expired:['만료','bad'],trial:['체험 중','info'],grace_period:['결제 유예','warn'],billing_retry:['결제 재시도','warn'],on_hold:['보류','warn'],paused:['일시 정지','mu']};
 const sst=s=>SST[s]||[s||'—','mu'];
-const PKIND={ok:['결제됨','ok'],trial:['무료 체험','mu'],refund:['환불','mu'],fail:['실패','bad']};
+const PKIND={ok:['결제됨','ok'],trial:['무료 체험','mu'],refund:['환불','mu'],refunded:['결제 뒤 환불','mu'],fail:['실패','bad']};
 const subRow=s=>({id:s.id,uid:s.user_id||s.id,nick:s.nickname||'',email:s.email,plan:s.plan,st:s.status,plat:s.platform,cur:s.currency,amt:s.amount,start:D(s.started_at),exp:D(s.expires_at||s.next_billing_at),next:D(s.next_billing_at)});
-const payRow=p=>{const kind=p.status==='failed'?'fail':p.status==='refunded'?'refund':(!p.amount&&!p.charged_amount)?'trial':'ok';return{id:p.id,at:D(p.paid_at),email:p.email,nick:p.nickname||'',plat:p.platform,plan:p.plan||p.user_plan,cur:p.charged_currency||p.currency,amt:p.charged_amount??p.amount,cur0:p.currency,amt0:p.amount,kind,sst:p.sub_status,exp:D(p.expires_at),order:p.order_id,auto:p.auto_renewing}};
+const payRow=p=>{const kind=p.status==='failed'?'fail':p.status==='refunded'?'refund':p.refunded_later?'refunded':(!p.amount&&!p.charged_amount)?'trial':'ok';return{id:p.id,at:D(p.paid_at),email:p.email,nick:p.nickname||'',plat:p.platform,plan:p.plan||p.user_plan,cur:p.charged_currency||p.currency,amt:p.charged_amount??p.amount,cur0:p.currency,amt0:p.amount,kind,sst:p.sub_status,exp:D(p.expires_at),order:p.order_id,auto:p.auto_renewing}};
 PG.subscriptions={t:'구독·결제',ic:'card',sub:'유료 회원의 구독 상태와 앱·웹 결제 기록입니다',auto:'자동 갱신 없음',
  tabs:[
   {k:'sub',l:'구독',unit:'건',load:async()=>(await all('/admin/subscriptions',{noLimit:true,per:20,max:5000})).rows.map(subRow),
@@ -1132,7 +1132,8 @@ function wkPv(pb,P,S){noLeaves();pb.className='pb';clearTimeout(WKT);
    const ln=lang==='ko'?'한국어판':'영어판',bad=R.status==='needs_review';
    if(R.kind==='preview'){note=`<div class="note${bad?' warn':''}">${ic(bad?'alert':'info')}<span>${dt(D(R.built_at))}에 지금 데이터로 만든 시안입니다. 실제 호는 월요일 05:00에 다시 만들어서 기사가 바뀔 수 있습니다.${bad?' 이대로면 AI가 쓴 기사가 모자라 "확인 필요"로 멈춰 자동으로 나가지 않습니다.':''}</span></div>`;btn=buildBtn()}
    else if(T.next){const sent=R.sent_at;note=`<div class="note${bad?' warn':''}">${ic(bad?'alert':'info')}<span>${esc(R.week)} 실제 호입니다. ${sent?`${ln} ${dt(D(sent))}에 보냈습니다.`:bad?'확인이 필요한 호라 자동으로 보내지 않습니다.':`${ln}은 ${lang==='ko'?'월요일 07:00':'월요일 20:00'}에 나갑니다.`}</span></div>`}
-   else note=`<div class="note">${ic('info')}<span>${esc(R.week)} 호 · ${R.sent_at?`${ln} ${dt(D(R.sent_at))}에 보냈습니다`:`${ln}은 보내지 않았습니다`}${T.e?` · 이야기 ${n(T.e.stories)}개`:''}</span></div>`}}
+   else note=`<div class="note">${ic('info')}<span>${esc(R.week)} 호 · ${R.sent_at?`${ln} ${dt(D(R.sent_at))}에 보냈습니다`:`${ln}은 보내지 않았습니다`}${T.e?` · 이야기 ${n(T.e.stories)}개`:''}</span></div>`;
+   if(R.design==='old')note+=`<div class="note warn">${ic('alert')}<span>${R.letter_error?`새 디자인 "우주에서 온 편지"를 만들지 못해 예전 모양으로 보입니다. 원인: ${esc(short(R.letter_error,90))}`:'이 호는 새 디자인 "우주에서 온 편지"가 들어가기 전에 만들어져 예전 모양으로 보입니다. 새로 만드는 호부터 새 디자인으로 나갑니다.'}</span></div>`}}
  pb.innerHTML=tool+`<div class="wkp">${note}<section class="pnl"><header><h2 title="${head==='미리보기'?'':head}">${head}</h2>${small?`<small>${small}</small>`:''}${btn}</header><div class="in">${body}</div></section></div>`;
  const f=$('#wkF');if(f&&T&&T.key){const R=WKP[T.key+'|'+lang];if(R&&R.html)f.srcdoc=R.html}}
 PG.weekly={t:'주간 브리핑',ic:'mail',sub:'매주 월요일 07:00 한국어판, 20:00 영어판(한국 시간)을 자동으로 보냅니다',auto:'자동 갱신 없음',

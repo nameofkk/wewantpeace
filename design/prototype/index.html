@@ -826,7 +826,7 @@ body.reading .hud{display:none!important}
 .tbar b{font-weight:600;color:var(--ink)}
 .tbar .num{margin-left:auto;font-size:12px;flex:none}
 #tMode{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tscr{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr);border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 55% 35%,rgba(233,238,245,.07),rgba(233,238,245,.012) 70%),#05080d;box-shadow:inset 0 0 0 1px rgba(233,238,245,.13),inset 0 0 44px rgba(0,0,0,.85)}
+.tscr{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr);border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 55% 35%,rgba(233,238,245,.024),rgba(233,238,245,.005) 70%),#05080d;box-shadow:inset 0 0 0 1px rgba(233,238,245,.13),inset 0 0 44px rgba(0,0,0,.85)}
 .tscr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(233,238,245,.022) 0 1px,transparent 1px 3px)}
 .tscr .br{position:absolute;width:14px;height:14px;border:1.5px solid rgba(233,238,245,.5);pointer-events:none;z-index:1}
 .tscr .br.a{left:10px;top:10px;border-right:0;border-bottom:0}.tscr .br.b{right:10px;top:10px;border-left:0;border-bottom:0}.tscr .br.c{left:10px;bottom:10px;border-right:0;border-top:0}.tscr .br.d{right:10px;bottom:10px;border-left:0;border-top:0}
@@ -1310,7 +1310,7 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .tdev::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--r,34px) - 6px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.42),0 1px 0 1px rgba(255,255,255,.04)}
 #tGlass{position:relative;border-radius:10px;overflow:hidden;background:#030507;box-shadow:0 0 0 2px #08090b,0 -2px 0 2px rgba(0,0,0,.6),0 2px 0 2px rgba(255,255,255,.075)}
 #tGlass::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:var(--tx-print) 1% 104%/240px 150px no-repeat,var(--tx-print) 99% 102%/220px 140px no-repeat,var(--tx-dustg) 0 0/512px;opacity:.85;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 18px -12px rgba(0,0,0,.9)}
-.trefl{position:absolute;inset:-25% -10%;z-index:3;pointer-events:none;background:linear-gradient(114deg,rgba(255,255,255,.07),rgba(255,255,255,.022) 20%,rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.026) 73%,rgba(255,255,255,0) 81%);transform:translate(-14%,12%);transition:transform .34s}
+.trefl{position:absolute;inset:-25% -10%;z-index:3;pointer-events:none;background:linear-gradient(114deg,rgba(255,255,255,.05),rgba(255,255,255,.014) 20%,rgba(255,255,255,0) 31%,rgba(255,255,255,0) 66%,rgba(255,255,255,.018) 73%,rgba(255,255,255,0) 81%);transform:translate(-14%,12%);transition:transform .34s}
 #tab.on .trefl{transform:none;transition:transform .9s cubic-bezier(.16,.84,.26,1)}
 .tdeco,.hand{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tdeco{z-index:2}.hand{z-index:3;will-change:transform}
@@ -2808,7 +2808,9 @@ body.fdon #ckb{visibility:hidden}
 .term.hw::before{inset:0;border-radius:20px;background:
   radial-gradient(circle at 9px 9px,#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),radial-gradient(circle at calc(100% - 9px) 9px,#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),
   radial-gradient(circle at 9px calc(100% - 9px),#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#dde1e5 0 1.6px,#7a8087 2.8px,#2a2e33 3.6px,transparent 4.2px)}
-.term.hw .tscr{background:linear-gradient(118deg,rgba(255,255,255,.045),rgba(255,255,255,0) 30%),var(--tx-print) 3% 100%/260px 162px no-repeat,var(--tx-dustg) 0 0/512px,radial-gradient(120% 90% at 55% 35%,rgba(233,238,245,.07),rgba(233,238,245,.012) 70%),#05080d}
+/* the screen's backlight glow is faint (owner 12-18: "on a PC the tablet screen looks hazy, everything feels low resolution"). At .07 the
+   glow lifted the black under the headline from 8 to 21 of 255 on a full-HD monitor, which read as fog over the text; at .024 it is 12 */
+.term.hw .tscr{background:linear-gradient(118deg,rgba(255,255,255,.045),rgba(255,255,255,0) 30%),var(--tx-print) 3% 100%/260px 162px no-repeat,var(--tx-dustg) 0 0/512px,radial-gradient(120% 90% at 55% 35%,rgba(233,238,245,.024),rgba(233,238,245,.005) 70%),#05080d}
 
 /* phones: the same objects, stacked */
 .board.m>.hrail{display:none}

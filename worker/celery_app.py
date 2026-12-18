@@ -138,6 +138,11 @@ app.conf.beat_schedule = {
         "schedule": crontab(minute=0, hour="*/4"),  # 4시간마다
         "options": {"queue": "process"},
     },
+    "sync-google-refunds": {
+        "task": "worker.tasks.sync_google_refunds",
+        "schedule": crontab(minute=20, hour=3),  # 매일 03:20 UTC (구글 환불 목록과 결제 기록 맞추기)
+        "options": {"queue": "process"},
+    },
     "cleanup-stale-tokens": {
         "task": "worker.tasks.cleanup_stale_tokens",
         "schedule": crontab(minute=0, hour=3),  # 매일 새벽 3시 UTC
