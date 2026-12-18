@@ -595,6 +595,16 @@ def _is_metonym(title: str, start: int, end: int) -> bool:
     return bool(_METONYM_BEFORE.search(title[:start]))
 
 
+# re.IGNORECASE 는 터키어 İ·ı, 긴 s(ſ), 켈빈 기호(K) 같은 글자도 i·s·k 와 같은 글자로 보고 맞춘다.
+# 그런데 "İstanbul".lower() 는 "i̇stanbul"(i 뒤에 위 점 U+0307)이라 사전 열쇠 "istanbul" 과 달라진다.
+# 12/17 운영: 제목에 "İstanbul" 이 든 이슈 2건의 /issues/{id} 가 KeyError 로 500. 목록(/issues)에 들어왔으면 목록 전체가 깨질 뻔했다.
+_FOLD = str.maketrans({"\u0130": "i", "\u0131": "i", "\u017f": "s", "\u212a": "k", "\u212b": "\u00e5"})
+
+
+def _entry_for(entries: dict[str, _Entry], word: str) -> Optional[_Entry]:
+    return entries.get(word.lower()) or entries.get(word.translate(_FOLD).lower().replace("\u0307", ""))
+
+
 def find_place(title: Optional[str], country_code: Optional[str] = None) -> Optional[_Entry]:
     """제목에서 장소 하나를 고른다.
 
@@ -612,7 +622,9 @@ def find_place(title: Optional[str], country_code: Optional[str] = None) -> Opti
             continue
         if _is_metonym(title, m.start(1), m.end(1)):
             continue
-        e = entries[word.lower()]
+        e = _entry_for(entries, word)
+        if e is None:  # 맞춘 글자를 사전 열쇠로 되돌리지 못하면 이 낱말은 건너뛴다(예전엔 여기서 500)
+            continue
         foreign = e.country_code is not None and cc is not None and e.country_code != cc
         if foreign and not _LOCATIVE_BEFORE.search(title[: m.start(1)]):
             continue

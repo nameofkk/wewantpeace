@@ -349,6 +349,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
+/* first screen title (12-18 "A world conflict briefing for people who want peace"): on wide screens a slightly wider column and smaller type, so the title takes three lines instead of five or six thin ones */
+@media(min-width:1200px){.st.l[data-k="0"]{width:min(470px,30vw)}.st.l[data-k="0"] h1{font-size:clamp(34px,3vw,50px)}html:lang(ja) .st.l[data-k="0"] h1{font-size:clamp(30px,2.5vw,42px)}}
 .st.c{left:50%;width:min(780px,88vw);transform:translate(-50%,calc(-50% + var(--y,0px)));text-align:center}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
@@ -2432,6 +2434,8 @@ body.fdon #ckb{visibility:hidden}
 .fdft{padding-top:6px;margin-top:4px;border-top:1px solid rgba(31,33,38,.2);font-weight:500}
 .fdrh span,.fdft span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fdtx{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;font:14.5px/1.55 var(--ui)}
+/* 한국어 약관은 다른 언어 화면에서 열어도 어절 단위로 줄을 바꿈("7 / 일"처럼 숫자와 단위가 갈라지지 않게) */
+.fdtx:lang(ko){word-break:keep-all}
 .fdtx a{color:#1b3f88;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .fdu{padding-bottom:8px}
 .fdu.fdli{padding-bottom:3px}
@@ -3346,6 +3350,9 @@ body.cabin.v-window #wLab{display:block}
 #card .wdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 4px;font-size:13px}
 #card .wdl dt{color:var(--faint)}
 #card .wdl dd{margin:0;color:var(--ink)}
+#card .wdl .wsrc{display:block;margin-top:2px;font-size:12px;color:var(--faint)}
+#card .wdl .wsrc a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#card .wdl .wsrc a:hover{color:var(--ink)}
 #card .wfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
 #card .lbl.wc{border-color:rgba(255,107,87,.55);color:var(--ink)}
 #card .lbl.wc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--worse)}
@@ -3491,8 +3498,8 @@ body.cabin.v-window:has(#hudT.xp) #card{max-height:calc(100svh - 300px)}
 #hudT .tier::before{position:absolute;left:18px;top:-15px;font:700 8.5px/1 var(--num);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;pointer-events:none;
  color:rgba(226,234,242,.62);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.07),0 0 4px rgba(200,225,255,.18)}
 #hudT .tier{position:relative}
-#layD::before{content:"Map layers"}
-#warP::before{content:"Conflict replay"}
+#layD::before{content:attr(data-cap)}
+#warP::before{content:attr(data-cap)}
 @media(max-width:600px){#hudT .tier::before{top:-13px;left:16px;font-size:8px}}
 /* the bank: six pushbuttons, an engraved groove below, and one readout for the layer touched last */
 #layD{gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.62);box-shadow:0 1px 0 rgba(255,255,255,.06)}

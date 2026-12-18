@@ -465,7 +465,8 @@ def collect_gdelt(self):
 def collect_gdelt_events(self):
     """GDELT 이벤트 15분 파일 → 교전 이벤트 표 (worker/collector/gdelt_events_collector.py).
 
-    여러 매체가 같은 곳을 보도하고, 그 나라에 우리 분쟁 이슈가 있을 때만 '추정' 점으로 넣는다.
+    무력 분쟁 나라에서 여러 매체가 같은 곳을 보도하고, 그중 2곳 이상이 전쟁 기사일 때만 '추정' 점으로 넣는다
+    (worker/collector/conflict_event_rules.py).
     """
     _record_heartbeat("collect_gdelt_events")
 
@@ -480,15 +481,48 @@ def collect_gdelt_events(self):
                 await db.rollback()
                 raise
         logger.info(
-            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 오류 %s",
-            r.files, r.rows, r.candidates, r.saved, r.updated, r.errors[:3],
+            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 예전 규칙 지움 %d, 오류 %s",
+            r.files, r.rows, r.candidates, r.saved, r.updated, r.removed, r.errors[:3],
         )
-        return {"files": r.files, "saved": r.saved, "updated": r.updated}
+        return {"files": r.files, "saved": r.saved, "updated": r.updated, "removed": r.removed}
 
     try:
         return run_async(_run())
     except Exception as exc:
         logger.error("GDELT 이벤트 수집 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.collect_launch_origins",
+    queue="collect",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=300,
+)
+def collect_launch_origins(self):
+    """기사 속 우크라이나 공군·이스라엘군 발표에서 발사 지역을 뽑아 교전 점에 '추정' 발사 지역으로 붙인다
+    (worker/collector/launch_origin_collector.py). 화면의 공격 경로·발사 지역 원이 이걸 그린다.
+    """
+    _record_heartbeat("collect_launch_origins")
+
+    async def _run():
+        from worker.collector.launch_origin_collector import LaunchOriginCollector
+        from backend.app.core.redis import get_redis
+        async with AsyncSessionLocal() as db:
+            try:
+                r = await LaunchOriginCollector().collect(db, get_redis())
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                raise
+        logger.info("발사 지역: 기사 %d, 발표 %d, 교전 점에 붙임 %d, 오류 %s", r.scanned, r.reports, r.attached, r.errors[:3])
+        return {"scanned": r.scanned, "reports": r.reports, "attached": r.attached}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("발사 지역 수집 오류: %s", exc)
         raise self.retry(exc=exc)
 
 

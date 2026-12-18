@@ -5,6 +5,8 @@
  *   화면은 받은 좌표를 그대로 쓰고, 정밀 위치처럼 보이지 않게 "약 N km 범위"라고 적는다.
  * - UCDP(사람이 검토한 기록)만 "확인됨". GDELT(기사 자동 분류)는 매체 수와 상관없이 "추정".
  * - 사망자 수는 UCDP 기록에서만 보여 준다.
+ * - 발사 지역(origin_*)은 우크라이나 공군·이스라엘군 발표를 옮긴 기사에서 서버가 뽑은 추정값이다
+ *   (worker/collector/launch_origin_collector.py). 카드에 "어느 발표로 추정했는지"와 그 기사 링크를 같이 보인다.
  * - 서버에 API 가 없거나 실패하면 빈 목록을 준다. 그러면 시안의 예시 사건 대신 "보여 줄 교전 기록이 없다"가 뜬다.
  *   (window.WWP.war 가 아예 없을 때만 시안이 예시 사건을 그린다: 디자인 검토용)
  */
@@ -117,6 +119,43 @@ const TX = {
     ar: "حدث تقديري صُنّف تلقائيًا من إشارات أخبار GDELT.",
     id: "Peristiwa perkiraan, dipilah otomatis dari sinyal berita GDELT.",
   },
+  // 발사 지역 밑에 붙는 출처 한 줄 (서버 origin_basis)
+  estUaAf: {
+    en: "Estimated from a Ukrainian Air Force statement",
+    ko: "우크라이나 공군 발표로 추정",
+    zh: "据乌克兰空军通报推测",
+    ja: "ウクライナ空軍の発表に基づく推定",
+    es: "Estimado a partir de un comunicado de la Fuerza Aérea de Ucrania",
+    pt: "Estimado com base em comunicado da Força Aérea da Ucrânia",
+    fr: "Estimé d’après un communiqué de l’armée de l’air ukrainienne",
+    ru: "Оценка по сообщению Воздушных сил Украины",
+    ar: "تقدير بناءً على بيان سلاح الجو الأوكراني",
+    id: "Perkiraan dari pernyataan Angkatan Udara Ukraina",
+  },
+  estIdf: {
+    en: "Estimated from an Israeli military statement",
+    ko: "이스라엘군 발표로 추정",
+    zh: "据以色列军方通报推测",
+    ja: "イスラエル軍の発表に基づく推定",
+    es: "Estimado a partir de un comunicado del ejército israelí",
+    pt: "Estimado com base em comunicado do exército israelense",
+    fr: "Estimé d’après un communiqué de l’armée israélienne",
+    ru: "Оценка по сообщению армии Израиля",
+    ar: "تقدير بناءً على بيان الجيش الإسرائيلي",
+    id: "Perkiraan dari pernyataan militer Israel",
+  },
+  estNews: {
+    en: "Estimated from news reports",
+    ko: "보도 내용으로 추정",
+    zh: "据媒体报道推测",
+    ja: "報道に基づく推定",
+    es: "Estimado a partir de informaciones de prensa",
+    pt: "Estimado com base em reportagens",
+    fr: "Estimé d’après des articles de presse",
+    ru: "Оценка по сообщениям СМИ",
+    ar: "تقدير بناءً على تقارير إعلامية",
+    id: "Perkiraan dari laporan media",
+  },
   unknown: {
     en: "Unknown place", ko: "알 수 없는 곳", zh: "未知地点", ja: "不明な場所", es: "Lugar desconocido", pt: "Local desconhecido",
     fr: "Lieu inconnu", ru: "Неизвестное место", ar: "مكان غير معروف", id: "Lokasi tidak diketahui",
@@ -137,6 +176,11 @@ interface ConflictEventOut {
   origin_lat: number | null;
   origin_lon: number | null;
   origin_estimated: boolean;
+  origin_name?: string | null;
+  origin_cc?: string | null;
+  origin_km?: number | null;
+  origin_basis?: string | null; // ua_af | idf | news
+  origin_url?: string | null;
   fatalities: number | null;
   source_count: number;
   confidence: number;
@@ -165,6 +209,8 @@ export interface V2WarEvent {
   loc: string;
   foot: string;
   url?: string;
+  /** 발사 지역(추정). 있으면 시안이 공격 경로와 발사 지역 원을 그린다. est 는 출처 한 줄(그 언어), url 은 발표를 옮긴 기사 */
+  from?: { lat: number; lon: number; r: number; name: string; est?: string; url?: string };
 }
 
 // 시안 WTY 의 열쇠로 (없는 유형은 시안에 같이 넣은 bomb·civ·other)
@@ -221,6 +267,29 @@ function mapEvent(e: ConflictEventOut, lang: Lang): V2WarEvent | null {
     loc,
     foot,
     url: e.url && /^https?:\/\//i.test(e.url) ? e.url : undefined,
+    from:
+      e.origin_lat != null && e.origin_lon != null && Number.isFinite(e.origin_lat) && Number.isFinite(e.origin_lon)
+        ? originOf(e, lang, km)
+        : undefined,
+  };
+}
+
+const EST: Record<string, L10n> = { ua_af: TX.estUaAf, idf: TX.estIdf, news: TX.estNews };
+
+/** 발사 지역: "Bryansk, 러시아" 처럼 지명(영어) + 그 언어의 나라 이름. 나라 단위(예멘)면 나라 이름만, 바다는 지명만 */
+function originOf(e: ConflictEventOut, lang: Lang, km: number): NonNullable<V2WarEvent["from"]> {
+  const occ = (e.origin_cc || "").toUpperCase();
+  const country = occ ? getCountryName(occ, lang) || occ : "";
+  const label = (e.origin_name || "").trim();
+  const name = label && country ? `${label}, ${country}` : label || country;
+  const url = e.origin_url && /^https?:\/\//i.test(e.origin_url) ? e.origin_url : undefined;
+  return {
+    lat: e.origin_lat as number,
+    lon: e.origin_lon as number,
+    r: Math.max(55, e.origin_km || 0, km || 0),
+    name,
+    est: pick(EST[e.origin_basis || ""] || TX.estNews, lang),
+    url,
   };
 }
 

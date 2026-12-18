@@ -18,10 +18,10 @@ const S = {
   close: { ko: "닫기", en: "Close" },
   ago_t: { ko: "{t} 전", en: "{t} ago" },
   loading: { ko: "불러오는 중", en: "Loading" },
-  network: { ko: "연결이 잠시 안 됩니다. 조금 뒤 다시 해 주세요.", en: "We could not reach the server. Try again in a moment." },
+  network: { ko: "연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", en: "We could not reach the server. Try again in a moment." },
   login_first: { ko: "로그인하면 쓸 수 있습니다.", en: "Log in to use this." },
   log_in: { ko: "로그인", en: "Log in" },
-  see_plans: { ko: "요금제 보기", en: "See plans" },
+  see_plans: { ko: "플랜 보기", en: "See plans" },
   more: { ko: "더 보기", en: "Show more" },
 
   // ── #21 긴장도 순위 ──
@@ -30,7 +30,7 @@ const S = {
   rank_sub: { ko: "7일 평균, 30일 변화", en: "7-day average, 30-day change" },
   rank_method_h: { ko: "순위", en: "Ranking" },
   rank_method: {
-    ko: "나라마다 최근 7일 긴장도 평균으로 줄을 세웁니다. 평균이 같으면 같은 7일 동안 묶인 사건의 무게로 가릅니다. 옆의 선은 지난 30일 동안의 순위이고, 숫자는 30일 전보다 몇 계단 올라갔는지(+) 내려갔는지(-)입니다. 점수 숫자는 보여 주지 않습니다.",
+    ko: "나라마다 최근 7일 긴장도 평균으로 순위를 매깁니다. 평균이 같으면 그 7일 동안 묶인 소식의 무게로 가릅니다. 옆의 선은 지난 30일 동안의 순위이고, 숫자는 30일 전보다 몇 계단 올라갔는지(+, 긴장이 커진 쪽) 내려갔는지(-)입니다. 점수 자체는 보여 주지 않습니다.",
     en: "Countries are ranked by their 7-day average. Ties are broken by the weight of the stories grouped in those 7 days. The line beside each shows its rank over the last 30 days, and the number is how many places it moved since then: + means up, toward more tension. We do not show the score itself.",
   },
   card_rank: { ko: "확인 보도 순위 {r}위 / {t}개국", en: "Verified reporting rank {r} of {t}" },
@@ -56,7 +56,7 @@ const S = {
   since_scope_followed: { ko: "팔로우한 나라 기준", en: "In the countries you follow" },
   since_scope_global: { ko: "전 세계 기준", en: "Worldwide" },
   since_caught: { ko: "그사이 바뀐 것이 없습니다.", en: "Nothing has changed since then." },
-  since_new: { ko: "새로", en: "New" },
+  since_new: { ko: "신규", en: "New" },
   since_upd: { ko: "보도 이어짐", en: "Updated" },
   since_ver: { ko: "확인됨, 매체 {n}곳", en: "Verified, outlets: {n}" },
   since_unv: { ko: "미확인, 매체 {n}곳", en: "Unconfirmed, outlets: {n}" },
@@ -71,7 +71,7 @@ const S = {
   fix_place: { ko: "장소", en: "place" },
   fix_count: { ko: "매체 수", en: "outlet count" },
   // 확인 상태가 바뀐 정정 (자동으로 풀린 것도 남긴다: 방법 화면 "몰래 바꾸지 않는다")
-  fix_unv_line: { ko: "{place}: {title}. 확인 중으로 되돌렸습니다.", en: "{place}: {title}. Moved back to unconfirmed." },
+  fix_unv_line: { ko: "{place}: {title}. 미확인으로 되돌렸습니다.", en: "{place}: {title}. Moved back to unconfirmed." },
   fix_ver_line: { ko: "{place}: {title}. 검토 후 확인됨으로 바꿨습니다.", en: "{place}: {title}. Marked verified after review." },
   fix_all: { ko: "전체 기록 보기", en: "See the full log" },
   fix_all_h: { ko: "정정 기록", en: "Corrections log" },
@@ -84,15 +84,15 @@ const S = {
   // 카드·티커의 정정 표시 (enrich.ts). {what} 은 위 fix_title 등(제목·주제·심각도·장소·매체 수)
   fix_card: { ko: "{hm} UTC 정정: 검토 후 {what} 항목을 고쳤습니다.", en: "Corrected {hm} UTC: the {what} was fixed after review." },
   fix_card_tk: { ko: "{what} 정정", en: "{what} corrected" },
-  fix_card_unv: { ko: "{hm} UTC 정정: 확인 중으로 되돌렸습니다.", en: "Corrected {hm} UTC: moved back to unconfirmed." },
-  fix_card_unv_tk: { ko: "확인 중으로 되돌림", en: "moved to unconfirmed" },
+  fix_card_unv: { ko: "{hm} UTC 정정: 미확인으로 되돌렸습니다.", en: "Corrected {hm} UTC: moved back to unconfirmed." },
+  fix_card_unv_tk: { ko: "미확인으로 되돌림", en: "moved to unconfirmed" },
 
   // ── #29 매일판 ──
-  daily_on: { ko: "매일판을 켰습니다. 매일 아침 7시(내 시간)에 메일로 보냅니다.", en: "Daily edition on. It arrives by email at 7 a.m. your time." },
-  daily_off: { ko: "매일판을 껐습니다.", en: "Daily edition off." },
-  daily_pro: { ko: "매일판은 Pro부터 받을 수 있습니다.", en: "Daily email editions are part of Pro." },
-  daily_noemail: { ko: "이 계정에는 메일 주소가 없어 매일판을 보낼 수 없습니다.", en: "This account has no email address, so we cannot send the daily edition." },
-  daily_paused: { ko: "켜 두었지만 지금 요금제에서는 보내지 않습니다.", en: "Turned on, but your current plan does not include it." },
+  daily_on: { ko: "매일 아침 메일을 켰습니다. 내 시간 07:00에 옵니다.", en: "Daily edition on. It arrives by email at 7 a.m. your time." },
+  daily_off: { ko: "매일 아침 메일을 껐습니다.", en: "Daily edition off." },
+  daily_pro: { ko: "매일 아침 메일은 Pro 기능입니다.", en: "Daily email editions are part of Pro." },
+  daily_noemail: { ko: "메일 주소가 없어 매일 아침 메일을 보낼 수 없습니다.", en: "This account has no email address, so we cannot send the daily edition." },
+  daily_paused: { ko: "켜 두었지만 지금 플랜에서는 보내지 않습니다.", en: "Turned on, but your current plan does not include it." },
 
   // ── #24 구매 복원 ──
   restore_owned: {
@@ -102,11 +102,11 @@ const S = {
 
   // ── #25 추천·위젯 ──
   inv_joined: { ko: "{n} / {k}명 가입", en: "{n} of {k} joined" },
-  inv_more: { ko: "{n}명 더 초대하면 Pro 1개월", en: "Invite {n} more for 1 month of Pro" },
+  inv_more: { ko: "{n}명 더 초대하면 Pro 한 달", en: "Invite {n} more for 1 month of Pro" },
   inv_copied: { ko: "초대 링크를 복사했습니다.", en: "Invite link copied." },
   link_copied: { ko: "링크를 복사했습니다.", en: "Link copied." },
   inv_text: {
-    ko: "세 곳 이상의 매체가 확인한 변화만 보여 주는 WeWantPeace를 쓰고 있어요. 이 링크로 가입하면 Pro 7일을 받아요.",
+    ko: "매체 세 곳이 확인한 변화만 출처와 함께 보여 주는 WeWantPeace를 쓰고 있어요. 이 링크로 가입하면 Pro 7일을 받아요.",
     en: "I follow world events on WeWantPeace: only changes three outlets agree on, each with its sources. Join with my link and get 7 days of Pro.",
   },
   widget_none: { ko: "팔로우한 나라에 오늘 확인된 변화가 없습니다.", en: "No verified change today in the countries you follow." },
@@ -127,14 +127,14 @@ const S = {
   sup_me_p: { ko: "켜면 아래 이름과 한마디가 명단에 보입니다. 이름을 비우면 익명으로 올라갑니다.", en: "When on, the name and note below appear on the wall. Leave the name empty to appear as anonymous." },
   sup_me_name: { ko: "보일 이름 (40자까지)", en: "Name to show (up to 40 characters)" },
   sup_me_msg: { ko: "한마디 (140자까지, 링크 금지)", en: "A short note (up to 140 characters, no links)" },
-  sup_me_save: { ko: "저장하기", en: "Save" },
+  sup_me_save: { ko: "저장", en: "Save" },
   sup_me_saved: { ko: "저장했습니다.", en: "Saved." },
-  sup_me_hidden: { ko: "운영자가 명단에서 가렸습니다. 문의는 고객지원으로 해 주세요.", en: "An operator hid this entry. Contact support to ask why." },
-  sup_me_paid: { ko: "결제한 Pro+ 구독이 있어야 명단에 올릴 수 있습니다. 체험·프로모 코드는 해당되지 않습니다.", en: "Listing needs a paid Pro+ subscription. Trials and promo codes do not count." },
-  sup_me_long: { ko: "글자 수가 너무 깁니다.", en: "That is too long." },
-  sup_me_link: { ko: "주소나 @아이디는 넣을 수 없습니다.", en: "Links and @handles are not allowed." },
+  sup_me_hidden: { ko: "운영자가 명단에서 가렸습니다. 이유는 고객지원에 문의해 주세요.", en: "An operator hid this entry. Contact support to ask why." },
+  sup_me_paid: { ko: "결제한 Pro+ 구독이 있어야 명단에 올릴 수 있습니다. 체험이나 프로모 코드로는 안 됩니다.", en: "Listing needs a paid Pro+ subscription. Trials and promo codes do not count." },
+  sup_me_long: { ko: "글자 수가 너무 많습니다.", en: "That is too long." },
+  sup_me_link: { ko: "링크나 @아이디는 넣을 수 없습니다.", en: "Links and @handles are not allowed." },
   notes_h: { ko: "월간 운영 노트", en: "Monthly operator notes" },
-  notes_p: { ko: "운영자가 매달 쓰는 노트입니다. 제목은 누구나, 본문은 Pro+에서 읽을 수 있습니다.", en: "A note from the operator each month. Anyone can see the titles; Pro+ can read them." },
+  notes_p: { ko: "운영자가 매달 쓰는 노트입니다. 제목은 누구나 보고 본문은 Pro+에서 읽을 수 있습니다.", en: "A note from the operator each month. Anyone can see the titles; Pro+ can read them." },
   notes_empty: { ko: "아직 발행한 노트가 없습니다.", en: "No notes published yet." },
   notes_lock: { ko: "본문은 Pro+에서 읽을 수 있습니다.", en: "Reading the notes is part of Pro+." },
   notes_back: { ko: "목록으로", en: "Back to the list" },
