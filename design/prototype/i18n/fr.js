@@ -1888,9 +1888,69 @@ WWPL10N.add("fr", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "Le point quotidien sur les conflits du monde, pour ceux qui veulent la paix",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Jusqu’à cinq changements par jour dans les guerres du monde, chacun confirmé par trois médias différents. Une fois lus, vous êtes à jour."
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Jusqu’à cinq changements par jour dans les guerres du monde, chacun confirmé par trois médias différents. Une fois lus, vous êtes à jour.",
+  "Checking your account. Try again in a moment.": "Vérification de votre compte. Réessayez dans un instant.",
+  "on your account": "sur votre compte",
+  "Nothing to pay": "Rien à payer",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "Nous l’avons activée pour vous. Aucune carte n’est enregistrée, il n’y a donc rien à résilier.",
+  "from a promo code": "avec un code promo",
+  "7 free days": "7 jours gratuits",
+  "Pay for Pro now": "Payer Pro maintenant",
+  "Paying now starts your paid plan today, and the free days end.": "En payant maintenant, la formule payante commence aujourd’hui et les jours gratuits s’arrêtent.",
+  "Checking your account": "Vérification de votre compte",
+  "One moment. Your plan and places load here.": "Un instant. Votre formule et vos lieux se chargent ici.",
+  "It can't be moved to a new account.": "Elle ne peut pas être transférée vers un nouveau compte.",
+  "Cancelling": "Résiliation"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1 est facturé par Google Play. Modifiez-le ou résiliez-le là-bas."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1 est facturé par l’App Store. Modifiez-le ou résiliez-le là-bas."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Facturé par Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "Facturé par l’App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Google Play facture cette formule, donc modifiez-la ou résiliez-la là-bas. Elle reste sur votre compte, sur le web comme dans l’app."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "L’App Store facture cette formule, donc modifiez-la ou résiliez-la là-bas. Elle reste sur votre compte, sur le web comme dans l’app."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, activé pour vous. Rien n’est facturé"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 gratuit jusqu’au $t2. Puis retour à Gratuit"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 à vie. Payé une fois"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "Votre $1 à vie disparaît avec votre compte"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "Rien n’est facturé pour votre $1, il n’y a donc rien d’autre à résilier."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "Vous gardez $1 jusqu’au $t2. Ensuite, vous repassez en Gratuit : 2 lieux, 5 alertes par jour et 7 jours d’historique. Votre liste est conservée ; les lieux au-delà des 2 premiers sont mis en pause et se réactivent si vous revenez."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Choisissez jusqu’à $1 pays à suivre"

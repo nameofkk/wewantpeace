@@ -1888,9 +1888,69 @@ WWPL10N.add("pt", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "Um resumo dos conflitos do mundo para quem quer paz",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Até cinco mudanças por dia nas guerras do mundo, cada uma confirmada por três veículos diferentes. Depois de ler, você já está em dia."
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Até cinco mudanças por dia nas guerras do mundo, cada uma confirmada por três veículos diferentes. Depois de ler, você já está em dia.",
+  "Checking your account. Try again in a moment.": "Verificando sua conta. Tente de novo em instantes.",
+  "on your account": "na sua conta",
+  "Nothing to pay": "Nada a pagar",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "Nós ativamos para você. Não há cartão cadastrado, então não há nada para cancelar.",
+  "from a promo code": "com um código promocional",
+  "7 free days": "7 dias grátis",
+  "Pay for Pro now": "Pagar o Pro agora",
+  "Paying now starts your paid plan today, and the free days end.": "Pagando agora, o plano pago começa hoje e os dias grátis terminam.",
+  "Checking your account": "Verificando sua conta",
+  "One moment. Your plan and places load here.": "Um momento. Seu plano e seus lugares carregam aqui.",
+  "It can't be moved to a new account.": "Ele não pode ser transferido para uma conta nova.",
+  "Cancelling": "Cancelando"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "O $1 é cobrado pelo Google Play. Altere ou cancele lá."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "O $1 é cobrado pela App Store. Altere ou cancele lá."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Cobrado pelo Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "Cobrado pela App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "O Google Play cobra este plano, então altere ou cancele lá. Ele continua na sua conta, na web e no app."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "A App Store cobra este plano, então altere ou cancele lá. Ele continua na sua conta, na web e no app."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, ativado por nós. Nada é cobrado"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 grátis até $t2. Depois volta ao Grátis"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 vitalício. Pago uma vez"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "Seu $1 vitalício termina com a sua conta"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "Nada é cobrado pelo seu $1, então não há mais nada para cancelar."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "Você continua com o $1 até $t2. Depois volta ao Grátis: 2 lugares, 5 alertas por dia e 7 dias de histórico. Sua lista fica; os lugares além dos 2 primeiros pausam e voltam se você voltar."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Escolha até $1 países para seguir"
