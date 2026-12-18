@@ -23,7 +23,7 @@ export NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=G-60XVQW25QY
 
 # 정적 묶음에 못 들어가는 것(동적 라우트의 page, 서버 라우트, 미들웨어)을 잠시 치울 목록.
 # 이름 앞에 _ 를 붙이고 .bak 을 달아 두었다가 빌드가 끝나거나 실패해도 되돌린다 (아래 trap).
-# 토스에서 이슈·나라 상세는 캐빈 안 태블릿으로 열려서 이 페이지들이 필요 없다.
+# 토스에서 이슈·나라 상세는 캐빈 안 태블릿으로 열려서 이 페이지들이 필요 없다. 관리 화면(app/admin)·단축 링크(app/r)도 토스에선 안 쓴다.
 MOVE="
 app/(main)/issues/[id]/page.tsx
 app/(main)/issues/[id]/loading.tsx
@@ -34,6 +34,8 @@ app/(main)/community/[postId]/page.tsx
 app/(main)/community/[postId]/edit
 app/m/[slug]/page.tsx
 app/trip/[slug]/page.tsx
+app/r/[code]/route.ts
+app/admin
 app/weekly/[week]
 app/sitemap.ts
 middleware.ts
