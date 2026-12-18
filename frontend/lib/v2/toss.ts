@@ -14,10 +14,11 @@
  *   2-3 같은 이유로 살 수 없는 유료 요금제(Pro·Business) 안내도 지운다: 요금제 이름표, Pro 전용 스위치 줄, Pro 레이어 표시,
  *       시간 여행 안내 문장, 주간 보고서(Business) 줄. 잠긴 기능을 누르면 뜨는 "Pro 에 포함" 안내와 팔로우 한도 문장은
  *       요금제 이름 없는 문장으로 바꾼다 (2026-12-18 콘솔 스크린샷 점검에서 "Pro 50건, Business 200건" 등이 보임).
+ *   2-3 내 계정 창의 "플랜" 줄(Free 한도 문장과 플랜 보기·관리 버튼)과 플랜 관리 주소(#manage, PR #80)도 토스에선 숨긴다.
  */
 
 /** 토스에서 열면 안 되는 캐빈 창(주소의 #). 열리면 캐빈 첫 화면으로 돌린다 */
-const BLOCKED = /^#(plans|widgets|shelf|business-[a-z-]+|weekly-report|printer)$/;
+const BLOCKED = /^#(plans|manage|widgets|shelf|business-[a-z-]+|weekly-report|printer)$/;
 
 const CSS = `
 html,body{touch-action:pan-x pan-y}
@@ -26,6 +27,8 @@ a[href="#plans"],a[href="#widgets"],a[href="#shelf"],a[href^="#business"],a[href
 .upsell,#proCta,.wgga,.gapp,a[href*="play.google.com"],a[href*="apps.apple.com"],
 [data-share],[data-share-app],.plc:has([data-share-app]),
 #plnA,#tmNote,.tpl,.hpro,#layBk .lpb em.pro{display:none!important}
+a[href="#manage"],#wAuth .arow:has(> a[href="#plans"]),#wAuth .arow:has(> a[href="#manage"]),
+#wAuth .arow:has(> a[href*="play.google.com"]),#wAuth .arow:has(> a[href*="apps.apple.com"]){display:none!important}
 `;
 
 /** 잠긴 기능 안내를 바꿀 문장. follow: 팔로우 한도(2곳)에 닿았을 때, other: 그 밖의 잠긴 기능 */
