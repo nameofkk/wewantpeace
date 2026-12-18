@@ -774,7 +774,8 @@ def generate_alert_context(
         else:
             desc = "Global development · FYI"
 
-    return f"📍 {home_label} 관점: {desc}"
+    # 영어 문구에 "관점"이 한국어로 섞여 나가던 것을 고침 (2026-12-18)
+    return f"📍 {home_label} 관점: {desc}" if lang == "ko" else f"📍 For {home_label}: {desc}"
 
 
 # 하위호환 alias
@@ -1957,14 +1958,20 @@ async def save_in_app_notifications(
     cluster_topic: Optional[str] = None,
     lat: Optional[float] = None,
     lon: Optional[float] = None,
+    cluster_title_ko: Optional[str] = None,
 ) -> int:
     """
     해당 국가 관심지역(나라 장소) 또는 사건 좌표가 반경 안인 도시 장소 사용자에게 인앱 Notification 레코드 배치 INSERT.
     여행 날짜가 달린 장소는 날짜 창(시작 3일 전 ~ 끝난 다음 날) 안일 때만 (요금제 개편 2026-12-14).
     notif_type: "verified" | "fast" (v7: "spike" → "fast")
+    cluster_title: 이슈의 원문 제목(issue_clusters.title), cluster_title_ko: 한국어 제목.
+      받는 사람 계정 언어로 골라 저장한다: ko → 한국어 제목, 그 밖 → 저장된 기계 번역(없으면 원문).
+      예전에는 모두에게 한국어 제목을 저장해 영어 화면에서도 한국어로 보였다(2026-12-18).
+      화면 언어가 계정 언어와 다르면 GET /me/notifications?lang= 이 읽을 때 다시 고른다.
     cluster_topic: 이벤트 토픽 (컨텍스트 생성용)
     Returns: 생성된 알림 수
     """
+    from backend.app.services import alert_i18n
     has_point = lat is not None and lon is not None
     if not country_code and not has_point:
         return 0
@@ -1987,13 +1994,9 @@ async def save_in_app_notifications(
 
     if notif_type == "verified":
         flag = UserArea.notify_verified == True
-        title = f"⚠️ {cluster_title}"
-        base_body = "공식 확인된 이슈입니다 / Verified issue"
     else:
         # Fast alert → 신속 알림을 직접 켠 구독자만
         flag = UserArea.notify_fast == True
-        title = f"🚨 {cluster_title}"
-        base_body = "속보 알림 / Breaking alert"
 
     # 대상 사용자 user_id + home_country + language 수집 (중복 제거)
     base = (
@@ -2027,14 +2030,26 @@ async def save_in_app_notifications(
     if not rows:
         return 0
 
+    # 한국어·영어 밖의 언어는 저장된 기계 번역 제목 (없으면 원문)
+    mt_titles: dict[str, str] = {}
+    for lang in {(r[2] or "en") for r in rows} - {"ko", "en"}:
+        tr = await alert_i18n.cluster_title_translations(db, [cluster_id], lang)
+        if tr.get(cluster_id):
+            mt_titles[lang] = tr[cluster_id]
+
     notifications = []
     for uid, home_country, language in rows:
+        # 계정 언어가 비어 있으면 영어 (프로젝트 규칙: 사용자 언어, 없으면 영어)
+        lang = language or "en"
+        text, _ = alert_i18n.pick_title(lang, cluster_title, cluster_title_ko, mt_titles.get(lang))
+        title = alert_i18n.alert_prefix(notif_type) + text
+        base_body = alert_i18n.alert_label(notif_type, lang)
         # 유저별 개인화된 컨텍스트 생성
         context = generate_alert_context(
             home_country=home_country or "KR",
             event_country=country_code or "",
             topic=cluster_topic or "unknown",
-            lang=language or "ko",
+            lang=lang,
         ) if country_code else ""
         body = f"{base_body}\n{context}" if context else base_body
 
@@ -2043,8 +2058,8 @@ async def save_in_app_notifications(
                 user_id=uid,
                 type=notif_type,
                 cluster_id=cluster_uuid,
-                title=title,
-                body=body,
+                title=title[:256],
+                body=body[:512],
             )
         )
 

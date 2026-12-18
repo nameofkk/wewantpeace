@@ -1979,6 +1979,9 @@ async def reprocess_events(
                     text("UPDATE cluster_events SET cluster_id = :winner WHERE cluster_id = :loser"),
                     {"winner": winner.id, "loser": loser.id},
                 )
+                # 알림도 남는 이슈로 (빈 이슈가 지워지면 알림 연결이 끊긴다)
+                from backend.app.services.alert_i18n import repoint_notifications
+                await repoint_notifications(db, loser.id, winner.id)
                 # loser 비활성화 (severity=0)
                 loser.severity = 0
                 loser.kscore = 0

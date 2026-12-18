@@ -1347,6 +1347,8 @@ def calculate_trending(self):
         from backend.app.models.issue_cluster import IssueCluster
         from worker.processor.trending_engine import _calc_kscore
         from worker.processor.clusterer import _title_similarity, can_merge_clusters
+        # 합쳐서 사라질 이슈의 알림을 남는 이슈로 옮긴다 (안 옮기면 빈 이슈 정리 때 알림 연결이 끊겨 공지로 보였다)
+        from backend.app.services.alert_i18n import repoint_notifications
         from worker.processor.trending_engine import _is_junk_title
 
         _MERGE_TOPICS = {"conflict", "terror", "coup", "diplomacy", "maritime", "protest", "sanctions", "cyber"}
@@ -1427,6 +1429,7 @@ def calculate_trending(self):
                     text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                     {"w": winner.id, "l": loser.id},
                 )
+                await repoint_notifications(db, loser.id, winner.id)
                 loser.severity = 0
                 loser.kscore = 0
                 loser.is_active = False  # 이벤트가 다 옮겨간 빈 껍데기
@@ -1509,6 +1512,7 @@ def calculate_trending(self):
                         text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                         {"w": winner.id, "l": loser.id},
                     )
+                    await repoint_notifications(db, loser.id, winner.id)
                     loser.severity = 0
                     loser.kscore = 0
                     loser.is_active = False
@@ -1846,7 +1850,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                 notif_type = "verified" if alert_kind == "verified" else "fast"
                 await save_in_app_notifications(
                     cluster_id=cluster_id,
-                    cluster_title=cluster.title_ko or cluster.title,
+                    cluster_title=cluster.title,
+                    cluster_title_ko=cluster.title_ko,
                     country_code=cluster.country_code,
                     notif_type=notif_type,
                     db=db,

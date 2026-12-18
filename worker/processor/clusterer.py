@@ -20,6 +20,7 @@ from backend.app.models.issue_cluster import IssueCluster, ClusterEvent
 from worker.processor.trending_engine import _calc_kscore
 from backend.app.services.verification import verification_ok
 from backend.app.services.change_log import verification_change_log
+from backend.app.services.alert_i18n import repoint_notifications
 from worker.processor.ai_title import generate_ai_title
 
 
@@ -1517,12 +1518,13 @@ async def merge_fragmented_clusters(
             )
             continue
 
-        # 3) ClusterEvent 레코드 이동
+        # 3) ClusterEvent 레코드 이동 (알림도 남는 이슈로: 빈 이슈가 지워지면 알림 연결이 끊긴다)
         await db.execute(
             update(ClusterEvent)
             .where(ClusterEvent.cluster_id == small.id)
             .values(cluster_id=best_target.id)
         )
+        await repoint_notifications(db, small.id, best_target.id)
 
         # 4) 타겟 클러스터 업데이트
         total_events = best_target.event_count + small.event_count
