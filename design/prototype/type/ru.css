@@ -15,6 +15,9 @@
 :root:lang(ru) .brand{font-family:var(--head)}
 :root:lang(ru) .clock{font-family:var(--num)}
 :root:lang(ru) .acc .av{font-family:var(--ui)}
+:root:lang(ru) .ntl{font-family:'B612',var(--ui)}
+:root:lang(ru) .ntx{font-family:var(--ui)}
+:root:lang(ru) .slamp b{font-family:'B612',var(--ui)}
 :root:lang(ru) .top .pbi .sg{font-family:'B612',var(--ui)}
 :root:lang(ru) .top .pbi .ct{font-family:'B612 Mono',var(--num)}
 :root:lang(ru) .top .cw .cw1{font-family:'B612 Mono',var(--num)}

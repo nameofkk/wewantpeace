@@ -17,6 +17,9 @@
 :root:lang(ar) .brand{font-family:var(--head);line-height:normal}
 :root:lang(ar) .clock{font-family:var(--num);line-height:normal}
 :root:lang(ar) .acc .av{font-family:var(--ui);line-height:normal}
+:root:lang(ar) .ntl{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.15}
+:root:lang(ar) .ntx{font-family:var(--ui);line-height:1.42}
+:root:lang(ar) .slamp b{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
 :root:lang(ar) .top .pbi .sg{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1}
 :root:lang(ar) .top .pbi .ct{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1}
 :root:lang(ar) .top .cw .cw1{font-family:'B612 Mono',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--num);line-height:1.25}

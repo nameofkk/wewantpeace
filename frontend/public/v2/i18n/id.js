@@ -1887,7 +1887,16 @@ WWPL10N.add("id", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "Ringkasan konflik dunia untuk Anda yang menginginkan perdamaian",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini."
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini.",
+  "Hide this notice": "Sembunyikan pemberitahuan ini",
+  "SIGN-UPS PAUSED": "PENDAFTARAN DIJEDA",
+  "New sign-ups are paused": "Pendaftaran baru sedang dijeda",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Saat ini kami tidak menerima akun baru. Jika sudah punya akun, Anda bisa masuk.",
+  "Back to the cabin": "Kembali ke kabin",
+  "Open without an account": "Bisa dipakai tanpa akun",
+  "The globe, the board and the list": "Globe, papan, dan daftar",
+  "Following places on this device": "Mengikuti tempat di perangkat ini",
+  "New sign-ups are paused for now.": "Pendaftaran baru sedang dijeda untuk saat ini."
  },
  "patterns": [
   [
@@ -3485,6 +3494,10 @@ WWPL10N.add("id", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "Berita yang dicek hari ini: $1. Masuk ringkasan: $2."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "Masuk dengan $1 berhasil, tetapi akun tidak dibuat. Di sini Anda sudah dikeluarkan dari $1."
   ]
  ],
  "css": "/* 인도네시아어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(id) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(id) body .lnt .t span, html:lang(id) body .ck a{white-space:nowrap}html:lang(id) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(id) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(id) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(id) body #layCredL a~a, html:lang(id) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(id) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(id) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"17 media melapor\" 와 나라 이름이 가운데 칸에서 잘리므로 칸 사이 간격만 줄임 */\nhtml:lang(id) body .dix{gap:.4em}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(id) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 태블릿 세로 신문: 번역이 길어 마지막 장에 \"이 신문에 대해\" 상자만 남는 것을 막으려고 정정 글·순위 표만 조금 줄임 */\n@media(min-width:700px) and (max-width:899.98px){html:lang(id) body .nfx{font-size:13px;line-height:1.36}html:lang(id) body .ntab td{padding:3px 4px}html:lang(id) body .ntab{font-size:13px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(id) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(id) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(id) #lf .lvf text:nth-of-type(1){font-size:22px;letter-spacing:1.5px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(id) body .pn.pgc>.ph b::after{content:\", lanjutan\"}"
