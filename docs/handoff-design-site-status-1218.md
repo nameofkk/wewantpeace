@@ -230,6 +230,19 @@ if (a && a.siteConfig) a.siteConfig().then(r => { if (r.ok) window.__site(r.data
 | admin (관리 콘솔, 탭·장·서랍·확인 창) | 361 | 0 |
 | 합계 | 891 | **0** |
 
+main 의 #74(요금제 관리)·#76(알림 개수)·#78(첫 진입 덮개)을 합친 뒤 같은 검사를 다시 돌렸습니다. 이번에는 계정(account) 화면도 넣었습니다.
+`node design/prototype/check/run.js s180 "" story,site,signup,account,wait,window` (12가지 크기 전부):
+
+| 화면 | 조합 수 | 문제 |
+|---|---|---|
+| story (이야기 태블릿 + 상태 화면) | 132 | 0 |
+| site (공지 종이·가입 중단) | 84 | 0 |
+| signup·login (가입 중단 단계와 main 의 "계정 확인 중" 단계가 함께 든 가입 태블릿) | 96 | 0 |
+| account (계정 태블릿, main 의 요금제 관리 포함) | 72 | 0 |
+| wait (10개 언어 × 단계 9개) | 1080 | 0 |
+| window (창문 화면) | 24 | 0 |
+| 합계 | 1488 | **0** |
+
 검사 도구도 하나 고쳤습니다(`design/prototype/check/run.js`, main 에도 있던 문제): 이야기(story) 단계가 시험용으로 만든 빈 `window.WWP_API` 를 지우지 않아서, 다음 가입(signup) 단계가 운영 사이트로 착각해 닉네임 칸이 안 나오고 검사가 멈췄습니다. 이제 단계 시작 전 값을 적어 두었다가 끝나면 되돌립니다.
 
 검사 중 찾아서 고친 것 (12월 18일 첫 작업 때):
