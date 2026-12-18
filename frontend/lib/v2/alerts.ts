@@ -280,7 +280,7 @@ export function withAlerts(base: V2Api) {
   return {
     ...base,
     session: () => base.session().then(afterSession),
-    signIn: (provider: "google" | "apple") => base.signIn(provider).then(afterSession),
+    signIn: (provider: Parameters<V2Api["signIn"]>[0]) => base.signIn(provider).then(afterSession),
     emailSignIn: (email: string, password: string) => base.emailSignIn(email, password).then(afterSession),
     register: (...a: Parameters<V2Api["register"]>) => base.register(...a).then(afterSession),
     // 새로 팔로우하는 나라도 콘솔의 Verified·Fast 값을 따른다 (시안이 따로 정해 주면 그 값)

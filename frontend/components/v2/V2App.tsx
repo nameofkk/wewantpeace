@@ -22,6 +22,7 @@ import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
 import { startLive } from "@/lib/v2/live";
 import { getDaily } from "@/lib/v2/team/api";
+import { isTossMiniApp } from "@/lib/platform";
 
 declare global {
   interface Window {
@@ -199,7 +200,8 @@ export function V2App() {
         const lay = await Promise.race([layers, new Promise<ReturnType<typeof emptyLayers>>((r) => setTimeout(() => r(emptyLayers()), 4000))]);
         window.WWP = Object.assign(data, { war: await war, layers: lay, daily: await daily });
         window.WWPH = {
-          og: (s) => `/issues/${encodeURIComponent(s.id)}/og`,
+          // 토스 묶음은 정적 파일이라 공유 미리보기 그림(서버 라우트)이 없다: 웹사이트의 그림을 쓴다
+          og: (s) => `${isTossMiniApp() ? process.env.NEXT_PUBLIC_SITE_URL || "https://www.wewantpeace.live" : ""}/issues/${encodeURIComponent(s.id)}/og`,
           ph: photo,
         };
         // 실제 로그인·팔로우·결제·신고 (없으면 시안은 예시 동작)
@@ -208,6 +210,9 @@ export function V2App() {
         stage("build");
         // 바뀐 단계가 화면에 한 번 그려진 뒤 짓기 시작한다 (짓는 동안은 페이지가 멈춘다)
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+        if (cancelled || !root.current) return;
+        // 토스 미니앱이면 토스 규칙(토스 로그인만, 결제·앱 설치 권유·공유 숨김, 확대 막기)을 캐빈보다 먼저 건다 (lib/v2/toss.ts)
+        if (isTossMiniApp()) (await import("@/lib/v2/toss")).tossMode(lang);
         if (cancelled || !root.current) return;
         window.__wwpStarted = true;
         // 홈 첫 인용 연출은 덮개가 걷힌 뒤에 시작한다 (덮개 밑에서 글자가 지나가 버리지 않게)
