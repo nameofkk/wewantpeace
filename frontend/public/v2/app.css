@@ -3350,6 +3350,9 @@ body.cabin.v-window #wLab{display:block}
 #card .wdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 4px;font-size:13px}
 #card .wdl dt{color:var(--faint)}
 #card .wdl dd{margin:0;color:var(--ink)}
+#card .wdl .wsrc{display:block;margin-top:2px;font-size:12px;color:var(--faint)}
+#card .wdl .wsrc a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#card .wdl .wsrc a:hover{color:var(--ink)}
 #card .wfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
 #card .lbl.wc{border-color:rgba(255,107,87,.55);color:var(--ink)}
 #card .lbl.wc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--worse)}

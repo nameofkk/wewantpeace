@@ -3356,6 +3356,9 @@ body.cabin.v-window #wLab{display:block}
 #card .wdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 4px;font-size:13px}
 #card .wdl dt{color:var(--faint)}
 #card .wdl dd{margin:0;color:var(--ink)}
+#card .wdl .wsrc{display:block;margin-top:2px;font-size:12px;color:var(--faint)}
+#card .wdl .wsrc a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#card .wdl .wsrc a:hover{color:var(--ink)}
 #card .wfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
 #card .lbl.wc{border-color:rgba(255,107,87,.55);color:var(--ink)}
 #card .lbl.wc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--worse)}
@@ -7197,7 +7200,7 @@ const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;cardBack
  const basis=e.basis==='ucdp'?'UCDP confirmed record':e.basis==='official'?(e.src||'Official statement'):`${e.n} independent outlet${e.n>1?'s':''}`;
  const why=e.why||(e.basis==='ucdp'?`UCDP confirmed this event weeks later, with a best estimate of ${e.deaths} ${e.deaths===1?'death':'deaths'}.`:e.c?(e.basis==='official'?'Confirmed by an official statement. Outlet reports are still coming in.':`Confirmed by ${e.n} independent outlets.`):`${e.n===1?'One outlet':e.n+' outlets'} so far. It stays estimated until 3 independent outlets or an official statement agree.`);
  $('#cardC').innerHTML=`<div class="pl">${esc(e.place)}, ${esc(e.area)}</div><h3 id="cardH">${esc(e.title||(WTY[e.ty]+(e.c?' in ':' reported in ')+e.place))}</h3><p>${esc(why)}</p><div class="cmeta">${e.c?'<span class="lbl wc">Confirmed</span>':'<span class="lbl u">Estimated</span>'}<span>${agoT(e.t)}, ${fmtT(e.t)}</span></div>
- <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?`${esc(F.name)}, estimated from ${esc(F.src)}`:'Not stated'}</dd><dt>Location</dt><dd>${e.loc?esc(e.loc):WPREC[e.prec]}</dd></dl><div class="wfoot">${e.foot?esc(e.foot)+(e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''):'Built from GDELT event signals, outlet counts and UCDP records.'}</div>`;
+ <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?(F.est?`<span>${esc(F.name)}</span><span class="wsrc">${esc(F.est)}${F.url?` <a href="${esc(F.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''}</span>`:`${esc(F.name)}, estimated from ${esc(F.src)}`):'Not stated'}</dd><dt>Location</dt><dd>${e.loc?esc(e.loc):WPREC[e.prec]}</dd></dl><div class="wfoot">${e.foot?esc(e.foot)+(e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''):'Built from GDELT event signals, outlet counts and UCDP records.'}</div>`;
  $('#card').classList.add('on');placeEv()};
 const wPB=()=>$('#hudT').classList.contains('xp')?innerHeight-$('#hudT').getBoundingClientRect().top+12:96;
 const placeEv=()=>{if(evI<0)return;const c=$('#card');if(!c.classList.contains('on')){evI=-1;return}if(innerWidth<900||tw)return;const[px,py]=scr(WE[evI].g.position);let x=px+24,y=py-60;if(x+390>innerWidth)x=px-394;x=Math.max(railR+12,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-wPB(),y));c.style.left=x+'px';c.style.top=y+'px'};
@@ -7422,7 +7425,8 @@ const placeLay=()=>{if(!layI)return;const c=$('#card');if(!c.classList.contains(
 const TK=[];
 S.forEach((s,i)=>{if(s.ver&&recent(s))TK.push({t:+new Date(s.t),tg:'Verified',cls:'',pl:s.place,tx:`verified by ${s.n} outlets · ${s.h}`,dir:s.dir==='worse'?'w':s.dir==='ease'?'e':'',i})});
 S.forEach((s,i)=>{if(s.fixTk)TK.push({t:s.fixT?+new Date(s.fixT):CAPms,tg:'Correction',cls:'n',pl:s.place,tx:s.fixTk,i})});
-WE.forEach((e,k)=>{if(e.from)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
+/* only the sample strikes carry a confirmed ticker line (tk); a live launch area is an estimate and stays off the strip */
+WE.forEach((e,k)=>{if(e.from&&e.tk)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
 TK.sort((a,b)=>b.t-a.t);(D.notices||[{tx:'Death tolls come only from UCDP records, weeks after an event',h:'method'}]).forEach((x,k)=>TK.splice(Math.min(TK.length,3+k*4),0,Object.assign({tg:'Notice',cls:'n'},x)));
 const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?`data-i="${x.i}"`:x.w!=null?`data-w="${x.w}"`:x.x?`data-x="${esc(x.x)}"`:x.n?`data-n="${esc(x.n)}"`:x.u?`data-u="${esc(x.u)}"`:`data-h="${x.h}"`}>${x.t?`<span class="num">${utc(x.t).slice(0,5)}</span>`:''}<em class="${x.cls}">${x.tg}</em>${x.pl?`<b>${esc(x.pl)}</b>`:''}<span>${esc(x.tx)}</span>${x.dir?`<em class="${x.dir}">${x.dir==='w'?'Getting worse':'Easing'}</em>`:''}</button>`;
 let tkRm=null,tkOn=0;
