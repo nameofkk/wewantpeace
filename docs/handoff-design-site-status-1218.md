@@ -11,7 +11,7 @@
 | 무엇 | 파일 | 운영에 옮기는 법 |
 |---|---|---|
 | 공지 띠·가입 중단 화면 | `design/prototype/index.html` | `python3 scripts/sync_v2.py` (2-1, 2-2) |
-| 점검 중 덮개 | `design/prototype/wait.html` | `V2App.tsx` 에 손으로 (2-3) |
+| 점검 중 덮개 | `design/prototype/wait.html` (main 에 이미 들어감) | 그림·CSS 는 `sync_v2.py` 가 `sync_v2_wait.py` 로 자동 생성, 설정 읽기·문구·다시 확인은 `V2App.tsx` 에 손으로 (2-3) |
 | 태블릿 상태 화면 한 칸 정리 (불러오는 중·받지 못함·공지) | `design/prototype/index.html` | `sync_v2.py` (6장) |
 | 작은 브랜드 마크 새 모양 | `index.html`, `pages.html`, `admin.html` | `sync_v2.py`·`sync_v2_pages.py` + 손으로 2곳 (7장) |
 | 언어 사전 (9개 언어) | `design/prototype/i18n/*.js` | `sync_v2.py` 가 복사 (3장, **이미 넣음**) |
@@ -106,6 +106,8 @@ if (a && a.siteConfig) a.siteConfig().then(r => { if (r.ok) window.__site(r.data
 
 ### 2-3. 점검 덮개: `frontend/components/v2/V2App.tsx`
 
+먼저 알아 둘 것: main 에 들어간 #78 이 `scripts/sync_v2_wait.py` 를 넣었습니다. `python3 scripts/sync_v2.py` 를 돌리면 이 스크립트가 같이 돌아서 `design/prototype/wait.html` 의 CSS 와 창 그림을 `frontend/components/v2/waitCover.ts`(`WAIT_CSS_BASE`, `WAIT_ART`)로 만들어 줍니다. 점검 때 쓰는 손잡이·꼬리표·다섯째 칸도 이미 그 안에 들어 있고 평소에는 CSS 로 숨어 있습니다. 그래서 **그림과 CSS 는 손으로 옮기지 않습니다.** 지금 `V2App.tsx`·`bridge.ts` 에는 점검·사이트 설정 처리가 없으므로, 아래 1~5 의 동작만 손으로 넣으면 됩니다.
+
 1. **맨 먼저 설정을 읽습니다.** 데이터를 받기 전에 `siteConfig()` 를 부릅니다. 4초 안에 답이 없거나 실패하면 점검이 아닌 것으로 보고 평소대로 불러옵니다(설정 주소가 죽어서 사이트 전체가 막히면 안 됩니다).
 2. **점검이면** 덮개에 `mt` 클래스를 붙이고, 문구를 `WAIT_MT[l]` 로 그리고, 다른 것은 불러오지 않습니다.
    - `WAIT_MT` 10개 언어 문구는 `wait.html` 의 `const WAIT_MT` 를 그대로 옮깁니다. 칸 순서: 제목, 설명, 단추, 확인 중, 아직 점검 중(`{t}` 자리에 시각), 공지 상자 제목.
@@ -118,9 +120,11 @@ if (a && a.siteConfig) a.siteConfig().then(r => { if (r.ok) window.__site(r.data
 4. **덮지 않는 곳**: `/admin`(점검을 끄러 들어가야 합니다), 약관·개인정보처리방침·환불·계정 삭제 페이지(스토어 정책상 언제나 열려야 합니다). 그 밖의 `/v2` 페이지(V2Pages)는 같은 덮개로 덮습니다.
 5. **캐빈에 설정 넘기기**: 점검이 아니면 읽은 값을 캐빈에도 씁니다. 캐빈이 시작하면서 `siteConfig()` 를 한 번 더 부르므로, bridge 에서 처음 읽은 값을 30초쯤 들고 있다가 돌려주면 요청이 한 번으로 줄어듭니다. 1분 확인에서 공지나 가입 설정이 바뀐 것을 알면 `window.__site(cfg)` 를 불러 주세요.
 
-마크업·CSS 는 12월 17일 지시문(`docs/handoff-design-loading-1217.md` 3장)과 같습니다. 그 뒤로 바뀐 점:
+`WAIT_MT` 문구는 `waitCover.ts` 에 생성되지 않습니다. `wait.html` 의 `const WAIT_MT` 를 `V2App.tsx` 에 옮기거나, `sync_v2_wait.py` 가 함께 내보내게 고쳐 주세요(뒤쪽이 시안과 어긋날 일이 없어 더 좋습니다).
 
-- `WAIT_CSS`: `wait.html` 의 `<style id="v2w-css">` 를 다시 통째로 옮깁니다(`.mt`, `.chk`, `.v2w-crk`, `.v2w-tag`, `.v2w-h`, `.v2w-d`, `.v2w-n`, `.v2w-nt`, `.v2w-st`, `.v2w-l.l5` 가 늘었습니다).
+참고로 `sync_v2_wait.py` 가 자동으로 넣는 마크업·CSS 의 12월 17일 지시문(`docs/handoff-design-loading-1217.md` 3장) 이후 바뀐 점:
+
+- `WAIT_CSS_BASE`: `wait.html` 의 `<style id="v2w-css">` 전체입니다(`.mt`, `.chk`, `.v2w-crk`, `.v2w-tag`, `.v2w-h`, `.v2w-d`, `.v2w-n`, `.v2w-nt`, `.v2w-st`, `.v2w-l.l5` 가 늘었습니다).
 - `WAIT_ART`: 창 묶음 안에 손잡이 그림(`<svg class="v2w-crk">`)과 꼬리표(`<div class="v2w-tag">`)가 늘었고, 표시등 판에 다섯째 칸(`.v2w-l.l5`, 점검 중)이 늘었습니다. 평소에는 CSS 로 숨겨져 있습니다.
 - `.v2w-win{direction:ltr}`: 아랍어에서 창 그림 속 글씨가 밀리지 않게 합니다.
 - 크기: CSS 15.5KB(gzip 5.3KB), 그림 21.7KB(gzip 5.3KB), 합계 gzip 약 10.6KB. 손잡이·꼬리표 그림이 약 2.5KB 늘렸습니다.
