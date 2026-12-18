@@ -8,6 +8,7 @@
  *   나머지는 이미 검증된 /upgrade 화면으로 보낸다.
  */
 import { API_BASE } from "@/lib/api";
+import { matchLang } from "@/lib/languages";
 import { trackEvent } from "@/lib/analytics";
 import { clearReferral, pendingReferral } from "@/lib/referral-capture";
 import { hasPendingCheckout, logPaywall, pricingApi, savePendingCheckout, sessionId, takePendingCheckout, watchPlansView } from "@/lib/v2/pricing";
@@ -559,10 +560,13 @@ async function feedback(message: string): Promise<V2Result> {
 }
 
 /* ── 알림함 (콘솔 옆 업링크 프린터) ───────────────────────── */
-type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string };
-/** 받은 알림 최근 30개 (새것 먼저). 이름이 inbox 인 까닭: alerts 는 #38 알림 설정(lib/v2/alerts.ts withAlerts)이 쓰는 이름 */
+type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string; machine_translated?: boolean };
+/** 받은 알림 최근 30개 (새것 먼저). 이름이 inbox 인 까닭: alerts 는 #38 알림 설정(lib/v2/alerts.ts withAlerts)이 쓰는 이름.
+ *  lang = 지금 화면 언어. 서버가 이슈 알림 제목을 그 언어로 다시 고른다 (저장된 글은 계정 언어라
+ *  화면 언어를 바꾸면 다를 수 있다. 예전 알림은 제목이 늘 한국어였다, 2026-12-18) */
 async function inbox(): Promise<V2Result<V2Alert[]>> {
-  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30 } });
+  const lang = (typeof document !== "undefined" && matchLang(document.documentElement.dataset.lang)) || "en";
+  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30, lang } });
 }
 async function markRead(id: number): Promise<V2Result> {
   const r = await call(`/me/notifications/${id}/read`, { method: "PATCH", auth: true });

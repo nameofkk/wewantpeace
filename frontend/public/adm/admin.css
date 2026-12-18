@@ -697,3 +697,19 @@ html.adm .gp .gact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;ma
 @media (prefers-reduced-motion:reduce){html.adm .glamp.wait{animation:none}}
 /* 소셜 목록 둘째 줄의 실패 표시: 줄 높이 안에 들어가게 (두 줄 접기 안에서 글자 위아래가 잘리지 않게) */
 html.adm .two small .dn{display:inline-block;line-height:inherit}
+
+/* 주간 브리핑 미리보기 (12/18): 메일을 흰 종이 위에 그대로. 메일은 길어서 틀 안에서만 내려 봅니다 */
+html.adm .wkp{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
+html.adm .wkp>.pnl{flex:1 1 auto;min-height:0}
+html.adm .wkp>.pnl>.in{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+html.adm .wkp .frm{position:relative;flex:1 1 auto;min-height:0;background:#fff}
+html.adm .wkp .frm iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#fff}
+html.adm .wkp>.note{word-break:keep-all}
+html.adm .wkp .wke{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 20px;text-align:center}
+html.adm .wkp .wke>b{font-size:15px;color:var(--ink);word-break:keep-all}
+html.adm .wkp .wke>p{margin:0;max-width:520px;word-break:keep-all;font-size:13.5px;line-height:1.6;color:var(--dim)}
+html.adm .wkp .wke>.note{text-align:left}
+html.adm .wkp .pnl>.in>.skel{margin:12px}
+/* 메일 제목은 줄임표 없이 다 보이게 (휴대폰에선 두 줄) */
+html.adm .wkp>.pnl>header{padding-top:7px;padding-bottom:7px}
+html.adm .wkp>.pnl>header h2{white-space:normal;overflow:visible;word-break:keep-all;line-height:1.4}

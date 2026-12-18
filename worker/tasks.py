@@ -1347,6 +1347,8 @@ def calculate_trending(self):
         from backend.app.models.issue_cluster import IssueCluster
         from worker.processor.trending_engine import _calc_kscore
         from worker.processor.clusterer import _title_similarity, can_merge_clusters
+        # 합쳐서 사라질 이슈의 알림을 남는 이슈로 옮긴다 (안 옮기면 빈 이슈 정리 때 알림 연결이 끊겨 공지로 보였다)
+        from backend.app.services.alert_i18n import repoint_notifications
         from worker.processor.trending_engine import _is_junk_title
 
         _MERGE_TOPICS = {"conflict", "terror", "coup", "diplomacy", "maritime", "protest", "sanctions", "cyber"}
@@ -1427,6 +1429,7 @@ def calculate_trending(self):
                     text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                     {"w": winner.id, "l": loser.id},
                 )
+                await repoint_notifications(db, loser.id, winner.id)
                 loser.severity = 0
                 loser.kscore = 0
                 loser.is_active = False  # 이벤트가 다 옮겨간 빈 껍데기
@@ -1509,6 +1512,7 @@ def calculate_trending(self):
                         text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                         {"w": winner.id, "l": loser.id},
                     )
+                    await repoint_notifications(db, loser.id, winner.id)
                     loser.severity = 0
                     loser.kscore = 0
                     loser.is_active = False
@@ -1846,7 +1850,8 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                 notif_type = "verified" if alert_kind == "verified" else "fast"
                 await save_in_app_notifications(
                     cluster_id=cluster_id,
-                    cluster_title=cluster.title_ko or cluster.title,
+                    cluster_title=cluster.title,
+                    cluster_title_ko=cluster.title_ko,
                     country_code=cluster.country_code,
                     notif_type=notif_type,
                     db=db,
@@ -5149,6 +5154,60 @@ def build_weekly_edition(self):
     except Exception as exc:
         logger.exception("build_weekly_edition 실패")
         raise self.retry(exc=exc)
+
+
+@app.task(bind=True, name="worker.tasks.build_weekly_preview", queue="process", max_retries=0,
+          soft_time_limit=15 * 60, time_limit=16 * 60)
+def build_weekly_preview(self):
+    """관리 콘솔 "다음 호 미리 만들기": 지금 데이터로 다음 호를 만들어 Redis 에만 둔다 (worker/weekly/preview.py).
+
+    순서는 build_weekly_edition 과 같고, 8개 언어 번역만 건너뛴다(한국어판·영어판만 본다). DB 에 넣지 않는다.
+    """
+    async def _run():
+        from backend.app.core.redis import get_redis
+        from worker.weekly import edition, preview as WP, render
+
+        redis = get_redis()
+        started = datetime.now(timezone.utc).isoformat()
+        try:
+            async with AsyncSessionLocal() as db:
+                data = await edition.build_edition(db)
+            loop = asyncio.get_running_loop()
+            data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+            try:
+                from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+                async with AsyncSessionLocal() as db:
+                    data["letter"] = await letter_compose.compose(db, data)
+                # 한국어판 빈 칸(엽서 장소·매체 제목)만 옮긴다. translate_issue 는 langs 가 비면 8개 언어를 다 옮겨서 부르지 않는다
+                await loop.run_in_executor(None, lambda: letter_tr.translate_ko_bits(data))
+                data["letter"]["i18n"] = {}
+                data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+            except Exception:
+                logger.exception("주간 편지 미리보기 만들기 실패 — 예전 메일 모양으로")
+                data.pop("letter", None)
+            data["preview"] = True
+            built = datetime.now(timezone.utc).isoformat()
+            status = "needs_review" if data.get("status_reason") else "ready"
+            await redis.set(WP.DATA_KEY, WP.dumps(data), ex=WP.TTL)
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "ready", "started_at": started, "built_at": built, "week": data["week_key"],
+                "stories": len(data.get("stories") or []), "status": status,
+                "status_reason": data.get("status_reason"), "ai": data.get("ai"),
+            }), ex=WP.TTL)
+            logger.info("주간 브리핑 미리보기 %s: status=%s stories=%d ai=%s", data["week_key"], status,
+                        len(data.get("stories") or []), data.get("ai"))
+            return {"week": data["week_key"], "status": status}
+        except Exception as exc:
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "failed", "started_at": started, "error": str(exc)[:200],
+            }), ex=WP.TTL)
+            raise
+
+    try:
+        return run_async(_run())
+    except Exception:
+        logger.exception("build_weekly_preview 실패")
+        return {"status": "failed"}
 
 
 @app.task(bind=True, name="worker.tasks.send_weekly_edition", queue="process", max_retries=0)

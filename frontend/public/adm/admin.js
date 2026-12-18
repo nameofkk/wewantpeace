@@ -1100,12 +1100,48 @@ const EDST={ready:['준비됨','ok'],needs_review:['확인 필요','warn']};
 const nextMon=()=>{const k=new Date(Date.now()+9*3600e3);let add=(8-k.getUTCDay())%7;if(add===0&&k.getUTCHours()>=7)add=7;const t=new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()+add));return `${p2(t.getUTCMonth()+1)}.${p2(t.getUTCDate())} 07:00`};
 async function wkGet(){const W=PG.weekly;if(W._d&&Date.now()-W._at<30000)return W._d;if(!W._p)W._p=api('/admin/weekly-report/recipients').then(d=>{W._d=d;W._at=Date.now();return d}).finally(()=>{W._p=null});return W._p}
 const wkD=()=>PG.weekly._d;
+/* 주간 브리핑 미리보기: 이번에 나갈 호와 지난 호를 메일 그대로 (12/18). 다음 호는 실제 호(월 05:00 생성) 전까지 지금 데이터로 미리 만든다 */
+const WKP={};let WKT=0;
+const wkEd=R=>need('wked',()=>api('/admin/weekly-report/editions'),R,20000);
+const WKBLK={sunday:'일요일 오후 5시(한국 시간)부터는 실제 호를 만드는 날이라 미리보기를 만들지 않습니다. 월요일 05:00에 실제 호가 여기에 나옵니다.',cooldown:'방금 만들었습니다. 30분 뒤에 다시 만들 수 있습니다.',building:'지금 만드는 중입니다.'};
+function wkTarget(ed,sel){if(!ed)return null;if(sel!=='next'){const e=(ed.editions||[]).find(x=>x.week===sel);return e?{key:e.week,week:e.week,e}:null}
+ const N=ed.next||{};if(N.kind==='saved')return{key:N.week,week:N.week,e:(ed.editions||[]).find(x=>x.week===N.week),next:1};
+ return N.state==='ready'?{key:'next@'+(N.built_at||''),week:'next',next:1,pv:1}:{next:1,pv:1,none:1}}
+function wkLoad(T,lang){const k=T.key+'|'+lang;if(WKP[k])return WKP[k];WKP[k]={busy:1};
+ api(`/admin/weekly-report/preview${qs({week:T.week,lang})}`).then(r=>{WKP[k]=r},e=>{WKP[k]={err:errMsg(e,'이 호')}}).finally(()=>{if(CUR==='weekly'&&st('weekly').tab==='pv')render()});return WKP[k]}
+function wkPv(pb,P,S){noLeaves();pb.className='pb';clearTimeout(WKT);
+ const ed=wkEd(()=>{if(CUR==='weekly'&&st('weekly').tab==='pv')render()}),eE=needErr('wked');
+ S.ui.wk=S.ui.wk||'next';S.ui.wl=S.ui.wl||'ko';const lang=S.ui.wl;
+ if(ed&&S.ui.wk!=='next'&&!(ed.editions||[]).some(x=>x.week===S.ui.wk))S.ui.wk='next';
+ const N=(ed&&ed.next)||{},eds=(ed&&ed.editions)||[];
+ const lbl=e=>`${esc(e.week)} · ${e.sent_ko_at?ymd(D(e.sent_ko_at))+' 보냄':esc((EDST[e.status]||[e.status])[0])}`;
+ const opts=`<option value="next"${S.ui.wk==='next'?' selected':''}>이번에 나갈 호 · ${nextMon()}</option>`+eds.filter(e=>!(N.kind==='saved'&&N.week===e.week)).map(e=>`<option value="${esc(e.week)}"${S.ui.wk===e.week?' selected':''}>${lbl(e)}</option>`).join('');
+ const tool=`<div class="tool">${segHtml(P,S)}<span class="fs"><select data-chg="wksel" aria-label="호 고르기"${ed?'':' disabled'}>${opts}</select>${ic('down')}</span><div class="seg" role="tablist" aria-label="언어판">${['ko','en'].map(l=>`<button role="tab" aria-selected="${lang===l}" data-act="wkl" data-l="${l}">${l==='ko'?'한국어판':'영어판'}</button>`).join('')}</div></div>`;
+ const T=wkTarget(ed,S.ui.wk);let note='',body='',head='미리보기',small='',btn='';
+ const buildBtn=(l)=>N.can_build?`<button class="bt sm${l?' pri':' ghost'}" data-act="wbuild">${ic('refresh')}<span>${l||'다시 만들기'}</span></button>`:'';
+ if(eE)body=`<div class="wke"><div class="note bad">${ic('alert')}<span>${esc(errMsg(eE,'호 목록'))} <button class="lk" data-act="wkr">다시 불러오기</button></span></div></div>`;
+ else if(!ed)body=skel(5);
+ else if(T&&T.pv&&!T.key){const s=N.state;
+  if(s==='building'){WKT=setTimeout(()=>{if(CUR==='weekly'&&st('weekly').tab==='pv'){stale('wked');render()}},10000);
+   body=`<div class="wke"><i class="glamp wait" aria-hidden="true"></i><b>다음 호를 지금 데이터로 만드는 중입니다</b><p>기사 고르기, 문구 쓰기, 사진과 편지 그림까지 실제 호와 같은 순서로 만들어서 3~5분쯤 걸립니다. 다 되면 여기에 바로 나옵니다.</p></div>`}
+  else body=`<div class="wke">${s==='failed'?`<div class="note bad">${ic('alert')}<span>미리보기를 만들지 못했습니다${N.error?`: ${esc(short(N.error,80))}`:''}</span></div>`:'<b>아직 만든 다음 호 미리보기가 없습니다</b>'}<p>실제 호는 월요일 05:00(한국 시간)에 그때 데이터로 만들어 07:00에 한국어판, 20:00에 영어판을 보냅니다. 그 전에 내용을 보려면 지금 데이터로 미리 만들어 보세요.</p>${N.can_build?buildBtn(s==='failed'?'다시 만들기':'지금 데이터로 미리 만들기'):`<p class="mut">${esc(WKBLK[N.blocked]||'지금은 만들 수 없습니다.')}</p>`}</div>`}
+ else if(T){const R=wkLoad(T,lang);
+  if(R.busy)body=skel(5);
+  else if(R.err)body=`<div class="wke"><div class="note bad">${ic('alert')}<span>${esc(R.err)}</span></div></div>`;
+  else{head=esc(R.subject||'(제목 없음)');small=`${n(R.size_kb)}KB`;body=`<div class="frm"><iframe id="wkF" title="주간 브리핑 미리보기" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>`;
+   const ln=lang==='ko'?'한국어판':'영어판',bad=R.status==='needs_review';
+   if(R.kind==='preview'){note=`<div class="note${bad?' warn':''}">${ic(bad?'alert':'info')}<span>${dt(D(R.built_at))}에 지금 데이터로 만든 시안입니다. 실제 호는 월요일 05:00에 다시 만들어서 기사가 바뀔 수 있습니다.${bad?' 이대로면 AI가 쓴 기사가 모자라 "확인 필요"로 멈춰 자동으로 나가지 않습니다.':''}</span></div>`;btn=buildBtn()}
+   else if(T.next){const sent=R.sent_at;note=`<div class="note${bad?' warn':''}">${ic(bad?'alert':'info')}<span>${esc(R.week)} 실제 호입니다. ${sent?`${ln} ${dt(D(sent))}에 보냈습니다.`:bad?'확인이 필요한 호라 자동으로 보내지 않습니다.':`${ln}은 ${lang==='ko'?'월요일 07:00':'월요일 20:00'}에 나갑니다.`}</span></div>`}
+   else note=`<div class="note">${ic('info')}<span>${esc(R.week)} 호 · ${R.sent_at?`${ln} ${dt(D(R.sent_at))}에 보냈습니다`:`${ln}은 보내지 않았습니다`}${T.e?` · 이야기 ${n(T.e.stories)}개`:''}</span></div>`}}
+ pb.innerHTML=tool+`<div class="wkp">${note}<section class="pnl"><header><h2 title="${head==='미리보기'?'':head}">${head}</h2>${small?`<small>${small}</small>`:''}${btn}</header><div class="in">${body}</div></section></div>`;
+ const f=$('#wkF');if(f&&T&&T.key){const R=WKP[T.key+'|'+lang];if(R&&R.html)f.srcdoc=R.html}}
 PG.weekly={t:'주간 브리핑',ic:'mail',sub:'매주 월요일 07:00 한국어판, 20:00 영어판(한국 시간)을 자동으로 보냅니다',auto:'자동 갱신 없음',
  actions:[{act:'wtest',l:'테스트 발송',ic:'send',c:'sm'},{act:'wsch',l:'자동 발송',ic:'clock',c:'sm'}],
- onRefresh(){PG.weekly._at=0},
+ onRefresh(){PG.weekly._at=0;stale('wked');for(const k in WKP)delete WKP[k]},
  stats:()=>{const d=wkD();if(!d)return[{l:'받는 사람'},{l:'한국어판'},{l:'영어판'},{l:'다음 발송'}];return[{l:'받는 사람',v:n(d.total),sub:`회원 ${n(d.members)} · 웹 구독 ${n(d.subscribers)}`},{l:'한국어판',v:n(d.ko),f:['ed','ko']},{l:'영어판',v:n(d.en),f:['ed','en']},{l:'다음 발송',v:d.auto_send?nextMon():'꺼짐',tone:d.auto_send?'':'warn',sub:d.auto_send?'월요일 · 한국 시간':'자동 발송이 꺼져 있습니다'}]},
  note:{t:()=>{if(!wkD())return '이번 주 호 정보를 불러오는 중입니다.';const e=wkD().edition;if(!e)return '이번 주 호가 아직 없습니다. 일요일 20:00 UTC(월요일 05:00 한국 시간)에 만듭니다.';const s=EDST[e.status]||[e.status];return `이번 주 호 ${esc(e.week)} · 이야기 ${n(e.stories)}개 · ${esc(s[0])}${e.sent_ko_at?` · 한국어판 보냄 ${dt(D(e.sent_ko_at))}`:''}${e.sent_en_at?` · 영어판 보냄 ${dt(D(e.sent_en_at))}`:''}${e.status==='needs_review'?' · 확인이 필요한 호는 자동으로 보내지 않습니다':''}`}},
  tabs:[
+  {k:'pv',l:'미리보기',render(pb,P,S){wkPv(pb,P,S)}},
   {k:'r',l:'받는 사람',unit:'명',load:async()=>{const d=await wkGet();return(d.items||[]).map((r,i)=>({id:'w'+i,email:r.email,name:r.name||'',kind:r.kind,ed:r.lang==='ko'?'ko':'en',lang:r.lang,why:r.lang_reason,ccs:r.follow||[],at:D(r.since)}))},
    search:{ph:'이름 검색',keys:['name']},
    filters:[{k:'ed',l:'언어판',chips:1,o:[['ko','한국어'],['en','영어']]},{k:'kind',l:'구분 전체',o:[['user','회원'],['subscriber','웹 구독']]}],
@@ -1113,9 +1149,12 @@ PG.weekly={t:'주간 브리핑',ic:'mail',sub:'매주 월요일 07:00 한국어�
    drawer:r=>({id:r.id,row:r,kind:'주간 브리핑 받는 사람',title:esc(nick(r.name)==='익명'?'(이름 없음)':nick(r.name)),pills:pill(r.kind==='user'?'회원':'웹 구독','info',0)+pill(r.ed==='ko'?'한국어판':'영어판','mu',0),body:`<section>${kv([['이메일',mailx(r.email,'weekly_recipient','')],['언어',esc(LANGK[r.lang]||r.lang||'—')],['언어 정한 이유',esc(WKWHY[r.why]||r.why||'—')],['팔로우한 나라',r.ccs.length?r.ccs.map(ccn).join(', '):'—'],['받기 시작',full(r.at)]])}</section><section><p class="why">${ic('info')} 받는 사람 목록은 발송기와 같은 방법으로 뽑습니다. 빼려면 회원이 설정에서 끄거나 메일의 수신 거부를 눌러야 합니다.</p></section>`})},
   {k:'h',l:'발송 기록',unit:'회',load:async()=>{const d=await wkGet();return(d.history||[]).map(h=>({id:h.id,sub:String(h.subject||'').replace(/^WeWantPeace Weekly\s*/,'주간 브리핑 '),at:D(h.created_at),ok:h.sent,fail:h.failed,st:h.status}))},cardT:'sub',
    cols:[{k:'at',l:'보낸 때',w:'120px',t:'date'},{k:'sub',l:'제목'},{k:'ok',l:'보낸 수',w:'90px',t:'num',al:'r'},{k:'fail',l:'실패',w:'80px',t:'h',al:'r',pri:2,h:r=>`<span class="nm" style="color:${r.fail?'var(--bad)':'inherit'}">${n(r.fail)}</span>`},{k:'st',l:'상태',w:'92px',t:'pill',st:1,map:{completed:['완료','ok'],sent:['완료','ok'],failed:['실패','bad'],sending:['보내는 중','warn'],partial:['일부 실패','warn']}}]}],
- act:{wtest(){ask({t:'테스트 메일을 보낼까요?',b:'이번 주 호를 지금 로그인한 관리자 메일로 한국어판·영어판 두 통 보냅니다. 받는 사람 목록에는 영향이 없습니다.',ok:'보내기',then:async()=>{try{const r=await api('/admin/weekly-report/send-test',{method:'POST'});toast(`${esc(r.week||'이번 주')} 호 테스트를 관리자 메일로 보냈습니다`)}catch(e){if(e.status===404)toast('이번 주 호가 아직 없습니다. 월요일 05:00(한국 시간)에 만들어집니다',{tone:'bad'});else fail(e,'테스트 발송')}}})},
+ act:{wkl(r,a){st('weekly').ui.wl=a.dataset.l;render()},wkr(){stale('wked');render()},
+  async wbuild(){try{await api('/admin/weekly-report/preview/build',{method:'POST'});toast('다음 호를 만들기 시작했습니다. 3~5분쯤 걸립니다');st('weekly').ui.wk='next'}catch(e){toast(esc(e.detail&&e.detail.message?e.detail.message:errMsg(e,'미리보기')),{tone:'bad'})}stale('wked');render()},
+  wtest(){ask({t:'테스트 메일을 보낼까요?',b:'이번 주 호를 지금 로그인한 관리자 메일로 한국어판·영어판 두 통 보냅니다. 받는 사람 목록에는 영향이 없습니다.',ok:'보내기',then:async()=>{try{const r=await api('/admin/weekly-report/send-test',{method:'POST'});toast(`${esc(r.week||'이번 주')} 호 테스트를 관리자 메일로 보냈습니다`)}catch(e){if(e.status===404)toast('이번 주 호가 아직 없습니다. 월요일 05:00(한국 시간)에 만들어집니다',{tone:'bad'});else fail(e,'테스트 발송')}}})},
   async wsch(){let d=wkD();if(!d){try{d=await wkGet()}catch(e){fail(e,'주간 브리핑');return}}const on=!!d.auto_send;
    ask({t:on?'자동 발송을 끌까요?':'자동 발송을 켤까요?',b:on?'다음 월요일부터 브리핑이 나가지 않습니다. 받는 사람 목록은 그대로 남습니다.':`매주 월요일 07:00에 한국어판 <b>${n(d.ko)}명</b>, 20:00에 영어판 <b>${n(d.en)}명</b>에게 갑니다.`,ok:on?'끄기':'켜기',danger:on,then:async()=>{const body={enabled:!on};try{try{await api('/admin/weekly-report/schedule',{method:'POST',body})}catch(e){if(e.status!==404&&e.status!==405)throw e;await api('/admin/newsletter/schedule',{method:'POST',body})}d.auto_send=!on;PG.weekly._at=0;reload('weekly');if(CUR==='weekly')render();toast(on?'자동 발송을 껐습니다':'자동 발송을 켰습니다')}catch(e){fail(e,'자동 발송')}}})}},
+ chg:{wksel(r,a){st('weekly').ui.wk=a.value;render()}},
  demoConfirm(){if(!wkD())return false;PG.weekly.act.wsch()}};
 
 /* ── 소셜 ── */
@@ -1270,7 +1309,7 @@ PG.settings={t:'설정',ic:'gear',sub:'서비스 운영 스위치와 공지 띠�
  demoConfirm(){const W=PG.settings._w;if(!W)return false;W.maint=true;render();PG.settings.act.ssave2()}};
 
 /* ── 관리자 기록(어드민 로그) ── */
-const ACT={update_user:'회원 정보 바꿈',delete_user:'탈퇴 처리',email_view:'이메일 봄',hide_post:'게시글 숨김·풀기',handle_report:'신고 처리',hide_comment:'댓글 숨김·풀기',update_source:'소스 고침',update_cluster:'이슈 고침',delete_cluster:'이슈 지움',reprocess_events:'이벤트 다시 처리',retry_raw_events:'원본 이벤트 다시 처리',trigger_orphan_reprocess:'빠진 이벤트 다시 묶음',fix_junk_titles:'깨진 제목 고침',tension_recalculate:'긴장도 다시 계산',trending_recalculate:'KScore 다시 계산',update_settings:'설정 바꿈',update_subscription:'구독 고침',send_marketing_email:'마케팅 메일 보냄',export_marketing_csv:'마케팅 CSV 받음',approve_social:'소셜 글 승인',reject_social:'소셜 글 거절',retry_social:'소셜 글 다시 올림',update_social:'소셜 글 고침',update_auto_approve_rules:'소셜 자동 승인 바꿈',create_partner:'파트너 추가',update_partner:'파트너 고침',delete_partner:'파트너 지움',create_link:'링크 만듦',update_link:'링크 고침',delete_link:'링크 지움',generate_kpi_snapshot:'KPI 스냅샷 만듦',newsletter_auto_send_toggle:'주간 자동 발송 바꿈',weekly_auto_send_toggle:'주간 자동 발송 바꿈',weekly_report_test_send:'주간 브리핑 테스트',weekly_report_send:'주간 브리핑 전체 발송',newsletter_test_send:'옛 뉴스레터 테스트',newsletter_send:'옛 뉴스레터 전체 발송'};
+const ACT={update_user:'회원 정보 바꿈',delete_user:'탈퇴 처리',email_view:'이메일 봄',hide_post:'게시글 숨김·풀기',handle_report:'신고 처리',hide_comment:'댓글 숨김·풀기',update_source:'소스 고침',update_cluster:'이슈 고침',delete_cluster:'이슈 지움',reprocess_events:'이벤트 다시 처리',retry_raw_events:'원본 이벤트 다시 처리',trigger_orphan_reprocess:'빠진 이벤트 다시 묶음',fix_junk_titles:'깨진 제목 고침',tension_recalculate:'긴장도 다시 계산',trending_recalculate:'KScore 다시 계산',update_settings:'설정 바꿈',update_subscription:'구독 고침',send_marketing_email:'마케팅 메일 보냄',export_marketing_csv:'마케팅 CSV 받음',approve_social:'소셜 글 승인',reject_social:'소셜 글 거절',retry_social:'소셜 글 다시 올림',update_social:'소셜 글 고침',update_auto_approve_rules:'소셜 자동 승인 바꿈',create_partner:'파트너 추가',update_partner:'파트너 고침',delete_partner:'파트너 지움',create_link:'링크 만듦',update_link:'링크 고침',delete_link:'링크 지움',generate_kpi_snapshot:'KPI 스냅샷 만듦',newsletter_auto_send_toggle:'주간 자동 발송 바꿈',weekly_auto_send_toggle:'주간 자동 발송 바꿈',weekly_report_test_send:'주간 브리핑 테스트',weekly_preview_build:'주간 브리핑 미리보기 만듦',weekly_report_send:'주간 브리핑 전체 발송',newsletter_test_send:'옛 뉴스레터 테스트',newsletter_send:'옛 뉴스레터 전체 발송'};
 const TGT={user:'회원',post:'게시글',comment:'댓글',report:'신고',cluster:'이슈',source:'소스',link:'링크',partner:'파트너',social_post:'소셜 글',subscription:'구독',payment:'결제',business_inquiry:'영업 문의',weekly_recipient:'주간 브리핑 받는 사람'};
 const DETL={before:'바꾸기 전',after:'바꾼 뒤',reason:'사유',plan:'플랜',status:'상태',role:'역할',suspended_until:'정지 끝',suspend_reason:'정지 사유',days:'정지 기간',user_id:'회원 번호',email:'이메일',maintenance_mode:'점검 모드',allow_signup:'새 가입 받기',notice_banner:'공지 띠',pro_price:'Pro 가격',pro_plus_price:'Pro+ 가격',rows:'받은 줄 수',purpose:'목적',is_active:'켜짐',enabled:'켜짐',severity:'심각도',topic:'주제',tier:'등급',confidence:'신뢰도',week:'주',week_start:'주 시작',vol:'호',lang:'언어',platform:'올린 곳',hide_content:'글 숨김',plan_filter:'받는 플랜',subject:'제목',sent:'보낸 수',failed:'실패',count:'건수',country:'나라',name:'이름',title:'제목',body_text:'글',hashtags:'해시태그',daily_movers:'오늘 크게 바뀐 나라',weekly_report:'주간 요약',kscore_alert:'급상승 알림',queued:'대기열에 넣음'};
 // 기록 안의 이메일은 가려서 보여 줍니다(원본 데이터 보기에서도)

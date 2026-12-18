@@ -11,7 +11,7 @@ import { useAuth, signOut, getIdToken, waitForAuth } from "@/lib/auth";
 import { API_BASE } from "@/lib/admin-utils";
 
 // public/adm 파일을 바꾸면 이 값도 올린다 (브라우저 캐시 끊기)
-const ASSET_V = "20261218a";
+const ASSET_V = "20261218b";
 
 // 뼈대: 시안의 #app·겹 화면 자리. 엔진이 안을 채운다. 정적 문자열이라 React 가 다시 그려도 엔진 DOM 을 지우지 않는다.
 // SAFE: 개발자가 쓴 고정 HTML. 사용자 입력 없음
