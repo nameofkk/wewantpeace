@@ -1911,12 +1911,69 @@ WWPL10N.add("es", {
   "Checking your account": "Comprobando tu cuenta",
   "One moment. Your plan and places load here.": "Un momento. Tu plan y tus lugares se cargan aquí.",
   "It can't be moved to a new account.": "No se puede pasar a una cuenta nueva.",
-  "Cancelling": "Cancelando"
+  "Cancelling": "Cancelando",
+  "Switch to yearly": "Cambiar a anual",
+  "Switch to monthly": "Cambiar a mensual",
+  "Switch to yearly?": "¿Cambiar a anual?",
+  "Switch to monthly?": "¿Cambiar a mensual?",
+  "Working out today’s price": "Calculando el importe de hoy",
+  "Couldn’t get today’s price. Try again in a minute.": "No pudimos obtener el importe de hoy. Inténtalo de nuevo en un minuto.",
+  "Keep monthly": "Seguir con mensual",
+  "Keep yearly": "Seguir con anual",
+  "Switch at renewal": "Cambiar en la renovación",
+  "Stay on yearly": "Quedarme en anual",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "Confirmando el pago. Tu plan aparecerá como anual cuando se complete.",
+  "You stay on yearly.": "Sigues con el plan anual.",
+  "Switching": "Cambiando",
+  "You go back to Free when the 7 days end.": "Vuelves a Gratis cuando terminen los 7 días.",
+  "your account": "tu cuenta",
+  "Your plan can’t switch right now. Reload the page and check it.": "Ahora no se puede cambiar tu plan. Recarga la página y revísalo.",
+  "30 days of Pro": "30 días de Pro",
+  "It does not renew, so there is nothing to cancel.": "No se renueva, así que no hay nada que cancelar.",
+  "for your team": "para tu equipo",
+  "Set up with us": "Configurado con nosotros",
+  "To change seats or billing, write to": "Para cambiar puestos o la facturación, escribe a"
  },
  "patterns": [
   [
    "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
    "El inicio de sesión con $1 funcionó, pero no se creó ninguna cuenta. Aquí se cerró tu sesión de $1."
+  ],
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "Hoy pagas $1: el precio anual, menos la parte no usada de este mes. Después, $$2 al año a partir del $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "Sigues con el plan anual hasta el $t1. Después, $$2 al mes. Hoy no se cobra nada."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "Cambiar y pagar $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "Anual hasta el $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "Después, $$1 al mes."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "Cambiado a anual. Se renueva el $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "Tu plan pasa a mensual el $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, anual. Mensual desde el $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments envía el recibo a $1. Cancela cuando quieras en tu cuenta."
   ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
@@ -3487,7 +3544,7 @@ WWPL10N.add("es", {
    "En otras partes de $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 Se renueva automáticamente hasta que canceles. Cancela cuando quieras en $t3; conservas Pro hasta el final del periodo pagado."
   ],
   [
@@ -3503,7 +3560,7 @@ WWPL10N.add("es", {
    "$1 el $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "Cancela cuando quieras en $t1."
   ],
   [
@@ -3587,7 +3644,7 @@ WWPL10N.add("es", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "Te enviamos este recibo por correo. $t1"
   ],
   [
