@@ -25,6 +25,9 @@
 //   vscroll         (pages·admin) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
 //   emptyleaf       (admin) 장으로 나눴는데 그 장이 40% 도 안 차서 아래가 텅 빔
 // 첫 진입 덮개(wait)는 wait.html 을 10개 언어 × 단계 5개 + 실패로 열어, 표시등 칸 글자 잘림(cut)·창 묶음 가운데 어긋남(offcenter)·화면 밖·옆 스크롤·단추 크기를 봅니다.
+// 사이트 설정(site, #178): 공지 종이(notice_banner 120자, 영어·한국어·아랍어)가 화면 밖으로 나가는지·휴대폰에서 LED 전광판을 가리는지·닫기 단추 크기,
+// 닫은 뒤 같은 공지가 다시 뜨지 않는지, 가입 닫힘(allow_signup false, Google 로그인 뒤 403 포함)과 그때의 로그인 화면을 봅니다.
+// 덮개(wait)는 점검 중(mt), 점검 중 + 운영팀 공지(mtn), 다시 확인한 뒤(mtc)도 10개 언어로 봅니다. 점검 꼬리표가 화면 밖으로 나가는지도 봅니다.
 // 관리 콘솔(admin)은 admin.html 의 모든 화면을 열고, 탭마다·목록 쪽(첫 장·둘째 장·마지막 장)·패널 장마다, 서랍(drawer)·확인 창(confirm)까지 봅니다.
 //   휴대폰 크기에서는 전체 메뉴(아래에서 올라오는 시트)와 찾기(Ctrl K)도 봅니다. ADMIN=users,logs 로 화면을 골라 볼 수 있습니다.
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
@@ -35,7 +38,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages,admin,wait').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,site,pages,admin,wait').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
@@ -172,6 +175,42 @@ fs.mkdirSync(OUT, { recursive: true });
           }
         }
         await p.evaluate(() => window.__fd.close()); await p.waitForTimeout(500);
+        continue;
+      }
+      // 사이트 설정 (#178): 공지 종이와 가입 닫힘
+      if (v === 'site') {
+        const NOTES = { en: 'Scheduled work on Saturday 21 December, 02:00 to 04:00 UTC. Alerts and the weekly email may arrive up to an hour late.', ko: '12월 21일 토요일 오전 11시부터 오후 1시(한국 시간)까지 서버 작업이 있습니다. 그동안 알림과 주간 메일이 한 시간쯤 늦게 갈 수 있습니다.', ar: 'صيانة مجدولة يوم السبت 21 ديسمبر من 02:00 إلى 04:00 بالتوقيت العالمي. قد تتأخر التنبيهات والرسالة الأسبوعية حتى ساعة.' };
+        const fin = () => p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
+        for (const lg in NOTES) {
+          await p.evaluate(t => { try { localStorage.removeItem('wwp-ntc') } catch (e) {} location.hash = 'window'; window.__site({ notice_banner: t }) }, NOTES[lg]); await p.waitForTimeout(1300); await fin();
+          const own = await p.evaluate(() => {
+            const out = [], el = document.querySelector('#ntc'); if (el.hidden) return [{ kind: 'hidden', el: '#ntc', text: 'the notice did not show' }];
+            const r = el.querySelector('.ntp').getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+            if (r.left < 4 || r.right > vw - 4 || r.bottom > vh) out.push({ kind: 'offscreen', el: '#ntc', text: [r.left, r.top, r.right, r.bottom].map(Math.round).join(',') + ' of ' + vw });
+            const k = document.querySelector('#tkx').getBoundingClientRect();
+            if (k.height && k.bottom > r.top + 1 && k.top < r.bottom - 1 && k.right > r.left && k.left < r.right) out.push({ kind: 'covers', el: '#ntc', text: 'the slip covers the LED ticker' });
+            const z = document.querySelector('#ntz').getBoundingClientRect(); if (z.width < 44 || z.height < 44) out.push({ kind: 'target', el: '#ntz', text: Math.round(z.width) + 'x' + Math.round(z.height) });
+            return out });
+          const r = (await p.evaluate(() => window.__fit('#ntc'))).filter(x => x.kind !== 'ellipsis');
+          rep[sz + ' site notice ' + lg] = r.concat(own);
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-site-notice-${lg}.png`) });
+        }
+        await p.evaluate(() => document.querySelector('#ntz').click()); await p.waitForTimeout(500);
+        const back = await p.evaluate(() => { window.__site({}); return !document.querySelector('#ntc').hidden });
+        rep[sz + ' site notice dismissed'] = back ? [{ kind: 'dismiss', el: '#ntz', text: 'the same notice came back after closing it' }] : [];
+        await p.evaluate(() => { try { localStorage.removeItem('wwp-ntc') } catch (e) {} window.__site({ notice_banner: '' }) });
+        for (const via of ['', 'Google']) {
+          await p.evaluate(via => { location.hash = 'window'; window.__site({ allow_signup: false, _via: via }) }, via); await p.waitForTimeout(1200);
+          await p.evaluate(() => { location.hash = 'signup' }); await p.waitForTimeout(3000); await fin();
+          const nm = 'site-closed' + (via ? '-' + via.toLowerCase() : '');
+          const own = await p.evaluate(() => document.querySelector('#wAuth .shut') ? [] : [{ kind: 'missing', el: '#wAuth', text: 'the paused sign-up screen did not show' }]);
+          rep[sz + ' ' + nm] = (await p.evaluate(sel => window.__fit(sel), ROOT.signup)).filter(x => x.kind !== 'ellipsis').concat(own);
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${nm}.png`) });
+        }
+        await p.evaluate(() => { location.hash = 'login' }); await p.waitForTimeout(3000); await fin();
+        rep[sz + ' site-closed-login'] = (await p.evaluate(sel => window.__fit(sel), ROOT.signup)).filter(x => x.kind !== 'ellipsis');
+        await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-site-closed-login.png`) });
+        await p.evaluate(() => { window.__site({ allow_signup: true, _via: '' }); location.hash = 'window' }); await p.waitForTimeout(1500);
         continue;
       }
       // 주간 리포트 (2026-12-16 신혁님 "1 ㄱㄱ": 업링크 프린터 = 주간 리포트 출력). Pro 는 Business 안내 종이 한 장, Business 는 리포트를 장마다
@@ -448,8 +487,10 @@ fs.mkdirSync(OUT, { recursive: true });
     if (views.includes('wait')) {
       await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
       const WL = (process.env.WAITLANG || 'en,ko,zh,ja,es,pt,fr,ru,ar,id').split(',');
-      for (const lg of WL) for (const st of ['start', 'data', 'build', 'scene', 'done', 'err']) {
-        const q = st === 'err' ? 'stage=build&err=1' : 'stage=' + st;
+      const MTN = { ko: '새 데이터베이스 서버로 옮기는 중입니다. 오후 1시(한국 시간)쯤 다시 열 예정입니다. 기다려 주셔서 고맙습니다.', ar: 'ننقل الخدمة إلى خادم جديد. نتوقع عودتها قبل الساعة 04:00 بالتوقيت العالمي. شكرا لانتظاركم.', en: 'We are moving WeWantPeace to a new database server. It should be back by 04:00 UTC. Thank you for waiting.' };
+      for (const lg of WL) for (const st of ['start', 'data', 'build', 'scene', 'done', 'err', 'mt', 'mtn', 'mtc']) {
+        const nt = encodeURIComponent(MTN[lg] || MTN.en);
+        const q = st === 'err' ? 'stage=build&err=1' : st === 'mt' ? 'mt=1' : st === 'mtn' ? 'mt=1&note=' + nt : st === 'mtc' ? 'mt=1&chk=1&note=' + nt : 'stage=' + st;
         await p.goto('file://' + site + `/wait.html?ui=0&lang=${lg}&${q}`); await p.waitForTimeout(st === 'start' ? 900 : 250);
         const key = `${sz} wait:${lg}/${st}`;
         const res = await p.evaluate(() => window.__fit('.v2-wait'));
@@ -460,17 +501,19 @@ fs.mkdirSync(OUT, { recursive: true });
           if (Math.abs((g.left + g.right) / 2 - vw / 2) > 1) out.push({ kind: 'offcenter', el: '.v2-wait', text: 'centre ' + Math.round((g.left + g.right) / 2) + ' of ' + vw });
           if (g.left < 0 || g.right > vw || g.top < 0 || g.bottom > vh) out.push({ kind: 'offscreen', el: '.v2-wait', text: [g.left, g.top, g.right, g.bottom].map(Math.round).join(',') });
           for (const l of document.querySelectorAll('.v2w-l')) {
+            if (!l.getClientRects().length) continue; // 점검 중엔 '점검 중' 등 하나만, 평소엔 그 등만 숨어 있습니다
             const b = [...l.querySelectorAll('b')].find(x => getComputedStyle(x).display !== 'none'); if (!b) { out.push({ kind: 'cut', el: l.className, text: 'no label' }); continue }
             const lr = l.getBoundingClientRect(), br = b.getBoundingClientRect();
             if (br.left < lr.left + 3 || br.right > lr.right - 3 || br.top < lr.top || br.bottom > lr.bottom) out.push({ kind: 'cut', el: l.className, text: b.textContent });
           }
           const bt = [...document.querySelectorAll('.v2-wait button')].find(x => x.offsetParent);
           if (bt) { const r = bt.getBoundingClientRect(); if (r.height < 44 || r.width < 44) out.push({ kind: 'target', el: 'button', text: Math.round(r.width) + 'x' + Math.round(r.height) }) }
+          const tg = document.querySelector('.v2w-tag'); if (tg && tg.getClientRects().length) { const r = tg.getBoundingClientRect(); if (r.left < 0 || r.right > vw || r.top < 0 || r.bottom > vh) out.push({ kind: 'offscreen', el: '.v2w-tag', text: [r.left, r.top, r.right, r.bottom].map(Math.round).join(',') }) }
           if (document.documentElement.scrollWidth > vw) out.push({ kind: 'hscroll', el: 'page', text: document.documentElement.scrollWidth + '' });
           return out;
         });
         rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(own);
-        if (rep[key].length || ((lg === 'ko' || lg === 'ar' || lg === 'es') && (st === 'build' || st === 'err'))) await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })), await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-wait-${lg}-${st}.png`) });
+        if (rep[key].length || ((lg === 'ko' || lg === 'ar' || lg === 'es') && (st === 'build' || st === 'err' || st === 'mtn'))) await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} })), await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-wait-${lg}-${st}.png`) });
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;
