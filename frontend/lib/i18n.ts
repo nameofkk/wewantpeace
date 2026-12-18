@@ -540,7 +540,7 @@ export const translations = {
     login_terms_optional: "[선택]",
     login_terms_label: "이용약관 동의",
     login_privacy_label: "개인정보처리방침 동의",
-    login_marketing_label: "마케팅 정보 수신 동의 (선택)",
+    login_marketing_label: "광고성 정보 이메일 수신 동의: 주간 브리핑, 제품 소식, 혜택 (선택)",
     login_google_complete: "가입 완료",
     login_back_to_login: "로그인으로 돌아가기",
     login_back_link_text: "다른 계정으로 시도하려면",
@@ -1631,7 +1631,6 @@ export const translations = {
     ob_hero_stat_countries: "실시간 감시",
     ob_hero_stat_sources: "수집 소스",
     ob_hero_stat_hours: "24시간 감시",
-    ob_hero_footer_rank: "Play Store 뉴스 앱 1위",
     ob_hero_footer_free: "무료",
     ob_hero_footer_nologin: "가입 없이 이용",
 
@@ -1681,7 +1680,7 @@ export const translations = {
     weekly_pdf_section_country_risk: "국가별 위기 수준",
 
     // 마케팅 수신 동의
-    marketing_consent_label: "마케팅 정보 수신 동의 (선택)",
+    marketing_consent_label: "광고성 정보 이메일 수신 동의: 주간 브리핑, 제품 소식, 혜택 (선택)",
     marketing_consent_desc: "뉴스레터 등 마케팅 정보를 이메일로 받아보세요. 언제든 설정에서 해제할 수 있습니다.",
     settings_marketing_toggle: "마케팅 수신 동의",
     settings_marketing_desc: "뉴스레터 등 마케팅 정보를 이메일로 수신합니다. 언제든 해제할 수 있습니다.",
@@ -2255,7 +2254,7 @@ export const translations = {
     login_terms_optional: "[Optional]",
     login_terms_label: "Terms of Service",
     login_privacy_label: "Privacy Policy",
-    login_marketing_label: "Marketing communications (optional)",
+    login_marketing_label: "Marketing emails: weekly brief, product news and offers (optional)",
     login_google_complete: "Complete Sign Up",
     login_back_to_login: "Back to Login",
     login_back_link_text: "Want to use a different account?",
@@ -2388,7 +2387,7 @@ export const translations = {
     account_deletion_title: "Request Account & Data Deletion",
     account_deletion_intro: "How to request deletion of your WeWantPeace (developer: 도핑연구소 / Dopinglab) account and associated data. You can request deletion by email even without the app installed.",
     account_deletion_app_title: "Option 1. Delete in the app or on the web",
-    account_deletion_app_steps: "1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Go to Settings → Account → 'Delete Account'.\n3) Confirm — your account is deleted immediately.",
+    account_deletion_app_steps: "1) Sign in to the WeWantPeace app or www.wewantpeace.live.\n2) Go to Settings → Account → 'Delete Account'.\n3) Confirm, and your account is deleted immediately.",
     account_deletion_email_title: "Option 2. Request deletion by email",
     account_deletion_email_steps: "Send an email titled 'Account deletion request' from the email address you signed up with to the address below. We verify your identity and complete the deletion within 14 days, then reply to confirm.",
     account_deletion_email_button: "Send deletion request email",
@@ -3346,7 +3345,6 @@ export const translations = {
     ob_hero_stat_countries: "Real-time",
     ob_hero_stat_sources: "Sources",
     ob_hero_stat_hours: "24h monitoring",
-    ob_hero_footer_rank: "Play Store News #1",
     ob_hero_footer_free: "Free",
     ob_hero_footer_nologin: "No sign-up needed",
 
@@ -3396,7 +3394,7 @@ export const translations = {
     weekly_pdf_section_country_risk: "Country Risk Levels",
 
     // Marketing consent
-    marketing_consent_label: "Marketing opt-in (optional)",
+    marketing_consent_label: "Marketing emails: weekly brief, product news and offers (optional)",
     marketing_consent_desc: "Receive newsletters and marketing emails. You can opt out anytime in settings.",
     settings_marketing_toggle: "Marketing opt-in",
     settings_marketing_desc: "Receive newsletters and marketing emails. You can opt out anytime.",

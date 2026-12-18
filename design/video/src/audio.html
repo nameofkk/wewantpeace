@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>audio</title>
+<script src="sound/sound.js"></script>
+<script>
+// Offline soundtrack for the before/after film. Everything is the site's own engine (CC0 takes and synthesized sound)
+// plus a few synthesized cues for the parts the site has no sound for (the title, the old pages, the wipe, the end card).
+window.renderSound = async function (P) {
+  const SR = 48000, TOTAL = P.total, ctx = new OfflineAudioContext(2, Math.ceil(SR * TOTAL), SR);
+  const E = WWPSound.createEngine(ctx, { base: 'sound/', seed: 20261217, machFirst: P.machFirst });
+  await E.ready;
+  const db = x => Math.pow(10, x / 20);
+  // a soft hall for the synthesized cues: decaying noise, a little darker each channel
+  const ir = ctx.createBuffer(2, SR * 3.2, SR);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let s = 1234 + c * 77; for (let i = 0; i < d.length; i++) { s = s * 16807 % 2147483647; const u = i / d.length; d[i] = (s / 2147483647 * 2 - 1) * Math.pow(1 - u, 3.2) * (i < 240 ? i / 240 : 1); } }
+  const verb = ctx.createConvolver(); verb.buffer = ir; const vg = ctx.createGain(); vg.gain.value = .55; verb.connect(vg); vg.connect(E.out);
+  const dry = ctx.createGain(); dry.gain.value = 1; dry.connect(E.out);
+  let seed = 99; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const nb = ctx.createBuffer(1, SR * 2, SR); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1; }
+  function ping(t, f, lv, dec) {        // a soft bell: sine with a gentle FM shimmer, mostly into the hall
+    const o = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+    o.frequency.value = f; m.frequency.value = f * 2.001; mg.gain.setValueAtTime(f * .6, t); mg.gain.exponentialRampToValueAtTime(f * .01, t + dec * .5);
+    m.connect(mg); mg.connect(o.frequency);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(db(lv), t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dec);
+    o.connect(g); g.connect(verb); g.connect(dry); o.start(t); m.start(t); o.stop(t + dec + .1); m.stop(t + dec + .1);
+  }
+  function noiseSweep(t0, t1, f0, f1, lv, q, peakAt, to) {   // filtered air, its band moving from f0 to f1
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = nb; s.loop = true; f.type = 'bandpass'; f.Q.value = q || .8;
+    f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t1);
+    const pk = peakAt == null ? (t0 + t1) / 2 : peakAt;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(db(lv), pk); g.gain.exponentialRampToValueAtTime(.0001, t1);
+    s.connect(f); f.connect(g); g.connect(to || dry); g.connect(verb); s.start(t0, rnd()); s.stop(t1 + .05);
+  }
+  function tick(t, lv) {                // the old site's page change: a dry, small click
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = nb; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 1.4;
+    g.gain.setValueAtTime(db(lv), t); g.gain.exponentialRampToValueAtTime(.0001, t + .025);
+    s.connect(f); f.connect(g); g.connect(dry); s.start(t, rnd()); s.stop(t + .05);
+  }
+  function drone(t0, t1, fin, fout, lv) { lv = lv == null ? -27 : lv;   // the "before" bed: a low, slightly uneasy hum
+    const g = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(db(lv), t0 + fin);
+    g.gain.setValueAtTime(db(lv), t1 - fout); g.gain.exponentialRampToValueAtTime(.0001, t1);
+    lp.connect(g); g.connect(dry); g.connect(verb);
+    [[55, 1], [110.4, .55], [164.6, .22], [220.9, .12]].forEach(([f, a]) => {
+      const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; og.gain.value = a;
+      o.connect(og); og.connect(lp); o.start(t0); o.stop(t1 + .1);
+    });
+  }
+  const C = P.cues;
+  function thump(t, lv) {             // a low, soft weight under a cut
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(72, t); o.frequency.exponentialRampToValueAtTime(38, t + .5);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(db(lv), t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+    o.connect(g); g.connect(dry); g.connect(verb); o.start(t); o.stop(t + 1);
+  }
+  (C.swells || []).forEach(w => noiseSweep(w[0], w[1], w[2], w[3], w[4], .6, w[5]));
+  (C.pings || []).forEach(q => ping(q[0], q[1], q[2], q[3]));
+  (C.drones || []).forEach(d => drone(d[0], d[1], d[2] || .8, d[3] || 1.2, d[4]));
+  (C.ticks || []).forEach(t => tick(t, -20));
+  (C.whooshes || []).forEach(w => noiseSweep(w[0], w[1], w[2], w[3], w[4], w[5] || .9, w[6]));
+  (C.thumps || []).forEach(q => thump(q[0], q[1]));
+  E.amb.gain.setValueAtTime(.0001, 0);
+  E.startBed(C.bed, TOTAL - C.bed);
+  E.startTones(C.tones, TOTAL - C.tones);
+  { const n = 48, c = new Float32Array(n); for (let i = 0; i < n; i++) { const u = i / (n - 1); c[i] = Math.pow(10, -36 * (1 - u) * (1 - u) / 20); } c[0] = .016; c[n - 1] = 1;
+    E.amb.gain.setValueAtTime(.0001, C.ambIn[0] - .01); E.amb.gain.setValueCurveAtTime(c, C.ambIn[0], C.ambIn[1] - C.ambIn[0]); }
+  E.startMach(C.mach, TOTAL - C.mach);
+  const MAP = { toggle_on: 'pushbtn', toggle_off: 'pushbtn', detent: 'key', thunk: 'setdown', fader_slide: null, fader: null };
+  for (const ev of P.events) {
+    if (ev.room) { E.setRoom(ev.room, ev.t); continue; }
+    let n = ev.n; if (n in MAP) n = MAP[n]; if (!n) continue;
+    E.play(n, ev.t, ev.o || {});
+  }
+  // everything out
+  E.amb.gain.setValueAtTime(1, C.fade[0]); E.amb.gain.exponentialRampToValueAtTime(.0005, C.fade[1]);
+  E.out.gain.setValueAtTime(1, C.fade[1] - .7); E.out.gain.linearRampToValueAtTime(0, C.fade[1]);
+  const buf = await ctx.startRendering();
+  // 16-bit WAV
+  const L = buf.getChannelData(0), R = buf.getChannelData(1), N = L.length, ab = new ArrayBuffer(44 + N * 4), v = new DataView(ab);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0, 'RIFF'); v.setUint32(4, 36 + N * 4, true); ws(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, N * 4, true);
+  let pk = 0;
+  for (let i = 0, o = 44; i < N; i++, o += 4) { const a = Math.max(-1, Math.min(1, L[i])), b = Math.max(-1, Math.min(1, R[i])); pk = Math.max(pk, Math.abs(a), Math.abs(b)); v.setInt16(o, a * 32767, true); v.setInt16(o + 2, b * 32767, true); }
+  window.__wav = new Uint8Array(ab); window.__peak = pk;
+  return { bytes: ab.byteLength, peak: pk };
+};
+window.wavChunk = function (i, n) { const a = window.__wav.subarray(i, i + n); let s = ''; for (let k = 0; k < a.length; k += 32768) s += String.fromCharCode.apply(null, a.subarray(k, k + 32768)); return btoa(s); };
+</script>

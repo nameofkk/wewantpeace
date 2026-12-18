@@ -16,6 +16,11 @@ function isShareablePage(pathname: string): boolean {
   return SHAREABLE_PATHS.some((p) => pathname.startsWith(p));
 }
 
+/** 개편 화면 미리보기(/v2): 자체 소개·안내(투어)가 있어서 옛 온보딩으로 보내지 않는다. */
+function isV2Page(pathname: string): boolean {
+  return pathname === "/v2" || pathname.startsWith("/v2/");
+}
+
 /**
  * 온보딩 완료 여부를 localStorage로 체크하여
  * 미완료 시 /onboarding으로 리다이렉트.
@@ -32,7 +37,7 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
   // SSR 온보딩: 콘텐츠가 이미 HTML에 있으므로 React 스플래시 즉시 비활성화 (auth 대기 불필요)
   useEffect(() => {
     const p = window.location.pathname;
-    if (p === "/" || p === "/onboarding") {
+    if (p === "/" || p === "/onboarding" || isV2Page(p)) {
       setSplashVisible(false);
     }
   }, []);
@@ -67,7 +72,7 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    if (!done && !isOnboardingPage && !isAdminPage) {
+    if (!done && !isOnboardingPage && !isAdminPage && !isV2Page(pathname)) {
       router.replace("/onboarding");
     }
     setChecked(true);
