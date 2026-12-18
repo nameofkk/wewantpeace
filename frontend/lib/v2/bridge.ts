@@ -170,6 +170,9 @@ async function platform(): Promise<string> {
   return isTossMiniApp() ? "toss" : detectPlatform();
 }
 
+/** 토스 미니앱 안인지 (빌드 변수 또는 *.tossmini.com 주소) */
+const inToss = async () => (await import("@/lib/platform")).isTossMiniApp();
+
 // Pro+ 는 판매 중단(2026-12-14). 남은 Pro+ 는 Pro 와 같은 권한이라 시안에는 "pro" 로 보여 준다. 업무용도 시안 호환으로 "pro"
 const PLAN_IN: Record<string, V2Plan> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "pro" };
 const TIER_IN: Record<string, "free" | "pro" | "business"> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "business" };
@@ -242,7 +245,8 @@ async function session(): Promise<V2Result<V2Session>> {
   }
   const fu = (await auth()).getFirebaseAuth()?.currentUser;
   const pid = fu?.providerData[0]?.providerId || "";
-  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu ? "other" : null;
+  // 토스 로그인은 서버가 만든 커스텀 토큰이라 providerData 가 비고 uid 가 toss: 로 시작한다 (backend routers/auth.py toss-login)
+  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu?.uid?.startsWith("toss:") ? "toss" : fu ? "other" : null;
   const user = { email: me.data.email, nickname: me.data.nickname, provider };
   if (!me.data.nickname || !me.data.agreed_terms_at) return ok({ ...empty, user, needsProfile: true });
 
@@ -307,11 +311,16 @@ function firebaseCode(e: unknown): V2Code {
   return "server";
 }
 
-/** 구글·애플로 계속하기. 결과의 needsProfile 이 참이면 등록 단계(닉네임·생년·약관)로 */
-async function signIn(provider: "google" | "apple"): Promise<V2Result<V2Session>> {
+/**
+ * 구글·애플(토스 미니앱에서는 토스)로 계속하기. 결과의 needsProfile 이 참이면 등록 단계(닉네임·생년·약관)로.
+ * 토스: 앱인토스 정책상 미니앱 안 로그인은 토스 로그인만 된다 (lib/v2/toss.ts 가 캐빈 로그인 창에 토스 버튼만 남긴다).
+ */
+async function signIn(provider: "google" | "apple" | "toss"): Promise<V2Result<V2Session>> {
   try {
     const a = await auth();
-    if (provider === "google") {
+    if (provider === "toss") {
+      await a.signInWithToss();
+    } else if (provider === "google") {
       const { isGoogleOAuthBlocked } = await import("@/lib/browser-detect");
       if (isGoogleOAuthBlocked()) return fail("browser");
       await a.signInWithGoogle();
@@ -591,6 +600,9 @@ let lastTrigger = "plans";
 let lastPlan = "pro";
 
 async function checkout(plan: "pro" | "plus", cycle: V2Cycle, trigger = "plans"): Promise<V2Result<{ redirect: boolean; trial?: boolean }>> {
+  // 토스 미니앱: 디지털 상품은 토스 인앱 결제만 허용(앱인토스 서비스 오픈 정책 2-3). 아직 연동 전이라 결제를 열지 않는다.
+  // 요금제로 가는 길은 lib/v2/toss.ts 가 화면에서 숨긴다. 여기는 남은 길로 들어와도 바깥 결제창이 뜨지 않게 막는 안전장치
+  if (await inToss()) return fail("cancelled");
   lastTrigger = trigger;
   lastPlan = "pro";
   // Pro+ 는 판매 중단(2026-12-14). 시안의 두 번째 요금제 버튼은 업무용 안내로 보낸다
@@ -649,6 +661,7 @@ async function openDodo(body: { plan: string; billing_interval: string; trigger:
  * 이미 자동 갱신 Pro·업무용이면 서버가 409(taken). 패스 중에 다시 사면 남은 날짜 뒤에 30일이 붙는다.
  */
 async function buyPass(trigger = "plans"): Promise<V2Result<{ redirect: boolean }>> {
+  if (await inToss()) return fail("cancelled"); // checkout 과 같은 이유
   lastTrigger = trigger;
   lastPlan = "travel_pass";
   const s = await session();
