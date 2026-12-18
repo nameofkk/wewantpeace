@@ -60,7 +60,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   // 12/17 검색 점검: 한국어 제목 "긴장도"는 숨긴 0~100 점수(12/13 결정) 시절 말이라 바꿨다
   const title = isKo ? `${nameKo}: 실시간 분쟁 트래커와 주간 브리프` : titleEn;
   const desc = isKo
-    ? `${nameKo}에서 지금 달라진 일과 그 일을 보도한 매체. 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다. 무료 주간 메일 브리프.`
+    ? `${nameKo}에서 지금 일어나는 일을 매체 세 곳이 확인한 것만 모아 보여 줍니다. 보도한 매체도 모두 적습니다. 무료 주간 메일 브리프.`
     : descEn;
   const canonicalUrl = `https://www.wewantpeace.live/issues/country/${code.toLowerCase()}`;
   const ogImage = `${canonicalUrl}/og`;

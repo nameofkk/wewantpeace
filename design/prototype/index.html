@@ -355,6 +355,8 @@ body:not(.home) #home,body:not(.home) #wf,body:not(.home) #lf{display:none}
 .st{position:fixed;top:50%;z-index:3;width:min(390px,29vw);opacity:var(--o,0);transform:translateY(calc(-50% + var(--y,0px)));pointer-events:none}
 .st.act{pointer-events:auto}
 .st.l{left:max(40px,7vw)}.st.r{right:max(40px,7vw)}
+/* first screen title (12-18 "A world conflict briefing for people who want peace"): on wide screens a slightly wider column and smaller type, so the title takes three lines instead of five or six thin ones */
+@media(min-width:1200px){.st.l[data-k="0"]{width:min(470px,30vw)}.st.l[data-k="0"] h1{font-size:clamp(34px,3vw,50px)}html:lang(ja) .st.l[data-k="0"] h1{font-size:clamp(30px,2.5vw,42px)}}
 .st.c{left:50%;width:min(780px,88vw);transform:translate(-50%,calc(-50% + var(--y,0px)));text-align:center}
 .st.c::before{content:"";position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(4,7,12,.9),transparent)}
 .st h1{font:400 clamp(36px,3.5vw,56px)/1.03 var(--head);letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
@@ -2438,6 +2440,8 @@ body.fdon #ckb{visibility:hidden}
 .fdft{padding-top:6px;margin-top:4px;border-top:1px solid rgba(31,33,38,.2);font-weight:500}
 .fdrh span,.fdft span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fdtx{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow:hidden;font:14.5px/1.55 var(--ui)}
+/* 한국어 약관은 다른 언어 화면에서 열어도 어절 단위로 줄을 바꿈("7 / 일"처럼 숫자와 단위가 갈라지지 않게) */
+.fdtx:lang(ko){word-break:keep-all}
 .fdtx a{color:#1b3f88;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .fdu{padding-bottom:8px}
 .fdu.fdli{padding-bottom:3px}
@@ -3352,6 +3356,9 @@ body.cabin.v-window #wLab{display:block}
 #card .wdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:12px 0 4px;font-size:13px}
 #card .wdl dt{color:var(--faint)}
 #card .wdl dd{margin:0;color:var(--ink)}
+#card .wdl .wsrc{display:block;margin-top:2px;font-size:12px;color:var(--faint)}
+#card .wdl .wsrc a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#card .wdl .wsrc a:hover{color:var(--ink)}
 #card .wfoot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
 #card .lbl.wc{border-color:rgba(255,107,87,.55);color:var(--ink)}
 #card .lbl.wc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--worse)}
@@ -3689,14 +3696,14 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <section class="st l" data-k="0">
   <div class="rp"><span class="dot live" aria-hidden="true"></span><span id="rpT">Live now</span></div>
   <div class="rpb" aria-hidden="true"><i id="rpB"></i></div>
-  <h1>What changed in the world today, and who reported it</h1>
-  <p id="heroP"></p>
+  <h1>A world conflict briefing for people who want peace</h1>
+  <p id="heroP">Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.</p>
   <p class="since" id="since"></p>
   <div class="row"><a class="btn solid" href="#window">Enter the cabin</a><span class="hint">or scroll to see how it works</span></div>
  </section>
  <section class="st r" data-k="1" id="how">
   <h2>A pin appears when three outlets agree</h2>
-  <p>Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.</p>
+  <p>Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.</p>
   <ol class="vsteps" id="vsteps"><li>1 outlet</li><li>2 outlets</li><li>Verified at 3</li></ol>
   <div class="legend"><span><i style="background:var(--worse)"></i>Getting worse</span><span><i style="background:var(--ease)"></i>Easing</span><span><i style="background:var(--ink)"></i>No clear trend</span><span><i style="border:1.5px dashed var(--dim)"></i>Waiting for a third</span></div>
  </section>
@@ -3707,8 +3714,8 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <a class="tlink" href="#method">How we count</a>
  </section>
  <section class="st r" data-k="3">
-  <h2>Up to five changes, then you're done</h2>
-  <p>No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.</p>
+  <h2>Each brief has up to five changes</h2>
+  <p>Read today's brief on the board or in today's paper. A new brief comes out every day.</p>
   <ol class="tour" id="tour"></ol>
   <div class="caught"><i aria-hidden="true">✓</i><span><b>You're caught up</b><br>Next brief at <span class="num brf">--:--</span> your time, in <span class="num" id="cdH">--</span></span></div>
  </section>
@@ -3778,13 +3785,13 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
  <div class="plhead"><div><h2 id="plH">Plans</h2><p>Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.</p></div>
   <div class="bill" role="group" aria-label="Billing period"><span class="kn" aria-hidden="true"></span><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly <span class="sv">Save 25%</span></button><button aria-pressed="false" data-b="l">Lifetime</button></div></div>
  <table class="ptab">
-  <caption class="pboth"><b>Both plans include</b><span><i class="ok" aria-hidden="true"></i>Today's brief, 3 to 5 verified changes</span><span><i class="ok" aria-hidden="true"></i>Every source count, label and correction</span><span><i class="ok" aria-hidden="true"></i>The 3D globe, today</span><span><i class="ok" aria-hidden="true"></i>Weekly email</span></caption>
+  <caption class="pboth"><b>Both plans include</b><span><i class="ok" aria-hidden="true"></i>Today's brief, up to 5 verified changes</span><span><i class="ok" aria-hidden="true"></i>Every source count, label and correction</span><span><i class="ok" aria-hidden="true"></i>The 3D globe, today</span><span><i class="ok" aria-hidden="true"></i>Weekly email</span></caption>
   <thead><tr><th scope="col">Compare plans</th>
    <th scope="col"><div class="pnm">Free</div><div class="pr2"><span class="roll"><span>$0</span></span></div><span class="per">For everyone, no card needed</span><a class="btn" id="freeCta" href="#signup"><span class="lbl-l">Create a free account</span><span class="lbl-s">Sign up free</span></a></th>
    <th scope="col" class="pro"><div class="pnm">Pro <span class="tag" id="proTag">7 days free</span></div><div class="pr2"><span class="roll" data-pk="6.99|62.99|149.99"><span>$6.99</span></span><span class="pu">a month</span></div><span class="per" data-per="5.25"></span><a class="btn solid" id="proCta" href="#signup"><span class="lbl-l">Try Pro for 7 days</span><span class="lbl-s">Try 7 days</span></a></th></tr></thead>
   <tbody>
    <tr class="grp g1"><th colspan="3" scope="colgroup">Free for everyone</th></tr>
-   <tr class="g1"><th scope="row">Today's brief, 3 to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
+   <tr class="g1"><th scope="row">Today's brief, up to 5 verified changes</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="g1"><th scope="row">Every source count, label and correction</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="g1"><th scope="row">The 3D globe, today</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
    <tr class="g1"><th scope="row">Weekly email</th><td><i class="ok" role="img" aria-label="Included"></i></td><td class="pro"><i class="ok" role="img" aria-label="Included"></i></td></tr>
@@ -3855,7 +3862,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
   <div><b>Severity</b><p>What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.</p><div class="sevk" id="sevKey"></div></div>
   <div><b>Ranking</b><p>Places are ranked by how many independent outlets confirmed their changes in the last 7 days. The line beside each shows those 7 days against that country's own 30-day range.</p></div>
   <div><b>Red and green</b><p>Red means reporting rose above the country's own recent range; green means it fell. It describes coverage, not who is right.</p></div>
-  <div><b>Corrections</b><p>When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.</p></div>
+  <div><b>Corrections</b><p>Every fix to a place, a count or a label is listed with its time.</p></div>
   <div><b>Locations</b><p>Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.</p></div>
   <div><b>What the globe draws</b><p>Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.</p></div>
   <div><b>Sounds</b><p>The switches, paper and station machinery are real recordings from <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a>, all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to <a href="https://freesound.org/people/tim.kahn/sounds/91512/" target="_blank" rel="noopener">“switch_01.aif”</a> by tim.kahn, <a href="https://freesound.org/people/copyc4t/sounds/275958/" target="_blank" rel="noopener">“4-position-rotating-switch.flac”</a> by copyc4t and <a href="https://freesound.org/people/byronabadia/sounds/724283/" target="_blank" rel="noopener">“FADERS MIX”</a> by byronabadia, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, and <a href="https://freesound.org/people/qubodup/sounds/194882/" target="_blank" rel="noopener">“Mechanism Stuck.flac”</a> by qubodup, © 2013 Iwan Gabovitch, under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div>
@@ -4093,7 +4100,8 @@ const dFit=L=>{const el=$('#dateL'),lb=$('#hudW'),h=$('#hudT');if(!el||!lb||!h)r
 dFit([['Today',dRd(CAP)]]);new ResizeObserver(()=>dFit()).observe($('#hudT'));addEventListener('resize',()=>dFit());
 $('#hVer').textContent=BRIEF.length;$('#updT').textContent=D_HM;$('#bChecked').textContent=$('#rkN').textContent=D.checked;
 /* \u00A0 keeps each number with its noun and "out of N" in one piece on every screen */
-$('#heroP').textContent=`${+(D.health||{}).feeds>0?`We read about ${+D.health.feeds}\u00A0news feeds around the clock.`:'We read news feeds from outlets around the world, around the clock.'} Today ${BRIEF.length}\u00A0verified changes made the brief, out\u00A0of\u00A0${D.checked}\u00A0stories we checked, and each one names the outlets that reported it.`;
+/* the line under the title is fixed copy (12-18, chosen by Shinhyuk). The live numbers sit in the small line below it */
+$('#since').textContent=`Stories checked today: ${D.checked}. In the brief: ${BRIEF.length}.`;
 const HK={cabin:false};
 /* account state: who is signed in and on which plan */
 const AU={mode:'signup',step:0,email:'',sel:[],user:null,plan:null,cycle:'m',timer:0,run:0};
@@ -4165,7 +4173,7 @@ $('#fSel').addEventListener('change',e=>{const b=$('.flt .chip[data-f="'+e.targe
 const drawFollow=()=>{if(window.WWP_API&&!AU.user)try{localStorage.setItem(FOLK,JSON.stringify(fol))}catch(e){}const lim=LIM();$('#fCount').textContent=`${nAct()} of ${lim} on ${PLN()}`;
  $('#follow').innerHTML=(fol.length?fol.map(c=>{const p=PLC[c],cc=pCC(c),s=S.find(x=>x.cc===cc&&x.ver),r=D.rank.find(x=>x.cc===cc),tt=tripTx(c),off=ended(c);
   return`<div class="row3${c===fNew?' new':''}${off?' end':''}" data-cc="${c}"><span class="fn">${esc(pNm(c))}${p?`<span class="rad num">${p.r} km</span>`:RK[c]?` <span class="num" style="color:var(--faint)">#${RK[c]}</span>`:''}</span><span class="num ft" style="font-size:12px;color:var(--faint)">${s&&!off?agoTxt(s.t)+' ago':''}</span>${off?'<span class="spk"></span>':spk(r&&r.spark)}<button class="uf" data-unf="${c}" aria-label="Unfollow ${esc(pNm(c))}" title="Unfollow"></button><small>${tt?esc(tt)+(AU.plan&&!off&&HAS('pricing.shareTrip')?`<button type="button" class="tlink" data-trip="${c}">Share trip card</button>`:''):p?esc(`${NM[cc]||p.cn}: `)+(s?esc(s.h):'no verified change today'):s?esc(s.h):'No verified change today'}</small></div>`}).join(''):`<div class="empty">You're not following any place. ${PLN()} follows up to ${lim}: a country, or a city with the area around it.</div>`)
- +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick>+ Add a place</button>${HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')?`<button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>`:''}${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
+ +`<div class="chips" style="margin-top:8px"><button class="chip" data-pick><span aria-hidden="true">+</span> Add a place</button>${HAS('pricing.uploadCalendar')&&HAS('pricing.addFeed')?`<button class="chip" data-ics>Import trips from a calendar${AU.plan?'':' <span class="lockic"></span>'}</button>`:''}${['SA','RU','JP','MV'].filter(c=>!fol.includes(c)).slice(0,2).map(c=>`<button class="chip" data-add="${c}">+ ${esc(NM[c])}</button>`).join('')}</div>`;fNew=null;drawLock()};
 drawFollow();
 $('#follow').addEventListener('click',e=>{if(e.target.closest('[data-pick]')){pickOpen();return}if(e.target.closest('[data-ics]')){if(!AU.plan){lockT('Importing trips from a calendar is part of Pro.');shake(e.target.closest('[data-ics]'));return}icsOpen();return}const tr=e.target.closest('[data-trip]');if(tr){tripOpen(tr.dataset.trip);return}const b=e.target.closest('[data-add]');if(b){follow(b.dataset.add,b);return}const u=e.target.closest('[data-unf]');if(u)unfollow(u.dataset.unf)});
 /* ranking, fixes, collection */
@@ -4394,8 +4402,8 @@ const npScan=(el,y0)=>{const out=[],heads=[],rg=document.createRange();
 const npCut=(I,s,room,hc)=>{if(s<=I.t+.5&&I.b-I.t<hc*.36&&room<hc*.3)return null;const top=s+room,hd=I.sc.heads,after=y=>hd.some(h=>h[1]<=y+1&&h[1]>y-40),tail=Math.min(hc<480?48:110,(I.b-s)*(hc<480?.25:.4));let pick=null;
  for(const [f,min,h] of [[.88,6,1],[.35,0,1],[0,0,1]]){for(const q of I.sc.gaps){if(q[0]>top)break;if(q[0]<=s+2||q[0]<s+room*f||q[1]-q[0]<min||(h&&after(q[0]))||I.b-q[1]<tail)continue;pick=q}if(pick)break}
  if(!pick)return null;const g=pick[1]-pick[0];return{e:pick[0]+Math.min(2,g/2),ns:pick[1]-Math.min(3,g/2)}};
-const npPlan=(B,hc0,hcN,tk=1e9,hcT=hcN)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
- while(bi<B.length&&guard++<60){const hc=L.length?(L.length>=tk?hcT:hcN):hc0,pl=[];let y=0,cont=false;
+const npPlan=(B,hc0,hcN,tk=1e9,hcT=hcN,one=0)=>{const st=B.map(b=>b.items.map(i=>i.t)),L=[];let bi=0,guard=0;
+ while(bi<B.length&&guard++<60){const hc=L.length?((one?L.length===tk:L.length>=tk)?hcT:hcN):hc0,pl=[];let y=0,cont=false;
   while(bi<B.length){const b=B[bi],fresh=b.items.every((i,j)=>st[bi][j]<=i.t+.5),gap=pl.length&&fresh?Math.max(0,b.t-B[bi-1].b):0;
    const rem=b.items.map((i,j)=>Math.max(0,i.b-st[bi][j])),need=Math.max(...rem),room=hc-y-gap;
    if(need<=room+6){b.items.forEach((i,j)=>{if(rem[j]>0)pl.push({i,s:st[bi][j],e:i.b,y:y+gap})});y+=gap+need;bi++;continue}
@@ -4448,6 +4456,9 @@ const npFit=mode=>{const pr=$('#ppr'),pg=$('#ppg'),F=$('#pfr');if(!pr||!pg)retur
   /* a last page with only a paragraph or two on it is bare paper: the page before it gives up some of its room so the two share what is left about evenly
      (12-16: at 360x780 the last page held two lines of About this paper, 21% of the sheet) */
   if(L.length>2&&bot(L[L.length-1])<hcN*.35){const n=L.length;let gap=1e9,pick=null;for(let m=.95;m>.45;m-=.05){const P=npPlan(B,hc0,hcN,n-2,hcN*m);if(P.length!==n)continue;const a=bot(P[n-2])/hcN,z=bot(P[n-1])/hcN;if(a<.5||z<.4)continue;if(Math.abs(a-z)<gap){gap=Math.abs(a-z);pick=P}}if(pick){L=pick;best=score(L)}}
+  /* the same for a page in the middle: a block that cannot be cut (the ranking table) moves on whole and leaves the page before it mostly bare;
+     the page ahead of that one gives up some of its room so the two share the run-on story about evenly (12-18: pt at 375x667, page 10 of 12 was 35% full) */
+  for(let k=2;k<L.length-1;k++){if(bot(L[k])>=hcN*.5)continue;const n=L.length;let gap=1e9,pick=null;for(let m=.95;m>.45;m-=.05){const P=npPlan(B,hc0,hcN,k-1,hcN*m,1);if(P.length!==n)continue;const a=bot(P[k-1])/hcN,z=bot(P[k])/hcN;if(a<.5||z<.5)continue;if(Math.abs(a-z)<gap){gap=Math.abs(a-z);pick=P}}if(pick){L=pick;best=score(L)}}
   return{fr,L,I,hc0,hcN,bal,ink,sc:best+(.22-fr)*av*.8+L.length*hcN*.2}};
  /* copy fitting, as an editor does it: if a page ends up nearly empty or holed, the pictures are cropped a little flatter and the pages are planned again */
  let T=trial(.22);NP.tr=[];const note=X=>NP.tr.push(X.fr+': '+X.L.map((Q,k)=>Math.round(100*bot(Q)/(k?X.hcN:X.hc0))+'/'+Math.round(100*X.ink(Q,k?X.hcN:X.hc0))).join(' ')+' sc '+Math.round(X.sc));note(T);
@@ -5465,7 +5476,7 @@ const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';
  setTimeout(()=>toast(first?(fol.length?`Account created. Following ${fol.map(pNm).join(' and ')}; alerts are on.`:'Account created. Follow a place from any card to get alerts.'):`Logged in as ${AU.user.nick||AU.user.email}.`,{ic:'ok'}),HK.cabin?900:200)};
 /* onboarding: five notes that point at the real controls, never a modal */
 const TOUR=[{v:'window',k:'window',h:'This is the window',p:()=>`Pins are today's verified changes. Tap ${esc(S[KY].lb)} to see who reported it: ${S[KY].n} outlets, each with a link.`},
- {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief: up to five changes, then you\'re done. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
+ {v:'board',k:'board',h:'The board',p:()=>'Today\'s brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.'},
  {v:'console',k:'console',h:'The console',p:()=>fol.length?`Alerts for ${fol.map(pNm).join(' and ')} are on: at most 5 a day, never the same event twice. The time machine goes back 7 days.`:'Follow a place and its verified changes reach you here: at most 5 a day, never the same event twice.'},
  {v:'shelf',k:'shelf',h:'The shelf',p:()=>'Put the globe on your desktop and lock screen, or share a card that always carries its source count.'},
  {v:'window',k:'list',h:'Keys 1 to 5',p:()=>'Press 1 to 5, or use these keys, to move around. List opens today\'s brief as a paper you can read without the globe.'}];
@@ -6011,7 +6022,7 @@ const fdMail=ko=>{const D=LEGAL[ko?'DEL_KO':'DEL_EN']||{},sub=ko?'계정 삭제 
 const fdUnits=()=>{const k=FD.k,ko=FD.lg==='ko',d=FDOC[k],U=[];
  const ttl=k==='deletion'?((LEGAL[ko?'DEL_KO':'DEL_EN']||{}).title||d.t[ko?1:0]):d.t[ko?1:0];
  U.push(`<div class="fdu fdhd"><span class="fdkk">${ko?'문서':'Documents'}</span><h3>${esc(ttl)}</h3><p class="fdmeta"><span>${ko?'시행일':'Effective'} ${k==='deletion'?'<b class="num">13 Dec 2026</b>':`<span class="fdblank">${ko?'날짜 필요':'date needed'}</span>`}</span><span>${k==='deletion'?'Rev A':'Basic'}</span></p><p class="fdnote">${ko?'한국어판과 영어판이 다르면 한국어판을 따릅니다.':'If the English and Korean versions differ, the Korean version applies.'}</p>`
-  +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
+  +(k==='privacy'?`<div class="fdbox"><b>${ko?'쿠키.':'Cookies.'}</b> ${ko?'방문 수를 세려고 Google Analytics 를 씁니다. 유럽연합·영국·스위스에서는 동의해야만 켜집니다.':'We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say\u00a0yes.'} <button type="button" class="fdbtn" data-fdck>${ko?'쿠키 설정':'Cookie settings'}</button></div>`:'')+'</div>');
  /* list lines (•, -, ①…) inside one article sit close together; the gap after the article stays */
  fdArts(k,ko).forEach(a=>{const L=String(a.c).split('\n').filter(s=>s.trim()),li=t=>/^\s*([•·\-]|[\u2460-\u2473]|\d+\))/.test(t);L.forEach((p,i)=>U.push(`<div class="fdu${li(p)&&i<L.length-1&&li(L[i+1])?' fdli':''}">${!i&&a.t?`<h4>${esc(a.t)}</h4>`:''}<p>${fdPara(p)}</p></div>`));if(a.mail)U.push(fdMail(ko))});
  U.push(`<div class="fdu fdend">${k==='deletion'?`<button type="button" class="fdbtn fdgo" data-fdacct>${ko?'계정 화면 열기':'Open your account'}</button>`:''}${SITE?'':`<a href="pages.html#${k}/rev" target="_blank" rel="noopener">${ko?'이전 판':'Archived versions'} ↗</a>`}<a href="pages.html#${k}" target="_blank" rel="noopener" data-fdweb>${ko?'웹 페이지로 열기':'Open as a web page'} ↗</a></div>`);
@@ -6131,10 +6142,10 @@ $('#buyOv').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#byC .gbar');if(g)g.classList.add('go')}));setTimeout(()=>{const s=$('#byS');if(s)s.textContent='Confirming with your account'},750);
   setTimeout(()=>{const tr=trial();AU.plan='pro';AU.tier='pro';AU.pass=byK==='pass'?1:0;AU.cycle=byK==='pass'?'p':byC;if(AU.pass)AU.renew=D_T30;if(tr)AU.trialUsed=1;AU.cancel=0;planUI();
    if(!tr){AU.store=play?'play':null;sheetClose($('#buyOv'));location.hash='paid';return}
-   $('#byC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="byH">You're on ${nm}</h2><p class="fbp">${tr?'Your 7 free days start today. No card is on file; when they end you go back to Free. ':''}Unlocked just now:</p><ul class="byg on">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba"><button class="tbtn" data-x>Done</button><a class="tbtn solid" href="${HK.cabin?'#console':'#list'}" data-x>Open the console</a></div></div>`;
+   $('#byC').innerHTML=`<div class="grant"><span class="gk" aria-hidden="true"></span><h2 id="byH">You're on ${nm}</h2><p class="fbp">${tr?'Your 7 free days start today. No card is on file; when they end you go back to Free. ':''}Now included:</p><ul class="byg on">${GETS[byK].map(g=>`<li>${g}</li>`).join('')}</ul><div class="fba"><button class="tbtn" data-x>Done</button><a class="tbtn solid" href="${HK.cabin?'#console':'#list'}" data-x>Open the console</a></div></div>`;
    toast(byK==='pass'?`Your travel pass is on until ${D_T30}. You can follow 10 places now.`:`Welcome to ${nm}. You can follow 10 places now.`,{ic:'ok'})},1600);return}
  const m=e.target.closest('[data-m]');if(!m)return;const k=m.dataset.m,nm=PLN();
- if(k==='ask')drawManage(1);else if(k==='keep')drawManage();else if(k==='cancel'){AU.cancel=1;drawManage();toast(`${nm} cancelled. It stays on until ${D_T7}, and nothing more is charged.`,{ic:'info'})}else if(k==='restart'){AU.cancel=0;drawManage();toast(`${nm} continues. Nothing changes.`,{ic:'ok'})}});
+ if(k==='ask')drawManage(1);else if(k==='keep')drawManage();else if(k==='cancel'){AU.cancel=1;drawManage();toast(`${nm} cancelled. It stays on until ${D_T7}, and nothing more is charged.`,{ic:'info'})}else if(k==='restart'){AU.cancel=0;drawManage();toast(`${nm} stays on as before.`,{ic:'ok'})}});
 const restore=b=>{if(b.disabled)return;const t=b.textContent,a=API();busy(b,'Checking');
  if(a&&AU.user){a.restore().then(r=>{if(!r.ok){b.disabled=false;b.textContent=t;toast(aErr(r),{ic:'info'});return}applySess(r.data);restoreSay(b,t)});return}
  setTimeout(()=>restoreSay(b,t),900)};
@@ -6836,7 +6847,7 @@ const LF={on:false,t0:0,rip:0,last:-1,geo:null},LFE=$('#lf');
  const no=Math.max(1,14+Math.round((m-new Date(2026,11,14))/6048e5)),dd=m.getDate(),yy=m.getFullYear(),B3=BRIEF.slice(0,3);
  const page=`<div class="lpg"><i class="lst"></i><div class="lhd"><img src="tex/letter/logo-dark.webp" alt=""><div class="lno">WEEKLY LETTER No. ${no}<span>CABIN W1 · MON ${dd} ${MO[m.getMonth()]} ${yy}</span></div></div>`
   +`<div class="lmt">3 min read · sources and times inside</div><div class="ldr">Dear reader,</div>`
-  +`<p class="lld">${B3.length?`${['','One change','Two changes','Three changes'][B3.length]} mattered most this week, each confirmed by three or more independent outlets.`:'A quiet week: nothing new passed our three-outlet check.'}</p>`
+  +`<p class="lld">${B3.length?`${['',"This week's top change, confirmed","This week's top two changes, each confirmed","This week's top three changes, each confirmed"][B3.length]} by three or more independent outlets.`:'Nothing new passed our three-outlet check this week.'}</p>`
   +(B3.length?`<div class="l3h">This week in ${['','one line','two lines','three lines'][B3.length]}</div><ol class="l3">${B3.map((s,j)=>`<li><b>${j+1}.</b><span>${esc(s.h)}</span><small>${s.n} outlets · ${esc(s.place||s.cc||'')}</small></li>`).join('')}</ol>`:'')
   +`<div class="lsg"><i>See you next Monday,</i><b>the WWP crew</b><svg viewBox="0 0 86 8" aria-hidden="true"><path d="M2 5 C20 1 38 7 58 3 S80 2 84 4" fill="none" stroke="#22337a" stroke-width="1.2" stroke-linecap="round"/></svg></div>`
   +`<svg class="lvf" viewBox="0 0 210 112" aria-hidden="true"><g transform="rotate(-5 105 56)" fill="#b0302a"><rect x="16" y="16" width="178" height="80" rx="7" fill="none" stroke="#b0302a" stroke-width="3.4"/><rect x="22" y="22" width="166" height="68" rx="4" fill="none" stroke="#b0302a" stroke-width="1.2"/>`
@@ -7189,7 +7200,7 @@ const openEv=k=>{const e=WE[k];if(!e)return;closePaper();cardI=-1;evI=k;cardBack
  const basis=e.basis==='ucdp'?'UCDP confirmed record':e.basis==='official'?(e.src||'Official statement'):`${e.n} independent outlet${e.n>1?'s':''}`;
  const why=e.why||(e.basis==='ucdp'?`UCDP confirmed this event weeks later, with a best estimate of ${e.deaths} ${e.deaths===1?'death':'deaths'}.`:e.c?(e.basis==='official'?'Confirmed by an official statement. Outlet reports are still coming in.':`Confirmed by ${e.n} independent outlets.`):`${e.n===1?'One outlet':e.n+' outlets'} so far. It stays estimated until 3 independent outlets or an official statement agree.`);
  $('#cardC').innerHTML=`<div class="pl">${esc(e.place)}, ${esc(e.area)}</div><h3 id="cardH">${esc(e.title||(WTY[e.ty]+(e.c?' in ':' reported in ')+e.place))}</h3><p>${esc(why)}</p><div class="cmeta">${e.c?'<span class="lbl wc">Confirmed</span>':'<span class="lbl u">Estimated</span>'}<span>${agoT(e.t)}, ${fmtT(e.t)}</span></div>
- <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?`${esc(F.name)}, estimated from ${esc(F.src)}`:'Not stated'}</dd><dt>Location</dt><dd>${e.loc?esc(e.loc):WPREC[e.prec]}</dd></dl><div class="wfoot">${e.foot?esc(e.foot)+(e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''):'Built from GDELT event signals, outlet counts and UCDP records.'}</div>`;
+ <dl class="wdl"><dt>Type</dt><dd>${WTY[e.ty]}</dd><dt>Basis</dt><dd>${esc(basis)}</dd><dt>Deaths</dt><dd>${e.deaths!=null?e.deaths+', UCDP best estimate':'Shown only once UCDP confirms'}</dd><dt>Launch area</dt><dd>${F?(F.est?`<span>${esc(F.name)}</span><span class="wsrc">${esc(F.est)}${F.url?` <a href="${esc(F.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''}</span>`:`${esc(F.name)}, estimated from ${esc(F.src)}`):'Not stated'}</dd><dt>Location</dt><dd>${e.loc?esc(e.loc):WPREC[e.prec]}</dd></dl><div class="wfoot">${e.foot?esc(e.foot)+(e.url?` <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Source</a>`:''):'Built from GDELT event signals, outlet counts and UCDP records.'}</div>`;
  $('#card').classList.add('on');placeEv()};
 const wPB=()=>$('#hudT').classList.contains('xp')?innerHeight-$('#hudT').getBoundingClientRect().top+12:96;
 const placeEv=()=>{if(evI<0)return;const c=$('#card');if(!c.classList.contains('on')){evI=-1;return}if(innerWidth<900||tw)return;const[px,py]=scr(WE[evI].g.position);let x=px+24,y=py-60;if(x+390>innerWidth)x=px-394;x=Math.max(railR+12,Math.min(innerWidth-386,x));y=Math.max(70,Math.min(innerHeight-c.offsetHeight-wPB(),y));c.style.left=x+'px';c.style.top=y+'px'};
@@ -7357,10 +7368,10 @@ const sw={night:`<svg viewBox="0 0 30 20" aria-hidden="true"><defs><linearGradie
 /* each readout has a long line for wide screens and a short one for phones, where the plate must stay low */
 const legH={night:()=>`<b>Night lights</b><span class="lyd">VIIRS${LAYD.night.date?' · '+fD(LAYD.night.date):''}</span><span class="lyl">Lights that vanish can mean a blackout. Compare a few nights, since cloud and moonlight add noise. ${LAYD.night.url?'':`<span class="lys">${LAYD.live?'A yearly composite.':'Sample: a yearly composite.'}</span>`}</span><span class="lysh">Dark gaps can mean a blackout.</span>`,
  damage:()=>{const a=LAYD.damage.filter(d=>!d[6]).length;return`<b>Damage maps</b><span class="lyd">90 days</span><span class="lyl">Flood water, quake shaking, burn scars and landslides, inside the frame Copernicus mapped. A sweeping line: still mapping (${a} of ${LAYD.damage.length}). Not for safety decisions.</span><span class="lysh">${a} of ${LAYD.damage.length} still mapping. Not for safety decisions.</span>`},
- displaced:()=>{const R=LAYD.displaced[disV],top=R[0];return`<b>Displaced people</b><span class="lyd">${LAYD.displaced.year||''}</span><span class="lyl">Each dot is about 150,000 people. Moving dots cross borders; ${!top?'No figures to show right now.':disV==='origin'?`swarms are still displaced at home. Most fled from ${top[1]}: ${nM(top[8])}.`:`swarms live in the host country. ${top[1]} hosts the most: ${nM(top[8])}.`}</span><span class="lysh">1 dot ≈ 150,000 people.</span><span class="lyseg" role="group" aria-label="Count by"><button type="button" data-v="origin" aria-pressed="${disV==='origin'}">Fled from</button><button type="button" data-v="asylum" aria-pressed="${disV==='asylum'}">Hosted in</button></span>`},
+ displaced:()=>{const R=LAYD.displaced[disV],top=R[0];return`<b>Displaced people</b><span class="lyd">${LAYD.displaced.year||''}</span><span class="lyl">Each dot is about 150,000 people. ${!top?'No figures to show right now.':disV==='origin'?`Moving dots cross borders; clusters are displaced at home. Most fled from ${top[1]}: ${nM(top[8])}.`:`Moving dots cross borders; clusters live in the host country. ${top[1]} hosts the most: ${nM(top[8])}.`}</span><span class="lysh">1 dot ≈ 150,000 people.</span><span class="lyseg" role="group" aria-label="Count by"><button type="button" data-v="origin" aria-pressed="${disV==='origin'}">Fled from</button><button type="button" data-v="asylum" aria-pressed="${disV==='asylum'}">Hosted in</button></span>`},
  airspace:()=>`<b>Airspace warnings</b><span class="lyd">${LAYD.airspace.length} active</span><span class="lyl">Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.</span><span class="lysh">Dome = bulletin point, not the border.</span>`,
  fires:()=>`<b>Fires</b><span class="lyd">24 h · Pro</span><span class="lyl">Each flicker is a satellite fire detection, whiter for more heat. Grey plumes drift with the wind. ${LAYD.fires.pts.length.toLocaleString('en-GB')} of ${LAYD.fires.n.toLocaleString('en-GB')} shown.</span><span class="lysh">Whiter means more heat.</span>`,
- outage:()=>`<b>Internet outages</b><span class="lyd">48 h · Pro</span><span class="lyl">No-signal marks where routing or ping replies dropped, in ${LAYD.outage.length} countries. A darker patch means a deeper drop.</span><span class="lysh">${LAYD.outage.length} countries. Darker, deeper drop.</span>`};
+ outage:()=>`<b>Internet outages</b><span class="lyd">48 h · Pro</span><span class="lyl">No-signal marks where routing or ping replies dropped, in ${LAYD.outage.length} countries. A darker patch means a deeper drop.</span><span class="lysh">${LAYD.outage.length} countries. Darker means a deeper drop.</span>`};
 /* the readout follows the layer switched on last; turning it off falls back to the one before */
 const layF=[];
 const laySync=()=>{const n=layOn.size,b=$('#layBtn');b.dataset.on=n>0;$('#layN').textContent=n+' on';b.setAttribute('aria-label',n?`Map layers, ${n} on`:'Map layers');
@@ -7414,7 +7425,8 @@ const placeLay=()=>{if(!layI)return;const c=$('#card');if(!c.classList.contains(
 const TK=[];
 S.forEach((s,i)=>{if(s.ver&&recent(s))TK.push({t:+new Date(s.t),tg:'Verified',cls:'',pl:s.place,tx:`verified by ${s.n} outlets · ${s.h}`,dir:s.dir==='worse'?'w':s.dir==='ease'?'e':'',i})});
 S.forEach((s,i)=>{if(s.fixTk)TK.push({t:s.fixT?+new Date(s.fixT):CAPms,tg:'Correction',cls:'n',pl:s.place,tx:s.fixTk,i})});
-WE.forEach((e,k)=>{if(e.from)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
+/* only the sample strikes carry a confirmed ticker line (tk); a live launch area is an estimate and stays off the strip */
+WE.forEach((e,k)=>{if(e.from&&e.tk)TK.push({t:e.t,tg:'Strike confirmed',cls:'w',pl:e.place,tx:e.tk,w:k})});
 TK.sort((a,b)=>b.t-a.t);(D.notices||[{tx:'Death tolls come only from UCDP records, weeks after an event',h:'method'}]).forEach((x,k)=>TK.splice(Math.min(TK.length,3+k*4),0,Object.assign({tg:'Notice',cls:'n'},x)));
 const tkHTML=x=>`<button type="button" class="tki${x.nw?' new':''}" ${x.i!=null?`data-i="${x.i}"`:x.w!=null?`data-w="${x.w}"`:x.x?`data-x="${esc(x.x)}"`:x.n?`data-n="${esc(x.n)}"`:x.u?`data-u="${esc(x.u)}"`:`data-h="${x.h}"`}>${x.t?`<span class="num">${utc(x.t).slice(0,5)}</span>`:''}<em class="${x.cls}">${x.tg}</em>${x.pl?`<b>${esc(x.pl)}</b>`:''}<span>${esc(x.tx)}</span>${x.dir?`<em class="${x.dir}">${x.dir==='w'?'Getting worse':'Easing'}</em>`:''}</button>`;
 let tkRm=null,tkOn=0;
@@ -7776,7 +7788,7 @@ if(document.fonts)document.fonts.ready.then(refit);addEventListener('load',refit
   <div class="wdk"><i></i><i></i><i class="me">${MARK}</i><i></i><i></i></div></div><div class="wmst"></div></div>`};
  const TABS=[['home','Home screen'],['lock','Lock screen'],['isl','Dynamic Island'],['and','Android'],['desk','Desktop']];
  const IPH='<b>iPhone app:</b> planned. <b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.';
- const SPEC={home:['Home screen widgets','Each size shows one thing, so it reads at a glance.',[['Small','The latest verified change: a pin on the globe where it happened, the place and its outlet count.'],['Medium','Today\'s brief: each verified change as a dot on the globe, the top three with their counts.'],['Large','The same globe, larger, with the whole brief beside it.'],['Refresh','iOS sets how often, usually a few times an hour, and again when the app gets an alert.']],IPH],
+ const SPEC={home:['Home screen widgets','Each size shows one thing.',[['Small','The latest verified change: a pin on the globe where it happened, the place and its outlet count.'],['Medium','Today\'s brief: each verified change as a dot on the globe, the top three with their counts.'],['Large','The same globe, larger, with the whole brief beside it.'],['Refresh','iOS sets how often, usually a few times an hour, and again when the app gets an alert.']],IPH],
   lock:['Lock screen','Widgets here show in one colour, tinted by your wallpaper. The Live Activity keeps its own colours.',[['Above the time','Verified changes today.'],['Rectangle','Your two places and their outlet counts.'],['Circle','Where the latest change happened, as a dot on the globe, with its outlet count.'],['Live Activity','A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.']],IPH],
   isl:['Dynamic Island','With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.',[['Compact','The globe with a dot at the place, and the count, 2/3.'],['Minimal','When another app also has a Live Activity: the globe in a ring that fills by outlet.'],['Expanded','Press and hold: the place, the headline, each outlet and when it reported.'],['Ends','When a third outlet confirms it, or after 8 hours without one.']],'<b>iPhone app:</b> planned. Tap the island to expand it.'],
   and:['Android home screen','The same information in Android\'s own widget style, tinted by your wallpaper.',[['2 by 2','The latest verified change: a pin on the globe, the place and its outlet count.'],['4 by 2','Today\'s brief on the globe, the top three with their counts; stretch it to show more.'],['Notifications','Grouped under WeWantPeace, with the outlet count in the title.']],'<b>Free:</b> one widget. <b>Pro:</b> more, each with its own place.'],

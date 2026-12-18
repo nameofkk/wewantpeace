@@ -15,7 +15,7 @@ interface Props {
 }
 
 const SITE_URL = "https://www.wewantpeace.live";
-const SITE_DESC = "오늘 세계에서 달라진 일과 그 일을 보도한 곳";
+const SITE_DESC = "평화를 바라는 사람을 위한 세계 분쟁 브리핑";
 
 // 링크 미리보기·검색 메타데이터는 영어가 기본 (2026-09-30).
 // 예전엔 ?lang=en 이 없으면 한국어였고, 스레드 답글 링크(?ref=threads)에 lang 이 없어
@@ -25,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const isKo = searchParams.lang === "ko";
 
   if (!issue) {
-    const d = isKo ? SITE_DESC : "What changed in the world today, and who reported it";
+    const d = isKo ? SITE_DESC : "A world conflict briefing for people who want peace";
     return {
       title: "WeWantPeace",
       description: d,

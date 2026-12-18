@@ -35,7 +35,7 @@ function RedirectRoot() {
 
   return (
     <div className="sr-only" aria-hidden="true">
-      <h1>WeWantPeace: what changed in the world today, and who reported it</h1>
+      <h1>WeWantPeace: a world conflict briefing for people who want peace</h1>
       <p>
         A change is marked verified when three independent outlets report the same event.
         Each story lists those outlets with their report times and links.
