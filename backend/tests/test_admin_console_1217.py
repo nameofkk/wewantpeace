@@ -20,7 +20,6 @@ from backend.app.models.short_link import LinkClick, ShortLink
 from backend.app.models.social_post import SocialPost
 from backend.app.models.source_channel import SourceChannel
 from backend.app.models.subscription import Subscription
-from backend.app.models.user import User
 from backend.tests.pricing_helpers import client, make_user
 from sqlalchemy import BigInteger
 from sqlalchemy.ext.compiler import compiles
@@ -312,3 +311,155 @@ async def test_suspended_user_is_blocked_until_time_passes(db):
         assert again.status == "active" and again.suspended_until is None and again.suspend_reason is None
     finally:
         auth_mod.DISABLE_AUTH = old
+
+
+# ── 주간 브리핑 미리보기 (2026-12-18) ──────────────────────────────────────────
+
+from worker.weekly import preview as WP  # noqa: E402
+
+
+def test_weekly_preview_rules():
+    fri = datetime(2026, 12, 18, 1, 0, tzinfo=timezone.utc)
+    sun_morning = datetime(2026, 12, 20, 7, 30, tzinfo=timezone.utc)
+    sun_noon = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
+    assert WP.blocked_reason(fri) is None and WP.blocked_reason(sun_morning) is None
+    assert WP.blocked_reason(sun_noon) == "sunday"
+    # 만드는 중이면 못 만들고, 20분 넘게 멈춰 있으면 실패로 보고 다시 만들 수 있다
+    assert WP.can_build({"state": "building", "started_at": fri.isoformat()}, fri + timedelta(minutes=5)) == (False, "building")
+    assert WP.state_view({"state": "building", "started_at": fri.isoformat()}, fri + timedelta(minutes=25))["state"] == "failed"
+    assert WP.can_build({"state": "building", "started_at": fri.isoformat()}, fri + timedelta(minutes=25)) == (True, None)
+    assert WP.can_build({"state": "ready", "built_at": fri.isoformat()}, fri + timedelta(minutes=10)) == (False, "cooldown")
+    assert WP.can_build({"state": "ready", "built_at": fri.isoformat()}, fri + timedelta(hours=1)) == (True, None)
+    assert WP.can_build(None, sun_noon) == (False, "sunday")
+    # 일요일 밤에 만든 실제 호가 아직 다 안 나갔으면 그게 이번에 나갈 호
+    made = datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc)
+    assert WP.next_is_saved(made, None, None, made + timedelta(hours=3))
+    assert WP.next_is_saved(made, made, None, made + timedelta(hours=10))
+    assert not WP.next_is_saved(made, made, made, made + timedelta(hours=20))
+    assert not WP.next_is_saved(made, None, None, made + timedelta(days=3))
+    # 실제 호보다 먼저 만든 미리보기는 낡은 것
+    assert WP.preview_is_current({"built_at": fri.isoformat()}, made)
+    assert not WP.preview_is_current({"built_at": made.isoformat()}, fri)
+
+
+@pytest.mark.asyncio
+async def test_weekly_preview_lists_and_renders_saved_editions(db, redis_mock):
+    from backend.app.models.weekly_edition import WeeklyEdition
+    from backend.tests.test_weekly_edition import _edition
+
+    admin = await make_admin(db)
+    sent = datetime.now(timezone.utc) - timedelta(days=4)
+    db.add(WeeklyEdition(week_key="2026-W50", status="ready", data=_edition(),
+                         created_at=sent - timedelta(hours=11), sent_ko_at=sent, sent_en_at=sent + timedelta(hours=13)))
+    await db.flush()
+    with fake_redis(redis_mock):
+        r = await admin_mod.weekly_report_editions(admin=admin, db=db)
+        assert [e["week"] for e in r["editions"]] == ["2026-W50"]
+        assert r["editions"][0]["sent_ko_at"] and r["editions"][0]["stories"] >= 1
+        # 지난 호는 다 나갔고 미리보기도 없다: 다음 호는 미리보기, 아직 없음
+        assert r["next"]["kind"] == "preview" and r["next"]["state"] == "none"
+        for lang in ("ko", "en"):
+            p = await admin_mod.weekly_report_preview(week="2026-W50", lang=lang, admin=admin, db=db)
+            assert p["kind"] == "saved" and p["sent_at"] and p["subject"]
+            assert "<html" in p["html"].lower() and "{{" not in p["html"]
+        with pytest.raises(HTTPException) as e:
+            await admin_mod.weekly_report_preview(week="2026-W49", lang="ko", admin=admin, db=db)
+        assert e.value.status_code == 404
+        with pytest.raises(HTTPException) as e:
+            await admin_mod.weekly_report_preview(week="../x", lang="ko", admin=admin, db=db)
+        assert e.value.status_code == 400
+        with pytest.raises(HTTPException) as e:
+            await admin_mod.weekly_report_preview(week="next", lang="ko", admin=admin, db=db)
+        assert e.value.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_weekly_preview_build_queues_worker_and_shows_next(db, redis_mock, monkeypatch):
+    from backend.tests.test_weekly_edition import _edition
+    import worker.celery_app as celery_mod
+
+    admin = await make_admin(db)
+    sent = []
+    monkeypatch.setattr(celery_mod.app, "send_task", lambda name, **kw: sent.append((name, kw)))
+    monkeypatch.setattr(WP, "blocked_reason", lambda now: None)   # 요일과 상관없이 검사
+    with fake_redis(redis_mock):
+        r = await admin_mod.weekly_report_preview_build(admin=admin, db=db)
+        assert r["state"] == "building" and sent == [("worker.tasks.build_weekly_preview", {"queue": "process"})]
+        # 만드는 중엔 또 맡기지 않는다
+        with pytest.raises(HTTPException) as e:
+            await admin_mod.weekly_report_preview_build(admin=admin, db=db)
+        assert e.value.status_code == 409 and e.value.detail["code"] == "building"
+        n = (await admin_mod.weekly_report_editions(admin=admin, db=db))["next"]
+        assert n["state"] == "building" and n["can_build"] is False
+        # worker 가 다 만들었다
+        data = {**_edition(), "week_key": "2026-W51", "preview": True}
+        now = datetime.now(timezone.utc).isoformat()
+        await redis_mock.set(WP.DATA_KEY, WP.dumps(data))
+        await redis_mock.set(WP.STATE_KEY, WP.dumps({"state": "ready", "built_at": now, "week": "2026-W51",
+                                                     "stories": 1, "status": "ready", "ai": {"calls": 3}}))
+        n = (await admin_mod.weekly_report_editions(admin=admin, db=db))["next"]
+        assert n["state"] == "ready" and n["week"] == "2026-W51" and "ai" not in n and n["blocked"] == "cooldown"
+        p = await admin_mod.weekly_report_preview(week="next", lang="ko", admin=admin, db=db)
+        assert p["kind"] == "preview" and p["week"] == "2026-W51" and p["built_at"] == now and p["html"]
+    logs = (await db.execute(select(AdminLog).where(AdminLog.action == "weekly_preview_build"))).scalars().all()
+    assert len(logs) == 1
+
+
+def test_weekly_preview_task_stores_in_redis_not_db(monkeypatch):
+    """worker 작업: 실제 호와 같은 순서로 만들되 Redis 에만 두고, 8개 언어 번역은 부르지 않는다."""
+    import asyncio
+    import json
+    from contextlib import asynccontextmanager
+
+    import fakeredis.aioredis
+    import backend.app.core.redis as redis_mod
+    import worker.tasks as T
+    from worker.weekly import edition, render
+    from worker.weekly.letter import bake, compose, translate
+    from backend.tests.test_weekly_edition import _edition
+
+    fake = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    calls = []
+
+    @asynccontextmanager
+    async def fake_session():
+        yield object()
+
+    async def fake_build(db, now=None, use_ai=True):
+        calls.append("build")
+        return {**_edition(), "week_key": "2026-W51", "status_reason": None}
+
+    async def fake_compose(db, data):
+        return {"postcard": {}}
+
+    async def fake_save(*a, **k):
+        raise AssertionError("미리보기는 DB 에 저장하지 않는다")
+
+    monkeypatch.setattr(redis_mod, "get_redis", lambda: fake)
+    monkeypatch.setattr(T, "AsyncSessionLocal", fake_session)
+    monkeypatch.setattr(edition, "build_edition", fake_build)
+    monkeypatch.setattr(edition, "save_edition", fake_save)
+    monkeypatch.setattr(render, "build_images", lambda data: {"map": "https://cdn.example/m.png"})
+    monkeypatch.setattr(compose, "compose", fake_compose)
+    monkeypatch.setattr(translate, "translate_ko_bits", lambda data: calls.append("ko_bits") or {})
+    monkeypatch.setattr(translate, "translate_issue", lambda *a, **k: (_ for _ in ()).throw(AssertionError("8개 언어 번역 안 함")))
+    monkeypatch.setattr(bake, "issue_images", lambda data: {"static": {}, "en": {}, "ko": {}})
+
+    # 다른 검사가 쓰는 이벤트 루프를 건드리지 않게 따로 만든 루프에서 돌리고 원래 루프로 되돌린다
+    try:
+        prev = asyncio.get_event_loop()
+    except RuntimeError:
+        prev = None
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    try:
+        r = T.build_weekly_preview()
+        state = json.loads(loop.run_until_complete(fake.get(WP.STATE_KEY)))
+        data = json.loads(loop.run_until_complete(fake.get(WP.DATA_KEY)))
+    finally:
+        loop.close()
+        asyncio.set_event_loop(prev)
+    assert r == {"week": "2026-W51", "status": "ready"}
+    assert calls == ["build", "ko_bits"]
+    assert state["state"] == "ready" and state["week"] == "2026-W51" and state["built_at"]
+    assert data["preview"] is True and data["letter"]["i18n"] == {} and data["images"]["map"]
