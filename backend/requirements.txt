@@ -39,7 +39,7 @@ slowapi==0.1.9
 sentry-sdk[fastapi]==2.14.0
 firebase-admin>=6.3.0
 # DodoPayments
-dodopayments[webhooks]>=1.87.0
+dodopayments[webhooks]>=1.130.0  # 요금제 바꾸기(change_plan effective_at·preview·cancel_change_plan, scheduled_change) 12-18
 # Google Play Billing
 google-auth>=2.29.0
 google-api-python-client>=2.127.0

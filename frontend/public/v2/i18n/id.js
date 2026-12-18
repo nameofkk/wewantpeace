@@ -1901,6 +1901,27 @@ WWPL10N.add("id", {
   "One moment. Your plan and places load here.": "Sebentar. Paket dan tempat Anda dimuat di sini.",
   "It can't be moved to a new account.": "Tidak bisa dipindahkan ke akun baru.",
   "Cancelling": "Membatalkan",
+  "Switch to yearly": "Ganti ke tahunan",
+  "Switch to monthly": "Ganti ke bulanan",
+  "Switch to yearly?": "Ganti ke tahunan?",
+  "Switch to monthly?": "Ganti ke bulanan?",
+  "Working out today’s price": "Menghitung biaya hari ini",
+  "Couldn’t get today’s price. Try again in a minute.": "Biaya hari ini tidak bisa dimuat. Coba lagi dalam satu menit.",
+  "Keep monthly": "Tetap bulanan",
+  "Keep yearly": "Tetap tahunan",
+  "Switch at renewal": "Ganti saat perpanjangan",
+  "Stay on yearly": "Tetap di tahunan",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "Mengonfirmasi pembayaran. Paket Anda tampil sebagai tahunan setelah pembayaran berhasil.",
+  "You stay on yearly.": "Anda tetap di paket tahunan.",
+  "Switching": "Mengganti",
+  "You go back to Free when the 7 days end.": "Anda kembali ke Gratis setelah 7 hari berakhir.",
+  "your account": "akun Anda",
+  "Your plan can’t switch right now. Reload the page and check it.": "Paket Anda tidak bisa diganti sekarang. Muat ulang halaman dan periksa.",
+  "30 days of Pro": "30 hari Pro",
+  "It does not renew, so there is nothing to cancel.": "Tidak diperpanjang, jadi tidak ada yang perlu dibatalkan.",
+  "for your team": "untuk tim Anda",
+  "Set up with us": "Diatur bersama kami",
+  "To change seats or billing, write to": "Untuk mengubah jumlah kursi atau tagihan, kirim email ke",
   "Hide this notice": "Sembunyikan pemberitahuan ini",
   "SIGN-UPS PAUSED": "PENDAFTARAN DIJEDA",
   "New sign-ups are paused": "Pendaftaran baru sedang dijeda",
@@ -1912,6 +1933,42 @@ WWPL10N.add("id", {
   "New sign-ups are paused for now.": "Pendaftaran baru sedang dijeda untuk saat ini."
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "Anda membayar $1 hari ini: harga tahunan dikurangi sisa bulan ini yang belum terpakai. Lalu $$2 per tahun mulai $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "Anda tetap tahunan sampai $t1. Lalu $$2 per bulan. Tidak ada tagihan hari ini."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "Ganti dan bayar $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "Tahunan sampai $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "Lalu $$1 per bulan."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "Sudah diganti ke tahunan. Diperpanjang $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "Paket Anda berganti ke bulanan pada $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, tahunan. Bulanan mulai $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments mengirim kuitansi ke $1. Batalkan kapan saja di akun Anda."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1 ditagih lewat Google Play. Ubah atau batalkan di sana."
@@ -3445,7 +3502,7 @@ WWPL10N.add("id", {
    "Di bagian lain $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 Diperpanjang otomatis sampai Anda membatalkan. Batalkan kapan saja di $t3; Pro tetap aktif sampai akhir periode yang dibayar."
   ],
   [
@@ -3461,7 +3518,7 @@ WWPL10N.add("id", {
    "$1 pada $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "Batalkan kapan saja di $t1."
   ],
   [
@@ -3545,7 +3602,7 @@ WWPL10N.add("id", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "Tanda terima ini sudah kami kirim lewat email. $t1"
   ],
   [

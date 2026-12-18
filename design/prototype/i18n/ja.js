@@ -1901,6 +1901,27 @@ WWPL10N.add("ja", {
   "One moment. Your plan and places load here.": "少々お待ちください。プランと場所をここに読み込みます。",
   "It can't be moved to a new account.": "新しいアカウントには移せません。",
   "Cancelling": "解約中",
+  "Switch to yearly": "年額に切り替える",
+  "Switch to monthly": "月額に切り替える",
+  "Switch to yearly?": "年額に切り替えますか？",
+  "Switch to monthly?": "月額に切り替えますか？",
+  "Working out today’s price": "今日のお支払い額を計算しています",
+  "Couldn’t get today’s price. Try again in a minute.": "今日のお支払い額を取得できませんでした。1分ほどしてからもう一度お試しください。",
+  "Keep monthly": "月額のままにする",
+  "Keep yearly": "年額のままにする",
+  "Switch at renewal": "更新日に切り替える",
+  "Stay on yearly": "年額を続ける",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "支払いを確認しています。完了するとプランが年額と表示されます。",
+  "You stay on yearly.": "年額のまま続きます。",
+  "Switching": "切り替え中",
+  "You go back to Free when the 7 days end.": "7日間が終わると無料プランに戻ります。",
+  "your account": "マイアカウント",
+  "Your plan can’t switch right now. Reload the page and check it.": "今は支払いサイクルを切り替えられません。ページを再読み込みしてプランを確認してください。",
+  "30 days of Pro": "Pro 30日間",
+  "It does not renew, so there is nothing to cancel.": "自動更新されないので、解約するものはありません。",
+  "for your team": "チーム向け",
+  "Set up with us": "当社と個別に設定",
+  "To change seats or billing, write to": "人数や請求を変更するには、こちらへメールしてください:",
   "Hide this notice": "このお知らせを閉じる",
   "SIGN-UPS PAUSED": "新規登録停止中",
   "New sign-ups are paused": "新規登録を一時停止しています",
@@ -1912,6 +1933,42 @@ WWPL10N.add("ja", {
   "New sign-ups are paused for now.": "現在、新規登録を停止しています。"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "今日のお支払いは$1です。年額料金から今月の残り分を差し引いた額です。その後、$t3から年$$2です。"
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "$t1までは年額のままです。その後は月$$2です。今日の請求はありません。"
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "切り替えて$1を支払う"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "$t1まで年額"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "その後は月$$1です。"
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "年額に切り替えました。$t1に更新されます。"
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "$t1から月額プランに切り替わります。"
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1、年額。$t2から月額"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments から $1 に領収書が届きます。マイアカウントからいつでも解約できます。"
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1はGoogle Playで請求されています。変更や解約はGoogle Playで行ってください。"
@@ -3445,7 +3502,7 @@ WWPL10N.add("ja", {
    "$1のほかの場所"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "|$t1。$t2解約するまで自動で更新されます。いつでも$t3で解約でき、支払った期間が終わるまでProを使えます。"
   ],
   [
@@ -3461,7 +3518,7 @@ WWPL10N.add("ja", {
    "$1、$4年$t3$2日"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "いつでも$t1で解約できます。"
   ],
   [
@@ -3545,7 +3602,7 @@ WWPL10N.add("ja", {
    "$t1、$t2、$t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "この領収書をメールで送りました。$t1"
   ],
   [

@@ -47,6 +47,8 @@ export interface V2Session {
   // lifetime 평생 · trial 카드 없는 7일 체험 · promo 프로모 코드 · pass 여행 패스 · grant 관리자가 켠 등급(결제 없음) · business 업무용 · null 무료
   kind: "web" | "store" | "lifetime" | "trial" | "promo" | "pass" | "grant" | "business" | null;
   until: string | null; // 자동 갱신 없이 끝나는 날 (체험·프로모·패스·해지한 구독, ISO)
+  switchTo: V2Cycle | null; // 예약된 결제 주기 변경 (연간 → 월간은 다음 결제일에 바뀐다, 2026-12-18)
+  switchAt: string | null; // 그 변경이 일어나는 날 (ISO)
   follows: string[]; // 국가 코드
   marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
   marketingAt: string | null; // 동의한 날 (ISO). 설정 화면에 '동의한 날'로 보여 줍니다 (정보통신망법 제50조)
@@ -210,6 +212,8 @@ interface SubOut {
   expires_at?: string | null;
   cancelled_at?: string | null;
   trial_end?: string | null;
+  scheduled_interval?: string | null; // 예약된 결제 주기 변경 (monthly)
+  scheduled_at?: string | null;
 }
 interface AreaOut {
   id: number;
@@ -268,6 +272,8 @@ async function session(): Promise<V2Result<V2Session>> {
     pass: false,
     kind: null,
     until: null,
+    switchTo: null,
+    switchAt: null,
   };
   const tok = await idToken();
   if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
@@ -356,6 +362,8 @@ async function session(): Promise<V2Result<V2Session>> {
     pass,
     kind,
     until: stops ? live?.expires_at ?? live?.trial_end ?? null : null,
+    switchTo: live?.scheduled_interval ? CYCLE_IN[live.scheduled_interval] ?? null : null,
+    switchAt: live?.scheduled_interval ? live?.scheduled_at ?? null : null,
   };
   scheduleResume();
   return ok(out);
@@ -836,6 +844,65 @@ async function resumePlan(): Promise<V2Result<V2PlanChange>> {
   return ok({ session: s.ok ? s.data : null });
 }
 
+/** 결제 주기 바꾸기 미리보기: 오늘 얼마를 내는지 (월간 → 연간), 연간 → 월간은 오늘 0원이고 결제일부터 월간 */
+export type V2CyclePreview = {
+  when: "now" | "next_billing_date" | "same";
+  charge: number; // 오늘 결제 금액 (가장 작은 단위, 센트)
+  currency: string;
+  next: string | null; // 바꾼 뒤 다음 결제일 (now) 또는 바뀌는 날 (next_billing_date), ISO
+  store?: { name: string; url: string };
+};
+
+type CycleOut = {
+  status?: string;
+  code?: string;
+  when?: V2CyclePreview["when"];
+  charge?: number;
+  currency?: string;
+  next_billing_at?: string | null;
+  at?: string | null;
+  store?: string;
+  manage_url?: string;
+};
+const INTERVAL_OUT = { m: "monthly", y: "annual" } as const;
+
+async function previewCycle(c: "m" | "y"): Promise<V2Result<V2CyclePreview>> {
+  const r = await call<CycleOut>("/subscriptions/change-cycle/preview", { method: "POST", auth: true, body: { interval: INTERVAL_OUT[c] } });
+  if (!r.ok) return r;
+  const d = r.data;
+  if (d.status === "store_change_required")
+    return ok({ when: "same", charge: 0, currency: "USD", next: null, store: { name: d.store || "", url: d.manage_url || "" } });
+  return ok({ when: d.when ?? "same", charge: d.charge ?? 0, currency: d.currency || "USD", next: d.next_billing_at ?? d.at ?? null });
+}
+
+export type V2CycleChange = V2PlanChange & {
+  /** 연간 결제가 아직 확인 중 (결제사 알림이 오면 저절로 바뀐다) */
+  pending?: boolean;
+  /** 예약해 둔 변경을 취소하고 지금 주기를 그대로 둠 */
+  kept?: boolean;
+};
+
+/**
+ * 결제 주기 바꾸기 (웹 정기 결제만, 서버 /subscriptions/change-cycle).
+ * 월간 → 연간은 바로 결제하고, 우리 DB 는 결제사 알림(웹훅)이 오면 바뀌어서 몇 초 기다리며 다시 읽는다.
+ * 연간 → 월간은 다음 결제일로 예약된다. 지금 주기를 다시 고르면 예약을 취소한다.
+ */
+async function changeCycle(c: "m" | "y"): Promise<V2Result<V2CycleChange>> {
+  const r = await call<CycleOut>("/subscriptions/change-cycle", { method: "POST", auth: true, body: { interval: INTERVAL_OUT[c] } });
+  if (!r.ok) return r;
+  const d = r.data;
+  if (d.status === "store_change_required") return ok({ session: null, store: { name: d.store || "", url: d.manage_url || "" } });
+  trackEvent("subscription_change_cycle", { source: "v2", to: INTERVAL_OUT[c], code: d.code || "" });
+  let s = await session();
+  if (d.status === "pending")
+    for (let i = 0; i < 5 && s.ok && s.data.cycle !== "y"; i++) {
+      await new Promise((res) => setTimeout(res, 1500));
+      s = await session();
+    }
+  const sess = s.ok ? s.data : null;
+  return ok({ session: sess, pending: d.status === "pending" && sess?.cycle !== "y", kept: d.code === "CYCLE_CHANGE_CANCELLED" });
+}
+
 /* ── 오류 신고·출처 추가 ────────────────────────────────── */
 
 export type V2Mistake = "wrong_topic" | "wrong_country" | "wrong_place" | "wrong_facts" | "duplicate" | "other";
@@ -942,6 +1009,8 @@ export const WWP_API = {
   manage,
   cancelPlan,
   resumePlan,
+  previewCycle,
+  changeCycle,
   report,
   addSource,
   changes,

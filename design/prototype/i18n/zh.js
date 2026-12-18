@@ -1901,6 +1901,27 @@ WWPL10N.add("zh", {
   "One moment. Your plan and places load here.": "请稍候。你的方案和地点会在这里加载。",
   "It can't be moved to a new account.": "无法转移到新账号。",
   "Cancelling": "正在取消",
+  "Switch to yearly": "改为按年付费",
+  "Switch to monthly": "改为按月付费",
+  "Switch to yearly?": "改为按年付费？",
+  "Switch to monthly?": "改为按月付费？",
+  "Working out today’s price": "正在计算今天的金额",
+  "Couldn’t get today’s price. Try again in a minute.": "无法获取今天的金额，请一分钟后再试。",
+  "Keep monthly": "保持按月",
+  "Keep yearly": "保持按年",
+  "Switch at renewal": "在续订日更改",
+  "Stay on yearly": "继续按年",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "正在确认付款。付款完成后，你的方案会显示为按年。",
+  "You stay on yearly.": "你将继续按年付费。",
+  "Switching": "正在更改",
+  "You go back to Free when the 7 days end.": "7 天结束后会回到免费版。",
+  "your account": "我的账号",
+  "Your plan can’t switch right now. Reload the page and check it.": "现在无法更改付费周期。请刷新页面查看你的方案。",
+  "30 days of Pro": "30 天 Pro",
+  "It does not renew, so there is nothing to cancel.": "不会自动续订，所以无需取消。",
+  "for your team": "团队版",
+  "Set up with us": "由我们为你设置",
+  "To change seats or billing, write to": "如需更改人数或付款方式，请发邮件至",
   "Hide this notice": "隐藏此通知",
   "SIGN-UPS PAUSED": "暂停注册",
   "New sign-ups are paused": "暂停新用户注册",
@@ -1912,6 +1933,42 @@ WWPL10N.add("zh", {
   "New sign-ups are paused for now.": "目前暂停新用户注册。"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "今天支付 $1：年费减去本月未使用的部分。之后从 $t3 起每年 $$2。"
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "按年方案保留到 $t1。之后每月 $$2。今天不收费。"
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "更改并支付 $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "按年至 $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "之后每月 $$1。"
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "已改为按年。将于 $t1 续订。"
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "你的方案将于 $t1 改为按月。"
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1，按年。$t2起按月"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments 会把收据发到 $1。可随时在我的账号中取消。"
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1 由 Google Play 收费，请在 Google Play 中更改或取消。"
@@ -3445,7 +3502,7 @@ WWPL10N.add("zh", {
    "$1 其他地方"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "|$t1。$t2取消前会自动续费。可随时在$t3中取消，已付费周期结束前仍可使用 Pro。"
   ],
   [
@@ -3461,7 +3518,7 @@ WWPL10N.add("zh", {
    "$1，$4年$t3$2日"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "可随时在$t1中取消。"
   ],
   [
@@ -3545,7 +3602,7 @@ WWPL10N.add("zh", {
    "$t1、$t2、$t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "我们已把这张收据发到你的邮箱。$t1"
   ],
   [
