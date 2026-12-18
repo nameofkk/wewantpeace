@@ -15,8 +15,11 @@ export async function adminFetch<T>(
   path: string,
   opts?: { method?: string; body?: unknown }
 ): Promise<T> {
+  // 개발용 X-Dev-UID 는 운영 빌드에서 절대 쓰지 않는다 (누가 localStorage 에 넣어도 무시)
   const devUid =
-    typeof window !== "undefined" ? localStorage.getItem("dev_uid") : null;
+    process.env.NODE_ENV !== "production" && typeof window !== "undefined"
+      ? localStorage.getItem("dev_uid")
+      : null;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (devUid) {
     headers["X-Dev-UID"] = devUid;

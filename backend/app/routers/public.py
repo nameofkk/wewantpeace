@@ -21,6 +21,20 @@ from backend.app.services.geo_safety import blur_point
 router = APIRouter(prefix="/public", tags=["public"])
 
 
+@router.get("/site-config")
+async def site_config(response: Response):
+    """앱·웹이 읽는 운영 스위치 (관리 콘솔 > 설정). 인증 불필요.
+
+    maintenance_mode: 켜지면 관리자 말고는 점검 안내만 보이게 할 것
+    allow_signup: 꺼지면 새 가입 화면을 닫을 것 (서버도 새 계정 만들기를 막는다)
+    notice_banner: 비어 있지 않으면 화면 맨 위 공지 띠로 보일 것
+    """
+    from backend.app.services.site_settings import read_site_settings
+
+    response.headers["Cache-Control"] = "public, max-age=30"
+    return await read_site_settings()
+
+
 @router.get("/weekly-summary")
 async def weekly_summary(
     response: Response,
