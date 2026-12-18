@@ -680,6 +680,9 @@ html.adm #main-content{display:contents}
 html.adm .chk{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.03);cursor:pointer}
 html.adm .chk small{margin-left:auto;color:var(--mut)}
 html.adm .chk+.chk{margin-top:4px}
+/* 휴대폰 한 줄 카드: 마지막 장에 카드 하나만 남아 텅 비면 여백을 조금 줄여 한 장에 하나 더 들어가게 합니다 */
+html.adm .cards.tight{gap:8px}
+html.adm .cards.tight>.card{gap:4px;padding-top:8px;padding-bottom:8px}
 /* 로그인·관리자 확인 화면 (엔진이 뜨기 전): 상단 바와 같은 칠한 강철 판 하나 */
 html.adm .gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 18% 0%,#1d2530 0%,#151b24 55%,#10151c 100%)}
 html.adm .gp{position:relative;display:grid;justify-items:center;gap:14px;width:min(400px,100%);padding:32px 26px 24px;border-radius:12px;background:var(--grain),linear-gradient(180deg,#334050,#2b3543 55%,#262f3c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.5),0 22px 48px rgba(0,0,0,.5);text-align:center}

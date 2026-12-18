@@ -211,11 +211,15 @@ function fitList(){
  if(card){const g=box.querySelector('.cards'),cs=getComputedStyle(g),cols=cs.gridTemplateColumns.split(' ').length,gap=parseFloat(cs.rowGap)||0,pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
   // 한 줄에 카드 하나(휴대폰): 카드 높이가 제각각이라 개수 대신 실제 높이로 장을 나눕니다
   if(cols===1){const key=['c',CUR,S.tab,box.clientWidth,H,rows.map(r=>r.id+(r._v||'')).join(',')].join('|');
-   if(S.pk!==key){box.innerHTML=cardsHtml(V,rows,S);const g2=box.querySelector('.cards');S.packs=evenSplit([...g2.children].map(c=>c.offsetHeight),gap,H-pad);S.pk=key}
+   if(S.pk!==key){S.tight=false;box.innerHTML=cardsHtml(V,rows,S);const g2=box.querySelector('.cards');
+    // 장마다 가장 덜 찬 정도(0~1). 카드 하나만 남은 장이 40%를 못 채우면 여백을 줄인 모양(tight)으로 한 번 더 나눠 봅니다
+    const cut=()=>{const hs=[...g2.children].map(c=>c.offsetHeight),gp=parseFloat(getComputedStyle(g2).rowGap)||0,P=evenSplit(hs,gp,H-pad);return{P,min:Math.min(...P.map(L=>(L.reduce((a,i)=>a+hs[i],0)+gp*(L.length-1))/(H-pad)))}};
+    let r=cut();if(r.P.length>1&&r.min<.42){g2.classList.add('tight');const t=cut();if(t.P.length<r.P.length||t.min>r.min){r=t;S.tight=true}else g2.classList.remove('tight')}
+    S.packs=r.P;S.pk=key}
    const N=S.packs.length;S.page=Math.max(0,Math.min(S.page,N-1));const ix=S.packs[S.page],sl=ix.map(i=>rows[i]);S.vis=sl;S.per=Math.max(...S.packs.map(p=>p.length));
    box.innerHTML=cardsHtml(V,sl,S);pager($('#pgr'),S.page,N,ix[0]+1,ix[ix.length-1]+1,rows.length,V.unit||'개');return}
-  const h=Math.max(...[...g.children].map(c=>c.offsetHeight));cap=cols*Math.max(1,Math.floor((H-pad+gap)/(h+gap)))}
- else{// 표: 줄마다 높이가 달라(두 줄로 접힌 칸) 실제 높이로 장을 나눕니다. 칸 너비는 고정이라 한 번 재면 됩니다
+  S.tight=false;const h=Math.max(...[...g.children].map(c=>c.offsetHeight));cap=cols*Math.max(1,Math.floor((H-pad+gap)/(h+gap)))}
+ else{S.tight=false;// 표: 줄마다 높이가 달라(두 줄로 접힌 칸) 실제 높이로 장을 나눕니다. 칸 너비는 고정이라 한 번 재면 됩니다
   const key=['t',CUR,S.tab,box.clientWidth,H,rows.map(r=>r.id+(r._v||'')).join(',')].join('|');
   if(S.pk!==key){box.innerHTML=tableHtml(V,rows,S);const th=box.querySelector('thead').getBoundingClientRect().height;S.packs=evenSplit([...box.querySelectorAll('tbody tr')].map(t=>t.getBoundingClientRect().height),0,H-th-2);S.pk=key}
   const N=S.packs.length;S.page=Math.max(0,Math.min(S.page,N-1));const ix=S.packs[S.page],sl=ix.map(i=>rows[i]);S.vis=sl;S.per=Math.max(...S.packs.map(p=>p.length));
@@ -230,7 +234,7 @@ function fitList(){
    거르기·찾기·정렬은 서버에 맡기고, 한 장에 들어가는 줄 수는 줄의 실제 높이를 재서 정합니다 */
 function fitRemote(V,S,box){
  const R=V.remote,key=CUR+'|'+S.tab+'|'+R.key(S)+'|'+S.q+'|'+JSON.stringify(S.sort||V.sort||'');
- if(!S.rm||S.rm.key!==key)S.rm={key,total:null,chunks:{},err:null,busy:{},maxh:0};
+ if(!S.rm||S.rm.key!==key)S.rm={key,total:null,chunks:{},err:null,busy:{},maxh:0};S.tight=false;
  const M=S.rm,size=R.size||100,k=CUR;
  const load=c=>{if(M.chunks[c]||M.busy[c])return;M.busy[c]=1;Promise.resolve(R.fetch(S,c,size)).then(r=>{M.chunks[c]=r.rows;M.total=r.total;M.err=null;if(R.after)R.after(r,S)},e=>{M.err=e}).finally(()=>{delete M.busy[c];if(CUR===k&&S.rm===M&&$('#lst')){UPD=new Date();const u=$('#upd');if(u)u.textContent=hm(UPD)+':'+p2(UPD.getSeconds());if(V.stats)refreshStats();chrome();fitList()}})};
  const range=(off,len)=>{const out=[];let miss=false;for(let i=off;i<Math.min(off+len,M.total);i++){const c=Math.floor(i/size)+1;if(!M.chunks[c]){load(c);miss=true;continue}out.push(M.chunks[c][i%size])}return miss?null:out.filter(Boolean)};
@@ -279,7 +283,7 @@ function tableHtml(V,rows,S){
  const sortable=c=>c.s&&(!V.remote||(V.remote.sorts||[]).includes(c.k));
  return `<table class="tb"><thead><tr>${cb?`<th class="cb"><input type="checkbox" data-act="selall" aria-label="이 장 모두 고르기"${all?' checked':''}></th>`:''}${V.cols.map(c=>`<th class="${c.pri?'p'+c.pri:''} ${c.al||''}"${c.w?` style="width:${c.w}"`:''}>${sortable(c)?`<button data-act="sort" data-k="${c.k}">${esc(c.l)}${sortIc(S,c,V)}</button>`:esc(c.l)}</th>`).join('')}${V.rowAct?'<th class="ra"><span class="sr">작업</span></th>':''}</tr></thead><tbody>${rows.map(r=>`<tr data-id="${esc(r.id)}"${S.sel.has(r.id)?' class="sel"':''}${V.dim&&V.dim(r)?' data-dim':''}>${cb?`<td class="cb"><input type="checkbox" data-act="sel" aria-label="고르기"${S.sel.has(r.id)?' checked':''}></td>`:''}${V.cols.map(c=>`<td class="${c.pri?'p'+c.pri:''} ${c.al||''}">${cell(c,r)}</td>`).join('')}${V.rowAct?`<td class="ra"><button class="ib sm" data-act="rowmenu" aria-label="작업 더 보기" aria-haspopup="menu">${ic('more')}</button></td>`:''}</tr>`).join('')}</tbody></table>`;
 }
-function cardsHtml(V,rows,S){return `<div class="cards">${rows.map(r=>V.card?V.card(r,S):autoCard(V,r,S)).join('')}</div>`}
+function cardsHtml(V,rows,S){return `<div class="cards${S&&S.tight?' tight':''}">${rows.map(r=>V.card?V.card(r,S):autoCard(V,r,S)).join('')}</div>`}
 function autoCard(V,r,S){
  const c0=V.cardT?V.cols.find(c=>c.k===V.cardT):V.cols[0],rest=V.cols.filter(c=>c!==c0),stc=rest.find(c=>c.st);
  const pool=rest.filter(c=>c!==stc&&!c.nocard),meta=[...pool.filter(c=>!c.pri),...pool.filter(c=>c.pri===2),...pool.filter(c=>c.pri===3)].slice(0,V.cardN||2);
