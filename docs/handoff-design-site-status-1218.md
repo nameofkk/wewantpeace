@@ -243,6 +243,11 @@ main 의 #74(요금제 관리)·#76(알림 개수)·#78(첫 진입 덮개)을 �
 | window (창문 화면) | 24 | 0 |
 | 합계 | 1488 | **0** |
 
+그 뒤 main 에 #80(요금제 월간↔연간 바꾸기)·#81(약관 해지 경로 문구)이 들어와 한 번 더 합쳤습니다. 이때 바뀐 화면만 다시 봤습니다(`wait.html` 은 main 과 같아서 위 결과 그대로):
+
+- `node design/prototype/check/run.js s181 "" story,site,signup,account,window` (12가지 크기): 408개 조합, 문제 0건
+- `node design/prototype/check/run.js s181p p390,t768,l1440 pages`: 532개 조합, 문제 0건
+
 검사 도구도 하나 고쳤습니다(`design/prototype/check/run.js`, main 에도 있던 문제): 이야기(story) 단계가 시험용으로 만든 빈 `window.WWP_API` 를 지우지 않아서, 다음 가입(signup) 단계가 운영 사이트로 착각해 닉네임 칸이 안 나오고 검사가 멈췄습니다. 이제 단계 시작 전 값을 적어 두었다가 끝나면 되돌립니다.
 
 검사 중 찾아서 고친 것 (12월 18일 첫 작업 때):
