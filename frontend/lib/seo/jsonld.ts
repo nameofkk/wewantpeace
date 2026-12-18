@@ -27,12 +27,13 @@ const organization = {
   logo: { "@type": "ImageObject", url: LOGO_URL, width: 512, height: 512 },
   image: OG_IMAGE_URL,
   description:
-    "Live war map and global conflict tracker. A change is marked verified when three independent outlets report it, and each one is named.",
+    "A world conflict briefing for people who want peace. A change is marked verified when three independent outlets report it, and each one is named.",
   email: "hello@wewantpeace.live",
+  // 우리 것으로 확인된 곳만 적는다 (12/18). sameAs 는 "이 계정도 우리"라는 선언이라, 남의 계정을 적으면 검색·AI 가 그 글을 우리 것으로 읽는다.
+  // x.com/wewantpeace_ 는 남의 계정으로 보여 뺐다 (옛 x.com/WeWantPeaceNews 는 정지). Threads·Instagram 은 주인 확인 전까지 뺀다.
+  // 텔레그램 채널은 소개 글이 우리 주소를 가리킨다.
   sameAs: [
-    "https://x.com/wewantpeace_",
-    "https://www.threads.net/@wewantpeace.live",
-    "https://www.instagram.com/wewantpeace.live",
+    "https://t.me/wewantpeace_live",
     "https://play.google.com/store/apps/details?id=com.wewantpeace.app",
     // github.com/nameofkk/wewantpeace-methodology 는 옛 0~100 점수·KScore 설명이라 고치기 전까지 넣지 않는다 (12/17)
   ],
