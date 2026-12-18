@@ -461,6 +461,8 @@ async def dodo_webhook(
         await _handle_subscription_active(event.data, db)
     elif event_type == "subscription.renewed":
         await _handle_subscription_renewed(event.data, db)
+    elif event_type == "subscription.plan_changed":
+        await _handle_subscription_plan_changed(event.data, db)
     elif event_type == "subscription.cancelled":
         await _handle_subscription_cancelled(event.data, db)
     elif event_type == "subscription.expired":
@@ -540,6 +542,8 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
         existing.plan = plan
         existing.dodo_product_id = product_id
         existing.billing_interval = billing_interval
+        if getattr(data, "recurring_pre_tax_amount", None) is not None:
+            existing.amount = data.recurring_pre_tax_amount
         existing.expires_at = expires_at if billing_interval != "lifetime" else None
         existing.next_billing_at = next_billing if billing_interval != "lifetime" else None
         existing.started_at = now
@@ -646,6 +650,8 @@ async def _handle_subscription_renewed(data, db: AsyncSession) -> None:
 
     now = datetime.now(timezone.utc)
     next_billing = data.next_billing_date
+    # 예약해 둔 주기 변경(연간 → 월간)은 이 갱신 때 상품이 바뀐다. plan_changed 웹훅이 늦거나 빠져도 맞춰 둔다
+    _sync_product(sub, data)
 
     # monthly/annual은 Dodo의 expires_at 대신 next_billing 사용 (2045 버그 방어)
     if sub.billing_interval in ("monthly", "annual"):
@@ -730,6 +736,57 @@ async def _keep_cancelled_after_renewal(sub: Subscription, expires_at, owner_del
             "DodoPayments renewed: 해지 상태 유지 (Dodo 에도 이미 해지됨: %s) dodo_sub=%s expires_at=%s",
             outcome, sub.dodo_subscription_id, sub.expires_at,
         )
+
+
+def _sync_product(sub: Subscription, data) -> bool:
+    """Dodo 가 알려 준 상품이 우리 기록과 다르면 상품·요금제·결제 주기·금액을 맞춘다. 바뀌었으면 True."""
+    pid = getattr(data, "product_id", None)
+    if not pid or pid == sub.dodo_product_id:
+        return False
+    plan = _dodo_product_to_plan(pid)
+    interval = _dodo_product_to_billing_interval(pid)
+    if not plan or interval not in ("monthly", "annual"):
+        logger.error("DodoPayments 상품 변경: 정기 결제 상품이 아님 product_id=%s sub=%s", pid, sub.id)
+        return False
+    sub.dodo_product_id = pid
+    sub.plan = plan
+    sub.billing_interval = interval
+    if getattr(data, "recurring_pre_tax_amount", None) is not None:
+        sub.amount = data.recurring_pre_tax_amount
+    return True
+
+
+async def _handle_subscription_plan_changed(data, db: AsyncSession) -> None:
+    """subscription.plan_changed: 결제 주기 변경 (월간 → 연간은 결제가 끝난 바로 그때, 연간 → 월간은 예약한 결제일에).
+
+    subscriptions.py change-cycle 이 Dodo 에 요청하고, 우리 DB 는 여기서 바뀐다.
+    """
+    dodo_sub_id = data.subscription_id
+    sub = await _find_sub_by_dodo_id(dodo_sub_id, db)
+    if not sub:
+        logger.warning("DodoPayments plan_changed: 구독을 찾을 수 없음 dodo_sub=%s", dodo_sub_id)
+        return
+    now = datetime.now(timezone.utc)
+    changed = _sync_product(sub, data)
+    nb = getattr(data, "next_billing_date", None)
+    if nb and sub.billing_interval in ("monthly", "annual"):
+        sub.next_billing_at = nb
+        sub.expires_at = nb  # 정기 결제는 다음 결제일까지 쓴다 (2045 버그 방어와 같은 규칙)
+    cancel_scheduled = bool(getattr(data, "cancel_at_next_billing_date", False))
+    # 해지한 구독(Dodo 도 해지 예약)은 Dodo 가 기간 끝까지 status=active 라고 보내도 cancelled 그대로 둔다
+    # (예: 연간으로 바꾼 직후 해지했는데 plan_changed 웹훅이 늦게 옴). 해지 예약 없이 active 면 실제로 결제가 이어지는 것이니 active.
+    keep_cancelled = sub.status == "cancelled" and cancel_scheduled
+    if str(getattr(data, "status", "")).endswith("active") and not keep_cancelled:
+        sub.status = "active"
+    sub.auto_renewing = not cancel_scheduled
+    sub.updated_at = now
+    user = (await db.execute(select(User).where(User.id == sub.user_id))).scalar_one_or_none()
+    if user and user.plan == "free" and not getattr(user, "admin_plan_override", False):
+        user.plan = sub.plan
+        await sync_area_activation(user.id, sub.plan, db)
+    await db.flush()
+    logger.info("DodoPayments 요금제 변경: dodo_sub=%s changed=%s interval=%s next=%s",
+                dodo_sub_id, changed, sub.billing_interval, sub.next_billing_at)
 
 
 async def _handle_subscription_cancelled(data, db: AsyncSession) -> None:

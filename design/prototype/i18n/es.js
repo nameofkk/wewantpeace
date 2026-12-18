@@ -1900,9 +1900,77 @@ WWPL10N.add("es", {
   "Checking your account": "Comprobando tu cuenta",
   "One moment. Your plan and places load here.": "Un momento. Tu plan y tus lugares se cargan aquí.",
   "It can't be moved to a new account.": "No se puede pasar a una cuenta nueva.",
-  "Cancelling": "Cancelando"
+  "Cancelling": "Cancelando",
+  "Switch to yearly": "Cambiar a anual",
+  "Switch to monthly": "Cambiar a mensual",
+  "Switch to yearly?": "¿Cambiar a anual?",
+  "Switch to monthly?": "¿Cambiar a mensual?",
+  "Working out today’s price": "Calculando el importe de hoy",
+  "Couldn’t get today’s price. Try again in a minute.": "No pudimos obtener el importe de hoy. Inténtalo de nuevo en un minuto.",
+  "Keep monthly": "Seguir con mensual",
+  "Keep yearly": "Seguir con anual",
+  "Switch at renewal": "Cambiar en la renovación",
+  "Stay on yearly": "Quedarme en anual",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "Confirmando el pago. Tu plan aparecerá como anual cuando se complete.",
+  "You stay on yearly.": "Sigues con el plan anual.",
+  "Switching": "Cambiando",
+  "You go back to Free when the 7 days end.": "Vuelves a Gratis cuando terminen los 7 días.",
+  "your account": "tu cuenta",
+  "Your plan can’t switch right now. Reload the page and check it.": "Ahora no se puede cambiar tu plan. Recarga la página y revísalo.",
+  "30 days of Pro": "30 días de Pro",
+  "It does not renew, so there is nothing to cancel.": "No se renueva, así que no hay nada que cancelar.",
+  "for your team": "para tu equipo",
+  "Set up with us": "Configurado con nosotros",
+  "To change seats or billing, write to": "Para cambiar puestos o la facturación, escribe a",
+  "Receiving": "Recibiendo",
+  "Not received": "No recibido",
+  "Hide this notice": "Ocultar este aviso",
+  "SIGN-UPS PAUSED": "REGISTRO EN PAUSA",
+  "New sign-ups are paused": "Los registros nuevos están en pausa",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Por ahora no aceptamos cuentas nuevas. Si ya tienes una, puedes iniciar sesión.",
+  "Back to the cabin": "Volver a la cabina",
+  "Open without an account": "Sin cuenta puedes usar",
+  "The globe, the board and the list": "El globo, el tablón y la lista",
+  "Following places on this device": "Seguir lugares en este dispositivo",
+  "New sign-ups are paused for now.": "Por ahora no se aceptan registros nuevos."
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "Hoy pagas $1: el precio anual, menos la parte no usada de este mes. Después, $$2 al año a partir del $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "Sigues con el plan anual hasta el $t1. Después, $$2 al mes. Hoy no se cobra nada."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "Cambiar y pagar $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "Anual hasta el $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "Después, $$1 al mes."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "Cambiado a anual. Se renueva el $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "Tu plan pasa a mensual el $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, anual. Mensual desde el $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments envía el recibo a $1. Cancela cuando quieras en tu cuenta."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1 se cobra a través de Google Play. Cámbialo o cancélalo allí."
@@ -3472,7 +3540,7 @@ WWPL10N.add("es", {
    "En otras partes de $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 Se renueva automáticamente hasta que canceles. Cancela cuando quieras en $t3; conservas Pro hasta el final del periodo pagado."
   ],
   [
@@ -3488,7 +3556,7 @@ WWPL10N.add("es", {
    "$1 el $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "Cancela cuando quieras en $t1."
   ],
   [
@@ -3572,7 +3640,7 @@ WWPL10N.add("es", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "Te enviamos este recibo por correo. $t1"
   ],
   [
@@ -3582,6 +3650,10 @@ WWPL10N.add("es", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "Noticias revisadas hoy: $1. En el resumen: $2."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "El inicio de sesión con $1 funcionó, pero no se creó ninguna cuenta. Aquí se cerró tu sesión de $1."
   ]
  ],
  "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(es) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(es) body #layCredL a~a, html:lang(es) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(es) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(es) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(es) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(es) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(es) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(es) #lf .lvf text:nth-of-type(2){font-size:10.5px;letter-spacing:0.6px}html:lang(es) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"

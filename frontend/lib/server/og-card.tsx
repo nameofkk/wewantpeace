@@ -183,8 +183,10 @@ export function ShareCard(props: {
       <div style={{ position: "absolute", left: 64, top: 56, width: 616, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", fontSize: 26, fontWeight: 600 }}>
           <svg viewBox="0 0 28 28" width="40" height="40" style={{ marginRight: 12 }}>
+            {/* 작은 마크 새 모양(12-18 디자인 #178 7장): 팔각 창 안에 오른쪽으로 살짝 올라가는 지구 수평선. 옛 굽은 선 + 점은 작을 때 찡그린 얼굴로 읽혔다 */}
+            <path d="M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z" fill="#fff" opacity="0.9" />
+            <path d="M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14" fill="none" stroke="#fff" strokeWidth="0.9" opacity="0.6" strokeLinecap="round" />
             <path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="#fff" strokeWidth="1.6" />
-            <circle cx="18" cy="9.6" r="1.8" fill="#fff" />
           </svg>
           WeWantPeace
         </div>

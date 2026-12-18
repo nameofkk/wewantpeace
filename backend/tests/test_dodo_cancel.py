@@ -558,3 +558,22 @@ async def test_renewal_after_cancel_then_resume_renews_normally(db, fake_dodo, m
 
     assert sub.status == "active" and sub.auto_renewing is True and sub.expires_at == paid_through
     assert dodo.updates == [("sub_cr", {"cancel_at_next_billing_date": True})]  # 처음 해지 한 번뿐
+
+
+@pytest.mark.parametrize("dodo_cancel_scheduled, expected_status, expected_renew",
+                         [(True, "cancelled", False), (False, "active", True)])
+@pytest.mark.asyncio
+async def test_plan_changed_keeps_scheduled_cancel(db, monkeypatch, dodo_cancel_scheduled, expected_status, expected_renew):
+    """해지한 구독에 주기 변경 웹훅(subscription.plan_changed)이 늦게 와도, Dodo 도 해지 예약이면 cancelled 그대로.
+    Dodo 가 해지 예약 없이 active 라고 하면(Dodo 에서 해지를 되돌림) 실제로 결제가 이어지니 active."""
+    monkeypatch.setattr(settings, "dodo_product_pro_annual", "prod_pro_y", raising=False)
+    user = await _user(db)
+    sub = await _web_sub(db, user, "sub_pc", status="cancelled", cancelled_at=NOW(), auto_renewing=False,
+                         dodo_product_id="prod_pro_m")
+
+    await dodo_router._handle_subscription_plan_changed(
+        _event("sub_pc", product_id="prod_pro_y", status="active", recurring_pre_tax_amount=6499,
+               cancel_at_next_billing_date=dodo_cancel_scheduled, next_billing_date=NOW() + timedelta(days=365)), db)
+
+    assert sub.billing_interval == "annual"  # 상품·주기는 Dodo 를 따른다
+    assert sub.status == expected_status and sub.auto_renewing is expected_renew

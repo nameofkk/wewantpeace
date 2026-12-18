@@ -1899,9 +1899,77 @@ WWPL10N.add("ko", {
   "Checking your account": "계정을 확인하는 중",
   "One moment. Your plan and places load here.": "잠시 기다려 주세요. 플랜과 장소를 여기로 불러옵니다.",
   "It can't be moved to a new account.": "새 계정으로 옮길 수 없습니다.",
-  "Cancelling": "해지하는 중"
+  "Cancelling": "해지하는 중",
+  "Switch to yearly": "연간으로 바꾸기",
+  "Switch to monthly": "월간으로 바꾸기",
+  "Switch to yearly?": "연간으로 바꿀까요?",
+  "Switch to monthly?": "월간으로 바꿀까요?",
+  "Working out today’s price": "오늘 낼 금액을 계산하는 중",
+  "Couldn’t get today’s price. Try again in a minute.": "오늘 낼 금액을 불러오지 못했습니다. 1분 뒤 다시 시도해 주세요.",
+  "Keep monthly": "월간 유지",
+  "Keep yearly": "연간 유지",
+  "Switch at renewal": "갱신일에 바꾸기",
+  "Stay on yearly": "연간 그대로 두기",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "결제를 확인하는 중입니다. 결제가 끝나면 플랜이 연간으로 표시됩니다.",
+  "You stay on yearly.": "연간 플랜을 그대로 씁니다.",
+  "Switching": "바꾸는 중",
+  "You go back to Free when the 7 days end.": "7일이 지나면 무료로 돌아갑니다.",
+  "your account": "내 계정",
+  "Your plan can’t switch right now. Reload the page and check it.": "지금은 주기를 바꿀 수 없습니다. 페이지를 새로고침해 플랜을 확인해 주세요.",
+  "30 days of Pro": "Pro 30일",
+  "It does not renew, so there is nothing to cancel.": "자동 갱신되지 않아 해지할 것이 없습니다.",
+  "for your team": "팀용",
+  "Set up with us": "저희와 직접 설정한 플랜",
+  "To change seats or billing, write to": "인원이나 결제를 바꾸려면 메일 주세요:",
+  "Receiving": "수신 중",
+  "Not received": "수신 실패",
+  "Hide this notice": "이 공지 숨기기",
+  "SIGN-UPS PAUSED": "가입 잠시 중단",
+  "New sign-ups are paused": "새 가입을 잠시 받지 않습니다",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "지금은 새 계정을 만들 수 없습니다. 이미 계정이 있다면 로그인할 수 있습니다.",
+  "Back to the cabin": "캐빈으로 돌아가기",
+  "Open without an account": "계정 없이 쓸 수 있는 것",
+  "The globe, the board and the list": "지구본, 게시판, 목록",
+  "Following places on this device": "이 기기에서 장소 팔로우",
+  "New sign-ups are paused for now.": "지금은 새 가입을 받지 않습니다."
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "오늘 $1 결제됩니다. 연간 요금에서 이번 달에 남은 기간만큼 뺀 금액입니다. 그 뒤 $t3부터 1년에 $$2입니다."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "$t1까지 연간 플랜을 씁니다. 그 뒤 매달 $$2입니다. 오늘은 결제되지 않습니다."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "바꾸고 $1 결제하기"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "$t1까지 연간"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "그 뒤 매달 $$1입니다."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "연간으로 바꿨습니다. $t1에 갱신됩니다."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "$t1부터 월간 플랜으로 바뀝니다."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, 연간. $t2부터 월간"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments가 $1 로 영수증을 보냅니다. 내 계정에서 언제든 해지할 수 있습니다."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1은(는) Google Play에서 결제됩니다. 바꾸거나 해지하려면 Google Play에서 하세요."
@@ -3435,7 +3503,7 @@ WWPL10N.add("ko", {
    "$1의 다른 곳"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "|$t1. $t2 해지할 때까지 자동으로 갱신됩니다. 언제든 $t3에서 해지할 수 있고 결제한 기간이 끝날 때까지 Pro를 쓸 수 있습니다."
   ],
   [
@@ -3451,7 +3519,7 @@ WWPL10N.add("ko", {
    "$1, $4년 $t3 $2일"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "언제든 $t1에서 해지할 수 있습니다."
   ],
   [
@@ -3535,7 +3603,7 @@ WWPL10N.add("ko", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "이 영수증을 메일로 보냈습니다. $t1"
   ],
   [
@@ -3545,6 +3613,10 @@ WWPL10N.add("ko", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "오늘 확인한 기사 $1건, 브리핑에 오른 변화 $2건."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 로그인은 됐지만 계정은 만들어지지 않았습니다. 이 화면에서 $1 로그인도 해제했습니다."
   ]
  ],
  "css": "/* 한국어: 낱말(어절) 단위로 줄을 바꿉니다. 대문자 변환은 한글에 뜻이 없어 그대로 둡니다 */\nhtml:lang(ko) #v2root, html:lang(ko) body{word-break:keep-all}\nhtml:lang(ko) .pn.pgc>.ph b::after{content:\", 이어짐\"}\n/* 편지 도장: 날짜 줄(\"WWP 데스크 · 2026년 12월 21일\")이 도장 테두리 밖으로 나가지 않게 글자 크기·자간을 줄임 */\nhtml:lang(ko) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:.5px}\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ko) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ko) body .lw3 div{gap:.3em}html:lang(ko) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ko) body .st h1{font-size:clamp(28px,3vw,44px)}}\n/* 지도 레이어 한 줄 설명(휴대폰): 짧은 설명이 제목 뒤에서 두 줄로 갈라지지 않게, 남은 자리에 다 안 들어가면 통째로 다음 줄로 보냄 */\n@media(max-width:600px){html:lang(ko) body .lyro .lysh{display:inline-block;max-width:100%}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ko) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ko) body .rk .spk{display:none}}"

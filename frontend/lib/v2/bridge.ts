@@ -28,6 +28,7 @@ export type V2Code =
   | "cancelled" // 사용자가 창을 닫음
   | "notfound" // 대상(소식·구독)이 없음
   | "invalid" // 서버가 입력을 거절
+  | "closed" // 새 가입을 잠시 받지 않음 (관리 콘솔 > 설정 > 새 가입 받기 꺼짐, 서버 403 signup_closed)
   | "network" // 연결 실패·시간 초과
   | "server"; // 그 밖의 서버 오류
 export type V2Result<T = null> = { ok: true; data: T } | { ok: false; code: V2Code; detail?: string; limit?: number };
@@ -46,6 +47,8 @@ export interface V2Session {
   // lifetime 평생 · trial 카드 없는 7일 체험 · promo 프로모 코드 · pass 여행 패스 · grant 관리자가 켠 등급(결제 없음) · business 업무용 · null 무료
   kind: "web" | "store" | "lifetime" | "trial" | "promo" | "pass" | "grant" | "business" | null;
   until: string | null; // 자동 갱신 없이 끝나는 날 (체험·프로모·패스·해지한 구독, ISO)
+  switchTo: V2Cycle | null; // 예약된 결제 주기 변경 (연간 → 월간은 다음 결제일에 바뀐다, 2026-12-18)
+  switchAt: string | null; // 그 변경이 일어나는 날 (ISO)
   follows: string[]; // 국가 코드
   marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
   marketingAt: string | null; // 동의한 날 (ISO). 설정 화면에 '동의한 날'로 보여 줍니다 (정보통신망법 제50조)
@@ -92,6 +95,7 @@ function codeOf(status: number, body: unknown): V2Code {
     // 한도(LIMIT_REACHED, 옛 FREE_AREA_LIMIT)와 요금제 부족(PLAN_REQUIRED)은 로그인 문제가 아니라 요금제 안내로
     const c = typeof d === "object" && d ? d.code || d.error || "" : "";
     if (/limit/i.test(c) || c === "PLAN_REQUIRED") return "limit";
+    if (c === "signup_closed") return "closed";
     return "auth";
   }
   return "server";
@@ -208,12 +212,43 @@ interface SubOut {
   expires_at?: string | null;
   cancelled_at?: string | null;
   trial_end?: string | null;
+  scheduled_interval?: string | null; // 예약된 결제 주기 변경 (monthly)
+  scheduled_at?: string | null;
 }
 interface AreaOut {
   id: number;
   area_type: string;
   country_code: string | null;
   is_active: boolean;
+}
+
+/* ── 운영 스위치 (관리 콘솔 > 설정) ───────────────────────── */
+
+export type SiteConfig = { maintenance_mode: boolean; allow_signup: boolean; notice_banner: string };
+let siteCache: { at: number; r: Promise<V2Result<SiteConfig>> } | null = null;
+
+/**
+ * GET /public/site-config: 점검 중, 새 가입 받기, 공지 띠. 로그인 없이 읽는다.
+ * 첫 화면(V2App)과 캐빈이 거의 같은 때에 읽으므로 30초 동안은 처음 받은 답을 같이 쓴다.
+ * fresh 는 점검 화면의 "다시 확인"처럼 지금 값을 꼭 봐야 할 때 (브라우저·중간 캐시도 건너뛴다).
+ */
+function siteConfig(o: { fresh?: boolean } = {}): Promise<V2Result<SiteConfig>> {
+  const now = Date.now();
+  if (!o.fresh && siteCache && now - siteCache.at < 30_000) return siteCache.r;
+  const r = call<SiteConfig>("/public/site-config", { auth: false, query: o.fresh ? { t: now } : undefined }).then((x) =>
+    x.ok
+      ? ok({
+          maintenance_mode: x.data?.maintenance_mode === true,
+          allow_signup: x.data?.allow_signup !== false,
+          notice_banner: String(x.data?.notice_banner || "").trim().slice(0, 120),
+        })
+      : x,
+  );
+  siteCache = { at: now, r };
+  void r.then((x) => {
+    if (!x.ok && siteCache?.r === r) siteCache = null; // 실패한 답은 들고 있지 않는다
+  });
+  return r;
 }
 
 async function session(): Promise<V2Result<V2Session>> {
@@ -237,11 +272,19 @@ async function session(): Promise<V2Result<V2Session>> {
     pass: false,
     kind: null,
     until: null,
+    switchTo: null,
+    switchAt: null,
   };
   const tok = await idToken();
   if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
 
   const me = await call<MeOut>("/me");
+  if (!me.ok && me.code === "closed") {
+    // 구글·애플·이메일 로그인은 됐지만 새 가입을 막아 우리 계정이 안 만들어졌다.
+    // Firebase 에만 로그인된 어중간한 상태로 두지 않고 여기서 로그아웃한다 (캐빈 문구: "여기서 로그아웃했습니다")
+    await signOut();
+    return me;
+  }
   if (!me.ok) {
     // 파이어베이스 로그인은 됐지만 우리 서버에 가입 전
     if (me.code === "notfound" || me.code === "auth") {
@@ -319,6 +362,8 @@ async function session(): Promise<V2Result<V2Session>> {
     pass,
     kind,
     until: stops ? live?.expires_at ?? live?.trial_end ?? null : null,
+    switchTo: live?.scheduled_interval ? CYCLE_IN[live.scheduled_interval] ?? null : null,
+    switchAt: live?.scheduled_interval ? live?.scheduled_at ?? null : null,
   };
   scheduleResume();
   return ok(out);
@@ -390,6 +435,10 @@ async function emailSignIn(email: string, password: string): Promise<V2Result<V2
 /** 이메일로 새 계정. 만든 뒤 등록 단계(register)가 이어진다 */
 async function emailSignUp(email: string, password: string): Promise<V2Result<V2Session>> {
   if (password.length < 8) return fail("weak");
+  // 새 가입을 막아 두었으면 Firebase 계정을 만들기 전에 멈춘다 (만든 뒤 403 이면 Firebase 쪽에 빈 계정이 남는다).
+  // 설정을 못 읽으면 막지 않고 진행한다: 서버가 403 으로 한 번 더 막는다
+  const sc = await siteConfig();
+  if (sc.ok && sc.data.allow_signup === false) return fail("closed");
   try {
     await (await auth()).createEmailUser(email.trim(), password);
   } catch (e) {
@@ -794,6 +843,65 @@ async function resumePlan(): Promise<V2Result<V2PlanChange>> {
   return ok({ session: s.ok ? s.data : null });
 }
 
+/** 결제 주기 바꾸기 미리보기: 오늘 얼마를 내는지 (월간 → 연간), 연간 → 월간은 오늘 0원이고 결제일부터 월간 */
+export type V2CyclePreview = {
+  when: "now" | "next_billing_date" | "same";
+  charge: number; // 오늘 결제 금액 (가장 작은 단위, 센트)
+  currency: string;
+  next: string | null; // 바꾼 뒤 다음 결제일 (now) 또는 바뀌는 날 (next_billing_date), ISO
+  store?: { name: string; url: string };
+};
+
+type CycleOut = {
+  status?: string;
+  code?: string;
+  when?: V2CyclePreview["when"];
+  charge?: number;
+  currency?: string;
+  next_billing_at?: string | null;
+  at?: string | null;
+  store?: string;
+  manage_url?: string;
+};
+const INTERVAL_OUT = { m: "monthly", y: "annual" } as const;
+
+async function previewCycle(c: "m" | "y"): Promise<V2Result<V2CyclePreview>> {
+  const r = await call<CycleOut>("/subscriptions/change-cycle/preview", { method: "POST", auth: true, body: { interval: INTERVAL_OUT[c] } });
+  if (!r.ok) return r;
+  const d = r.data;
+  if (d.status === "store_change_required")
+    return ok({ when: "same", charge: 0, currency: "USD", next: null, store: { name: d.store || "", url: d.manage_url || "" } });
+  return ok({ when: d.when ?? "same", charge: d.charge ?? 0, currency: d.currency || "USD", next: d.next_billing_at ?? d.at ?? null });
+}
+
+export type V2CycleChange = V2PlanChange & {
+  /** 연간 결제가 아직 확인 중 (결제사 알림이 오면 저절로 바뀐다) */
+  pending?: boolean;
+  /** 예약해 둔 변경을 취소하고 지금 주기를 그대로 둠 */
+  kept?: boolean;
+};
+
+/**
+ * 결제 주기 바꾸기 (웹 정기 결제만, 서버 /subscriptions/change-cycle).
+ * 월간 → 연간은 바로 결제하고, 우리 DB 는 결제사 알림(웹훅)이 오면 바뀌어서 몇 초 기다리며 다시 읽는다.
+ * 연간 → 월간은 다음 결제일로 예약된다. 지금 주기를 다시 고르면 예약을 취소한다.
+ */
+async function changeCycle(c: "m" | "y"): Promise<V2Result<V2CycleChange>> {
+  const r = await call<CycleOut>("/subscriptions/change-cycle", { method: "POST", auth: true, body: { interval: INTERVAL_OUT[c] } });
+  if (!r.ok) return r;
+  const d = r.data;
+  if (d.status === "store_change_required") return ok({ session: null, store: { name: d.store || "", url: d.manage_url || "" } });
+  trackEvent("subscription_change_cycle", { source: "v2", to: INTERVAL_OUT[c], code: d.code || "" });
+  let s = await session();
+  if (d.status === "pending")
+    for (let i = 0; i < 5 && s.ok && s.data.cycle !== "y"; i++) {
+      await new Promise((res) => setTimeout(res, 1500));
+      s = await session();
+    }
+  const sess = s.ok ? s.data : null;
+  return ok({ session: sess, pending: d.status === "pending" && sess?.cycle !== "y", kept: d.code === "CYCLE_CHANGE_CANCELLED" });
+}
+
 /* ── 오류 신고·출처 추가 ────────────────────────────────── */
 
 export type V2Mistake = "wrong_topic" | "wrong_country" | "wrong_place" | "wrong_facts" | "duplicate" | "other";
@@ -870,6 +978,7 @@ function track(name: string, props?: Record<string, unknown>) {
 }
 
 export const WWP_API = {
+  siteConfig,
   session,
   signIn,
   emailSignIn,
@@ -899,6 +1008,8 @@ export const WWP_API = {
   manage,
   cancelPlan,
   resumePlan,
+  previewCycle,
+  changeCycle,
   report,
   addSource,
   changes,

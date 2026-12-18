@@ -1900,9 +1900,77 @@ WWPL10N.add("ar", {
   "Checking your account": "نتحقق من حسابك",
   "One moment. Your plan and places load here.": "لحظة واحدة. تظهر خطتك وأماكنك هنا.",
   "It can't be moved to a new account.": "لا يمكن نقلها إلى حساب جديد.",
-  "Cancelling": "جارٍ الإلغاء"
+  "Cancelling": "جارٍ الإلغاء",
+  "Switch to yearly": "التحويل إلى السنوي",
+  "Switch to monthly": "التحويل إلى الشهري",
+  "Switch to yearly?": "التحويل إلى السنوي؟",
+  "Switch to monthly?": "التحويل إلى الشهري؟",
+  "Working out today’s price": "نحسب مبلغ اليوم",
+  "Couldn’t get today’s price. Try again in a minute.": "تعذّر جلب مبلغ اليوم. حاول مرة أخرى بعد دقيقة.",
+  "Keep monthly": "الإبقاء على الشهري",
+  "Keep yearly": "الإبقاء على السنوي",
+  "Switch at renewal": "التحويل عند التجديد",
+  "Stay on yearly": "البقاء على السنوي",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "نتحقق من الدفع. ستظهر خطتك سنوية بعد اكتماله.",
+  "You stay on yearly.": "تبقى على الخطة السنوية.",
+  "Switching": "جارٍ التحويل",
+  "You go back to Free when the 7 days end.": "تعود إلى الخطة المجانية عند انتهاء الأيام السبعة.",
+  "your account": "حسابك",
+  "Your plan can’t switch right now. Reload the page and check it.": "لا يمكن تحويل خطتك الآن. أعد تحميل الصفحة وتحقق منها.",
+  "30 days of Pro": "30 يومًا من Pro",
+  "It does not renew, so there is nothing to cancel.": "لا يتجدد، لذا لا يوجد ما يُلغى.",
+  "for your team": "لفريقك",
+  "Set up with us": "مُعدّ بالتنسيق معنا",
+  "To change seats or billing, write to": "لتغيير عدد المقاعد أو الفوترة، راسلنا على",
+  "Receiving": "جارٍ الاستقبال",
+  "Not received": "لم يُستقبل",
+  "Hide this notice": "إخفاء هذا الإشعار",
+  "SIGN-UPS PAUSED": "التسجيل متوقف",
+  "New sign-ups are paused": "التسجيلات الجديدة متوقفة مؤقتًا",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "لا نقبل حسابات جديدة في الوقت الحالي. إذا كان لديك حساب بالفعل، يمكنك تسجيل الدخول.",
+  "Back to the cabin": "العودة إلى المقصورة",
+  "Open without an account": "متاح من دون حساب",
+  "The globe, the board and the list": "الكرة الأرضية واللوحة والقائمة",
+  "Following places on this device": "متابعة الأماكن على هذا الجهاز",
+  "New sign-ups are paused for now.": "التسجيلات الجديدة متوقفة مؤقتًا في الوقت الحالي."
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "تدفع $1 اليوم: السعر السنوي ناقص الجزء غير المستخدم من هذا الشهر. ثم $$2 سنويًا بدءًا من $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "تبقى على السنوي حتى $t1. ثم $$2 شهريًا. لا يُحصَّل شيء اليوم."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "التحويل ودفع $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "سنوي حتى $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "ثم $$1 شهريًا."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "تم التحويل إلى السنوي. يتجدد في $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "تتحول خطتك إلى الشهري في $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1، سنوي. شهري من $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "ترسل Dodo Payments الإيصال إلى $1. يمكنك الإلغاء في أي وقت من حسابك."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "يُحصَّل $1 عبر Google Play. غيّره أو ألغِه من هناك."
@@ -3452,7 +3520,7 @@ WWPL10N.add("ar", {
    "في أماكن أخرى من $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 يتجدد تلقائيًا حتى تلغي. ألغِ متى شئت من $t3، ويبقى لديك Pro حتى نهاية الفترة المدفوعة."
   ],
   [
@@ -3468,7 +3536,7 @@ WWPL10N.add("ar", {
    "$1 في $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "ألغِ متى شئت من $t1."
   ],
   [
@@ -3552,7 +3620,7 @@ WWPL10N.add("ar", {
    "$t1، $t2، $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "أرسلنا هذا الإيصال بالبريد. $t1"
   ],
   [
@@ -3562,6 +3630,10 @@ WWPL10N.add("ar", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "الأخبار التي فُحصت اليوم: $1. في الموجز: $2."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "نجح تسجيل الدخول عبر $1، لكن لم يُنشأ أي حساب. تم تسجيل خروجك من $1 هنا."
   ]
  ],
  "css": "/* 아랍어: 글 한 덩어리마다 첫 글자 방향(오른쪽→왼쪽)을 따르게 합니다. 우주선 배치는 뒤집지 않습니다.\n * 글자 사이 간격을 넣으면 아랍 글자가 끊겨 보여 0 으로 둡니다 */\nhtml:lang(ar) body :is(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,figcaption,blockquote,small,b,strong,em,span,a,button), html:lang(ar) .fly{unicode-bidi:plaintext}\nhtml:lang(ar) body, html:lang(ar) body *{letter-spacing:0!important}\n/* 숫자용 고정폭 글꼴·전광판 점 글꼴에는 아랍 글자가 없어, 아랍 글자만 아랍어 글꼴로 이어 그립니다 */\nhtml:lang(ar){--ui:\"Inter\",\"Segoe UI\",\"Geeza Pro\",\"Noto Sans Arabic\",Tahoma,system-ui,sans-serif;--num:\"JetBrains Mono\",\"Noto Sans Arabic\",\"Segoe UI\",\"Geeza Pro\",Tahoma,ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ar) body .lnt .t span, html:lang(ar) body .ck a{white-space:nowrap}html:lang(ar) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ar) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ar) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ar) body #layCredL a~a, html:lang(ar) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ar) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ar) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 잠금 화면 위젯 머리글은 한 줄로 */\nhtml:lang(ar) body .lw3 .h span{white-space:nowrap}\n/* 신문 맨 아래 남은 시간(\"20 ساعة و20 دقيقة\")은 한 줄로 */\nhtml:lang(ar) body .nfoot .cdn{white-space:nowrap}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ar) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ar) body .rk .spk{display:none}}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ar) body .pn.pgc>.ph b::after{content:\"، تابع\"}"

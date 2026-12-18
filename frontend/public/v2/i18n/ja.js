@@ -1900,9 +1900,77 @@ WWPL10N.add("ja", {
   "Checking your account": "アカウントを確認中",
   "One moment. Your plan and places load here.": "少々お待ちください。プランと場所をここに読み込みます。",
   "It can't be moved to a new account.": "新しいアカウントには移せません。",
-  "Cancelling": "解約中"
+  "Cancelling": "解約中",
+  "Switch to yearly": "年額に切り替える",
+  "Switch to monthly": "月額に切り替える",
+  "Switch to yearly?": "年額に切り替えますか？",
+  "Switch to monthly?": "月額に切り替えますか？",
+  "Working out today’s price": "今日のお支払い額を計算しています",
+  "Couldn’t get today’s price. Try again in a minute.": "今日のお支払い額を取得できませんでした。1分ほどしてからもう一度お試しください。",
+  "Keep monthly": "月額のままにする",
+  "Keep yearly": "年額のままにする",
+  "Switch at renewal": "更新日に切り替える",
+  "Stay on yearly": "年額を続ける",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "支払いを確認しています。完了するとプランが年額と表示されます。",
+  "You stay on yearly.": "年額のまま続きます。",
+  "Switching": "切り替え中",
+  "You go back to Free when the 7 days end.": "7日間が終わると無料プランに戻ります。",
+  "your account": "マイアカウント",
+  "Your plan can’t switch right now. Reload the page and check it.": "今は支払いサイクルを切り替えられません。ページを再読み込みしてプランを確認してください。",
+  "30 days of Pro": "Pro 30日間",
+  "It does not renew, so there is nothing to cancel.": "自動更新されないので、解約するものはありません。",
+  "for your team": "チーム向け",
+  "Set up with us": "当社と個別に設定",
+  "To change seats or billing, write to": "人数や請求を変更するには、こちらへメールしてください:",
+  "Receiving": "受信中",
+  "Not received": "受信できず",
+  "Hide this notice": "このお知らせを閉じる",
+  "SIGN-UPS PAUSED": "新規登録停止中",
+  "New sign-ups are paused": "新規登録を一時停止しています",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "現在、新しいアカウントは作成できません。すでにアカウントをお持ちの方はログインできます。",
+  "Back to the cabin": "キャビンに戻る",
+  "Open without an account": "アカウントなしで使えるもの",
+  "The globe, the board and the list": "地球儀、掲示板、リスト",
+  "Following places on this device": "この端末で場所をフォロー",
+  "New sign-ups are paused for now.": "現在、新規登録を停止しています。"
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "今日のお支払いは$1です。年額料金から今月の残り分を差し引いた額です。その後、$t3から年$$2です。"
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "$t1までは年額のままです。その後は月$$2です。今日の請求はありません。"
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "切り替えて$1を支払う"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "$t1まで年額"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "その後は月$$1です。"
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "年額に切り替えました。$t1に更新されます。"
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "$t1から月額プランに切り替わります。"
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1、年額。$t2から月額"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments から $1 に領収書が届きます。マイアカウントからいつでも解約できます。"
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1はGoogle Playで請求されています。変更や解約はGoogle Playで行ってください。"
@@ -3436,7 +3504,7 @@ WWPL10N.add("ja", {
    "$1のほかの場所"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "|$t1。$t2解約するまで自動で更新されます。いつでも$t3で解約でき、支払った期間が終わるまでProを使えます。"
   ],
   [
@@ -3452,7 +3520,7 @@ WWPL10N.add("ja", {
    "$1、$4年$t3$2日"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "いつでも$t1で解約できます。"
   ],
   [
@@ -3536,7 +3604,7 @@ WWPL10N.add("ja", {
    "$t1、$t2、$t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "この領収書をメールで送りました。$t1"
   ],
   [
@@ -3546,6 +3614,10 @@ WWPL10N.add("ja", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "今日確認した報道 $1件、ブリーフィングに載った変化 $2件。"
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 でのログインはできましたが、アカウントは作成されていません。ここでは $1 からログアウトしました。"
   ]
  ],
  "css": "/* 일본어: 문장부호가 줄 맨 앞에 오지 않게 하고, 한자는 일본어 글꼴로 */\nhtml:lang(ja) #v2root, html:lang(ja) body{line-break:strict}\nhtml:lang(ja){--ui:\"Inter\",\"Hiragino Sans\",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",system-ui,sans-serif;--num:\"JetBrains Mono\",\"Hiragino Sans\",\"Yu Gothic UI\",\"Meiryo\",\"Noto Sans CJK JP\",\"Noto Sans JP\",ui-monospace,monospace}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(ja) body .lnt .t span, html:lang(ja) body .ck a{white-space:nowrap}html:lang(ja) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(ja) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(ja) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(ja) body #layCredL a~a, html:lang(ja) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(ja) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(ja) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 한자·가나는 글자마다 줄이 바뀔 수 있어, 짧은 표시(지금, 남은 시간, 굵은 낱말, 로그인 링크)는 한 줄로 */\nhtml:lang(ja) body :is(.lnt .t span,.notes b,.cdn,#cdH,.tfoot a){white-space:nowrap}\n\n/* 요금제 창을 내려 보면 닫기(×) 단추가 여행 이용권 글 위에 떠 있고, 한자·가나·한글은 줄 끝까지 차서 겹치므로 휴대폰에서 그 줄 오른쪽을 비워 둠 */\n@media(max-width:600px){html:lang(ja) body #passRow p{padding-right:44px}}\n/* 잠금 화면 위젯의 나라 이름(다섯 글자)이 숫자 옆에서 두 줄로 갈라지지 않게 칸 사이만 좁힘 */\nhtml:lang(ja) body .lw3 div{gap:.3em}html:lang(ja) body .lw3 div>span:first-child{white-space:nowrap}\n/* 첫 화면 제목: 넓은 화면에서 글자가 커서 한 줄에 몇 글자씩만 쌓이므로 조금 줄임 */\n@media(min-width:900px) and (min-height:561px){html:lang(ja) body .st h1{font-size:clamp(28px,3vw,40px)}}\n/* 휴대폰 아래 탭: \"コンソール\" 다섯 글자가 단추 폭을 넘어 두 줄로 가므로 탭 글자만 조금 작게 */\n@media(max-width:400px){html:lang(ja) body .tabs .key{font-size:9.5px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(ja) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(ja) body .rk .spk{display:none}}\n/* 일본어 제목: 문절 단위 줄바꿈 */\nhtml:lang(ja) body :is(h1,h2,h3,h4,.ph b,.sh,.ih){word-break:auto-phrase;overflow-wrap:break-word}\n\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(ja) body .pn.pgc>.ph b::after{content:\"（続き）\"}"

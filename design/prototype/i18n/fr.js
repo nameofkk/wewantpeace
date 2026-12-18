@@ -1900,9 +1900,77 @@ WWPL10N.add("fr", {
   "Checking your account": "Vérification de votre compte",
   "One moment. Your plan and places load here.": "Un instant. Votre formule et vos lieux se chargent ici.",
   "It can't be moved to a new account.": "Elle ne peut pas être transférée vers un nouveau compte.",
-  "Cancelling": "Résiliation"
+  "Cancelling": "Résiliation",
+  "Switch to yearly": "Passer à l’annuel",
+  "Switch to monthly": "Passer au mensuel",
+  "Switch to yearly?": "Passer à l’annuel ?",
+  "Switch to monthly?": "Passer au mensuel ?",
+  "Working out today’s price": "Calcul du montant du jour",
+  "Couldn’t get today’s price. Try again in a minute.": "Impossible d’obtenir le montant du jour. Réessayez dans une minute.",
+  "Keep monthly": "Rester au mensuel",
+  "Keep yearly": "Rester à l’annuel",
+  "Switch at renewal": "Changer au renouvellement",
+  "Stay on yearly": "Garder l’annuel",
+  "Confirming the payment. Your plan shows yearly once it goes through.": "Paiement en cours de confirmation. Votre formule passera à l’annuel une fois le paiement validé.",
+  "You stay on yearly.": "Vous restez à l’annuel.",
+  "Switching": "Changement",
+  "You go back to Free when the 7 days end.": "Vous repassez en Gratuit à la fin des 7 jours.",
+  "your account": "votre compte",
+  "Your plan can’t switch right now. Reload the page and check it.": "Votre formule ne peut pas changer pour l’instant. Rechargez la page pour la vérifier.",
+  "30 days of Pro": "30 jours de Pro",
+  "It does not renew, so there is nothing to cancel.": "Il ne se renouvelle pas, il n’y a donc rien à résilier.",
+  "for your team": "pour votre équipe",
+  "Set up with us": "Mis en place avec nous",
+  "To change seats or billing, write to": "Pour changer le nombre de places ou la facturation, écrivez à",
+  "Receiving": "Réception",
+  "Not received": "Non reçu",
+  "Hide this notice": "Masquer cet avis",
+  "SIGN-UPS PAUSED": "INSCRIPTIONS EN PAUSE",
+  "New sign-ups are paused": "Les nouvelles inscriptions sont en pause",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Nous n’acceptons pas de nouveaux comptes pour le moment. Si vous en avez déjà un, vous pouvez vous connecter.",
+  "Back to the cabin": "Retour à la cabine",
+  "Open without an account": "Accessible sans compte",
+  "The globe, the board and the list": "Le globe, le tableau et la liste",
+  "Following places on this device": "Suivre des lieux sur cet appareil",
+  "New sign-ups are paused for now.": "Les nouvelles inscriptions sont en pause pour le moment."
  },
  "patterns": [
+  [
+   "^You pay (.+) today: the yearly price, less the unused part of this month\\. Then \\$(\\d+\\.\\d{2}) a year from (.+)\\.$",
+   "Vous payez $1 aujourd’hui : le prix annuel, moins la part non utilisée de ce mois. Puis $$2 par an à partir du $t3."
+  ],
+  [
+   "^You keep yearly until (.+)\\. Then \\$(\\d+\\.\\d{2}) a month\\. Nothing is charged today\\.$",
+   "Vous restez à l’annuel jusqu’au $t1. Puis $$2 par mois. Rien n’est facturé aujourd’hui."
+  ],
+  [
+   "^Switch and pay (.+)$",
+   "Changer et payer $1"
+  ],
+  [
+   "^Yearly until (.+)$",
+   "Annuel jusqu’au $t1"
+  ],
+  [
+   "^Then \\$(\\d+\\.\\d{2}) a month\\.$",
+   "Puis $$1 par mois."
+  ],
+  [
+   "^Switched to yearly\\. It renews on (.+)\\.$",
+   "Passé à l’annuel. Renouvellement le $t1."
+  ],
+  [
+   "^Your plan switches to monthly on (.+)\\.$",
+   "Votre formule passe au mensuel le $t1."
+  ],
+  [
+   "^(Pro\\+?), yearly\\. Monthly from (.+)$",
+   "$1, annuel. Mensuel à partir du $t2"
+  ],
+  [
+   "^Dodo Payments emails the receipt to (\\S+)\\. Cancel any time in your account\\.$",
+   "Dodo Payments envoie le reçu à $1. Résiliez à tout moment dans votre compte."
+  ],
   [
    "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
    "$1 est facturé par Google Play. Modifiez-le ou résiliez-le là-bas."
@@ -3692,7 +3760,7 @@ WWPL10N.add("fr", {
    "Ailleurs en $1"
   ],
   [
-   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
+   "^(a month|a year)\\. (?:(You can try it for 7 days first with no card; after that you go back to Free unless you choose a plan\\.) )?Renews automatically until you cancel\\. Cancel any time in (your account|Settings|Google Play|the App Store); you keep Pro until the end of the period you paid for\\.$",
    "$t1. $t2 Renouvellement automatique jusqu’à résiliation. Résiliez quand vous voulez dans $t3 ; vous gardez Pro jusqu’à la fin de la période payée."
   ],
   [
@@ -3708,7 +3776,7 @@ WWPL10N.add("fr", {
    "$1 le $2 $t3 $4"
   ],
   [
-   "^Cancel any time in (Settings|Google Play|the App Store)\\.$",
+   "^Cancel any time in (your account|Settings|Google Play|the App Store)\\.$",
    "Résiliez quand vous voulez dans $t1."
   ],
   [
@@ -3792,7 +3860,7 @@ WWPL10N.add("fr", {
    "$t1, $t2, $t3"
   ],
   [
-   "^We emailed this receipt\\. (Cancel any time in (?:Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
+   "^We emailed this receipt\\. (Cancel any time in (?:your account|Settings|Google Play|the App Store)\\.|There is nothing to renew\\.|The pass ends by itself\\. There is nothing to cancel\\.)$",
    "Nous vous avons envoyé ce reçu par e-mail. $t1"
   ],
   [
@@ -3802,6 +3870,10 @@ WWPL10N.add("fr", {
   [
    "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
    "Articles vérifiés aujourd’hui : $1. Dans le point du jour : $2."
+  ],
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "La connexion avec $1 a fonctionné, mais aucun compte n’a été créé. Ici, vous êtes déconnecté de $1."
   ]
  ],
  "css": "/* 프랑스어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(fr) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(fr) body .lnt .t span, html:lang(fr) body .ck a{white-space:nowrap}html:lang(fr) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(fr) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(fr) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(fr) body #layCredL a~a, html:lang(fr) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(fr) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(fr) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 다이내믹 아일랜드 목업: \"à l’instant\" 이 길어 가운데 칸이 좁아지므로 칸 사이 간격만 줄임 */\nhtml:lang(fr) body .dix{gap:.4em}\n/* 잠금 화면 알림 목업: \"Iran: подтвердили 13 СМИ\" 같은 제목이 두 줄로 가지 않게 알림 폭만 조금 넓힘 */\nhtml:lang(fr) body .dnt{width:18.6em}\n/* 데스크톱 알림 목업의 시각(\"à l’instant\")은 한 줄로 */\nhtml:lang(fr) body .dwg .dt .num{white-space:nowrap}\n/* 태블릿 세로 신문: 번역이 길어 마지막 장에 \"이 신문에 대해\" 상자만 남는 것을 막으려고 정정 글·순위 표만 조금 줄임 */\n@media(min-width:700px) and (max-width:899.98px){html:lang(fr) body .nfx{font-size:13px;line-height:1.36}html:lang(fr) body .ntab td{padding:3px 4px}html:lang(fr) body .ntab{font-size:13px}}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(fr) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(fr) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(fr) #lf .lvf text:nth-of-type(2){font-size:11px;letter-spacing:0.8px}html:lang(fr) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(fr) body .pn.pgc>.ph b::after{content:\", suite\"}"
