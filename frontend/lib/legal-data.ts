@@ -28,7 +28,7 @@ export const TERMS_KO = [
   },
   {
     title: "제7조 (유료서비스 및 결제)",
-    content: `① Pro 구독: 월 $6.99 / 연 $62.99 / 평생 $149.99\n   여행 패스: 1회 $5.99, 30일 동안 Pro 기능 이용, 자동 갱신 없음, 웹 결제만 (USD, 부가세 별도)\n   업무용(Business): 문의 후 별도 계약으로 정함\n② 결제는 Google Play, Apple App Store 인앱결제(IAP) 또는 웹 결제(DodoPayments)로 처리됩니다.\n③ 구독 취소는 각 스토어(Google Play/App Store)에서 직접 진행하며, 취소 시 현재 기간 만료까지 서비스 이용 가능합니다.\n④ 평생(Lifetime) 결제는 일회성이며, 취소 및 환불 정책은 별도 안내를 따릅니다.\n⑤ 결제 관련 문의: ${CONTACT_EMAIL}`,
+    content: `① Pro 구독: 월 $6.99 / 연 $62.99 / 평생 $149.99\n   여행 패스: 1회 $5.99, 30일 동안 Pro 기능 이용, 자동 갱신 없음, 웹 결제만 (USD, 부가세 별도)\n   업무용(Business): 문의 후 별도 계약으로 정함\n② 결제는 Google Play, Apple App Store 인앱결제(IAP) 또는 웹 결제(DodoPayments)로 처리됩니다.\n③ 구독 취소는 결제한 곳에서 진행합니다. 웹 결제(DodoPayments) 구독은 서비스의 내 계정 > 플랜 > 관리에서, 인앱결제 구독은 각 스토어(Google Play/App Store)의 구독 관리에서 취소하며, 취소 시 현재 기간 만료까지 서비스 이용 가능합니다.\n④ 평생(Lifetime) 결제는 일회성이며, 취소 및 환불 정책은 별도 안내를 따릅니다.\n⑤ 결제 관련 문의: ${CONTACT_EMAIL}`,
   },
   {
     title: "제8조 (책임제한)",
@@ -44,7 +44,7 @@ export const TERMS_KO = [
   },
   {
     title: "제11조 (회원 탈퇴 및 계정 삭제)",
-    content: `① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 구독 중인 유료서비스(Pro)는 Google Play 또는 App Store에서 별도로 취소해야 합니다. 탈퇴만으로는 구독이 자동 해지되지 않습니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
+    content: `① 회원은 설정 > 계정에서 언제든 회원 탈퇴를 할 수 있습니다.\n② 탈퇴 즉시 개인정보(이메일, 닉네임, 생년도 등)는 익명화 또는 삭제됩니다.\n③ 인앱결제(Google Play/App Store) 구독은 탈퇴만으로 자동 해지되지 않으므로 해당 스토어에서 별도로 취소해야 합니다. 웹 결제(DodoPayments) 구독은 탈퇴할 때 함께 해지됩니다.\n④ 관련 법령에 따른 보관 의무가 있는 데이터(결제 기록 등)는 해당 기간 동안 보관 후 파기합니다.\n⑤ 탈퇴 후 동일 계정(Firebase UID)으로 재가입할 수 없습니다.`,
   },
   {
     title: "제12조 (미성년자 보호)",
@@ -79,7 +79,7 @@ export const TERMS_EN = [
   },
   {
     title: "Article 7 (Paid Services and Payment)",
-    content: `① Pro subscription: $6.99/month / $62.99/year / $149.99 lifetime\n   Travel pass: $5.99 once, Pro features for 30 days, no automatic renewal, web payment only (USD, tax not included)\n   Business: set by a separate agreement after an inquiry\n② Payment is processed via Google Play, Apple App Store in-app purchase (IAP), or web payment (DodoPayments).\n③ Cancellation must be done through the respective store (Google Play/App Store). Upon cancellation, the Service remains accessible until the end of the current billing period.\n④ Lifetime purchases are one-time payments; cancellation and refund policies are subject to separate terms.\n⑤ Payment inquiries: ${CONTACT_EMAIL}`,
+    content: `① Pro subscription: $6.99/month / $62.99/year / $149.99 lifetime\n   Travel pass: $5.99 once, Pro features for 30 days, no automatic renewal, web payment only (USD, tax not included)\n   Business: set by a separate agreement after an inquiry\n② Payment is processed via Google Play, Apple App Store in-app purchase (IAP), or web payment (DodoPayments).\n③ Cancellation is done where the subscription was purchased: web subscriptions (DodoPayments) in the Service under Your account > Plan > Manage, and in-app subscriptions in the subscription settings of the respective store (Google Play/App Store). Upon cancellation, the Service remains accessible until the end of the current billing period.\n④ Lifetime purchases are one-time payments; cancellation and refund policies are subject to separate terms.\n⑤ Payment inquiries: ${CONTACT_EMAIL}`,
   },
   {
     title: "Article 8 (Limitation of Liability)",
@@ -95,7 +95,7 @@ export const TERMS_EN = [
   },
   {
     title: "Article 11 (Account Deletion and Withdrawal)",
-    content: `① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ Active paid subscriptions (Pro) must be canceled separately through Google Play or App Store. Account deletion alone does not cancel subscriptions.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
+    content: `① Members may delete their account at any time through Settings > Account.\n② Upon deletion, personal information (email, nickname, birth year, etc.) is immediately anonymized or deleted.\n③ In-app subscriptions (Google Play/App Store) are not canceled by account deletion alone and must be canceled separately in that store. Web subscriptions (DodoPayments) are canceled together with the account.\n④ Data subject to legal retention requirements (e.g., payment records) will be retained for the required period and then destroyed.\n⑤ After deletion, re-registration with the same account (Firebase UID) is not possible.`,
   },
   {
     title: "Article 12 (Protection of Minors)",
@@ -220,7 +220,7 @@ export const REFUND_KO = [
   },
   {
     title: "2. 구독 취소",
-    content: `① 회원은 언제든지 설정 > 구독 관리에서 구독을 취소할 수 있습니다.\n② 구독 취소 시 현재 결제 기간이 끝날 때까지 Pro 기능을 계속 이용할 수 있습니다.\n③ 결제 기간 만료 후 자동으로 무료 플랜으로 전환됩니다.\n④ 구독 취소는 즉시 처리되며, 다음 결제일부터 요금이 청구되지 않습니다.`,
+    content: `① 회원은 언제든지 구독을 취소할 수 있습니다. 웹 결제 구독은 서비스의 내 계정 > 플랜 > 관리에서, 인앱결제 구독은 Google Play 또는 App Store의 구독 관리에서 취소합니다.\n② 구독 취소 시 현재 결제 기간이 끝날 때까지 Pro 기능을 계속 이용할 수 있습니다.\n③ 결제 기간 만료 후 자동으로 무료 플랜으로 전환됩니다.\n④ 구독 취소는 즉시 처리되며, 다음 결제일부터 요금이 청구되지 않습니다.`,
   },
   {
     title: "3. 환불 요청",
@@ -232,7 +232,7 @@ export const REFUND_KO = [
   },
   {
     title: "5. 플랜 변경",
-    content: `① 여행 패스는 한 번 결제로 30일 동안 Pro 기능을 이용하며 자동으로 갱신되지 않습니다. 30일이 지나면 무료 플랜으로 돌아갑니다.\n② 업무용(Business) 요금과 변경은 별도 계약을 따릅니다.\n③ 플랜 변경은 설정 > 구독 관리에서 진행할 수 있습니다.`,
+    content: `① 여행 패스는 한 번 결제로 30일 동안 Pro 기능을 이용하며 자동으로 갱신되지 않습니다. 30일이 지나면 무료 플랜으로 돌아갑니다.\n② 업무용(Business) 요금과 변경은 별도 계약을 따릅니다.\n③ 웹 결제 구독의 플랜 변경은 서비스의 내 계정 > 플랜 > 관리에서, 인앱결제 구독의 플랜 변경은 해당 스토어에서 진행할 수 있습니다.`,
   },
   {
     title: "6. 문의",
@@ -247,7 +247,7 @@ export const REFUND_EN = [
   },
   {
     title: "2. Subscription Cancellation",
-    content: `① Members may cancel their subscription at any time via Settings > Subscription Management.\n② Upon cancellation, Pro features remain accessible until the end of the current billing period.\n③ After the billing period expires, the account automatically reverts to the free plan.\n④ Cancellations are processed immediately, and no charges will be made from the next billing date.`,
+    content: `① Members may cancel their subscription at any time: web subscriptions in the Service under Your account > Plan > Manage, and in-app subscriptions in the subscription settings of Google Play or the App Store.\n② Upon cancellation, Pro features remain accessible until the end of the current billing period.\n③ After the billing period expires, the account automatically reverts to the free plan.\n④ Cancellations are processed immediately, and no charges will be made from the next billing date.`,
   },
   {
     title: "3. Refund Requests",
@@ -259,7 +259,7 @@ export const REFUND_EN = [
   },
   {
     title: "5. Plan Changes",
-    content: `① A Travel pass is a single payment that gives Pro features for 30 days and does not renew. After 30 days the account returns to the free plan.\n② Business plan prices and changes follow a separate agreement.\n③ Plan changes can be made via Settings > Subscription Management.`,
+    content: `① A Travel pass is a single payment that gives Pro features for 30 days and does not renew. After 30 days the account returns to the free plan.\n② Business plan prices and changes follow a separate agreement.\n③ Plan changes for web subscriptions can be made in the Service under Your account > Plan > Manage, and for in-app subscriptions in the respective store.`,
   },
   {
     title: "6. Contact",
