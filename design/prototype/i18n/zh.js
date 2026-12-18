@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("zh", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("zh", {
  "text": {
+  "Receiving": "接收中",
+  "Not received": "未收到",
+  "Hide this notice": "隐藏此通知",
+  "SIGN-UPS PAUSED": "暂停注册",
+  "New sign-ups are paused": "暂停新用户注册",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "目前暂不接受新账号注册。已有账号可以直接登录。",
+  "Back to the cabin": "返回舱室",
+  "Open without an account": "无需账号即可使用",
+  "The globe, the board and the list": "地球仪、公告板和列表",
+  "Following places on this device": "在此设备上关注地点",
+  "New sign-ups are paused for now.": "目前暂停新用户注册。",
   "\"Only what three outlets confirm.\"": "\"只报道三家媒体确认的消息。\"",
   "(Business)": "（Business）",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "|（按各数据集的要求注明出处）、ReliefWeb、USGS、旅行警告和 NASA FIRMS。媒体只以文字署名，我们不使用标志，也不暗示任何合作关系。",
@@ -1890,6 +1901,10 @@ WWPL10N.add("zh", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "每天从世界各地的战事中整理出最多五项变化，每一项都经三家不同媒体证实。读完，今天就到这里。"
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 登录成功，但没有创建账号。已在此处退出 $1。"
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "最多选择 $1 个要关注的国家"

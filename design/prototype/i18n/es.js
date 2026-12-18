@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("es", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("es", {
  "text": {
+  "Receiving": "Recibiendo",
+  "Not received": "No recibido",
+  "Hide this notice": "Ocultar este aviso",
+  "SIGN-UPS PAUSED": "REGISTRO EN PAUSA",
+  "New sign-ups are paused": "Los registros nuevos están en pausa",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Por ahora no aceptamos cuentas nuevas. Si ya tienes una, puedes iniciar sesión.",
+  "Back to the cabin": "Volver a la cabina",
+  "Open without an account": "Sin cuenta puedes usar",
+  "The globe, the board and the list": "El globo, el tablón y la lista",
+  "Following places on this device": "Seguir lugares en este dispositivo",
+  "New sign-ups are paused for now.": "Por ahora no se aceptan registros nuevos.",
   "\"Only what three outlets confirm.\"": "\"Solo lo que confirman tres medios.\"",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(citados como pide cada conjunto de datos), ReliefWeb, USGS, avisos de viaje y NASA FIRMS. Nombramos los medios en el texto; no mostramos logotipos ni insinuamos ninguna asociación.",
@@ -1890,6 +1901,10 @@ WWPL10N.add("es", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Hasta cinco cambios al día en las guerras del mundo, cada uno confirmado por tres medios distintos. Cuando los leas, ya estás al día."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "El inicio de sesión con $1 funcionó, pero no se creó ninguna cuenta. Aquí se cerró tu sesión de $1."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Elige hasta $1 países para seguir"

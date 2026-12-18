@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("ja", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("ja", {
  "text": {
+  "Receiving": "受信中",
+  "Not received": "受信できず",
+  "Hide this notice": "このお知らせを閉じる",
+  "SIGN-UPS PAUSED": "新規登録停止中",
+  "New sign-ups are paused": "新規登録を一時停止しています",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "現在、新しいアカウントは作成できません。すでにアカウントをお持ちの方はログインできます。",
+  "Back to the cabin": "キャビンに戻る",
+  "Open without an account": "アカウントなしで使えるもの",
+  "The globe, the board and the list": "地球儀、掲示板、リスト",
+  "Following places on this device": "この端末で場所をフォロー",
+  "New sign-ups are paused for now.": "現在、新規登録を停止しています。",
   "\"Only what three outlets confirm.\"": "「3社のメディアが確認したことだけ。」",
   "(Business)": "（Business）",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "|（各データセットの指定どおりに出典を表記）、ReliefWeb、USGS、渡航情報、NASA FIRMSを読んでいます。報道機関名は文字だけで示し、ロゴは使わず、提携をうかがわせる表示もしません。",
@@ -1890,6 +1901,10 @@ WWPL10N.add("ja", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "世界の紛争で起きた変化を、1日5件までにまとめます。別々のメディア3社が確認したものだけを載せ、読み終えたら今日はおしまいです。"
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 でのログインはできましたが、アカウントは作成されていません。ここでは $1 からログアウトしました。"
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "フォローする国を$1か国まで選んでください"

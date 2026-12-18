@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("fr", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("fr", {
  "text": {
+  "Receiving": "Réception",
+  "Not received": "Non reçu",
+  "Hide this notice": "Masquer cet avis",
+  "SIGN-UPS PAUSED": "INSCRIPTIONS EN PAUSE",
+  "New sign-ups are paused": "Les nouvelles inscriptions sont en pause",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Nous n’acceptons pas de nouveaux comptes pour le moment. Si vous en avez déjà un, vous pouvez vous connecter.",
+  "Back to the cabin": "Retour à la cabine",
+  "Open without an account": "Accessible sans compte",
+  "The globe, the board and the list": "Le globe, le tableau et la liste",
+  "Following places on this device": "Suivre des lieux sur cet appareil",
+  "New sign-ups are paused for now.": "Les nouvelles inscriptions sont en pause pour le moment.",
   "\"Only what three outlets confirm.\"": "« Seulement ce que trois médias confirment. »",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(cités comme chaque jeu de données le demande), ReliefWeb, l’USGS, les conseils aux voyageurs et NASA FIRMS. Les médias sont nommés dans le texte ; nous n’affichons aucun logo et ne laissons entendre aucun partenariat.",
@@ -1890,6 +1901,10 @@ WWPL10N.add("fr", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Jusqu’à cinq changements par jour dans les guerres du monde, chacun confirmé par trois médias différents. Une fois lus, vous êtes à jour."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "La connexion avec $1 a fonctionné, mais aucun compte n’a été créé. Ici, vous êtes déconnecté de $1."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Choisissez jusqu’à $1 pays à suivre"

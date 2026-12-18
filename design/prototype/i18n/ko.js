@@ -4,6 +4,17 @@
  * 이 파일은 WWPL10N.add("ko", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("ko", {
  "text": {
+  "Receiving": "수신 중",
+  "Not received": "수신 실패",
+  "Hide this notice": "이 공지 숨기기",
+  "SIGN-UPS PAUSED": "가입 잠시 중단",
+  "New sign-ups are paused": "새 가입을 잠시 받지 않습니다",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "지금은 새 계정을 만들 수 없습니다. 이미 계정이 있다면 로그인할 수 있습니다.",
+  "Back to the cabin": "캐빈으로 돌아가기",
+  "Open without an account": "계정 없이 쓸 수 있는 것",
+  "The globe, the board and the list": "지구본, 게시판, 목록",
+  "Following places on this device": "이 기기에서 장소 팔로우",
+  "New sign-ups are paused for now.": "지금은 새 가입을 받지 않습니다.",
   "\"Only what three outlets confirm.\"": "\"매체 세 곳이 확인한 것만.\"",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(데이터마다 정한 방식으로 인용), ReliefWeb, USGS, 여행경보, NASA FIRMS를 읽습니다. 매체 이름은 글자로만 적고, 로고를 쓰거나 제휴를 내세우지 않습니다.",
@@ -1889,6 +1900,10 @@ WWPL10N.add("ko", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "전쟁 소식을 하루 다섯 가지 이내로 추립니다. 매체 세 곳이 확인한 것만 싣고, 다 읽으면 오늘 것은 끝입니다."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "$1 로그인은 됐지만 계정은 만들어지지 않았습니다. 이 화면에서 $1 로그인도 해제했습니다."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "팔로우할 나라를 $1곳까지 고르세요"

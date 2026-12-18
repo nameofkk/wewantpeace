@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("id", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("id", {
  "text": {
+  "Receiving": "Menerima",
+  "Not received": "Tidak diterima",
+  "Hide this notice": "Sembunyikan pemberitahuan ini",
+  "SIGN-UPS PAUSED": "PENDAFTARAN DIJEDA",
+  "New sign-ups are paused": "Pendaftaran baru sedang dijeda",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Saat ini kami tidak menerima akun baru. Jika sudah punya akun, Anda bisa masuk.",
+  "Back to the cabin": "Kembali ke kabin",
+  "Open without an account": "Bisa dipakai tanpa akun",
+  "The globe, the board and the list": "Globe, papan, dan daftar",
+  "Following places on this device": "Mengikuti tempat di perangkat ini",
+  "New sign-ups are paused for now.": "Pendaftaran baru sedang dijeda untuk saat ini.",
   "\"Only what three outlets confirm.\"": "\"Hanya yang dikonfirmasi tiga media.\"",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(dikutip sesuai ketentuan tiap set data), ReliefWeb, USGS, imbauan perjalanan, dan NASA FIRMS. Nama media kami sebut dalam teks; kami tidak memasang logo dan tidak menyiratkan kemitraan.",
@@ -1890,6 +1901,10 @@ WWPL10N.add("id", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "Masuk dengan $1 berhasil, tetapi akun tidak dibuat. Di sini Anda sudah dikeluarkan dari $1."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Pilih hingga $1 negara untuk diikuti"

@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("ru", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("ru", {
  "text": {
+  "Receiving": "Приём",
+  "Not received": "Не получено",
+  "Hide this notice": "Скрыть это объявление",
+  "SIGN-UPS PAUSED": "РЕГИСТРАЦИЯ ЗАКРЫТА",
+  "New sign-ups are paused": "Регистрация новых аккаунтов приостановлена",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "Сейчас мы не создаём новые аккаунты. Если у вас уже есть аккаунт, вы можете войти.",
+  "Back to the cabin": "Вернуться в каюту",
+  "Open without an account": "Без аккаунта доступно",
+  "The globe, the board and the list": "Глобус, доска и список",
+  "Following places on this device": "Отслеживание мест на этом устройстве",
+  "New sign-ups are paused for now.": "Регистрация новых аккаунтов пока приостановлена.",
   "\"Only what three outlets confirm.\"": "«Только проверенное тремя СМИ».",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(с указанием источника, как требует каждый набор данных), ReliefWeb, USGS, рекомендации для путешественников и NASA FIRMS. СМИ упоминаются только по названию: без логотипов и без намёка на партнёрство.",
@@ -1890,6 +1901,10 @@ WWPL10N.add("ru", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Каждый день до пяти изменений в войнах по всему миру, и каждое подтвердили три разных СМИ. Прочитали, и на сегодня всё."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "Вход через $1 прошёл, но аккаунт не создан. Здесь мы вышли из $1."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Выберите до $1 стран для подписки"

@@ -5,6 +5,17 @@
  * 이 파일은 WWPL10N.add("ar", ...) 한 줄로 감싼 JSON 입니다. 감싼 줄만 벗기면 JSON 으로 읽힙니다. */
 WWPL10N.add("ar", {
  "text": {
+  "Receiving": "جارٍ الاستقبال",
+  "Not received": "لم يُستقبل",
+  "Hide this notice": "إخفاء هذا الإشعار",
+  "SIGN-UPS PAUSED": "التسجيل متوقف",
+  "New sign-ups are paused": "التسجيلات الجديدة متوقفة مؤقتًا",
+  "We are not taking new accounts for now. If you already have one, you can log in.": "لا نقبل حسابات جديدة في الوقت الحالي. إذا كان لديك حساب بالفعل، يمكنك تسجيل الدخول.",
+  "Back to the cabin": "العودة إلى المقصورة",
+  "Open without an account": "متاح من دون حساب",
+  "The globe, the board and the list": "الكرة الأرضية واللوحة والقائمة",
+  "Following places on this device": "متابعة الأماكن على هذا الجهاز",
+  "New sign-ups are paused for now.": "التسجيلات الجديدة متوقفة مؤقتًا في الوقت الحالي.",
   "\"Only what three outlets confirm.\"": "\"فقط ما تؤكده ثلاث وسائل إعلام.\"",
   "(Business)": "(Business)",
   "(cited as each dataset asks), ReliefWeb, USGS, travel advisories and NASA FIRMS. Outlets are named in text; we show no logos and imply no partnership.": "(مع ذكر المصدر كما تطلب كل مجموعة بيانات)، وReliefWeb، وUSGS، وتحذيرات السفر، وNASA FIRMS. نذكر وسائل الإعلام بأسمائها نصًا، ولا نعرض شعارات ولا نوحي بأي شراكة.",
@@ -1890,6 +1901,10 @@ WWPL10N.add("ar", {
   "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "كل يوم حتى خمسة تغييرات في حروب العالم، أكّدت كلًّا منها ثلاث وسائل إعلام مختلفة. بعد قراءتها تكون قد عرفت ما يلزم لهذا اليوم."
  },
  "patterns": [
+  [
+   "^(Google|Apple) sign-in worked, but no account was made\\. You are signed out of (?:Google|Apple) here\\.$",
+   "نجح تسجيل الدخول عبر $1، لكن لم يُنشأ أي حساب. تم تسجيل خروجك من $1 هنا."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "اختر حتى $1 دول لمتابعتها"

@@ -38,7 +38,7 @@ window.__fit = (rootSel) => {
       const txt = tn.map(n => n.textContent).join('').trim();
       // table cells, descriptions and run-in datelines wrap the way print does; labels, buttons and headers must not
       // "short" means the whole visible text (a time or a count in its own span splits the text nodes but not the label); a link inside running text wraps like the text
-      if (wl(e.textContent.trim().replace(/\s+/g, ' ')) <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('p>a,td,th:not(thead th),.bzkv dd,.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p')) {
+      if (wl(e.textContent.trim().replace(/\s+/g, ' ')) <= 28 && s.whiteSpace !== 'nowrap' && !/^(p|li|h1|h2|h3|h4|blockquote)$/i.test(e.tagName) && !e.closest('p>a,td,th:not(thead th),.bzkv dd,.per,.skr,.ndl,.nsv,.nbody,.nmeta,.nwho,.dix small,.lnt p,.v2w-d')) {
         const r = document.createRange(); r.selectNodeContents(tn[0]); const tops = new Set([...r.getClientRects()].map(q => Math.round(q.top / (2 * sc))));
         if (tops.size > 1) add(e, 'wrap', { lines: tops.size });
       }
