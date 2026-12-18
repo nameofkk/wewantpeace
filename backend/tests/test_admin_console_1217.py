@@ -93,8 +93,8 @@ async def test_settings_drop_prices_and_report_what_applies(db, redis_mock):
             body = r.json()
             assert "pro_price" not in body and "pro_plus_price" not in body
             assert body["allow_signup"] is False and body["notice_banner"] == "점검 안내"
-            assert body["applied"] == ["allow_signup", "notice_banner"] and body["pending"] == ["maintenance_mode"]
-            assert body["effective"] is False
+            assert body["applied"] == ["allow_signup", "notice_banner", "maintenance_mode"] and body["pending"] == []
+            assert body["effective"] is True
             too_long = await c.patch("/admin/settings", json={"notice_banner": "가" * 121})
             assert too_long.status_code == 422
             pub = await c.get("/public/site-config")

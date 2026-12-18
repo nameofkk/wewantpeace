@@ -9,7 +9,7 @@
  * 사전·화면 스크립트·글씨체 묶음은 HTML 안의 첫 스크립트(lib/v2/boot.ts earlyScript)가 React 보다 먼저 받기 시작한다.
  * 첫 화면 전환 스위치(NEXT_PUBLIC_V2_HOME=1)가 켜졌을 때만 쓰인다. 꺼지면 옛 페이지 그대로.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { WWP_API } from "@/lib/v2/bridge";
 import { trackEvent } from "@/lib/analytics";
@@ -19,6 +19,7 @@ import { applyDocumentLang, screenLang, type AppLang } from "@/lib/languages";
 import { baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, pagesScripts, V2_REV } from "@/lib/v2/boot";
 import { useAppStore } from "@/lib/store";
 import type { IssueDetail } from "@/lib/v2/pages-feed";
+import { MaintCover, siteConfigFirst, useMaintCheck } from "./maint";
 
 declare global {
   interface Window {
@@ -28,6 +29,9 @@ declare global {
     __wwpPagesAt?: string;
   }
 }
+
+// 점검 중에도 덮지 않는 페이지: 약관·개인정보처리방침·환불·계정 삭제 (스토어 정책상 언제나 열려 있어야 한다). /admin 은 이 껍데기를 안 쓴다
+const ALWAYS_OPEN: ReadonlySet<V2PageKey> = new Set<V2PageKey>(["terms", "privacy", "refund", "deletion"]);
 
 // 옛 화면의 로딩 스플래시는 숨긴다 (시안 페이지는 바로 그려진다)
 const WAIT_CSS = "html:has(#wwpPages) #__splash,html:has(#wwpPages) #react-splash{display:none!important}";
@@ -71,6 +75,17 @@ export function V2Pages({
   seed?: IssueDetail | null;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  // 점검 중이면 관리자 공지 글(없으면 ""), 아니면 null (#178). 점검 중에는 페이지를 그리지 않고 캐빈과 같은 점검 덮개를 보인다
+  const [mt, setMt] = useState<string | null>(null);
+  const draw = useRef<() => void>(() => {});
+  const maint = useMaintCheck(
+    mt !== null,
+    () => {
+      setMt(null);
+      draw.current();
+    },
+    (note) => setMt(note),
+  );
 
   useEffect(() => {
     // 시안 스크립트는 문서마다 한 번만 시작한다 (전역 이벤트를 붙인다)
@@ -101,10 +116,17 @@ export function V2Pages({
     const scripts = pagesScripts(lang).map((src) =>
       src.includes("/i18n/") ? loadScript(src).catch((e) => console.warn("[v2 pages] 사전 없음, 영어로 보입니다", e)) : loadScript(src),
     );
+    // 점검 모드인지 같이 묻는다 (4초 안에 답이 없으면 점검이 아닌 것으로 본다). 언제나 열리는 페이지는 묻지 않는다
+    const cfg = ALWAYS_OPEN.has(k) ? Promise.resolve(null) : siteConfigFirst();
+    draw.current = () => {
+      if (root.current && window.__wwpPages) window.__wwpPages(root.current);
+    };
     // 글꼴은 최대 1.2초까지 기다렸다가 그린다 (다 그린 뒤 글꼴이 바뀌며 글자가 깜빡이지 않게)
-    Promise.all([...scripts, fontsReady(lang, "pages", 1200)])
-      .then(() => {
-        if (root.current && window.__wwpPages) window.__wwpPages(root.current);
+    Promise.all([cfg, fontsReady(lang, "pages", 1200), ...scripts])
+      .then(([c]) => {
+        // 점검 중: 그리지 않고 덮개를 보인다. 점검이 끝나면(다시 확인) 그때 그린다
+        if (c?.maintenance_mode) setMt(c.notice_banner || "");
+        else draw.current();
       })
       .catch((e) => console.error("[v2 pages]", e));
   }, [k, a, errRef, retry, seed]);
@@ -132,6 +154,7 @@ export function V2Pages({
         <link key={f} rel="stylesheet" href={f} />
       ))}
       <div ref={root} id="wwpPages" />
+      {mt !== null && <MaintCover note={mt} chk={maint.chk} last={maint.last} onCheck={maint.check} />}
     </>
   );
 }

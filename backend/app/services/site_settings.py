@@ -23,9 +23,10 @@ DEFAULTS: dict = {"maintenance_mode": False, "allow_signup": True, "notice_banne
 
 # 서버가 실제로 반영하는 항목과, 앱·웹 화면 작업이 끝나야 보이는 항목.
 # 관리 콘솔 설정 화면이 이 목록으로 "저장만 되는 항목" 안내를 띄운다.
-# 12/18: 공지 띠·가입 중단 화면이 /v2 캐빈에 들어감. 점검 덮개(V2App)는 첫 진입 덮개 이식 뒤에 얹는다.
-APPLIED = ["allow_signup", "notice_banner"]
-PENDING_UI = ["maintenance_mode"]
+# 12/18: 공지 띠·가입 중단 화면이 /v2 캐빈에, 점검 덮개가 캐빈·남는 페이지(V2App·V2Pages, components/v2/maint.tsx)에 들어가
+# 세 항목 모두 화면에 보인다. 새 항목을 더하고 화면이 아직이면 PENDING_UI 에 넣는다.
+APPLIED = ["allow_signup", "notice_banner", "maintenance_mode"]
+PENDING_UI: list[str] = []
 
 
 def clean_settings(raw: dict | None) -> dict:
