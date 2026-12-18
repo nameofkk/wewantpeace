@@ -1884,9 +1884,69 @@ WWPL10N.add("id", {
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
   "“switch_01.aif”": "“switch_01.aif”",
   "A world conflict briefing for people who want peace": "Ringkasan konflik dunia untuk Anda yang menginginkan perdamaian",
-  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini."
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Paling banyak lima perubahan sehari dari perang di seluruh dunia, masing-masing dikonfirmasi tiga media berbeda. Setelah dibaca, Anda sudah tahu semuanya untuk hari ini.",
+  "Checking your account. Try again in a moment.": "Memeriksa akun Anda. Coba lagi sebentar lagi.",
+  "on your account": "di akun Anda",
+  "Nothing to pay": "Tidak ada yang perlu dibayar",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "Kami mengaktifkannya untuk Anda. Tidak ada kartu yang tersimpan, jadi tidak ada yang perlu dibatalkan.",
+  "from a promo code": "dari kode promo",
+  "7 free days": "7 hari gratis",
+  "Pay for Pro now": "Bayar Pro sekarang",
+  "Paying now starts your paid plan today, and the free days end.": "Jika membayar sekarang, paket berbayar dimulai hari ini dan hari gratis berakhir.",
+  "Checking your account": "Memeriksa akun Anda",
+  "One moment. Your plan and places load here.": "Sebentar. Paket dan tempat Anda dimuat di sini.",
+  "It can't be moved to a new account.": "Tidak bisa dipindahkan ke akun baru.",
+  "Cancelling": "Membatalkan"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1 ditagih lewat Google Play. Ubah atau batalkan di sana."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1 ditagih lewat App Store. Ubah atau batalkan di sana."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Ditagih lewat Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "Ditagih lewat App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Google Play menagih paket ini, jadi ubah atau batalkan di sana. Paket tetap ada di akun Anda, di web maupun di aplikasi."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "App Store menagih paket ini, jadi ubah atau batalkan di sana. Paket tetap ada di akun Anda, di web maupun di aplikasi."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, diaktifkan oleh kami. Tanpa tagihan"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 gratis sampai $t2. Lalu kembali ke Gratis"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 seumur hidup. Sekali bayar"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "$1 seumur hidup Anda ikut berakhir bersama akun"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "Tidak ada tagihan untuk $1 Anda, jadi tidak ada lagi yang perlu dibatalkan."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "Anda tetap memakai $1 sampai $t2. Lalu kembali ke Gratis: 2 tempat, 5 peringatan sehari, dan riwayat 7 hari. Daftar Anda tetap ada; tempat setelah 2 yang pertama dijeda dan aktif lagi jika Anda kembali."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Pilih hingga $1 negara untuk diikuti"
