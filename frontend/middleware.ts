@@ -40,31 +40,31 @@ const SITE = "https://www.wewantpeace.live";
 const META_KO = {
   lang: "ko",
   title: "실시간 전쟁 지도 · 세계 분쟁 트래커 | 위원트피스 WeWantPeace",
-  desc: "실시간 전쟁 지도와 세계 분쟁 소식. 오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 주고, 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.",
+  desc: "평화를 바라는 사람을 위한 세계 분쟁 브리핑. 실시간 전쟁 지도에서 매체 세 곳이 확인한 변화만 하루 다섯 가지 이내로 보여 줍니다.",
   ogTitle: "실시간 전쟁 지도 · 세계 분쟁 트래커 | 위원트피스 WeWantPeace",
-  ogDesc: "실시간 전쟁 지도와 세계 분쟁 소식. 오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 주고, 서로 다른 매체 세 곳이 보도하면 확인됨으로 표시합니다.",
+  ogDesc: "평화를 바라는 사람을 위한 세계 분쟁 브리핑. 실시간 전쟁 지도에서 매체 세 곳이 확인한 변화만 하루 다섯 가지 이내로 보여 줍니다.",
   h1: "실시간 전쟁 지도 · 세계 분쟁 트래커",
-  body: `<p>오늘 세계에서 달라진 일과 그 일을 보도한 곳을 보여 줍니다.</p>
+  body: `<p>평화를 바라는 사람을 위한 세계 분쟁 브리핑입니다. 전쟁 소식을 하루 다섯 가지 이내로 추립니다. 매체 세 곳이 확인한 것만 싣고, 다 읽으면 오늘 것은 끝입니다.</p>
 <ul>
 <li>확인 기준: 서로 다른 매체 세 곳이 같은 일을 보도하면 확인됨으로 표시합니다. 여러 매체가 받아 쓴 통신사 기사는 한 곳으로 셉니다.</li>
-<li>출처: 기사마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.</li>
-<li>보는 방법: 지구본, 상황판, 신문 세 가지 화면</li>
+<li>출처: 소식마다 보도한 매체와 보도 시각, 원문 링크를 적습니다.</li>
+<li>보는 방법: 지구본, 게시판, 신문 세 가지 화면</li>
 <li>나라별 순위: 최근 7일 동안 확인된 보도 수 기준, 15분마다 갱신</li>
-<li>알림: 내가 고른 곳에서 확인된 변화가 생기면 푸시 알림</li>
+<li>알림: 팔로우한 곳에 확인된 변화가 생기면 푸시 알림</li>
 <li>수집: 뉴스 RSS와 텔레그램 10분마다, GDELT 15분마다, ReliefWeb, USGS</li>
 </ul>`,
-  nav: `<a href="${SITE}/brief">주간 브리프</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/business">팀용 요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보처리방침</a>`,
+  nav: `<a href="${SITE}/brief">주간 브리핑</a> <a href="${SITE}/upgrade">요금제</a> <a href="${SITE}/business">팀용 요금제</a> <a href="${SITE}/api-docs">API</a> <a href="${SITE}/terms">이용약관</a> <a href="${SITE}/privacy">개인정보 처리방침</a>`,
 };
 
 // app/layout.tsx 의 HOME_TITLE·HOME_DESC 와 같은 문장 (서치 콘솔 유입 검색어 war map live, global conflict tracker 기준, 12/17)
 const META_EN = {
   lang: "en",
   title: "Live War Map &amp; Global Conflict Tracker | WeWantPeace",
-  desc: "Live war map and conflict tracker: what changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+  desc: "A world conflict briefing for people who want peace. Live war map with up to five changes a day, each confirmed by three separate outlets.",
   ogTitle: "Live War Map &amp; Global Conflict Tracker | WeWantPeace",
-  ogDesc: "Live war map and conflict tracker: what changed in the world today, and who reported it. A change is marked verified when three independent outlets report it.",
+  ogDesc: "A world conflict briefing for people who want peace. Live war map with up to five changes a day, each confirmed by three separate outlets.",
   h1: "Live War Map &amp; Global Conflict Tracker",
-  body: `<p>What changed in the world today, and who reported it.</p>
+  body: `<p>A world conflict briefing for people who want peace. Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.</p>
 <ul>
 <li>Verification: a change is marked verified when three independent outlets report the same event. Wire copy repeated by several outlets counts once.</li>
 <li>Sources: every story lists the outlets that reported it, with report times and links to the original articles.</li>
