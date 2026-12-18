@@ -9,7 +9,9 @@
 | 공지 띠 | `design/prototype/index.html` | `index.html?notice=12월 21일 서버 작업#window` |
 | 가입 중단 | `design/prototype/index.html` | `index.html?signup=closed#signup`, Google 로그인 뒤 거절 `?signup=closed-google#signup`, Apple `?signup=closed-apple#signup`, 로그인 화면 `?signup=closed#login` |
 
-`?notice=`, `?signup=` 시험 주소는 시안에서만 먹습니다. 운영(`window.WWP_API` 가 있을 때)에서는 무시합니다. 주소만으로 공식 공지처럼 보이는 글을 띄울 수 있으면 안 되기 때문입니다.
+아티팩트 보기 화면은 주소의 `?...` 를 버리고 `#이름` 만 남기므로, 거기서는 `index.html#notice-demo`(영어 예시 공지가 붙은 창문 화면), `index.html#signup-paused`(가입 중단 태블릿)로 봅니다. 점검 화면은 `wait.html` 아래쪽 "시안 조작" 단추(점검, 점검 + 공지문, 다음 확인 때 점검 끝남)로 봅니다.
+
+`?notice=`, `?signup=` 시험 주소와 `#notice-demo`, `#signup-paused` 는 시안에서만 먹습니다. 운영(`window.WWP_API` 가 있을 때)에서는 무시합니다. 주소만으로 공식 공지처럼 보이는 글을 띄울 수 있으면 안 되기 때문입니다.
 
 ## 1. 무엇이 보이나
 

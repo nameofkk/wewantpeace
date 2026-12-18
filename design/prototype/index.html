@@ -5450,7 +5450,11 @@ $('#ntz').addEventListener('click',()=>{const t=String(SITE.notice_banner||'').t
 window.__site=o=>{o=Object.assign({},o||{});if('_via' in o){AU.closedVia=String(o._via||'');delete o._via}Object.assign(SITE,o);AU.closed=SITE.allow_signup===false;ntShow();if(/^#(signup|login)$/.test(location.hash))drawAuth(false)};
 {const a=API(),q=new URLSearchParams(location.search),n=q.get('notice'),su=q.get('signup')||'';
  /* demo links work only in the prototype: on the live site (WWP_API present) an address must never put words on the notice slip */
- if(!a){if(n!==null)SITE.notice_banner=n;if(/^closed/.test(su)){SITE.allow_signup=false;AU.closedVia=su==='closed-google'?'Google':su==='closed-apple'?'Apple':''}}
+ if(!a){/* the artifact viewer keeps only a #name in the address, so #notice-demo and #signup-paused stand in for ?notice= and ?signup=closed there */
+  const dh=location.hash,to=h=>{try{history.replaceState(null,'',h)}catch(e){location.replace(h)}};
+  if(dh==='#notice-demo'){SITE.notice_banner='Scheduled work on Saturday 21 December, 02:00 to 04:00 UTC. Alerts and the weekly email may arrive up to an hour late.';try{localStorage.removeItem('wwp-ntc')}catch(e){}to('#window')}
+  if(dh==='#signup-paused'){SITE.allow_signup=false;to('#signup')}
+  if(n!==null)SITE.notice_banner=n;if(/^closed/.test(su)){SITE.allow_signup=false;AU.closedVia=su==='closed-google'?'Google':su==='closed-apple'?'Apple':''}}
  AU.closed=SITE.allow_signup===false;ntShow();if(a&&a.siteConfig)a.siteConfig().then(r=>{if(r.ok)window.__site(r.data)})}
 const finishAuth=()=>{if(AU.step!=='done')return;const first=AU.mode==='signup';AU.user=AU.user||{email:AU.email||'you@example.com'};if(first&&!API())fol=AU.sel.slice(0,2);drawFollow();markSigned();AU.step=0;
  let seen=false;try{seen=localStorage.getItem('wwp-tour')==='1'}catch(e){}
