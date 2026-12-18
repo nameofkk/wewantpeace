@@ -494,6 +494,39 @@ def collect_gdelt_events(self):
 
 
 @app.task(
+    name="worker.tasks.collect_launch_origins",
+    queue="collect",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=300,
+)
+def collect_launch_origins(self):
+    """기사 속 우크라이나 공군·이스라엘군 발표에서 발사 지역을 뽑아 교전 점에 '추정' 발사 지역으로 붙인다
+    (worker/collector/launch_origin_collector.py). 화면의 공격 경로·발사 지역 원이 이걸 그린다.
+    """
+    _record_heartbeat("collect_launch_origins")
+
+    async def _run():
+        from worker.collector.launch_origin_collector import LaunchOriginCollector
+        from backend.app.core.redis import get_redis
+        async with AsyncSessionLocal() as db:
+            try:
+                r = await LaunchOriginCollector().collect(db, get_redis())
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                raise
+        logger.info("발사 지역: 기사 %d, 발표 %d, 교전 점에 붙임 %d, 오류 %s", r.scanned, r.reports, r.attached, r.errors[:3])
+        return {"scanned": r.scanned, "reports": r.reports, "attached": r.attached}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("발사 지역 수집 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
     name="worker.tasks.collect_acled",
     queue="collect",
     bind=True,
