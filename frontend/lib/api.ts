@@ -390,13 +390,15 @@ export interface NotificationItem {
   created_at: string;
 }
 
-export function useNotifications(limit = 30, offset = 0) {
+/** lang = 화면 언어. 주면 서버가 이슈 알림 제목을 그 언어로 다시 고른다 (예전 알림은 제목이 늘 한국어였다) */
+export function useNotifications(limit = 30, offset = 0, lang?: string) {
   return useQuery({
-    queryKey: ["me", "notifications", limit, offset],
+    queryKey: ["me", "notifications", limit, offset, lang ?? ""],
     queryFn: () =>
       apiFetch<NotificationItem[]>("/me/notifications", {
         limit: String(limit),
         offset: String(offset),
+        ...(lang ? { lang } : {}),
       }),
     retry: false,
     staleTime: 30 * 1000,
