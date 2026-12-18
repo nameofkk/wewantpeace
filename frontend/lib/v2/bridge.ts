@@ -513,7 +513,7 @@ async function signOut(): Promise<V2Result> {
  * 이메일 계정은 비밀번호로 한 번 더 확인한다(창이 뜨지 않아 앱 WebView 에서도 됨).
  * 구글·애플·카카오·토스 계정은 다시 로그인 창을 띄우지 않는다 — 앱에서는 리다이렉트라 흐름이 끊기고,
  * 서버가 관리자 권한으로 지우므로 최근 로그인이 필요 없다. 화면이 "되돌릴 수 없음" 확인을 받는다.
- * 서버 DELETE /auth/account: 개인정보 익명화, 기기 토큰·관심 지역 삭제, Firebase 사용자 삭제.
+ * 서버 DELETE /auth/account: 웹(Dodo) 정기 구독 바로 해지, 개인정보 익명화, 기기 토큰·관심 지역 삭제, Firebase 사용자 삭제.
  * 스토어 구독은 이걸로 끝나지 않는다(화면이 먼저 안내).
  */
 async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Result> {
@@ -528,11 +528,10 @@ async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Re
       return fail(firebaseCode(e));
     }
   }
-  // 웹 결제 구독은 계정을 지우면서 같이 해지한다 (Medium·Notion 처럼). 활성 구독이 없으면 404 라 그냥 넘어간다.
-  // 스토어(Google Play·App Store) 구독은 서버가 store_cancel_required 를 돌려주고 아무것도 바꾸지 않는다: 화면에서 스토어 해지를 먼저 안내한다.
-  // 서버의 /subscriptions/cancel 은 Dodo 자동 결제도 멈춘다(PR #24, 2026-12-12). 평생 이용권은 409 라 그대로 지운다.
-  const c = await call<{ status?: string }>("/subscriptions/cancel", { method: "POST", auth: true, body: { reason: "account_deleted" } });
-  if (!c.ok && c.code !== "notfound" && c.code !== "taken") return c;
+  // 웹 결제(Dodo) 정기 구독은 서버의 DELETE /auth/account 가 계정을 지우기 전에 Dodo 에서 바로 해지한다 (Medium·Notion 처럼).
+  // Dodo 가 해지를 확인해 주지 않으면 서버가 502 를 돌려주고 계정을 지우지 않는다 → 아래에서 오류로 끝난다.
+  // 예전엔 여기서 /subscriptions/cancel(기간 끝나면 해지)을 먼저 불렀다. 서버가 탈퇴 때 바로 해지하니 필요 없고, 그 호출이 실패하면 탈퇴가 막혔다.
+  // 스토어(Google Play·App Store) 구독은 서버가 건드리지 않는다: 화면에서 스토어 해지를 먼저 안내한다.
   const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
   if (!r.ok) return r;
   try {
