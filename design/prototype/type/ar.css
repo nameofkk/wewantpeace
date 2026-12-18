@@ -107,6 +107,7 @@
 :root:lang(ar) .mth .sevk .skr>span:last-child{line-height:1.35}
 :root:lang(ar) .inav button{font-family:var(--ui);line-height:1}
 :root:lang(ar) .ialso a{line-height:1.3}
+:root:lang(ar) .ilamp{font-family:'B612',"Noto Sans Arabic","Segoe UI","Geeza Pro",Tahoma,var(--ui);line-height:1.1}
 :root:lang(ar) .ih{font-family:var(--head);line-height:1.16}
 :root:lang(ar) .ifacts>div{line-height:1.35}
 :root:lang(ar) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3}

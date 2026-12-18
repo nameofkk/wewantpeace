@@ -1922,6 +1922,8 @@ WWPL10N.add("zh", {
   "for your team": "团队版",
   "Set up with us": "由我们为你设置",
   "To change seats or billing, write to": "如需更改人数或付款方式，请发邮件至",
+  "Receiving": "接收中",
+  "Not received": "未收到",
   "Hide this notice": "隐藏此通知",
   "SIGN-UPS PAUSED": "暂停注册",
   "New sign-ups are paused": "暂停新用户注册",

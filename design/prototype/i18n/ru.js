@@ -1922,6 +1922,8 @@ WWPL10N.add("ru", {
   "for your team": "для вашей команды",
   "Set up with us": "Настроено вместе с нами",
   "To change seats or billing, write to": "Чтобы изменить число мест или оплату, напишите на",
+  "Receiving": "Приём",
+  "Not received": "Не получено",
   "Hide this notice": "Скрыть это объявление",
   "SIGN-UPS PAUSED": "РЕГИСТРАЦИЯ ЗАКРЫТА",
   "New sign-ups are paused": "Регистрация новых аккаунтов приостановлена",

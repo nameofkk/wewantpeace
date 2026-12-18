@@ -1922,6 +1922,8 @@ WWPL10N.add("es", {
   "for your team": "para tu equipo",
   "Set up with us": "Configurado con nosotros",
   "To change seats or billing, write to": "Para cambiar puestos o la facturación, escribe a",
+  "Receiving": "Recibiendo",
+  "Not received": "No recibido",
   "Hide this notice": "Ocultar este aviso",
   "SIGN-UPS PAUSED": "REGISTRO EN PAUSA",
   "New sign-ups are paused": "Los registros nuevos están en pausa",

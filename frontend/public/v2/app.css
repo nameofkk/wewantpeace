@@ -1388,6 +1388,26 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ialso a:hover{background:rgba(233,238,245,.06);color:var(--ink)}
 .ialso a b{display:block;margin-bottom:2px;color:var(--ink);font-weight:500;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #wIssue .tmain{padding:24px 32px 18px;justify-content:flex-start;overflow:hidden}
+/* tablet states (loading, not received, notice): no story yet, so no side tabs. One centred column; a lamp on a dark lens says which state, lit from above like the cabin annunciators */
+.term#wIssue.ist .tside{display:none}
+.term#wIssue.ist .tscr{grid-template-columns:minmax(0,1fr)}
+.term#wIssue.ist .tmain{justify-content:safe center;align-items:center;overflow:auto}
+#wIssue.ist .ipane{flex:0 1 auto;width:min(100%,580px);max-height:100%;gap:13px}
+#wIssue.ist .ipane.c{align-items:center;text-align:center}
+#wIssue.ist .ipane.c>p{margin-inline:auto;text-wrap:balance}
+#wIssue.ist .ipane.c .acts{justify-content:center;margin-top:4px}
+#wIssue.ist .ih{word-break:keep-all;overflow-wrap:anywhere}
+.ilamp{--lc:#dfe7f0;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px 6px 9px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(0,0,0,.22)),#0a0e14;box-shadow:inset 0 0 0 1px rgba(233,238,245,.13),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.45);font:700 11px/1.1 'B612',var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.ipane.c .ilamp{align-self:center}
+.ilamp i{flex:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95) 0 16%,var(--lc) 46%,color-mix(in srgb,var(--lc) 45%,#000) 100%);box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 1px 0 1.5px rgba(255,255,255,.06),0 0 7px color-mix(in srgb,var(--lc) 70%,transparent)}
+.ilamp.a{--lc:#ffb23e;color:#ffd596}
+.ilamp.r{--lc:#ff5b49;color:#ffc2b8}
+.ilamp.w i{animation:ilb 1.7s ease-in-out infinite}
+@keyframes ilb{50%{opacity:.32}}
+.irx{position:relative;width:min(240px,70%);height:2px;margin-top:6px;border-radius:2px;background:var(--line);overflow:hidden}
+.irx i{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,rgba(233,238,245,0),rgba(233,238,245,.8),rgba(233,238,245,0));transform:translateX(-100%);animation:irx 1.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes irx{to{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.ilamp.w i,.irx i{animation:none}.irx i{transform:none;width:100%;opacity:.4}}
 .ipane{display:flex;flex-direction:column;gap:11px;min-height:0;flex:1}
 .ipane.sum{overflow:auto;scrollbar-width:thin}
 .ipane>*{flex-shrink:0}

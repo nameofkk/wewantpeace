@@ -1922,6 +1922,8 @@ WWPL10N.add("id", {
   "for your team": "untuk tim Anda",
   "Set up with us": "Diatur bersama kami",
   "To change seats or billing, write to": "Untuk mengubah jumlah kursi atau tagihan, kirim email ke",
+  "Receiving": "Menerima",
+  "Not received": "Tidak diterima",
   "Hide this notice": "Sembunyikan pemberitahuan ini",
   "SIGN-UPS PAUSED": "PENDAFTARAN DIJEDA",
   "New sign-ups are paused": "Pendaftaran baru sedang dijeda",

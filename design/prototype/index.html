@@ -1394,6 +1394,26 @@ details summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .ialso a:hover{background:rgba(233,238,245,.06);color:var(--ink)}
 .ialso a b{display:block;margin-bottom:2px;color:var(--ink);font-weight:500;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #wIssue .tmain{padding:24px 32px 18px;justify-content:flex-start;overflow:hidden}
+/* tablet states (loading, not received, notice): no story yet, so no side tabs. One centred column; a lamp on a dark lens says which state, lit from above like the cabin annunciators */
+.term#wIssue.ist .tside{display:none}
+.term#wIssue.ist .tscr{grid-template-columns:minmax(0,1fr)}
+.term#wIssue.ist .tmain{justify-content:safe center;align-items:center;overflow:auto}
+#wIssue.ist .ipane{flex:0 1 auto;width:min(100%,580px);max-height:100%;gap:13px}
+#wIssue.ist .ipane.c{align-items:center;text-align:center}
+#wIssue.ist .ipane.c>p{margin-inline:auto;text-wrap:balance}
+#wIssue.ist .ipane.c .acts{justify-content:center;margin-top:4px}
+#wIssue.ist .ih{word-break:keep-all;overflow-wrap:anywhere}
+.ilamp{--lc:#dfe7f0;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px 6px 9px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(0,0,0,.22)),#0a0e14;box-shadow:inset 0 0 0 1px rgba(233,238,245,.13),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.45);font:700 11px/1.1 'B612',var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.ipane.c .ilamp{align-self:center}
+.ilamp i{flex:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95) 0 16%,var(--lc) 46%,color-mix(in srgb,var(--lc) 45%,#000) 100%);box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 1px 0 1.5px rgba(255,255,255,.06),0 0 7px color-mix(in srgb,var(--lc) 70%,transparent)}
+.ilamp.a{--lc:#ffb23e;color:#ffd596}
+.ilamp.r{--lc:#ff5b49;color:#ffc2b8}
+.ilamp.w i{animation:ilb 1.7s ease-in-out infinite}
+@keyframes ilb{50%{opacity:.32}}
+.irx{position:relative;width:min(240px,70%);height:2px;margin-top:6px;border-radius:2px;background:var(--line);overflow:hidden}
+.irx i{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,rgba(233,238,245,0),rgba(233,238,245,.8),rgba(233,238,245,0));transform:translateX(-100%);animation:irx 1.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes irx{to{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.ilamp.w i,.irx i{animation:none}.irx i{transform:none;width:100%;opacity:.4}}
 .ipane{display:flex;flex-direction:column;gap:11px;min-height:0;flex:1}
 .ipane.sum{overflow:auto;scrollbar-width:thin}
 .ipane>*{flex-shrink:0}
@@ -3719,7 +3739,7 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 <div id="lf" aria-hidden="true"></div>
 
 <header class="top">
- <a class="brand" href="#window" aria-label="WeWantPeace, the cabin window"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z" fill="currentColor" opacity=".2"/><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="9.6" r="1.8" fill="currentColor"/></svg><span>WeWantPeace</span></a>
+ <a class="brand" href="#window" aria-label="WeWantPeace, the cabin window"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z" fill="currentColor" opacity=".88"/><path d="M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6" stroke-linecap="round"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>WeWantPeace</span></a>
  <div class="status"><span><span class="dot" aria-hidden="true"></span><span><span class="hide-s">Updated </span><b class="num ago" data-t="cap">3 min</b> ago</span></span><span class="hide-s"><b class="num" id="hVer">5</b> in today's brief</span></div>
  <div class="tkx" id="tkx" role="region" aria-label="Confirmed changes"><span class="tkh"><i class="wled" aria-hidden="true"></i><span>Live</span></span><div class="tkv"><div class="tkt" id="tkt"></div></div></div>
  <nav class="hnav" aria-label="Site"><a href="#how" data-how>How it works</a><a href="#plans">Plans</a><a href="#method">Method</a><a href="#login" class="keep" data-out>Log in</a></nav>
@@ -3991,14 +4011,14 @@ body.cabin.v-window #layCred:not([hidden]){display:flex}
 
  </div>
  <div class="wall term hw" id="wAuth"><i class="scan"></i>
-  <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg><b>Access</b><span id="tMode">Create your account</span><span class="num" id="tClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Leave the terminal">Back</button></div>
+  <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z" fill="currentColor" opacity=".88"/><path d="M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6" stroke-linecap="round"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b>Access</b><span id="tMode">Create your account</span><span class="num" id="tClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Leave the terminal">Back</button></div>
   <div class="tscr"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
    <aside class="tside"><ol class="tsteps" id="tSteps"></ol><div class="tfree" id="tFree"><b>Free includes</b><ul><li>Today's brief and every source</li><li>Follow 2 places</li><li>Up to 5 alerts a day</li><li>7 days of history</li></ul></div></aside>
    <div class="tmain"><div class="tstage" id="tStage"></div></div>
   </div>
  </div>
  <div class="wall term hw off" id="wIssue"><i class="scan"></i>
-  <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg><b id="iTt">Incident file</b><span id="iMode">Story</span><span class="num" id="iClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Put the tablet down">Back</button></div>
+  <div class="tbar"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true" style="width:22px;height:22px"><path d="M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z" fill="currentColor" opacity=".88"/><path d="M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6" stroke-linecap="round"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b id="iTt">Incident file</b><span id="iMode">Story</span><span class="num" id="iClk">--:--:-- UTC</span><button class="tback" data-close aria-label="Put the tablet down">Back</button></div>
   <div class="tscr"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
    <aside class="tside"><div class="inav" id="iNav" role="tablist" aria-label="Incident file"></div><div class="ialso" id="iAlso"></div></aside>
    <div class="tmain" id="iMain" role="tabpanel"></div>
@@ -4172,7 +4192,7 @@ const sevH=i=>sevBars(SEV[i].l,!S[i].ver);
 const sevW=i=>`<span class="svw">${sevH(i)}<span>${SVW[SEV[i].l]}${S[i].ver?'':', provisional'}</span></span>`;
 const sevL=i=>`${SVW[SEV[i].l]}: ${SEV[i].r}${S[i].ver?'':', provisional until three outlets confirm'}`;
 $('#sevKey').innerHTML=[1,2,3,4].map(l=>`<div class="skr">${sevBars(l)}<b>${SVW[l]}</b><span>${SVD[l]}</span></div>`).join('')+`<div class="skr">${sevBars(2,1)}<b>Hollow</b><span>Provisional, can still change</span></div>`;
-const MARK='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z" fill="currentColor" opacity=".2"/><path d="M3.92 19.6Q14 11.8 24.08 19.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9.6" r="2" fill="currentColor"/></svg>';
+const MARK='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z" fill="currentColor" opacity=".88"/><path d="M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6" stroke-linecap="round"/><path d="M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const IR=Math.max(0,S.findIndex(s=>s.alt));
 /* followed places. The prototype starts with two sample places. The live site (window.WWP_API) starts a visitor with none, and keeps the
    countries a visitor follows without an account on this device, as the follow button promises (12-17 check: a first visit to the live site
@@ -5350,11 +5370,11 @@ const ntX=id=>{if(IS.n!==id||IS.c||IS.xid){IS.i=-1;IS.c=null;IS.xid=null;IS.x=nu
  if(IS.nv)return;const a=API();if(!a||!a.notice){IS.xe=1;iRe();return}
  a.notice(id).then(v=>{if(v)XN[id]=v;if(IS.n!==id)return;if(v)IS.nv=v;else IS.xe=1;iRe()},()=>{if(IS.n===id){IS.xe=1;iRe()}})};
 /* while the server answers, the tablet is up at once with a line saying so; if it fails, what went wrong and Try again. A notice is title, date and its text */
-const iWait=()=>{if(IS.c||!(IS.n||IS.xid&&!IS.x))return false;const nt=!!IS.n,v=IS.nv,m=$('#iMain');
+const iWait=()=>{const on=!IS.c&&!!(IS.n||IS.xid&&!IS.x);wI.classList.toggle('ist',on);if(!on)return false;const nt=!!IS.n,v=IS.nv,m=$('#iMain');
  $('#iTt').textContent=nt?'Notice':'Incident file';$('#iMode').textContent='';$('#iNav').innerHTML='';$('#iNav').style.removeProperty('--nt');$('#iAlso').innerHTML='';m.removeAttribute('aria-labelledby');
- if(nt&&v){m.innerHTML=`<div class="ipane sum"><div class="ipl">Notice</div><h2 class="ih" id="issH">${esc(v.h)}</h2>${v.t?`<p class="note">Posted <span class="num">${new Date(v.t).toISOString().slice(0,10)}</span></p>`:''}${String(v.b||'').split(/\n{2,}/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;return true}
- m.innerHTML=IS.xe?`<div class="ipane sum"><h2 class="ih" id="issH">${nt?'Could not load this notice':'Could not load this story'}</h2><p>Check your connection, then try again.</p><div class="acts"><button class="btn solid" type="button" data-ixr>Try again</button></div></div>`
-  :`<div class="ipane sum" aria-busy="true"><div class="ipl">${nt?'Notice':'Incident file'}</div><h2 class="ih" id="issH">${nt?'Loading this notice':'Loading this story'}</h2></div>`;return true};
+ if(nt&&v){m.innerHTML=`<div class="ipane sum"><div class="ilamp r"><i></i><span>Notice</span></div><h2 class="ih" id="issH">${esc(v.h)}</h2>${v.t?`<p class="note">Posted <span class="num">${new Date(v.t).toISOString().slice(0,10)}</span></p>`:''}${String(v.b||'').split(/\n{2,}/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;return true}
+ m.innerHTML=IS.xe?`<div class="ipane sum c"><div class="ilamp a"><i></i><span>Not received</span></div><h2 class="ih" id="issH">${nt?'Could not load this notice':'Could not load this story'}</h2><p>Check your connection, then try again.</p><div class="acts"><button class="btn solid" type="button" data-ixr>Try again</button></div></div>`
+  :`<div class="ipane sum c" aria-busy="true"><div class="ilamp w"><i></i><span>Receiving</span></div><h2 class="ih" id="issH">${nt?'Loading this notice':'Loading this story'}</h2><div class="irx" aria-hidden="true"><i></i></div></div>`;return true};
 const tabMode=k=>{TB.k=k;wA.classList.toggle('off',k!=='auth');wI.classList.toggle('off',k!=='iss');TB.el.setAttribute('aria-label',k==='iss'?(IS.c?'Country file':IS.n?'Notice':'Incident file'):'Account')};
 const iFol=cc=>fol.includes(cc)?`<button class="btn" data-unfollow="${cc}" aria-pressed="true">Following ${esc(NM[cc]||pNm(cc))}</button>`:`<button class="btn solid" data-follow="${cc}">Follow ${esc(NM[cc]||pNm(cc))}</button>`;
 const iDev=cc=>!AU.user&&fol.includes(cc)?'Saved on this device. <a href="#signup">Sign up</a> to get alerts.':'';
@@ -6572,12 +6592,12 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
     The cabin lamps sit above and to the left, so every groove is shaded on its upper-left wall and catches light on its lower-right wall.
     People steady a hand on the sill to look out: the left end is polished and printed, dust sits in the grooves and round the screw heads */
  {const PW=1024,PH=256,mk=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;return c},col=mk(),bmp=mk(),rgh=mk(),glw=mk(),hal=mk();let sd=97;const R=()=>(sd=sd*16807%2147483647)/2147483647;
-  const MARK=[new Path2D('M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z'),new Path2D('M3.92 19.6Q14 11.8 24.08 19.6')],SEA=new Path2D('M3.92 19.6Q14 11.8 24.08 19.6L18.59 25.09H9.41Z');
+  const MARK=[new Path2D('M9.41 2.91H18.59L25.09 9.41V18.59L18.59 25.09H9.41L2.91 18.59V9.41Z'),new Path2D('M4.41 16.7A35.9 35.9 0 0 1 23.59 12.14')],SEA=new Path2D('M23.84 14.05L23.84 18.07L18.07 23.84L9.93 23.84L4.77 18.69A34 34 0 0 1 23.84 14.05Z');
   const SC=[[60,128,23],[964,128,-61]];
   const lay=g=>{g.font='600 100px Inter,system-ui,sans-serif';const word='WEWANTPEACE',sp=13;let w=0;for(const ch of word)w+=g.measureText(ch).width+sp;w-=sp;const fs=Math.min(100,100*600/w);g.font=`600 ${fs}px Inter,system-ui,sans-serif`;
    let x=0;const xs=[];for(const ch of word){xs.push(x);x+=g.measureText(ch).width+sp*fs/100}const tw=x-sp*fs/100,mk=118,gap=30,x0=(PW-(mk+gap+tw))/2;return{word,xs:xs.map(v=>v+x0+mk+gap),fs,mx:x0,ms:mk/28,base:128+fs*.36}};
   const engr=(g,L,how)=>{g.save();g.lineJoin='round';g.lineCap='round';
-   g.save();g.translate(L.mx,128-L.ms*14);g.scale(L.ms,L.ms);if(how.fill)g.fillStyle=how.fill;g.strokeStyle=how.stroke;g.lineWidth=how.mw/L.ms;g.stroke(MARK[0]);g.stroke(MARK[1]);g.globalAlpha=how.sea??.22;g.fill(SEA);g.globalAlpha=1;g.beginPath();g.arc(18,9.6,1.8,0,7);g.fill();g.restore();
+   g.save();g.translate(L.mx,128-L.ms*14);g.scale(L.ms,L.ms);if(how.fill)g.fillStyle=how.fill;g.strokeStyle=how.stroke;g.lineWidth=how.mw/L.ms;g.stroke(MARK[0]);g.lineCap='round';g.lineWidth=how.mw/L.ms*.5;g.globalAlpha=.6;g.stroke(MARK[1]);g.globalAlpha=how.sea??.86;g.fill(SEA);g.globalAlpha=1;g.restore();
    g.fillStyle=how.fill;g.font=`600 ${L.fs}px Inter,system-ui,sans-serif`;L.word.split('').forEach((ch,i)=>g.fillText(ch,L.xs[i],L.base));
    g.strokeStyle=how.stroke;g.lineWidth=how.bw;g.beginPath();g.roundRect?g.roundRect(30,22,PW-60,PH-44,7):g.rect(30,22,PW-60,PH-44);g.stroke();g.restore()};
   /* lx,ly: the direction (in the texture, y down) that faces away from the lamps; it changes when the plate is turned to fit a frame face */
@@ -6592,7 +6612,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
    /* engraving: highlight on the lower-right wall, shadow on the upper-left wall, black ink in the floor */
    g.save();g.translate(lx*3.2,ly*3.2);engr(g,L,{fill:'rgba(255,255,255,.62)',stroke:'rgba(255,255,255,.62)',mw:2.6,bw:4,sea:.0});g.restore();
    g.save();g.translate(-lx*2.1,-ly*2.1);engr(g,L,{fill:'rgba(40,44,50,.55)',stroke:'rgba(40,44,50,.55)',mw:2.6,bw:4,sea:.0});g.restore();
-   engr(g,L,{fill:'#16191d',stroke:'#16191d',mw:2.4,bw:3.4,sea:.24});
+   engr(g,L,{fill:'#16191d',stroke:'#16191d',mw:2.4,bw:3.4,sea:.86});
    /* lint and dust caught in the grooves, lighter than the ink */
    g.save();g.globalCompositeOperation='source-atop';for(let i=0;i<160;i++){g.fillStyle=`rgba(214,208,196,${.18+R()*.3})`;const x=L.mx+R()*(PW-2*L.mx),y=128-L.fs*.4+R()*L.fs*.8;g.fillRect(x,y,1+R()*2,1+R()*1.4)}g.restore();
    /* screws: countersunk, cross-slotted, each turned to its own angle, with driver slip marks and a dust ring */
@@ -6615,7 +6635,7 @@ const octP=(r,cx,cy)=>{const p=new T.Path();for(let i=0;i<8;i++){const a=Math.PI
    /* roughness: brushed metal fairly smooth, the palm end smoother, ink matte */
    r.fillStyle='#6e6e6e';r.fillRect(0,0,PW,PH);pol=r.createRadialGradient(150,170,10,150,170,230);pol.addColorStop(0,'rgba(20,20,20,.6)');pol.addColorStop(1,'rgba(20,20,20,0)');r.fillStyle=pol;r.fillRect(0,0,420,256);engr(r,L,{fill:'#e8e8e8',stroke:'#e8e8e8',mw:2.4,bw:3.4,sea:0});
    /* backlight: the engraving is filled with smoked acrylic, so it reads black until the light behind it comes on (emissive map), and the halo is that light leaking a few millimetres onto the brushed metal round each letter */
-   {const m=glw.getContext('2d'),h=hal.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,PW,PH);engr(m,L,{fill:'#fff',stroke:'#c8c8c8',mw:2.4,bw:3.4,sea:.55});
+   {const m=glw.getContext('2d'),h=hal.getContext('2d');m.fillStyle='#000';m.fillRect(0,0,PW,PH);engr(m,L,{fill:'#fff',stroke:'#c8c8c8',mw:2.4,bw:3.4,sea:.9});
     h.clearRect(0,0,PW,PH);h.filter='blur(9px)';h.globalAlpha=.9;h.drawImage(glw,0,0);h.filter='blur(22px)';h.globalAlpha=.55;h.drawImage(glw,0,0);h.filter='none';h.globalAlpha=1;
     const im=h.getImageData(0,0,PW,PH),d=im.data;for(let i=0;i<d.length;i+=4){const v=d[i];d[i]=208;d[i+1]=226;d[i+2]=255;d[i+3]=v}h.putImageData(im,0,0)}
    for(const t of[tx,tb,trg,tgw,thl])t.needsUpdate=true};

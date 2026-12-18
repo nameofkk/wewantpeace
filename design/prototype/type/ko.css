@@ -203,6 +203,7 @@
 :root:lang(ko) .mth .sevk .skr>span:last-child{line-height:1.35}
 :root:lang(ko) .inav button{font-family:var(--ui);line-height:1}
 :root:lang(ko) .ialso a{line-height:1.3}
+:root:lang(ko) .ilamp{font-family:'B612',"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",var(--ui);line-height:1.1;letter-spacing:.05em}
 :root:lang(ko) .ih{font-family:var(--head);line-height:1.16;letter-spacing:-.01em}
 :root:lang(ko) .ifacts>div{line-height:1.35}
 :root:lang(ko) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3;letter-spacing:0}

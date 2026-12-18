@@ -82,6 +82,7 @@
 :root:lang(ru) .bzlamp{font-family:var(--num)}
 @media (min-width:1200px){:root:lang(ru) .ptab .grp::before,:root:lang(ru) .ptab .grp::after{font-family:var(--ui)}}
 :root:lang(ru) .inav button{font-family:var(--ui)}
+:root:lang(ru) .ilamp{font-family:'B612',var(--ui)}
 :root:lang(ru) .ih{font-family:var(--head)}
 :root:lang(ru) #wIssue .ipane h3{font-family:var(--ui)}
 :root:lang(ru) .isrc .n{font-family:var(--num)}

@@ -110,6 +110,7 @@
 :root:lang(ja) .mth .sevk .skr>span:last-child{line-height:1.35}
 :root:lang(ja) .inav button{font-family:var(--ui);line-height:1}
 :root:lang(ja) .ialso a{line-height:1.3}
+:root:lang(ja) .ilamp{font-family:'B612',"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI",Meiryo,var(--ui);line-height:1.1;letter-spacing:.05em}
 :root:lang(ja) .ih{font-family:var(--head);line-height:1.16;letter-spacing:-.01em}
 :root:lang(ja) .ifacts>div{line-height:1.35}
 :root:lang(ja) #wIssue .ipane h3{font-family:var(--ui);line-height:1.3;letter-spacing:0}

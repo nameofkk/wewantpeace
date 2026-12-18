@@ -1922,6 +1922,8 @@ WWPL10N.add("ar", {
   "for your team": "لفريقك",
   "Set up with us": "مُعدّ بالتنسيق معنا",
   "To change seats or billing, write to": "لتغيير عدد المقاعد أو الفوترة، راسلنا على",
+  "Receiving": "جارٍ الاستقبال",
+  "Not received": "لم يُستقبل",
   "Hide this notice": "إخفاء هذا الإشعار",
   "SIGN-UPS PAUSED": "التسجيل متوقف",
   "New sign-ups are paused": "التسجيلات الجديدة متوقفة مؤقتًا",

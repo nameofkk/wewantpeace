@@ -6,15 +6,15 @@
  *
  * - 그림·CSS 는 덮개와 같다 (design/prototype/wait.html → waitCover.ts). 덮개에 mt 클래스를 붙이면 표시등이 주황 한 칸(점검 중)이 되고
  *   창틀 손잡이에 정비 꼬리표가 걸린다. 다시 확인하는 동안은 chk 클래스(주황 불 한 번 깜빡임, 흐르는 선).
- * - 문구는 wait.html 의 WAIT_MT 를 그대로 옮겼다. 그리는 순서도 wait.html 의 drawMt() 와 같다.
+ * - 문구는 wait.html 의 WAIT_MT (sync_v2_wait.py 가 waitCover.ts 로 내보냄). 그리는 순서도 wait.html 의 drawMt() 와 같다.
  * - 관리자가 쓴 공지 글은 React 가 글자로만 넣는다(태그로 해석하지 않음). dir=auto, translate=no.
  * - 캐빈(V2App)과 남는 페이지(V2Pages)가 같이 쓴다. 약관·개인정보·환불·계정 삭제와 /admin 은 덮지 않는다.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WWP_API, type SiteConfig } from "@/lib/v2/bridge";
-import { UI_LANGS, type AppLang } from "@/lib/languages";
+import { UI_LANGS } from "@/lib/languages";
 import { waitLangCss } from "@/lib/v2/boot";
-import { WAIT_ART, WAIT_CSS_BASE } from "./waitCover";
+import { WAIT_ART, WAIT_CSS_BASE, WAIT_MT } from "./waitCover";
 
 declare global {
   interface Window {
@@ -33,19 +33,7 @@ export const WAIT_CSS_HTML = { __html: WAIT_CSS };
 export const WAIT_ART_HTML = { __html: WAIT_ART };
 export const CONTENTS = { display: "contents" } as const;
 
-/** 점검 문구: [제목, 공지문이 없을 때 설명, 단추, 확인하는 중, 확인 결과({t} = 마지막으로 확인한 시각), 공지문 상자 이름] */
-export const WAIT_MT: Record<AppLang, [string, string, string, string, string, string]> = {
-  en: ["Under maintenance", "We are working on WeWantPeace right now. Please check again in a little while.", "Check again", "Checking…", "Still under maintenance. Checked at {t}.", "Notice from the team"],
-  ko: ["점검 중입니다", "지금 WeWantPeace를 손보고 있습니다. 잠시 뒤에 다시 확인해 주세요.", "다시 확인", "확인하는 중…", "아직 점검 중입니다. {t}에 확인했습니다.", "운영팀 공지"],
-  zh: ["正在维护", "我们正在维护 WeWantPeace。请稍后再来查看。", "再次检查", "正在检查…", "仍在维护中。检查时间 {t}。", "团队公告"],
-  ja: ["メンテナンス中です", "ただいま WeWantPeace のメンテナンスを行っています。しばらくしてからもう一度ご確認ください。", "もう一度確認", "確認中…", "まだメンテナンス中です。{t} に確認しました。", "運営からのお知らせ"],
-  es: ["En mantenimiento", "Estamos trabajando en WeWantPeace. Vuelve a comprobarlo dentro de un rato.", "Comprobar de nuevo", "Comprobando…", "Sigue en mantenimiento. Comprobado a las {t}.", "Aviso del equipo"],
-  pt: ["Em manutenção", "Estamos trabalhando no WeWantPeace agora. Verifique de novo daqui a pouco.", "Verificar de novo", "Verificando…", "Ainda em manutenção. Verificado às {t}.", "Aviso da equipe"],
-  fr: ["Maintenance en cours", "Nous travaillons sur WeWantPeace en ce moment. Revenez vérifier dans un moment.", "Vérifier à nouveau", "Vérification…", "Toujours en maintenance. Vérifié à {t}.", "Message de l’équipe"],
-  ru: ["Идут технические работы", "Сейчас мы обновляем WeWantPeace. Проверьте ещё раз чуть позже.", "Проверить снова", "Проверяем…", "Работы ещё идут. Проверено в {t}.", "Сообщение команды"],
-  ar: ["قيد الصيانة", "نعمل على WeWantPeace الآن. يُرجى التحقق مرة أخرى بعد قليل.", "تحقق مرة أخرى", "جارٍ التحقق…", "لا تزال الصيانة جارية. تم التحقق في {t}.", "إشعار من الفريق"],
-  id: ["Sedang dalam pemeliharaan", "Kami sedang memperbaiki WeWantPeace. Silakan cek lagi sebentar lagi.", "Cek lagi", "Mengecek…", "Masih dalam pemeliharaan. Dicek pukul {t}.", "Pemberitahuan dari tim"],
-};
+// 점검 문구 10개 언어(WAIT_MT)는 wait.html 의 const WAIT_MT 에서 sync_v2_wait.py 가 waitCover.ts 로 만든다 (시안과 어긋나지 않게)
 
 /** 그 언어의 시각 표기 (한국어 "오후 2:02", 영어 "2:02 PM"). 2자리 시(02:02)가 되지 않게 hour 는 numeric */
 function hm(l: string, d: Date): string {

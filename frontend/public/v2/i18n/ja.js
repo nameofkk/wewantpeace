@@ -1922,6 +1922,8 @@ WWPL10N.add("ja", {
   "for your team": "チーム向け",
   "Set up with us": "当社と個別に設定",
   "To change seats or billing, write to": "人数や請求を変更するには、こちらへメールしてください:",
+  "Receiving": "受信中",
+  "Not received": "受信できず",
   "Hide this notice": "このお知らせを閉じる",
   "SIGN-UPS PAUSED": "新規登録停止中",
   "New sign-ups are paused": "新規登録を一時停止しています",

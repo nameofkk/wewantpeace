@@ -408,6 +408,8 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
       if (v === 'story') {
         await p.evaluate(() => {
           const s = JSON.parse(JSON.stringify(window.WWP.stories[0])); s.id = 'x-check-0001'; // story-0 과 같은 내용: 받아 온 이야기도 같은 모양으로 그려지는지
+          // 원래 값(시안에서는 없음)을 적어 두었다가 끝에 되돌립니다. 빈 WWP_API 가 남으면 다음 화면(가입)이 운영 사이트로 알고 서버를 부릅니다
+          window.__wapi0 = { had: 'WWP_API' in window, v: window.WWP_API };
           window.WWP_API = Object.assign({}, window.WWP_API || {}, {
             story: id => Promise.resolve(id === 'x-check-0001' ? s : null),
             notice: id => Promise.resolve(id === 'n-check-0001' ? { h: 'Scheduled maintenance on 19 December', b: 'The service will be read-only for about 20 minutes from 02:00 UTC.\n\nAlerts sent during that time arrive once it ends, in the order they happened.', t: '2026-12-17T09:00:00Z' } : null),
@@ -425,7 +427,7 @@ const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
           rep[sz + ' ' + nm] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${nm}.png`) });
         }
-        await p.evaluate(() => { delete window.WWP_API.story; delete window.WWP_API.notice; location.hash = 'window' }); await p.waitForTimeout(800);
+        await p.evaluate(() => { const o = window.__wapi0 || { had: false }; if (o.had) window.WWP_API = o.v; else delete window.WWP_API; delete window.__wapi0; location.hash = 'window' }); await p.waitForTimeout(800);
       }
     }
     }

@@ -1921,6 +1921,8 @@ WWPL10N.add("ko", {
   "for your team": "팀용",
   "Set up with us": "저희와 직접 설정한 플랜",
   "To change seats or billing, write to": "인원이나 결제를 바꾸려면 메일 주세요:",
+  "Receiving": "수신 중",
+  "Not received": "수신 실패",
   "Hide this notice": "이 공지 숨기기",
   "SIGN-UPS PAUSED": "가입 잠시 중단",
   "New sign-ups are paused": "새 가입을 잠시 받지 않습니다",
