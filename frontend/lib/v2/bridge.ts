@@ -28,6 +28,7 @@ export type V2Code =
   | "cancelled" // 사용자가 창을 닫음
   | "notfound" // 대상(소식·구독)이 없음
   | "invalid" // 서버가 입력을 거절
+  | "closed" // 새 가입을 잠시 받지 않음 (관리 콘솔 > 설정 > 새 가입 받기 꺼짐, 서버 403 signup_closed)
   | "network" // 연결 실패·시간 초과
   | "server"; // 그 밖의 서버 오류
 export type V2Result<T = null> = { ok: true; data: T } | { ok: false; code: V2Code; detail?: string; limit?: number };
@@ -94,6 +95,7 @@ function codeOf(status: number, body: unknown): V2Code {
     // 한도(LIMIT_REACHED, 옛 FREE_AREA_LIMIT)와 요금제 부족(PLAN_REQUIRED)은 로그인 문제가 아니라 요금제 안내로
     const c = typeof d === "object" && d ? d.code || d.error || "" : "";
     if (/limit/i.test(c) || c === "PLAN_REQUIRED") return "limit";
+    if (c === "signup_closed") return "closed";
     return "auth";
   }
   return "server";
@@ -220,6 +222,35 @@ interface AreaOut {
   is_active: boolean;
 }
 
+/* ── 운영 스위치 (관리 콘솔 > 설정) ───────────────────────── */
+
+export type SiteConfig = { maintenance_mode: boolean; allow_signup: boolean; notice_banner: string };
+let siteCache: { at: number; r: Promise<V2Result<SiteConfig>> } | null = null;
+
+/**
+ * GET /public/site-config: 점검 중, 새 가입 받기, 공지 띠. 로그인 없이 읽는다.
+ * 첫 화면(V2App)과 캐빈이 거의 같은 때에 읽으므로 30초 동안은 처음 받은 답을 같이 쓴다.
+ * fresh 는 점검 화면의 "다시 확인"처럼 지금 값을 꼭 봐야 할 때 (브라우저·중간 캐시도 건너뛴다).
+ */
+function siteConfig(o: { fresh?: boolean } = {}): Promise<V2Result<SiteConfig>> {
+  const now = Date.now();
+  if (!o.fresh && siteCache && now - siteCache.at < 30_000) return siteCache.r;
+  const r = call<SiteConfig>("/public/site-config", { auth: false, query: o.fresh ? { t: now } : undefined }).then((x) =>
+    x.ok
+      ? ok({
+          maintenance_mode: x.data?.maintenance_mode === true,
+          allow_signup: x.data?.allow_signup !== false,
+          notice_banner: String(x.data?.notice_banner || "").trim().slice(0, 120),
+        })
+      : x,
+  );
+  siteCache = { at: now, r };
+  void r.then((x) => {
+    if (!x.ok && siteCache?.r === r) siteCache = null; // 실패한 답은 들고 있지 않는다
+  });
+  return r;
+}
+
 async function session(): Promise<V2Result<V2Session>> {
   watchPlansView(); // 요금제 화면 열림 기록 (로그인 전 사람도 센다, 한 번만 설치)
   const plat = await platform();
@@ -248,6 +279,12 @@ async function session(): Promise<V2Result<V2Session>> {
   if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
 
   const me = await call<MeOut>("/me");
+  if (!me.ok && me.code === "closed") {
+    // 구글·애플·이메일 로그인은 됐지만 새 가입을 막아 우리 계정이 안 만들어졌다.
+    // Firebase 에만 로그인된 어중간한 상태로 두지 않고 여기서 로그아웃한다 (캐빈 문구: "여기서 로그아웃했습니다")
+    await signOut();
+    return me;
+  }
   if (!me.ok) {
     // 파이어베이스 로그인은 됐지만 우리 서버에 가입 전
     if (me.code === "notfound" || me.code === "auth") {
@@ -398,6 +435,10 @@ async function emailSignIn(email: string, password: string): Promise<V2Result<V2
 /** 이메일로 새 계정. 만든 뒤 등록 단계(register)가 이어진다 */
 async function emailSignUp(email: string, password: string): Promise<V2Result<V2Session>> {
   if (password.length < 8) return fail("weak");
+  // 새 가입을 막아 두었으면 Firebase 계정을 만들기 전에 멈춘다 (만든 뒤 403 이면 Firebase 쪽에 빈 계정이 남는다).
+  // 설정을 못 읽으면 막지 않고 진행한다: 서버가 403 으로 한 번 더 막는다
+  const sc = await siteConfig();
+  if (sc.ok && sc.data.allow_signup === false) return fail("closed");
   try {
     await (await auth()).createEmailUser(email.trim(), password);
   } catch (e) {
@@ -938,6 +979,7 @@ function track(name: string, props?: Record<string, unknown>) {
 }
 
 export const WWP_API = {
+  siteConfig,
   session,
   signIn,
   emailSignIn,

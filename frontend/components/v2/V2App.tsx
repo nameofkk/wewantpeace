@@ -16,8 +16,8 @@ import { loadBrief, loadNotice, loadStory, type V2Data, type V2Story } from "@/l
 import { halftone, loadImage } from "@/lib/v2/halftone";
 import { WWP_API, type V2Api } from "@/lib/v2/bridge";
 import { applyDocumentLang, screenLang, UI_LANGS, type AppLang } from "@/lib/languages";
-import { appScripts, baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, V2_REV, waitLangCss } from "@/lib/v2/boot";
-import { WAIT_ART, WAIT_CSS_BASE } from "./waitCover";
+import { appScripts, baseFonts, earlyScript, ensureTypeSheets, fontsReady, loadScript, V2_REV } from "@/lib/v2/boot";
+import { CONTENTS, MaintText, siteConfigFirst, useMaintCheck, WAIT_ART_HTML, WAIT_CSS_HTML } from "./maint";
 import { withAlerts } from "@/lib/v2/alerts";
 import { loadWar } from "@/lib/v2/war";
 import { emptyLayers, loadLayers } from "@/lib/v2/layers";
@@ -110,20 +110,14 @@ const WAIT_TXT: Record<AppLang, [string, string, string]> = {
 
 // 첫 진입 덮개: 셔터가 닫힌 캐빈 창 + 준비 단계 표시등 네 칸(소식·지도·캐빈·지구, data-stage 를 따라 켜짐). 디자인 12-17,
 // 시안 design/prototype/wait.html → waitCover.ts (scripts/sync_v2_wait.py). 옛 화면의 로딩 스플래시는 /v2 에서 숨긴다.
-// 안내 글·표시등 글자는 10개 언어를 다 넣어 두고 첫 스크립트가 정한 <html data-lang> 것만 보인다: 영어로 먼저 떴다가 바뀌지 않게
-const WAIT_CSS = `${WAIT_CSS_BASE}
-${waitLangCss(UI_LANGS, "v2-wait")}`;
+// 안내 글·표시등 글자는 10개 언어를 다 넣어 두고 첫 스크립트가 정한 <html data-lang> 것만 보인다: 영어로 먼저 떴다가 바뀌지 않게.
+// CSS·그림 객체(WAIT_CSS_HTML, WAIT_ART_HTML)와 점검 안내(#178)는 ./maint.tsx 에 있다 (남는 페이지도 같은 덮개를 쓴다)
 // 걷힘: 네 칸 모두 초록(done)을 잠깐 보인 뒤 out 클래스(셔터 열림 0.55초, 창을 지나 들어가기 0.5~1.28초). 창이 다 사라지면
 // (창 opacity 의 transitionend) 덮개를 없앤다. 느린 기기에서 시계로 1.3초에 없애면 창이 커지던 중에 뚝 사라져서 끝 신호를 쓴다.
 // 끝 신호가 오지 않을 때(창이 안 그려진 경우 등)를 위해 3초 뒤엔 무조건 없앤다
 const LIFT_GREEN_MS = 180;
 const LIFT_MAX_MS = 3000;
-// dangerouslySetInnerHTML 에 넘기는 객체는 모듈에 한 번만 만든다. 렌더마다 새 객체를 넘기면 React 가 같은 글이어도
-// innerHTML 을 다시 넣는다(12-18 실측: 처음 언어를 정할 때와 준비가 끝날 때 두 번). 그러면 창 그림이 새로 만들어져
-// 켜질 때 깜빡임이 다시 돌고, 열리는 연출이 opacity 0 에서 시작해 셔터가 열리지 않고 창이 바로 사라졌다
-const WAIT_CSS_HTML = { __html: WAIT_CSS };
-const WAIT_ART_HTML = { __html: WAIT_ART };
-const CONTENTS = { display: "contents" } as const;
+// EARLY_HTML 도 모듈 상수: 렌더마다 새 객체를 넘기면 React 가 같은 글이어도 다시 넣는다
 const EARLY_HTML = { __html: earlyScript("app") };
 
 export function V2App() {
@@ -142,6 +136,19 @@ export function V2App() {
   const [attempt, setAttempt] = useState(0);
   // 덮개가 열리는 연출까지 끝나 없앴는지 (phase 가 ready 가 된 뒤 약 1.5초)
   const [lifted, setLifted] = useState(false);
+  // 점검 중이면 관리자 공지 글(없으면 ""), 아니면 null. 점검 중에는 덮개가 걷히지 않고 다른 것은 불러오지 않는다 (#178)
+  const [mt, setMt] = useState<string | null>(null);
+  // 처음 읽은 사이트 설정 (공지 띠·가입 중단). 캐빈이 뜬 뒤 1분마다 다시 읽어 바뀌었으면 캐빈에 알린다
+  const cfgKey = useRef<string | null>(null);
+  // 점검이 끝났으면 덮개를 그대로 둔 채 평소 불러오기(표시등 네 칸)를 처음부터
+  const maint = useMaintCheck(
+    mt !== null,
+    () => {
+      setMt(null);
+      setAttempt((a) => a + 1);
+    },
+    (note) => setMt(note),
+  );
 
   useEffect(() => {
     // 시안 스크립트는 페이지당 한 번만 시작할 수 있다 (전역 이벤트·렌더 루프를 붙인다)
@@ -166,6 +173,9 @@ export function V2App() {
         // 사전 파일이 없거나 못 읽으면 영어로 보인다 (대체 언어 = 영어)
         applyDocumentLang(lang);
         window.WWP_LANG = lang;
+        // 맨 먼저 사이트 설정(점검 모드)을 묻는다. 화면 스크립트·글씨체·지구 사진(서버를 거치지 않는 파일)은 그동안 같이 받고,
+        // 서버에 묻는 것(브리핑·교전·레이어·매일판)은 점검이 아닌 걸 안 뒤에 시작한다. 4초 안에 답이 없으면 점검이 아닌 것으로 본다
+        const cfgP = siteConfigFirst();
         // 다섯 파일을 한꺼번에 받고 순서대로 실행한다 (첫 스크립트가 이미 붙였으면 그것을 기다린다)
         const libs = Promise.all(
           appScripts(lang).map((src) =>
@@ -175,6 +185,15 @@ export function V2App() {
         ensureTypeSheets(lang, "app");
         // 신문 사진(위성 하프톤)용 지구 사진: 화면 시작을 붙잡지 않는다. 신문을 펼 때 그 기사 사진만 만든다
         const earth = loadImage("/v2/tex/earth-blue-marble.jpg").catch(() => null);
+        const cfg = await cfgP;
+        if (cancelled) return;
+        if (cfg?.maintenance_mode) {
+          // 점검 중: 덮개에 점검 안내를 그리고 여기서 멈춘다 (다시 확인·1분마다 확인은 useMaintCheck)
+          libs.catch(() => {});
+          setMt(cfg.notice_banner || "");
+          return;
+        }
+        cfgKey.current = cfg ? JSON.stringify([cfg.allow_signup, cfg.notice_banner]) : null;
         const war = loadWar(lang); // 교전 이벤트 (lib/v2/war.ts, 실패해도 빈 목록)
         const layers = loadLayers(lang); // 지도 레이어 (lib/v2/layers.ts, 실패한 레이어는 빈 목록)
         // 매일판 받는 시각: 켜 두었고 시간대를 모르면 11:00 UTC, 그 밖에는 내 시간 07:00 (시안이 D.daily 를 본다).
@@ -289,6 +308,31 @@ export function V2App() {
     go?.();
   }, [phase]);
 
+  // 캐빈이 뜬 뒤: 화면이 보이는 동안 1분마다(다시 보이게 될 때도) 사이트 설정을 다시 읽어, 공지 글이나 새 가입 받기가 바뀌었으면
+  // 캐빈의 공지 띠·가입 화면을 바로 바꾼다 (window.__site, 시안 index.html). bridge 가 30초 들고 있으니 요청은 1분에 한 번 이하.
+  // 쓰는 중에 점검이 켜져도 덮개를 다시 내리지는 않는다 (읽던 화면을 갑자기 막지 않게. 새로 들어오는 사람부터 점검 안내)
+  useEffect(() => {
+    if (phase !== "ready") return;
+    let off = false;
+    const look = () => {
+      if (document.visibilityState !== "visible") return;
+      void WWP_API.siteConfig().then((r) => {
+        if (off || !r.ok) return;
+        const key = JSON.stringify([r.data.allow_signup, r.data.notice_banner]);
+        if (key === cfgKey.current) return;
+        cfgKey.current = key;
+        window.__site?.({ allow_signup: r.data.allow_signup, notice_banner: r.data.notice_banner });
+      });
+    };
+    const iv = setInterval(look, 60_000);
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      off = true;
+      clearInterval(iv);
+      document.removeEventListener("visibilitychange", look);
+    };
+  }, [phase]);
+
   // 캐빈 소리(효과음·배경음·기계음): 화면이 다 뜬 뒤 따로 불러 한 번만 연결한다.
   // 기본은 켜짐(12-14 신혁님 결정). 브라우저 규칙상 첫 터치·클릭·키 입력 뒤부터 소리가 나고, 못 불러와도 화면에는 영향 없음
   useEffect(() => {
@@ -307,20 +351,30 @@ export function V2App() {
       {/* 글자 그대로 넣는다: <style>{...}</style> 는 서버가 " 와 > 를 &quot; &gt; 로 바꿔 규칙이 깨지고 첫 그림이 어긋났다 */}
       <style dangerouslySetInnerHTML={WAIT_CSS_HTML} />
       {!lifted && (
-        <div ref={wait} className={`v2-wait${phase === "error" ? " err" : ""}`} role="status" aria-live="polite" data-stage="start">
+        <div
+          ref={wait}
+          className={`v2-wait${phase === "error" ? " err" : ""}${mt !== null ? ` mt${maint.chk ? " chk" : ""}` : ""}`}
+          role="status"
+          aria-live="polite"
+          data-stage="start"
+        >
           {/* 창 묶음과 표시등 판: 사용자 데이터가 없는 고정 그림(SVG). 화면 낭독에서는 빠지고(aria-hidden) 아래 문구 한 줄만 읽힌다 */}
           <div style={CONTENTS} dangerouslySetInnerHTML={WAIT_ART_HTML} />
           <p className="v2w-t">
-            {UI_LANGS.map((l) => (
-              <span key={l} data-l={l} lang={l}>
-                {WAIT_TXT[l][T]}
-                {T === 1 && (
-                  <button type="button" onClick={() => setAttempt((a) => a + 1)}>
-                    {WAIT_TXT[l][2]}
-                  </button>
-                )}
-              </span>
-            ))}
+            {mt !== null ? (
+              <MaintText note={mt} chk={maint.chk} last={maint.last} onCheck={maint.check} />
+            ) : (
+              UI_LANGS.map((l) => (
+                <span key={l} data-l={l} lang={l}>
+                  {WAIT_TXT[l][T]}
+                  {T === 1 && (
+                    <button type="button" onClick={() => setAttempt((a) => a + 1)}>
+                      {WAIT_TXT[l][2]}
+                    </button>
+                  )}
+                </span>
+              ))
+            )}
           </p>
           <i className="v2w-sw" aria-hidden="true" />
         </div>
