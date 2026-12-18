@@ -676,18 +676,21 @@ class NotificationOut(BaseModel):
     is_read: bool
     feedback: Optional[str] = None
     created_at: str
+    # 제목이 저장된 기계 번역(content_translations)일 때 true. 화면이 "기계 번역" 표시를 붙일 수 있게 (EU AI법 50조)
+    machine_translated: bool = False
 
 
-def _notif_to_out(n: Notification) -> NotificationOut:
+def _notif_to_out(n: Notification, title: Optional[str] = None, body: Optional[str] = None, mt: bool = False) -> NotificationOut:
     return NotificationOut(
         id=n.id,
         type=n.type,
         cluster_id=str(n.cluster_id) if n.cluster_id else None,
-        title=n.title,
-        body=n.body,
+        title=n.title if title is None else title,
+        body=n.body if body is None else body,
         is_read=n.is_read,
         feedback=n.feedback,
         created_at=n.created_at.isoformat(),
+        machine_translated=mt,
     )
 
 
@@ -695,17 +698,67 @@ def _notif_to_out(n: Notification) -> NotificationOut:
 async def list_notifications(
     limit: int = 30,
     offset: int = 0,
+    lang: Optional[str] = None,
+    unread_first: bool = False,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    result = await db.execute(
-        select(Notification)
+    """받은 알림 (새것 먼저).
+
+    lang(화면 언어)을 주면 이슈 알림의 제목·본문을 그 언어로 다시 고른다. 저장된 글은 받는 사람 계정 언어라서
+    화면 언어를 바꾸면 달라질 수 있다 (예전 알림은 제목이 늘 한국어였다, 2026-12-18). lang 이 없으면 저장된 그대로.
+    unread_first: 안 읽은 알림을 먼저(그 안에서 새것 먼저), 그 뒤에 읽은 알림. 캐빈의 ALERTS 줄이 쓴다:
+      안 읽은 알림이 30개보다 많으면 새것 30개만 받아서는 줄이 숫자와 안 맞았다 (2026-12-18).
+    """
+    from backend.app.core.languages import normalize_lang
+    from backend.app.models.issue_cluster import IssueCluster
+    from backend.app.services import alert_i18n as ai
+
+    rows = (await db.execute(
+        select(Notification, IssueCluster.title, IssueCluster.title_ko, IssueCluster.country_code, IssueCluster.topic)
+        .outerjoin(IssueCluster, IssueCluster.id == Notification.cluster_id)
         .where(Notification.user_id == current_user.id)
-        .order_by(Notification.created_at.desc())
+        .order_by(*((Notification.is_read.asc(),) if unread_first else ()), Notification.created_at.desc())
         .offset(offset)
         .limit(min(limit, 100))
-    )
-    return [_notif_to_out(n) for n in result.scalars().all()]
+    )).all()
+
+    code = normalize_lang(lang)
+    if not code:
+        return [_notif_to_out(r[0]) for r in rows]
+
+    alerts = [r for r in rows if r[0].type in ai.ALERT_TYPES]
+    mt_titles = await ai.cluster_title_translations(db, (r[0].cluster_id for r in alerts if r[1] is not None), code)
+    home = None
+    if any(r[1] is not None and r[3] for r in alerts):
+        home = (await db.execute(
+            select(UserPreference.home_country).where(UserPreference.user_id == current_user.id)
+        )).scalar_one_or_none()
+
+    out: list[NotificationOut] = []
+    for n, c_title, c_title_ko, c_country, c_topic in rows:
+        if n.type not in ai.ALERT_TYPES:
+            out.append(_notif_to_out(n))
+            continue
+        label = ai.alert_label(n.type, code)
+        if c_title is not None:
+            # 이슈가 아직 있음 → 화면 언어로 제목을 다시 고르고, 본문의 "내 나라 기준" 한 줄도 다시 만든다
+            text, mt = ai.pick_title(code, c_title, c_title_ko, mt_titles.get(str(n.cluster_id)))
+            ctx = ""
+            if c_country:
+                from worker.push.push_service import generate_alert_context
+                ctx = generate_alert_context(
+                    home_country=home or "KR", event_country=c_country, topic=c_topic or "unknown", lang=code,
+                )
+            out.append(_notif_to_out(n, ai.alert_prefix(n.type) + text, f"{label}\n{ctx}" if ctx else label, mt))
+            continue
+        # 이슈가 지워짐(오래돼 정리됐거나, 고치기 전에 다른 이슈에 합쳐짐) → 저장된 제목뿐.
+        # 그 제목이 화면 언어가 아니면(한국어가 아닌 화면에 한국어 제목) 원래 제목 대신 볼 수 없다는 안내를 보인다
+        title = n.title
+        if code != "ko" and ai.has_hangul(title):
+            title = ai.alert_prefix(n.type) + ai.gone_title(code)
+        out.append(_notif_to_out(n, title, label))
+    return out
 
 
 @router.get("/notifications/unread-count")

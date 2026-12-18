@@ -465,7 +465,8 @@ def collect_gdelt(self):
 def collect_gdelt_events(self):
     """GDELT 이벤트 15분 파일 → 교전 이벤트 표 (worker/collector/gdelt_events_collector.py).
 
-    여러 매체가 같은 곳을 보도하고, 그 나라에 우리 분쟁 이슈가 있을 때만 '추정' 점으로 넣는다.
+    무력 분쟁 나라에서 여러 매체가 같은 곳을 보도하고, 그중 2곳 이상이 전쟁 기사일 때만 '추정' 점으로 넣는다
+    (worker/collector/conflict_event_rules.py).
     """
     _record_heartbeat("collect_gdelt_events")
 
@@ -480,15 +481,48 @@ def collect_gdelt_events(self):
                 await db.rollback()
                 raise
         logger.info(
-            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 오류 %s",
-            r.files, r.rows, r.candidates, r.saved, r.updated, r.errors[:3],
+            "GDELT 이벤트: 파일 %d, 행 %d, 분쟁국 후보 %d, 새 점 %d, 갱신 %d, 예전 규칙 지움 %d, 오류 %s",
+            r.files, r.rows, r.candidates, r.saved, r.updated, r.removed, r.errors[:3],
         )
-        return {"files": r.files, "saved": r.saved, "updated": r.updated}
+        return {"files": r.files, "saved": r.saved, "updated": r.updated, "removed": r.removed}
 
     try:
         return run_async(_run())
     except Exception as exc:
         logger.error("GDELT 이벤트 수집 오류: %s", exc)
+        raise self.retry(exc=exc)
+
+
+@app.task(
+    name="worker.tasks.collect_launch_origins",
+    queue="collect",
+    bind=True,
+    max_retries=1,
+    default_retry_delay=300,
+)
+def collect_launch_origins(self):
+    """기사 속 우크라이나 공군·이스라엘군 발표에서 발사 지역을 뽑아 교전 점에 '추정' 발사 지역으로 붙인다
+    (worker/collector/launch_origin_collector.py). 화면의 공격 경로·발사 지역 원이 이걸 그린다.
+    """
+    _record_heartbeat("collect_launch_origins")
+
+    async def _run():
+        from worker.collector.launch_origin_collector import LaunchOriginCollector
+        from backend.app.core.redis import get_redis
+        async with AsyncSessionLocal() as db:
+            try:
+                r = await LaunchOriginCollector().collect(db, get_redis())
+                await db.commit()
+            except Exception:
+                await db.rollback()
+                raise
+        logger.info("발사 지역: 기사 %d, 발표 %d, 교전 점에 붙임 %d, 오류 %s", r.scanned, r.reports, r.attached, r.errors[:3])
+        return {"scanned": r.scanned, "reports": r.reports, "attached": r.attached}
+
+    try:
+        return run_async(_run())
+    except Exception as exc:
+        logger.error("발사 지역 수집 오류: %s", exc)
         raise self.retry(exc=exc)
 
 
@@ -794,9 +828,12 @@ def collect_market_data(self):
 def pregenerate_impact_briefs(self):
     """Impact Brief 사전 생성 — 상위 이슈 × 주요 홈 국가 조합을 미리 캐싱.
 
-    Batch API 대신 일반 API를 사용하되, 스케줄러로 오프피크 시간에 실행하여
-    사용자 요청 시 캐시 히트율을 극대화합니다.
     캐시 TTL 12시간 → 12시간마다 실행.
+
+    AI 는 부르지 않고 규칙 기반 문장만 만든다 (use_ai=False). 2026-12-17 운영에서 한 번에 300번을
+    공용 AI 로 몰아 부르자 Groq 429 194번, Gemini 429 144번(뉴스 묶음 분류 몫 하루 500회를 깎음),
+    Claude 57번(유료, 답이 잘려 전부 버림)이 나고 300건 중 297건이 결국 규칙 문장이었다.
+    배포 전에도 이 작업은 AI 키가 없어 규칙 문장만 만들었다. AI 로 미리 만들려면 유료 호출 예산부터 정할 것.
     """
     _record_heartbeat("pregenerate_impact_briefs")
 
@@ -845,7 +882,7 @@ def pregenerate_impact_briefs(self):
                         continue
 
                     try:
-                        brief = await _generate_impact_brief(cluster, home, "ko", db)
+                        brief = await _generate_impact_brief(cluster, home, "ko", db, use_ai=False)
                         response_data = {
                             "cluster_id": str(cluster.id),
                             "title": cluster.title or "",
@@ -866,8 +903,7 @@ def pregenerate_impact_briefs(self):
                             cluster.id, home, e,
                         )
 
-                    # Rate limiting: OpenAI API 보호
-                    await asyncio.sleep(0.3)
+                    await asyncio.sleep(0.05)  # DB 를 잠깐씩 쉬게 한다 (AI 는 안 부름)
 
         logger.info(
             "pregenerate_impact_briefs 완료: generated=%d skipped=%d",
@@ -1311,6 +1347,8 @@ def calculate_trending(self):
         from backend.app.models.issue_cluster import IssueCluster
         from worker.processor.trending_engine import _calc_kscore
         from worker.processor.clusterer import _title_similarity, can_merge_clusters
+        # 합쳐서 사라질 이슈의 알림을 남는 이슈로 옮긴다 (안 옮기면 빈 이슈 정리 때 알림 연결이 끊겨 공지로 보였다)
+        from backend.app.services.alert_i18n import repoint_notifications
         from worker.processor.trending_engine import _is_junk_title
 
         _MERGE_TOPICS = {"conflict", "terror", "coup", "diplomacy", "maritime", "protest", "sanctions", "cyber"}
@@ -1391,6 +1429,7 @@ def calculate_trending(self):
                     text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                     {"w": winner.id, "l": loser.id},
                 )
+                await repoint_notifications(db, loser.id, winner.id)
                 loser.severity = 0
                 loser.kscore = 0
                 loser.is_active = False  # 이벤트가 다 옮겨간 빈 껍데기
@@ -1473,6 +1512,7 @@ def calculate_trending(self):
                         text("UPDATE cluster_events SET cluster_id = :w WHERE cluster_id = :l"),
                         {"w": winner.id, "l": loser.id},
                     )
+                    await repoint_notifications(db, loser.id, winner.id)
                     loser.severity = 0
                     loser.kscore = 0
                     loser.is_active = False
@@ -1806,11 +1846,17 @@ def push_alert(self, cluster_id: str, alert_kind: str = "fast"):
                     lon=cluster.lon,
                 )
 
-                # 인앱 알림 저장
+                # 인앱 알림 저장. 같은 소식을 이미 알린 경우(같은 이슈 7일 안 dedup, 비슷한 다른 이슈 cross_dedup)에는
+                # 푸시처럼 인앱 알림도 다시 만들지 않는다. 예전에는 푸시는 건너뛰고 알림함에만 쌓여서, 12/17~18 12시간 동안
+                # 알림 처리 460번 중 106번(23%)이 이미 알린 소식으로 알림함 숫자만 늘렸다 (2026-12-18)
+                if isinstance(result, dict) and result.get("status") in ("dedup", "cross_dedup"):
+                    logger.info("push_alert 완료(인앱 생략, 이미 알린 소식): kind=%s result=%s", alert_kind, result)
+                    return result
                 notif_type = "verified" if alert_kind == "verified" else "fast"
                 await save_in_app_notifications(
                     cluster_id=cluster_id,
-                    cluster_title=cluster.title_ko or cluster.title,
+                    cluster_title=cluster.title,
+                    cluster_title_ko=cluster.title_ko,
                     country_code=cluster.country_code,
                     notif_type=notif_type,
                     db=db,
@@ -2139,6 +2185,33 @@ def sync_store_subscriptions(self):
 
 
 @app.task(
+    name="worker.tasks.sync_google_refunds",
+    queue="process",
+    bind=True,
+    max_retries=1,
+)
+def sync_google_refunds(self):
+    """구글 플레이 환불 목록(최근 30일)과 결제 기록을 맞춘다 (하루 한 번).
+
+    RTDN 환불 알림(voidedPurchaseNotification)을 놓쳐도 여기서 '환불' 줄이 채워진다. 같은 환불은 한 번만 남는다.
+    서비스 계정에 Play Console '재무 데이터 보기' 권한이 없으면 403 으로 실패한다(로그로 남김).
+    """
+    async def _run():
+        from backend.app.services.google_refunds import sync_google_refunds as _sync
+
+        async with AsyncSessionLocal() as db:
+            async with db.begin():
+                return await _sync(db)
+
+    try:
+        result = run_async(_run())
+        return {"status": "ok", "checked": result["checked"], "recorded": result["recorded"]}
+    except Exception as exc:
+        logger.error("sync_google_refunds 오류: %s", exc)
+        return {"status": "error", "error": str(exc)[:300]}
+
+
+@app.task(
     name="worker.tasks.expire_subscriptions",
     queue="process",
     bind=True,
@@ -2260,6 +2333,29 @@ def expire_subscriptions(self):
                         await sync_area_activation(trial_user.id, "free", db)
                         trial_expired += 1
 
+                # 끝난 구독 행 정리: 만료일이 3일 넘게 지났는데 active/trial 로 남은 행을 expired 로 바꾼다.
+                # 위 회원 등급 처리는 등급만 free 로 내리고 행은 그대로 둬서, 프로모 코드(promo:*)로 받은 무료 Pro+
+                # 같은 행이 몇 달째 '사용 중'으로 남았다(2026-12-18 확인 6건, 2026-04 만료). 회원 등급은 건드리지 않는다.
+                # 3일 여유: 스토어 갱신 알림이 늦게 오는 동안 sync_store_subscriptions 가 먼저 맞추도록(같은 3일 기준).
+                stale_result = await db.execute(
+                    select(Subscription).where(
+                        Subscription.status.in_(["active", "trial"]),
+                        Subscription.expires_at.isnot(None),
+                        Subscription.expires_at < now - timedelta(days=3),
+                        Subscription.billing_interval != "lifetime",
+                    )
+                )
+                stale_closed = 0
+                for stale in stale_result.scalars().all():
+                    logger.info(
+                        "expire_subscriptions: 끝난 구독 행 정리 sub=%s user=%s platform=%s status=%s expires_at=%s",
+                        stale.id, stale.user_id, stale.platform, stale.status, stale.expires_at.isoformat(),
+                    )
+                    stale.status = "expired"
+                    stale.auto_renewing = False
+                    stale.updated_at = now
+                    stale_closed += 1
+
                 # Referral Pro 만료 처리: referral_pro_expires_at <= now
                 referral_expired = 0
                 referral_result = await db.execute(
@@ -2285,10 +2381,11 @@ def expire_subscriptions(self):
                         referral_expired += 1
 
                 logger.info(
-                    "expire_subscriptions: %d명 → free 다운그레이드, trial 만료 %d명, referral 만료 %d명",
-                    downgraded, trial_expired, referral_expired,
+                    "expire_subscriptions: %d명 → free 다운그레이드, trial 만료 %d명, referral 만료 %d명, 끝난 구독 행 정리 %d건",
+                    downgraded, trial_expired, referral_expired, stale_closed,
                 )
-                return {"status": "ok", "downgraded": downgraded, "trial_expired": trial_expired, "referral_expired": referral_expired}
+                return {"status": "ok", "downgraded": downgraded, "trial_expired": trial_expired,
+                        "referral_expired": referral_expired, "stale_closed": stale_closed}
 
     try:
         return run_async(_run())
@@ -2498,19 +2595,19 @@ def reconcile_delivery_logs(self):
                     )
                 )
                 for log in suppressed_logs.scalars().all():
-                    if log.spike_event_id is None:
-                        continue
+                    # build_missed_alert_summary 와 같은 기준(묶음 id)으로 중복을 보고 같은 값을 넣는다.
+                    # 예전엔 여기만 spike_event_id 를 넣어서, 0079 로 외래 키가 issue_clusters 로 바뀐 뒤엔 어긋난다.
                     existing = await db.execute(
                         select(UserMissedAlertSummary).where(
                             UserMissedAlertSummary.user_id == log.user_id,
-                            UserMissedAlertSummary.alert_cluster_id == log.spike_event_id,
+                            UserMissedAlertSummary.alert_cluster_id == log.cluster_id,
                         ).limit(1)
                     )
                     if existing.scalar_one_or_none() is None:
                         summary = UserMissedAlertSummary(
                             user_id=log.user_id,
                             cluster_id=log.cluster_id,
-                            alert_cluster_id=log.spike_event_id,
+                            alert_cluster_id=log.cluster_id,
                             reason=log.suppression_reason,
                         )
                         db.add(summary)
@@ -5097,9 +5194,10 @@ def build_weekly_edition(self):
                 data["letter"] = await letter_compose.compose(db, data)
             data["letter"]["i18n"] = await loop.run_in_executor(None, lambda: letter_tr.translate_issue(data))
             data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
-        except Exception:
+        except Exception as exc:
             logger.exception("주간 편지 만들기 실패 — 이번 호는 예전 메일로")
             data.pop("letter", None)
+            data["letter_error"] = f"{type(exc).__name__}: {exc}"[:200]
         async with AsyncSessionLocal() as db:
             row = await edition.save_edition(db, data)
             await db.commit()
@@ -5113,6 +5211,62 @@ def build_weekly_edition(self):
     except Exception as exc:
         logger.exception("build_weekly_edition 실패")
         raise self.retry(exc=exc)
+
+
+@app.task(bind=True, name="worker.tasks.build_weekly_preview", queue="process", max_retries=0,
+          soft_time_limit=15 * 60, time_limit=16 * 60)
+def build_weekly_preview(self):
+    """관리 콘솔 "다음 호 미리 만들기": 지금 데이터로 다음 호를 만들어 Redis 에만 둔다 (worker/weekly/preview.py).
+
+    순서는 build_weekly_edition 과 같고, 8개 언어 번역만 건너뛴다(한국어판·영어판만 본다). DB 에 넣지 않는다.
+    """
+    async def _run():
+        from backend.app.core.redis import get_redis
+        from worker.weekly import edition, preview as WP, render
+
+        redis = get_redis()
+        started = datetime.now(timezone.utc).isoformat()
+        try:
+            async with AsyncSessionLocal() as db:
+                data = await edition.build_edition(db)
+            loop = asyncio.get_running_loop()
+            data["images"] = await loop.run_in_executor(None, lambda: render.build_images(data))
+            try:
+                from worker.weekly.letter import bake as letter_bake, compose as letter_compose, translate as letter_tr
+                async with AsyncSessionLocal() as db:
+                    data["letter"] = await letter_compose.compose(db, data)
+                # 한국어판 빈 칸(엽서 장소·매체 제목)만 옮긴다. translate_issue 는 langs 가 비면 8개 언어를 다 옮겨서 부르지 않는다
+                await loop.run_in_executor(None, lambda: letter_tr.translate_ko_bits(data))
+                data["letter"]["i18n"] = {}
+                data["letter"]["img"] = await loop.run_in_executor(None, lambda: letter_bake.issue_images(data))
+            except Exception as exc:
+                logger.exception("주간 편지 미리보기 만들기 실패 — 예전 메일 모양으로")
+                data.pop("letter", None)
+                data["letter_error"] = f"{type(exc).__name__}: {exc}"[:200]
+            data["preview"] = True
+            built = datetime.now(timezone.utc).isoformat()
+            status = "needs_review" if data.get("status_reason") else "ready"
+            await redis.set(WP.DATA_KEY, WP.dumps(data), ex=WP.TTL)
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "ready", "started_at": started, "built_at": built, "week": data["week_key"],
+                "stories": len(data.get("stories") or []), "status": status,
+                "status_reason": data.get("status_reason"), "ai": data.get("ai"),
+                "letter": "letter" in data, "letter_error": data.get("letter_error"),
+            }), ex=WP.TTL)
+            logger.info("주간 브리핑 미리보기 %s: status=%s stories=%d ai=%s", data["week_key"], status,
+                        len(data.get("stories") or []), data.get("ai"))
+            return {"week": data["week_key"], "status": status}
+        except Exception as exc:
+            await redis.set(WP.STATE_KEY, WP.dumps({
+                "state": "failed", "started_at": started, "error": str(exc)[:200],
+            }), ex=WP.TTL)
+            raise
+
+    try:
+        return run_async(_run())
+    except Exception:
+        logger.exception("build_weekly_preview 실패")
+        return {"status": "failed"}
 
 
 @app.task(bind=True, name="worker.tasks.send_weekly_edition", queue="process", max_retries=0)

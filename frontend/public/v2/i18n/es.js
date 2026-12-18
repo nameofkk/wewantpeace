@@ -11,7 +11,7 @@ WWPL10N.add("es", {
   "(Pro)": "(Pro)",
   "(sample)": "(muestra)",
   ", a link to set a new password is on its way. It can take a minute; look in spam too.": ", te estamos enviando un enlace para crear una nueva contraseña. Puede tardar un minuto; revisa también el spam.",
-  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": ", todas CC0 o CC BY, recortadas y niveladas por nosotros; el aire de la cabina y los tonos suaves se generan en tu navegador, no se graban. Gracias a",
+  ", all CC0 or CC BY, trimmed and level matched by us; the cabin air and the soft tones are generated in your browser, not recorded. With thanks to": ", todas CC0 o CC BY, que recortamos y nivelamos nosotros; el aire de la cabina y los tonos suaves se generan en tu navegador, no son grabaciones. Gracias a",
   ", and": ", y",
   ", each a country or a city with a radius": ", cada uno un país o una ciudad con un radio",
   ", latest": ", último",
@@ -23,7 +23,7 @@ WWPL10N.add("es", {
   ". A is the highest. Political lean comes once we have lean ratings.": "|. A es la más alta. La orientación política llegará cuando tengamos esas valoraciones.",
   ". A key is shown once, when it is made.": "|. Cada clave se muestra una sola vez, al crearla.",
   ". For information only, not for safety decisions.": ". Solo informativo, no para decisiones de seguridad.",
-  ". iPhone app planned.": ". App para iPhone en camino.",
+  ". iPhone app planned.": ". App para iPhone prevista.",
   ". No renewal and nothing more to pay.": "|. Sin renovación ni nada más que pagar.",
   ". Pro": ". Pro",
   ". Quote it if you write to us.": "|. Indícalo si nos escribes.",
@@ -39,7 +39,7 @@ WWPL10N.add("es", {
   "1 of 5 today": "1 de 5 hoy",
   "1 or 2": "1 o 2",
   "1 outlet": "1 medio",
-  "1 safety check-in contact": "1 contacto de aviso de que estás bien",
+  "1 safety check-in contact": "1 contacto para avisar que estás bien",
   "1 upvote": "1 voto a favor",
   "1 year": "1 año",
   "10 or more deaths, or a country-wide emergency": "10 o más muertes, o una emergencia nacional",
@@ -58,11 +58,11 @@ WWPL10N.add("es", {
   "3 years": "3 años",
   "30 days in the time machine": "30 días de historial",
   "30 days of history": "30 días de historial",
-  "30 days of history is part of Pro.": "El historial de 30 días es parte de Pro.",
-  "30 days of history, and links to share a moment": "30 días de historial y enlaces para compartir un momento",
+  "30 days of history is part of Pro.": "Pro incluye el historial de 30 días.",
+  "30 days of history, and links to share a moment": "30 días de historial y enlaces a un momento concreto",
   "4 by 2": "4 × 2",
   "48 h · Pro": "48 h · Pro",
-  "5 safety check-in contacts": "5 contactos de aviso de que estás bien",
+  "5 safety check-in contacts": "5 contactos para avisar que estás bien",
   "5 years": "5 años",
   "7 days free": "7 días gratis",
   "7 days of history": "7 días de historial",
@@ -75,10 +75,10 @@ WWPL10N.add("es", {
   "[ See Business ]": "[ Ver Business ]",
   "[ Try again ]": "[ Reintentar ]",
   "a budget decision, no one hurt": "una decisión presupuestaria, sin heridos",
-  "A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.": "Un cambio se publica como verificado cuando lo cuentan 3 medios independientes. Con uno o dos espera, en Esperando a un tercer medio.",
+  "A change is printed as verified once 3 independent outlets report it. With one or two it waits, under Waiting for a third outlet.": "Un cambio se publica como verificado cuando lo recogen 3 medios independientes. Con uno o dos, queda en Esperando a un tercer medio.",
   "a day": "al día",
   "a day per person; critical events always arrive": "al día por persona; los eventos críticos siempre llegan",
-  "A dedicated analyst": "Un analista dedicado",
+  "A dedicated analyst": "Un analista asignado",
   "A desktop widget shows the globe. When a country you follow changes, your iPhone shows it in the Dynamic Island for up to 8 hours, and a lock screen widget keeps the latest. Android gets a home screen widget.": "Un widget de escritorio muestra el globo. Cuando cambia algo en un país que sigues, tu iPhone lo muestra en la Dynamic Island hasta 8 horas, y un widget de la pantalla de bloqueo guarda lo último. Android tiene un widget para la pantalla de inicio.",
   "A drop in both signals usually means a real cut, not one network's fault.": "Si caen ambas señales, suele ser un corte real y no un fallo de una sola red.",
   "A Houthi missile aimed at Riyadh was intercepted, and a US blockade halted Iran's seaborne oil exports. In Kyiv, a car explosion killed four and a missile strike damaged the Southern Bridge.": "Interceptado un misil hutí contra Riad; un bloqueo de EE. UU. frenó el petróleo iraní por mar. En Kiev, una explosión de coche mató a cuatro y un misil dañó el Puente Sur.",
@@ -93,8 +93,8 @@ WWPL10N.add("es", {
   "A news globe that only shows changes three outlets agree on": "Un globo de noticias que solo muestra los cambios en los que coinciden tres medios",
   "A pin appears when three outlets agree": "Aparece un pin cuando tres medios coinciden",
   "a policy step, no one hurt": "una medida política, sin heridos",
-  "A quiet week: nothing new passed our three-outlet check.": "Semana tranquila: nada nuevo superó nuestra comprobación de tres medios.",
-  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "Un reporte en un lugar que sigues; cuenta medios hasta que un tercero independiente lo confirme. Se queda hasta cuatro horas después de terminar.",
+  "Nothing new passed our three-outlet check this week.": "Esta semana nada nuevo superó nuestra comprobación de tres medios.",
+  "A report in a place you follow, counted until a third independent outlet confirms it. It stays up to four hours after it ends.": "Una noticia de un lugar que sigues; contamos medios hasta que un tercero independiente la confirma. Sigue visible hasta cuatro horas después de terminar.",
   "A secure page from our payment provider opens here.": "Aquí se abre una página segura de nuestro proveedor de pagos.",
   "A service level agreement": "Un acuerdo de nivel de servicio",
   "A service level agreement (SLA)": "Un acuerdo de nivel de servicio (SLA)",
@@ -114,7 +114,7 @@ WWPL10N.add("es", {
   "Account deletion request (WeWantPeace)": "Account deletion request (WeWantPeace)",
   "Account settings": "Ajustes de la cuenta",
   "Active": "Activo",
-  "Add a contact first. They confirm by email, then your check-ins reach them.": "Primero añade un contacto. Confirma por correo y después le llegan tus avisos.",
+  "Add a contact first. They confirm by email, then your check-ins reach them.": "Primero añade un contacto. Cuando confirme por correo, le llegarán tus avisos.",
   "Add a country": "Añadir un país",
   "Add a link": "Añadir un enlace",
   "Add a link to another outlet's report, or flag a wrong place or topic. Links that hold up earn a contributor badge.": "Añade un enlace a la noticia de otro medio, o señala un lugar o tema incorrecto. Los enlaces que se confirman dan una insignia de colaborador.",
@@ -158,6 +158,7 @@ WWPL10N.add("es", {
   "Already have an account?": "¿Ya tienes una cuenta?",
   "Already paying?": "¿Ya pagas?",
   "Also verified today": "También verificado hoy",
+  "Nothing else today.": "Nada más por hoy.",
   "Americas": "América",
   "Analytics cookies": "Cookies de análisis",
   "and": "y",
@@ -168,7 +169,7 @@ WWPL10N.add("es", {
   "Android home screen": "Pantalla de inicio de Android",
   "Anyone with this link can open it. Search engines do not list it.": "Cualquiera con este enlace puede abrirlo. Los buscadores no lo muestran.",
   "Anyone with this link can open it. Search engines do not list it. Stories that came later are not shown.": "Cualquiera con este enlace puede abrirlo. Los buscadores no lo muestran. No aparecen las noticias posteriores.",
-  "Anyone with this link can open it. Search engines do not list it. The person who shared it chose not to show trip dates.": "Cualquiera con este enlace puede abrirlo. Los buscadores no lo muestran. Quien la compartió decidió no mostrar las fechas.",
+  "Anyone with this link can open it. Search engines do not list it. The person who shared it chose not to show trip dates.": "Cualquiera con este enlace puede abrirlo. Los buscadores no lo muestran. Quien lo compartió decidió no mostrar las fechas del viaje.",
   "Anything new on Riyadh?": "¿Algo nuevo sobre Riad?",
   "Anything we should know?": "¿Algo que debamos saber?",
   "API": "API",
@@ -183,14 +184,14 @@ WWPL10N.add("es", {
   "APR": "ABR",
   "April": "abril",
   "Archived versions": "Versiones anteriores",
-  "Are you seeing the news from Kyiv?": "¿Estás viendo las noticias de Kiev?",
+  "Are you seeing the news from Kyiv?": "¿Has visto las noticias de Kiev?",
   "Area around the city": "Zona alrededor de la ciudad",
   "Areas mapped": "Zonas cartografiadas",
   "Armed clash": "Enfrentamiento armado",
   "armed clash": "enfrentamiento armado",
   "Armed clashes": "Enfrentamientos armados",
   "Asia": "Asia",
-  "Ask about Business": "Consultar sobre Business",
+  "Ask about Business": "Preguntar por Business",
   "Ask about it": "Pregúntanos",
   "Ask us": "Pregúntanos",
   "Ask us by email": "Pídenos por correo",
@@ -206,7 +207,7 @@ WWPL10N.add("es", {
   "Automotive": "Automoción",
   "Available": "Disponible",
   "Back": "Atrás",
-  "Back to log in": "Volver a iniciar sesión",
+  "Back to log in": "Volver al inicio de sesión",
   "Back to the form": "Volver al formulario",
   "Back to the globe": "Volver al globo",
   "Back to the share sheet": "Volver al menú para compartir",
@@ -277,7 +278,7 @@ WWPL10N.add("es", {
   "CC BY 3.0": "CC BY 3.0",
   "CC BY 4.0": "CC BY 4.0",
   "Challenge to the government": "Desafío al gobierno",
-  "Changed your mind later?": "¿Cambias de idea más adelante?",
+  "Changed your mind later?": "¿Y si luego cambias de idea?",
   "Changes": "Cambios",
   "Changes to this story": "Cambios en esta noticia",
   "channels by webhook": "canales por webhook",
@@ -285,6 +286,7 @@ WWPL10N.add("es", {
   "Check in": "Avisar",
   "Check the details and try again.": "Revisa los datos e inténtalo de nuevo.",
   "Check the link. It should start with https://": "Revisa el enlace. Debe empezar por https://",
+  "Check your connection, then try again.": "Revisa tu conexión y vuelve a intentarlo.",
   "Check your email": "Revisa tu correo",
   "Check your inbox": "Revisa tu bandeja de entrada",
   "check-in contacts": "contactos de aviso",
@@ -309,7 +311,7 @@ WWPL10N.add("es", {
   "Collapse": "Contraer",
   "Collection": "Recopilación",
   "Collector heartbeat": "Estado del colector",
-  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Los ataques con explosivos en Colombia mostraban 12 fuentes. Solo 1 medio informó de la cifra de 13 ataques. Pasado a sin confirmar.",
+  "Colombia explosive attacks showed 12 sources. Only 1 outlet reported the count of 13 attacks. Moved to unconfirmed.": "Los ataques con explosivos en Colombia mostraban 12 fuentes. Solo 1 medio informó de la cifra de 13 ataques. Pasó a sin confirmar.",
   "Compact": "Compacta",
   "Company": "Empresa",
   "Compare plans": "Comparar planes",
@@ -329,6 +331,7 @@ WWPL10N.add("es", {
   "CONFLICT": "CONFLICTO",
   "Conflict layer": "Capa de conflictos",
   "Conflict record": "Registro del conflicto",
+  "Conflict replay": "Repetición de conflictos",
   "Consent records": "Registros de consentimiento",
   "Console": "Consola",
   "Construction": "Construcción",
@@ -356,15 +359,17 @@ WWPL10N.add("es", {
   "correction": "corrección",
   "Corrections": "Correcciones",
   "corrections": "correcciones",
+  "Could not load this notice": "No pudimos cargar este aviso",
+  "Could not load this story": "No pudimos cargar esta noticia",
   "Could not save that change.": "No se pudo guardar el cambio.",
   "Couldn't load the latest version. Showing what we had at": "No se pudo cargar la última versión. Mostramos lo que teníamos a las",
   "Couldn't load the weekly report": "No se pudo cargar el informe semanal",
   "Couldn't load this link": "No se pudo cargar este enlace",
   "Couldn't send. Nothing was lost; try again, or write to": "No se pudo enviar. No se perdió nada; inténtalo de nuevo o escribe a",
-  "Couldn’t get the PDF just now. Try again in a minute.": "No se pudo obtener el PDF ahora. Inténtalo en un minuto.",
-  "Couldn’t load this just now.": "No se pudo cargar ahora.",
-  "Couldn’t save just now. Try again in a minute.": "No se pudo guardar ahora. Inténtalo en un minuto.",
-  "Couldn’t send just now. Try again in a minute.": "No se pudo enviar ahora. Inténtalo en un minuto.",
+  "Couldn’t get the PDF just now. Try again in a minute.": "Ahora no se puede obtener el PDF. Inténtalo en un minuto.",
+  "Couldn’t load this just now.": "Ahora no se puede cargar.",
+  "Couldn’t save just now. Try again in a minute.": "Ahora no se puede guardar. Inténtalo en un minuto.",
+  "Couldn’t send just now. Try again in a minute.": "Ahora no se puede enviar. Inténtalo en un minuto.",
   "Count by": "Contar por",
   "Countries": "Países",
   "Countries and alerts": "Países y alertas",
@@ -374,7 +379,7 @@ WWPL10N.add("es", {
   "Country file": "Ficha del país",
   "Country reference point (EASA gave no position)": "Punto de referencia del país (la EASA no dio posición)",
   "COUP": "GOLPE",
-  "Cover closed, so fast alerts are off. Only verified changes reach you.": "Tapa cerrada, así que las alertas rápidas están desactivadas. Solo te llegan los cambios verificados.",
+  "Cover closed, so fast alerts are off. Only verified changes reach you.": "Con la tapa cerrada, las alertas rápidas están desactivadas. Solo te llegan los cambios verificados.",
   "Create a free account": "Crear una cuenta gratis",
   "Create a free account first. Your plan attaches to it, on the web and in the app.": "Primero crea una cuenta gratis. Tu plan se vincula a ella, en la web y en la app.",
   "Create account": "Crear cuenta",
@@ -386,7 +391,7 @@ WWPL10N.add("es", {
   "Crew documents": "Documentos de a bordo",
   "Critical": "Crítico",
   "critical": "crítico",
-  "Critical events arrive even past the daily limit": "Los sucesos críticos llegan aunque superes el límite diario",
+  "Critical events arrive even past the daily limit": "Los eventos críticos llegan aunque superes el límite diario",
   "Critical events arrive right away, past the limit and the summary": "Los eventos críticos llegan al momento, sin límite ni resumen",
   "Critical events still arrive right away.": "Los eventos críticos siguen llegando al momento.",
   "Cross-checks": "Comprobaciones cruzadas",
@@ -400,15 +405,15 @@ WWPL10N.add("es", {
   "Daily edition on. It arrives at 07:00 your time.": "Edición diaria activada. Llega a las 07:00 (tu hora).",
   "Daily email": "Correo diario",
   "Daily email edition": "Edición diaria por correo",
-  "Daily email editions are part of Pro.": "Las ediciones diarias por correo son parte de Pro.",
-  "Daily limit 5": "Límite diario 5",
-  "Daily limit 5, raise it with Pro": "Límite diario 5, súbelo con Pro",
+  "Daily email editions are part of Pro.": "Pro incluye las ediciones diarias por correo.",
+  "Daily limit 5": "Límite diario: 5",
+  "Daily limit 5, raise it with Pro": "Límite diario: 5, súbelo con Pro",
   "Daily summary": "Resumen diario",
   "Damage": "Daños",
   "Damage maps": "Mapas de daños",
   "damage reports coming in": "llegan informes de daños",
   "Damage, disruption or injuries": "Daños, interrupciones o heridos",
-  "Dark gaps can mean a blackout.": "Las zonas oscuras pueden ser un apagón.",
+  "Dark gaps can mean a blackout.": "Una zona oscura puede indicar un apagón.",
   "Data and images": "Datos e imágenes",
   "Data deletion": "Eliminación de datos",
   "Date": "Fecha",
@@ -418,8 +423,8 @@ WWPL10N.add("es", {
   "Dear reader,": "Querido lector:",
   "Death tolls come only from UCDP records, weeks after an event": "Las cifras de muertos vienen solo de los registros de UCDP, semanas después de un hecho",
   "Deaths": "Muertes",
-  "Deaths appear only from UCDP records, weeks later.": "Las muertes solo aparecen a partir de los registros de UCDP, semanas después.",
-  "Deaths come only from UCDP records.": "Las muertes solo provienen de los registros de UCDP.",
+  "Deaths appear only from UCDP records, weeks later.": "Las cifras de muertos salen solo de los registros de UCDP, semanas después.",
+  "Deaths come only from UCDP records.": "Las muertes se cuentan solo con registros de UCDP.",
   "Deaths confirmed": "Muertes confirmadas",
   "deaths confirmed by the mayor": "hay fallecidos, según el alcalde",
   "Dec": "dic",
@@ -474,16 +479,16 @@ WWPL10N.add("es", {
   "Dynamic Island": "Dynamic Island",
   "Each amber dome is an EASA warning to airlines about conflict risk. It sits on the bulletin's point, not the border.": "Cada cúpula ámbar es un aviso de la EASA a las aerolíneas sobre riesgo por conflicto. Se sitúa en el punto del boletín, no en la frontera.",
   "Each dot is a story, at the hour of its latest report": "Cada punto es una noticia, a la hora de su informe más reciente",
-  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada hecho se dibuja según su tipo: una tormenta como una espiral de nubes, un ataque como un destello, un misil como su trayectoria, un bloqueo como una línea en el mar. Las formas son símbolos colocados en el lugar informado, no imágenes de satélite.",
-  "Each friend who joins counts toward a free month of Pro.": "Cada amigo que se une cuenta para un mes gratis de Pro.",
+  "Each event is drawn by its type: a storm as a cloud spiral, a strike as a flash, a missile as its path, a blockade as a line at sea. The shapes are symbols placed at the reported place, not satellite pictures.": "Cada hecho se dibuja según su tipo: una tormenta como una espiral de nubes, un ataque como un destello, un misil como su trayectoria, un bloqueo como una línea en el mar. Las formas son símbolos situados en el lugar que dan las noticias, no imágenes de satélite.",
+  "Each friend who joins counts toward a free month of Pro.": "Cada amigo que se una cuenta para un mes gratis de Pro.",
   "Each layer comes from the agency that publishes it. The conflict layer draws the last 24 hours of strikes and keeps confirmed apart from estimated. The time machine goes back 7 days, or 30 and 90 on paid plans.": "Cada capa viene de la agencia que la publica. La capa de conflicto dibuja los ataques de las últimas 24 horas y separa lo confirmado de lo estimado. El historial llega a 7 días, o a 30 y 90 en los planes de pago.",
   "Each one is a separate newsroom. Wire copy repeated by several outlets counts once.": "Cada uno es una redacción distinta. Un despacho de agencia repetido por varios medios cuenta una vez.",
-  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Cada medio que lo informó, cuándo, y un enlace a la noticia. Cuando corregimos un lugar o una cifra, la corrección queda registrada en público.",
-  "Each size shows one thing, so it reads at a glance.": "Cada tamaño muestra una sola cosa, para leerlo de un vistazo.",
+  "Each outlet that reported it, when, and a link to the report. When we fix a place or a count, the fix is logged in public.": "Cada medio que lo publicó, cuándo y un enlace a la noticia. Cuando corregimos un lugar o una cifra, la corrección queda registrada públicamente.",
+  "Each size shows one thing.": "Cada tamaño muestra una sola cosa.",
   "Each story opens on this tablet. Its sources and headlines are listed there.": "Cada noticia se abre en esta tableta, con sus fuentes y titulares.",
   "Earlier versions open from the revision list.": "Las versiones anteriores se abren desde la lista de revisiones.",
   "Earthquake": "Terremoto",
-  "Easing": "Distensión",
+  "Easing": "Calmándose",
   "easing": "calmándose",
   "Edition of": "Edición del",
   "Effective": "Vigente desde",
@@ -506,10 +511,10 @@ WWPL10N.add("es", {
   "Enter an email address like name@example.com.": "Escribe un correo como nombre@ejemplo.com.",
   "Enter an email like name@example.com.": "Escribe un correo como name@example.com.",
   "Enter the cabin": "Entrar en la cabina",
-  "Enter the email address they read.": "Escribe el correo que esa persona lee.",
-  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "Escribe el correo con el que inicias sesión. Te enviamos un enlace para crear una nueva contraseña; funciona durante una hora.",
+  "Enter the email address they read.": "Escribe el correo que usa esa persona.",
+  "Enter the email you log in with. We send a link to set a new password; it works for one hour.": "Escribe el correo con el que inicias sesión. Te enviaremos un enlace para crear una nueva contraseña; vale una hora.",
   "Enter the year you were born, like 1990.": "Escribe el año en que naciste, por ejemplo 1990.",
-  "Enter your password once more to delete": "Escribe tu contraseña una vez más para eliminar",
+  "Enter your password once more to delete": "Repite tu contraseña para eliminar la cuenta",
   "Enter your password.": "Escribe tu contraseña.",
   "Esc": "Esc",
   "Escape": "Esc",
@@ -519,27 +524,27 @@ WWPL10N.add("es", {
   "Europe": "Europa",
   "Event": "Evento",
   "Events over time": "Hechos a lo largo del tiempo",
-  "Every brief has a link to stop it.": "Cada resumen trae un enlace para cancelarlo.",
+  "Every brief has a link to stop it.": "Cada resumen trae un enlace para darte de baja.",
   "Every change to a story is listed here with its time. Lines that changed carry a bar in the margin.": "Cada cambio en una noticia aparece aquí con su hora. Las líneas modificadas llevan una barra al margen.",
-  "Every change to a story is listed with its time. The old wording stays in the file.": "Cada cambio en una noticia queda listado con su hora. La redacción anterior se conserva en el archivo.",
+  "Every change to a story is listed with its time. The old wording stays in the file.": "Cada cambio en una noticia queda registrado con su hora. La redacción anterior se conserva en el archivo.",
   "Every email has a link to stop it. You can also change this here at any time.": "Cada correo trae un enlace para darte de baja. También puedes cambiarlo aquí cuando quieras.",
-  "Every event with a place was added.": "Se añadieron todos los eventos con lugar.",
+  "Every event with a place was added.": "Añadimos todos los eventos con ubicación.",
   "Every morning,": "Cada mañana,",
   "Every pin lists its sources": "Cada pin indica sus fuentes",
   "Every source count, label and correction": "Cada recuento de fuentes, etiqueta y corrección",
   "Every source count, label and correction is free for everyone. You pay for more places, more alerts and the globe's history.": "Cada recuento de fuentes, etiqueta y corrección es gratis para todos. Pagas por más lugares, más alertas y el historial del globo.",
   "Everything in Pro": "Todo lo de Pro",
-  "Exercise increased caution.": "Extrema las precauciones.",
+  "Exercise increased caution.": "Aumenta las precauciones.",
   "Exercise normal precautions.": "Toma las precauciones normales.",
   "Expand": "Expandir",
   "Expanded": "Expandida",
-  "Facts are wrong": "Los hechos son incorrectos",
+  "Facts are wrong": "Los datos son incorrectos",
   "Family": "Familia",
   "Fan noise, soft tones and station machinery in the background": "Ruido de ventiladores, tonos suaves y, de fondo, maquinaria de la estación",
   "FAST": "RÁPIDA",
   "Fast alerts": "Alertas rápidas",
   "Fast alerts off. Only verified changes reach you.": "Alertas rápidas desactivadas. Solo te llegan los cambios verificados.",
-  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "Alertas rápidas activadas. Llegan antes de que lo confirme un tercer medio, así que cada una se marca Sin confirmar.",
+  "Fast alerts on. They come before a third outlet confirms, so each is marked Unconfirmed.": "Alertas rápidas activadas. Llegan antes de que lo confirme un tercer medio, así que cada una va marcada como Sin confirmar.",
   "Feb": "feb",
   "FEB": "FEB",
   "February": "febrero",
@@ -550,7 +555,7 @@ WWPL10N.add("es", {
   "Filter": "Filtrar",
   "Finance": "Finanzas",
   "Finish in your email app": "Termina en tu app de correo",
-  "Finish your account first.": "Primero termina tu cuenta.",
+  "Finish your account first.": "Primero completa tu cuenta.",
   "Fire data: NASA FIRMS (MODIS, VIIRS NOAA-20)": "Incendios: NASA FIRMS (MODIS, VIIRS NOAA-20)",
   "Fires": "Incendios",
   "First brief": "Primer resumen",
@@ -580,7 +585,7 @@ WWPL10N.add("es", {
   "For teams": "Para equipos",
   "for verified reporting, last 7 days": "en noticias verificadas, últimos 7 días",
   "Forgot your password?": "¿Olvidaste tu contraseña?",
-  "Four outlets reported damage to port buildings. The Air Force named the area the drones came from.": "Cuatro medios informaron de daños en edificios del puerto. La Fuerza Aérea nombró la zona de donde salieron los drones.",
+  "Four outlets reported damage to port buildings. The Air Force named the area the drones came from.": "Cuatro medios informaron de daños en edificios del puerto. La Fuerza Aérea indicó la zona de la que salieron los drones.",
   "Français": "Français",
   "Free": "Gratis",
   "free": "gratis",
@@ -613,7 +618,7 @@ WWPL10N.add("es", {
   "getting worse": "empeorando",
   "Globe card": "Tarjeta del globo",
   "Globe shows today": "El globo muestra hoy",
-  "Go back 30 days and share a moment": "Volver 30 días atrás y compartir un momento",
+  "Go back 30 days and share a moment": "Retroceder 30 días y compartir un momento dado",
   "Go now": "Ir ahora",
   "Google Analytics counts visits. We never sell your data": "Google Analytics cuenta las visitas. Nunca vendemos tus datos",
   "Google Play": "Google Play",
@@ -669,12 +674,12 @@ WWPL10N.add("es", {
   "If an account uses": "Si hay una cuenta con",
   "If it was merged": "Si se unió a otra",
   "If the English and Korean versions differ, the Korean version applies.": "Si las versiones en inglés y coreano difieren, se aplica la coreana.",
-  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Si vives en la UE, Reino Unido o Suiza: antes de pagar te pedimos empezar el plan de inmediato, lo que pone fin al derecho de desistimiento de 14 días. Puedes desactivar la renovación cuando quieras.",
+  "If you live in the EU, UK or Switzerland: before you pay we ask you to start the plan right away, which ends the 14-day right to withdraw. You can still turn off renewal at any time.": "Si vives en la UE, Reino Unido o Suiza: antes de pagar te pedimos que el plan empiece de inmediato, lo que pone fin al derecho de desistimiento de 14 días. Aun así, puedes desactivar la renovación cuando quieras.",
   "Imagery: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)": "Imágenes: NASA GIBS / NASA Black Marble (VIIRS, NOAA-21)",
   "Import": "Importar",
   "Import trips from 3 calendars": "Importa viajes de 3 calendarios",
   "Import trips from a calendar": "Importar viajes de un calendario",
-  "Importing trips from a calendar is part of Pro.": "Importar viajes de un calendario es parte de Pro.",
+  "Importing trips from a calendar is part of Pro.": "Pro incluye importar viajes de un calendario.",
   "in a row": "semanas seguidas",
   "in development.": "en desarrollo.",
   "in space": "en el espacio",
@@ -689,7 +694,7 @@ WWPL10N.add("es", {
   "Includes product news": "Incluye novedades",
   "Incoming": "Entrantes",
   "independent outlets": "medios independientes",
-  "independent outlets reported this": "medios independientes lo informaron",
+  "independent outlets reported this": "medios independientes lo publicaron",
   "India": "India",
   "Industries": "Sectores",
   "Industry impact": "Impacto por sector",
@@ -720,7 +725,7 @@ WWPL10N.add("es", {
   "It may be old or cut short. Use the link in your latest email, or turn the weekly email off in your account.": "Puede ser antiguo o estar cortado. Usa el enlace de tu último correo o desactiva el correo semanal en tu cuenta.",
   "It may have moved when we redesigned, or the link was cut short.": "Puede que se moviera con el rediseño o que el enlace esté cortado.",
   "It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email, with a PDF to keep.": "Imprime los últimos 7 días en esta tira: las noticias principales, cuántos informes llegaron y el resumen del correo semanal, con un PDF para guardar.",
-  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "Se unió a otra noticia o se retiró tras revisarla. Los enlaces de alertas y correos terminan aquí.",
+  "It was merged into another story or removed after review. Links to it from alerts and emails end here.": "Se unió a otra noticia o se retiró tras revisarla. Los enlaces de alertas y correos llevan a esta página.",
   "Its outlets and corrections moved with it. Search the country to find the newer story.": "Sus medios y correcciones pasaron con ella. Busca el país para encontrar la noticia nueva.",
   "Jan": "ene",
   "JAN": "ENE",
@@ -754,8 +759,8 @@ WWPL10N.add("es", {
   "Kursk oblast": "Óblast de Kursk",
   "Kyiv": "Kiev",
   "Kyiv Southern Bridge showed 36 sources. Only 3 outlets reported the bridge itself; the other 33 covered unrelated stories in the same group. Count corrected to 3.": "El Puente Sur de Kiev mostraba 36 fuentes. Solo 3 medios informaron del puente en sí; los otros 33 cubrían noticias sin relación en el mismo grupo. Cifra corregida a 3.",
-  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "El ataque al Puente Sur de Kiev estaba archivado en Rusia. Pasado a Ucrania: fuerzas rusas atacaron el puente en Kiev.",
-  "Kyiv, Haifa, Taipei": "Kyiv, Haifa, Taipei",
+  "Kyiv Southern Bridge strike was filed under Russia. Moved to Ukraine: Russian forces struck the bridge in Kyiv.": "El ataque al Puente Sur de Kiev estaba archivado en Rusia. Pasó a Ucrania: fuerzas rusas atacaron el puente en Kiev.",
+  "Kyiv, Haifa, Taipei": "Kiev, Haifa, Taipéi",
   "Landslide": "Deslizamiento",
   "Language": "Idioma",
   "Language changed": "Idioma cambiado",
@@ -804,11 +809,13 @@ WWPL10N.add("es", {
   "Live Activity": "Actividad en vivo",
   "Live Activity. Press to collapse": "Actividad en vivo. Pulsa para contraer",
   "Live Activity. Press to expand": "Actividad en vivo. Pulsa para expandir",
-  "Live now": "En directo ahora",
-  "Live now. Updated": "En directo ahora. Actualizado",
+  "Live now": "Ahora en directo",
+  "Live now. Updated": "Ahora en directo. Actualizado",
   "Live status": "Estado en directo",
   "Loading satellite imagery": "Cargando imágenes de satélite",
   "Loading the brief": "Cargando el resumen",
+  "Loading this notice": "Cargando este aviso",
+  "Loading this story": "Cargando esta noticia",
   "Loading. The page keeps what it already has while it refreshes.": "Cargando. La página conserva lo que ya tiene mientras se actualiza.",
   "Local authorities": "Autoridades locales",
   "Location": "Ubicación",
@@ -816,7 +823,7 @@ WWPL10N.add("es", {
   "Locations blurred to about 55 km.": "Ubicaciones difuminadas a unos 55 km.",
   "Lock screen": "Pantalla de bloqueo",
   "Log in": "Iniciar sesión",
-  "Log in first, then restore. Purchases belong to your account.": "Inicia sesión primero y luego restaura. Las compras pertenecen a tu cuenta.",
+  "Log in first, then restore. Purchases belong to your account.": "Primero inicia sesión y luego restaura. Las compras van ligadas a tu cuenta.",
   "Log in first.": "Inicia sesión primero.",
   "Log in so we can tell you what we changed.": "Inicia sesión para que te contemos qué cambiamos.",
   "Log in to add": "Inicia sesión para añadir",
@@ -827,7 +834,7 @@ WWPL10N.add("es", {
   "Log in to import a calendar.": "Inicia sesión para importar un calendario.",
   "Log in to manage your plan.": "Inicia sesión para gestionar tu plan.",
   "Log in to print the weekly report.": "Inicia sesión para imprimir el informe semanal.",
-  "Log in to report": "Inicia sesión para informar",
+  "Log in to report": "Inicia sesión para señalarlo",
   "Log in to send this; it keeps spam out.": "Inicia sesión para enviarlo; así evitamos el spam.",
   "Log in to set alerts and email. They follow your account to every device.": "Inicia sesión para configurar alertas y correo. Se guardan en tu cuenta y te siguen en todos tus dispositivos.",
   "Log in to share a moment.": "Inicia sesión para compartir un momento.",
@@ -856,6 +863,7 @@ WWPL10N.add("es", {
   "March": "marzo",
   "Maritime": "Marítimo",
   "MARITIME": "MARÍTIMO",
+  "Mark all read": "Marcar todo como leído",
   "Mark as seen": "Marcar como visto",
   "Marker": "Marcador",
   "May": "may",
@@ -895,7 +903,7 @@ WWPL10N.add("es", {
   "more to be verified": "más para verificarse",
   "more to be verified.": "más para verificarse.",
   "more, each with its own place.": "varios, cada uno con su propio lugar.",
-  "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "La mayoría de los marcadores están en el centro del país, o en una ciudad cuando los reportes la nombran. Las posiciones militares se difuminan a unos 55 km, y a unos 110 km en las primeras 6 horas.",
+  "Most pins sit at the country's center, or at a city when reports name one. Military positions are blurred to about 55 km, and to about 110 km in the first 6 hours.": "La mayoría de los marcadores están en el centro del país, o en una ciudad cuando las noticias la mencionan. Las posiciones militares se difuminan a unos 55 km, y a unos 110 km en las primeras 6 horas.",
   "Most serious": "Lo más grave",
   "Most verified": "Más verificado",
   "Most verified reporting": "Noticias más verificadas",
@@ -934,7 +942,7 @@ WWPL10N.add("es", {
   "Next you pick a nickname and agree to the Terms and the Privacy Policy. We never sell your data.": "Después eliges un apodo y aceptas los Términos y la Política de privacidad. Nunca vendemos tus datos.",
   "Nickname": "Apodo",
   "Night lights": "Luces nocturnas",
-  "No account on this terminal": "Ninguna cuenta en este terminal",
+  "No account on this terminal": "Sin cuenta en este terminal",
   "No ads": "Sin anuncios",
   "No ads, no betting": "Sin anuncios ni apuestas",
   "No ads.": "Sin anuncios.",
@@ -944,13 +952,13 @@ WWPL10N.add("es", {
   "No card needed": "Sin tarjeta",
   "No clear change from this story": "Sin cambio claro por esta noticia",
   "No clear trend": "Sin tendencia clara",
-  "No conflict events right now.": "No hay eventos de conflicto ahora.",
-  "No conflict events to show right now.": "No hay eventos de conflicto para mostrar ahora.",
+  "No conflict events right now.": "Ahora no hay eventos de conflicto.",
+  "No conflict events to show right now.": "Ahora no hay eventos de conflicto que mostrar.",
   "No connection. Check it and try again.": "Sin conexión. Revísala e inténtalo de nuevo.",
   "No contacts yet. Each one confirms by email before your check-ins reach them.": "Aún no hay contactos. Cada uno confirma por correo antes de recibir tus avisos.",
   "No corrections to this story. If we change anything, it shows here with the time.": "Esta noticia no tiene correcciones. Si cambiamos algo, aparece aquí con la hora.",
   "No earlier version to compare": "No hay versión anterior para comparar",
-  "No endless feed. Read today's brief on the board, or turn the pages of today's paper. Then close it and come back tomorrow.": "Sin feed infinito. Lee el resumen de hoy en el tablón o pasa las páginas del periódico de hoy. Luego ciérralo y vuelve mañana.",
+  "Read today's brief on the board or in today's paper. A new brief comes out every day.": "Lee el resumen de hoy en el tablón o en el periódico de hoy. Cada día sale un resumen nuevo.",
   "No industry view for this story yet.": "Aún no hay análisis por sector de esta noticia.",
   "No major stories in these 7 days.": "No hubo noticias importantes en estos 7 días.",
   "No major stories this week.": "No hay noticias importantes esta semana.",
@@ -983,7 +991,7 @@ WWPL10N.add("es", {
   "Not given": "No indicado",
   "Not included": "No incluido",
   "Not offered": "No ofrecemos",
-  "Not ranked this week. A country is ranked once enough verified stories come in.": "Sin posición esta semana. Un país entra en el ranking cuando llegan suficientes noticias verificadas.",
+  "Not ranked this week. A country is ranked once enough verified stories come in.": "Sin puesto esta semana. Un país entra en la clasificación cuando llegan suficientes noticias verificadas.",
   "Not ranked yet": "Aún sin puesto",
   "Not ranked yet.": "Aún sin puesto.",
   "Not stated": "No indicado",
@@ -996,6 +1004,7 @@ WWPL10N.add("es", {
   "Nothing is waiting.": "No hay nada pendiente.",
   "Nothing there? Look in spam, or": "¿No llegó? Mira en spam o",
   "Notice": "Aviso",
+  "NOTICE": "AVISO",
   "Notifications": "Notificaciones",
   "Nov": "nov",
   "NOV": "NOV",
@@ -1048,24 +1057,23 @@ WWPL10N.add("es", {
   "Open the binder": "Abrir la carpeta",
   "Open the card": "Abrir la tarjeta",
   "Open the console": "Abrir la consola",
-  "Open the file": "Abrir el expediente",
   "Open the first report": "Abrir el primer informe",
   "Open the list view": "Abrir la vista de lista",
   "Open the page": "Abrir la página",
   "Open your account": "Ir a tu cuenta",
   "Opening checkout": "Abriendo el pago",
   "Opening Google Play": "Abriendo Google Play",
-  "Opening the App Store": "Abriendo App Store",
+  "Opening the App Store": "Abriendo la App Store",
   "Opening the payment page": "Abriendo la página de pago",
   "Opening this page doesn't stop anything. Some mail apps open links on their own, so we wait for your press.": "Abrir esta página no cancela nada. Algunas apps de correo abren enlaces solas, así que esperamos a que pulses.",
   "Optional": "Opcional",
-  "Optional, shown above the stories": "Opcional, se muestra sobre las noticias",
+  "Optional, shown above the stories": "Opcional; aparece encima de las noticias",
   "Optional. Not agreed": "Opcional. No aceptado",
   "Optional. Saying no keeps alerts, the daily edition and account emails coming.": "Opcional. Si dices que no, siguen llegando las alertas, la edición diaria y los correos de la cuenta.",
   "Or a public calendar address": "O una dirección de calendario pública",
   "Or keep it, in another language:": "O sigue recibiéndolo en otro idioma:",
   "or scroll to see how it works": "o desplázate para ver cómo funciona",
-  "or with email": "o con correo",
+  "or with email": "o con tu correo",
   "Other": "Otro",
   "Other attack": "Otro ataque",
   "Other in need of protection": "Otras personas con necesidad de protección",
@@ -1090,7 +1098,7 @@ WWPL10N.add("es", {
   "Page change notice": "Registro de cambios",
   "Pages": "Páginas",
   "Paid": "Pagado",
-  "Paid in Pro time and a badge, never cash.": "Se paga en tiempo de Pro y una insignia, nunca en dinero.",
+  "Paid in Pro time and a badge, never cash.": "Se paga con tiempo de Pro y una insignia, nunca con dinero.",
   "Paid once": "Pago único",
   "Paid with": "Pago",
   "Pakistan": "Pakistán",
@@ -1103,11 +1111,11 @@ WWPL10N.add("es", {
   "Path, 24 h": "Trayectoria, 24 h",
   "Pause the replay": "Pausar la repetición",
   "Pay for Pro now instead": "Pagar Pro ahora sin prueba",
-  "Pay once, keep it.": "Paga una vez y quédatelo.",
+  "One payment, no renewal.": "Pago único, sin renovación.",
   "Pay with Google Play, in the app": "Paga con Google Play, en la app",
   "PAYMENT": "PAGO",
   "Payment didn't go through. Nothing was charged.": "El pago no se completó. No se cobró nada.",
-  "Payment done": "Pago hecho",
+  "Payment done": "Pagado",
   "Payment received": "Pago recibido",
   "Payment records": "Registros de pago",
   "PDF not ready": "PDF aún no listo",
@@ -1142,10 +1150,11 @@ WWPL10N.add("es", {
   "Pokrovsk": "Pokrovsk",
   "Pop-ups": "Avisos",
   "Português": "Português",
-  "Position given by EASA": "Posición dada por la EASA",
+  "Position given by EASA": "Posición indicada por la EASA",
   "Post": "Publicar",
   "Post on X": "Publicar en X",
-  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "Pulsa 1 a 5, o usa estas teclas, para moverte. Lista abre el resumen de hoy como un periódico que puedes leer sin el globo.",
+  "Posted": "Publicado el",
+  "Press 1 to 5, or use these keys, to move around. List opens today's brief as a paper you can read without the globe.": "Pulsa del 1 al 5 o usa estas teclas para moverte. Lista abre el resumen de hoy como un periódico que puedes leer sin el globo.",
   "Press and hold: the place, the headline, each outlet and when it reported.": "Mantén pulsado: el lugar, el titular, cada medio y cuándo informó.",
   "Preview": "Vista previa",
   "Preview the desktop widget": "Ver el widget de escritorio",
@@ -1193,19 +1202,19 @@ WWPL10N.add("es", {
   "Put the tablet down": "Dejar la tableta",
   "QR code for the WeWantPeace Android app on Google Play": "Código QR de la app de WeWantPeace para Android en Google Play",
   "Quiet hours": "Horas de silencio",
-  "Quiet hours are part of Pro.": "Las horas de silencio son parte de Pro.",
+  "Quiet hours are part of Pro.": "Pro incluye las horas de silencio.",
   "Quiet hours off": "Horas de silencio desactivadas",
   "Quiet hours on": "Horas de silencio activadas",
   "Quiet hours on. Nothing buzzes from 23:00 to 07:00; you get one summary at 07:00.": "Horas de silencio activadas. Nada suena de 23:00 a 07:00; recibes un resumen a las 07:00.",
-  "Quiet today": "Tranquilo hoy",
+  "Quiet today": "Día tranquilo",
   "Radius": "Radio",
   "Railway Corporation": "Railway Corporation",
   "Range": "Rango",
   "Rank": "Puesto",
-  "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "El puesto 1 tiene más noticias verificadas. La evolución aparecerá aquí cuando haya 30 días guardados.",
+  "Rank 1 has the most verified reporting. The rank over time shows here once 30 days are kept.": "El puesto 1 es el de más noticias verificadas. La evolución aparecerá aquí cuando haya 30 días guardados.",
   "Ranking": "Clasificación",
   "RCV": "RCV",
-  "Read": "Leer",
+  "Read": "Leído",
   "Read at": "Leído a las",
   "Read it at the outlet": "Leer en el medio",
   "Read past weekly emails for free": "Lee gratis los correos semanales anteriores",
@@ -1235,12 +1244,12 @@ WWPL10N.add("es", {
   "Renews": "Se renueva",
   "Replay the opening": "Volver a ver la apertura",
   "Replay this moment": "Reproducir este momento",
-  "Replay this range": "Repetir este rango",
+  "Replay this range": "Repetir este periodo",
   "Replaying": "Repitiendo",
   "Replaying,": "Repitiendo,",
   "Report a mistake": "Informar de un error",
   "Report one from any story. Every correction is printed here, with its time.": "Avisa de uno desde cualquier noticia. Cada corrección se publica aquí, con su hora.",
-  "Report sent. A person reviews it.": "Informe enviado. Lo revisa una persona.",
+  "Report sent. A person reviews it.": "Aviso enviado. Lo revisará una persona.",
   "Reports in the last 24 h": "Noticias en 24 h",
   "Reports read": "Informes leídos",
   "Representative": "Representante",
@@ -1263,7 +1272,7 @@ WWPL10N.add("es", {
   "Same story listed twice": "La misma noticia aparece dos veces",
   "Same story twice": "La misma noticia dos veces",
   "Sample events for review.": "Hechos de ejemplo para revisión.",
-  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "Hechos de ejemplo para revisión. Las muertes solo aparecen a partir de los registros de UCDP, semanas después.",
+  "Sample events for review. Deaths appear only from UCDP records, weeks later.": "Hechos de ejemplo para revisión. Las cifras de muertos salen solo de los registros de UCDP, semanas después.",
   "Sample: a yearly composite.": "Muestra: composición anual.",
   "Sample: the prototype does not send anything.": "Ejemplo: el prototipo no envía nada.",
   "Sanctions": "Sanciones",
@@ -1315,7 +1324,7 @@ WWPL10N.add("es", {
   "Send from": "Enviar desde",
   "Send it again": "Reenviar",
   "Send link": "Enviar enlace",
-  "Send me the brief for these countries. I can stop it from any email.": "Envíame el resumen de estos países. Puedo cancelarlo desde cualquier correo.",
+  "Send me the brief for these countries. I can stop it from any email.": "Envíame el resumen de estos países. Puedo darme de baja desde cualquier correo.",
   "Send report": "Enviar informe",
   "Send the link": "Enviar el enlace",
   "Send to": "Enviar a",
@@ -1375,7 +1384,7 @@ WWPL10N.add("es", {
   "Slack and Teams": "Slack y Teams",
   "Slack, Teams": "Slack, Teams",
   "Small": "Pequeño",
-  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Las marcas sólidas son registros revisados de UCDP; las discontinuas se estiman a partir de noticias. Las ubicaciones se difuminan a unos 55 km. Las muertes solo aparecen a partir de registros de UCDP.",
+  "Solid marks are reviewed UCDP records, dashed ones are estimated from news reports. Locations are blurred to about 55 km. Deaths appear only from UCDP records.": "Las marcas sólidas son registros revisados de UCDP; las discontinuas se estiman a partir de noticias. Las ubicaciones se difuminan a unos 55 km. Las cifras de muertos salen solo de registros de UCDP.",
   "Something else": "Otra cosa",
   "Something on our side broke while drawing it. Your account and alerts aren't affected.": "Algo falló por nuestra parte al mostrarla. Tu cuenta y tus alertas no se ven afectadas.",
   "Something went wrong on our side. Try again in a minute.": "Algo falló por nuestra parte. Inténtalo de nuevo en un minuto.",
@@ -1386,21 +1395,21 @@ WWPL10N.add("es", {
   "Sounds": "Sonidos",
   "Source": "Fuente",
   "Source counts, labels and corrections are": "El recuento de fuentes, las etiquetas y las correcciones son",
-  "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Fuente: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins",
+  "Source: European Union Aviation Safety Agency (EASA), Conflict Zone Information Bulletins": "Fuente: Agencia Europea de Seguridad Aérea (EASA), boletines de información sobre zonas de conflicto",
   "Sources": "Fuentes",
   "Sources and corrections on every story": "Fuentes y correcciones en cada noticia",
-  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Las fuentes que sugeriste y los errores que reportaste se quedan en sus noticias, atribuidos a «una cuenta eliminada» en lugar de a tu nombre.",
+  "Sources you suggested and mistakes you reported stay on their stories, credited to \"a deleted account\" instead of your name.": "Las fuentes que sugeriste y los errores que señalaste siguen en sus noticias, atribuidos a «una cuenta eliminada» en lugar de a tu nombre.",
   "Sources, earliest first": "Fuentes, por hora",
   "South Korea": "Corea del Sur",
   "South Lebanon": "Sur del Líbano",
-  "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque al Puente Sur pasado de Rusia a Ucrania, ahora 3 medios",
+  "Southern Bridge strike moved from Russia to Ukraine, now 3 outlets": "Ataque al Puente Sur: de Rusia a Ucrania, ahora 3 medios",
   "Southern District": "Distrito Sur",
   "Staff": "Personal",
   "Start": "Inicio",
   "Start 7 free days": "Empezar 7 días gratis",
   "Start 7-day free trial": "Empezar prueba gratis de 7 días",
-  "Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.": "Empezar mi plan en cuanto confirme. Entiendo que al empezar pierdo el derecho de desistimiento de 14 días. Puedo desactivar la renovación cuando quiera.",
-  "Start with countries. You can add a city with a radius later. At most 5 alerts a day.": "Empieza por países. Puedes añadir una ciudad con un radio más tarde. Como máximo 5 alertas al día.",
+  "Start my plan as soon as I confirm. I understand that once it starts I lose the 14-day right to withdraw. I can still turn off renewal at any time.": "Empezar mi plan en cuanto confirme. Entiendo que al empezar pierdo el derecho de desistimiento de 14 días. Aun así, puedo desactivar la renovación cuando quiera.",
+  "Start with countries. You can add a city with a radius later. At most 5 alerts a day.": "Empieza por países. Más tarde puedes añadir una ciudad con un radio. Como máximo 5 alertas al día.",
   "Starting your 7 days": "Iniciando tus 7 días",
   "Step": "Paso",
   "Steps for the app updated to the new Account screen": "Pasos de la app actualizados a la nueva pantalla de Cuenta",
@@ -1420,16 +1429,16 @@ WWPL10N.add("es", {
   "Stories grouped": "Noticias agrupadas",
   "stories on file": "noticias en archivo",
   "Stories placed by the hour of their latest report": "Noticias colocadas según la hora de su informe más reciente",
-  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "Noticias con medios, etiquetas y horas. Puestos por país. Correcciones. Las mismas reglas que la app: sin puntuaciones, solo titulares y enlaces.",
-  "Stories, alerts and the globe come back when you reconnect. Nothing you did is lost.": "Las noticias, alertas y el globo vuelven al reconectarte. No se pierde nada de lo que hiciste.",
-  "Stories, newest first": "Noticias, recientes primero",
+  "Stories with outlets, labels and times. Country ranks. Corrections. The same rules as the app: no scores, headlines and links only.": "Noticias con medios, etiquetas y horas. Puestos por país. Correcciones. Las mismas reglas que en la app: sin puntuaciones, solo titulares y enlaces.",
+  "Stories, alerts and the globe come back when you reconnect. Nothing you did is lost.": "Las noticias, las alertas y el globo vuelven al reconectarte. No se pierde nada de lo que hiciste.",
+  "Stories, newest first": "Noticias, de la más reciente",
   "Storm": "Tormenta",
   "Story": "Noticia",
   "story": "noticia",
   "story on file": "noticia en archivo",
   "Strike confirmed": "Ataque confirmado",
   "Strike path (24 h)": "Trayectoria del ataque (24 h)",
-  "Strike reported near a Kharkiv rail yard": "Ataque reportado cerca de una playa de vías en Járkov",
+  "Strike reported near a Kharkiv rail yard": "Informan de un ataque cerca de una playa de vías en Járkov",
   "Subject": "Asunto",
   "Subscribe again": "Suscribirme de nuevo",
   "Sudan": "Sudán",
@@ -1459,7 +1468,7 @@ WWPL10N.add("es", {
   "Tell people you trust that you are safe": "Avisa a las personas de confianza que estás bien",
   "Tell us if a story is filed under the wrong country or a fact is wrong. A person reviews each one.": "Avísanos si una noticia está en el país equivocado o si un dato es incorrecto. Una persona revisa cada aviso.",
   "Tell us if the place, the topic or a fact is wrong, or add a link to another outlet's report. A person reviews each one.": "Avísanos si el lugar, el tema o un dato son incorrectos, o añade el enlace a la noticia de otro medio. Una persona revisa cada aviso.",
-  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Cuéntanos qué parece incorrecto. Una persona revisa cada informe, y cada corrección aparece en Correcciones con su hora.",
+  "Tell us what looks wrong. A person reviews every report, and each fix is listed in Corrections with its time.": "Cuéntanos qué crees que está mal. Una persona revisa cada aviso y cada corrección aparece en Correcciones con su hora.",
   "Terms": "Términos",
   "Terms of Service": "Términos del servicio",
   "Terms of service": "Términos del servicio",
@@ -1476,7 +1485,7 @@ WWPL10N.add("es", {
   "That code has expired": "Ese código ha caducado",
   "That email already has an account. Log in instead.": "Ese correo ya tiene una cuenta. Inicia sesión.",
   "That email and password do not match. Check both, or reset your password.": "El correo y la contraseña no coinciden. Revisa ambos o restablece tu contraseña.",
-  "That is our own page. Paste the outlet's report instead.": "Esa es nuestra propia página. Pega la noticia del medio.",
+  "That is our own page. Paste the outlet's report instead.": "Esa página es nuestra. Pega la noticia del medio.",
   "That is the limit on your plan.": "Es el límite de tu plan.",
   "That nickname is taken or not allowed. Try another.": "Ese apodo está en uso o no se permite. Prueba otro.",
   "That nickname is taken. Try another.": "Ese apodo está en uso. Prueba otro.",
@@ -1501,11 +1510,11 @@ WWPL10N.add("es", {
   "the GDELT Project": "el Proyecto GDELT",
   "The globe is taking a while.": "El globo está tardando.",
   "The globe showed no stories at that time.": "En ese momento el globo no mostraba noticias.",
-  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.": "El globo muestra las últimas 24 horas. Ver 7 días atrás es gratis; 30 días es Pro y 90 días, el plan Business.",
-  "The globe with a dot at the place, and the count, 2/3.": "El globo con un punto en el lugar y la cuenta, 2/3.",
+  "The globe shows the last 24 hours. 7 days back is free; 30 days is Pro and 90 days is the Business plan.": "El globo muestra las últimas 24 horas. Retroceder 7 días es gratis; 30 días, con Pro, y 90, con el plan Business.",
+  "The globe with a dot at the place, and the count, 2/3.": "El globo con un punto en el lugar y el recuento, 2/3.",
   "the Houthi claim and the Israeli military": "la reivindicación de los hutíes y el ejército israelí",
   "the invite card": "la tarjeta de invitación",
-  "The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.": "El ejército israelí dijo que interceptó un misil desde Yemen. Los hutíes reivindicaron el lanzamiento.",
+  "The Israeli military said it intercepted a missile from Yemen. The Houthis claimed the launch.": "El ejército israelí dijo que interceptó un misil procedente de Yemen. Los hutíes reivindicaron el lanzamiento.",
   "the last": "las últimas",
   "The last": "Los últimos",
   "The last 7 days on one page. Business": "Los últimos 7 días en una página. Business",
@@ -1538,23 +1547,23 @@ WWPL10N.add("es", {
   "The weekly email is stopped": "Correo semanal cancelado",
   "The weekly report": "El informe semanal",
   "the weekly report": "el informe semanal",
-  "The weekly report is part of the Business plan": "El informe semanal es parte del plan Business",
-  "The weekly report is part of the Business plan.": "El informe semanal es parte del plan Business.",
-  "The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.": "El informe semanal es parte del plan Business. Imprime los últimos 7 días en esta tira: las noticias principales, cuántos informes llegaron y el resumen del correo semanal.",
+  "The weekly report is part of the Business plan": "El plan Business incluye el informe semanal",
+  "The weekly report is part of the Business plan.": "El plan Business incluye el informe semanal.",
+  "The weekly report is part of the Business plan. It prints the last 7 days on this strip: the top stories, how many reports came in, and the summary from the weekly email.": "El plan Business incluye el informe semanal. Imprime los últimos 7 días en esta tira: las noticias principales, cuántos informes llegaron y el resumen del correo semanal.",
   "the WWP crew": "la tripulación de WWP",
   "Then back to Free. Nothing is charged.": "Luego vuelves a Gratis. No se cobra nada.",
   "Then you go back to Free. Nothing renews.": "Después vuelves a Gratis. No se renueva nada.",
   "There is nothing to renew.": "No hay nada que renovar.",
   "There's no page at this address": "No hay ninguna página en esta dirección",
-  "They drop down under the ALERTS lamp at the top": "Caen bajo la luz ALERTAS de arriba",
-  "Things are easing": "La situación se calma",
+  "They drop down under the ALERTS lamp at the top": "Salen bajo la luz ALERTAS de arriba",
+  "Reporting is easing": "La cobertura disminuye",
   "This deletes": "Esto elimina",
   "This is not an emergency service. In an emergency call your local emergency number.": "Esto no es un servicio de emergencias. En una emergencia, llama al número de emergencias local.",
   "This is the last step. It deletes": "Este es el último paso. Se eliminará",
   "This is the preview the link shows, with its outlet count. Anyone with the link can open the story and its sources.": "Esta es la vista previa que muestra el enlace, con su número de medios. Cualquiera con el enlace puede abrir la noticia y sus fuentes.",
   "This is the window": "Esta es la ventana",
-  "This layer is part of Pro.": "Esta capa es parte de Pro.",
-  "This layer is part of Pro. Log in first.": "Esta capa es parte de Pro. Inicia sesión primero.",
+  "This layer is part of Pro.": "Esta capa es de Pro.",
+  "This layer is part of Pro. Log in first.": "Esta capa es de Pro. Inicia sesión primero.",
   "This link doesn't open any more": "Este enlace ya no se abre",
   "This link doesn't work": "Este enlace no funciona",
   "This link has expired": "Este enlace ha caducado",
@@ -1581,12 +1590,12 @@ WWPL10N.add("es", {
   "Today's brief": "El resumen de hoy",
   "Today's brief and every source": "El resumen de hoy y todas las fuentes",
   "Today's brief on the globe, the top three with their counts; stretch it to show more.": "El resumen de hoy en el globo, los tres primeros con sus números; estíralo para ver más.",
-  "Today's brief, 3 to 5 verified changes": "El resumen de hoy, de 3 a 5 cambios verificados",
+  "Today's brief, up to 5 verified changes": "El resumen de hoy, hasta 5 cambios verificados",
   "Today's brief, every source, 2 places and 5 alerts a day, free. No card.": "El resumen de hoy, todas las fuentes, 2 lugares y 5 alertas al día, gratis. Sin tarjeta.",
   "Today's brief, every source, 2 places, 7 days of history": "El resumen de hoy, todas las fuentes, 2 lugares, 7 días de historial",
   "Today's brief, list view": "El resumen de hoy, vista de lista",
   "Today's brief: each verified change as a dot on the globe, the top three with their counts.": "El resumen de hoy: cada cambio verificado como un punto en el globo, los tres primeros con sus números.",
-  "Today's brief: up to five changes, then you're done. Each names its outlets, and red or green shows whether reporting is rising or easing.": "El resumen de hoy: hasta cinco cambios y listo. Cada uno nombra sus medios, y el rojo o el verde indica si la cobertura sube o baja.",
+  "Today's brief lists up to five changes. Each names its outlets, and red or green shows whether reporting is rising or easing.": "El resumen de hoy recoge hasta cinco cambios. Cada uno cita sus medios, y el rojo o el verde indica si la cobertura sube o baja.",
   "Today's paper": "El periódico de hoy",
   "Today's verified changes, each with its sources.": "Los cambios verificados de hoy, cada uno con sus fuentes.",
   "Today's verified changes, newest first.": "Los cambios verificados de hoy, del más reciente al más antiguo.",
@@ -1596,7 +1605,7 @@ WWPL10N.add("es", {
   "Top stories of the week": "Noticias principales de la semana",
   "Total paid, USD": "Total pagado, USD",
   "Totals": "Totales",
-  "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "Recorrido terminado. Pulsa 1 a 5, o las teclas, para moverte por la cabina.",
+  "Tour done. Press 1 to 5, or the keys, to move around the cabin.": "Recorrido terminado. Pulsa del 1 al 5 o las teclas para moverte por la cabina.",
   "Tourism": "Turismo",
   "Town-level location": "Ubicación a nivel de localidad",
   "Travel advisories": "Avisos de viaje",
@@ -1615,7 +1624,7 @@ WWPL10N.add("es", {
   "Trip dates on a place, and a trip card to share": "Fechas de viaje en un lugar y una tarjeta de viaje para compartir",
   "Trip from": "Viaje del",
   "Trips imported from a calendar": "Viajes importados de un calendario",
-  "Trust labels, sources and corrections stay free on every plan.": "Las etiquetas de confianza, fuentes y correcciones siguen gratis en todos los planes.",
+  "Trust labels, sources and corrections stay free on every plan.": "Las etiquetas de confianza, las fuentes y las correcciones siguen gratis en todos los planes.",
   "Try 7 days": "Prueba 7 días",
   "Try 7 days free": "Probar gratis",
   "Try again": "Reintentar",
@@ -1636,7 +1645,7 @@ WWPL10N.add("es", {
   "UCDP Georeferenced Event Dataset (CC BY 4.0). NASA Blue Marble and FIRMS. GDELT. Headlines link to their publishers.": "UCDP Georeferenced Event Dataset (CC BY 4.0). NASA Blue Marble y FIRMS. GDELT. Los titulares enlazan a sus medios.",
   "UCDP Georeferenced Event Dataset, CC BY 4.0. Counts arrive weeks after events.": "UCDP Georeferenced Event Dataset, CC BY 4.0. Las cifras llegan semanas después.",
   "Ukraine": "Ucrania",
-  "Ukraine, Japan": "Ukraine, Japan",
+  "Ukraine, Japan": "Ucrania, Japón",
   "Ukrainian Air Force statement and 3 outlets": "Comunicado de la Fuerza Aérea de Ucrania y 3 medios",
   "Ukrainian regional administration": "Administración regional ucraniana",
   "Unconfirmed": "Sin confirmar",
@@ -1646,7 +1655,7 @@ WWPL10N.add("es", {
   "Unfollowed": "Ya no lo sigues",
   "UNHCR Refugee Population Statistics Database": "UNHCR Refugee Population Statistics Database",
   "Unlimited": "Ilimitado",
-  "Unlocked just now:": "Desbloqueado ahora:",
+  "Now included:": "Ahora incluye:",
   "Up to": "Hasta",
   "Up to 200 alerts a day": "Hasta 200 alertas al día",
   "Up to 3 countries, every Monday, with sources. Free, no account.": "Hasta 3 países, cada lunes, con fuentes. Gratis, sin cuenta.",
@@ -1654,10 +1663,10 @@ WWPL10N.add("es", {
   "Up to 5 alerts a day": "Hasta 5 alertas al día",
   "Up to 50 alerts a day": "Hasta 50 alertas al día",
   "Up to 50 alerts a day, or a daily or weekly summary": "Hasta 50 alertas al día, o un resumen diario o semanal",
-  "Up to five changes, then you're done": "Hasta cinco cambios y listo",
+  "Each brief has up to five changes": "Hasta 5 cambios por resumen",
   "Updated": "Actualizado",
   "Upgrade": "Mejorar",
-  "Upgrade to Pro+": "Mejorar a Pro+",
+  "Upgrade to Pro+": "Pasar a Pro+",
   "UPLINK PRINTER TAGS-2": "UPLINK PRINTER TAGS-2",
   "Use 2 to 20 letters, numbers or _ for your nickname.": "Usa de 2 a 20 letras, números o _ para tu apodo.",
   "Use 8 or more characters for your password.": "Usa 8 caracteres o más para tu contraseña.",
@@ -1691,6 +1700,7 @@ WWPL10N.add("es", {
   "Verified changes today.": "Cambios verificados hoy.",
   "Verified means three independent outlets": "Verificado significa tres medios independientes",
   "View": "Ver",
+  "View details": "Ver detalles",
   "VIIRS": "VIIRS",
   "Volcano": "Volcán",
   "Waiting for a third": "Falta un tercero",
@@ -1699,13 +1709,13 @@ WWPL10N.add("es", {
   "Waiting for Dodo Payments to confirm it. This usually takes a few seconds.": "Esperando a que Dodo Payments lo confirme. Suele tardar unos segundos.",
   "Watch": "Vigilancia",
   "watch": "vigilancia",
-  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid. Only then can an alert go out.": "Mira Kiev. El primer informe deja un anillo discontinuo tenue y el segundo se suma. Cuando un tercer medio independiente lo confirma, el pin se vuelve sólido. Solo entonces puede salir una alerta.",
+  "Watch Kyiv. The first report leaves a faint dashed ring and the second adds to it. When a third, independent outlet confirms, the pin turns solid and alerts can go out.": "Fíjate en Kiev. El primer informe deja un anillo discontinuo tenue y el segundo lo refuerza. Cuando un tercer medio independiente lo confirma, el pin se vuelve sólido y ya pueden salir alertas.",
   "Watched by": "Monitoreado por",
   "We are a small team and do not promise response or uptime times.": "Somos un equipo pequeño y no prometemos tiempos de respuesta ni de disponibilidad.",
   "We could not find that.": "No lo encontramos.",
   "We count outlets that report the same event, not every article about the country. Under three, the item stays unconfirmed and sends no alerts.": "Contamos los medios que informan del mismo hecho, no cada artículo sobre el país. Con menos de tres, la noticia queda sin confirmar y no envía alertas.",
   "We emailed this receipt.": "Te enviamos este recibo por correo.",
-  "We keep your email, countries, language and when you agreed.": "Guardamos tu correo, países, idioma y cuándo aceptaste.",
+  "We keep your email, countries, language and when you agreed.": "Guardamos tu correo, tus países, tu idioma y cuándo aceptaste.",
   "We opened an email to": "Abrimos un correo a",
   "We rank a country once enough verified stories come in. Stories below still count toward it.": "Clasificamos un país cuando hay suficientes noticias verificadas. Las de abajo también cuentan.",
   "We read the place of each event, find the city and add it as a trip with the event's dates. Events we cannot place are listed so you can add them yourself.": "Leemos el lugar de cada evento, buscamos la ciudad y lo añadimos como viaje con las fechas del evento. Los eventos que no podemos ubicar aparecen en una lista para que los añadas tú.",
@@ -1717,7 +1727,7 @@ WWPL10N.add("es", {
   "We sent a link. The brief starts once you open it.": "Enviamos un enlace. El resumen empieza cuando lo abras.",
   "We show headlines and link to the outlet. Full articles stay with their publishers.": "Mostramos titulares y enlazamos al medio. Los artículos completos siguen en sus webs.",
   "We show the headline and link to the outlet. Full articles stay with their publishers.": "Mostramos el titular y el enlace al medio. Los artículos completos quedan en sus medios.",
-  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Usamos cookies de analítica (Google Analytics) para ver qué pantallas abre la gente. Siguen desactivadas salvo que las aceptes. Sin anuncios y no vendemos nada.",
+  "We use analytics cookies (Google Analytics) to see which screens people open. They stay off unless you accept. No ads, and nothing is sold.": "Usamos cookies de analítica (Google Analytics) para ver qué pantallas abre la gente. Siguen desactivadas salvo que las aceptes. No hay anuncios ni vendemos nada.",
   "We use Google Analytics to count visits. In the EU, UK and Switzerland it stays off unless you say yes.": "Usamos Google Analytics para contar visitas. En la UE, Reino Unido y Suiza solo se activa si aceptas.",
   "WE WANT PEACE": "WE WANT PEACE",
   "Weather": "Tiempo",
@@ -1737,7 +1747,7 @@ WWPL10N.add("es", {
   "weekly email": "correo semanal",
   "Weekly report": "Informe semanal",
   "Weekly summary": "Resumen semanal",
-  "Welcome back": "Bienvenido de nuevo",
+  "Welcome back": "Hola de nuevo",
   "West Bank": "Cisjordania",
   "WeWantPeace": "WeWantPeace",
   "WEWANTPEACE": "WEWANTPEACE",
@@ -1747,13 +1757,13 @@ WWPL10N.add("es", {
   "WeWantPeace, the cabin window": "WeWantPeace, la ventana de la cabina",
   "What": "Qué",
   "What changed": "Qué cambió",
-  "What changed in the world today, and who reported it": "Qué cambió hoy en el mundo y quién lo informó",
+  "What changed in the world today, and who reported it": "Qué cambió hoy en el mundo y quién lo publicó",
   "What changed today": "Qué cambió hoy",
   "What dropped": "Qué cayó",
   "What gets in.": "Qué entra.",
   "What happened in Burkina Faso?": "¿Qué pasó en Burkina Faso?",
   "What happened, in four steps, with the reason always beside it. It is separate from red and green. A hollow mark means it can still change until three outlets confirm.": "Qué pasó, en cuatro niveles, siempre con el motivo al lado. Es independiente del rojo y el verde. Una marca hueca significa que aún puede cambiar hasta que lo confirmen tres medios.",
-  "What is free and what you pay for": "Qué es gratis y qué pagas",
+  "What is free and what you pay for": "Qué es gratis y qué de pago",
   "What is going on with the oil tankers?": "¿Qué pasa con los petroleros?",
   "What is wrong": "Qué está mal",
   "What it has:": "Qué incluye:",
@@ -1772,7 +1782,7 @@ WWPL10N.add("es", {
   "When a third outlet confirms it, or after 8 hours without one.": "Cuando un tercer medio lo confirma, o tras 8 horas sin que ocurra.",
   "When another app also has a Live Activity: the globe in a ring that fills by outlet.": "Cuando otra app también tiene una Actividad en vivo: el globo en un anillo que se llena con cada medio.",
   "When the 7 days end you go back to Free. Nothing is charged unless you choose a plan.": "Cuando terminen los 7 días vuelves a Gratis. No se cobra nada a menos que elijas un plan.",
-  "When we fix a place, a count or a label, the fix is listed with its time. Nothing is changed silently.": "Cuando corregimos un lugar, una cifra o una etiqueta, la corrección aparece con su hora. Nada se cambia en silencio.",
+  "Every fix to a place, a count or a label is listed with its time.": "Cada corrección de un lugar, una cifra o una etiqueta aparece con su hora.",
   "When, UTC": "Cuándo, UTC",
   "Where it comes from.": "De dónde viene.",
   "Where it ranks": "Su puesto",
@@ -1780,7 +1790,7 @@ WWPL10N.add("es", {
   "Where the data comes from": "De dónde salen los datos",
   "Where the latest change happened, as a dot on the globe, with its outlet count.": "Dónde ocurrió el último cambio, como un punto en el globo, con su número de medios.",
   "Whiter means more heat.": "Más blanco, más calor.",
-  "Who reported it, in order": "Quién lo informó, en orden",
+  "Who reported it, in order": "Quién lo publicó, en orden",
   "Why it matters": "Por qué importa",
   "Widgets and the Dynamic Island": "Widgets y la Dynamic Island",
   "Widgets are added on the device: install the WeWantPeace app on your phone or the desktop widget on your computer, then pick a country on the widget.": "Los widgets se añaden en el dispositivo: instala la app WeWantPeace en el teléfono o el widget de escritorio en el ordenador, y elige un país en el widget.",
@@ -1789,7 +1799,7 @@ WWPL10N.add("es", {
   "Widgets, sharing and invites": "Widgets, compartir e invitaciones",
   "Wildfire": "Incendio forestal",
   "Window": "Ventana",
-  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "Con las Alertas rápidas activadas en la consola, un reporte aún sin verificar en un lugar que sigues se convierte en una Actividad en vivo. Cuenta medios hasta que un tercero independiente lo confirme.",
+  "With Fast alerts on in the console, a report not yet verified in a place you follow becomes a Live Activity. It counts outlets until a third independent one confirms it.": "Con las Alertas rápidas activadas en la consola, una noticia aún sin verificar en un lugar que sigues se convierte en una Actividad en vivo. Cuenta medios hasta que un tercero independiente la confirme.",
   "with the email on your receipt.": "con el correo de tu recibo.",
   "with your message in it. Nothing is sent until you send that email.": "con tu mensaje. No se envía nada hasta que envíes ese correo.",
   "Work email": "Correo del trabajo",
@@ -1818,7 +1828,7 @@ WWPL10N.add("es", {
   "X": "X",
   "Yearly": "Anual",
   "yearly": "anual",
-  "Yearly saves about 25%.": "El anual ahorra un 25 %.",
+  "Yearly saves about 25%.": "El anual ahorra un 25 % aprox.",
   "Yemen": "Yemen",
   "You": "Tú",
   "You already get this brief": "Ya recibes este resumen",
@@ -1850,14 +1860,16 @@ WWPL10N.add("es", {
   "Your device asks for reduced motion, so the globe is off and the brief is shown as a paper.": "Tu dispositivo pide menos movimiento, así que el globo está apagado y el resumen se muestra como periódico.",
   "Your list is full again. Unfollow another place first.": "Tu lista vuelve a estar llena. Primero deja de seguir otro lugar.",
   "Your name": "Tu nombre",
-  "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "se abre su propio menú para compartir, así que sirve cualquier app que tengas. En el ordenador, X, Reddit, Telegram y WhatsApp abren su propia página de publicación con este texto y el enlace ya escritos. No hay nada que conectar: la imagen sale del propio enlace, la misma tarjeta que ves en el teléfono.",
+  "your own share sheet opens, so any app you have works. On a computer, X, Reddit, Telegram and WhatsApp open their own posting page with this text and link filled in. Nothing to connect: the picture comes from the link itself, the same card you see on the phone.": "se abre tu propio menú para compartir, así que sirve cualquier app que tengas. En el ordenador, X, Reddit, Telegram y WhatsApp abren su propia página de publicación con este texto y el enlace ya escritos. No hay nada que conectar: la imagen sale del propio enlace, la misma tarjeta que ves en el teléfono.",
   "Your pass runs until": "Tu pase dura hasta el",
   "Your places": "Tus lugares",
+  "You follow no place yet.": "Aún no sigues ningún lugar.",
+  "No verified change today.": "Hoy no hay cambios verificados.",
   "Your plan": "Tu plan",
   "Your plan drops to Free if you cancel.": "Si cancelas, pasas a Gratis.",
   "Your plan is billed by Google Play, so change or cancel it there.": "Tu plan lo cobra Google Play, así que cámbialo o cancélalo allí.",
-  "Your plan, alerts and account live with your login.": "Tu plan, alertas y cuenta van con tu inicio de sesión.",
-  "Your post is live": "Tu publicación está en línea",
+  "Your plan, alerts and account live with your login.": "Tu plan, tus alertas y tu cuenta van ligados a tu acceso.",
+  "Your post is live": "Ya está publicado",
   "Your sign-in": "Tu acceso",
   "your time": "(local)",
   "your time, in": "(tu hora), dentro de",
@@ -1874,9 +1886,71 @@ WWPL10N.add("es", {
   "“4-position-rotating-switch.flac”": "“4-position-rotating-switch.flac”",
   "“FADERS MIX”": "“FADERS MIX”",
   "“Mechanism Stuck.flac”": "“Mechanism Stuck.flac”",
-  "“switch_01.aif”": "“switch_01.aif”"
+  "“switch_01.aif”": "“switch_01.aif”",
+  "A world conflict briefing for people who want peace": "Un resumen de los conflictos del mundo para quienes quieren la paz",
+  "Up to five changes a day from the world's wars, each confirmed by three separate outlets. Read them and you're done for the day.": "Hasta cinco cambios al día en las guerras del mundo, cada uno confirmado por tres medios distintos. Cuando los leas, ya estás al día.",
+  "Checking your account. Try again in a moment.": "Estamos comprobando tu cuenta. Inténtalo de nuevo en un momento.",
+  "on your account": "en tu cuenta",
+  "Nothing to pay": "Nada que pagar",
+  "We turned it on for you. No card is on file, so there is nothing to cancel.": "Lo activamos para ti. No hay tarjeta registrada, así que no hay nada que cancelar.",
+  "from a promo code": "con un código promocional",
+  "7 free days": "7 días gratis",
+  "Pay for Pro now": "Pagar Pro ahora",
+  "Paying now starts your paid plan today, and the free days end.": "Si pagas ahora, el plan de pago empieza hoy y terminan los días gratis.",
+  "Checking your account": "Comprobando tu cuenta",
+  "One moment. Your plan and places load here.": "Un momento. Tu plan y tus lugares se cargan aquí.",
+  "It can't be moved to a new account.": "No se puede pasar a una cuenta nueva.",
+  "Cancelling": "Cancelando"
  },
  "patterns": [
+  [
+   "^(Pro\\+?) is billed by Google Play\\. Change or cancel it there\\.$",
+   "$1 se cobra a través de Google Play. Cámbialo o cancélalo allí."
+  ],
+  [
+   "^(Pro\\+?) is billed by the App Store\\. Change or cancel it there\\.$",
+   "$1 se cobra a través del App Store. Cámbialo o cancélalo allí."
+  ],
+  [
+   "^Billed by Google Play\\.$",
+   "Lo cobra Google Play."
+  ],
+  [
+   "^Billed by the App Store\\.$",
+   "Lo cobra el App Store."
+  ],
+  [
+   "^Google Play bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "Google Play cobra este plan, así que cámbialo o cancélalo allí. Sigue en tu cuenta en la web y en la app."
+  ],
+  [
+   "^App Store bills this plan, so change or cancel it there\\. It stays on your account on the web and in the app\\.$",
+   "El App Store cobra este plan, así que cámbialo o cancélalo allí. Sigue en tu cuenta en la web y en la app."
+  ],
+  [
+   "^(Pro\\+?), turned on for you\\. Nothing is billed$",
+   "$1, activado por nosotros. Sin cobros"
+  ],
+  [
+   "^(Pro\\+?) free until (.+)\\. Then back to Free$",
+   "$1 gratis hasta el $t2. Luego vuelves a Gratis"
+  ],
+  [
+   "^(Pro\\+?) for life\\. Paid once$",
+   "$1 de por vida. Pago único"
+  ],
+  [
+   "^Your (Pro\\+?) for life ends with your account$",
+   "Tu $1 de por vida termina con tu cuenta"
+  ],
+  [
+   "^Nothing is billed for your (Pro\\+?), so there is nothing else to cancel\\.$",
+   "Tu $1 no tiene cobros, así que no hay nada más que cancelar."
+  ],
+  [
+   "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 places, 5 alerts a day and 7 days of history\\. Your list stays; places past the first 2 pause, and come back if you return\\.$",
+   "Sigues con $1 hasta el $t2. Luego vuelves a Gratis: 2 lugares, 5 alertas al día y 7 días de historial. Tu lista se queda; los lugares a partir del tercero se pausan y vuelven si regresas."
+  ],
   [
    "^Pick up to (\\d+) countries to follow$",
    "Elige hasta $1 países para seguir"
@@ -2027,7 +2101,7 @@ WWPL10N.add("es", {
   ],
   [
    "^(\\d\\d:\\d\\d) to (\\d\\d:\\d\\d)$",
-   "$1–$2"
+   "$1-$2"
   ],
   [
    "^Last (\\d+) days$",
@@ -2063,7 +2137,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Stories by day of their latest report: (.+)$",
-   "Noticias por día de su último reporte: $1"
+   "Noticias por día de su último informe: $1"
   ],
   [
    "^1 outlet$",
@@ -2183,19 +2257,19 @@ WWPL10N.add("es", {
   ],
   [
    "^First reported by (.+), (\\d\\d:\\d\\d) UTC\\.$",
-   "Primer reporte: $1, $2 UTC."
+   "Primer informe: $1, $2 UTC."
   ],
   [
    "^(.+) was first to report it, at (\\d\\d:\\d\\d) UTC\\. Since then$",
-   "$1 fue el primero en informarlo, a las $2 UTC. Desde entonces"
+   "$1 fue el primero en publicarlo, a las $2 UTC. Desde entonces"
   ],
   [
    "^independent outlets have reported it; the latest was (.+), at (\\d\\d:\\d\\d) UTC\\.$",
-   "medios independientes lo han informado; el más reciente fue $1, a las $2 UTC."
+   "medios independientes lo han publicado; el más reciente fue $1, a las $2 UTC."
   ],
   [
    "^independent outlets have reported it\\.$",
-   "medios independientes lo han informado."
+   "medios independientes lo han publicado."
   ],
   [
    "^We rate it (\\w+), level$",
@@ -2211,15 +2285,15 @@ WWPL10N.add("es", {
   ],
   [
    "^: (.+)\\. It is easing against the country's 30-day range\\.$",
-   ": $t1. Mejora respecto al rango de 30 días del país."
+   ": $t1. Se calma respecto al rango de 30 días del país."
   ],
   [
    "^Satellite view around (.+), with a ring on the place of the first report$",
-   "Vista satélite alrededor de $1, con un anillo en el lugar del primer reporte"
+   "Vista satélite alrededor de $1, con un anillo en el lugar del primer informe"
   ],
   [
    "^(.+) from orbit\\. The ring marks where the first report placed it\\.$",
-   "$1 desde la órbita. El anillo marca donde lo situó el primer reporte."
+   "$1 desde la órbita. El anillo marca donde lo situó el primer informe."
   ],
   [
    "^Link preview: (.+), (\\d+) sources?$",
@@ -2227,7 +2301,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Open the first report, (.+)$",
-   "Abrir el primer reporte, $1"
+   "Abrir el primer informe, $1"
   ],
   [
    "^(.+): (.+)\\. Verified by (\\d+) independent outlets\\.$",
@@ -2275,7 +2349,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Pins are today's verified changes\\. Tap (.+) to see who reported it: (\\d+) outlets, each with a link\\.$",
-   "Los pines son los cambios verificados de hoy. Toca $1 para ver quién lo informó: $2 medios, cada uno con su enlace."
+   "Los pines son los cambios verificados de hoy. Toca $1 para ver quién lo publicó: $2 medios, cada uno con su enlace."
   ],
   [
    "^Nothing in this edition matches (.+)\\. Try a country or a topic such as sanctions\\.$",
@@ -2283,7 +2357,7 @@ WWPL10N.add("es", {
   ],
   [
    "^We read about (\\d+) news feeds around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "Leemos unas $1 fuentes de noticias a todas horas. Hoy entraron en el resumen $2 cambios verificados, de $3 noticias que revisamos, y cada uno nombra los medios que lo informaron."
+   "Leemos unas $1 fuentes de noticias a todas horas. Hoy entraron en el resumen $2 cambios verificados, de $3 noticias que revisamos, y cada uno cita los medios que lo publicaron."
   ],
   [
    "^(\\d+) changes, about (\\d+) minutes to read\\.$",
@@ -2334,12 +2408,12 @@ WWPL10N.add("es", {
    "$1 cancelado. Sigue activo hasta el $t2 y no se cobrará nada más."
   ],
   [
-   "^(Pro\\+?) continues\\. Nothing changes\\.$",
-   "$1 continúa. No cambia nada."
+   "^(Pro\\+?) stays on as before\\.$",
+   "$1 sigue activo, como antes."
   ],
   [
    "^You keep (Pro\\+?) until (.+)\\. Then you are back on Free: 2 countries, 5 alerts a day and 7 days of history\\. Your list stays; countries past the first 2 pause, and come back if you return\\.$",
-   "Mantienes $1 hasta el $t2. Después vuelves a Gratis: 2 países, 5 alertas al día y 7 días de historial. Tu lista se queda; los países a partir del tercero se pausan y vuelven si regresas."
+   "Mantienes $1 hasta el $t2. Después vuelves a Gratis: 2 países, 5 alertas al día y 7 días de historial. Tu lista se conserva; los países a partir del tercero se pausan y se reactivan si vuelves."
   ],
   [
    "^(Pro\\+?) is active on (.+)\\. Nothing to restore\\.$",
@@ -2462,8 +2536,8 @@ WWPL10N.add("es", {
    "$t1, Pro"
   ],
   [
-   "^(\\d+) countries\\. Darker, deeper drop\\.$",
-   "$1 países. Más oscuro, mayor caída."
+   "^(\\d+) countries\\. Darker means a deeper drop\\.$",
+   "$1 países. A más oscuro, mayor caída."
   ],
   [
    "^(\\d+) active$",
@@ -2478,16 +2552,16 @@ WWPL10N.add("es", {
    "Inundaciones, sacudidas sísmicas, zonas quemadas y deslizamientos dentro del área que cartografió Copernicus. Una línea que barre: aún en mapeo ($1 de $2). No apto para decisiones de seguridad."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms are still displaced at home\\. Most fled from (.+): (.+)\\.$",
-   "Cada punto son unas 150.000 personas. Los puntos en movimiento cruzan fronteras; los grupos siguen desplazados en su país. La mayoría huyó de $1: $2."
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters are displaced at home\\. Most fled from (.+): (.+)\\.$",
+   "Cada punto son unas 150.000 personas. Los puntos en movimiento cruzan fronteras; los grupos son desplazados internos. La mayoría huyó de $1: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; swarms live in the host country\\. (.+) hosts the most: (.+)\\.$",
+   "^Each dot is about 150,000 people\\. Moving dots cross borders; clusters live in the host country\\. (.+) hosts the most: (.+)\\.$",
    "Cada punto son unas 150.000 personas. Los puntos en movimiento cruzan fronteras; los grupos viven en el país de acogida. $1 es el que más acoge: $2."
   ],
   [
-   "^Each dot is about 150,000 people\\. Moving dots cross borders; No figures to show right now\\.$",
-   "Cada punto son unas 150.000 personas. Los puntos en movimiento cruzan fronteras; ahora no hay cifras que mostrar."
+   "^Each dot is about 150,000 people\\. No figures to show right now\\.$",
+   "Cada punto son unas 150.000 personas. Ahora no hay cifras que mostrar."
   ],
   [
    "^Each flicker is a satellite fire detection, whiter for more heat\\. Grey plumes drift with the wind\\. ([\\d,]+) of ([\\d,]+) shown\\.$",
@@ -2599,11 +2673,11 @@ WWPL10N.add("es", {
   ],
   [
    "^Open App Store$",
-   "Abrir App Store"
+   "Abrir la App Store"
   ],
   [
    "^Manage in App Store$",
-   "Gestionar en App Store"
+   "Gestionar en la App Store"
   ],
   [
    "^We removed your sign-in, countries and alerts\\. Payment records stay for 5 years, as Korean law requires\\. Check that (Google Play|the App Store) no longer bills you\\.$",
@@ -2639,7 +2713,7 @@ WWPL10N.add("es", {
   ],
   [
    "^We read news feeds from outlets around the world, around the clock\\. Today (\\d+) verified changes made the brief, out of (\\d+) stories we checked, and each one names the outlets that reported it\\.$",
-   "Leemos fuentes de noticias de medios de todo el mundo a todas horas. Hoy entraron en el resumen $1 cambios verificados, de $2 noticias que revisamos, y cada uno nombra los medios que lo informaron."
+   "Leemos fuentes de noticias de medios de todo el mundo a todas horas. Hoy entraron en el resumen $1 cambios verificados, de $2 noticias que revisamos, y cada uno cita los medios que lo publicaron."
   ],
   [
    "^About (\\d+) news feeds, read in a full pass about every (\\d+) minutes$",
@@ -2723,7 +2797,7 @@ WWPL10N.add("es", {
   ],
   [
    "^The week's verified changes, how the places you follow moved and what to watch next\\. Written in 10 languages, free for everyone\\. On Pro, a daily edition also arrives at 07:00 your time\\.$",
-   "Los cambios verificados de la semana, cómo se movieron los lugares que sigues y qué vigilar después. Escrita en 10 idiomas, gratis para todos. Con Pro, también llega una edición diaria a las 07:00 de tu hora."
+   "Los cambios verificados de la semana, cómo se movieron los lugares que sigues y qué vigilar después. En 10 idiomas, gratis para todos. Con Pro, también llega una edición diaria a las 07:00 de tu hora."
   ],
   [
    "^(\\d[\\d,]*) reports in 24 h$",
@@ -2739,11 +2813,11 @@ WWPL10N.add("es", {
   ],
   [
    "^About (\\d+) news feeds, read in a full pass about every (\\d+) minutes\\. Each story names its outlets and their times\\.$",
-   "Unas $1 fuentes de noticias, leídas por completo cada unos $2 minutos. Cada noticia nombra sus medios y sus horas."
+   "Unas $1 fuentes de noticias, leídas por completo cada unos $2 minutos. Cada noticia indica sus medios y sus horas."
   ],
   [
    "^News feeds from outlets around the world, read in full passes through the day\\. Each story names its outlets and their times\\.$",
-   "Fuentes de noticias de medios de todo el mundo, leídas por completo a lo largo del día. Cada noticia nombra sus medios y sus horas."
+   "Fuentes de noticias de medios de todo el mundo, leídas por completo a lo largo del día. Cada noticia indica sus medios y sus horas."
   ],
   [
    "^Continued on A(\\d+)$",
@@ -2838,16 +2912,16 @@ WWPL10N.add("es", {
    "CABIN W1 · LUN $1 $t2 $3"
   ],
   [
-   "^One change mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Un cambio fue lo más importante esta semana, confirmado por tres o más medios independientes."
+   "^This week's top change, confirmed by three or more independent outlets\\.$",
+   "El cambio principal de la semana, confirmado por tres o más medios independientes."
   ],
   [
-   "^Two changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Dos cambios fueron lo más importante esta semana, cada uno confirmado por tres o más medios independientes."
+   "^This week's top two changes, each confirmed by three or more independent outlets\\.$",
+   "Los dos cambios principales de la semana, cada uno confirmado por tres o más medios independientes."
   ],
   [
-   "^Three changes mattered most this week, each confirmed by three or more independent outlets\\.$",
-   "Tres cambios fueron lo más importante esta semana, cada uno confirmado por tres o más medios independientes."
+   "^This week's top three changes, each confirmed by three or more independent outlets\\.$",
+   "Los tres cambios principales de la semana, cada uno confirmado por tres o más medios independientes."
   ],
   [
    "^This week in one line$",
@@ -3015,11 +3089,11 @@ WWPL10N.add("es", {
   ],
   [
    "^Following (.+) and (\\d+) km around it, (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)) to (\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec))\\.$",
-   "Sigues $t1 y $2 km a su alrededor, del $t3 al $t4."
+   "Sigues $t1 y $2 km a la redonda, del $t3 al $t4."
   ],
   [
    "^Following (.+) and (\\d+) km around it\\.$",
-   "Sigues $t1 y $2 km a su alrededor."
+   "Sigues $t1 y $2 km a la redonda."
   ],
   [
    "^Could not add (.+?)\\. (.+)$",
@@ -3051,11 +3125,11 @@ WWPL10N.add("es", {
   ],
   [
    "^(.+\\.) We read the address again every day\\.$",
-   "$t1 Leemos la dirección de nuevo cada día."
+   "$t1 Volvemos a leer la dirección cada día."
   ],
   [
    "^We read the address again every day\\.$",
-   "Leemos la dirección de nuevo cada día."
+   "Volvemos a leer la dirección cada día."
   ],
   [
    "^Anyone with this link sees (.+), the (\\d+) km around it, verified changes from the last 7 days and the travel advisory, with your trip dates\\. Search engines do not list it\\.$",
@@ -3223,7 +3297,7 @@ WWPL10N.add("es", {
   ],
   [
    "^outlets, (\\d+) listed$",
-   "medios, $1 listados"
+   "medios, $1 en la lista"
   ],
   [
    "^Grade ([A-D])$",
@@ -3263,7 +3337,7 @@ WWPL10N.add("es", {
   ],
   [
    "^0?(\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)) to 0?(\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec))$",
-   "$t1 – $t2"
+   "$t1 a $t2"
   ],
   [
    "^to 0?(\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec))$",
@@ -3387,7 +3461,7 @@ WWPL10N.add("es", {
   ],
   [
    "^Send me the brief for (.+)\\. I can stop it from any email\\.$",
-   "Envíame el resumen de $1. Puedo cancelarlo desde cualquier correo."
+   "Envíame el resumen de $1. Puedo darme de baja desde cualquier correo."
   ],
   [
    "^Stopped following (.+)$",
@@ -3504,6 +3578,10 @@ WWPL10N.add("es", {
   [
    "^, (\\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec) (\\d{4})$",
    "|, $1 $t2 $3"
+  ],
+  [
+   "^Stories checked today: ([\\d,]+)\\. In the brief: (\\d+)\\.$",
+   "Noticias revisadas hoy: $1. En el resumen: $2."
   ]
  ],
  "css": "/* 스페인어: 문단 안의 긴 낱말만 하이픈으로 나눕니다(라벨·버튼은 나누지 않음) */\nhtml:lang(es) body :is(p,li,dd,blockquote,figcaption){hyphens:auto}\n/* 잠금 화면 알림의 \"지금\" 은 한 줄로. 가입 동의의 약관 이름도 한 줄로, 넘치면 \"필수/선택\" 표시만 다음 줄로 */\nhtml:lang(es) body .lnt .t span, html:lang(es) body .ck a{white-space:nowrap}html:lang(es) body .ck em{display:inline-block}\n/* 요금제 표 Pro 칸의 \"7일 무료\" 표시는 한 줄로 (태블릿에서 칸이 좁아질 때 두 줄로 갈라지지 않게) */\nhtml:lang(es) body #proTag{white-space:nowrap}\n/* 휴대폰 지도 범례의 짧은 설명(예: \"Más blanco, más calor.\"): 제목 뒤에서 중간에 갈라지지 않게 통째로 다음 줄로 (칸보다 길면 그 안에서 줄바꿈) */\n@media(max-width:600px){html:lang(es) body .lyro .lysh{display:inline-block}}\n/* 지도 출처 줄의 약관·면책 고지 링크(예: 러시아어 \"Отказ от ответственности\", 첫 링크인 긴 출처 이름은 빼고)와 매일판 시각(\"07:00 (votre heure)\")은 중간에서 갈라지지 않게 */\nhtml:lang(es) body #layCredL a~a, html:lang(es) body #dEdT{white-space:nowrap}\n/* 문단 속 굵은 머리말(예: 위젯 설명의 \"Бесплатно:\")은 하이픈으로 가르지 않음 */\nhtml:lang(es) body :is(p,li,dd) b{hyphens:manual}\n/* 게시판 \"순위 매기는 법\" 같은 줄 끝 링크(예: \"Как строится рейтинг\")는 중간에서 갈라지지 않고 통째로 다음 줄로 */\nhtml:lang(es) body .pf.pbx>.pft2 a{white-space:nowrap}\n/* 휴대폰 긴장 순위 표: 번역된 나라 이름이 길어 두 줄로 가므로, 400px 이하에서는 작은 추이 그래프 칸을 숨기고 이름 칸을 넓힘 */\n@media(max-width:400px){html:lang(es) body .rk{grid-template-columns:16px minmax(0,1fr) 30px 40px}html:lang(es) body .rk .spk{display:none}}\n\n/* 편지 도장: 번역이 길어 도장 테두리 밖으로 나가는 줄만 글자 크기·자간을 줄임 */\nhtml:lang(es) #lf .lvf text:nth-of-type(1){font-size:26px;letter-spacing:2px}html:lang(es) #lf .lvf text:nth-of-type(2){font-size:10.5px;letter-spacing:0.6px}html:lang(es) #lf .lvf text:nth-of-type(3){font-size:7.8px;letter-spacing:0.7px}\n/* 쪽을 넘겨도 이어지는 칸의 머리 표시 (\", continued\") */\nhtml:lang(es) body .pn.pgc>.ph b::after{content:\", continuación\"}"

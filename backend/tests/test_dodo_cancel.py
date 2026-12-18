@@ -504,3 +504,57 @@ async def test_admin_sync_keeps_scheduled_cancel(db, monkeypatch, dodo_cancel_sc
         await admin_router.sync_dodo_subscriptions(admin=object(), db=db)
 
     assert sub.status == expected
+
+
+# ── 7. 요금제 바꾸기·해지 취소(PR #74)와 함께 ─────────────────────────────────
+
+@pytest.mark.asyncio
+async def test_old_sub_after_plan_switch_is_not_revived_by_renewal(db, fake_dodo, monkeypatch):
+    """월간 → 연간으로 바꾸면 옛 월간은 Dodo 에서 갱신을 멈추고 auto_renewing=False 가 된다.
+    그 뒤 옛 월간에 갱신 웹훅이 와도(이미 긁힌 결제가 늦게 오는 등) 되살아나 새 연간과 겹치지 않는다."""
+    monkeypatch.setattr(settings, "dodo_product_pro", "prod_pro_m", raising=False)
+    monkeypatch.setattr(settings, "dodo_product_pro_annual", "prod_pro_y", raising=False)
+    dodo = fake_dodo({"sub_old_m": _live(), "sub_new_y": _live()})
+
+    async def fake_stop(dodo_id):  # 요금제 변경 쪽 Dodo 호출: 가짜 Dodo 에 해지 예약을 건다
+        dodo.states[dodo_id]["cancel_at_next_billing_date"] = True
+
+    monkeypatch.setattr(dodo_router, "_dodo_stop_renewal", fake_stop)
+    user = await _user(db)
+    old = await _web_sub(db, user, "sub_old_m", dodo_product_id="prod_pro_m")
+    await dodo_router._handle_subscription_active(
+        _event("sub_new_y", product_id="prod_pro_y", customer=None, metadata={"user_id": str(user.id)},
+               recurring_pre_tax_amount=6499, currency="USD", next_billing_date=NOW() + timedelta(days=365)), db)
+    new = await dodo_router._find_sub_by_dodo_id("sub_new_y", db)
+    assert old.status == "cancelled" and old.auto_renewing is False
+    assert new.status == "active" and new.auto_renewing is True
+
+    await dodo_router._handle_subscription_renewed(_event("sub_old_m", next_billing_date=NOW() + timedelta(days=31)), db)
+
+    assert old.status == "cancelled" and old.auto_renewing is False
+    assert new.status == "active" and user.plan == "pro"
+    assert dodo.retrieved == ["sub_old_m"] and dodo.updates == []  # Dodo 는 이미 해지 예약 → 다시 보내지 않음
+
+
+@pytest.mark.asyncio
+async def test_renewal_after_cancel_then_resume_renews_normally(db, fake_dodo, monkeypatch):
+    """해지 → 해지 취소(Pro 계속 쓰기) 뒤의 갱신은 평소처럼 기간을 늘린다. 다시 해지하지 않는다."""
+    dodo = fake_dodo({"sub_cr": _live()})
+
+    async def fake_resume(dodo_id):
+        dodo.states[dodo_id]["cancel_at_next_billing_date"] = False
+
+    monkeypatch.setattr(subs_router, "_dodo_resume_renewal", fake_resume)
+    user = await _user(db)
+    sub = await _web_sub(db, user, "sub_cr")
+
+    await subs_router.cancel_subscription(subs_router.CancelBody(), current_user=user, db=db)
+    assert sub.status == "cancelled" and sub.auto_renewing is False
+    await subs_router.resume_subscription(current_user=user, db=db)
+    assert sub.status == "active" and sub.auto_renewing is True
+
+    paid_through = NOW() + timedelta(days=50)
+    await dodo_router._handle_subscription_renewed(_event("sub_cr", next_billing_date=paid_through), db)
+
+    assert sub.status == "active" and sub.auto_renewing is True and sub.expires_at == paid_through
+    assert dodo.updates == [("sub_cr", {"cancel_at_next_billing_date": True})]  # 처음 해지 한 번뿐

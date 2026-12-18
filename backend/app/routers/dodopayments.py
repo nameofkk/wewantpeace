@@ -99,6 +99,16 @@ async def _find_sub_by_dodo_id(dodo_subscription_id: str, db: AsyncSession) -> S
     return result.scalar_one_or_none()
 
 
+async def _dodo_stop_renewal(dodo_subscription_id: str) -> None:
+    """Dodo 정기 결제를 '이번 기간이 끝나면 해지'로 바꾼다 (요금제 변경 때 옛 구독용)."""
+    import asyncio
+
+    def _call():
+        return _get_dodo_client().subscriptions.update(dodo_subscription_id, cancel_at_next_billing_date=True)
+
+    await asyncio.to_thread(_call)
+
+
 def _get_dodo_client() -> DodoPayments:
     return DodoPayments(
         bearer_token=settings.dodo_api_key,
@@ -574,12 +584,30 @@ async def _handle_subscription_active(data, db: AsyncSession) -> None:
         )
     )
     for old_sub in old_subs_result.scalars().all():
-        old_sub.status = "expired" if old_sub.status == "trial" else "cancelled"
+        was_trial = old_sub.status == "trial"
+        # 요금제 바꾸기(예: 월간 → 연간): 예전 웹 정기 결제는 Dodo 쪽에서도 멈춰야 한다.
+        # 예전엔 우리 DB 만 'cancelled' 로 바꿔서 Dodo 는 옛 구독을 계속 청구했고(이중 결제),
+        # 그 갱신 웹훅(subscription.renewed)이 옛 구독을 다시 active 로 되살렸다.
+        # 이미 낸 기간은 돌려주지 않고 다음 결제만 막는다(기간 끝나면 해지). Dodo 가 실패해도 새 구독 활성화는 그대로 두고 크게 남긴다.
+        if (old_sub.platform == "dodopayments" and old_sub.dodo_subscription_id
+                and old_sub.dodo_subscription_id != dodo_sub_id
+                and old_sub.billing_interval not in ("lifetime", TRAVEL_PASS_INTERVAL)
+                and old_sub.auto_renewing is not False):
+            try:
+                await _dodo_stop_renewal(old_sub.dodo_subscription_id)
+                old_sub.auto_renewing = False
+            except Exception as e:
+                logger.error(
+                    "요금제 변경: 옛 Dodo 구독 갱신 중단 실패(이중 결제 위험, Dodo 대시보드에서 직접 해지 필요) "
+                    "user=%s old_sub=%s old_dodo=%s new_dodo=%s err=%s",
+                    user_id, old_sub.id, old_sub.dodo_subscription_id, dodo_sub_id, e,
+                )
+        old_sub.status = "expired" if was_trial else "cancelled"
         old_sub.cancelled_at = now
         old_sub.updated_at = now
         logger.info(
             "DodoPayments 구독 활성화 → 기존 구독 정리: sub=%s status=%s→%s",
-            old_sub.id, "trial" if old_sub.status == "expired" else "active", old_sub.status,
+            old_sub.id, "trial" if was_trial else "active", old_sub.status,
         )
 
     # payment.succeeded가 먼저 와서 subscription_id=NULL로 보존돼 있던 결제행을 이 구독에 연결
@@ -740,14 +768,33 @@ async def _handle_subscription_expired(data, db: AsyncSession) -> None:
 
     now = datetime.now(timezone.utc)
     sub.status = "expired"
+    sub.auto_renewing = False
     sub.updated_at = now
 
-    # 사용자 free 전환
+    # 사용자 free 전환. 단, 같은 회원에게 아직 유효한 다른 구독(요금제를 바꿔 새로 산 연간·평생, 체험, 패스)이 있거나
+    # 관리자가 직접 켠 등급이면 내리지 않는다. 예전엔 옛 월간 구독이 끝나는 순간 새 연간 구독자도 무료로 떨어졌다.
     user_result = await db.execute(select(User).where(User.id == sub.user_id))
     user = user_result.scalar_one_or_none()
-    if user:
-        user.plan = "free"
-        await sync_area_activation(user.id, "free", db)
+    if user and not getattr(user, "admin_plan_override", False):
+        others = (await db.execute(
+            select(Subscription).where(
+                Subscription.user_id == sub.user_id,
+                Subscription.id != sub.id,
+                Subscription.status.in_(["active", "trial", "grace_period", "billing_retry", "cancelled"]),
+            )
+        )).scalars().all()
+        still_valid = [
+            o for o in others
+            if o.status in ("active", "trial", "grace_period", "billing_retry") and (
+                o.billing_interval == "lifetime" or not o.expires_at or _aware(o.expires_at) > now)
+            or (o.status == "cancelled" and o.expires_at and _aware(o.expires_at) > now)
+        ]
+        if still_valid:
+            logger.info("DodoPayments 만료: 다른 유효 구독이 있어 등급 유지 dodo_sub=%s user=%s keep=%s",
+                        dodo_sub_id, sub.user_id, still_valid[0].id)
+        else:
+            user.plan = "free"
+            await sync_area_activation(user.id, "free", db)
 
     await db.flush()
 

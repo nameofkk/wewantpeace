@@ -1,0 +1,202 @@
+/* 자동 생성 파일, 손으로 고치지 마세요. 원본: design/prototype/type/build.py (시안 CSS 를 읽어 만듦)
+ * 글꼴: Pretendard (c) Kil Hyung-jin, 갈무리 (c) Lee Minseo, SIL Open Font License 1.1 (fonts/ 의 LICENSE.txt) */
+
+:root:lang(ru) body{font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+:root:lang(ru):root{--head:"Newsreader","Source Serif 4",Georgia,serif;--ui:"Inter",system-ui,sans-serif;--num:"JetBrains Mono",ui-monospace,monospace}
+:root:lang(ru) body{font-family:var(--ui)}
+:root:lang(ru) .num{font-family:var(--num)}
+:root:lang(ru) .ago{font-family:var(--ui)}
+:root:lang(ru) #intro .iq{font-family:var(--head)}
+:root:lang(ru) #intro figcaption{font-family:var(--ui)}
+:root:lang(ru) #intro figcaption b{font-family:var(--ui)}
+:root:lang(ru) #intro .iru{font-family:"PT Serif",Georgia,serif}
+:root:lang(ru) #inSkip{font-family:var(--ui)}
+:root:lang(ru) #inSkip kbd{font-family:var(--mono,monospace)}
+:root:lang(ru) .brand{font-family:var(--head)}
+:root:lang(ru) .clock{font-family:var(--num)}
+:root:lang(ru) .acc .av{font-family:var(--ui)}
+:root:lang(ru) .top .pbi .sg{font-family:'B612',var(--ui)}
+:root:lang(ru) .top .pbi .ct{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .top .cw .cw1{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .top .cw .cw2{font-family:'B612',var(--ui)}
+:root:lang(ru) .top .cw .cw3{font-family:'B612',var(--ui)}
+:root:lang(ru) .top .cw .cwq{font-family:'B612 Mono',var(--num)}
+:root:lang(ru) .top .cw .cwk{font-family:'B612',var(--ui)}
+:root:lang(ru) .sndpop h3{font-family:var(--ui)}
+:root:lang(ru) .key .hk{font-family:var(--num)}
+:root:lang(ru) .st h1{font-family:var(--head)}
+:root:lang(ru) .st h2{font-family:var(--head)}
+:root:lang(ru) #lf .efr .ret{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .efr .lab{font-family:Oswald,'Arial Narrow',sans-serif}
+:root:lang(ru) #lf .efr .lab small{font-family:Oswald,'Arial Narrow',sans-serif}
+:root:lang(ru) #lf .efr .to{font-family:Caveat,cursive}
+:root:lang(ru) #lf .stp .t1{font-family:Oswald,sans-serif}
+:root:lang(ru) #lf .stp .vl{font-family:Newsreader,"Source Serif 4",Georgia,serif}
+:root:lang(ru) #lf .stp .t2{font-family:Oswald,sans-serif}
+:root:lang(ru) #lf .lno{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .lmt{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .ldr{font-family:Caveat,cursive}
+:root:lang(ru) #lf .lld{font-family:Georgia,'Times New Roman',serif}
+:root:lang(ru) #lf .l3h{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .l3 li>b{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .l3 li>span{font-family:Inter,system-ui,sans-serif}
+:root:lang(ru) #lf .l3 li>small{font-family:'Courier Prime','Courier New',monospace}
+:root:lang(ru) #lf .lsg i{font-family:Caveat,cursive}
+:root:lang(ru) #lf .lsg b{font-family:Caveat,cursive}
+:root:lang(ru) .tour .hl{font-family:var(--head)}
+:root:lang(ru) .slip button{font-family:var(--ui)}
+:root:lang(ru) .newt{font-family:var(--num)}
+:root:lang(ru) .caught b{font-family:var(--head)}
+:root:lang(ru) .lwc.lwg b{font-family:var(--ui)}
+:root:lang(ru) .lkt{font-family:var(--ui)}
+:root:lang(ru) .lwc b{font-family:var(--ui)}
+:root:lang(ru) .whead h2{font-family:var(--head)}
+:root:lang(ru) .pbm{font-family:var(--ui)}
+:root:lang(ru) .it h4{font-family:var(--head)}
+:root:lang(ru) .rdo b{font-family:var(--num)}
+:root:lang(ru) .rdo .lt b{font-family:var(--ui)}
+:root:lang(ru) .tsteps li i{font-family:var(--num)}
+:root:lang(ru) .tmain h3{font-family:var(--head)}
+:root:lang(ru) .fld input,:root:lang(ru) .code input{font-family:var(--ui)}
+:root:lang(ru) .code input{font-family:var(--num)}
+:root:lang(ru) .fi input{font-family:var(--ui)}
+:root:lang(ru) .tid .av{font-family:var(--ui)}
+:root:lang(ru) .pdrh b{font-family:var(--ui)}
+:root:lang(ru) .pdrh span{font-family:var(--num)}
+:root:lang(ru) .pdrt b{font-family:var(--num)}
+:root:lang(ru) .anick input{font-family:var(--ui)}
+:root:lang(ru) .alng select{font-family:var(--ui)}
+:root:lang(ru) #ckb button{font-family:var(--ui,inherit)}
+:root:lang(ru) #card h3{font-family:var(--head)}
+:root:lang(ru) .q{font-family:var(--ui)}
+:root:lang(ru) .ovb h2{font-family:var(--head)}
+:root:lang(ru) .pnm{font-family:var(--head)}
+:root:lang(ru) .tag{font-family:var(--ui)}
+:root:lang(ru) .roll{font-family:var(--num)}
+:root:lang(ru) .bzhd h3{font-family:var(--head)}
+:root:lang(ru) .bzpr b{font-family:var(--num)}
+:root:lang(ru) .bzf input,:root:lang(ru) .bzf select,:root:lang(ru) .bzf textarea{font-family:var(--ui)}
+:root:lang(ru) .bzlamp{font-family:var(--num)}
+@media (min-width:1200px){:root:lang(ru) .ptab .grp::before,:root:lang(ru) .ptab .grp::after{font-family:var(--ui)}}
+:root:lang(ru) .inav button{font-family:var(--ui)}
+:root:lang(ru) .ih{font-family:var(--head)}
+:root:lang(ru) #wIssue .ipane h3{font-family:var(--ui)}
+:root:lang(ru) .isrc .n{font-family:var(--num)}
+:root:lang(ru) .ihl time{font-family:var(--num)}
+:root:lang(ru) .ipg button{font-family:var(--ui)}
+:root:lang(ru) .paper{--nhead:"Old Standard TT",Georgia,serif;--nbody:"PT Serif",Georgia,serif;--nsans:"Libre Franklin",Inter,"Franklin Gothic Medium",Arial,sans-serif;font-family:var(--nbody)}
+:root:lang(ru) .paper .num{font-family:inherit}
+:root:lang(ru) .prh{font-family:var(--nsans)}
+:root:lang(ru) .pjmp{font-family:var(--nbody)}
+:root:lang(ru) .pjmp.end{font-family:var(--nsans)}
+:root:lang(ru) .nname{font-family:var(--nmast)}
+:root:lang(ru) .near{font-family:var(--nsans)}
+:root:lang(ru) .near.l{font-family:var(--nhead)}
+:root:lang(ru) .near b{font-family:var(--nsans)}
+:root:lang(ru) .nfolio{font-family:var(--nsans)}
+:root:lang(ru) .nidx{font-family:var(--nsans)}
+:root:lang(ru) .nidx .pq{font-family:var(--nsans)}
+:root:lang(ru) .ng>.pnone{font-family:var(--nbody)}
+:root:lang(ru) .nkick{font-family:var(--nsans)}
+:root:lang(ru) .c-lead h2{font-family:var(--nhead)}
+:root:lang(ru) .ng h3{font-family:var(--nhead)}
+:root:lang(ru) .ndeck{font-family:var(--nhead)}
+:root:lang(ru) .nby{font-family:var(--nsans)}
+:root:lang(ru) .nph figcaption{font-family:var(--nsans)}
+:root:lang(ru) .ncr{font-family:var(--nsans)}
+:root:lang(ru) .ndl{font-family:var(--nsans)}
+:root:lang(ru) .ng .nmeta{font-family:var(--nsans)}
+:root:lang(ru) .nwho h5{font-family:var(--nsans)}
+:root:lang(ru) .nwho ol{font-family:var(--nsans)}
+:root:lang(ru) .nwho p{font-family:var(--nsans)}
+:root:lang(ru) .ncols .njump{font-family:var(--nhead)}
+:root:lang(ru) .nfirst{font-family:var(--nsans)}
+:root:lang(ru) .c-news h4,:root:lang(ru) .nbox h4,:root:lang(ru) .ncorr h4,:root:lang(ru) .nband h4{font-family:var(--nsans)}
+:root:lang(ru) .wn p{font-family:var(--nbody)}
+:root:lang(ru) .wn b{font-family:var(--nsans)}
+:root:lang(ru) .wnf{font-family:var(--nhead)}
+:root:lang(ru) .nfx{font-family:var(--nbody)}
+:root:lang(ru) .nfx time{font-family:var(--nsans)}
+:root:lang(ru) .ncolo h4{font-family:var(--nsans)}
+:root:lang(ru) .ncolo h4 a{font-family:var(--nsans)}
+:root:lang(ru) .ncg p{font-family:var(--nbody)}
+:root:lang(ru) .ncg b{font-family:var(--nsans)}
+:root:lang(ru) .nwt{font-family:var(--nbody)}
+:root:lang(ru) .nwt b{font-family:var(--nsans)}
+:root:lang(ru) .ntab{font-family:var(--nsans)}
+:root:lang(ru) .ntab th{font-family:var(--nsans)}
+:root:lang(ru) .nfoot{font-family:var(--nsans)}
+:root:lang(ru) #coach h3{font-family:var(--head)}
+:root:lang(ru) .wall.m .fsel{font-family:var(--ui)}
+:root:lang(ru) .board.hw .tkf>span{font-family:Doto,var(--num)}
+:root:lang(ru) .it .vstp{font-family:var(--num)}
+:root:lang(ru) .pgl{font-family:var(--num)}
+:root:lang(ru) .pgw .pk{font-family:var(--ui)}
+:root:lang(ru) .board.hw .tkr{font-family:Doto,var(--num)}
+:root:lang(ru) .board.hw .tkr>b{font-family:Doto,var(--num)}
+:root:lang(ru) .cons.hw .whead h2{font-family:var(--ui)}
+:root:lang(ru) .cons.hw .ph b{font-family:var(--ui)}
+:root:lang(ru) .cons.hw .rdo>b{font-family:"Share Tech Mono",var(--num)}
+:root:lang(ru) .shelf.hw .whead h2{font-family:var(--ui)}
+:root:lang(ru) .shelf.hw .plank span{font-family:var(--num)}
+:root:lang(ru) #ovMethod .ovb::before{font-family:var(--num)}
+:root:lang(ru) .ibplate h2{font-family:var(--ui)}
+:root:lang(ru) .ibplate span{font-family:var(--num)}
+:root:lang(ru) .ibled{font-family:var(--num)}
+:root:lang(ru) .ibkey{font-family:var(--ui)}
+:root:lang(ru) .ibpgr .num{font-family:var(--num)}
+:root:lang(ru) .ibpap{font-family:var(--num)}
+:root:lang(ru) .ibbtn{font-family:var(--num)}
+:root:lang(ru) .fdlbl b{font-family:var(--ui)}
+:root:lang(ru) .fdlbl span{font-family:var(--num)}
+:root:lang(ru) .fdseg button{font-family:var(--ui)}
+:root:lang(ru) .fdrh,:root:lang(ru) .fdft{font-family:var(--num)}
+:root:lang(ru) .fdtx{font-family:var(--ui)}
+:root:lang(ru) .fdu h4{font-family:var(--ui)}
+:root:lang(ru) .fdcont{font-family:var(--ui)}
+:root:lang(ru) .fdkk{font-family:var(--num)}
+:root:lang(ru) .fdhd h3{font-family:var(--ui)}
+:root:lang(ru) .fdblank{font-family:var(--num)}
+:root:lang(ru) .fdbtn{font-family:var(--ui)}
+:root:lang(ru) .fdtab{font-family:var(--ui)}
+:root:lang(ru) .fdnav .num{font-family:var(--num)}
+:root:lang(ru) .wgh h2{font-family:var(--head)}
+:root:lang(ru) .wgsim{font-family:var(--num)}
+:root:lang(ru) .wgt button{font-family:var(--ui)}
+:root:lang(ru) .wgi h3{font-family:var(--head)}
+:root:lang(ru) .wdsc{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+:root:lang(ru) .wscr{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+:root:lang(ru) .wscr .num,:root:lang(ru) .wdst .num{font-family:inherit}
+:root:lang(ru) .wltime{font-family:"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+:root:lang(ru) .wph.and .wscr{font-family:"Google Sans",Roboto,Inter,system-ui,sans-serif}
+:root:lang(ru) .wmsc{font-family:Inter,system-ui,sans-serif}
+:root:lang(ru) .acc .pp{font-family:var(--ui)}
+:root:lang(ru) .fly{font-family:var(--ui)}
+:root:lang(ru) .key .bdg{font-family:var(--num)}
+:root:lang(ru) .sps{font-family:var(--ui)}
+:root:lang(ru) .p-wh{font-family:var(--head)}
+:root:lang(ru) .p-wc b{font-family:var(--head)}
+:root:lang(ru) .p-av{font-family:var(--ui)}
+:root:lang(ru) .p-ab b{font-family:var(--ui)}
+:root:lang(ru) .p-ic b{font-family:var(--ui)}
+:root:lang(ru) .p-in textarea{font-family:var(--ui)}
+:root:lang(ru) .ipv b{font-family:var(--head)}
+:root:lang(ru) .p-pw textarea{font-family:var(--ui)}
+:root:lang(ru) .shc h2{font-family:var(--head)}
+:root:lang(ru) #shT{font-family:var(--ui)}
+:root:lang(ru) #shUrl{font-family:var(--num)}
+:root:lang(ru) .lnk input{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+:root:lang(ru) .frs .num small{font-family:var(--ui)}
+:root:lang(ru) .fg input,:root:lang(ru) .fg select,:root:lang(ru) .fg textarea{font-family:var(--ui)}
+:root:lang(ru) .byp b{font-family:var(--num)}
+:root:lang(ru) .tkh{font-family:var(--ui)}
+:root:lang(ru) .tki{font-family:Doto,var(--num)}
+:root:lang(ru) .wmeta b{font-family:var(--ui)}
+:root:lang(ru) #hudT .rdl{font-family:var(--num)}
+:root:lang(ru) #hudT .rdv{font-family:var(--num)}
+:root:lang(ru) #hudT .pbi .pl,:root:lang(ru) #hudT .pbi .ps{font-family:var(--num)}
+:root:lang(ru) #hudT .tier::before{font-family:var(--num)}
+:root:lang(ru) .lpb .pl,:root:lang(ru) .lpb .ps{font-family:var(--num)}
+:root:lang(ru) .lpb .pro{font-family:var(--num)}
+:root:lang(ru) .lyro .lyd{font-family:var(--num)}
+:root:lang(ru) #card .lynum{font-family:var(--head)}

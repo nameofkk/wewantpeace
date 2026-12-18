@@ -108,7 +108,8 @@ export function OnboardingGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <SplashScreen visible={splashVisible} />
+      {/* 첫 화면 전환 뒤(새 디자인)에는 옛 스플래시를 그리지 않는다. 서버가 보이는 상태로 그려 보내서, 새 화면 앞에 옛 로고가 잠깐 보였다 */}
+      {!V2_HOME && <SplashScreen visible={splashVisible} />}
       {children}
     </>
   );

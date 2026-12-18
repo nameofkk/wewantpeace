@@ -177,3 +177,15 @@ def test_cluster_out_carries_place_fields():
     assert out["place_country_code"] == "BE"
     assert out["place_label"] == "Brussels, Belgium"
     assert out["place_abroad"] is True
+
+
+@pytest.mark.parametrize("title,cc,label", [
+    # 12/17 운영: "İstanbul" 이 든 제목에서 KeyError 로 이슈 페이지가 500 이었다
+    ("Explosion in İstanbul kills two", "TR", "Istanbul, Türkiye"),
+    ("ISTANBUL protest grows", "TR", "Istanbul, Türkiye"),
+    ("Clashes in DİYARBAKIR overnight", "TR", "Diyarbakir, Türkiye"),
+    ("Diyarbakır mayor detained", "TR", "Diyarbakir, Türkiye"),
+    ("Drones over Kyıv", "UA", "Kyiv, Ukraine"),
+])
+def test_turkish_dotted_and_dotless_i_do_not_crash(title, cc, label):
+    assert L(title, cc).label == label

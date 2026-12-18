@@ -42,7 +42,7 @@ function timeAgo(iso: string, lang: Lang): string {
 export default function NotificationsPage() {
   const router = useRouter();
   const lang = useAppStore((s) => s.lang) as Lang;
-  const { data: notifications, isLoading } = useNotifications();
+  const { data: notifications, isLoading } = useNotifications(30, 0, lang);
   const markRead = useMarkRead();
   const markAllRead = useMarkAllRead();
   const submitFeedback = useSubmitFeedback();

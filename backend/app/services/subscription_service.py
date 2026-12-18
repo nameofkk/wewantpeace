@@ -123,6 +123,7 @@ async def _record_payment_idempotent(
     pg_transaction_id: str | None,
     pg_response: dict,
     paid_at: datetime | None = None,
+    currency: str | None = None,
 ) -> bool:
     """PaymentHistory를 멱등하게 적재. 이미 있으면(또는 경합으로 막히면) 조용히 건너뜀.
 
@@ -158,6 +159,9 @@ async def _record_payment_idempotent(
         pg_transaction_id=pg_transaction_id,
         pg_response=pg_response,
     )
+    # 통화: 안 주면 모델 기본값(USD). 환불 줄은 원래 결제 줄의 통화를 그대로 넘긴다.
+    if currency:
+        history.currency = currency
     # paid_at 없으면 모델 default(now())가 적용되도록 명시 설정을 건너뛴다.
     if paid_at is not None:
         history.created_at = paid_at

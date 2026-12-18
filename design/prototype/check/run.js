@@ -2,6 +2,7 @@
 // 사용법 (저장소 맨 위에서):  node design/prototype/check/run.js <이름> [크기들] [화면들]
 //   예) node design/prototype/check/run.js before
 //       node design/prototype/check/run.js after t1024,l1280 console,board
+//       L10N=ko node design/prototype/check/run.js ko  → 그 언어 사전(i18n)과 글씨체 묶음(type)으로 열어 검사 (en ko zh es ar pt fr ja ru id)
 // 결과: design/prototype/check/out/<이름>.json (문제 목록, 크기마다 저장) + 크기·화면별 캡처 png
 // 끊겼을 때: RESUME=1 node design/prototype/check/run.js <같은 이름>  → 끝난 크기는 건너뛰고 이어서 검사
 // 지도 레이어(layers)는 6개 층 모두 켬 → Conflict 켬 → 조작판 내려 넣기까지 봅니다.
@@ -10,6 +11,7 @@
 // 홈(home)은 0~8단계를 하나씩 스크롤해 그 단계 글을 보고, 5단계 기기 목업·6단계 편지(봉투 때와 다 쓴 종이 때)가 글과 겹치는지(stage)도 봅니다.
 // 인트로(intro)는 가가린 인용문과 출처가 다 나온 순간을 보고, 줄 끝에 짧은 낱말(I, a, the …)이 혼자 남거나 줄 첫머리에 is. it! 같은 꼬리가 오거나 마지막 줄에 낱말 하나만 남으면 badbreak 로 잡습니다.
 // 캐빈 태블릿(story, place)은 이야기 파일의 요약·출처·헤드라인·정정 탭, 나라 파일의 요약·이야기·정정 탭을 봅니다.
+// story 는 지구본에 없는 이야기(#issue-, 서버에서 받아 온 것)·공지(#notice-)·받지 못한 모습도 봅니다 (xstory-*, notice, xfail).
 // 남는 페이지(pages)는 pages.html 의 모든 화면을 열고, 장으로 나뉜 화면은 장마다 넘겨 가며 봅니다.
 //   장 경계에서 글이 잘리거나 사라지면 leafcut 으로 잡습니다(다른 장에 있어서 안 보이는 글은 문제가 아님).
 // 필요한 것: playwright (chromium). 시안 폴더를 임시 폴더에 꾸려서(index.html + data.sample.js → data.js + 지구 텍스처) 엽니다.
@@ -22,7 +24,12 @@
 //   linecut         장 경계(clip-path)가 글줄 한가운데를 지나감. 장 밖으로 넘어간 나머지 글은 다음 장에 있으니 문제가 아님
 //   badbreak        (intro) 인용문 줄이 짧은 낱말 하나에서 끊기거나 마지막 줄이 낱말 하나
 //   stage           (home) 무대 물건(기기 목업·편지)이 그 단계 글과 겹침
-//   vscroll         (pages) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
+//   vscroll         (pages·admin) 화면이 창보다 길어 아래로 스크롤이 생김. 규칙: 세로로 늘이지 말고 장을 나눠 번호를 단다
+//   emptyleaf       (admin) 장으로 나눴는데 그 장이 40% 도 안 차서 아래가 텅 빔
+// 관리 콘솔(admin)은 admin.html 의 모든 화면을 열고, 탭마다·목록 쪽(첫 장·둘째 장·마지막 장)·패널 장마다, 서랍(drawer)·확인 창(confirm)까지 봅니다.
+//   휴대폰 크기에서는 전체 메뉴(아래에서 올라오는 시트)와 찾기(Ctrl K)도 봅니다. ADMIN=users,logs 로 화면을 골라 볼 수 있습니다.
+//   ADMIN_URL=http://localhost:3000/admin 을 주면 시안 대신 실제 운영 화면(next dev + 가짜 서버)을 검사합니다.
+//   개발 모드라 X-Dev-UID(localStorage dev_uid)로 들어가고, 사이트 보안 정책(CSP)은 검사 중에만 끕니다.
 // 일부러 넘치게 만든 흐르는 띠(티커)와 화면 낭독용 숨김 글자는 빼고 봅니다.
 // 표 칸·설명문·신문 본문은 인쇄물처럼 줄이 바뀌는 게 정상이라 wrap 에서 뺍니다(narrow 는 그대로 봅니다).
 const { chromium } = require('playwright');
@@ -31,7 +38,7 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..', '..');
 const tag = process.argv[2] || 'fit';
 const SIZES = { p360: [360, 740, 1], s375: [375, 667, 1], p390: [390, 844, 1], p412: [412, 915, 1], t768: [768, 1024, 1], t1024: [1024, 768, 0], l1280: [1280, 720, 0], l1366: [1366, 768, 0], l1440: [1440, 900, 0], l1536: [1536, 864, 0], d1920: [1920, 1080, 0], d2560: [2560, 1440, 0] };
 const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
-const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages').split(',');
+const views = (process.argv[4] || 'home,intro,window,layers,board,console,shelf,list,plans,biz,method,widgets,signup,account,settings,paid,inbox,weekly,docs,story,place,range,pages,admin').split(',');
 const PAGES = (process.env.PAGES || ',issue,issue@business,issue/7,issue/x,country/UA,country/UA!submit,upgrade,upgrade-done,settings,inbox,weekly,terms,privacy,refund,deletion,brief,brief!full,brief!submit,brief-ok,brief-ok!empty,brief-off,unsub,unsub!empty,archive,weekly-web,daily-off,notfound,error,offline,og,api,moment/k7q2,trip/r8m3,business/plans,bizset,bizset@business,upgrade@pro,settings@business,weekly@business,adminbiz,adminbiz@admin').split(',');
 const ROOT = { window: '#hudT,#tabs,.top', layers: '#hudT,#tabs,.top,#layCred', board: '#flat>.wall', console: '#flat>.wall', shelf: '#flat>.wall', list: '.pfr .paper', plans: '#ovPlans.on .ovp,#ovPlans.on', method: '#ovMethod.on', widgets: '#ovWidgets.on', signup: '#tab.on #wAuth', account: '#tab.on #wAuth', settings: '#tab.on #wAuth', inbox: '#cw,.top', weekly: '#ovInbox.on .ibprn', docs: '#ovDocs.on .fdbx', biz: '#ovPlans.on', paid: '#tab.on #wAuth', story: '#tab.on #wIssue', place: '#tab.on #wIssue' };
 const OUT = path.join(__dirname, 'out');
@@ -39,8 +46,11 @@ const site = fs.mkdtempSync(path.join(os.tmpdir(), 'wwp-fit-'));
 fs.copyFileSync(process.env.SRC || path.join(ROOT_DIR, 'design/prototype/index.html'), path.join(site, 'index.html'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/data.sample.js'), path.join(site, 'data.js'));
 fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/pages.html'), path.join(site, 'pages.html'));
+fs.copyFileSync(path.join(ROOT_DIR, 'design/prototype/admin.html'), path.join(site, 'admin.html'));
 fs.cpSync(path.join(ROOT_DIR, 'frontend/public/v2/tex'), path.join(site, 'tex'), { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
+for (const d of ['i18n', 'type']) if (fs.existsSync(path.join(ROOT_DIR, 'design/prototype', d))) fs.cpSync(path.join(ROOT_DIR, 'design/prototype', d), path.join(site, d), { recursive: true });
+const Q = process.env.L10N ? '?lang=' + process.env.L10N : '';
 (async () => {
   // 소프트웨어 그래픽(swiftshader)으로도 3D 가 그려지게
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
@@ -51,14 +61,15 @@ fs.mkdirSync(OUT, { recursive: true });
   for (const sz of sizes) {
     if (rep._done.includes(sz)) { console.log(sz, '이미 끝남, 건너뜀'); continue }
     const [w, h, mob] = SIZES[sz];
-    const p = await b.newPage(mob ? { viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { viewport: { width: w, height: h } });
+    const PO = process.env.ADMIN_URL ? { bypassCSP: true } : {};
+    const p = await b.newPage(mob ? { ...PO, viewport: { width: w, height: h }, isMobile: true, hasTouch: true } : { ...PO, viewport: { width: w, height: h } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    const iv = views.filter(v => v !== 'pages');
+    const iv = views.filter(v => v !== 'pages' && v !== 'admin');
     if (iv.length) {
     // CDN 이 막힌 곳에서는 CSS3D=<로컬 CSS3DRenderer.js 경로> 로 대신 줍니다
     if (process.env.CSS3D) await p.route('**/CSS3DRenderer.js', r => r.fulfill({ path: process.env.CSS3D }));
     await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-    await p.goto('file://' + site + '/index.html#window'); await p.waitForTimeout(4500);
+    await p.goto('file://' + site + '/index.html' + Q + '#window'); await p.waitForTimeout(4500);
     // 선반의 휴대폰·노트북 알림 목업은 몇 초마다 들어왔다 나간다. 검사 때는 늘 보이는 상태(가장 큰 상태)로 고정
     await p.addStyleTag({ content: '.dnt,.dix{opacity:1!important;transform:none!important;transition:none!important}#tHold,#tab .tdim,#tab{transition:none!important}#hL,#hR{animation:none!important}' });
     for (const v of iv) {
@@ -99,13 +110,17 @@ fs.mkdirSync(OUT, { recursive: true });
           const out = [], lines = [];
           for (const w of document.querySelectorAll('#inQ .w')) { const t = w.getClientRects()[0].top, L = lines.find(l => Math.abs(l.t - t) < 4); L ? L.w.push(w.textContent) : lines.push({ t, w: [w.textContent] }) }
           lines.sort((a, b) => a.t - b.t);
-          const bare = x => x.replace(/[\u201C\u201D.,!?;:]/g, '').replace(/\u00A0/g, ' ');
+          const bare = x => x.replace(/[\u201C\u201D\u00AB\u00BB\u300C\u300D.,!?;:\u3001\u3002\uFF01\uFF0C]/g, '').replace(/\u00A0/g, ' ');
+          // 다른 언어는 사전의 인용문 한 문장을 문장마다 줄로 나눠 흐르게 둔다(시안 inStart). 짧은 낱말 규칙은 영어 기준이라 영어에만,
+          // 중국어·일본어는 낱말(Intl.Segmenter)이 한두 글자라 마지막 줄이 4글자 미만인지만 본다
+          const en = !document.documentElement.lang || /^en/.test(document.documentElement.lang), cjk = /^(zh|ja)/.test(document.documentElement.lang);
           lines.forEach((l, k) => {
             const last = bare(l.w[l.w.length - 1]), first = l.w[0];
-            if (k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
-            if (k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
+            if (en && k < lines.length - 1 && (last.length <= 2 || /^(the|our|and|let|how)$/i.test(last))) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'ends on "' + last + '"' });
+            if (en && k && /^(is|it)[.!]/.test(first)) out.push({ kind: 'badbreak', el: '#inQ line ' + (k + 1), text: 'starts with "' + first + '"' });
           });
-          if (lines.length > 1 && lines[lines.length - 1].w.length < 2) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'one word: ' + lines[lines.length - 1].w[0] });
+          const lastL = lines[lines.length - 1];
+          if (lines.length > 1 && (cjk ? bare(lastL.w.join('')).length < 4 : lastL.w.length < 2)) out.push({ kind: 'badbreak', el: '#inQ last line', text: 'too short: ' + lastL.w.join(cjk ? '' : ' ') });
           const ir = document.querySelector('#intro .iq').getBoundingClientRect();
           if (ir.top < 0 || ir.bottom > innerHeight) out.push({ kind: 'offscreen', el: '#intro .iq', text: Math.round(ir.top) + '..' + Math.round(ir.bottom) + ' of ' + innerHeight });
           return out });
@@ -194,6 +209,8 @@ fs.mkdirSync(OUT, { recursive: true });
         continue;
       }
       await p.evaluate(v => { if ((v === 'account' || v === 'settings' || v === 'inbox') && window.__au) window.__au.sign('pro', 'play'); if (v === 'paid' && window.__au) window.__au.sign('pro'); location.hash = v === 'layers' ? 'window' : v === 'story' ? 'story-0' : v === 'place' ? 'place-UA' : v }, v); await p.waitForTimeout(v === 'list' ? 3000 : v === 'signup' || v === 'account' || v === 'settings' || v === 'paid' || v === 'inbox' || v === 'story' || v === 'place' ? 4000 : 2300);
+      // 언어 글꼴 조각(한국어 Pretendard 등)을 이 화면에서 처음 쓰는 글자 때문에 새로 받는 중이면, 다 받고 신문이 장을 다시 나눈 뒤에 잽니다
+      await p.evaluate(() => document.fonts ? Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 20000))]) : 1); await p.waitForTimeout(400);
       // the payment stamp lands after the tablet is up; on the slow software renderer finish it before measuring
       if (v === 'paid') await p.evaluate(() => document.getAnimations().forEach(a => { try { a.finish() } catch (e) {} }));
       const r = await p.evaluate(sel => window.__fit(sel), ROOT[v]);
@@ -249,6 +266,14 @@ fs.mkdirSync(OUT, { recursive: true });
           await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500) };
         await p.evaluate(() => { document.querySelector('#alLamp').click(); window.__ib.st().L.forEach(a => a.r = 1); window.__lamp() }); await p.waitForTimeout(500);
         await lamp('read');
+        // 안 읽은 알림이 뒷장에도 있으면 줄에 "Mark all read" 단추가 붙는다 (2026-12-18 신혁님: "알람 다 확인하기 기능도 있어야").
+        // 좁은 화면·긴 언어에서는 단추가 한 줄 아래로 내려가야 하고, 글자가 접히거나 넘치면 안 됩니다
+        await p.evaluate(() => { window.__ib.st().L.forEach(a => a.r = 0); window.__lamp() }); await p.waitForTimeout(300);
+        await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(700);
+        { const r = (await p.evaluate(sel => window.__fit(sel), ROOT[v])).filter(x => x.kind !== 'ellipsis');
+          if (!(await p.$('#cw [data-cwall]'))) r.push({ kind: 'missing', el: '#cw', text: 'no Mark all read while later pages hold unread alerts' });
+          rep[sz + ' inbox unread'] = r; if (r.length || sz === 'p360' || sz === 'p390' || sz === 'l1440') await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-inbox-unread.png`) }); }
+        await p.evaluate(() => document.querySelector('#alLamp').click()); await p.waitForTimeout(500);
         await p.evaluate(() => { window.__ib.st().L = []; window.__lamp() }); await lamp('none');
       }
       if (v === 'plans') {
@@ -337,12 +362,36 @@ fs.mkdirSync(OUT, { recursive: true });
           await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${v}-${t}.png`) });
         }
       }
+      // 지구본에 없는 이야기·고정 공지를 캐빈 태블릿에 연 모습 (2026-12-17 신혁님: "새로운 창으로 들어가는거 웬만한거 없게"):
+      // 서버에서 받아 온 이야기(#issue-<id>, 요약·출처·헤드라인·정정 탭), 공지(#notice-<id>), 받지 못했을 때(다시 시도). 받기는 가짜 WWP_API 로
+      if (v === 'story') {
+        await p.evaluate(() => {
+          const s = JSON.parse(JSON.stringify(window.WWP.stories[0])); s.id = 'x-check-0001'; // story-0 과 같은 내용: 받아 온 이야기도 같은 모양으로 그려지는지
+          window.WWP_API = Object.assign({}, window.WWP_API || {}, {
+            story: id => Promise.resolve(id === 'x-check-0001' ? s : null),
+            notice: id => Promise.resolve(id === 'n-check-0001' ? { h: 'Scheduled maintenance on 19 December', b: 'The service will be read-only for about 20 minutes from 02:00 UTC.\n\nAlerts sent during that time arrive once it ends, in the order they happened.', t: '2026-12-17T09:00:00Z' } : null),
+          });
+          location.hash = 'issue-x-check-0001';
+        });
+        await p.waitForTimeout(1500);
+        for (const t of ['sum', 'src', 'hl', 'fix']) {
+          if (t !== 'sum') { await p.evaluate(t => { const b = document.querySelector('#ik-' + t); if (b) b.click() }, t); await p.waitForTimeout(600) }
+          rep[sz + ' xstory-' + t] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-xstory-${t}.png`) });
+        }
+        for (const [nm, h] of [['notice', 'notice-n-check-0001'], ['xfail', 'issue-x-check-gone']]) {
+          await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(1500);
+          rep[sz + ' ' + nm] = (await p.evaluate(sel => window.__fit(sel), ROOT.story)).filter(x => x.kind !== 'ellipsis');
+          await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-${nm}.png`) });
+        }
+        await p.evaluate(() => { delete window.WWP_API.story; delete window.WWP_API.notice; location.hash = 'window' }); await p.waitForTimeout(800);
+      }
     }
     }
     // 남는 페이지: 화면마다, 장이 여러 장이면 장마다
     if (views.includes('pages')) {
       if (!iv.length) await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
-      await p.goto('file://' + site + '/pages.html#' + PAGES[0]); await p.waitForTimeout(1500);
+      await p.goto('file://' + site + '/pages.html' + Q + '#' + PAGES[0]); await p.waitForTimeout(1500);
       // 넘김 애니메이션 겹·손, 시안 검토용 상태 버튼(배포 안 함)은 빼고 봅니다
       await p.addStyleTag({ content: '.ov,.hand,.rv{display:none!important}' });
       for (const r of PAGES) {
@@ -368,6 +417,78 @@ fs.mkdirSync(OUT, { recursive: true });
           rep[key + ' (ellipsis)'] = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text);
           if (k === 0 || rep[key].length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-pages-${(r || 'index').replace('/', '_').replace('@', '-').replace('!', '~')}${n > 1 ? '-' + (k + 1) : ''}.png`) });
         }
+      }
+    }
+
+    // 관리 콘솔 시안: 화면 → 탭 → 목록 쪽·패널 장, 그리고 서랍·확인 창
+    if (views.includes('admin')) {
+      await p.addInitScript({ path: path.join(__dirname, 'fitcheck.js') });
+      if (process.env.ADMIN_URL) {
+        // 실제 화면: 개발용 관리자 표시를 넣고 주소로 연다. 엔진 뼈대(#scr)가 뜰 때까지 기다린다
+        await p.addInitScript(() => { try { localStorage.setItem('dev_uid', 'fitcheck-admin'); localStorage.setItem('onboarding_done', '1'); } catch (e) { /* 미리 보기 iframe(sandbox)에는 저장소가 없음 */ } });
+        await p.goto(process.env.ADMIN_URL + '#dash'); await p.waitForSelector('#scr', { timeout: 60000 }); await p.waitForTimeout(2500);
+        await p.addStyleTag({ content: '.tsqd-open-btn-container,.tsqd-parent-container,nextjs-portal{display:none!important}' });
+      } else { await p.goto('file://' + site + '/admin.html#dash'); await p.waitForTimeout(1500); }
+      await p.addStyleTag({ content: '#drw,#sheet,#dlg,#cmd{transition:none!important}#toasts{display:none!important}' });
+      const AP = process.env.ADMIN ? process.env.ADMIN.split(',') : await p.evaluate(() => window.__ad.pages());
+      const ROOTS = '#tb,#rail,#scr,#tabs,#pop.on,#drw.on,#dlg.on,#sheet.on,#cmd.on';
+      // 화면이 창보다 길어지거나, 칸 안에서 아래로 스크롤이 생기거나(긴 내용은 장으로 나눔), 장이 40% 도 안 차면 문제
+      const extra = () => p.evaluate(() => {
+        const out = [], doc = document.documentElement.scrollHeight - innerHeight;
+        if (doc > 2) out.push({ kind: 'vscroll', el: 'page', text: 'taller than the window by ' + doc + 'px' });
+        for (const e of document.querySelectorAll('#scr *, #scr')) {
+          const s = getComputedStyle(e); if (!/auto|scroll/.test(s.overflowY) || !e.offsetHeight) continue;
+          const o = e.scrollHeight - e.clientHeight; if (o > 2) out.push({ kind: 'vscroll', el: e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + [...e.classList].join('.'), text: 'scrolls by ' + o + 'px' });
+        }
+        const pn = document.querySelector('#pgr .pn'), lst = document.querySelector('#lst');
+        if (pn && lst && / \/ [2-9]|\/ \d\d/.test(pn.textContent)) {
+          const kids = [...lst.querySelectorAll('.cards>*, tbody>tr')].filter(k => k.offsetHeight);
+          if (kids.length) { const b = lst.getBoundingClientRect(), f = (Math.max(...kids.map(k => k.getBoundingClientRect().bottom)) - b.top) / b.height; if (f < .4) out.push({ kind: 'emptyleaf', el: '#lst', text: Math.round(f * 100) + '% filled' }) }
+        }
+        const L = window.__ad.leaves(), box = window.__ad.lbox && window.__ad.lbox();
+        if (L.on && L.n > 1 && box) {
+          const kids = [...box.children].filter(k => !k.hidden && k.offsetHeight), gap = parseFloat(getComputedStyle(box).rowGap) || 0;
+          const f = (kids.reduce((a, k) => a + k.offsetHeight, 0) + gap * Math.max(0, kids.length - 1)) / box.clientHeight;
+          if (f < .4) out.push({ kind: 'emptyleaf', el: (box.id ? '#' + box.id : box.className) + ' leaf ' + (L.k + 1), text: Math.round(f * 100) + '% filled' });
+        }
+        return out;
+      });
+      // 서랍·확인 창·메뉴 시트·찾기 창이 열렸을 땐 그 창만 봅니다(뒤에 깔린 화면은 가려져 있어 겹침이 아님)
+      const audit = async (key, shot, roots) => {
+        const res = await p.evaluate(sel => window.__fit(sel), roots || ROOTS);
+        // 뒤에 깔린 화면의 장·스크롤은 그 화면을 볼 때 이미 검사했으므로, 창이 열렸을 땐 창만 봅니다
+        rep[key] = res.filter(x => x.kind !== 'ellipsis').concat(roots ? [] : await extra());
+        const el = res.filter(x => x.kind === 'ellipsis').map(x => x.el + ' | ' + x.text); if (el.length) rep[key + ' (ellipsis)'] = el;
+        if (shot || rep[key].length || el.length) await p.screenshot({ path: path.join(OUT, `${tag}-${sz}-admin-${key.slice(sz.length + 7).replace(/[\/ !]/g, '_')}.png`) });
+      };
+      // 지금 탭의 목록 쪽(1·2·마지막)과 패널 장(전부)을 넘기며 검사
+      const flip = async (base, shot) => {
+        const L = await p.evaluate(() => window.__ad.leaves());
+        if (L.on && L.n > 1) { for (let k = 0; k < L.n; k++) { await p.evaluate(k => window.__ad.leaf(k), k); await p.waitForTimeout(120); await audit(`${base} leaf ${k + 1}/${L.n}`, shot && !k) } return }
+        const N = await p.evaluate(() => { const t = document.querySelector('#pgr .pn'); return t ? +(t.textContent.match(/\/\s*(\d+)/) || [0, 1])[1] : 1 });
+        await audit(N > 1 ? `${base} 1/${N}` : base, shot);
+        for (const k of [...new Set([1, N - 1])].filter(k => k > 0 && k < N)) {
+          await p.evaluate(k => { for (let i = 0; i < 400; i++) { const t = document.querySelector('#pgr .pn b'); if (!t || +t.textContent - 1 >= k) break; const b = document.querySelector('#pgr [data-act=pgn]'); if (!b || b.disabled) break; b.click() } }, k);
+          await p.waitForTimeout(150); await audit(`${base} ${k + 1}/${N}`);
+        }
+      };
+      for (const pg of AP) {
+        await p.evaluate(h => { window.__ad.reset(); location.hash = h }, pg); await p.waitForTimeout(450);
+        const tabs = await p.evaluate(() => [...document.querySelectorAll('#pb .seg [data-act=tab]')].map(b => b.dataset.k));
+        await flip(`${sz} admin:${pg}`, true);
+        for (const t of tabs.slice(1)) {
+          await p.evaluate(t => document.querySelector(`#pb .seg [data-act=tab][data-k="${t}"]`).click(), t); await p.waitForTimeout(350);
+          await flip(`${sz} admin:${pg}/${t}`, true);
+        }
+        for (const s of ['drawer', 'confirm']) {
+          await p.evaluate(([h, s]) => { window.__ad.reset(); location.hash = h + '!' + s }, [pg, s]); await p.waitForTimeout(450);
+          const sel = s === 'drawer' ? '#drw.on' : '#dlg.on';
+          if (await p.evaluate(sel => !!document.querySelector(sel), sel)) await audit(`${sz} admin:${pg}!${s}`, true, sel);
+        }
+      }
+      for (const s of mob ? ['menu', 'cmd'] : ['cmd']) {
+        await p.evaluate(s => { location.hash = 'dash!' + s }, s); await p.waitForTimeout(450);
+        await audit(`${sz} admin:dash!${s}`, true, s === 'menu' ? '#sheet.on' : '#cmd.on');
       }
     }
     if (errs.length) rep[sz + ' errors'] = errs;

@@ -8,6 +8,7 @@
  *   나머지는 이미 검증된 /upgrade 화면으로 보낸다.
  */
 import { API_BASE } from "@/lib/api";
+import { matchLang } from "@/lib/languages";
 import { trackEvent } from "@/lib/analytics";
 import { clearReferral, pendingReferral } from "@/lib/referral-capture";
 import { hasPendingCheckout, logPaywall, pricingApi, savePendingCheckout, sessionId, takePendingCheckout, watchPlansView } from "@/lib/v2/pricing";
@@ -40,7 +41,11 @@ export interface V2Session {
   renews: string | null; // 다음 결제일 (ISO)
   ends: string | null; // 해지 후 끝나는 날 (ISO)
   trialEnd: string | null;
-  store: string | null; // 결제한 곳: dodopayments · google · apple · toss
+  store: string | null; // 결제한 곳: dodopayments · google(서버 android) · apple(서버 ios) · trial · promo:코드
+  // 요금제 관리 창이 무엇을 보여 줄지 (2026-12-18): web 웹 정기 결제(해지·해지 취소 가능) · store 앱 스토어 정기 결제(스토어에서 관리) ·
+  // lifetime 평생 · trial 카드 없는 7일 체험 · promo 프로모 코드 · pass 여행 패스 · grant 관리자가 켠 등급(결제 없음) · business 업무용 · null 무료
+  kind: "web" | "store" | "lifetime" | "trial" | "promo" | "pass" | "grant" | "business" | null;
+  until: string | null; // 자동 갱신 없이 끝나는 날 (체험·프로모·패스·해지한 구독, ISO)
   follows: string[]; // 국가 코드
   marketing: boolean; // 주간 브리핑·소식 메일 수신 동의
   marketingAt: string | null; // 동의한 날 (ISO). 설정 화면에 '동의한 날'로 보여 줍니다 (정보통신망법 제50조)
@@ -169,6 +174,9 @@ async function platform(): Promise<string> {
   return isTossMiniApp() ? "toss" : detectPlatform();
 }
 
+/** 토스 미니앱 안인지 (빌드 변수 또는 *.tossmini.com 주소) */
+const inToss = async () => (await import("@/lib/platform")).isTossMiniApp();
+
 // Pro+ 는 판매 중단(2026-12-14). 남은 Pro+ 는 Pro 와 같은 권한이라 시안에는 "pro" 로 보여 준다. 업무용도 시안 호환으로 "pro"
 const PLAN_IN: Record<string, V2Plan> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "pro" };
 const TIER_IN: Record<string, "free" | "pro" | "business"> = { pro: "pro", pro_plus: "pro", plus: "pro", business: "business" };
@@ -192,6 +200,8 @@ interface MeOut {
 interface SubOut {
   plan: string;
   status: string;
+  admin_granted?: boolean;
+  auto_renewing?: boolean | null;
   billing_interval?: string;
   platform?: string;
   next_billing_at?: string | null;
@@ -225,6 +235,8 @@ async function session(): Promise<V2Result<V2Session>> {
     platform: plat,
     tier: "free",
     pass: false,
+    kind: null,
+    until: null,
   };
   const tok = await idToken();
   if (!tok && !(typeof window !== "undefined" && localStorage.getItem("dev_uid"))) return ok(empty);
@@ -241,7 +253,8 @@ async function session(): Promise<V2Result<V2Session>> {
   }
   const fu = (await auth()).getFirebaseAuth()?.currentUser;
   const pid = fu?.providerData[0]?.providerId || "";
-  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu ? "other" : null;
+  // 토스 로그인은 서버가 만든 커스텀 토큰이라 providerData 가 비고 uid 가 toss: 로 시작한다 (backend routers/auth.py toss-login)
+  const provider = pid === "password" ? "password" : pid === "google.com" ? "google" : pid === "apple.com" ? "apple" : fu?.uid?.startsWith("toss:") ? "toss" : fu ? "other" : null;
   const user = { email: me.data.email, nickname: me.data.nickname, provider };
   if (!me.data.nickname || !me.data.agreed_terms_at) return ok({ ...empty, user, needsProfile: true });
 
@@ -258,21 +271,54 @@ async function session(): Promise<V2Result<V2Session>> {
   // 권한은 계정의 plan 이 기준 (업무용은 관리자가 켜서 구독 기록이 없을 수 있다)
   const rawPlan = me.data.plan && me.data.plan !== "free" ? me.data.plan : s?.plan || "free";
   const pass = s?.billing_interval === PASS_INTERVAL;
+  const live = s && s.status !== "free" ? s : null; // 지금 유효한 구독 행 (없으면 null)
+  const subPlat = live?.platform || ""; // 구독 결제 경로 (위의 plat 은 기기 종류)
+  const tier = TIER_IN[rawPlan] ?? "free";
+  // 돈을 내는 구독(웹·앱 스토어)이 있으면 그걸 먼저 보여 준다: 관리자가 등급을 같이 켰어도 결제는 계속되니 해지할 길이 보여야 한다.
+  // 스토어 무료 체험(Play 7일)도 status 가 trial 이지만 끝나면 스토어가 결제하므로 store 로 본다 (카드 없는 체험은 platform "trial")
+  const paid = !!live && (subPlat === "dodopayments" || subPlat === "android" || subPlat === "ios");
+  const kind: V2Session["kind"] =
+    tier === "free"
+      ? null
+      : tier === "business"
+        ? "business"
+        : pass
+          ? "pass"
+          : paid && live.billing_interval === "lifetime"
+            ? "lifetime"
+            : paid
+              ? subPlat === "dodopayments"
+                ? "web"
+                : "store"
+              : s?.admin_granted || !live
+                ? "grant"
+                : live.status === "trial" || subPlat === "trial"
+                  ? "trial"
+                  : subPlat.startsWith("promo:")
+                    ? "promo"
+                    : live.billing_interval === "lifetime"
+                      ? "lifetime"
+                      : "grant";
+  // 자동 갱신 없이 끝나는 구독(체험·프로모·패스·해지함)은 다음 결제일이 없다
+  const stops = !!live && (kind === "trial" || kind === "promo" || kind === "pass" || !!live.cancelled_at || live.status === "cancelled");
   const out: V2Session = {
     ...empty,
     user,
     plan: PLAN_IN[rawPlan] ?? null,
-    cycle: s?.billing_interval ? CYCLE_IN[s.billing_interval] ?? null : null,
-    status: s && s.status !== "free" ? s.status : null,
-    renews: pass ? null : s?.next_billing_at ?? null,
-    ends: pass || s?.cancelled_at ? s?.expires_at ?? null : null,
+    cycle: live?.billing_interval ? CYCLE_IN[live.billing_interval] ?? null : null,
+    status: live ? live.status : null,
+    renews: stops || kind === "lifetime" ? null : live?.next_billing_at ?? null,
+    ends: stops && kind !== "trial" && kind !== "promo" ? live?.expires_at ?? null : null,
     trialEnd: s?.trial_end ?? null,
-    store: s?.platform ?? null,
+    // 서버는 앱 결제를 android·ios 로 적는다. 화면(캐빈·/upgrade)은 google·apple 로 읽는다 (예전엔 그대로 넘겨 Play 구독자가 웹 결제처럼 보였다)
+    store: subPlat === "android" ? "google" : subPlat === "ios" ? "apple" : subPlat || null,
     follows,
     marketing: !!me.data.marketing_agreed_at,
     marketingAt: me.data.marketing_agreed_at ?? null,
-    tier: TIER_IN[rawPlan] ?? "free",
+    tier,
     pass,
+    kind,
+    until: stops ? live?.expires_at ?? live?.trial_end ?? null : null,
   };
   scheduleResume();
   return ok(out);
@@ -306,11 +352,16 @@ function firebaseCode(e: unknown): V2Code {
   return "server";
 }
 
-/** 구글·애플로 계속하기. 결과의 needsProfile 이 참이면 등록 단계(닉네임·생년·약관)로 */
-async function signIn(provider: "google" | "apple"): Promise<V2Result<V2Session>> {
+/**
+ * 구글·애플(토스 미니앱에서는 토스)로 계속하기. 결과의 needsProfile 이 참이면 등록 단계(닉네임·생년·약관)로.
+ * 토스: 앱인토스 정책상 미니앱 안 로그인은 토스 로그인만 된다 (lib/v2/toss.ts 가 캐빈 로그인 창에 토스 버튼만 남긴다).
+ */
+async function signIn(provider: "google" | "apple" | "toss"): Promise<V2Result<V2Session>> {
   try {
     const a = await auth();
-    if (provider === "google") {
+    if (provider === "toss") {
+      await a.signInWithToss();
+    } else if (provider === "google") {
       const { isGoogleOAuthBlocked } = await import("@/lib/browser-detect");
       if (isGoogleOAuthBlocked()) return fail("browser");
       await a.signInWithGoogle();
@@ -430,7 +481,7 @@ async function deleteAccount(o: { password?: string | null } = {}): Promise<V2Re
   }
   // 웹 결제(Dodo) 정기 구독은 서버의 DELETE /auth/account 가 계정을 지우기 전에 Dodo 에서 바로 해지한다 (Medium·Notion 처럼).
   // Dodo 가 해지를 확인해 주지 않으면 서버가 502 를 돌려주고 계정을 지우지 않는다 → 아래에서 오류로 끝난다.
-  // 예전엔 여기서 /subscriptions/cancel 을 먼저 불렀는데, 평생 이용권(409)·여행 패스(502)는 오류가 나서 탈퇴가 막혔다.
+  // 예전엔 여기서 /subscriptions/cancel(기간 끝나면 해지)을 먼저 불렀다. 서버가 탈퇴 때 바로 해지하니 필요 없고, 그 호출이 실패하면 탈퇴가 막혔다.
   // 스토어(Google Play·App Store) 구독은 서버가 건드리지 않는다: 화면에서 스토어 해지를 먼저 안내한다.
   const r = await call<null>("/auth/account", { method: "DELETE", auth: true });
   if (!r.ok) return r;
@@ -508,10 +559,21 @@ async function feedback(message: string): Promise<V2Result> {
 }
 
 /* ── 알림함 (콘솔 옆 업링크 프린터) ───────────────────────── */
-type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string };
-/** 받은 알림 최근 30개 (새것 먼저). 이름이 inbox 인 까닭: alerts 는 #38 알림 설정(lib/v2/alerts.ts withAlerts)이 쓰는 이름 */
+type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string; machine_translated?: boolean };
+/** 받은 알림 30개: 안 읽은 것 먼저(그 안에서 새것 먼저), 그 뒤에 읽은 것. 이름이 inbox 인 까닭: alerts 는 #38 알림 설정
+ *  (lib/v2/alerts.ts withAlerts)가 쓰는 이름.
+ *  lang = 지금 화면 언어. 서버가 이슈 알림 제목을 그 언어로 다시 고른다 (저장된 글은 계정 언어라
+ *  화면 언어를 바꾸면 다를 수 있다. 예전 알림은 제목이 늘 한국어였다, 2026-12-18).
+ *  unread_first: 새것 30개만 받으면 안 읽은 알림이 30개보다 많을 때 하나 읽어도 더 오래된 안 읽은 알림이 채워져
+ *  ALERTS 숫자가 30에서 안 줄었다 (2026-12-18). 숫자 자체는 unreadCount 가 센 전체 수 */
 async function inbox(): Promise<V2Result<V2Alert[]>> {
-  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30 } });
+  const lang = (typeof document !== "undefined" && matchLang(document.documentElement.dataset.lang)) || "en";
+  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30, lang, unread_first: "true" } });
+}
+/** 안 읽은 알림 전체 수 (inbox 가 받은 30개 밖의 것까지) */
+async function unreadCount(): Promise<V2Result<number>> {
+  const r = await call<{ unread: number }>("/me/notifications/unread-count", { auth: true });
+  return r.ok ? ok(Math.max(0, Number(r.data?.unread) || 0)) : r;
 }
 async function markRead(id: number): Promise<V2Result> {
   const r = await call(`/me/notifications/${id}/read`, { method: "PATCH", auth: true });
@@ -586,6 +648,9 @@ let lastTrigger = "plans";
 let lastPlan = "pro";
 
 async function checkout(plan: "pro" | "plus", cycle: V2Cycle, trigger = "plans"): Promise<V2Result<{ redirect: boolean; trial?: boolean }>> {
+  // 토스 미니앱: 디지털 상품은 토스 인앱 결제만 허용(앱인토스 서비스 오픈 정책 2-3). 아직 연동 전이라 결제를 열지 않는다.
+  // 요금제로 가는 길은 lib/v2/toss.ts 가 화면에서 숨긴다. 여기는 남은 길로 들어와도 바깥 결제창이 뜨지 않게 막는 안전장치
+  if (await inToss()) return fail("cancelled");
   lastTrigger = trigger;
   lastPlan = "pro";
   // Pro+ 는 판매 중단(2026-12-14). 시안의 두 번째 요금제 버튼은 업무용 안내로 보낸다
@@ -644,6 +709,7 @@ async function openDodo(body: { plan: string; billing_interval: string; trigger:
  * 이미 자동 갱신 Pro·업무용이면 서버가 409(taken). 패스 중에 다시 사면 남은 날짜 뒤에 30일이 붙는다.
  */
 async function buyPass(trigger = "plans"): Promise<V2Result<{ redirect: boolean }>> {
+  if (await inToss()) return fail("cancelled"); // checkout 과 같은 이유
   lastTrigger = trigger;
   lastPlan = "travel_pass";
   const s = await session();
@@ -673,18 +739,59 @@ async function restore(): Promise<V2Result<V2Session>> {
     const out = await restoreStorePurchases(before.data.platform as Parameters<typeof restoreStorePurchases>[0], tok);
     if (out.restored) trackEvent("purchase_restored", { platform: before.data.platform, count: out.restored, source: "v2" });
     if (out.error === "owned_by_other") {
-      const [{ toast }, { tr }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings")]);
-      const lang = document.documentElement.dataset.lang === "ko" ? "ko" : "en";
+      const [{ toast }, { tr }, { matchLang }] = await Promise.all([import("@/lib/v2/team/ui"), import("@/lib/v2/team/strings"), import("@/lib/languages")]);
+      const lang = matchLang(document.documentElement.dataset.lang) ?? "en";
       toast(tr(lang, "restore_owned"), { ic: "info", ms: 8000 });
     }
   }
   return session();
 }
 
-/** 요금제 관리·해지: 해지 화면이 이미 있는 설정으로 */
-function manage(): V2Result<{ redirect: true }> {
-  location.href = "/settings";
-  return ok({ redirect: true });
+/**
+ * 요금제 관리·해지는 이제 캐빈 요금제 창 안에서 한다 (cancelPlan·resumePlan).
+ * 예전엔 여기서 /settings 로 보냈는데, 그 주소는 캐빈 /#settings 로 넘어가며 페이지를 새로 불러서
+ * 로그인 확인이 끝나기 전에 "Welcome back" 로그인 창이 뜨고 그대로 멈췄다 (2026-12-18 신고).
+ * 브라우저에 남은 옛 화면 스크립트가 부를 수 있어 이름은 남겨 두고, 새로 불러오지 않게 해시만 바꾼다.
+ */
+function manage(): V2Result<{ redirect: false }> {
+  location.hash = "account";
+  return ok({ redirect: false });
+}
+
+export type V2PlanChange = {
+  /** 바뀐 뒤 계정 상태 (화면이 그대로 다시 그린다) */
+  session: V2Session | null;
+  /** 앱 스토어 구독이라 거기서 해야 함: 스토어 이름·관리 주소 */
+  store?: { name: string; url: string };
+  /** 끝나는 날 (해지했을 때, ISO) */
+  ends?: string | null;
+};
+
+/**
+ * 해지: 웹(Dodo) 정기 결제는 이번 기간이 끝나면 멈춘다(이미 낸 기간은 그대로 쓴다).
+ * 앱 스토어 구독은 서버가 아무것도 바꾸지 않고 스토어 주소를 준다. 평생 이용권은 해지할 게 없어 "taken"(409).
+ */
+async function cancelPlan(reason = "user_request"): Promise<V2Result<V2PlanChange>> {
+  const r = await call<{ status?: string; store?: string; manage_url?: string; expires_at?: string | null }>("/subscriptions/cancel", {
+    method: "POST",
+    auth: true,
+    body: { reason },
+  });
+  if (!r.ok) return r;
+  if (r.data.status === "store_cancel_required") return ok({ session: null, store: { name: r.data.store || "", url: r.data.manage_url || "" } });
+  trackEvent("subscription_cancel", { source: "v2" });
+  const s = await session();
+  return ok({ session: s.ok ? s.data : null, ends: r.data.expires_at ?? null });
+}
+
+/** 해지 취소: 해지했지만 기간이 남은 웹 구독을 다시 자동 갱신으로 (서버 /subscriptions/resume) */
+async function resumePlan(): Promise<V2Result<V2PlanChange>> {
+  const r = await call<{ status?: string; store?: string; manage_url?: string }>("/subscriptions/resume", { method: "POST", auth: true });
+  if (!r.ok) return r;
+  if (r.data.status === "store_resume_required") return ok({ session: null, store: { name: r.data.store || "", url: r.data.manage_url || "" } });
+  trackEvent("subscription_resume", { source: "v2" });
+  const s = await session();
+  return ok({ session: s.ok ? s.data : null });
 }
 
 /* ── 오류 신고·출처 추가 ────────────────────────────────── */
@@ -779,6 +886,7 @@ export const WWP_API = {
   setLanguage,
   feedback,
   inbox,
+  unreadCount,
   markRead,
   markAllRead,
   alertFeedback,
@@ -789,6 +897,8 @@ export const WWP_API = {
   startTrial,
   restore,
   manage,
+  cancelPlan,
+  resumePlan,
   report,
   addSource,
   changes,

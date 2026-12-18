@@ -41,9 +41,34 @@ const withPWA = require("next-pwa")({
 });
 
 const path = require("path");
+const fs = require("fs");
+const crypto = require("crypto");
+
+// 새 화면(public/v2) 판 번호: 파일 내용의 짧은 해시. 화면 스크립트·스타일·사전·글씨체 주소에 ?v= 로 붙여서
+// 파일이 바뀔 때만 브라우저가 새로 받고, 그 사이에는 1년 캐시를 바로 쓴다 (lib/v2/boot.ts).
+// 예전에는 손으로 올리는 숫자(V = "2")였고, 주소마다 매번 서버에 "바뀌었나" 물어서(max-age=0) 첫 로딩이 늦었다.
+function v2Rev() {
+  const root = path.join(__dirname, "public/v2");
+  const h = crypto.createHash("sha1");
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else h.update(path.relative(root, f)).update(fs.readFileSync(f));
+    }
+  };
+  try {
+    walk(root);
+  } catch {
+    return "dev";
+  }
+  return h.digest("hex").slice(0, 10);
+}
+const V2_REV = v2Rev();
 
 const nextConfig = {
   output: "standalone",
+  env: { NEXT_PUBLIC_V2_REV: V2_REV },
   reactStrictMode: true,
   swcMinify: true,
   poweredByHeader: false,
@@ -106,6 +131,22 @@ const nextConfig = {
             ].join("; "),
           },
         ],
+      },
+      // 새 화면 파일 캐시. ?v=판번호 가 붙은 주소(화면 스크립트·스타일·사전·글씨체 CSS)는 내용이 바뀌면 주소도 바뀌어서 1년 그대로 쓴다
+      {
+        source: "/v2/:path*",
+        has: [{ type: "query", key: "v" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // 글꼴 파일은 판 이름이 붙은 폴더(pretendard-1.3.9 등)라 바뀌지 않는다
+      {
+        source: "/v2/type/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // 지구 사진·손 그림·소리·3D 라이브러리: 하루는 묻지 않고 쓰고, 그 뒤 일주일은 쓰면서 뒤에서 새로 받는다
+      {
+        source: "/v2/:dir(tex|sound|vendor)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {
         source: "/llms.txt",

@@ -9,14 +9,17 @@
 - 점검: 회원 등급과 구독 기록이 서로 안 맞는 경우(혜택만 있고 구독 없음 / 돈 냈는데 무료 / 만료일 지난 활성 구독)
 
 기준은 /admin/stats 와 같다 (_active_not_expired, _IS_PROMO_SUB 재사용).
-DB 를 바꾸지 않는다.
+GET /summary 는 DB 를 바꾸지 않는다.
+
+POST /sync-google-refunds 는 구글 환불 목록(최근 30일)을 받아 결제 기록에 '환불' 줄을 맞춰 넣고,
+주문마다 누가(손님·개발자·구글) 왜 환불했는지 돌려준다. 같은 일을 worker 가 하루 한 번 한다.
 """
 from __future__ import annotations
 
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -249,3 +252,18 @@ async def billing_summary(
             "사람 수는 중복 없이 셌어요. 유료가 있으면 체험·프로모에서는 빼요.",
         ],
     }
+
+
+@router.post("/sync-google-refunds")
+async def sync_google_refunds_now(
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
+    """구글 플레이 환불 목록과 결제 기록을 지금 맞춘다. 여러 번 눌러도 같은 환불은 한 번만 남는다."""
+    from backend.app.services.google_refunds import sync_google_refunds
+
+    try:
+        result = await sync_google_refunds(db)
+    except Exception as e:  # 권한 없음(403)·키 없음 등: 무엇이 막혔는지 그대로 보여 준다
+        raise HTTPException(502, detail=f"구글 환불 목록을 받지 못했어요: {str(e)[:300]}")
+    return result
