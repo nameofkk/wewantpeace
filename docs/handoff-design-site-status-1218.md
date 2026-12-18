@@ -248,6 +248,11 @@ main 의 #74(요금제 관리)·#76(알림 개수)·#78(첫 진입 덮개)을 �
 - `node design/prototype/check/run.js s181 "" story,site,signup,account,window` (12가지 크기): 408개 조합, 문제 0건
 - `node design/prototype/check/run.js s181p p390,t768,l1440 pages`: 532개 조합, 문제 0건
 
+그다음 main 에 #77(이 브랜치 내용)·#82(약관 문구)가 들어와 합친 뒤, 약관이 바뀐 화면을 다시 봤습니다:
+
+- `node design/prototype/check/run.js s182 "" docs` (약관 바인더, 12가지 크기): 335개 조합, 문제 0건
+- `node design/prototype/check/run.js s182p p390,t768,l1440 pages`: 532개 조합, 문제 0건
+
 검사 도구도 하나 고쳤습니다(`design/prototype/check/run.js`, main 에도 있던 문제): 이야기(story) 단계가 시험용으로 만든 빈 `window.WWP_API` 를 지우지 않아서, 다음 가입(signup) 단계가 운영 사이트로 착각해 닉네임 칸이 안 나오고 검사가 멈췄습니다. 이제 단계 시작 전 값을 적어 두었다가 끝나면 되돌립니다.
 
 검사 중 찾아서 고친 것 (12월 18일 첫 작업 때):
