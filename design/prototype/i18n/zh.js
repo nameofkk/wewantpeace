@@ -862,6 +862,7 @@ WWPL10N.add("zh", {
   "March": "3月",
   "Maritime": "海上",
   "MARITIME": "海上",
+  "Mark all read": "全部标为已读",
   "Mark as seen": "标为已读",
   "Marker": "标记位置",
   "May": "5月",

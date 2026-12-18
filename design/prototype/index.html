@@ -257,6 +257,8 @@ body.home #accBtn{display:none}
 @keyframes cwB{0%,100%{opacity:.18}14%,52%{opacity:1}70%{opacity:.28}}
 .top .cw .cwi.fl .cw1 .cwt,.top .cw .cwi.fl .cw1 .cwm{animation:cwB 340ms linear var(--fd,0ms) 7}
 .top .cw .cwr{display:flex;align-items:center;gap:6px}.cw .cwr .cws{flex:1}
+/* Mark all read: the labels stay on one line; where the row has no room for it (a phone, a long language) it takes a full-width row of its own under the others */
+.top .cw .cwr.cwm .cwk{white-space:nowrap}.top .cw.cw2r .cwr{flex-wrap:wrap}.top .cw.cw2r .cwr [data-cwall]{order:9;flex:1 0 100%}
 .top .cw .cwq{min-width:40px;text-align:center;font:700 13px/1 'B612 Mono',var(--num);color:#e2d7bf}
 .top .cw .cwk{display:flex;align-items:center;justify-content:center;min-width:80px;min-height:40px;padding:0 12px;border:0;border-radius:3px;font:700 12px/1 'B612',var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef1f4;cursor:pointer;
  background:radial-gradient(60% 46% at 50% 44%,rgba(255,255,255,.07),rgba(255,255,255,0)),linear-gradient(#41474f,#2c3138 60%,#262a30);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.35),0 0 0 1px #07090b,0 2px 2px rgba(0,0,0,.55)}
@@ -5859,9 +5861,12 @@ const ibSample=()=>{const c=+CAP,H=36e5,V=S.map((s,i)=>[s,i]),ver=V.filter(x=>x[
 /* alerts about a story. One whose story is gone (merged into another, or cleared after 7 days) keeps its kind: it is not a notice
    (owner 12-18: a breaking alert showed as NOTICE with "속보 알림 / Breaking alert" under it). The server picks titles in the screen's language */
 const IBK=new Set(['verified','fast','spike']);
-const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=SITE?[]:ibSample();return Promise.resolve()}
- return a.inbox().then(r=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
-  IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,cid:n.cluster_id||null,ty:n.type,k:!n.cluster_id&&!IBK.has(n.type)?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}})})};
+/* the list is 30 alerts, the unread first (owner 12-18: "the count should go down once I have looked, and it does not": with more than
+   30 unread, the newest 30 were listed and reading one pulled an older unread one in, so the lamp stayed at 30). IB.X is the unread
+   beyond the list, from the server's count, so the lamp shows the real number */
+const ibLoad=()=>{const a=API();IB.err='';if(!a||!a.inbox){IB.L=SITE?[]:ibSample();IB.X=0;return Promise.resolve()}
+ return Promise.all([a.inbox(),a.unreadCount?a.unreadCount().catch(()=>null):null]).then(([r,c])=>{if(!r.ok){IB.err=aErr(r);IB.L=[];return}
+  IB.L=(r.data||[]).map(n=>{const i=n.cluster_id?S.findIndex(s=>s.id===n.cluster_id):-1;return{id:n.id,cid:n.cluster_id||null,ty:n.type,k:!n.cluster_id&&!IBK.has(n.type)?'n':i<0?'g':n.type==='verified'?'v':'f',i,h:n.title,b:n.body,t:Date.parse(n.created_at),r:!!n.is_read,fb:n.feedback==='thumbs_up'?'up':n.feedback==='thumbs_down'?'dn':null}});IB.X=c&&c.ok?Math.max(0,c.data-IB.L.filter(n=>!n.r).length):0})};
 /* on a phone the stamp drops the date when it is the same day as the log header */
 const ibTs=t=>{const a=ibT(t),b=ibT(+CAP);return a.slice(0,6)===b.slice(0,6)?`<span class="ibL">${a.slice(0,7)}</span>${a.slice(7)}`:a};
 const TOPW={conflict:'Armed clashes',terror:'Attack',coup:'Challenge to the government',protest:'Protest',disaster:'Natural hazard',maritime:'Incident at sea',cyber:'Cyber incident',health:'Health emergency',sanctions:'Sanctions',diplomacy:'Diplomacy'};
@@ -5930,12 +5935,20 @@ window.__ib={open:ibOpen,off:()=>{IB.on=false},st:()=>IB};if(/^#(weekly-report|p
    the message line (the caution message under the lamp) with the new messages and Dismiss. Pressing the lamp resets the ALERTS half and drops the same
    line by hand (owner 12-16: "the one that opens right under it when you press", not the printer): the unread alerts first, then the read ones,
    3 to 5 to a page with the page number (1/2) and the arrow keys, each message pressed to open it; pressing again, Dismiss, Escape or a tap elsewhere puts it back up.
-   The count stays lit until every alert is read */
+   The count is every unread alert. A page of the line you dropped by hand counts as read once it is on screen, and Mark all read clears
+   the rest, so the count goes down as you look (owner 12-18: "it has to go down once I have checked them, and there has to be a check all") */
 const LAMP={ack:false,fl:0,zz:0,cw:null,qi:0,kw:0,kf:5},FLMS=340*7,ZMS=480;
-const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length:0;
+const lampU=()=>AU.user&&IB.L?IB.L.filter(n=>!n.r).length+(IB.X||0):0;
 /* every alert is listed, so the lamp's count and the line always agree (owner 12-17: the lamp said 30 and the line said none yet: the 30 were about
    stories that are not pins on the globe). One about another story opens its file on the tablet; a notice with no story shows its first line */
-const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L,U=L.filter(n=>!n.r);return LAMP.cw==='m'?U.concat(L.filter(n=>n.r)):U};
+/* dropped by hand, the line keeps the order it had when it opened (unread first), so the page you just read does not move and shift the
+   pages after it; an alert that came since goes on top */
+const cwQ=()=>{if(!AU.user||!IB.L)return[];const L=IB.L,U=L.filter(n=>!n.r);if(LAMP.cw!=='m')return U;
+ if(!LAMP.ord)LAMP.ord=U.concat(L.filter(n=>n.r)).map(n=>n.id);const by=new Map(L.map(n=>[n.id,n])),had=new Set(LAMP.ord);
+ return U.filter(n=>!had.has(n.id)).concat(LAMP.ord.map(i=>by.get(i)).filter(Boolean),L.filter(n=>n.r&&!had.has(n.id)))};
+/* the page on screen is read: each unread alert on it is marked read (the server too) and the lamp's count drops by as many */
+const cwSeen=()=>{if(LAMP.cw!=='m'||!LAMP.pg)return;const[i0,i1]=LAMP.pg,A=API();let k=0;
+ cwQ().slice(i0,i1).forEach(a=>{if(a.r)return;a.r=1;k++;if(A&&A.markRead&&!a.loc)A.markRead(a.id)});if(k)drawLamp()};
 /* pages: at most K messages a page, pages kept even (7 at K 5 is 4 and 3, never 5 and 2), so a page holds 3 to 5; one more than K stays on
    one page rather than leave a page of one (CLAUDE.md: no near-empty page). The phone takes 4, a wider screen 5, fewer if the page would run below the screen */
 const cwSplit=(n,K,st)=>{let N=Math.max(1,Math.ceil(n/K));if(!st&&n<=K+1)N=1;const b=Math.floor(n/N),x=n%N,P=[];let i=0;for(let p=0;p<N;p++){const c=b+(p<x?1:0);P.push([i,i+c]);i+=c}return P};
@@ -5943,13 +5956,15 @@ const CWV='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3 9.5 7l-4 
 const cwRow=(a,fl)=>{const s=a.s||S[a.i]||(a.cid&&XS[a.cid]),nt=a.k==='n',v=nt||(s?a.k!=='f':a.ty==='verified'),pl=s?(s.region&&s.region!==s.place?s.region+', '+s.place:s.place):'',hd=s?s.h:String(a.h||'').replace(/^[^\p{L}\p{N}]+/u,'');
  const to=a.w!=null?`href="#window" data-cww="${+a.w}"`:a.i>=0&&S[a.i]?`href="#story-${+a.i}"`:a.cid?`href="#issue-${esc(String(a.cid))}"`:'href="#" data-cwn0';
  return `<a class="cwi${a.r?' rd':''}${fl?' fl':''}" ${to} data-cwo="${esc(String(a.id))}"><div class="cwb"><p class="cw1"><span class="cwt${v?'':' fa'}">${nt?'NOTICE':v?'VERIFIED':'FAST'}</span>${pl?`<span class="cwm">${esc(pl.toUpperCase())}</span>`:''}</p><p class="cw2">${esc(hd)}</p><p class="cw3">${s?`<span>${v?`${s.n} independent outlets`:`${s.n} outlet${s.n===1?'':'s'} so far, not yet verified`}</span>`:nt&&a.b?`<span>${esc(String(a.b).split('\n')[0])}</span>`:''}${a.r?'<span class="cwrd">Read</span>':''}<span class="cwz">${cwDay(a.t)}${utc(a.t).slice(0,5)}Z</span><span class="vh">, open</span></p></div>${CWV}</a>`};
-const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(LAMP.cw==='m'&&AU.user&&!Q.length){cwNone(el);return}if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
+const drawCw=()=>{const el=$('#cw');if(!el)return;const Q=cwQ();if(LAMP.cw==='m'&&AU.user&&!Q.length){cwNone(el);return}if(!LAMP.cw||!Q.length){el.hidden=true;el.innerHTML='';LAMP.cw=null;LAMP.ord=null;LAMP.pg=null;document.body.classList.remove('cwon');return}document.body.classList.add('cwon');
  const n=Q.length,now=performance.now(),fl=now<LAMP.fl,vw=innerWidth+'x'+innerHeight;el.className='cw';el.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');
  const IP='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const make=(K,st)=>{const P=cwSplit(n,K,st),N=P.length;LAMP.qi=Math.max(0,Math.min(LAMP.qi,N-1));const[i0,i1]=P[LAMP.qi];
-  return{m:i1-i0,html:`<div class="cwg cwl">${Q.slice(i0,i1).map((a,j)=>cwRow(a,fl&&LAMP.qi===0&&j===0&&!a.r)).join('')}</div><div class="cwr">${N>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous page"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Page ${LAMP.qi+1} of ${N}">${LAMP.qi+1}/${N}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next page"${LAMP.qi===N-1?' disabled':''}>${CWV}</button>`:''}<span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button></div>`}};
+ const make=(K,st)=>{const P=cwSplit(n,K,st),N=P.length;LAMP.qi=Math.max(0,Math.min(LAMP.qi,N-1));const[i0,i1]=P[LAMP.qi];LAMP.pg=[i0,i1];
+  const more=LAMP.cw==='m'&&(IB.X>0||Q.some((a,j)=>!a.r&&(j<i0||j>=i1)));
+  return{m:i1-i0,html:`<div class="cwg cwl">${Q.slice(i0,i1).map((a,j)=>cwRow(a,fl&&LAMP.qi===0&&j===0&&!a.r)).join('')}</div><div class="cwr${more?' cwm':''}">${N>1?`<button class="cwk cwa" type="button" data-cwp aria-label="Previous page"${LAMP.qi===0?' disabled':''}>${IP}</button><span class="cwq" aria-label="Page ${LAMP.qi+1} of ${N}">${LAMP.qi+1}/${N}</span><button class="cwk cwa" type="button" data-cwn aria-label="Next page"${LAMP.qi===N-1?' disabled':''}>${CWV}</button>`:''}<span class="cws"></span>${more?'<button class="cwk" type="button" data-cwall>Mark all read</button>':''}<button class="cwk" type="button" data-cwx>Dismiss</button></div>`}};
  const over=()=>{const o=el.offsetParent;return(o?o.getBoundingClientRect().top:0)+el.offsetTop+el.offsetHeight>innerHeight-8};
- const fill=()=>{const fit=LAMP.kw===vw;let K=fit?LAMP.kf:innerWidth<600?4:5,st=fit,r=make(K,st);el.innerHTML=r.html;while(r.m>1&&over()){K=r.m-1;st=true;r=make(K,st);el.innerHTML=r.html}if(st){LAMP.kw=vw;LAMP.kf=K}};
+ const put=r=>{el.innerHTML=r.html;window.WWPL10N&&WWPL10N.flush&&WWPL10N.flush();el.classList.remove('cw2r');const w=el.querySelector('.cwr.cwm');if(w&&(w.scrollWidth>w.clientWidth+1||[...w.children].some(b=>b.scrollWidth>b.clientWidth+1)))el.classList.add('cw2r')};
+ const fill=()=>{const fit=LAMP.kw===vw;let K=fit?LAMP.kf:innerWidth<600?4:5,st=fit,r=make(K,st);put(r);while(r.m>1&&over()){K=r.m-1;st=true;r=make(K,st);put(r)}if(st){LAMP.kw=vw;LAMP.kf=K}cwSeen()};
  if(el.hidden){el.hidden=false;requestAnimationFrame(fill)}else fill()};
 let CWR=0;addEventListener('resize',()=>{if(CWR||!LAMP.cw)return;CWR=requestAnimationFrame(()=>{CWR=0;const el=$('#cw');if(el&&!el.hidden&&!el.classList.contains('out'))drawCw()})},{passive:true});
 /* an alert from an earlier day carries its date, as "10 DEC 21:24Z" */
@@ -5958,10 +5973,12 @@ const cwDay=t=>{const d=new Date(t),c=new Date(+CAP);return d.toISOString().slic
 const cwNone=el=>{document.body.classList.add('cwon');el.className='cw';el.innerHTML=`<div class="cwg rd"><p class="cw1"><span class="cwt">ALERTS</span><span class="cwm">NONE YET</span></p><p class="cw2">Alerts come when a place you follow has a verified change.</p></div><div class="cwr"><span class="cws"></span><button class="cwk" type="button" data-cwx>Dismiss</button><a class="cwk cwy" href="#console" data-cwc>Places</a></div>`;el.hidden=false};
 /* put the line back up: it folds away, then the lamp shows it closed */
 const cwClose=()=>{const el=$('#cw');clearTimeout(LAMP.rt);if(!el||el.hidden||RM){LAMP.cw=null;drawCw();drawLamp();return}el.classList.add('out');LAMP.rt=setTimeout(()=>{LAMP.cw=null;drawCw();drawLamp()},250)};
-const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;LAMP.kw=0;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};if(IB.L)go();else ibLoad().then(go)};
+const cwOpen=()=>{if(!AU.user)return;clearTimeout(LAMP.rt);LAMP.ack=true;LAMP.fl=0;LAMP.cw='m';LAMP.qi=0;LAMP.kw=0;LAMP.ord=null;const go=()=>{if(LAMP.cw==='m'){drawCw();drawLamp()}};
+ if(IB.L&&!IB.X){go();return}const L0=IB.L,rd=new Set((L0||[]).filter(n=>n.r).map(n=>n.id));
+ ibLoad().then(()=>{if(IB.err&&L0){IB.L=L0;IB.err=''}(IB.L||[]).forEach(n=>{if(rd.has(n.id))n.r=true});go()})};
 const drawLamp=()=>{HK.sentUI&&HK.sentUI();const a=$('#alLamp');if(!a)return;a.hidden=!AU.user;if(!AU.user){if(LAMP.cw){LAMP.cw=null;drawCw()}return}
  const u=lampU(),now=performance.now(),fl=now<LAMP.fl,zz=now<LAMP.zz;a.className='pbi'+(u&&!LAMP.ack?' m1':'')+(u?' c1':'')+(fl&&!zz?' fl':'')+(zz?' zz':'');
- a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u;
+ a.style.setProperty('--fd',Math.round(LAMP.fl-FLMS-now)+'ms');a.style.setProperty('--zd',Math.round(LAMP.zz-ZMS-now)+'ms');a.querySelector('.ct b').textContent=u>99?'99+':u;
  a.setAttribute('aria-label','Alerts'+(u?`, ${u} unread`:', none unread'));a.setAttribute('aria-expanded',String(!!LAMP.cw&&!$('#cw').hidden))};
 /* a new alert: the lamp lights and flashes, the message line drops, a soft two-tone chime (sound.js 'chime': falling, never a siren) */
 /* the message line goes back up by itself after 10 s (sooner than that it would be gone before it is read; held while the pointer or focus is on it).
@@ -5980,6 +5997,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&LAMP.cw&&!$('#cw').hidden){c
 addEventListener('pointerdown',e=>{if(LAMP.cw!=='m'||$('#cw').hidden||e.target.closest('#cw,#alLamp'))return;cwClose()},true);
 $('#cw').addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
  if(b.hasAttribute('data-cwx')){LAMP.ack=true;LAMP.fl=0;cwClose();return}
+ if(b.hasAttribute('data-cwall')){const A=API();(IB.L||[]).forEach(a=>a.r=1);IB.X=0;LAMP.ack=true;LAMP.fl=0;
+  if(A&&A.markAllRead)A.markAllRead().then(r=>{if(r&&!r.ok)ibLoad().then(()=>{drawLamp();if(LAMP.cw)drawCw()})});drawCw();drawLamp();const k=$('#cw [data-cwx]');if(k)k.focus();return}
  if(b.hasAttribute('data-cwc')){LAMP.cw=null;drawCw();drawLamp();return}
  if(b.matches('[data-cwp],[data-cwn]')){LAMP.qi+=b.hasAttribute('data-cwn')?1:-1;LAMP.fl=0;drawCw();const f=$('#cw [data-cw'+(b.hasAttribute('data-cwn')?'n':'p')+']');if(f&&!f.disabled)f.focus();return}
  if(b.hasAttribute('data-cwo')){if(b.hasAttribute('data-cwn0'))e.preventDefault();const a=(IB.L||[]).find(x=>String(x.id)===b.dataset.cwo);if(a){a.r=1;const A=API();if(A&&A.markRead&&!a.loc)A.markRead(a.id)}LAMP.ack=true;LAMP.fl=0;LAMP.cw=null;drawCw();drawLamp();

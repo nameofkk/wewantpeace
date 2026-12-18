@@ -520,12 +520,20 @@ async function feedback(message: string): Promise<V2Result> {
 
 /* ── 알림함 (콘솔 옆 업링크 프린터) ───────────────────────── */
 type V2Alert = { id: number; type: string; cluster_id: string | null; title: string; body: string; is_read: boolean; feedback: string | null; created_at: string; machine_translated?: boolean };
-/** 받은 알림 최근 30개 (새것 먼저). 이름이 inbox 인 까닭: alerts 는 #38 알림 설정(lib/v2/alerts.ts withAlerts)이 쓰는 이름.
+/** 받은 알림 30개: 안 읽은 것 먼저(그 안에서 새것 먼저), 그 뒤에 읽은 것. 이름이 inbox 인 까닭: alerts 는 #38 알림 설정
+ *  (lib/v2/alerts.ts withAlerts)가 쓰는 이름.
  *  lang = 지금 화면 언어. 서버가 이슈 알림 제목을 그 언어로 다시 고른다 (저장된 글은 계정 언어라
- *  화면 언어를 바꾸면 다를 수 있다. 예전 알림은 제목이 늘 한국어였다, 2026-12-18) */
+ *  화면 언어를 바꾸면 다를 수 있다. 예전 알림은 제목이 늘 한국어였다, 2026-12-18).
+ *  unread_first: 새것 30개만 받으면 안 읽은 알림이 30개보다 많을 때 하나 읽어도 더 오래된 안 읽은 알림이 채워져
+ *  ALERTS 숫자가 30에서 안 줄었다 (2026-12-18). 숫자 자체는 unreadCount 가 센 전체 수 */
 async function inbox(): Promise<V2Result<V2Alert[]>> {
   const lang = (typeof document !== "undefined" && matchLang(document.documentElement.dataset.lang)) || "en";
-  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30, lang } });
+  return call<V2Alert[]>("/me/notifications", { auth: true, query: { limit: 30, lang, unread_first: "true" } });
+}
+/** 안 읽은 알림 전체 수 (inbox 가 받은 30개 밖의 것까지) */
+async function unreadCount(): Promise<V2Result<number>> {
+  const r = await call<{ unread: number }>("/me/notifications/unread-count", { auth: true });
+  return r.ok ? ok(Math.max(0, Number(r.data?.unread) || 0)) : r;
 }
 async function markRead(id: number): Promise<V2Result> {
   const r = await call(`/me/notifications/${id}/read`, { method: "PATCH", auth: true });
@@ -797,6 +805,7 @@ export const WWP_API = {
   setLanguage,
   feedback,
   inbox,
+  unreadCount,
   markRead,
   markAllRead,
   alertFeedback,

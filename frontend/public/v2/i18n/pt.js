@@ -862,6 +862,7 @@ WWPL10N.add("pt", {
   "March": "março",
   "Maritime": "Marítimo",
   "MARITIME": "MARÍTIMO",
+  "Mark all read": "Marcar tudo como lido",
   "Mark as seen": "Marcar como visto",
   "Marker": "Marcador",
   "May": "mai",
